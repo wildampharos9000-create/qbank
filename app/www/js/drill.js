@@ -299,7 +299,14 @@ var QBDrill = (function () {
       sizeSpacer();
       if (f && !quiet && f.row.scrollIntoView) setTimeout(function () { f.row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30);
     }
-    function sizeSpacer() { spacer.style.height = ((pad.offsetHeight || 0) + 24) + 'px'; }
+    function sizeSpacer() { spacer.style.height = ((pad.offsetHeight || 0) + padCfg().lift + 24) + 'px'; }
+    var relayT = null;
+    pad._onLayout = function () {
+      if (typeof spacer !== 'undefined' && spacer) sizeSpacer();
+      // keep the box being typed into visible above the moved keypad
+      clearTimeout(relayT);
+      relayT = setTimeout(function () { if (focus && focus.row.scrollIntoView) focus.row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 250);
+    };
     function paintField(f) {
       f.disp.textContent = f.expr || '';
       f.box.classList.toggle('empty', !f.expr);
@@ -475,11 +482,18 @@ var QBDrill = (function () {
       [['0', '0'], ['.', '.'], ['ans', 'ans', 'fn'], ['+', '+', 'op'], ['next', 'next', 'fn']]
     ];
     var pad = h('div', { class: 'keypad' });
+    // Gboard-style placement: drag the bar to raise or lower the keypad; the Adjust
+    // chip sets key size, width and side. Saved with the app settings.
+    var grip = h('div', { class: 'pad-grip', 'aria-label': 'Drag to move the keypad' }, h('span'));
+    pad.appendChild(grip);
+    var adjust = adjustPanel(pad);
     var strip = h('div', { class: 'pad-strip' },
       h('button', { class: 'pad-chip', text: 'Scratch', onclick: function () { onKey('scratch'); } }),
       h('button', { class: 'pad-chip', text: 'π', onclick: function () { onKey('π'); } }),
       h('button', { class: 'pad-chip', text: 'log', onclick: function () { onKey('log('); } }),
+      h('button', { class: 'pad-chip', text: 'Adjust', onclick: function () { adjust.hidden = !adjust.hidden; } }),
       h('button', { class: 'pad-chip hide-chip', 'aria-label': 'Hide keypad', text: 'Hide', onclick: function () { onKey('hide'); } }));
+    pad.appendChild(adjust);
     pad.appendChild(strip);
     rows.forEach(function (r) {
       var row = h('div', { class: 'pad-row' });
@@ -493,7 +507,81 @@ var QBDrill = (function () {
       });
       pad.appendChild(row);
     });
+    applyLayout(pad);
+    // drag the grip bar up or down
+    var startY = 0, startLift = 0, dragging = false;
+    grip.addEventListener('pointerdown', function (e) {
+      dragging = true; startY = e.clientY; startLift = padCfg().lift;
+      try { grip.setPointerCapture(e.pointerId); } catch (x) { /* jsdom */ }
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var max = Math.max(0, (window.innerHeight || 800) - (pad.offsetHeight || 300) - 60);
+      padCfg().lift = Math.round(Math.min(max, Math.max(0, startLift + (startY - e.clientY))));
+      applyLayout(pad);
+    });
+    var end = function () { if (dragging) { dragging = false; QBStore.saveSettings(); } };
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
     return pad;
+  }
+
+  var PAD_DEFAULT = { key: 42, lift: 0, width: 100, side: 'center' };
+  function padCfg() {
+    var st = QBStore.state.settings;
+    if (!st.keypad) st.keypad = {};
+    Object.keys(PAD_DEFAULT).forEach(function (k) { if (st.keypad[k] == null) st.keypad[k] = PAD_DEFAULT[k]; });
+    return st.keypad;
+  }
+  function applyLayout(pad) {
+    var c = padCfg();
+    pad.style.setProperty('--key-h', c.key + 'px');
+    pad.style.bottom = c.lift + 'px';
+    pad.classList.toggle('lifted', c.lift > 0 || c.width < 100);
+    if (c.width >= 100) { pad.style.width = ''; pad.style.left = '0'; pad.style.right = '0'; pad.style.transform = ''; }
+    else {
+      pad.style.width = c.width + '%';
+      pad.style.transform = '';
+      if (c.side === 'left') { pad.style.left = '0'; pad.style.right = 'auto'; }
+      else if (c.side === 'right') { pad.style.left = 'auto'; pad.style.right = '0'; }
+      else { pad.style.left = '50%'; pad.style.right = 'auto'; pad.style.transform = 'translateX(-50%)'; }
+    }
+    if (pad._onLayout) pad._onLayout();
+  }
+  function adjustPanel(pad) {
+    var c = padCfg();
+    var box = h('div', { class: 'pad-adjust', hidden: 'hidden' });
+    function slider(label, key, min, max, unit) {
+      var val = h('span', { class: 'pa-val', text: c[key] + unit });
+      var r = h('input', { type: 'range', min: String(min), max: String(max), value: String(c[key]) });
+      r.addEventListener('input', function () { c[key] = +r.value; val.textContent = r.value + unit; applyLayout(pad); });
+      r.addEventListener('change', function () { QBStore.saveSettings(); });
+      box.appendChild(h('label', { class: 'pa-row' }, h('span', { class: 'pa-lbl', text: label }), r, val));
+      return r;
+    }
+    var sKey = slider('Key size', 'key', 34, 64, ' px');
+    var sLift = slider('Height', 'lift', 0, 320, ' px');
+    var sW = slider('Width', 'width', 60, 100, ' %');
+    var seg = h('div', { class: 'segmented' });
+    [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].forEach(function (o) {
+      seg.appendChild(h('button', { class: c.side === o[0] ? 'on' : '', text: o[1], onclick: function () {
+        c.side = o[0]; QBStore.saveSettings(); applyLayout(pad);
+        Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.textContent === o[1]); });
+      } }));
+    });
+    box.appendChild(h('div', { class: 'pa-row' }, h('span', { class: 'pa-lbl', text: 'Side' }), seg));
+    box.appendChild(h('div', { class: 'pa-row end' },
+      h('button', { class: 'link-btn', text: 'Reset', onclick: function () {
+        Object.keys(PAD_DEFAULT).forEach(function (k) { c[k] = PAD_DEFAULT[k]; });
+        sKey.value = c.key; sLift.value = c.lift; sW.value = c.width;
+        box.querySelectorAll('.pa-val')[0].textContent = c.key + ' px';
+        box.querySelectorAll('.pa-val')[1].textContent = c.lift + ' px';
+        box.querySelectorAll('.pa-val')[2].textContent = c.width + ' %';
+        QBStore.saveSettings(); applyLayout(pad);
+      } }),
+      h('button', { class: 'btn tiny', text: 'Done', onclick: function () { box.hidden = true; } })));
+    return box;
   }
 
   function summary(main) {
