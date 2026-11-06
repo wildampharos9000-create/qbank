@@ -1,0 +1,527 @@
+/* Drills: step-by-step numeric practice with an on-screen calculator keypad.
+ *
+ * Data: data/drills.json  { drills: [ { id, title, lesson, subject, reviewer,
+ *   sections: [ { title, items: [ item ] } ] } ] }
+ *   numeric item: { id, type:'numeric', title?, stem, given?, parts: [ { ask, hint, work,
+ *                   answers: [ { label (TeX), value, unit, tol (relative) | int:true, dp } ] } ] }
+ *   recall item:  { id, type:'recall', ask, reveal }
+ * Progress: kv 'drillProgress' = { drillId: { itemId: { ok, tries, at } } }
+ */
+var QBDrill = (function () {
+  'use strict';
+  var h = QBUI.h, toast = QBUI.toast;
+  var _drills = null;           // id -> drill
+  var _prog = null;             // drillProgress
+  var _run = null;              // active run
+
+  // ---------- data ----------
+  function load() {
+    if (_drills) return Promise.resolve(_drills);
+    var pData = fetch('data/drills.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function () { return { drills: [] }; });
+    var pProg = QBDB.get('kv', 'drillProgress').then(function (v) { return v || {}; });
+    return Promise.all([pData, pProg]).then(function (r) {
+      _drills = {};
+      (r[0].drills || []).forEach(function (d) { _drills[d.id] = d; });
+      _prog = r[1];
+      return _drills;
+    });
+  }
+  function list() { return _drills ? Object.keys(_drills).map(function (k) { return _drills[k]; }) : []; }
+  function saveProg() { return QBDB.set('kv', 'drillProgress', _prog); }
+  function progOf(id) { return (_prog[id] = _prog[id] || {}); }
+  function allItems(d) {
+    var out = [];
+    d.sections.forEach(function (s, si) { s.items.forEach(function (it) { out.push({ sec: si, item: it }); }); });
+    return out;
+  }
+  function stats(d, items) {
+    var p = progOf(d.id), done = 0, right = 0;
+    (items || allItems(d)).forEach(function (x) {
+      var r = p[x.item.id];
+      if (r) { done++; if (r.ok) right++; }
+    });
+    return { done: done, right: right, total: (items || allItems(d)).length };
+  }
+
+  // ---------- math ----------
+  // Expressions as typed on the keypad: + − × ÷ ^ ( ) √ ln log π E (×10^n), implicit ×.
+  function evaluate(src) {
+    var s = String(src || '').replace(/\s+/g, '');
+    if (!s) return NaN;
+    var toks = [], i = 0, m;
+    while (i < s.length) {
+      var rest = s.slice(i);
+      if ((m = /^(\d+\.?\d*|\.\d+)(E[−\-+]?\d+)?/.exec(rest))) {
+        toks.push({ t: 'n', v: parseFloat(m[0].replace('−', '-')) }); i += m[0].length; continue;
+      }
+      if ((m = /^(ln|log|√)/.exec(rest))) { toks.push({ t: 'f', v: m[0] }); i += m[0].length; continue; }
+      var c = s[i];
+      if (c === 'π') { toks.push({ t: 'n', v: Math.PI }); i++; continue; }
+      if ('+−-×*÷/^()'.indexOf(c) >= 0) {
+        toks.push({ t: 'o', v: c === '−' ? '-' : c === '×' ? '*' : c === '÷' ? '/' : c }); i++; continue;
+      }
+      return NaN;
+    }
+    var p = 0;
+    function peek() { return toks[p]; }
+    function isStart(t) { return t && (t.t === 'n' || t.t === 'f' || (t.t === 'o' && t.v === '(')); }
+    function expr() {
+      var v = term();
+      while (peek() && peek().t === 'o' && (peek().v === '+' || peek().v === '-')) {
+        var o = toks[p++].v, r = term();
+        v = o === '+' ? v + r : v - r;
+      }
+      return v;
+    }
+    function term() {
+      var v = unary();
+      for (;;) {
+        var t = peek();
+        if (t && t.t === 'o' && (t.v === '*' || t.v === '/')) { p++; var r = unary(); v = t.v === '*' ? v * r : v / r; }
+        else if (isStart(t)) v = v * unary();           // implicit multiplication: 2(3), 2π, 3√(2)
+        else return v;
+      }
+    }
+    function unary() {
+      var t = peek();
+      if (t && t.t === 'o' && (t.v === '-' || t.v === '+')) { p++; var v = unary(); return t.v === '-' ? -v : v; }
+      return power();
+    }
+    function power() {
+      var b = primary();
+      var t = peek();
+      if (t && t.t === 'o' && t.v === '^') { p++; return Math.pow(b, unary()); }
+      return b;
+    }
+    function primary() {
+      var t = toks[p++];
+      if (!t) throw 0;
+      if (t.t === 'n') return t.v;
+      if (t.t === 'f') {
+        var arg;
+        if (peek() && peek().v === '(') { p++; arg = expr(); if (peek() && peek().v === ')') p++; }
+        else arg = power();
+        if (t.v === '√') return Math.sqrt(arg);
+        if (t.v === 'ln') return Math.log(arg);
+        return Math.log(arg) / Math.LN10;
+      }
+      if (t.v === '(') { var v = expr(); if (peek() && peek().v === ')') p++; return v; }   // missing ")" at the end is forgiven
+      throw 0;
+    }
+    try {
+      var v = expr();
+      if (p < toks.length) return NaN;
+      return isFinite(v) ? v : NaN;
+    } catch (e) { return NaN; }
+  }
+  function fmtNum(v, dp) {
+    if (!isFinite(v)) return '';
+    if (dp != null) return Number(v).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    var a = Math.abs(v);
+    if (a >= 1000) return Number(v).toLocaleString('en-US', { maximumFractionDigits: 1 });
+    if (a >= 1) return String(+v.toFixed(3));
+    if (a === 0) return '0';
+    return String(+v.toPrecision(4));
+  }
+  // 'ok' | 'unit' (right number, wrong unit) | 'no'
+  function grade(v, a) {
+    if (!isFinite(v)) return 'no';
+    var x = a.value;
+    function near(y) {
+      if (a.int) return Math.abs(y - x) < 1e-9;
+      return Math.abs(y - x) <= (a.tol != null ? a.tol : 0.01) * Math.abs(x) + 1e-9;
+    }
+    if (near(v)) return 'ok';
+    if (a.unit === '%' && near(v * 100)) return 'ok';            // typed 0.1184 for 11.84 %
+    if (near(v * 1000) || near(v / 1000)) return 'unit';         // kW vs MW, kPa vs MPa
+    return 'no';
+  }
+  function tex(src, display) {
+    var span = h('span', { class: 'tex' });
+    if (typeof katex !== 'undefined') {
+      try { katex.render(src, span, { throwOnError: false, displayMode: !!display }); return span; } catch (e) { /* fall through */ }
+    }
+    span.textContent = src;
+    return span;
+  }
+  function md(src) { return QBUI.renderMarkdown(src || ''); }
+
+  // ---------- drill home ----------
+  function renderHome(params, main) {
+    load().then(function () {
+      var d = _drills[params.get('id')];
+      if (!d) { main.appendChild(h('div', { class: 'empty', text: 'This drill is not in the app.' })); return; }
+      QBUI.setTitle(d.title);
+      var st = stats(d);
+      var pending = allItems(d).filter(function (x) { var r = progOf(d.id)[x.item.id]; return !r || !r.ok; });
+      var missed = allItems(d).filter(function (x) { var r = progOf(d.id)[x.item.id]; return r && !r.ok; });
+
+      main.appendChild(h('div', { class: 'hero' },
+        h('div', { class: 'hero-kicker', text: [d.subject, d.lesson].filter(Boolean).join(' · ') }),
+        h('div', { class: 'hero-title', text: d.title + ' drill' }),
+        h('div', { class: 'hero-sub', text: st.total + ' questions · ' + st.done + ' done · ' + st.right + ' right' }),
+        h('div', { class: 'meter' }, h('div', { style: 'width:' + (st.total ? Math.round(100 * st.right / st.total) : 0) + '%' }))));
+
+      main.appendChild(h('button', {
+        class: 'btn block', text: st.done === 0 ? 'Start' : (pending.length ? 'Continue · ' + pending.length + ' to go' : 'Go through it again'),
+        onclick: function () { go(d.id, pending.length ? 'pending' : 'all'); }
+      }));
+      if (missed.length) main.appendChild(h('button', {
+        class: 'btn secondary block', text: 'Practise the ' + missed.length + ' you missed',
+        onclick: function () { go(d.id, 'missed'); }
+      }));
+
+      main.appendChild(h('div', { class: 'section-label', text: 'Sections' }));
+      var g = h('div', { class: 'group' });
+      d.sections.forEach(function (s, si) {
+        var items = allItems(d).filter(function (x) { return x.sec === si; });
+        var ss = stats(d, items);
+        g.appendChild(h('button', { class: 'group-row nav', onclick: function () { go(d.id, 's' + si); } },
+          h('div', { class: 'grow' },
+            h('span', { class: 'title', text: s.title }),
+            h('span', { class: 'sub', text: ss.total + ' · ' + (ss.done ? ss.right + ' right of ' + ss.done + ' done' : 'not started') })),
+          ss.done === ss.total && ss.right === ss.total ? h('span', { class: 'tick', text: '✓' }) : null,
+          h('span', { class: 'chev' })));
+      });
+      main.appendChild(g);
+
+      var note = d.reviewer && QBStore.resolveWikilink(d.reviewer);
+      if (note) {
+        var g2 = h('div', { class: 'group' });
+        g2.appendChild(h('button', { class: 'group-row nav', onclick: function () { location.hash = QBUI.noteHref(note); } },
+          h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Read the reviewer' }), h('span', { class: 'sub', text: note.title })),
+          h('span', { class: 'chev' })));
+        main.appendChild(g2);
+      }
+      if (st.done) main.appendChild(h('button', {
+        class: 'link-btn danger', text: 'Clear my answers for this drill',
+        onclick: function () {
+          if (!confirm('Clear your answers for this drill?')) return;
+          _prog[d.id] = {}; saveProg().then(function () { QBUI.navigate(); });
+        }
+      }));
+    });
+  }
+  function go(id, mode) { location.hash = '#/drill/run?id=' + encodeURIComponent(id) + '&mode=' + mode; }
+
+  // ---------- runner ----------
+  function renderRun(params, main) {
+    load().then(function () {
+      var d = _drills[params.get('id')];
+      if (!d) { main.appendChild(h('div', { class: 'empty', text: 'This drill is not in the app.' })); return; }
+      var mode = params.get('mode') || 'all';
+      var key = d.id + '|' + mode;
+      if (!_run || _run.key !== key) {
+        var items = allItems(d), p = progOf(d.id);
+        if (mode === 'pending') items = items.filter(function (x) { var r = p[x.item.id]; return !r || !r.ok; });
+        else if (mode === 'missed') items = items.filter(function (x) { var r = p[x.item.id]; return r && !r.ok; });
+        else if (/^s\d+$/.test(mode)) items = items.filter(function (x) { return x.sec === +mode.slice(1); });
+        if (!items.length) items = allItems(d);
+        _run = { key: key, drill: d, items: items, idx: 0, firstTry: 0, missed: [] };
+      }
+      QBUI.setTitle(d.title);
+      showItem(main);
+    });
+  }
+
+  function showItem(main) {
+    var r = _run;
+    main.innerHTML = '';
+    if (r.idx >= r.items.length) return summary(main);
+    var ref = r.items[r.idx], it = ref.item, d = r.drill;
+    window.scrollTo(0, 0);
+
+    main.appendChild(h('div', { class: 'drill-top' },
+      h('div', { class: 'drill-count', text: d.sections[ref.sec].title + ' · ' + (r.idx + 1) + ' of ' + r.items.length }),
+      h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
+
+    var card = h('div', { class: 'drill-card' });
+    main.appendChild(card);
+    if (it.title) card.appendChild(h('div', { class: 'drill-title', text: it.title }));
+
+    if (it.type === 'recall') return recallItem(main, card, it);
+    numericItem(main, card, it);
+  }
+
+  function record(it, ok, tries) {
+    var p = progOf(_run.drill.id);
+    p[it.id] = { ok: !!ok, tries: tries || 0, at: Date.now() };
+    if (ok) _run.firstTry++; else _run.missed.push(it.id);
+    saveProg();
+  }
+  function next(main) { _run.idx++; showItem(main); }
+
+  function recallItem(main, card, it) {
+    card.classList.add('recall');
+    card.appendChild(h('div', { class: 'drill-ask' }, md(it.ask)));
+    var ans = h('div', { class: 'drill-reveal', hidden: 'hidden' }, md(it.reveal));
+    card.appendChild(ans);
+    var bar = h('div', { class: 'drill-actions' });
+    var show = h('button', { class: 'btn block', text: 'Show answer', onclick: function () {
+      ans.hidden = false; bar.innerHTML = '';
+      bar.appendChild(h('div', { class: 'btnrow' },
+        h('button', { class: 'btn secondary', text: 'Not yet', onclick: function () { record(it, false, 1); next(main); } }),
+        h('button', { class: 'btn', text: 'I knew it', onclick: function () { record(it, true, 0); next(main); } })));
+    } });
+    bar.appendChild(show);
+    main.appendChild(bar);
+  }
+
+  function numericItem(main, card, it) {
+    card.appendChild(h('div', { class: 'drill-stem' }, md(it.stem)));
+    if (it.given) {
+      // one state per line: the given strings separate states with "; " and ". "
+      var givenMd = it.given.replace(/;\s+/g, '\n\n').replace(/\.\s+(?=[A-Z0-9$])/g, '.\n\n');
+      var gv = h('details', { class: 'drill-given', open: 'open' }, h('summary', { text: 'Given values' }), md(givenMd));
+      card.appendChild(gv);
+    }
+    var done = h('div', { class: 'drill-done' });
+    card.appendChild(done);
+    var area = h('div', { class: 'drill-part' });
+    card.appendChild(area);
+
+    var pi = 0, wrongTotal = 0, revealed = false;
+    var fields = [], focus = null, ans = null;
+    var feedback = h('div', { class: 'drill-feedback' });
+    var actions = h('div', { class: 'drill-actions' });
+    main.appendChild(feedback);
+    var pad = keypad(function (k) { press(k); });
+    pad.insertBefore(actions, pad.firstChild);   // Check stays in reach above the keys
+    main.appendChild(pad);
+    var spacer = h('div', { class: 'pad-spacer' });
+    main.appendChild(spacer);
+
+    function setFocus(f, quiet) {
+      fields.forEach(function (x) { x.box.classList.toggle('focus', x === f); });
+      focus = f;
+      pad.classList.toggle('open', !!f);
+      sizeSpacer();
+      if (f && !quiet && f.row.scrollIntoView) setTimeout(function () { f.row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 30);
+    }
+    function sizeSpacer() { spacer.style.height = ((pad.offsetHeight || 0) + 24) + 'px'; }
+    function paintField(f) {
+      f.disp.textContent = f.expr || '';
+      f.box.classList.toggle('empty', !f.expr);
+      var v = evaluate(f.expr);
+      var showPrev = f.expr && /[+−\-×÷^√lnogπ()E]/.test(f.expr.replace(/^−/, ''));
+      f.prev.textContent = showPrev ? (isFinite(v) ? '= ' + fmtNum(v) : '…') : '';
+    }
+    function makeField(a, scratch) {
+      var disp = h('span', { class: 'f-expr' });
+      var prev = h('span', { class: 'f-prev' });
+      var box = h('div', { class: 'f-box empty', role: 'textbox', tabindex: '0' }, disp, h('span', { class: 'caret' }));
+      var row = h('div', { class: 'f-row' + (scratch ? ' scratch' : '') },
+        h('div', { class: 'f-label' }, scratch ? h('span', { text: 'Scratch' }) : tex(a.label)),
+        h('div', { class: 'f-main' }, box, prev),
+        h('div', { class: 'f-unit', text: scratch ? '' : (a.unit || '') }));
+      var f = { a: a, box: box, disp: disp, prev: prev, row: row, expr: '', scratch: !!scratch, state: null };
+      box.addEventListener('click', function () { if (!f.locked) setFocus(f); });
+      return f;
+    }
+    function showPart() {
+      var part = it.parts[pi];
+      area.innerHTML = ''; feedback.innerHTML = ''; feedback.className = 'drill-feedback';
+      fields = [];
+      if (it.parts.length > 1) area.appendChild(h('div', { class: 'part-n', text: 'Step ' + (pi + 1) + ' of ' + it.parts.length }));
+      area.appendChild(h('div', { class: 'drill-ask' }, md(part.ask)));
+      var fl = h('div', { class: 'f-list' });
+      part.answers.forEach(function (a) { var f = makeField(a); fields.push(f); fl.appendChild(f.row); });
+      area.appendChild(fl);
+      part._tries = 0;
+      // short questions open the keypad straight away; long ones let you read first
+      var long = (it.given || '').length + (it.stem || '').length > 260;
+      if (long && pi === 0) setFocus(null); else setFocus(fields[0], pi === 0);
+      fields.forEach(paintField);
+      actionsFor('answer');
+    }
+    function addScratch() {
+      var fl = area.querySelector('.f-list');
+      if (!fl || fields.some(function (f) { return f.scratch; })) return;
+      var f = makeField({}, true);
+      fields.unshift(f); fl.insertBefore(f.row, fl.firstChild);
+      setFocus(f); paintField(f);
+    }
+    function actionsFor(state) {
+      actions.innerHTML = '';
+      var part = it.parts[pi];
+      if (state === 'answer') {
+        var row = h('div', { class: 'btnrow' });
+        row.appendChild(h('button', { class: 'btn secondary', text: 'Formula', onclick: function () { showHint(); } }));
+        if (part._tries >= 2) row.appendChild(h('button', { class: 'btn secondary', text: 'Show answer', onclick: function () { reveal(); } }));
+        row.appendChild(h('button', { class: 'btn', text: 'Check', onclick: function () { check(); } }));
+        actions.appendChild(row);
+      } else {
+        var last = pi >= it.parts.length - 1;
+        actions.appendChild(h('button', { class: 'btn block', text: last ? (_run.idx + 1 >= _run.items.length ? 'Finish' : 'Next question') : 'Next step',
+          onclick: function () {
+            if (!last) { lockDone(); pi++; showPart(); return; }
+            record(it, !revealed && wrongTotal < 2, wrongTotal);
+            next(main);
+          } }));
+      }
+    }
+    function showHint() {
+      var part = it.parts[pi];
+      if (!part.hint) { toast('No formula hint for this one.'); return; }
+      var old = area.querySelector('.drill-hint'); if (old) { old.remove(); return; }
+      area.insertBefore(h('div', { class: 'drill-hint' }, md(part.hint)), area.querySelector('.f-list'));
+    }
+    function workBlock(part, open) {
+      if (!part.work) return null;
+      var det = h('details', { class: 'drill-work' }, h('summary', { text: 'Working' }), md(part.work));
+      if (open) det.open = true;
+      return det;
+    }
+    function check() {
+      var part = it.parts[pi];
+      var graded = fields.filter(function (f) { return !f.scratch; });
+      if (graded.some(function (f) { return !f.expr; })) { toast('Fill in every box first.'); return; }
+      var results = graded.map(function (f) {
+        var v = evaluate(f.expr);
+        if (isFinite(v)) ans = v;
+        f.state = grade(v, f.a);
+        f.box.classList.remove('ok', 'no');
+        f.box.classList.add(f.state === 'ok' ? 'ok' : 'no');
+        return f.state;
+      });
+      if (results.every(function (x) { return x === 'ok'; })) {
+        graded.forEach(function (f) { f.locked = true; });
+        setFocus(null);
+        feedback.className = 'drill-feedback good';
+        feedback.innerHTML = '';
+        feedback.appendChild(h('div', { class: 'fb-title', text: 'Correct' }));
+        var wb = workBlock(part, false); if (wb) feedback.appendChild(wb);
+        pad.classList.add('dim');
+        actionsFor('done');
+      } else {
+        part._tries++; wrongTotal++;
+        feedback.className = 'drill-feedback bad';
+        feedback.innerHTML = '';
+        var unit = results.indexOf('unit') >= 0;
+        feedback.appendChild(h('div', { class: 'fb-title', text: unit ? 'Right number, wrong unit' : (part._tries >= 2 ? 'Still not it' : 'Not quite') }));
+        feedback.appendChild(h('div', { class: 'fb-sub', text: unit
+          ? 'Give the answer in ' + graded[results.indexOf('unit')].a.unit + '.'
+          : (part._tries >= 2 ? 'Check the formula, or show the answer and its working.' : 'Fix the red box and check again.') }));
+        var bad = graded.filter(function (f) { return f.state !== 'ok'; })[0];
+        if (bad) setFocus(bad);
+        actionsFor('answer');
+      }
+    }
+    function reveal() {
+      var part = it.parts[pi];
+      revealed = true;
+      fields.filter(function (f) { return !f.scratch; }).forEach(function (f) {
+        f.expr = fmtNum(f.a.value, f.a.dp).replace(/,/g, '');
+        paintField(f); f.prev.textContent = '';
+        f.box.classList.remove('no'); f.box.classList.add('shown'); f.locked = true;
+      });
+      setFocus(null);
+      feedback.className = 'drill-feedback shown';
+      feedback.innerHTML = '';
+      feedback.appendChild(h('div', { class: 'fb-title', text: 'Here is the working' }));
+      var wb = workBlock(part, true); if (wb) feedback.appendChild(wb);
+      pad.classList.add('dim');
+      actionsFor('done');
+    }
+    function lockDone() {
+      var part = it.parts[pi];
+      var line = h('div', { class: 'done-row' }, h('span', { class: 'tick', text: revealed ? '•' : '✓' }),
+        h('div', { class: 'grow' }, md(part.ask),
+          h('div', { class: 'done-vals' }, part.answers.map(function (a) {
+            return h('span', { class: 'done-val' }, tex(a.label), ' = ' + fmtNum(a.value, a.dp) + (a.unit ? ' ' + a.unit : ''));
+          }))));
+      done.appendChild(line);
+      pad.classList.remove('dim');
+    }
+    function press(k) {
+      if (k === 'scratch') return addScratch();
+      if (k === 'hide') return setFocus(null);
+      if (k === 'check') return actions.querySelector('.btn:last-child') && actions.querySelector('.btn:last-child').click();
+      var f = focus;
+      if (!f || f.locked) return;
+      if (k === 'del') {
+        var m = /(ln\(|log\(|√\(|ANS)$/.exec(f.expr);
+        f.expr = m ? f.expr.slice(0, -m[0].length) : f.expr.slice(0, -1);
+      } else if (k === 'clear') f.expr = '';
+      else if (k === 'ans') { if (ans != null) f.expr += fmtNum(ans).replace(/,/g, ''); }
+      else if (k === 'next') {
+        var i = fields.indexOf(f);
+        var nx = fields.slice(i + 1).concat(fields.slice(0, i)).filter(function (x) { return !x.locked; })[0];
+        if (nx) setFocus(nx);
+        return;
+      } else f.expr += k;
+      if (f.box.classList.contains('no')) f.box.classList.remove('no');
+      paintField(f);
+      if (f.scratch) { var v = evaluate(f.expr); if (isFinite(v)) ans = v; }
+    }
+    // desktop keyboard
+    var onKey = function (e) {
+      if (!document.body.contains(pad)) { document.removeEventListener('keydown', onKey); return; }
+      var map = { '*': '×', '/': '÷', '-': '−', 'Backspace': 'del', 'Enter': 'check', 'Tab': 'next', 'e': 'E', 'E': 'E' };
+      var k = map[e.key] || e.key;
+      if (/^[0-9.+^()×÷−E]$/.test(k) || ['del', 'check', 'next'].indexOf(k) >= 0) { e.preventDefault(); press(k); }
+    };
+    document.addEventListener('keydown', onKey);
+    showPart();
+  }
+
+  function keypad(onKey) {
+    var rows = [
+      [['(', '('], [')', ')'], ['xʸ', '^'], ['√', '√('], ['⌫', 'del', 'fn']],
+      [['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷', 'op'], ['AC', 'clear', 'fn']],
+      [['4', '4'], ['5', '5'], ['6', '6'], ['×', '×', 'op'], ['ln', 'ln(', 'fn']],
+      [['1', '1'], ['2', '2'], ['3', '3'], ['−', '−', 'op'], ['E', 'E', 'fn']],
+      [['0', '0'], ['.', '.'], ['ans', 'ans', 'fn'], ['+', '+', 'op'], ['next', 'next', 'fn']]
+    ];
+    var pad = h('div', { class: 'keypad' });
+    var strip = h('div', { class: 'pad-strip' },
+      h('button', { class: 'pad-chip', text: 'Scratch', onclick: function () { onKey('scratch'); } }),
+      h('button', { class: 'pad-chip', text: 'π', onclick: function () { onKey('π'); } }),
+      h('button', { class: 'pad-chip', text: 'log', onclick: function () { onKey('log('); } }),
+      h('button', { class: 'pad-chip hide-chip', 'aria-label': 'Hide keypad', text: 'Hide', onclick: function () { onKey('hide'); } }));
+    pad.appendChild(strip);
+    rows.forEach(function (r) {
+      var row = h('div', { class: 'pad-row' });
+      r.forEach(function (k) {
+        var label = k[0] === 'next' ? 'next' : k[0] === 'ans' ? 'ans' : k[0];
+        row.appendChild(h('button', {
+          class: 'key' + (k[2] ? ' ' + k[2] : ''), text: label, 'data-k': k[1],
+          onpointerdown: function (e) { e.preventDefault(); },
+          onclick: function () { onKey(k[1]); if (navigator.vibrate) try { navigator.vibrate(6); } catch (x) { /* none */ } }
+        }));
+      });
+      pad.appendChild(row);
+    });
+    return pad;
+  }
+
+  function summary(main) {
+    var r = _run, d = r.drill;
+    QBUI.setTitle(d.title);
+    var n = r.items.length;
+    main.appendChild(h('div', { class: 'hero center' },
+      h('div', { class: 'big-score', text: r.firstTry + ' / ' + n }),
+      h('div', { class: 'hero-sub', text: 'right without showing the answer' })));
+    if (r.missed.length) main.appendChild(h('button', {
+      class: 'btn block', text: 'Practise the ' + r.missed.length + ' missed',
+      onclick: function () { _run = null; go(d.id, 'missed'); }
+    }));
+    main.appendChild(h('button', { class: 'btn secondary block', text: 'Back to the drill', onclick: function () { _run = null; location.hash = '#/drill?id=' + encodeURIComponent(d.id); } }));
+    _run = null;
+  }
+
+  // ---------- library tile ----------
+  // A row for the Library's Reviewer section.
+  function drillRowStats(id) {
+    var d = _drills && _drills[id];
+    if (!d) return null;
+    var st = stats(d);
+    return st;
+  }
+
+  QBUI.route('drill', renderHome);
+  QBUI.route('drill/run', renderRun);
+
+  return { load: load, list: list, evaluate: evaluate, grade: grade, stats: drillRowStats, _fmt: fmtNum };
+})();

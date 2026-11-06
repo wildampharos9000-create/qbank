@@ -1,0 +1,338 @@
+/* UI helpers: element builder, hash router, toast, markdown/wikilinks, runtime progress cache. */
+var QBUI = (function () {
+  'use strict';
+
+  // ---------- element builder ----------
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) return;
+      if (k === 'class') el.className = attrs[k];
+      else if (k === 'text') el.textContent = attrs[k];
+      else if (k === 'html') el.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+      else if (k === 'style') el.style.cssText = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) el.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+      else el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return el;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // ---------- toast ----------
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  // ---------- markdown + wikilinks ----------
+  // Normalize TeX for KaTeX. The middle-dot U+00B7 used in unit strings breaks
+  // inside \text{} (KaTeX has no such text-mode glyph) and, with throwOnError:false,
+  // renders as a red literal instead of throwing - so it must be converted, not just
+  // detected. Split "\text{kJ/kmol·K}" into "\text{kJ/kmol}\cdot\text{K}".
+  function normTex(tex) {
+    tex = tex.replace(/\\text\{([^}]*·[^}]*)\}/g, function (m, inner) {
+      return inner.split('·').map(function (x) { return '\\text{' + x + '}'; }).join('\\cdot ');
+    });
+    tex = tex.replace(/·/g, '\\cdot ');       // stray middle-dots outside \text
+    tex = tex.replace(/₱/g, '\\text{PHP }');  // peso sign has no KaTeX glyph
+    return tex;
+  }
+  // Pull $...$ / $$...$$ math out before marked mangles the TeX, render with KaTeX after.
+  function extractMath(body, store) {
+    body = body.replace(/\$\$([\s\S]+?)\$\$/g, function (m, tex) {
+      // display blocks written inside callouts wrap onto "> " continuation lines;
+      // strip the blockquote markers or KaTeX renders a spurious > mid-equation
+      store.push({ tex: normTex(tex.replace(/\n\s*>\s?/g, '\n')), display: true });
+      return '\u0001M' + (store.length - 1) + '\u0001';
+    });
+    body = body.replace(/\$([^$\n]+?)\$/g, function (m, tex) {
+      store.push({ tex: normTex(tex), display: false });
+      return '\u0001M' + (store.length - 1) + '\u0001';
+    });
+    return body;
+  }
+  function renderMathIn(div, store) {
+    if (!store.length) return;
+    div.innerHTML = div.innerHTML.replace(/\u0001M(\d+)\u0001/g, function (m, i) {
+      return '<span class="math-slot" data-mi="' + i + '"></span>';
+    });
+    var slots = div.querySelectorAll('.math-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var it = store[+slots[i].getAttribute('data-mi')];
+      if (!it) continue;
+      if (typeof katex !== 'undefined') {
+        try { katex.render(it.tex, slots[i], { displayMode: it.display, throwOnError: false }); }
+        catch (e) { slots[i].textContent = it.tex; }
+      } else slots[i].textContent = it.tex;
+      if (it.display) slots[i].className = 'math-slot math-display';
+    }
+  }
+  // Obsidian-style callouts: > [!type] Title  ->  styled callout box
+  var CALLOUTS = { summary: 'Summary', abstract: 'Overview', info: 'Info', tip: 'Tip', question: 'Theory check', warning: 'Warning', important: 'Important', note: 'Note', quote: 'Quote', example: 'Example', success: 'Answer' };
+  // "> [!type] Title" opens a callout; "[!type]-" / "[!type]+" make it foldable
+  // (folded shut / open), rendered as <details> so self-check answers stay hidden
+  // until tapped. As in Obsidian, the title is the rest of the first line.
+  function transformCallouts(div) {
+    var bqs = div.querySelectorAll('blockquote');
+    for (var i = 0; i < bqs.length; i++) {
+      var bq = bqs[i];
+      var p = bq.firstElementChild;
+      if (!p || p.tagName !== 'P') continue;
+      var m = p.innerHTML.match(/^\[!(\w+)\]([-+]?)[ \t]*/);
+      if (!m) continue;
+      var type = m[1].toLowerCase(), fold = m[2];
+      var rest = p.innerHTML.slice(m[0].length);
+      var br = rest.search(/\n|<br\s*\/?>/);
+      var title = br === -1 ? rest : rest.slice(0, br);
+      rest = br === -1 ? '' : rest.slice(br).replace(/^(\n|<br\s*\/?>)/, '');
+      p.innerHTML = rest;
+      if (!p.textContent.trim() && !p.querySelector('img, .math-slot, a')) p.remove();
+      var head = document.createElement(fold ? 'summary' : 'div');
+      head.className = 'callout-head';
+      if (title.replace(/<[^>]*>/g, '').trim() || /math-slot/.test(title)) head.innerHTML = title.trim();
+      else head.textContent = CALLOUTS[type] || type;
+      var box = bq;
+      if (fold) {
+        box = document.createElement('details');
+        if (fold === '+') box.open = true;
+        while (bq.firstChild) box.appendChild(bq.firstChild);
+        bq.parentNode.replaceChild(box, bq);
+      }
+      box.classList.add('callout', 'callout-' + type);
+      if (fold) box.classList.add('callout-fold');
+      box.insertBefore(head, box.firstChild);
+    }
+  }
+
+  // Heading ids: "sec-" + slug, made unique within a page (a pack repeats
+  // subsection names such as "Worked examples" under several sections).
+  function slugify(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function uniqueSlugs(texts) {
+    var seen = {};
+    return texts.map(function (t) {
+      var s = slugify(t) || 'section';
+      if (seen[s]) { seen[s]++; s = s + '-' + seen[s]; } else seen[s] = 1;
+      return s;
+    });
+  }
+  // Where a note opens: subject-area articles and reading packs use the
+  // immersive reader; anything else uses the plain primer screen.
+  function noteHref(note, heading) {
+    if (/^_(articles|packs|reviewer)\//.test(note.path)) {
+      return '#/article?path=' + encodeURIComponent(note.path) + (heading ? '&sec=' + encodeURIComponent(slugify(heading)) : '');
+    }
+    return '#/primer?path=' + encodeURIComponent(note.path);
+  }
+
+  // Footnotes ("text[^id]" with "[^id]: note" lines, as in the reading packs).
+  // marked has no footnote support, so references become numbered superscripts
+  // and the definitions are gathered into a Notes list at the end of the page.
+  function extractFootnotes(body) {
+    var defs = {}, order = [], num = {};
+    body = body.replace(/^\[\^([^\]\s]+)\]:[ \t]*(.*(?:\n(?!\n|\[\^)[^\n]*)*)/gm, function (m, id, text) {
+      defs[id] = text.replace(/\n/g, ' ');
+      return '';
+    });
+    if (!Object.keys(defs).length) return body;
+    body = body.replace(/\[\^([^\]\s]+)\](?!:)/g, function (m, id) {
+      if (!defs[id]) return m;
+      if (!num[id]) { order.push(id); num[id] = order.length; }
+      return '<sup class="fnref"><a class="fn" data-fn="' + esc(id) + '">' + num[id] + '</a></sup>';
+    });
+    if (!order.length) return body;
+    var notes = '\n\n<div class="footnotes-title">Notes</div>\n\n';
+    order.forEach(function (id) {
+      notes += num[id] + '. <span class="fn-anchor" id="fn-' + esc(id) + '"></span>' + defs[id] + '\n';
+    });
+    return body.replace(/\s+$/, '') + notes;
+  }
+  function renderMarkdown(body) {
+    var mathStore = [];
+    body = body.replace(/^---\n[\s\S]*?\n---\n/, '');   // YAML frontmatter, if any
+    body = body.replace(/\\\$/g, '\u0002');              // escaped dollar signs are currency, not math
+    body = extractFootnotes(body);
+    body = extractMath(body, mathStore);
+    mathStore.forEach(function (it) { it.tex = it.tex.replace(/\u0002/g, '\\$'); });
+    body = body.replace(/\u0002/g, '&#36;');
+    // ![[image.png]] -> <img>, [[Target|Label]] -> anchor placeholders (before marked)
+    var pre = body.replace(/(!?)\[\[([^\]]+)\]\]/g, function (m, bang, inner) {
+      var parts = inner.split('|');
+      var target = parts[0].trim();
+      var label = (parts[1] || parts[0].split('#')[0]).trim();
+      if (bang) {
+        var att = QBStore.resolveAttachment && QBStore.resolveAttachment(target);
+        // markdown image syntax, not raw <img>: a raw tag at the start of a line opens
+        // an HTML block in marked and the caption line under it would stay unparsed
+        if (att) return '![' + (/^\d+(x\d+)?$/.test(label) ? target.replace(/\.[^.]+$/, '') : label).replace(/[\[\]]/g, '') + '](' + encodeURI(att).replace(/\(/g, '%28').replace(/\)/g, '%29') + ')';
+      }
+      var note = QBStore.resolveWikilink(target);
+      var cls = note ? 'wikilink' : 'wikilink missing';
+      return '<a class="' + cls + '" data-target="' + esc(target) + '">' + esc(label) + '</a>';
+    });
+    var html = (typeof marked !== 'undefined')
+      ? (marked.parse ? marked.parse(pre) : marked(pre))
+      : '<pre>' + esc(pre) + '</pre>';
+    var div = h('div', { class: 'md', html: html });
+    renderMathIn(div, mathStore);
+    transformCallouts(div);
+    var imgs = div.querySelectorAll('img');
+    for (var ii = 0; ii < imgs.length; ii++) imgs[ii].setAttribute('loading', 'lazy');
+    div.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      if (a.classList.contains('fn')) {
+        e.preventDefault();
+        var fnEl = div.querySelector('#fn-' + (window.CSS && CSS.escape ? CSS.escape(a.getAttribute('data-fn')) : a.getAttribute('data-fn')));
+        if (fnEl && fnEl.scrollIntoView) fnEl.scrollIntoView({ block: 'center' });
+      } else if (a.classList.contains('wikilink')) {
+        e.preventDefault();
+        var tgt = a.getAttribute('data-target') || '';
+        var note = QBStore.resolveWikilink(tgt);
+        var hd = tgt.indexOf('#') !== -1 ? tgt.slice(tgt.indexOf('#') + 1) : '';
+        if (note) location.hash = noteHref(note, hd);
+        else toast('Not in the app yet: ' + tgt.split('#')[0]);
+      } else if (a.getAttribute('href') && a.getAttribute('href')[0] !== '#') {
+        // external link: let WebView decide (opens browser via shell)
+      }
+    });
+    return div;
+  }
+
+  // ---------- runtime progress cache ----------
+  var RT = { srs: new Map(), bookmarks: new Map(), usernotes: new Map(), attempts: new Map() };
+  function loadRuntime() {
+    return Promise.all([
+      QBDB.getAll('srs'), QBDB.getAll('bookmarks'), QBDB.getAll('usernotes'), QBDB.getAll('log')
+    ]).then(function (r) {
+      RT.srs = r[0]; RT.bookmarks = r[1]; RT.usernotes = r[2];
+      RT.attempts = new Map();
+      r[3].forEach(function (v) {
+        var a = RT.attempts.get(v.qid) || { n: 0, correct: 0, lastCorrect: null };
+        a.n++; if (v.correct) a.correct++;
+        a.lastCorrect = v.correct;
+        RT.attempts.set(v.qid, a);
+      });
+    });
+  }
+  function setSrs(id, state) { RT.srs.set(id, state); return QBDB.set('srs', id, state); }
+  function toggleBookmark(id) {
+    if (RT.bookmarks.has(id)) { RT.bookmarks.delete(id); return QBDB.del('bookmarks', id).then(function () { return false; }); }
+    RT.bookmarks.set(id, 1); return QBDB.set('bookmarks', id, 1).then(function () { return true; });
+  }
+  function setUserNote(id, text) {
+    if (text) { RT.usernotes.set(id, text); return QBDB.set('usernotes', id, text); }
+    RT.usernotes.delete(id); return QBDB.del('usernotes', id);
+  }
+  function logAttempt(qid, correct, mode) {
+    var a = RT.attempts.get(qid) || { n: 0, correct: 0, lastCorrect: null };
+    a.n++; if (correct) a.correct++;
+    a.lastCorrect = correct;
+    RT.attempts.set(qid, a);
+    return QBDB.add('log', { qid: qid, correct: !!correct, ts: Date.now(), mode: mode || 'browse' });
+  }
+
+  // ---------- router ----------
+  var routes = {};
+  function route(name, fn) { routes[name] = fn; }
+  function parseHash() {
+    var hRaw = location.hash || '#/home';
+    var qi = hRaw.indexOf('?');
+    var path = (qi === -1 ? hRaw : hRaw.slice(0, qi)).replace(/^#\//, '');
+    var params = new URLSearchParams(qi === -1 ? '' : hRaw.slice(qi + 1));
+    return { path: path || 'home', params: params };
+  }
+  function navigate() {
+    var r = parseHash();
+    var fn = routes[r.path] || routes.home;
+    var main = document.getElementById('screen');
+    main.innerHTML = '';
+    // nav highlight + back button
+    var seg = r.path.split('/')[0];
+    document.querySelectorAll('#bottomNav button').forEach(function (b) {
+      b.classList.toggle('active', (b.getAttribute('data-nav') || '').indexOf('#/' + seg) === 0);
+    });
+    var topLevel = ['home', 'browse', 'cards', 'primers', 'search'].indexOf(r.path) !== -1;
+    document.getElementById('backBtn').style.display = topLevel ? 'none' : '';
+    // side drawer is only relevant on primer reader screens
+    var menuBtn = document.getElementById('menuBtn');
+    if (menuBtn) menuBtn.style.display = r.path === 'primer' ? '' : 'none';
+    // article pages are immersive: swap the app nav for the article bar
+    var artBar = document.getElementById('articleBar');
+    var botNav = document.getElementById('bottomNav');
+    var isArticle = r.path === 'article';
+    if (artBar) artBar.hidden = !isArticle;
+    if (botNav) botNav.style.display = isArticle ? 'none' : '';
+    closeDrawerIfOpen();
+    document.body.setAttribute('data-route', r.path);
+    document.body.classList.toggle('top-level', topLevel);
+    setAction(null);
+    window.scrollTo(0, 0);
+    fn(r.params, main);
+  }
+
+  // ---------- icons (SF-Symbols-like line icons, 24px grid) ----------
+  var ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    browse: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    cards: '<rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>',
+    library: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 21h13"/><path d="M9 7h6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+    redo: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+    more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+    back: '<path d="m15 18-6-6 6-6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+  };
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+  // optional button at the right of the title bar (set per screen, cleared on navigate)
+  function setAction(name, fn) {
+    var b = document.getElementById('actionBtn');
+    if (!b) return;
+    if (!name) { b.hidden = true; b.onclick = null; b.innerHTML = ''; return; }
+    b.innerHTML = icon(name); b.setAttribute('aria-label', name); b.onclick = fn; b.hidden = false;
+  }
+  function applyTheme(t) {
+    var dark = t === 'dark' || ((!t || t === 'auto') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#000000' : '#f2f2f7');
+  }
+
+  // Close the primer drawer (no-op when it's already shut). Lives here so navigate() can call it.
+  function closeDrawerIfOpen() {
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('drawerScrim');
+    if (drawer && drawer.classList.contains('open')) drawer.classList.remove('open');
+    if (scrim) scrim.hidden = true;
+  }
+  function setTitle(t) { document.getElementById('screenTitle').textContent = t; }
+
+  return {
+    h: h, esc: esc, toast: toast, renderMarkdown: renderMarkdown,
+    slugify: slugify, uniqueSlugs: uniqueSlugs, noteHref: noteHref,
+    route: route, navigate: navigate, setTitle: setTitle, parseHash: parseHash,
+    icon: icon, setAction: setAction, applyTheme: applyTheme,
+    RT: RT, loadRuntime: loadRuntime,
+    setSrs: setSrs, toggleBookmark: toggleBookmark, setUserNote: setUserNote, logAttempt: logAttempt
+  };
+})();

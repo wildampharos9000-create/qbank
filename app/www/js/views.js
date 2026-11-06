@@ -1,0 +1,2046 @@
+/* All app screens. */
+var QBViews = (function () {
+  'use strict';
+  var h = QBUI.h, esc = QBUI.esc, toast = QBUI.toast, RT = QBUI.RT;
+  var St = QBStore.state;
+
+  var _currentList = null;   // [qid,...] context for prev/next in question view
+  var _session = null;       // active flashcard session
+  var _pendingScope = null;  // scope handed from browse -> cards config
+
+  // Accordion expand/collapse state, remembered for the app session.
+  var _exp = { outline: new Set(), source: new Set(), primers: new Set() };
+  var _searchQuery = '';      // last search text, restored across screen switches
+  var _searchHistory = null;  // [terms,...], lazy-loaded from kv
+
+  // ================= helpers =================
+  function editedChip(q) {
+    return q.edited ? h('span', { class: 'chip edited-chip', text: '\u270e edited' }) : null;
+  }
+
+  function statusChip(q) {
+    // Three states. The label says what is known about the ANSWER, not about the copy.
+    var lbl = {
+      confirmed: 'fact verified',        // recomputed, cited, or two sources agree
+      unchecked: 'source only',          // faithfully copied, fact not verified
+      unknown:   'no verified answer'    // nothing recorded, or contested
+    }[q.status] || q.status;
+    return h('span', { class: 'chip ' + q.status, text: lbl });
+  }
+  function kindChip(q) {
+    // format (multiple choice / open) and type (theory / problem solving) are separate things
+    var t = q.kind === 'mcq' ? 'MCQ' : 'open';
+    if (q.type) t += ' \u00b7 ' + String(q.type).toLowerCase();
+    return h('span', { class: 'chip info', text: t });
+  }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+
+  // ---- answer feedback (shared by browse question view + flashcard session) ----
+  function googleUrl(q) {
+    var terms = ((q.q || '') + (q.answerText ? ' ' + q.answerText : '')).trim();
+    return 'https://www.google.com/search?q=' + encodeURIComponent(terms);
+  }
+  function whyButton(q) {
+    var inApp = !!window.QBAndroid; // on device the shell sends http links to the browser
+    return h('a', {
+      class: 'link-btn why-btn',
+      href: googleUrl(q),
+      target: inApp ? null : '_blank',
+      rel: 'noopener noreferrer',
+      text: 'Look up why this is the answer'
+    });
+  }
+  // The Flag column carries verification/audit breadcrumbs, not an explanation.
+  // Keep it reachable but demoted so it stops reading as "the reason".
+  function flagNote(q) {
+    if (!q.flag) return null;
+    return h('details', { class: 'flagnote' },
+      h('summary', { text: 'Verification note' }),
+      h('div', { class: 'flagnote-body', text: q.flag }));
+  }
+
+  // The answer line has to name the letter the reader is actually looking at. When options
+  // are shuffled that is not the letter the source printed, so both are given: the display
+  // letter first, because that is what is on screen, and the source letter in brackets,
+  // because that is what the workbook and the worked solutions refer to.
+  function answerLine(q, noKeyText) {
+    if (!q.answer) return q.answerText ? 'Answer: ' + q.answerText : (noKeyText || 'No answer key recorded.');
+    var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+    var label = keys.map(function (L) {
+      var shown = QBStore.displayLetter(q, L);
+      return (shown && shown !== L) ? (shown + ' (printed as ' + L + ')') : L;
+    }).join(' or ');
+    return (keys.length > 1 ? 'Accepted answers: ' : 'Answer: ') + label + (q.answerText ? ' — ' + q.answerText : '');
+  }
+
+  // A card whose printed key is wrong keeps that key, because the source is what it is.
+  // The reader gets the warning and the correction on their own lines instead, so the two
+  // are impossible to miss and impossible to confuse with the source's answer.
+  function correctionBlock(q) {
+    if (!q.correction) return null;
+    var head = (q.flag || '').split(' - ')[0] || 'Check this card';
+    return h('div', { class: 'correction' },
+      h('div', { class: 'correction-head', text: '\u26A0 ' + head }),
+      h('div', { class: 'correction-body' },
+        h('strong', { text: 'Correct answer: ' }), q.correction));
+  }
+
+  function questionRow(q, listIds) {
+    var a = RT.attempts.get(q.id);
+    var markState = a ? (a.lastCorrect ? ' ✓' : ' ✗') : '';
+    return h('button', {
+      class: 'row-item',
+      onclick: function () { _currentList = listIds; location.hash = '#/q?id=' + encodeURIComponent(q.id); }
+    },
+      h('div', { class: 'grow' },
+        h('span', { class: 'title', text: (q.no ? q.no + '. ' : '') + q.q }),
+        h('span', { class: 'sub' }, statusChip(q), kindChip(q),
+          RT.bookmarks.has(q.id) ? h('span', { class: 'chip', text: '★' }) : null,
+          h('span', { text: ' ' + q.sheet + markState }))),
+      h('span', { class: 'chev', text: '›' }));
+  }
+
+  function renderQuestionList(main, qs, title, emptyMsg) {
+    QBUI.setTitle(title);
+    if (!qs.length) { main.appendChild(h('div', { class: 'empty', text: emptyMsg || 'No questions here.' })); return; }
+    var ids = qs.map(function (q) { return q.id; });
+    var listEl = h('div', { class: 'row-list' });
+    main.appendChild(h('p', { class: 'muted', text: qs.length + ' questions' }));
+    main.appendChild(listEl);
+    var shown = 0;
+    function more() {
+      var next = qs.slice(shown, shown + 100);
+      next.forEach(function (q) { listEl.appendChild(questionRow(q, ids)); });
+      shown += next.length;
+      moreBtn.style.display = shown < qs.length ? '' : 'none';
+    }
+    var moreBtn = h('button', { class: 'btn secondary block', text: 'Load more', onclick: more });
+    main.appendChild(moreBtn);
+    more();
+  }
+
+  function studyButton(main, qids, label) {
+    main.appendChild(h('button', {
+      class: 'btn block', text: label || 'Study these as flashcards',
+      onclick: function () { _pendingScope = { qids: qids.slice() }; location.hash = '#/cards'; }
+    }));
+  }
+
+  // ================= accordion helpers =================
+  // A collapsible folder row: tapping the header toggles a Set key and shows/hides children.
+  // `headerContent` is built by the caller (title + count + sub). `key` uniquely identifies the node.
+  function accordion(set, key, headerContent, buildChildren) {
+    var children = h('div', { class: 'acc-children' });
+    var chev = h('span', { class: 'chev', text: '›' });
+    var header = h('button', {
+      class: 'row-item acc-head',
+      onclick: function () {
+        var open = set.has(key);
+        if (open) { set.delete(key); }
+        else {
+          set.add(key);
+          if (!children.dataset.built) { children.appendChild(buildChildren()); children.dataset.built = '1'; }
+        }
+        children.style.display = set.has(key) ? '' : 'none';
+        header.classList.toggle('open', set.has(key));
+      }
+    }, headerContent, chev);
+    var wrap = h('div', { class: 'acc' }, header, children);
+    if (set.has(key)) {
+      children.appendChild(buildChildren());
+      children.dataset.built = '1';
+      header.classList.add('open');
+    } else {
+      children.style.display = 'none';
+    }
+    return wrap;
+  }
+
+  // Open an accordion node programmatically — used for deep-links like arriving at a Browse
+  // group from a Home card. Pre-add the key to the Set BEFORE the accordion is built; the
+  // accordion() helper pre-opens any node whose key is already present.
+
+  // ================= primer drawer =================
+  // Build the nested folder tree of primer notes. `onPick(path, title)` fires for each note tap.
+  // Used by both the Primers list screen and the reader's left drawer so they stay consistent.
+  function renderPrimerTree(container, dir, onPick, currentPath) {
+    container.innerHTML = '';
+    var folders = {}, notes = [];
+    St.primers.forEach(function (n) {
+      if (dir && n.path.indexOf(dir + '/') !== 0) return;
+      var rest = dir ? n.path.slice(dir.length + 1) : n.path;
+      var slash = rest.indexOf('/');
+      if (slash === -1) notes.push(n);
+      else { var f = rest.slice(0, slash); folders[f] = (folders[f] || 0) + 1; }
+    });
+    var natural = function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); };
+    var list = h('div', { class: 'row-list' });
+    Object.keys(folders).sort(natural).forEach(function (f) {
+      var key = dir ? dir + '/' + f : f;
+      var headerContent = h('div', { class: 'grow' }, h('span', { class: 'title', text: '📁 ' + f }),
+        h('span', { class: 'sub', text: folders[f] + ' notes' }));
+      var buildChildren = function () {
+        var inner = h('div', {});
+        renderPrimerTree(inner, key, onPick, currentPath);
+        return inner.firstChild || inner;
+      };
+      list.appendChild(accordion(_exp.primers, key, headerContent, buildChildren));
+    });
+    notes.sort(function (a, b) { return natural(a.title, b.title); }).forEach(function (n) {
+      var isCurrent = currentPath && n.path === currentPath;
+      list.appendChild(h('button', {
+        class: 'row-item' + (isCurrent ? ' primer-current' : ''),
+        onclick: function () { onPick(n.path, n.title); }
+      }, h('div', { class: 'grow' }, h('span', { class: 'title', text: (isCurrent ? '● ' : '') + n.title }))));
+    });
+    container.appendChild(list);
+  }
+
+  function openPrimerDrawer() {
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('drawerScrim');
+    if (!drawer) return;
+    renderPrimerTree(drawer, '', function (path, title) {
+      location.hash = '#/primer?path=' + encodeURIComponent(path);
+      closePrimerDrawer();
+    }, _currentPrimerPath);
+    drawer.insertBefore(h('div', { class: 'drawer-title', text: 'Primer contents' }), drawer.firstChild);
+    drawer.classList.add('open');
+    scrim.hidden = false;
+  }
+  function closePrimerDrawer() {
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('drawerScrim');
+    if (drawer) drawer.classList.remove('open');
+    if (scrim) scrim.hidden = true;
+  }
+  var _currentPrimerPath = null;
+
+  // ================= article pages (subject-area articles) =================
+  function slugify(t) { return QBUI.slugify(t); }
+  // Reading packs (the primer format): notes bundled under _packs/<subject>/,
+  // listed under the subject area named in their frontmatter, in note-number order.
+  function numKey(n) { return (n || '').split('.').map(function (x) { return ('0000' + x).slice(-4); }).join('.'); }
+  function packsFor(areaName) {
+    return St.primers.filter(function (n) { return n.kind === 'pack' && n.subject === areaName; })
+      .sort(function (a, b) { var x = numKey(a.num), y = numKey(b.num); return x < y ? -1 : x > y ? 1 : a.title < b.title ? -1 : 1; });
+  }
+  function packForTopic(topicName) {
+    var t = (topicName || '').toLowerCase();
+    for (var i = 0; i < St.primers.length; i++) {
+      var n = St.primers[i];
+      if (n.kind === 'pack' && (n.topic || '').toLowerCase() === t) return n;
+    }
+    return null;
+  }
+  function articleFor(areaName) {
+    return St.primerByPath['_articles/' + areaName + '.md'] ||
+      St.primerByPath['_articles/' + areaName.replace(/[\/:*?"<>|]/g, '-') + '.md'] || null;
+  }
+  var _headCache = {};
+  function articleHeadings(note) {
+    if (_headCache[note.path]) return _headCache[note.path];
+    var body = note.body.replace(/```[\s\S]*?```/g, '').replace(/^>.*$/gm, '');
+    var out = [], re = /^(#{2,4})\s+(.+?)\s*$/gm, m;
+    while ((m = re.exec(body))) out.push({ lvl: m[1].length, text: m[2].replace(/\$([^$]+)\$/g, '$1') });
+    var ids = QBUI.uniqueSlugs(out.map(function (x) { return x.text; }));
+    out.forEach(function (x, i) { x.id = ids[i]; });
+    return (_headCache[note.path] = out);
+  }
+  // Courses flattened in program order - the ladder (no semester layer).
+  // SUPPLEMENTS are article-only areas beyond the question bank's courses,
+  // spliced in at their curriculum-logical positions.
+  var SUPPLEMENTS = [
+    { name: 'Numerical Methods', after: 'Advanced Mathematics for ME' },
+    { name: 'Mechatronics', after: 'Control Engineering' }
+  ];
+  function courseLadder() {
+    var seen = {}, out = [];
+    St.outlineTree.forEach(function (sem) {
+      sem.courses.forEach(function (c) { if (!seen[c.name]) { seen[c.name] = 1; out.push(c); } });
+    });
+    SUPPLEMENTS.forEach(function (sup) {
+      if (seen[sup.name] || !articleFor(sup.name)) return;
+      var node = { name: sup.name, supplementary: true, topics: [] };
+      var idx = -1;
+      for (var i = 0; i < out.length; i++) if (out[i].name === sup.after) { idx = i; break; }
+      if (idx === -1) out.push(node); else out.splice(idx + 1, 0, node);
+      seen[sup.name] = 1;
+    });
+    return out;
+  }
+  function topFolders() {
+    var f = {};
+    St.primers.forEach(function (n) {
+      var i = n.path.indexOf('/');
+      if (i !== -1) f[n.path.slice(0, i)] = 1;
+    });
+    return Object.keys(f);
+  }
+  // Saved sections (bookmarked headings on article pages), persisted in kv.
+  var _marks = null;
+  function loadMarks() {
+    if (_marks) return Promise.resolve(_marks);
+    return QBDB.get('kv', 'articleMarks').then(function (v) { return (_marks = v || {}); });
+  }
+  function saveMarks() { return QBDB.set('kv', 'articleMarks', _marks || {}); }
+
+  var _article = null;  // { note, heads } for the open article page
+  var _curSec = null;   // id of the section currently in view
+
+  function markBtnSync() {
+    var b = document.getElementById('artMarkBtn');
+    if (!b || !_article) return;
+    var id = _curSec || (_article.heads[0] && _article.heads[0].id);
+    var on = !!(_marks && id && _marks[_article.note.path + '#' + id]);
+    b.innerHTML = '<span class="ic">' + (on ? '★' : '☆') + '</span>' + (on ? 'Saved' : 'Save section');
+  }
+  function onArticleScroll() {
+    if (!_article) return;
+    var hs = document.querySelectorAll('#screen h2[id], #screen h3[id], #screen h4[id]');
+    var cur = null;
+    for (var i = 0; i < hs.length; i++) {
+      var r = hs[i].getBoundingClientRect();
+      if (r.top <= 90) cur = hs[i].id; else break;
+    }
+    _curSec = cur ? cur.replace(/^sec-/, '') : null;
+    markBtnSync();
+  }
+  function toggleSectionMark() {
+    if (!_article) return;
+    var id = _curSec || (_article.heads[0] && _article.heads[0].id);
+    if (!id) return;
+    var head = null;
+    for (var i = 0; i < _article.heads.length; i++) if (_article.heads[i].id === id) head = _article.heads[i];
+    var key = _article.note.path + '#' + id;
+    loadMarks().then(function (marks) {
+      if (marks[key]) { delete marks[key]; toast('Section removed from saved'); }
+      else {
+        marks[key] = { path: _article.note.path, id: id, title: head ? head.text : id, area: _article.note.title, ts: Date.now() };
+        toast('Section saved ★');
+      }
+      saveMarks();
+      markBtnSync();
+    });
+  }
+  function openArticleContents() {
+    if (!_article) return;
+    var drawer = document.getElementById('drawer');
+    var scrim = document.getElementById('drawerScrim');
+    if (!drawer) return;
+    drawer.innerHTML = '';
+    drawer.appendChild(h('div', { class: 'drawer-title', text: 'Contents' }));
+    var list = h('div', { class: 'row-list' });
+    _article.heads.forEach(function (hd) {
+      var starred = _marks && _marks[_article.note.path + '#' + hd.id];
+      var cur = _curSec === hd.id;
+      list.appendChild(h('button', {
+        class: 'row-item toc toc-' + hd.lvl + (cur ? ' primer-current' : ''),
+        onclick: function () {
+          var el = document.getElementById('sec-' + hd.id);
+          if (el && el.scrollIntoView) el.scrollIntoView();
+          closePrimerDrawer();
+        }
+      }, h('div', { class: 'grow' }, h('span', { class: 'title', text: hd.text })),
+        starred ? h('span', { class: 'count', text: '★' }) : null));
+    });
+    drawer.appendChild(list);
+    drawer.classList.add('open');
+    scrim.hidden = false;
+  }
+
+  // ================= HOME =================
+  QBUI.route('home', function (params, main) {
+    QBUI.setTitle('Today');
+    QBUI.setAction('settings', function () { location.hash = '#/settings'; });
+    var now = Date.now();
+    var due = 0, learned = 0;
+    RT.srs.forEach(function (s) { if (!QBSR.isNew(s)) { learned++; if (QBSR.isDue(s, now)) due++; } });
+
+    // what needs doing today
+    var hero = h('div', { class: 'hero' },
+      h('div', { class: 'hero-kicker', text: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) }),
+      h('div', { class: 'hero-row' },
+        h('div', { class: 'hero-num', text: String(due) }),
+        h('div', { class: 'hero-cap' },
+          h('div', { class: 'hero-title', text: due === 1 ? 'card due' : 'cards due' }),
+          h('div', { class: 'hero-sub', text: learned ? learned + ' in rotation' : 'Start a deck to build your rotation' }))));
+    hero.appendChild(h('button', {
+      class: 'btn block', text: due ? 'Review now' : 'Study new cards',
+      onclick: function () { if (due) startSession(defaultScope(), { maxNew: 0, maxRev: 500 }); else location.hash = '#/cards'; }
+    }));
+    main.appendChild(hero);
+
+    main.appendChild(h('div', { class: 'tiles' },
+      tile('bolt', 'Quick 10', 'Random questions', function () { randomQuiz(10); }),
+      tile('target', 'Build a quiz', 'Pick topics', function () { location.hash = '#/quiz'; }),
+      tile('star', 'Bookmarks', RT.bookmarks.size + ' saved', function () { location.hash = '#/qlist?bookmarked=1'; }),
+      tile('redo', 'Mistakes', 'Last answer wrong', function () { location.hash = '#/qlist?mistakes=1'; })));
+
+    // reviewers and drills (exam cramming)
+    var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; })
+      .sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); }).slice(0, 4);
+    if (revs.length) {
+      main.appendChild(sectionLabel('Reviewers', 'See all', '#/primers'));
+      var g = h('div', { class: 'group' });
+      revs.forEach(function (n) { g.appendChild(reviewerRow(n)); });
+      main.appendChild(g);
+    }
+
+    main.appendChild(sectionLabel('Progress'));
+    var pg = h('div', { class: 'group' });
+    St.sourceTree.forEach(function (gr) {
+      var qids = QBStore.collectQids(gr);
+      var att = 0, corr = 0;
+      qids.forEach(function (id) { var a = RT.attempts.get(id); if (a) { att++; if (a.lastCorrect) corr++; } });
+      pg.appendChild(h('button', {
+        class: 'group-row nav', onclick: function () { location.hash = '#/browse?mode=source&group=' + encodeURIComponent(gr.group); }
+      }, h('div', { class: 'grow' },
+          h('span', { class: 'title', text: gr.group }),
+          h('span', { class: 'sub', text: qids.length.toLocaleString() + ' questions · ' + att + ' tried' }),
+          h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.max(att ? 2 : 0, pct(att, qids.length)) + '%' }))),
+        att ? h('span', { class: 'value', text: pct(corr, att) + '%' }) : null,
+        h('span', { class: 'chev' })));
+    });
+    main.appendChild(pg);
+    main.appendChild(h('p', { class: 'footnote', text: St.questions.length + ' questions in the bank' +
+      (St.importedBankInfo ? ' (imported ' + new Date(St.importedBankInfo.at).toLocaleDateString() + ')' : '') }));
+  });
+
+  // a square shortcut on the home screen
+  function tile(icon, title, sub, fn) {
+    return h('button', { class: 'tile', onclick: fn },
+      h('span', { class: 'tile-ic', html: QBUI.icon(icon) }),
+      h('span', { class: 'tile-title', text: title }),
+      h('span', { class: 'tile-sub', text: sub }));
+  }
+  // grey caps label above a group, with an optional link on the right
+  function sectionLabel(text, linkText, href) {
+    return h('div', { class: 'section-label' }, h('span', { text: text }),
+      linkText ? h('a', { href: href, text: linkText }) : null);
+  }
+  // one reviewer note as a row; a reviewer with a drill gets a Drill button
+  function reviewerRow(n) {
+    var lesson = (n.lesson || '').match(/^Lesson\s+[\d.]+/);
+    var sub = [lesson ? lesson[0] : '', n.subject].filter(Boolean).join(' · ');
+    var row = h('div', { class: 'group-row rev-row' },
+      h('button', { class: 'grow rev-open', onclick: function () { location.hash = QBUI.noteHref(n); } },
+        h('span', { class: 'title', text: n.title.replace(/\s+-\s+Reviewer$/, '') }),
+        h('span', { class: 'sub', text: sub || 'Reviewer' })));
+    if (n.drill) row.appendChild(h('button', {
+      class: 'capsule', text: 'Drill',
+      onclick: function () { location.hash = '#/drill?id=' + encodeURIComponent(n.drill); }
+    }));
+    else row.appendChild(h('span', { class: 'chev' }));
+    return row;
+  }
+
+  function defaultScope() {
+    // Study only cards that actually have an answer behind them. 'unknown' means
+    // no answer recorded or an open dispute, so it is never dealt by default.
+    return { statuses: ['confirmed', 'unchecked'], quality: { ver: true, src: true, warn: false } };
+  }
+
+  // ---- card quality: which trust classes a deck or quiz deals ----
+  function qualityOf(f) {
+    f = f || {};
+    return { ver: f.qVer !== false, src: f.qSrc !== false, warn: !!f.qWarn };
+  }
+  function qualityBoxes(pref, onChange) {
+    var q = qualityOf(pref);
+    var ver = check('Fact-verified cards', q.ver);
+    var src = check('Source-only cards (copied faithfully from the source, answer not independently checked)', q.src);
+    var warn = check('Cards with a warning (disputed or wrong key, defective source, damaged question)', q.warn);
+    var el = h('div', { class: 'quality-box group' }, h('div', { class: 'group-head', text: 'Card quality' }));
+    [ver, src, warn].forEach(function (c) {
+      el.appendChild(c.el);
+      c.box.addEventListener('change', function () { onChange(); });
+    });
+    return {
+      el: el,
+      value: function () { return { qVer: ver.box.checked, qSrc: src.box.checked, qWarn: warn.box.checked }; }
+    };
+  }
+  function randomQuiz(n) {
+    dealQuiz(QBStore.filterQuestions(defaultScope()).filter(function (q) { return q.kind === 'mcq' && q.answer; }), n);
+  }
+
+  // ================= BROWSE =================
+  QBUI.route('browse', function (params, main) {
+    var mode = params.get('mode') || 'outline';
+    var tabs = h('div', { class: 'btnrow' },
+      h('button', { class: 'btn ' + (mode === 'outline' ? '' : 'secondary'), text: 'Course outline', onclick: function () { location.hash = '#/browse?mode=outline'; } }),
+      h('button', { class: 'btn ' + (mode === 'source' ? '' : 'secondary'), text: 'Source sheets', onclick: function () { location.hash = '#/browse?mode=source'; } }));
+
+    if (mode === 'source') return browseSource(params, main, tabs);
+    return browseOutline(params, main, tabs);
+  });
+
+  function crumbLink(text, hash) { return h('a', { href: hash, text: text }); }
+
+  // Course outline as a single nested accordion: Semester ▸ Course ▸ Topic ▸ (leaf rows).
+  // Leaves route to the existing #/qlist screen, which keeps the "Study as flashcards" flow.
+  function browseOutline(params, main, tabs) {
+    var deepGroup = params.get('group'); // unused here, kept for clarity
+    QBUI.setTitle('Browse · Courses');
+    main.appendChild(tabs);
+    var list = h('div', { class: 'row-list' });
+    St.outlineTree.forEach(function (sem, si) {
+      var semKey = 's' + si;
+      var semHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: sem.name }),
+        h('span', { class: 'sub', text: sem.courses.length + ' courses' }));
+      list.appendChild(accordion(_exp.outline, semKey,
+        [semHeader, h('span', { class: 'count', text: String(sem.count) })],
+        function () {
+          var inner = h('div', { class: 'acc-children' });
+          sem.courses.forEach(function (c, ci) {
+            var cKey = semKey + 'c' + ci;
+            var cHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: c.name }),
+              h('span', { class: 'sub', text: c.group + ' · ' + c.topics.length + ' topics' }));
+            inner.appendChild(accordion(_exp.outline, cKey,
+              [cHeader, h('span', { class: 'count', text: String(c.count) })],
+              function () {
+                var tInner = h('div', { class: 'acc-children' });
+                c.topics.forEach(function (t, ti) {
+                  var tKey = cKey + 't' + ti;
+                  var tHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: t.name }),
+                    h('span', { class: 'sub', text: t.subtopics.length ? t.subtopics.length + ' subtopics' : 'no subtopics' }));
+                  tInner.appendChild(accordion(_exp.outline, tKey,
+                    [tHeader, h('span', { class: 'count', text: String(t.count) })],
+                    function () {
+                      var leafWrap = h('div', { class: 'acc-children' });
+                      // "Read primer article" link when this topic has a matching note
+                      var pack = packForTopic(t.name);
+                      var art = pack || QBStore.resolveWikilink(t.name);
+                      if (art) leafWrap.appendChild(h('button', { class: 'btn secondary block', text: pack ? '\ud83d\udcd6 Read the reading pack' : '\ud83d\udcd6 Read primer article', onclick: function () { location.hash = QBUI.noteHref(art); } }));
+                      var all = QBStore.collectQids(t);
+                      var leafList = h('div', { class: 'row-list' });
+                      leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti; } },
+                        h('div', { class: 'grow' }, h('span', { class: 'title', text: 'All questions in this topic' })),
+                        h('span', { class: 'count', text: String(all.length) }), h('span', { class: 'chev', text: '›' })));
+                      if (t.qids.length && t.subtopics.length) {
+                        leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=general'; } },
+                          h('div', { class: 'grow' }, h('span', { class: 'title', text: '(directly tagged / general)' })),
+                          h('span', { class: 'count', text: String(t.qids.length) }), h('span', { class: 'chev', text: '›' })));
+                      }
+                      t.subtopics.forEach(function (stn, sti) {
+                        leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti; } },
+                          h('div', { class: 'grow' }, h('span', { class: 'title', text: stn.name })),
+                          h('span', { class: 'count', text: String(stn.qids.length) }), h('span', { class: 'chev', text: '›' })));
+                      });
+                      leafWrap.appendChild(leafList);
+                      return leafWrap;
+                    }));
+                });
+                return tInner;
+              }));
+          });
+          return inner;
+        }));
+    });
+    main.appendChild(list);
+  }
+
+  // Source sheets: groups are collapsible; expanding reveals sheet rows -> #/qlist.
+  // Arriving with ?group= (e.g. from a Home card) pre-opens that group.
+  function browseSource(params, main, tabs) {
+    var group = params.get('group');
+    if (group) _exp.source.add('g:' + group); // pre-open so the deep-link target is visible
+    QBUI.setTitle(group ? 'Browse · ' + group : 'Browse · Sources');
+    main.appendChild(tabs);
+    var list = h('div', { class: 'row-list' });
+    St.sourceTree.forEach(function (g) {
+      var gKey = 'g:' + g.group;
+      var gHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: g.group }),
+        h('span', { class: 'sub', text: g.sheets.length + ' sheets' }));
+      list.appendChild(accordion(_exp.source, gKey,
+        [gHeader, h('span', { class: 'count', text: String(g.count) })],
+        function () {
+          var inner = h('div', { class: 'acc-children' });
+          studyButton(inner, QBStore.collectQids(g));
+          var sheetList = h('div', { class: 'row-list' });
+          g.sheets.forEach(function (s) {
+            sheetList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=source&group=' + encodeURIComponent(g.group) + '&sheet=' + encodeURIComponent(s.name); } },
+              h('div', { class: 'grow' }, h('span', { class: 'title', text: s.name })),
+              h('span', { class: 'count', text: String(s.qids.length) }), h('span', { class: 'chev', text: '›' })));
+          });
+          inner.appendChild(sheetList);
+          return inner;
+        }));
+    });
+    main.appendChild(list);
+  }
+
+  function badLink(main) { main.appendChild(h('div', { class: 'empty', text: 'This link points nowhere (data changed?).' })); }
+
+  // ================= QLIST =================
+  QBUI.route('qlist', function (params, main) {
+    var qs = [], title = 'Questions';
+    if (params.get('bookmarked')) {
+      qs = St.questions.filter(function (q) { return RT.bookmarks.has(q.id); });
+      title = 'Bookmarks';
+    } else if (params.get('mistakes')) {
+      qs = St.questions.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
+      title = 'Mistakes (last attempt wrong)';
+    } else if (params.get('mode') === 'source') {
+      var g = St.sourceTree.find(function (x) { return x.group === params.get('group'); });
+      var s = g && g.sheets.find(function (x) { return x.name === params.get('sheet'); });
+      if (!s) return badLink(main);
+      qs = s.qids.map(function (id) { return St.byId[id]; });
+      title = s.name;
+    } else {
+      var sem = St.outlineTree[+params.get('sem')];
+      var course = sem && sem.courses[+params.get('course')];
+      var topic = course && course.topics[+params.get('topic')];
+      if (!topic) return badLink(main);
+      var st = params.get('st');
+      if (st === null) { qs = QBStore.collectQids(topic).map(function (id) { return St.byId[id]; }); title = topic.name; }
+      else if (st === 'general') { qs = topic.qids.map(function (id) { return St.byId[id]; }); title = topic.name + ' · general'; }
+      else {
+        var stn = topic.subtopics[+st]; if (!stn) return badLink(main);
+        qs = stn.qids.map(function (id) { return St.byId[id]; }); title = stn.name;
+      }
+    }
+    if (qs.length) studyButton(main, qs.map(function (q) { return q.id; }));
+    renderQuestionList(main, qs, title);
+  });
+
+  // ================= QUESTION VIEW =================
+  QBUI.route('q', function (params, main) {
+    var q = St.byId[params.get('id')];
+    if (!q) return badLink(main);
+    QBUI.setTitle((q.no ? '#' + q.no + ' · ' : '') + q.sheet);
+    var answered = false;
+
+    // meta
+    var taxPath = [q.subjectArea, q.topic, q.subtopic && q.subtopic !== q.topic ? q.subtopic : null].filter(Boolean).join(' › ');
+    main.appendChild(h('p', { class: 'crumbs' },
+      h('span', { class: 'crumb-label', text: 'Taxonomy: ' }),
+      h('span', { text: taxPath || 'untagged' })));
+    var chipRow = h('p', {}, statusChip(q), kindChip(q), editedChip(q),
+      q.type ? h('span', { class: 'chip', text: q.type }) : null);
+    main.appendChild(chipRow);
+    main.appendChild(h('div', { class: 'qstem', text: q.q }));
+
+    var solutionBox = h('div', { style: 'display:none' });
+    function reveal() {
+      if (solutionBox.style.display !== 'none') return;
+      solutionBox.style.display = '';
+      solutionBox.appendChild(h('div', { class: 'solution' },
+        h('strong', { text: answerLine(q) })));
+      var cb = correctionBlock(q); if (cb) solutionBox.appendChild(cb);
+      if (q.myNotes) solutionBox.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
+      solutionBox.appendChild(whyButton(q));
+      var fn = flagNote(q); if (fn) solutionBox.appendChild(fn);
+    }
+
+    if (q.kind === 'mcq') {
+      // `order` holds the SOURCE letters in display order; the button shows the display
+      // letter but everything downstream still reasons in source letters, so the workbook,
+      // the solutions and the answer key never have to know about the shuffle.
+      var order = QBStore.optionOrder(q);
+      var btns = {};
+      order.forEach(function (L, k) {
+        var shown = 'ABCDEFGH'.charAt(k);
+        var b = h('button', { class: 'choice', onclick: function () { choose(L); } },
+          h('span', { class: 'letter', text: shown }), h('span', { text: q.choices[L] }));
+        btns[L] = b; main.appendChild(b);
+      });
+      var choose = function (L) {
+        if (answered) return;
+        answered = true;
+        if (q.answer) {
+          var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+          var correct = keys.indexOf(L) >= 0;
+          btns[L].classList.add(correct ? 'correct' : 'wrong');
+          keys.forEach(function (K) { if (btns[K]) btns[K].classList.add('correct'); });
+          QBUI.logAttempt(q.id, correct, 'browse');
+        } else {
+          btns[L].classList.add('wrong');
+          toast('No answer key recorded for this item.');
+        }
+        reveal();
+        maybeNextQuiz();
+      };
+      if (!q.answer) main.appendChild(h('p', { class: 'muted', text: '⚠ No answer key in the bank for this item.' }));
+      main.appendChild(h('button', { class: 'btn secondary block', text: 'Show answer without choosing', onclick: function () { answered = true; reveal(); } }));
+    } else {
+      main.appendChild(h('button', { class: 'btn block', text: 'Show answer', onclick: function () { reveal(); maybeNextQuiz(); } }));
+    }
+    main.appendChild(solutionBox);
+
+    // quiz-mode auto-next hint
+    var isQuiz = params.get('quiz');
+    function maybeNextQuiz() { /* prev/next row below covers navigation */ }
+
+    // bookmark + user note
+    var bm = h('button', {
+      class: 'btn secondary block',
+      text: RT.bookmarks.has(q.id) ? '★ Bookmarked (tap to remove)' : '☆ Bookmark',
+      onclick: function () {
+        QBUI.toggleBookmark(q.id).then(function (on) {
+          bm.textContent = on ? '★ Bookmarked (tap to remove)' : '☆ Bookmark';
+        });
+      }
+    });
+    main.appendChild(bm);
+    main.appendChild(h('button', {
+      class: 'btn secondary block', text: '\u270e Edit this card',
+      onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id); }
+    }));
+    var note = h('textarea', { class: 'mynote', placeholder: 'Your note for this question — exports to the workbook’s MY NOTES cell…' });
+    note.value = RT.usernotes.get(q.id) || '';
+    note.addEventListener('blur', function () { QBUI.setUserNote(q.id, note.value.trim()); if (note.value.trim()) toast('Note saved'); });
+    main.appendChild(h('label', { class: 'fieldlabel', text: 'My note (exports to the spreadsheet)' }));
+    main.appendChild(note);
+
+    main.appendChild(h('p', { class: 'muted src-line' },
+      h('span', { class: 'crumb-label', text: 'Source: ' }),
+      h('span', { text: [q.group, q.sheet, q.source, q.origQ && ('orig #' + q.origQ)].filter(Boolean).join(' · ') })));
+
+    // prev / next
+    if (_currentList && _currentList.length > 1) {
+      var idx = _currentList.indexOf(q.id);
+      var row = h('div', { class: 'btnrow' },
+        h('button', { class: 'btn secondary', text: '‹ Prev', disabled: idx <= 0 ? 'disabled' : null, onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(_currentList[idx - 1]) + (isQuiz ? '&quiz=1' : ''); } }),
+        h('button', { class: 'btn secondary', text: (idx + 1) + ' / ' + _currentList.length, disabled: 'disabled' }),
+        h('button', { class: 'btn secondary', text: 'Next ›', disabled: idx >= _currentList.length - 1 ? 'disabled' : null, onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(_currentList[idx + 1]) + (isQuiz ? '&quiz=1' : ''); } }));
+      main.appendChild(row);
+    }
+  });
+
+  // ================= filter picker (taxonomy / source checkbox trees) =================
+  // Two independent axes. Nothing ticked on an axis means "everything" on that axis;
+  // ticking anything narrows to exactly what is ticked. The axes are ANDed, so
+  // "Thermodynamics 1" + "MDSP IBONG" gives the thermo questions from that sheet only.
+  // The number on every row is LIVE: it counts only the questions that survive the
+  // other filters on the screen (card type, status, bookmarks, Browse scope) and the
+  // other axis's picks, so the tree always shows what you would actually get.
+  var _pickExp = { taxonomy: new Set(), source: new Set() };
+
+  function intersectSets(a, b) {
+    if (!a) return b; if (!b) return a;
+    var out = new Set();
+    a.forEach(function (id) { if (b.has(id)) out.add(id); });
+    return out;
+  }
+
+  function makeFilterPicker(pref, onChange, baseFn) {
+    var trees = QBStore.selectionTrees();
+    var sel = {
+      taxonomy: QBStore.pruneSelection(trees.taxonomy, new Set(pref.taxSel || [])),
+      source: QBStore.pruneSelection(trees.source, new Set(pref.srcSel || []))
+    };
+    var wrap = h('div', { class: 'picker' });
+
+    function axis(id, title, hint, nodes) {
+      var set = sel[id];
+      var refreshers = [];
+      var counts = null;                 // key -> live count (null before the first recount)
+      var countLbl = h('span', { class: 'count' });
+      var body = h('div', { class: 'pick-body' });
+      var clearBtn = h('button', {
+        class: 'btn tiny secondary', text: 'Clear',
+        onclick: function (e) { e.stopPropagation(); set.clear(); refreshAll(); changed(); }
+      });
+
+      function liveCount(n) { return counts ? (counts[n.key] || 0) : n.count; }
+      function setSubtree(n, on) {
+        (function walk(x) { if (on) set.add(x.key); else set.delete(x.key); x.children.forEach(walk); })(n);
+      }
+      function stateOf(n) {
+        if (!n.children.length) return set.has(n.key) ? 'on' : 'off';
+        var total = 1, on = set.has(n.key) ? 1 : 0;
+        (function walk(list) { list.forEach(function (c) { total++; if (set.has(c.key)) on++; walk(c.children); }); })(n.children);
+        if (on === 0) return 'off';
+        return on === total ? 'on' : 'mixed';
+      }
+      function refreshAll() { refreshers.forEach(function (f) { f(); }); refreshHead(); }
+      function refreshHead() {
+        var picked = 0;
+        set.forEach(function () { picked++; });
+        var total = nodes.reduce(function (a, n) { return a + liveCount(n); }, 0);
+        countLbl.textContent = total + (picked ? ' · ' + picked + ' picked' : '');
+        countLbl.classList.toggle('on', !!picked);
+      }
+      function changed() { if (onChange) onChange(); }
+
+      function renderNode(n, depth) {
+        var cb = h('input', { type: 'checkbox', class: 'pick-box' });
+        var chev = n.children.length ? h('span', { class: 'chev', text: '›' }) : null;
+        var kids = n.children.length ? h('div', { class: 'pick-children' }) : null;
+        var cnt = h('span', { class: 'count', text: String(liveCount(n)) });
+        var head = h('button', { class: 'pick-head' + (n.children.length ? '' : ' leaf') },
+          h('span', { class: 'title', text: n.label }), cnt, chev);
+        var row = h('div', { class: 'pick-row' }, h('label', { class: 'pick-check' }, cb), head);
+        var node = h('div', { class: 'pick-node d' + depth }, row, kids);
+
+        function toggleBox() { setSubtree(n, cb.checked); refreshAll(); changed(); }
+        cb.addEventListener('change', toggleBox);
+
+        function buildKids() {
+          if (kids.dataset.built) return;
+          n.children.forEach(function (c) { kids.appendChild(renderNode(c, depth + 1)); });
+          kids.dataset.built = '1';
+        }
+        function open(on) {
+          if (on) { _pickExp[id].add(n.key); buildKids(); } else { _pickExp[id].delete(n.key); }
+          kids.style.display = on ? '' : 'none';
+          head.classList.toggle('open', on);
+        }
+        head.addEventListener('click', function () {
+          if (!n.children.length) { cb.checked = !cb.checked; toggleBox(); return; }
+          open(!_pickExp[id].has(n.key));
+        });
+
+        var paint = function () {
+          var st = stateOf(n);
+          cb.checked = st === 'on';
+          cb.indeterminate = st === 'mixed';
+          row.classList.toggle('picked', st !== 'off');
+          var c = liveCount(n);
+          cnt.textContent = String(c);
+          row.classList.toggle('zero', c === 0);
+        };
+        refreshers.push(paint);
+        paint();   // children built after their parent was ticked start out ticked
+        if (kids) open(_pickExp[id].has(n.key));
+        return node;
+      }
+
+      nodes.forEach(function (n) { body.appendChild(renderNode(n, 0)); });
+      refreshAll();
+
+      var openBtn = h('button', { class: 'row-item acc-head pick-axis-head' },
+        h('div', { class: 'grow' }, h('span', { class: 'title', text: title }), h('span', { class: 'sub', text: hint })),
+        countLbl, clearBtn, h('span', { class: 'chev', text: '›' }));
+      var axisOpen = false;
+      body.style.display = 'none';
+      openBtn.addEventListener('click', function () {
+        axisOpen = !axisOpen;
+        body.style.display = axisOpen ? '' : 'none';
+        openBtn.classList.toggle('open', axisOpen);
+      });
+      return {
+        el: h('div', { class: 'acc pick-axis' }, openBtn, body),
+        refresh: refreshAll,
+        recount: function (elig) { counts = elig ? QBStore.countSelection(nodes, elig) : null; refreshAll(); }
+      };
+    }
+
+    var axTax = axis('taxonomy', 'Topics', 'Subject area, topic, subtopic', trees.taxonomy);
+    var axSrc = axis('source', 'Sources', 'Reviewer group and sheet', trees.source);
+    wrap.appendChild(axTax.el);
+    wrap.appendChild(axSrc.el);
+
+    function qidsOf(id) {
+      return sel[id].size ? QBStore.selectionQids(trees[id], sel[id]) : null;
+    }
+    // Each axis is counted against everything EXCEPT its own picks - counting an axis
+    // against itself would just echo the ticks back.
+    function recount() {
+      var base = baseFn ? baseFn() : null;
+      axTax.recount(intersectSets(base, qidsOf('source')));
+      axSrc.recount(intersectSets(base, qidsOf('taxonomy')));
+    }
+
+    return {
+      el: wrap,
+      recount: recount,
+      // AND of the two axes; an untouched axis contributes no constraint
+      sets: function () {
+        var out = [];
+        var t = qidsOf('taxonomy'); if (t) out.push(t);
+        var s = qidsOf('source'); if (s) out.push(s);
+        return out;
+      },
+      pref: function () { return { taxSel: Array.from(sel.taxonomy), srcSel: Array.from(sel.source) }; },
+      active: function () { return sel.taxonomy.size + sel.source.size > 0; },
+      load: function (p) {
+        sel.taxonomy = QBStore.pruneSelection(trees.taxonomy, new Set((p && p.taxSel) || []));
+        sel.source = QBStore.pruneSelection(trees.source, new Set((p && p.srcSel) || []));
+        axTax.refresh(); axSrc.refresh();
+      },
+      clear: function () { sel.taxonomy.clear(); sel.source.clear(); axTax.refresh(); axSrc.refresh(); }
+    };
+  }
+
+  // ================= saved review sets =================
+  // A saved set keeps the filters, the dealt queue, the position in it, and how each
+  // card was graded in that run. Sets never take cards out of the bank - the same
+  // question can sit in any number of sets and still turn up anywhere else.
+  var CLEAN_STATUSES = ['confirmed', 'unchecked'];
+  var _sets = [];
+
+  function loadSets() {
+    return QBDB.get('kv', 'savedSets').then(function (v) { _sets = Array.isArray(v) ? v : []; return _sets; });
+  }
+  function persistSets() { return QBDB.set('kv', 'savedSets', _sets); }
+  function setById(id) { for (var i = 0; i < _sets.length; i++) if (_sets[i].id === id) return _sets[i]; return null; }
+  function newSetId() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function makeSet(kind, name, filters, scopeQids) {
+    var st = {
+      id: newSetId(), kind: kind, name: name || 'Untitled set',
+      filters: filters || {}, scopeQids: (scopeQids && scopeQids.slice()) || null,
+      queue: [], idx: 0, done: 0, again: 0, graded: {}, results: {},
+      created: Date.now(), updated: Date.now()
+    };
+    _sets.unshift(st);
+    persistSets();
+    return st;
+  }
+
+  // Rebuild a question scope from stored filters (used by Restart and by resuming a
+  // set whose queue has been used up).
+  function scopeFromFilters(f, scopeQids) {
+    var trees = QBStore.selectionTrees();
+    var sc = (scopeQids && scopeQids.length) ? { qids: scopeQids.slice() } : {};
+    sc.kinds = [];
+    if (f.mcq !== false) sc.kinds.push('mcq');
+    if (f.open !== false) sc.kinds.push('open');
+    sc.statuses = CLEAN_STATUSES;
+    sc.quality = qualityOf(f);
+    if (f.bmOnly) sc.bookmarked = new Set(RT.bookmarks.keys());
+    var sets = [];
+    if (f.taxSel && f.taxSel.length) sets.push(QBStore.selectionQids(trees.taxonomy, QBStore.pruneSelection(trees.taxonomy, new Set(f.taxSel))));
+    if (f.srcSel && f.srcSel.length) sets.push(QBStore.selectionQids(trees.source, QBStore.pruneSelection(trees.source, new Set(f.srcSel))));
+    if (sets.length) sc.selectSets = sets;
+    return sc;
+  }
+
+  // Write the live session back into its set (called after every grade).
+  function persistSession() {
+    if (!_session || !_session.setId) return;
+    var st = setById(_session.setId);
+    if (!st) return;
+    st.queue = _session.queue.map(function (q) { return q.id; });
+    st.idx = _session.idx;
+    st.done = _session.done;
+    st.again = _session.again;
+    st.graded = _session.graded;
+    st.results = _session.results;
+    st.updated = Date.now();
+    persistSets();
+  }
+
+  function resumeSet(st) {
+    var qs = (st.queue || []).map(function (id) { return St.byId[id]; }).filter(Boolean);
+    if (!qs.length || st.idx >= qs.length) return restartSet(st);
+    _session = {
+      queue: qs, idx: Math.min(st.idx, qs.length), done: st.done || 0, again: st.again || 0,
+      graded: st.graded || {}, results: st.results || {},
+      setId: st.id, filters: st.filters, scopeQids: st.scopeQids
+    };
+    location.hash = '#/cards/session';
+  }
+  function restartSet(st) {
+    st.queue = []; st.idx = 0; st.done = 0; st.again = 0; st.graded = {}; st.results = {};
+    startSession(scopeFromFilters(st.filters, st.scopeQids),
+      { maxNew: st.filters.maxNew, maxRev: st.filters.maxRev, mistakesOnly: st.filters.mistOnly },
+      { setId: st.id, filters: st.filters, scopeQids: st.scopeQids });
+  }
+  function setProgress(st) {
+    var total = (st.queue || []).length;
+    var bits = [];
+    if (total) bits.push(st.idx + ' / ' + total + ' reviewed');
+    else bits.push('not dealt yet');
+    if (st.again) bits.push(st.again + ' relearn');
+    var right = 0, n = 0;
+    Object.keys(st.results || {}).forEach(function (k) { n++; if (st.results[k]) right++; });
+    if (n) bits.push(right + '/' + n + ' right');
+    bits.push('saved ' + new Date(st.updated).toLocaleDateString());
+    return bits.join(' · ');
+  }
+
+  // The list of saved sets shown on the cards / quiz screens. `rerender` redraws the
+  // whole screen so counts and progress lines stay honest.
+  function savedSetsBox(kind, rerender, onOpen) {
+    var mine = _sets.filter(function (s) { return s.kind === kind; });
+    var box = h('div', { class: 'row-list setlist' });
+    if (!mine.length) return null;
+    mine.forEach(function (st) {
+      var title = h('span', { class: 'title', text: st.name });
+      var sub = h('span', { class: 'sub', text: setProgress(st) });
+      var body = h('div', { class: 'grow' }, title, sub);
+      var moreStrip = h('div', { class: 'set-more' });
+      var actions = h('div', { class: 'set-actions' },
+        h('button', { class: 'btn tiny', text: kind === 'quiz' ? 'Deal' : (st.queue && st.queue.length && st.idx < st.queue.length ? 'Resume' : 'Start'), onclick: function () { onOpen(st, false); } }),
+        h('button', { class: 'iconbtn more-btn', 'aria-label': 'More', html: QBUI.icon('more'), onclick: function () { row.classList.toggle('show-more'); } }));
+      moreStrip.appendChild(h('div', { class: 'set-more-in' },
+        kind === 'quiz' ? null : h('button', { class: 'btn tiny secondary', text: 'Restart', onclick: function () { onOpen(st, true); } }),
+        h('button', {
+          class: 'btn tiny secondary', text: 'Rename',
+          onclick: function () {
+            var inp = h('input', { type: 'text', class: 'rename-in', value: st.name });
+            var save = h('button', {
+              class: 'btn tiny', text: 'Save',
+              onclick: function () { st.name = inp.value.trim() || st.name; st.updated = Date.now(); persistSets().then(rerender); }
+            });
+            body.innerHTML = '';
+            body.appendChild(inp); body.appendChild(save);
+            inp.focus();
+          }
+        }),
+        h('button', {
+          class: 'btn tiny danger', text: 'Delete',
+          onclick: function () {
+            _sets = _sets.filter(function (x) { return x.id !== st.id; });
+            if (_session && _session.setId === st.id) _session.setId = null;
+            persistSets().then(rerender);
+          }
+        })));
+      var row = h('div', { class: 'row-item set-row' }, h('div', { class: 'set-main' }, body, actions), moreStrip);
+      box.appendChild(row);
+    });
+    return h('div', { class: 'acc' },
+      h('div', { class: 'section-label setlist-label', text: kind === 'quiz' ? 'Saved quiz sets' : 'Saved sets' }), box);
+  }
+
+  // "Save this set" strip: a name box plus the button that files it away.
+  function saveSetRow(kind, defaultName, getFilters, getScopeQids, rerender) {
+    var nameIn = h('input', { type: 'text', class: 'setname-in', placeholder: defaultName });
+    var btn = h('button', {
+      class: 'btn secondary', text: 'Save as a set',
+      onclick: function () {
+        makeSet(kind, nameIn.value.trim() || defaultName, getFilters(), getScopeQids());
+        toast('Saved. It will be waiting at the top of this screen.');
+        rerender();
+      }
+    });
+    return h('div', { class: 'saverow' }, nameIn, btn);
+  }
+
+  // ================= QUIZ BUILDER =================
+  // Same two pickers as the flashcard screen, but it deals a one-off set of
+  // answerable MCQs instead of scheduling SRS cards. Saved quiz sets keep the picks
+  // and deal a fresh draw each time - handy the morning of a quiz.
+  QBUI.route('quiz', function (params, main) {
+    QBUI.setTitle('Build a quiz');
+    Promise.all([QBDB.get('kv', 'quizFilters'), loadSets()]).then(function (r) { buildQuiz(main, r[0] || {}); });
+  });
+
+  function buildQuiz(main, pref) {
+    main.innerHTML = '';
+    var rerender = function () { buildQuiz(main, currentFilters()); };
+
+    var saved = savedSetsBox('quiz', rerender, function (st) {
+      QBDB.set('kv', 'quizFilters', st.filters);
+      dealQuiz(quizPool(st.filters), st.filters.n || 20);
+    });
+    if (saved) main.appendChild(saved);
+
+    main.appendChild(h('p', { class: 'muted', text: 'Random answerable MCQs. Leave a picker untouched to draw from the whole bank.' }));
+
+    var picker = makeFilterPicker(pref, function () { refresh(); }, function () {
+      return new Set(basePool().map(function (q) { return q.id; }));
+    });
+    main.appendChild(picker.el);
+
+    var quality = qualityBoxes(pref, function () { refresh(); });
+    main.appendChild(quality.el);
+    var bmOnly = check('Bookmarked only', !!pref.bmOnly);
+    var mistOnly = check('Mistakes only (last attempt wrong)', !!pref.mistOnly);
+    var qg = h('div', { class: 'group' });
+    [bmOnly, mistOnly].forEach(function (c) {
+      qg.appendChild(c.el);
+      c.box.addEventListener('change', function () { refresh(); });
+    });
+    var nIn = h('input', { type: 'text', inputmode: 'numeric', value: String(pref.n || 20) });
+    nIn.addEventListener('input', function () { refresh(); });
+    qg.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'How many questions' }), nIn));
+    main.appendChild(qg);
+
+    function currentFilters() {
+      var p = picker.pref();
+      var qv = quality.value();
+      return { bmOnly: bmOnly.box.checked, mistOnly: mistOnly.box.checked, n: +nIn.value || 20, taxSel: p.taxSel, srcSel: p.srcSel,
+               qVer: qv.qVer, qSrc: qv.qSrc, qWarn: qv.qWarn };
+    }
+    // everything except the picker's own axes - this is what the tree counts against
+    function basePool() { return quizPool(currentFilters(), true); }
+    function pool() {
+      var qs = quizPool(currentFilters(), true);
+      var sets = picker.sets();
+      if (!sets.length) return qs;
+      return qs.filter(function (q) { return sets.every(function (s) { return s.has(q.id); }); });
+    }
+    function savePrefs() { QBDB.set('kv', 'quizFilters', currentFilters()); }
+
+    main.appendChild(saveSetRow('quiz', 'Quiz set ' + (_sets.filter(function (s) { return s.kind === 'quiz'; }).length + 1),
+      currentFilters, function () { return null; }, rerender));
+
+    main.appendChild(h('button', {
+      class: 'btn block', text: 'Start quiz',
+      onclick: function () { savePrefs(); dealQuiz(pool(), +nIn.value || 20); }
+    }));
+
+    var statusBox = h('div', { class: 'deck-status' });
+    main.appendChild(statusBox);
+    function refresh() {
+      savePrefs();
+      picker.recount();
+      var n = pool().length;
+      statusBox.innerHTML = '';
+      statusBox.appendChild(h('div', { class: 'deck-line', text: n
+        ? 'Quiz pool: ' + n + ' answerable questions match · drawing ' + Math.min(n, +nIn.value || 20)
+        : 'Nothing matches these filters. Widen the topic or source picks.' }));
+    }
+    refresh();
+  }
+
+  // Answerable MCQs under a set of quiz filters. `ignoreSelection` leaves the
+  // taxonomy/source picks out, which is what the live tree counts need.
+  function quizPool(f, ignoreSelection) {
+    var sc = defaultScope();
+    sc.kinds = ['mcq'];
+    sc.quality = qualityOf(f);
+    if (f.bmOnly) sc.bookmarked = new Set(RT.bookmarks.keys());
+    if (!ignoreSelection) {
+      var full = scopeFromFilters({ taxSel: f.taxSel, srcSel: f.srcSel });
+      if (full.selectSets) sc.selectSets = full.selectSets;
+    }
+    var qs = QBStore.filterQuestions(sc).filter(function (q) { return q.answer && Object.keys(q.choices || {}).length; });
+    if (f.mistOnly) qs = qs.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
+    return qs;
+  }
+
+  function dealQuiz(pool, n) {
+    var avail = pool.slice(), pick = [];
+    for (var i = 0; i < n && avail.length; i++) pick.push(avail.splice(Math.floor(Math.random() * avail.length), 1)[0]);
+    if (!pick.length) { toast('Nothing matches these filters.'); return; }
+    _currentList = pick.map(function (q) { return q.id; });
+    location.hash = '#/q?id=' + encodeURIComponent(pick[0].id) + '&quiz=1';
+  }
+
+  // ================= FLASHCARDS =================
+  QBUI.route('cards', function (params, main) {
+    QBUI.setTitle('Review');
+    var scope = _pendingScope; _pendingScope = null;
+    Promise.all([QBDB.get('kv', 'cardFilters'), loadSets()]).then(function (r) { buildCards(main, scope, r[0] || {}); });
+  });
+
+  function buildCards(main, scope, pref) {
+    main.innerHTML = '';
+    var rerender = function () { buildCards(main, scope, currentFilters()); };
+
+    var saved = savedSetsBox('cards', rerender, function (st, restart) {
+      if (restart) restartSet(st); else resumeSet(st);
+    });
+    if (saved) main.appendChild(saved);
+    main.appendChild(sectionLabel('New session'));
+
+    // Browse can hand over a fixed set of questions; the pickers then narrow WITHIN it.
+    if (scope) {
+      main.appendChild(h('div', { class: 'scope-banner' },
+        h('div', { class: 'grow' },
+          h('span', { class: 'title', text: 'Scope: ' + scope.qids.length + ' questions picked from Browse' }),
+          h('span', { class: 'sub', text: 'The filters below narrow this set.' })),
+        h('button', {
+          class: 'btn tiny secondary', text: 'Clear scope',
+          onclick: function () { buildCards(main, null, currentFilters()); }
+        })));
+    }
+
+    // the picker counts every row against the other filters on this screen
+    var picker = makeFilterPicker(pref, function () { refresh(); }, function () {
+      return new Set(basePool().map(function (q) { return q.id; }));
+    });
+    main.appendChild(picker.el);
+
+    var mcq = check('MCQ cards', pref.mcq !== false), open = check('Open / problem cards', pref.open !== false);
+    var quality = qualityBoxes(pref, function () { refresh(); });
+    var bmOnly = check('Bookmarked only', !!pref.bmOnly);
+    var mistOnly = check('Mistakes only (last attempt wrong)', !!pref.mistOnly);
+    var types = h('div', { class: 'group' });
+    [mcq, open].forEach(function (c) { types.appendChild(c.el); });
+    main.appendChild(types);
+
+    // everything else is folded away: most sessions only touch the topic picks
+    var more = h('details', { class: 'more-opts' }, h('summary', { text: 'More options' }));
+    var og = h('div', { class: 'group' });
+    [bmOnly, mistOnly].forEach(function (c) { og.appendChild(c.el); });
+    var newIn = h('input', { type: 'text', inputmode: 'numeric', value: String(pref.maxNew != null ? pref.maxNew : (St.settings.newPerDay || 20)) });
+    var revIn = h('input', { type: 'text', inputmode: 'numeric', value: String(pref.maxRev != null ? pref.maxRev : 100) });
+    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'New cards, at most' }), newIn));
+    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'Due reviews, at most' }), revIn));
+    more.appendChild(og);
+    more.appendChild(quality.el);
+    main.appendChild(more);
+    [mcq, open, bmOnly, mistOnly].forEach(function (c) {
+      c.box.addEventListener('change', function () { refresh(); });
+    });
+
+    function currentFilters() {
+      var p = picker.pref();
+      return {
+        mcq: mcq.box.checked, open: open.box.checked,
+        qVer: quality.value().qVer, qSrc: quality.value().qSrc, qWarn: quality.value().qWarn,
+        bmOnly: bmOnly.box.checked, mistOnly: mistOnly.box.checked,
+        maxNew: +newIn.value || 0, maxRev: +revIn.value || 0,
+        taxSel: p.taxSel, srcSel: p.srcSel
+      };
+    }
+    // one place builds the scope, so the tree counts, the deck status and the session agree
+    function currentScope(ignoreSelection) {
+      var sc = scope ? { qids: scope.qids.slice() } : {};
+      sc.kinds = [];
+      if (mcq.box.checked) sc.kinds.push('mcq');
+      if (open.box.checked) sc.kinds.push('open');
+      sc.statuses = CLEAN_STATUSES;
+      sc.quality = qualityOf(quality.value());
+      if (bmOnly.box.checked) sc.bookmarked = new Set(RT.bookmarks.keys());
+      if (!ignoreSelection) {
+        var sets = picker.sets();
+        if (sets.length) sc.selectSets = sets;
+      }
+      return sc;
+    }
+    function applyMistakes(pool) {
+      if (!mistOnly.box.checked) return pool;
+      return pool.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
+    }
+    function basePool() { return applyMistakes(QBStore.filterQuestions(currentScope(true))); }
+    function savePrefs() { QBDB.set('kv', 'cardFilters', currentFilters()); }
+
+    more.appendChild(saveSetRow('cards', 'Review set ' + (_sets.filter(function (s) { return s.kind === 'cards'; }).length + 1),
+      currentFilters, function () { return scope ? scope.qids : null; }, rerender));
+
+    var statusBox = h('div', { class: 'deck-status' });
+    var cta = h('div', { class: 'sticky-cta' }, statusBox, h('button', {
+      class: 'btn block', text: 'Start session',
+      onclick: function () {
+        savePrefs();
+        startSession(currentScope(), { maxNew: +newIn.value || 0, maxRev: +revIn.value || 0, mistakesOnly: mistOnly.box.checked },
+          { filters: currentFilters(), scopeQids: scope ? scope.qids : null });
+      }
+    }));
+    main.appendChild(cta);
+    function refresh() {
+      savePrefs();
+      picker.recount();
+      var pool = applyMistakes(QBStore.filterQuestions(currentScope()));
+      var now = Date.now(), nNew = 0, nDue = 0;
+      pool.forEach(function (q) {
+        var st = RT.srs.get(q.id);
+        if (QBSR.isNew(st)) nNew++;
+        else if (QBSR.isDue(st, now)) nDue++;
+      });
+      statusBox.innerHTML = '';
+      var nTake = Math.min(nDue, +revIn.value || 0) + Math.min(nNew, +newIn.value || 0);
+      statusBox.appendChild(h('div', { class: 'deck-line', text: pool.length
+        ? nTake + ' cards this session · ' + nDue + ' due · ' + nNew + ' new · ' + pool.length + ' in scope'
+        : 'Nothing matches these filters. Widen the topic or source picks.' }));
+    }
+    refresh();
+  }
+
+  function check(label, on) {
+    var box = h('input', { type: 'checkbox', class: 'switch' });
+    box.checked = on;
+    return { el: h('label', { class: 'checkrow group-row' }, h('span', { class: 'grow title', text: label }), box), box: box };
+  }
+
+  function startSession(scope, opts, meta) {
+    var pool = QBStore.filterQuestions(scope);
+    if (opts.mistakesOnly) pool = pool.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
+    var now = Date.now();
+    var due = [], fresh = [];
+    pool.forEach(function (q) {
+      var s = RT.srs.get(q.id);
+      if (QBSR.isNew(s)) fresh.push(q);
+      else if (QBSR.isDue(s, now)) due.push({ q: q, due: s.due });
+    });
+    due.sort(function (a, b) { return a.due - b.due; });
+    var queue = due.slice(0, opts.maxRev === 0 ? 0 : (opts.maxRev || 100)).map(function (x) { return x.q; })
+      .concat(fresh.slice(0, opts.maxNew === 0 ? 0 : (opts.maxNew || 20)));
+    if (!queue.length) { toast('Nothing due and no new cards in this scope.'); return; }
+    _session = {
+      queue: queue, idx: 0, done: 0, again: 0, graded: {}, results: {},
+      setId: (meta && meta.setId) || null,
+      filters: (meta && meta.filters) || null,
+      scopeQids: (meta && meta.scopeQids) || null
+    };
+    persistSession();
+    location.hash = '#/cards/session';
+  }
+
+  QBUI.route('cards/session', function (params, main) {
+    if (!_session || _session.idx >= _session.queue.length) return sessionSummary(main);
+    var s = _session;
+    var q = s.queue[s.idx];
+    QBUI.setTitle('Card ' + (s.done + 1));
+    var inSet = s.setId ? setById(s.setId) : null;
+    var total = s.queue.length;
+    var bm = h('button', {
+      class: 'iconbtn bm-btn' + (RT.bookmarks.has(q.id) ? ' on' : ''), 'aria-label': 'Bookmark', html: QBUI.icon('star'),
+      onclick: function () {
+        QBUI.toggleBookmark(q.id).then(function (on) { bm.classList.toggle('on', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); });
+      }
+    });
+    main.appendChild(h('div', { class: 'fc-head' },
+      h('div', { class: 'grow' },
+        h('div', { class: 'fc-progress', text: (total - s.idx) + ' left' + (s.again ? ' · ' + s.again + ' relearn' : '') + (inSet ? ' · ' + inSet.name : '') }),
+        h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' }))),
+      bm));
+    main.appendChild(h('button', {
+      class: 'link-btn save-exit',
+      text: inSet ? 'Save and leave' : 'Save this session and leave',
+      onclick: function () {
+        if (!s.setId) {
+          var st = makeSet('cards', 'Session ' + new Date().toLocaleDateString(), s.filters || {}, s.scopeQids);
+          s.setId = st.id;
+        }
+        persistSession();
+        toast('Saved. Pick it up from the top of the flashcards screen.');
+        location.hash = '#/cards';
+      }
+    }));
+
+    var card = h('div', { class: 'fc-card' });
+    main.appendChild(h('div', { class: 'fc-stage' }, card));
+    var back = h('div', { class: 'fc-back' });  // revealed answer + grade sit BELOW the card
+    main.appendChild(back);
+
+    var answerable = q.kind === 'mcq' && !!q.answer && Object.keys(q.choices).length > 0;
+    var btns = {}, answered = false;
+
+    function buildFront() {
+      card.innerHTML = ''; back.innerHTML = '';
+      answered = false; btns = {};
+      card.appendChild(h('div', { class: 'side-label', text: [q.subjectArea || q.group, answerable ? null : 'tap to reveal'].filter(Boolean).join(' · ') }));
+      card.appendChild(h('div', { class: 'qstem', text: q.q }));
+      if (q.kind === 'mcq') {
+        QBStore.optionOrder(q).forEach(function (L, k) {
+          var shown = 'ABCDEFGH'.charAt(k);
+          var b = h('button', { class: 'choice', onclick: function (e) {
+            e.stopPropagation();
+            if (answerable) answer(L); else reveal();
+          } }, h('span', { class: 'letter', text: shown }), h('span', { text: q.choices[L] }));
+          btns[L] = b; card.appendChild(b);
+        });
+      }
+    }
+    // color the chosen button green/red (and mark the right one) WITHOUT wiping the card
+    function answer(L) {
+      if (answered) return;
+      answered = true;
+      var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+      var correct = keys.indexOf(L) >= 0;
+      btns[L].classList.add(correct ? 'correct' : 'wrong');
+      keys.forEach(function (K) { if (btns[K]) btns[K].classList.add('correct'); });
+      reveal();
+    }
+    function reveal() {
+      back.innerHTML = '';
+      back.appendChild(h('div', { class: 'solution' },
+        h('strong', { text: answerLine(q, 'No key recorded — grade yourself.') })));
+      var cb2 = correctionBlock(q); if (cb2) back.appendChild(cb2);
+      if (q.myNotes) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
+      var un = RT.usernotes.get(q.id);
+      if (un) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'My note: ' }), un));
+      back.appendChild(whyButton(q));
+      var fn = flagNote(q); if (fn) back.appendChild(fn);
+      // flip back: undo the answer and show the fresh options again
+      back.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function () { buildFront(); } }));
+      var state = RT.srs.get(q.id) || QBSR.newState();
+      var prev = QBSR.preview(state);
+      var row = h('div', { class: 'grade-row' });
+      [['Again', 'g0'], ['Hard', 'g1'], ['Good', 'g2'], ['Easy', 'g3']].forEach(function (def, g) {
+        row.appendChild(h('button', { class: def[1], onclick: function () { grade(g); } }, def[0], h('small', { text: prev[g] })));
+      });
+      back.appendChild(row);
+    }
+    function grade(g) {
+      var prevState = RT.srs.get(q.id) || QBSR.newState();
+      QBUI.setSrs(q.id, QBSR.grade(prevState, g));
+      QBUI.logAttempt(q.id, g >= 2, 'cards');
+      s.done++;
+      s.graded[q.id] = g;
+      s.results[q.id] = g >= 2;
+      if (g === 0) { // re-queue a few cards later
+        s.again++;
+        var pos = Math.min(s.idx + 5, s.queue.length);
+        s.queue.splice(pos, 0, q);
+      }
+      s.idx++;
+      persistSession();
+      QBUI.navigate();
+    }
+    // open/problem cards (or MCQ with no key): tap the card body to reveal
+    card.onclick = function () { if (!answerable && !answered) { answered = true; reveal(); } };
+    buildFront();
+  });
+
+  function sessionSummary(main) {
+    QBUI.setTitle('Session done');
+    var s = _session || { done: 0, again: 0, results: {} };
+    var right = 0, n = 0;
+    Object.keys(s.results || {}).forEach(function (k) { n++; if (s.results[k]) right++; });
+    persistSession();
+    var st = s.setId ? setById(s.setId) : null;
+    main.appendChild(h('div', { class: 'hero center' },
+      h('div', { class: 'big-score', text: n ? right + ' / ' + n : String(s.done) }),
+      h('div', { class: 'hero-sub', text: (n ? 'answered right · ' : 'cards reviewed · ') + s.again + ' sent to relearn' })));
+    if (st) {
+      main.appendChild(h('p', { class: 'muted', text: 'Saved to "' + st.name + '". Restart deals a fresh queue from the same filters.' }));
+      main.appendChild(h('button', { class: 'btn block', text: 'Restart this set', onclick: function () { restartSet(st); } }));
+    }
+    main.appendChild(h('button', { class: 'btn ' + (st ? 'secondary ' : '') + 'block', text: 'Back to Review', onclick: function () { _session = null; location.hash = '#/cards'; } }));
+    main.appendChild(h('button', { class: 'btn secondary block', text: 'Home', onclick: function () { _session = null; location.hash = '#/home'; } }));
+  }
+
+  // ================= PRIMERS =================
+  // The ladder: subject areas in program order. An area with an article page
+  // expands to its sections/subsections; areas without fall back to their note folders.
+  QBUI.route('primers', function (params, main) {
+    QBUI.setTitle('Library');
+    if (!St.primers.length) {
+      main.appendChild(h('div', { class: 'empty' },
+        h('p', { text: 'No primer notes loaded yet.' }),
+        h('button', { class: 'btn', text: 'Import notes (.md)', onclick: function () { location.hash = '#/import'; } })));
+      return;
+    }
+    loadMarks().then(function (marks) {
+      // REVIEWER: the short exam notes (summaries of the lessons) and their drills,
+      // grouped by subject, newest first
+      var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; });
+      if (revs.length) {
+        var bySubj = {};
+        revs.forEach(function (n) { (bySubj[n.subject || 'Other'] = bySubj[n.subject || 'Other'] || []).push(n); });
+        main.appendChild(h('div', { class: 'section-label big', text: 'Reviewer' }));
+        Object.keys(bySubj).sort().forEach(function (subj) {
+          var g = h('div', { class: 'group' });
+          g.appendChild(h('div', { class: 'group-head', text: subj }));
+          bySubj[subj].sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); })
+            .forEach(function (n) { g.appendChild(reviewerRow(n)); });
+          main.appendChild(g);
+        });
+        main.appendChild(h('div', { class: 'section-label big', text: 'Reading packs and subjects' }));
+      }
+      var mkeys = Object.keys(marks);
+      if (mkeys.length) {
+        var savedHeader = h('div', { class: 'grow' },
+          h('span', { class: 'title', text: '★ Saved sections' }),
+          h('span', { class: 'sub', text: mkeys.length + ' saved' }));
+        main.appendChild(h('div', { class: 'row-list' },
+          accordion(_exp.primers, '::saved', [savedHeader], function () {
+            var inner = h('div', { class: 'row-list' });
+            mkeys.sort(function (a, b) { return marks[a].ts - marks[b].ts; }).forEach(function (k) {
+              var mk = marks[k];
+              inner.appendChild(h('button', {
+                class: 'row-item',
+                onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(mk.path) + '&sec=' + encodeURIComponent(mk.id); }
+              }, h('div', { class: 'grow' },
+                h('span', { class: 'title', text: mk.title }),
+                h('span', { class: 'sub', text: mk.area })),
+                h('span', { class: 'chev', text: '›' })));
+            });
+            return inner;
+          })));
+      }
+
+      // one expandable row per reading pack: open the pack, or jump to a section
+      function packRow(n, keyPrefix) {
+        var heads = articleHeadings(n).filter(function (x) { return x.lvl === 2; });
+        var ph = h('div', { class: 'grow' },
+          h('span', { class: 'title', text: n.title }),
+          h('span', { class: 'sub', text: heads.length + ' sections' }));
+        return accordion(_exp.primers, keyPrefix + n.path, [ph], function () {
+          var inner = h('div', {});
+          inner.appendChild(h('button', { class: 'btn block', text: 'Open the reading pack', onclick: function () { location.hash = QBUI.noteHref(n); } }));
+          var il = h('div', { class: 'row-list' });
+          heads.forEach(function (hd) {
+            il.appendChild(h('button', {
+              class: 'row-item sec sec-2',
+              onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(n.path) + '&sec=' + encodeURIComponent(hd.id); }
+            }, h('div', { class: 'grow' }, h('span', { class: 'title', text: hd.text })), h('span', { class: 'chev', text: '›' })));
+          });
+          inner.appendChild(il);
+          return inner;
+        });
+      }
+
+      var list = h('div', { class: 'row-list' });
+      var used = { '_articles': 1, '_packs': 1 };
+      var shownSubjects = {};
+      courseLadder().forEach(function (c) {
+        var packs = packsFor(c.name);
+        var art = articleFor(c.name);
+        if (packs.length) {
+          used[c.name] = 1; shownSubjects[c.name] = 1;
+          var ph = h('div', { class: 'grow' },
+            h('span', { class: 'title', text: c.name }),
+            h('span', { class: 'sub', text: packs.length + (packs.length === 1 ? ' reading pack' : ' reading packs') }));
+          list.appendChild(accordion(_exp.primers, 'p:' + c.name, [ph], function () {
+            var inner = h('div', { class: 'row-list' });
+            packs.forEach(function (n) { inner.appendChild(packRow(n, 'pk:')); });
+            if (art) inner.appendChild(h('button', {
+              class: 'row-item', onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path); }
+            }, h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Subject overview page' }),
+              h('span', { class: 'sub', text: 'older article format' })), h('span', { class: 'chev', text: '›' })));
+            return inner;
+          }));
+        } else if (art) {
+          used[c.name] = 1;
+          var heads = articleHeadings(art).filter(function (x) { return x.lvl <= 3; });
+          var nSec = heads.filter(function (x) { return x.lvl === 2; }).length;
+          var header = h('div', { class: 'grow' },
+            h('span', { class: 'title', text: c.name }),
+            h('span', { class: 'sub', text: nSec + ' sections · ' + (c.supplementary ? 'supplementary article' : 'article') + ' · no reading pack yet' }));
+          list.appendChild(accordion(_exp.primers, 'a:' + c.name, [header], function () {
+            var inner = h('div', {});
+            inner.appendChild(h('button', {
+              class: 'btn block', text: 'Open the full page',
+              onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path); }
+            }));
+            var il = h('div', { class: 'row-list' });
+            heads.forEach(function (hd) {
+              il.appendChild(h('button', {
+                class: 'row-item sec sec-' + hd.lvl,
+                onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path) + '&sec=' + encodeURIComponent(hd.id); }
+              }, h('div', { class: 'grow' }, h('span', { class: 'title', text: hd.text })),
+                h('span', { class: 'chev', text: '›' })));
+            });
+            inner.appendChild(il);
+            return inner;
+          }));
+        } else if (St.primers.some(function (n) { return n.path.indexOf(c.name + '/') === 0; })) {
+          used[c.name] = 1;
+          var header2 = h('div', { class: 'grow' },
+            h('span', { class: 'title', text: c.name }),
+            h('span', { class: 'sub', text: 'notes' }));
+          list.appendChild(accordion(_exp.primers, c.name, [header2], function () {
+            var inner = h('div', {});
+            renderPrimerTree(inner, c.name, function (path) { location.hash = '#/primer?path=' + encodeURIComponent(path); }, null);
+            return inner.firstChild || inner;
+          }));
+        } else {
+          list.appendChild(h('button', { class: 'row-item pending' },
+            h('div', { class: 'grow' },
+              h('span', { class: 'title', text: c.name }),
+              h('span', { class: 'sub', text: 'article in preparation' }))));
+        }
+      });
+      main.appendChild(list);
+
+      // packs whose subject is not one of the ladder's subject areas
+      var orphan = St.primers.filter(function (n) { return n.kind === 'pack' && !shownSubjects[n.subject]; });
+      used['_reviewer'] = 1;
+      if (orphan.length) {
+        main.appendChild(h('p', { class: 'muted', text: 'Other reading packs' }));
+        var ol = h('div', { class: 'row-list' });
+        orphan.sort(function (a, b) { return numKey(a.num) < numKey(b.num) ? -1 : 1; })
+          .forEach(function (n) { ol.appendChild(packRow(n, 'po:')); });
+        main.appendChild(ol);
+      }
+
+      var extras = topFolders().filter(function (f) { return !used[f]; }).sort();
+      if (extras.length) {
+        main.appendChild(h('p', { class: 'muted', text: 'Other notes' }));
+        var xl = h('div', { class: 'row-list' });
+        extras.forEach(function (f) {
+          var cnt = St.primers.filter(function (n) { return n.path.indexOf(f + '/') === 0; }).length;
+          var xh = h('div', { class: 'grow' }, h('span', { class: 'title', text: '📁 ' + f }),
+            h('span', { class: 'sub', text: cnt + ' notes' }));
+          xl.appendChild(accordion(_exp.primers, f, [xh], function () {
+            var inner = h('div', {});
+            renderPrimerTree(inner, f, function (path) { location.hash = '#/primer?path=' + encodeURIComponent(path); }, null);
+            return inner.firstChild || inner;
+          }));
+        });
+        main.appendChild(xl);
+      }
+    });
+  });
+
+  QBUI.route('primer', function (params, main) {
+    var n = St.primerByPath[params.get('path')];
+    if (!n) return badLink(main);
+    _currentPrimerPath = n.path;
+    QBUI.setTitle(n.title);
+    main.appendChild(h('p', { class: 'crumbs' }, crumbLink('Primers', '#/primers'), ' / ' + n.title));
+    main.appendChild(QBUI.renderMarkdown(n.body));
+    var drawer = document.getElementById('drawer');
+    if (drawer && drawer.classList.contains('open')) {
+      renderPrimerTree(drawer, '', function (path, title) {
+        location.hash = '#/primer?path=' + encodeURIComponent(path);
+        closePrimerDrawer();
+      }, _currentPrimerPath);
+    }
+  });
+
+  // ================= ARTICLE (immersive subject-area page) =================
+  QBUI.route('article', function (params, main) {
+    var n = St.primerByPath[params.get('path')];
+    if (!n) return badLink(main);
+    QBUI.setTitle(n.title);
+    _article = { note: n, heads: articleHeadings(n) };
+    _curSec = null;
+    var md = QBUI.renderMarkdown(n.body);
+    var hs = Array.prototype.filter.call(md.querySelectorAll('h2, h3, h4'), function (el) { return !el.closest('blockquote, details'); });
+    // ids follow the parsed heading list (the Contents drawer and the Primers
+    // section links use it), falling back to the rendered text if the two disagree
+    var hids = hs.length === _article.heads.length
+      ? _article.heads.map(function (x) { return x.id; })
+      : QBUI.uniqueSlugs(hs.map(function (el) { return el.textContent; }));
+    for (var i = 0; i < hs.length; i++) hs[i].id = 'sec-' + hids[i];
+    if (n.drill) main.appendChild(h('button', {
+      class: 'drill-banner', onclick: function () { location.hash = '#/drill?id=' + encodeURIComponent(n.drill); }
+    }, h('span', { class: 'db-ic', html: QBUI.icon('bolt') }),
+      h('span', { class: 'grow' }, h('span', { class: 'title', text: 'Practise with the drill' }),
+        h('span', { class: 'sub', text: 'Step-by-step problems with a calculator keypad' })),
+      h('span', { class: 'chev' })));
+    main.appendChild(md);
+    main.appendChild(h('div', { style: 'height: 70px' }));
+    loadMarks().then(markBtnSync);
+    var sec = params.get('sec');
+    if (sec) setTimeout(function () {
+      var el = document.getElementById('sec-' + sec);
+      if (el && el.scrollIntoView) el.scrollIntoView();
+      _curSec = sec; markBtnSync();
+    }, 40);
+  });
+
+  // ================= SEARCH =================
+  QBUI.route('search', function (params, main) {
+    QBUI.setTitle('Search');
+    var input = h('input', { type: 'search', placeholder: 'Search questions & primers…', autofocus: 'autofocus' });
+    input.value = _searchQuery || '';
+    var histBox = h('div', { class: 'search-hist' });
+    var results = h('div');
+    main.appendChild(input); main.appendChild(histBox); main.appendChild(results);
+
+    function ensureHist() {
+      if (_searchHistory) return Promise.resolve(_searchHistory);
+      return QBDB.get('kv', 'searchHistory').then(function (v) { _searchHistory = v || []; return _searchHistory; });
+    }
+    function renderHist() {
+      histBox.innerHTML = '';
+      if (!_searchHistory || !_searchHistory.length) return;
+      histBox.appendChild(h('span', { class: 'muted hist-label', text: 'Recent:' }));
+      _searchHistory.slice(0, 12).forEach(function (term) {
+        histBox.appendChild(h('button', { class: 'chip hist-chip', text: term, onclick: function () { input.value = term; run(true); input.focus(); } }));
+      });
+      histBox.appendChild(h('button', { class: 'chip hist-clear', text: 'clear', onclick: function () { _searchHistory = []; QBDB.set('kv', 'searchHistory', []); renderHist(); } }));
+    }
+    function pushHist(term) {
+      if (!term || term.length < 2) return;
+      _searchHistory = (_searchHistory || []).filter(function (x) { return x.toLowerCase() !== term.toLowerCase(); });
+      _searchHistory.unshift(term);
+      if (_searchHistory.length > 30) _searchHistory = _searchHistory.slice(0, 30);
+      QBDB.set('kv', 'searchHistory', _searchHistory);
+      renderHist();
+    }
+    var timer = null;
+    input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { run(false); }, 220); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(timer); run(true); } });
+    input.addEventListener('blur', function () { pushHist(input.value.trim()); });
+    function run(record) {
+      var qtext = input.value.trim();
+      _searchQuery = qtext;
+      results.innerHTML = '';
+      if (qtext.length < 2) return;
+      if (record) pushHist(qtext);
+      var qs = QBStore.searchQuestions(qtext, 30);
+      var ps = QBStore.searchPrimers(qtext, 10);
+      if (ps.length) {
+        results.appendChild(h('p', { class: 'muted', text: 'Primers' }));
+        var pl = h('div', { class: 'row-list' });
+        ps.forEach(function (n) {
+          pl.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = QBUI.noteHref(n); } },
+            h('div', { class: 'grow' }, h('span', { class: 'title', text: n.title })), h('span', { class: 'chev', text: '›' })));
+        });
+        results.appendChild(pl);
+      }
+      if (qs.length) {
+        results.appendChild(h('p', { class: 'muted', text: 'Questions (' + qs.length + (qs.length === 30 ? '+' : '') + ')' }));
+        var ids = qs.map(function (x) { return x.id; });
+        var ql = h('div', { class: 'row-list' });
+        qs.forEach(function (q) { ql.appendChild(questionRow(q, ids)); });
+        results.appendChild(ql);
+      }
+      if (!qs.length && !ps.length) results.appendChild(h('div', { class: 'empty', text: 'No matches.' }));
+    }
+    ensureHist().then(function () {
+      renderHist();
+      if ((_searchQuery || '').length >= 2) run(false); // restore last results on re-entry
+    });
+    input.focus();
+  });
+
+  // ================= IMPORT =================
+  QBUI.route('import', function (params, main) {
+    QBUI.setTitle('Import data');
+
+    // ---- question banks ----
+    var c1 = h('div', { class: 'card' }, h('h3', { text: 'Question banks (.xlsx)' }),
+      h('p', { class: 'muted', text: 'Pick one or more updated workbooks (MATH / MD / PIPE Question Bank.xlsx). Column layout must match the project standard. Your study progress is kept — card history is tied to stable question IDs.' }));
+    var f1 = h('input', { type: 'file', accept: '.xlsx', multiple: 'multiple' });
+    c1.appendChild(f1);
+    var st1 = h('p', { class: 'muted' }); c1.appendChild(st1);
+    f1.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(f1.files);
+      if (!files.length) return;
+      st1.textContent = 'Parsing…';
+      Promise.all(files.map(function (f) {
+        return f.arrayBuffer().then(function (buf) { return { res: QBParser.parseWorkbook(buf, f.name), name: f.name }; });
+      })).then(function (parsed) {
+        // merge: keep current questions for groups NOT re-imported
+        var newGroups = {};
+        var merged = [];
+        var sheets = [];
+        parsed.forEach(function (p) { newGroups[p.res.group] = true; });
+        St.questions.forEach(function (q) { if (!newGroups[q.group]) merged.push(q); });
+        St.sheets.forEach(function (s) { if (!newGroups[s.group]) sheets.push(s); });
+        parsed.forEach(function (p) { merged = merged.concat(p.res.questions); sheets = sheets.concat(p.res.sheets); });
+        var summary = parsed.map(function (p) { return p.res.group + ': ' + p.res.questions.length; }).join(', ');
+        st1.textContent = 'Parsed ' + summary + '. Total after merge: ' + merged.length + '. Applying…';
+        return QBDB.set('kv', 'importedBank', {
+          questions: merged, sheets: sheets,
+          importedAt: Date.now(), files: parsed.map(function (p) { return p.name; })
+        });
+      }).then(function () { return QBStore.init(); })
+        .then(function () { toast('Bank updated ✓'); QBUI.navigate(); })
+        .catch(function (e) { st1.textContent = 'Import failed: ' + e.message; });
+    });
+    if (St.importedBankInfo) {
+      c1.appendChild(h('button', {
+        class: 'btn secondary block', text: 'Revert to bundled bank',
+        onclick: function () { QBDB.del('kv', 'importedBank').then(function () { return QBStore.init(); }).then(function () { toast('Reverted'); QBUI.navigate(); }); }
+      }));
+    }
+    main.appendChild(c1);
+
+    // ---- primers ----
+    var c2 = h('div', { class: 'card' }, h('h3', { text: 'Primer notes (.md)' }),
+      h('p', { class: 'muted', text: 'Pick your Obsidian vault notes (select all .md files, or a folder if your phone allows it). Wiki-links between them will work in-app.' }));
+    var f2 = h('input', { type: 'file', accept: '.md,.markdown,text/markdown', multiple: 'multiple' });
+    c2.appendChild(f2);
+    var st2 = h('p', { class: 'muted' }); c2.appendChild(st2);
+    f2.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(f2.files);
+      if (!files.length) return;
+      st2.textContent = 'Reading ' + files.length + ' notes…';
+      Promise.all(files.map(function (f) {
+        return f.text().then(function (body) {
+          var rel = f.webkitRelativePath || f.name;
+          return { path: rel, title: f.name.replace(/\.(md|markdown)$/i, ''), body: body };
+        });
+      })).then(function (notes) {
+        return QBDB.set('kv', 'importedPrimers', { notes: notes, importedAt: Date.now() });
+      }).then(function () { return QBStore.init(); })
+        .then(function () { toast('Primers updated ✓'); QBUI.navigate(); })
+        .catch(function (e) { st2.textContent = 'Import failed: ' + e.message; });
+    });
+    if (St.importedPrimersInfo) {
+      c2.appendChild(h('button', {
+        class: 'btn secondary block', text: 'Revert to bundled primers',
+        onclick: function () { QBDB.del('kv', 'importedPrimers').then(function () { return QBStore.init(); }).then(function () { toast('Reverted'); QBUI.navigate(); }); }
+      }));
+    }
+    main.appendChild(c2);
+
+    main.appendChild(h('p', { class: 'muted', text: 'Bundled data: ' + (St.meta.questionCount || '?') + ' questions, built ' + (St.meta.built ? new Date(St.meta.built).toLocaleDateString() : '?') + '.' }));
+  });
+
+  // ================= SETTINGS =================
+
+  // ================= CARD EDITOR =================
+  // Every field of a card, editable in the app. The bundled bank stays read-only: an edit
+  // is stored as an override keyed on the card id, laid over the card at load, and exported
+  // back to the workbook. That keeps the workbook the source of truth while letting a wrong
+  // taxonomy tag or a mangled option be fixed the moment it is spotted.
+
+  var EDIT_FIELDS = [
+    ['q',           'Question',      'area'],
+    ['A',           'Option A',      'line'],
+    ['B',           'Option B',      'line'],
+    ['C',           'Option C',      'line'],
+    ['D',           'Option D',      'line'],
+    ['answer',      'Answer letter', 'line'],
+    ['answerText',  'Answer text',   'line'],
+    ['correction',  'Correction (shown as a warning under the answer)', 'area'],
+    ['subjectArea', 'Subject area',  'line'],
+    ['topic',       'Topic',         'line'],
+    ['subtopic',    'Subtopic',      'line'],
+    ['type',        'Type',          'select', ['', 'Theory', 'Problem solving', 'Direct answer']],
+    ['status',      'Status',        'select', ['confirmed', 'unchecked', 'unknown']],
+    ['basis',       'Basis',         'area'],
+    ['flag',        'Flag',          'line'],
+    ['myNotes',     'MY NOTES',      'area'],
+    ['source',      'Source',        'line']
+  ];
+
+  function fieldValue(q, f) {
+    if (f === 'A' || f === 'B' || f === 'C' || f === 'D') return (q.choices && q.choices[f]) || '';
+    return q[f] == null ? '' : String(q[f]);
+  }
+
+  QBUI.route('edit', function (params, main) {
+    var id = params.get('id');
+    var q = St.byId[id];
+    if (!q) return badLink(main);
+    QBUI.setTitle('Edit ' + (q.no ? '#' + q.no : '') + ' · ' + q.sheet);
+
+    var rec = St.edits.get(id);
+    main.appendChild(h('p', { class: 'crumbs' },
+      h('span', { class: 'crumb-label', text: 'Card: ' }), h('span', { text: q.id })));
+    if (rec) {
+      main.appendChild(h('p', { class: 'muted', text:
+        'Edited ' + new Date(rec.at).toLocaleString() + '. Fields changed: ' +
+        Object.keys(rec.fields).join(', ') + '.' }));
+    }
+    main.appendChild(h('p', { class: 'muted', text:
+      'Edits are kept on this device and laid over the bundled bank. Export them from Settings, ' +
+      'then apply them to the workbook so the change becomes permanent.' }));
+
+    var inputs = {};
+    var original = {};
+    EDIT_FIELDS.forEach(function (spec) {
+      var f = spec[0], label = spec[1], kind = spec[2];
+      var val = fieldValue(q, f);
+      original[f] = (rec && f in rec.original) ? rec.original[f] : val;
+      var lab = h('label', { class: 'fieldlabel', text: label });
+      if (rec && f in rec.fields) {
+        lab.appendChild(h('span', { class: 'chip tiny-chip', text: 'changed' }));
+      }
+      main.appendChild(lab);
+      var el;
+      if (kind === 'area') el = h('textarea', { class: 'mynote edit-area' });
+      else if (kind === 'select') {
+        el = h('select', { class: 'edit-line' });
+        var optList = spec[3].slice();
+        if (f === 'type') {
+          // types created in the PC editor show up here too
+          var seen = {};
+          (St.questions || []).forEach(function (x) { if (x.type && optList.indexOf(x.type) < 0 && !seen[x.type]) { seen[x.type] = 1; } });
+          optList = optList.concat(Object.keys(seen).sort());
+        }
+        if (optList.indexOf(val) < 0) optList.push(val);
+        optList.forEach(function (o) { el.appendChild(h('option', { value: o, text: o || '(not set)' })); });
+      } else el = h('input', { type: 'text', class: 'edit-line' });
+      el.value = val;
+      inputs[f] = el;
+      main.appendChild(el);
+      // Taxonomy fields get their legal values offered, because typing a topic that the
+      // subject area does not own is the mistake this editor exists to fix, not to make.
+      if (f === 'subjectArea' || f === 'topic' || f === 'subtopic') {
+        var dl = h('datalist', { id: 'dl-' + f });
+        el.setAttribute('list', 'dl-' + f);
+        main.appendChild(dl);
+        var fill = function () {
+          dl.innerHTML = '';
+          var opts = [];
+          if (f === 'subjectArea') opts = QBStore.subjectAreas();
+          else {
+            var tops = QBStore.topicsFor(inputs.subjectArea ? inputs.subjectArea.value : q.subjectArea);
+            if (f === 'topic') opts = tops.map(function (t) { return t.name; });
+            else {
+              var cur = inputs.topic ? inputs.topic.value : q.topic;
+              tops.forEach(function (t) {
+                if (t.name.toLowerCase() === (cur || '').toLowerCase()) opts = t.subtopics;
+              });
+            }
+          }
+          opts.forEach(function (o) { dl.appendChild(h('option', { value: o })); });
+        };
+        el.addEventListener('focus', fill);
+        fill();
+      }
+      if (rec && f in rec.original && String(rec.original[f] || '') !== val) {
+        main.appendChild(h('p', { class: 'muted was-line', text: 'workbook says: ' + (rec.original[f] || '(empty)') }));
+      }
+    });
+
+    main.appendChild(h('button', {
+      class: 'btn block', text: 'Save changes',
+      onclick: function () {
+        var fields = {};
+        EDIT_FIELDS.forEach(function (spec) {
+          var f = spec[0];
+          var v = inputs[f].value;
+          if (f === 'answer') v = v.trim().toUpperCase().replace(/[^A-D]/g, '').slice(0, 1);
+          if (f === 'status') v = v.trim().toLowerCase();
+          if (String(v) !== String(fieldValue(q, f))) fields[f] = v;
+        });
+        if (!Object.keys(fields).length) { toast('Nothing changed'); return; }
+        if (fields.status && ['confirmed', 'unchecked', 'unknown'].indexOf(fields.status) < 0) {
+          toast('Status must be confirmed, unchecked or unknown'); return;
+        }
+        // A topic that its subject area does not own is the defect this editor is for.
+        // Warn, but do not block: the outline can legitimately be behind the bank.
+        var area = inputs.subjectArea.value.trim(), topic = inputs.topic.value.trim();
+        var owned = QBStore.topicsFor(area).map(function (t) { return t.name.toLowerCase(); });
+        if (topic && owned.length && owned.indexOf(topic.toLowerCase()) < 0) {
+          if (!confirm('"' + topic + '" is not a topic of "' + area + '".\n\nSave anyway?')) return;
+        }
+        QBStore.saveEdit(id, fields, original).then(function () {
+          toast('Saved');
+          location.hash = '#/q?id=' + encodeURIComponent(id);
+        });
+      }
+    }));
+
+    if (rec) {
+      main.appendChild(h('button', {
+        class: 'btn secondary block', text: '↺ Revert to the workbook',
+        onclick: function () {
+          QBStore.revertEdit(id).then(function () {
+            toast('Reverted');
+            location.hash = '#/q?id=' + encodeURIComponent(id);
+          });
+        }
+      }));
+    }
+    main.appendChild(h('button', {
+      class: 'btn secondary block', text: 'Cancel',
+      onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(id); }
+    }));
+  });
+
+  QBUI.route('settings', function (params, main) {
+    QBUI.setTitle('Settings');
+
+    main.appendChild(sectionLabel('Updates'));
+    main.appendChild(QBUpdate.settingsSection());
+
+    main.appendChild(sectionLabel('Appearance'));
+    var themes = [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']];
+    var seg = h('div', { class: 'segmented' });
+    themes.forEach(function (t) {
+      seg.appendChild(h('button', {
+        class: (St.settings.theme || 'auto') === t[0] ? 'on' : '', text: t[1],
+        onclick: function () {
+          St.settings.theme = t[0];
+          QBUI.applyTheme(t[0]);
+          QBStore.saveSettings();
+          Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.textContent === t[1]); });
+        }
+      }));
+    });
+    main.appendChild(h('div', { class: 'group' }, h('div', { class: 'group-row' }, seg)));
+
+    main.appendChild(sectionLabel('Cards'));
+    var cg = h('div', { class: 'group' });
+    // Several source documents printed the correct option first - one sheet keys A on 193
+    // of 320 consecutive cards - so the letter alone can carry you. Shuffling at deal time
+    // removes that without touching the data.
+    var shufBox = h('input', { type: 'checkbox', class: 'switch' });
+    shufBox.checked = St.settings.shuffleOptions !== false;
+    shufBox.addEventListener('change', function () {
+      St.settings.shuffleOptions = shufBox.checked;
+      QBStore.saveSettings();
+      toast(shufBox.checked ? 'Options will be shuffled' : 'Options shown in source order');
+    });
+    cg.appendChild(h('label', { class: 'checkrow group-row' }, h('span', { class: 'grow title', text: 'Shuffle answer options' }), shufBox));
+    cg.appendChild(h('button', { class: 'group-row action', text: 'Reshuffle every card', onclick: function () { QBStore.reshuffle(); toast('Reshuffled'); } }));
+    var npd = h('input', { type: 'text', inputmode: 'numeric', value: String(St.settings.newPerDay || 20) });
+    npd.addEventListener('blur', function () { St.settings.newPerDay = +npd.value || 20; QBStore.saveSettings(); });
+    cg.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'New cards per session' }), npd));
+    main.appendChild(cg);
+    main.appendChild(h('p', { class: 'footnote', text: 'A card keeps the same shuffle every time you meet it. Reshuffle deals every card a fresh order.' }));
+
+    main.appendChild(sectionLabel('Data'));
+    main.appendChild(h('div', { class: 'group' },
+      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/import'; } },
+        h('span', { class: 'grow title', text: 'Import a workbook or notes' }), h('span', { class: 'chev' }))));
+
+    // ---- card edits ----
+    var nEdits = St.edits.size;
+    main.appendChild(sectionLabel('Card edits and exports'));
+    main.appendChild(h('p', { class: 'footnote', text: nEdits
+      ? nEdits + ' card' + (nEdits === 1 ? '' : 's') + ' edited on this device. Export them and apply them to the workbook to make them permanent.'
+      : 'No cards edited on this device. Open any card and choose "Edit this card".' }));
+    if (nEdits) {
+      var list = h('div', { class: 'group' });
+      St.edits.forEach(function (rec, id) {
+        list.appendChild(h('button', {
+          class: 'row-item',
+          onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(id); }
+        }, h('div', { class: 'grow' },
+          h('div', { class: 'title', text: id }),
+          h('div', { class: 'sub', text: Object.keys(rec.fields).join(', ') }))));
+      });
+      main.appendChild(list);
+      main.appendChild(h('button', {
+        class: 'btn secondary block', text: 'Export card edits (JSON)',
+        onclick: function () {
+          var json = JSON.stringify(QBStore.editsExport(), null, 1);
+          var name = 'qbank-card-edits-' + new Date().toISOString().slice(0, 10) + '.json';
+          if (window.QBAndroid && window.QBAndroid.saveFile) {
+            window.QBAndroid.saveFile(name, json); toast('Saved to Downloads');
+          } else {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+            a.download = name; a.click();
+          }
+        }
+      }));
+    }
+
+    var xg = h('div', { class: 'group' });
+    main.appendChild(xg);
+    xg.appendChild(h('button', {
+      class: 'group-row action', text: 'Export progress (JSON)',
+      onclick: function () {
+        Promise.all([QBDB.getAll('srs'), QBDB.getAll('bookmarks'), QBDB.getAll('usernotes'), QBDB.getAll('log')]).then(function (r) {
+          var obj = { srs: {}, bookmarks: {}, usernotes: {}, log: [] , exportedAt: new Date().toISOString() };
+          r[0].forEach(function (v, k) { obj.srs[k] = v; });
+          r[1].forEach(function (v, k) { obj.bookmarks[k] = v; });
+          r[2].forEach(function (v, k) { obj.usernotes[k] = v; });
+          r[3].forEach(function (v) { obj.log.push(v); });
+          var json = JSON.stringify(obj);
+          if (window.QBAndroid && window.QBAndroid.saveFile) {
+            window.QBAndroid.saveFile('qbank-progress-' + new Date().toISOString().slice(0, 10) + '.json', json);
+            toast('Saved to Downloads');
+          } else {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+            a.download = 'qbank-progress.json';
+            a.click();
+          }
+        });
+      }
+    }));
+
+    xg.appendChild(h('button', {
+      class: 'group-row action', text: 'Export my notes for the spreadsheet',
+      onclick: function () {
+        QBDB.getAll('usernotes').then(function (m) {
+          var edits = {};
+          m.forEach(function (v, k) { if (v && String(v).trim()) edits[k] = { 'MY NOTES': String(v) }; });
+          var n = Object.keys(edits).length;
+          if (!n) { toast('No notes to export yet.'); return; }
+          var payload = { type: 'qbank-edits', schema: 1, exportedAt: new Date().toISOString(), edits: edits };
+          var json = JSON.stringify(payload, null, 2);
+          var fname = 'qbank-edits-' + new Date().toISOString().slice(0, 10) + '.json';
+          if (window.QBAndroid && window.QBAndroid.saveFile) {
+            window.QBAndroid.saveFile(fname, json);
+            toast(n + ' note(s) saved to Downloads');
+          } else {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+            a.download = fname;
+            a.click();
+          }
+        });
+      }
+    }));
+
+    main.appendChild(h('div', { class: 'group' }, h('button', {
+      class: 'group-row action danger', text: 'Reset all study progress',
+      onclick: function () {
+        if (!confirm('Delete all card history, attempts, bookmarks and notes?')) return;
+        Promise.all([QBDB.clear('srs'), QBDB.clear('log'), QBDB.clear('bookmarks'), QBDB.clear('usernotes')])
+          .then(QBUI.loadRuntime).then(function () { toast('Progress cleared'); });
+      }
+    })));
+
+    main.appendChild(h('p', { class: 'footnote center', text: 'QBank · ' + (St.meta.questionCount || 0) + ' questions · ' + (St.meta.primerCount || 0) + ' notes · data built ' + (St.meta.built ? new Date(St.meta.built).toLocaleDateString() : 'n/a') }));
+  });
+
+  return { openDrawer: openPrimerDrawer, closeDrawer: closePrimerDrawer,
+    openArticleContents: openArticleContents, toggleSectionMark: toggleSectionMark,
+    onArticleScroll: onArticleScroll };
+})();
