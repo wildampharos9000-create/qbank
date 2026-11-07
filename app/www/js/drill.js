@@ -538,6 +538,7 @@ var QBDrill = (function () {
     var c = padCfg();
     pad.style.setProperty('--key-h', c.key + 'px');
     pad.style.bottom = c.lift + 'px';
+    pad.style.maxHeight = 'calc(100vh - ' + (c.lift + 16) + 'px)';
     pad.classList.toggle('lifted', c.lift > 0 || c.width < 100);
     if (c.width >= 100) { pad.style.width = ''; pad.style.left = '0'; pad.style.right = '0'; pad.style.transform = ''; }
     else {
