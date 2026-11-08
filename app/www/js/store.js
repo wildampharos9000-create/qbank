@@ -350,12 +350,26 @@
     });
   }
 
+  // The bank comes as one file per subject area (data/bank/index.json lists them); the cards
+  // are put back in their original order. data/bank.json is the older single-file form.
+  function loadBank() {
+    return fetchJson('data/bank/index.json').then(function (ix) {
+      return Promise.all(ix.parts.map(function (p) { return fetchJson('data/bank/' + p.file); })).then(function (lists) {
+        var qs = [];
+        lists.forEach(function (l) { for (var i = 0; i < l.length; i++) qs.push(l[i]); });
+        qs.sort(function (a, b) { return a._i - b._i; });
+        qs.forEach(function (q) { delete q._i; });
+        return { questions: qs, sheets: ix.sheets || [] };
+      });
+    }, function () { return fetchJson('data/bank.json'); });
+  }
+
   /* provider: optional {bank, taxonomy, primers, meta} for tests */
   function init(provider) {
     var pData = provider
       ? Promise.resolve(provider)
       : Promise.all([
-          fetchJson('data/bank.json'), fetchJson('data/taxonomy.json'),
+          loadBank(), fetchJson('data/taxonomy.json'),
           fetchJson('data/primers.json'), fetchJson('data/meta.json')
         ]).then(function (r) { return { bank: r[0], taxonomy: r[1], primers: r[2], meta: r[3] }; });
 
