@@ -1,0 +1,1 @@
+$COP = \frac{Q_{A}}{W_{in}} = \frac{T_{L}}{T_{H} - T_{L}}$

@@ -1,0 +1,3 @@
+- $\eta$ = $\frac{W_{net}}{Q_{a}}$ = $\frac{Q_{a} - Q_{r}}{Q_{a}}$
+- $\eta$ = $1 - \frac{Q_{r}}{Q_{a}}$
+- $\eta$ = $1 - \frac{T_{H}}{T_{L}}$

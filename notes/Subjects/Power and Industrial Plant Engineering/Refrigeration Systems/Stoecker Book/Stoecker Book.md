@@ -1,0 +1,1 @@
+![[Applications of refrigeration and air conditioning]]

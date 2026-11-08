@@ -1,0 +1,1 @@
+W<sub>net</sub> = Q<sub>a</sub> - Q<sub>r</sub>

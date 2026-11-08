@@ -1,0 +1,4 @@
+- 1-2 reversible, adiabatic compression 
+- 2-3 reversible, heat rejection
+- 3-4 irreversible expansion
+- 4-1 reversible heat addition
