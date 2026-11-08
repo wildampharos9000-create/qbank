@@ -1,0 +1,13 @@
+# Basic Occupational Safety and Health
+
+## Course Description
+Philippine OSH standards and RA 11058: occupational health hazards (chemical, physical, biological, ergonomic, psychosocial) and their control; risk assessment and hazard identification; personal protective equipment (PPE); safety programs and committees; accident investigation and reporting; fire safety; emergency preparedness; and OSH management systems (OSHAS 18001/ISO 45001).
+
+## Units
+Lec 3 units
+
+## Prerequisites
+None
+
+---
+*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*

@@ -1,0 +1,13 @@
+# Engineering Economics
+
+## Course Description
+Economic analysis of engineering decisions: time value of money, cash flow diagrams, present worth, annual worth, rate of return, benefit-cost analysis, depreciation methods, income taxes, inflation, break-even and sensitivity analysis, and capital budgeting.
+
+## Units
+Lec 3 units
+
+## Prerequisites
+None
+
+---
+*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
