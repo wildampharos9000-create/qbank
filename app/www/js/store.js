@@ -450,9 +450,26 @@
     q.edited = true;
   }
 
+  function bankValue(q, f) {
+    if (/^[A-D]$/.test(f)) return ((q.choices && q.choices[f]) || '').trim();
+    return (q[f] == null ? '' : String(q[f])).trim();
+  }
   function applyEdits() {
     if (!S.edits || !S.edits.size) return;
-    S.edits.forEach(function (rec, id) { applyOne(id, rec); });
+    S.edits.forEach(function (rec, id) {
+      // Once the PC has written an edit into the workbook, the bank already says the same
+      // thing; that part of the edit is spent and is dropped here.
+      var q = S.byId[id];
+      if (q && rec && rec.fields) {
+        var spent = Object.keys(rec.fields).filter(function (f) { return bankValue(q, f) === String(rec.fields[f] == null ? '' : rec.fields[f]).trim(); });
+        if (spent.length) {
+          spent.forEach(function (f) { delete rec.fields[f]; if (rec.original) delete rec.original[f]; });
+          if (!Object.keys(rec.fields).length) { S.edits.delete(id); dbDel('edits', id); return; }
+          dbSet('edits', id, rec);
+        }
+      }
+      applyOne(id, rec);
+    });
   }
 
   /** Save an edit and rebuild everything that depends on it. Returns a promise. */
