@@ -61,7 +61,7 @@
     // Find a topic under a course, creating it if the outline has not got it yet. A topic
     // invented here sits at the end of its course, which keeps the outline's own order.
     function topicUnder(course, name) {
-      var want = name || '(untagged)';
+      var want = name || 'General';   // a card filed without a topic sits under its subject's General
       var t = course.topics.find(function (x) { return lc(x.name) === lc(want); });
       if (!t) { t = { name: want, subtopics: [], qids: [] }; course.topics.push(t); }
       return t;

@@ -190,6 +190,14 @@ var QBUI = (function () {
     var div = h('div', { class: 'md', html: html });
     renderMathIn(div, mathStore);
     transformCallouts(div);
+    // a table scrolls sideways inside its own box; the box is what keeps it from widening the page
+    var tbls = div.querySelectorAll('table');
+    for (var ti = 0; ti < tbls.length; ti++) {
+      var wrap = document.createElement('div');
+      wrap.className = 'tbl-wrap';
+      tbls[ti].parentNode.insertBefore(wrap, tbls[ti]);
+      wrap.appendChild(tbls[ti]);
+    }
     var imgs = div.querySelectorAll('img');
     for (var ii = 0; ii < imgs.length; ii++) imgs[ii].setAttribute('loading', 'lazy');
     div.addEventListener('click', function (e) {

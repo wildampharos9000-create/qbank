@@ -339,6 +339,25 @@ var QBViews = (function () {
     var r = document.documentElement.style;
     r.setProperty('--rd-size', READ_SIZES[_rp.size] + 'px');
     document.body.classList.toggle('rd-serif', !!_rp.serif);
+    fitInlineMath();
+  }
+  // An inline formula longer than the line cannot wrap; it gets its own sideways scroll
+  // instead of pushing the page wider than the screen.
+  function fitInlineMath() {
+    var md = document.querySelector('#screen .md.reader');
+    if (!md) return;
+    var W = md.clientWidth;
+    var ks = md.querySelectorAll('.katex');
+    for (var i = 0; i < ks.length; i++) {
+      var k = ks[i];
+      if (k.closest('.katex-display, .math-display, .tbl-wrap')) continue;
+      var box = k.parentElement && k.parentElement.classList.contains('math-wide') ? k.parentElement : null;
+      if (box) { box.classList.remove('math-wide'); }
+      if (k.getBoundingClientRect().width > (k.closest('li, .callout, p, td') || md).clientWidth - 2) {
+        if (!box) { box = document.createElement('span'); k.parentNode.insertBefore(box, k); box.appendChild(k); }
+        box.classList.add('math-wide');
+      }
+    }
   }
   QBDB.get('kv', 'readerPrefs').then(function (v) { if (v) _rp = Object.assign(_rp, v); applyReaderPrefs(); });
   function openTextSettings() {
@@ -1754,6 +1773,7 @@ var QBViews = (function () {
         onArticleScroll();
       }, 40);
     });
+    setTimeout(fitInlineMath, 0);
   });
 
   // ================= SEARCH =================
