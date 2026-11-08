@@ -293,7 +293,8 @@ var QBViews = (function () {
     if (!b || !_article) return;
     var id = _curSec || (_article.heads[0] && _article.heads[0].id);
     var on = !!(_marks && id && _marks[_article.note.path + '#' + id]);
-    b.innerHTML = '<span class="ic">' + (on ? '★' : '☆') + '</span>' + (on ? 'Saved' : 'Save section');
+    b.innerHTML = '<span class="ic">' + QBUI.icon(on ? 'bookmarkOn' : 'bookmark') + '</span>' + (on ? 'Saved' : 'Save section');
+    b.classList.toggle('on', on);
   }
   function onArticleScroll() {
     if (!_article) return;
@@ -305,6 +306,67 @@ var QBViews = (function () {
     }
     _curSec = cur ? cur.replace(/^sec-/, '') : null;
     markBtnSync();
+    var doc = document.documentElement;
+    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var frac = Math.min(1, Math.max(0, window.scrollY / max));
+    var bar = document.getElementById('readProgress');
+    if (bar) bar.style.transform = 'scaleX(' + frac + ')';
+    var hd = document.querySelector('#screen .rd-title');
+    document.body.classList.toggle('rd-scrolled', !!hd && hd.getBoundingClientRect().bottom < 56);
+    rememberPlace(frac);
+  }
+
+  // Where each page was left, so it opens there again and the Library can say how far along it is.
+  var _places = null, _placeTimer = null;
+  function loadPlaces() {
+    if (_places) return Promise.resolve(_places);
+    return QBDB.get('kv', 'readPlaces').then(function (v) { return (_places = v || {}); });
+  }
+  function rememberPlace(frac) {
+    if (!_article || !_places) return;
+    var path = _article.note.path;
+    var prev = _places[path] || {};
+    var done = !!prev.done || frac >= 0.97;
+    _places[path] = { y: window.scrollY, frac: frac, done: done, ts: Date.now() };
+    clearTimeout(_placeTimer);
+    _placeTimer = setTimeout(function () { QBDB.set('kv', 'readPlaces', _places); }, 600);
+  }
+
+  // Reader text settings: size and typeface, kept on this device.
+  var READ_SIZES = [15, 16, 17, 19, 21];
+  var _rp = { size: 2, serif: false };
+  function applyReaderPrefs() {
+    var r = document.documentElement.style;
+    r.setProperty('--rd-size', READ_SIZES[_rp.size] + 'px');
+    document.body.classList.toggle('rd-serif', !!_rp.serif);
+  }
+  QBDB.get('kv', 'readerPrefs').then(function (v) { if (v) _rp = Object.assign(_rp, v); applyReaderPrefs(); });
+  function openTextSettings() {
+    var h2 = QBUI.h;
+    var sizeRow = h2('div', { class: 'rd-size' });
+    var smaller = h2('button', { class: 'rd-a small', text: 'A', 'aria-label': 'Smaller text' });
+    var larger = h2('button', { class: 'rd-a large', text: 'A', 'aria-label': 'Larger text' });
+    var dots = h2('div', { class: 'rd-dots' });
+    function paint() {
+      dots.innerHTML = '';
+      READ_SIZES.forEach(function (_, i) { dots.appendChild(h2('span', { class: i <= _rp.size ? 'on' : '' })); });
+      smaller.disabled = _rp.size === 0; larger.disabled = _rp.size === READ_SIZES.length - 1;
+      fonts.forEach(function (b) { b.classList.toggle('on', b._serif === !!_rp.serif); });
+      applyReaderPrefs();
+      QBDB.set('kv', 'readerPrefs', _rp);
+    }
+    smaller.onclick = function () { if (_rp.size > 0) { _rp.size--; paint(); } };
+    larger.onclick = function () { if (_rp.size < READ_SIZES.length - 1) { _rp.size++; paint(); } };
+    sizeRow.appendChild(smaller); sizeRow.appendChild(dots); sizeRow.appendChild(larger);
+    var fontRow = h2('div', { class: 'segmented rd-font' });
+    var fonts = [['Original', false], ['Serif', true]].map(function (f) {
+      var b = h2('button', { class: f[1] ? 'serif' : '', text: f[0], onclick: function () { _rp.serif = f[1]; paint(); } });
+      b._serif = f[1];
+      fontRow.appendChild(b);
+      return b;
+    });
+    paint();
+    QBCards.sheet({ title: 'Text', content: h2('div', null, sizeRow, fontRow), cancelText: 'Done' });
   }
   function toggleSectionMark() {
     if (!_article) return;
@@ -420,13 +482,19 @@ var QBViews = (function () {
       linkText ? h('a', { href: href, text: linkText }) : null);
   }
   // one reviewer note as a row; a reviewer with a drill gets a Drill button
-  function reviewerRow(n) {
+  function nSecOf(n) { return articleHeadings(n).filter(function (x) { return x.lvl === 2; }).length; }
+  function placeText(n) {
+    var p = _places && _places[n.path];
+    if (!p) return '';
+    return p.done ? 'Finished' : (Math.round(p.frac * 100) >= 2 ? Math.round(p.frac * 100) + '% read' : '');
+  }
+  function reviewerRow(n, inGroup) {
     var lesson = (n.lesson || '').match(/^Lesson\s+[\d.]+/);
-    var sub = [lesson ? lesson[0] : '', n.subject].filter(Boolean).join(' · ');
+    var sub = [lesson ? lesson[0] : '', inGroup ? '' : n.subject, placeText(n)].filter(Boolean).join(' · ');
     var row = h('div', { class: 'group-row rev-row' },
       h('button', { class: 'grow rev-open', onclick: function () { location.hash = QBUI.noteHref(n); } },
         h('span', { class: 'title', text: n.title.replace(/\s+-\s+Reviewer$/, '') }),
-        h('span', { class: 'sub', text: sub || 'Reviewer' })));
+        sub ? h('span', { class: 'sub', text: sub }) : null));
     if (n.drill) row.appendChild(h('button', {
       class: 'capsule', text: 'Drill',
       onclick: function () { location.hash = '#/drill?id=' + encodeURIComponent(n.drill); }
@@ -1458,7 +1526,19 @@ var QBViews = (function () {
         h('button', { class: 'btn', text: 'Import notes (.md)', onclick: function () { location.hash = '#/import'; } })));
       return;
     }
-    loadMarks().then(function (marks) {
+    Promise.all([loadMarks(), loadPlaces()]).then(function (res) {
+      var marks = res[0];
+      // the page left half-read most recently
+      var last = Object.keys(_places).filter(function (k) { return St.primerByPath[k] && !_places[k].done && _places[k].frac > 0.02; })
+        .sort(function (a, b) { return _places[b].ts - _places[a].ts; })[0];
+      if (last) {
+        var ln = St.primerByPath[last];
+        main.appendChild(h('button', { class: 'continue-card', onclick: function () { location.hash = QBUI.noteHref(ln); } },
+          h('span', { class: 'cc-kicker', text: 'Continue reading' }),
+          h('span', { class: 'cc-title', text: ln.title.replace(/\s+-\s+Reviewer$/, '') }),
+          h('span', { class: 'cc-bar' }, h('span', { style: 'width:' + Math.round(_places[last].frac * 100) + '%' })),
+          h('span', { class: 'cc-sub', text: Math.round(_places[last].frac * 100) + '% read' })));
+      }
       // REVIEWER: the short exam notes (summaries of the lessons) and their drills,
       // grouped by subject, newest first
       var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; });
@@ -1470,10 +1550,10 @@ var QBViews = (function () {
           var g = h('div', { class: 'group' });
           g.appendChild(h('div', { class: 'group-head', text: subj }));
           bySubj[subj].sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); })
-            .forEach(function (n) { g.appendChild(reviewerRow(n)); });
+            .forEach(function (n) { g.appendChild(reviewerRow(n, true)); });
           main.appendChild(g);
         });
-        main.appendChild(h('div', { class: 'section-label big', text: 'Reading packs and subjects' }));
+        main.appendChild(h('div', { class: 'section-label big', text: 'Subjects' }));
       }
       var mkeys = Object.keys(marks);
       if (mkeys.length) {
@@ -1502,7 +1582,7 @@ var QBViews = (function () {
         var heads = articleHeadings(n).filter(function (x) { return x.lvl === 2; });
         var ph = h('div', { class: 'grow' },
           h('span', { class: 'title', text: n.title }),
-          h('span', { class: 'sub', text: heads.length + ' sections' }));
+          h('span', { class: 'sub', text: heads.length + ' sections' + (placeText(n) ? ' · ' + placeText(n) : '') }));
         return accordion(_exp.primers, keyPrefix + n.path, [ph], function () {
           var inner = h('div', {});
           inner.appendChild(h('button', { class: 'btn block', text: 'Open the reading pack', onclick: function () { location.hash = QBUI.noteHref(n); } }));
@@ -1535,7 +1615,7 @@ var QBViews = (function () {
             if (art) inner.appendChild(h('button', {
               class: 'row-item', onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path); }
             }, h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Subject overview page' }),
-              h('span', { class: 'sub', text: 'older article format' })), h('span', { class: 'chev', text: '›' })));
+              h('span', { class: 'sub', text: nSecOf(art) + ' sections' })), h('span', { class: 'chev', text: '›' })));
             return inner;
           }));
         } else if (art) {
@@ -1544,7 +1624,7 @@ var QBViews = (function () {
           var nSec = heads.filter(function (x) { return x.lvl === 2; }).length;
           var header = h('div', { class: 'grow' },
             h('span', { class: 'title', text: c.name }),
-            h('span', { class: 'sub', text: nSec + ' sections · ' + (c.supplementary ? 'supplementary article' : 'article') + ' · no reading pack yet' }));
+            h('span', { class: 'sub', text: nSec + ' sections · ' + (c.supplementary ? 'supplementary article' : 'article') }));
           list.appendChild(accordion(_exp.primers, 'a:' + c.name, [header], function () {
             var inner = h('div', {});
             inner.appendChild(h('button', {
@@ -1572,12 +1652,8 @@ var QBViews = (function () {
             renderPrimerTree(inner, c.name, function (path) { location.hash = '#/primer?path=' + encodeURIComponent(path); }, null);
             return inner.firstChild || inner;
           }));
-        } else {
-          list.appendChild(h('button', { class: 'row-item pending' },
-            h('div', { class: 'grow' },
-              h('span', { class: 'title', text: c.name }),
-              h('span', { class: 'sub', text: 'article in preparation' }))));
         }
+        // a subject with nothing to read yet is left out rather than listed empty
       });
       main.appendChild(list);
 
@@ -1631,10 +1707,23 @@ var QBViews = (function () {
   QBUI.route('article', function (params, main) {
     var n = St.primerByPath[params.get('path')];
     if (!n) return badLink(main);
-    QBUI.setTitle(n.title);
+    QBUI.setTitle(n.title.replace(/\s+-\s+Reviewer$/, ''));
     _article = { note: n, heads: articleHeadings(n) };
     _curSec = null;
     var md = QBUI.renderMarkdown(n.body);
+    md.classList.add('reader');
+    // the page's own H1 becomes the large title of the header below
+    var h1 = md.querySelector('h1');
+    if (h1 && h1 === md.firstElementChild) h1.remove();
+    var words = (n.body || '').replace(/\$[^$]*\$/g, ' x ').split(/\s+/).length;
+    var nSec = _article.heads.filter(function (x) { return x.lvl === 2; }).length;
+    var kicker = n.kind === 'reviewer'
+      ? [n.subject, (n.lesson || '').match(/^Lesson\s+[\d.]+/) ? (n.lesson.match(/^Lesson\s+[\d.]+/)[0]) : ''].filter(Boolean).join(' \u00b7 ')
+      : (n.subject || (n.kind === 'pack' ? 'Reading pack' : 'Subject page'));
+    var head = h('header', { class: 'rd-head' },
+      kicker ? h('div', { class: 'rd-kicker', text: kicker }) : null,
+      h('h1', { class: 'rd-title', text: ((h1 && h1.textContent.trim()) || n.title).replace(/\s+-\s+Reviewer$/, '') }),
+      h('div', { class: 'rd-meta', text: (nSec ? nSec + ' section' + (nSec === 1 ? '' : 's') + ' \u00b7 ' : '') + 'about ' + Math.max(1, Math.round(words / 200)) + ' min' }));
     var hs = Array.prototype.filter.call(md.querySelectorAll('h2, h3, h4'), function (el) { return !el.closest('blockquote, details'); });
     // ids follow the parsed heading list (the Contents drawer and the Primers
     // section links use it), falling back to the rendered text if the two disagree
@@ -1642,21 +1731,29 @@ var QBViews = (function () {
       ? _article.heads.map(function (x) { return x.id; })
       : QBUI.uniqueSlugs(hs.map(function (el) { return el.textContent; }));
     for (var i = 0; i < hs.length; i++) hs[i].id = 'sec-' + hids[i];
-    if (n.drill) main.appendChild(h('button', {
-      class: 'drill-banner', onclick: function () { location.hash = '#/drill?id=' + encodeURIComponent(n.drill); }
+    if (n.drill) head.appendChild(h('button', {
+      class: 'drill-banner rd-drill', onclick: function () { location.hash = '#/drill?id=' + encodeURIComponent(n.drill); }
     }, h('span', { class: 'db-ic', html: QBUI.icon('bolt') }),
       h('span', { class: 'grow' }, h('span', { class: 'title', text: 'Practise with the drill' }),
-        h('span', { class: 'sub', text: 'Step-by-step problems with a calculator keypad' })),
+        h('span', { class: 'sub', text: 'Problems with a calculator keypad' })),
       h('span', { class: 'chev' })));
+    main.appendChild(head);
     main.appendChild(md);
-    main.appendChild(h('div', { style: 'height: 70px' }));
+    main.appendChild(h('div', { class: 'rd-end' }, h('span', { text: 'End of ' + ((h1 && h1.textContent.trim()) || n.title) })));
     loadMarks().then(markBtnSync);
     var sec = params.get('sec');
-    if (sec) setTimeout(function () {
-      var el = document.getElementById('sec-' + sec);
-      if (el && el.scrollIntoView) el.scrollIntoView();
-      _curSec = sec; markBtnSync();
-    }, 40);
+    loadPlaces().then(function (pl) {
+      setTimeout(function () {
+        if (sec) {
+          var el = document.getElementById('sec-' + sec);
+          if (el && el.scrollIntoView) el.scrollIntoView();
+          _curSec = sec; markBtnSync();
+        } else if (pl[n.path] && pl[n.path].y > 200 && !pl[n.path].done) {
+          window.scrollTo(0, pl[n.path].y);   // pick up where it was left
+        }
+        onArticleScroll();
+      }, 40);
+    });
   });
 
   // ================= SEARCH =================
@@ -1947,5 +2044,5 @@ var QBViews = (function () {
 
   return { openDrawer: openPrimerDrawer, closeDrawer: closePrimerDrawer,
     openArticleContents: openArticleContents, toggleSectionMark: toggleSectionMark,
-    onArticleScroll: onArticleScroll };
+    onArticleScroll: onArticleScroll, openTextSettings: openTextSettings };
 })();

@@ -8,6 +8,7 @@
     if (ic && ic.getAttribute('data-icon')) ic.innerHTML = QBUI.icon(ic.getAttribute('data-icon'));
     b.addEventListener('click', function () { location.hash = b.getAttribute('data-nav'); });
   });
+  document.querySelectorAll('#articleBar .ic[data-icon]').forEach(function (ic) { ic.innerHTML = QBUI.icon(ic.getAttribute('data-icon')); });
   document.getElementById('backBtn').addEventListener('click', function () { history.back(); });
   document.getElementById('backBtn').innerHTML = QBUI.icon('back');
   var mb = document.getElementById('menuBtn'); if (mb) mb.innerHTML = QBUI.icon('menu');
@@ -26,6 +27,8 @@
   if (artBack) artBack.addEventListener('click', function () { history.back(); });
   if (artMark) artMark.addEventListener('click', function () { QBViews.toggleSectionMark(); });
   if (artContents) artContents.addEventListener('click', function () { QBViews.openArticleContents(); });
+  var artText = document.getElementById('artTextBtn');
+  if (artText) artText.addEventListener('click', function () { QBViews.openTextSettings(); });
   window.addEventListener('scroll', function () {
     if (QBUI.parseHash().path === 'article') QBViews.onArticleScroll();
   }, { passive: true });

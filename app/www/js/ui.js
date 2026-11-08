@@ -312,7 +312,11 @@ var QBUI = (function () {
     back: '<path d="m15 18-6-6 6-6"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
-    stack: '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6.5 6h11M9 3h6"/>'
+    stack: '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6.5 6h11M9 3h6"/>',
+    toc: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="18" r=".9" fill="currentColor"/>',
+    bookmark: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',
+    bookmarkOn: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor"/>',
+    textsize: '<path d="M3 18 7.5 6 12 18M4.6 14h5.8M14 18l3.25-8.5L20.5 18M15.1 15.3h4.3"/>'
   };
   function icon(name) {
     return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
