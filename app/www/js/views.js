@@ -445,7 +445,8 @@ var QBViews = (function () {
         h('div', { class: 'hero-num', text: String(due) }),
         h('div', { class: 'hero-cap' },
           h('div', { class: 'hero-title', text: due === 1 ? 'card due' : 'cards due' }),
-          h('div', { class: 'hero-sub', text: learned ? learned + ' in rotation' : 'Start a deck to build your rotation' }))));
+          learned ? h('button', { class: 'hero-sub hero-link', text: learned + ' in rotation \u203a', onclick: function () { location.hash = '#/cardbrowser?filter=rotation'; } })
+                  : h('div', { class: 'hero-sub', text: 'Start a deck to build your rotation' }))));
     hero.appendChild(h('button', {
       class: 'btn block', text: due ? 'Review now' : 'Study new cards',
       onclick: function () { if (due) startSession(defaultScope(), { maxNew: 0, maxRev: 500 }); else location.hash = '#/cards'; }

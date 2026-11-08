@@ -563,7 +563,24 @@
         });
       });
     });
+    // topics and subtopics that cards already carry but the outline has not got, such as one
+    // typed in with "Other..." on this phone, are offered too
+    (S.questions || []).forEach(function (q) {
+      if (lc(q.subjectArea) !== lc(area) || !q.topic) return;
+      var t = out.find(function (x) { return lc(x.name) === lc(q.topic); });
+      if (!t) { t = { name: q.topic, subtopics: [], own: true }; out.push(t); }
+      if (q.subtopic && !t.subtopics.some(function (x) { return lc(x) === lc(q.subtopic); })) t.subtopics.push(q.subtopic);
+    });
     return out;
+  }
+  /** Subject areas that cards carry but the outline has not got. */
+  function extraAreas() {
+    var known = {}, out = [];
+    subjectAreas().forEach(function (a) { known[lc(a)] = 1; });
+    (S.questions || []).forEach(function (q) {
+      if (q.subjectArea && !known[lc(q.subjectArea)]) { known[lc(q.subjectArea)] = 1; out.push(q.subjectArea); }
+    });
+    return out.sort();
   }
 
   function editsExport() {
@@ -623,7 +640,7 @@
     state: S,
     init: init,
     optionOrder: optionOrder,
-    saveEdit: saveEdit, saveEdits: saveEdits,
+    saveEdit: saveEdit, saveEdits: saveEdits, extraAreas: extraAreas,
     revertEdit: revertEdit,
     editsExport: editsExport,
     subjectAreas: subjectAreas,

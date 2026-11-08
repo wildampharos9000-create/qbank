@@ -233,6 +233,8 @@ var QBCards = (function () {
     ((St._taxonomy || {}).semesters || []).forEach(function (sem) {
       out.push({ label: sem.name, areas: (sem.courses || []).map(function (c) { return c.name; }) });
     });
+    var own = QBStore.extraAreas();
+    if (own.length) out.push({ label: 'Not in the outline', areas: own });
     return out;
   }
   function pickerRow(label, onChange) {
@@ -324,10 +326,17 @@ var QBCards = (function () {
     return { el: wrap, value: function () { return cur; } };
   }
 
+  // Leave the editor by stepping back, so the editor does not stay behind in the history and
+  // Back from the card returns to where you were before, not into the editor again.
+  var _cameFrom = null;
+  window.addEventListener('hashchange', function (e) {
+    if (/#\/edit\?/.test(location.hash)) _cameFrom = (e.oldURL || '').split('#')[1] || null;
+  });
   function backTo(params, id) {
     var from = params.get('from');
     var fall = from === 'session' ? '#/cards/session' : from === 'browser' ? '#/cardbrowser' : '#/q?id=' + encodeURIComponent(id);
-    location.hash = fall;
+    if (_cameFrom && window.history.length > 1) { _cameFrom = null; window.history.back(); }
+    else location.replace(fall);
   }
 
   QBUI.route('edit', function (params, main) {
@@ -426,7 +435,7 @@ var QBCards = (function () {
   // ---------- the card browser ----------
   var B = { query: '', filter: 'all', area: '', topic: '', shown: 60, selected: null };
   var CHIPS = [
-    ['all', 'All'], ['due', 'Due'], ['new', 'New'], ['flagged', 'Flagged'], ['suspended', 'Suspended'],
+    ['all', 'All'], ['rotation', 'In rotation'], ['due', 'Due'], ['new', 'New'], ['flagged', 'Flagged'], ['suspended', 'Suspended'],
     ['buried', 'Buried'], ['edited', 'Edited'], ['starred', 'Starred'], ['missed', 'Missed last time']
   ];
   function lc(s) { return (s || '').toLowerCase(); }
@@ -443,6 +452,7 @@ var QBCards = (function () {
       var s = RT.srs.get(q.id);
       switch (B.filter) {
         case 'due': if (!s || QBSR.isNew(s) || QBSR.isHidden(s, now) || s.due > now) continue; break;
+        case 'rotation': if (!s || QBSR.isNew(s)) continue; break;
         case 'new': if (!QBSR.isNew(s) || QBSR.isHidden(s, now)) continue; break;
         case 'flagged': if (!s || !s.cf) continue; break;
         case 'suspended': if (!s || !s.susp) continue; break;
@@ -460,7 +470,7 @@ var QBCards = (function () {
       }
       out.push(q);
     }
-    if (B.filter === 'due') out.sort(function (a, b) { return RT.srs.get(a.id).due - RT.srs.get(b.id).due; });
+    if (B.filter === 'due' || B.filter === 'rotation') out.sort(function (a, b) { return RT.srs.get(a.id).due - RT.srs.get(b.id).due; });
     return out;
   }
 
@@ -515,6 +525,8 @@ var QBCards = (function () {
     fillTopicSel();
     main.appendChild(h('div', { class: 'cb-filters' }, areaSel, topicSel));
 
+    var overview = h('div', { class: 'cb-overview' });
+    main.appendChild(overview);
     main.appendChild(h('div', { class: 'cb-tools' }, countEl, selBtn));
     main.appendChild(list);
     var more = h('button', { class: 'link-btn', text: 'Show more', onclick: function () { B.shown += 120; paint(true); } });
@@ -582,10 +594,33 @@ var QBCards = (function () {
       countEl.textContent = selecting() ? B.selected.size + ' selected of ' + total : total + ' card' + (current.length === 1 ? '' : 's');
       selBtn.textContent = selecting() ? 'Done' : 'Select';
       document.body.classList.toggle('cb-selecting', selecting());
+      paintOverview(now);
       paintBar();
       if (keepScroll) window.scrollTo(0, y);
     }
 
+    // the cards being studied, by when they come back
+    function paintOverview(now) {
+      overview.innerHTML = '';
+      if (B.filter !== 'rotation' && B.filter !== 'due') { overview.hidden = true; return; }
+      overview.hidden = false;
+      var end = QBSR.nextDayStart(now), buckets = [0, 0, 0, 0], held = 0, ease = 0, n = 0;
+      current.forEach(function (q) {
+        var st = RT.srs.get(q.id);
+        if (!st) return;
+        if (QBSR.isHidden(st, now)) { held++; return; }
+        n++; ease += st.ef || 2.5;
+        if (st.due <= now) buckets[0]++;
+        else if (st.due < end) buckets[0]++;
+        else if (st.due < end + DAY) buckets[1]++;
+        else if (st.due < end + 7 * DAY) buckets[2]++;
+        else buckets[3]++;
+      });
+      [['Due today', buckets[0]], ['Tomorrow', buckets[1]], ['This week', buckets[2]], ['Later', buckets[3]]].forEach(function (b) {
+        overview.appendChild(h('div', { class: 'cb-ov' }, h('div', { class: 'n', text: String(b[1]) }), h('div', { class: 'l', text: b[0] })));
+      });
+      if (held) overview.appendChild(h('div', { class: 'cb-ov-note', text: held + ' suspended or buried' }));
+    }
     function ids() { return Array.from(B.selected || []); }
     function afterBulk(msg) { toast(msg); paint(true); }
     function paintBar() {
