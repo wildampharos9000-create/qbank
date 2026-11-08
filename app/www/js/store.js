@@ -457,12 +457,29 @@
 
   /** Save an edit and rebuild everything that depends on it. Returns a promise. */
   function saveEdit(id, fields, original) {
+    var p = stageEdit(id, fields, original);
+    return p ? p.then(function () { rebuild(); return true; }) : Promise.resolve(false);
+  }
+
+  /** Save the same kind of change on many cards (a bulk move), rebuilding once. */
+  function saveEdits(list) {
+    var ps = [];
+    list.forEach(function (it) { var p = stageEdit(it.id, it.fields, it.original); if (p) ps.push(p); });
+    return Promise.all(ps).then(function () { rebuild(); return ps.length; });
+  }
+
+  // Lay one edit over its card and persist it; the caller rebuilds the trees.
+  function stageEdit(id, fields, original) {
     var q = S.byId[id];
-    if (!q) return Promise.resolve(false);
+    if (!q) return null;
+    original = original || {};
     var prev = S.edits.get(id) || { fields: {}, original: {}, at: null };
     Object.keys(fields).forEach(function (f) {
       if (EDITABLE.indexOf(f) < 0) return;
-      if (!(f in prev.original)) prev.original[f] = original[f];
+      if (!(f in prev.original)) {
+        prev.original[f] = (f in original) ? original[f]
+          : (/^[A-D]$/.test(f) ? ((q.choices && q.choices[f]) || '') : (q[f] == null ? '' : String(q[f])));
+      }
       // an edit that puts the field back to what the workbook says is not an edit
       if (String(fields[f] || '') === String(prev.original[f] || '')) {
         delete prev.fields[f];
@@ -472,10 +489,13 @@
       }
     });
     prev.at = new Date().toISOString();
-    if (!Object.keys(prev.fields).length) return revertEdit(id);
+    if (!Object.keys(prev.fields).length) {
+      if (!S.edits.has(id)) return Promise.resolve(false);
+      return revertEdit(id);
+    }
     S.edits.set(id, prev);
     applyOne(id, prev);      // the live card has to change now, not on the next load
-    return dbSet('edits', id, prev).then(function () { rebuild(); return true; });
+    return dbSet('edits', id, prev);
   }
 
   function revertEdit(id) {
@@ -586,7 +606,7 @@
     state: S,
     init: init,
     optionOrder: optionOrder,
-    saveEdit: saveEdit,
+    saveEdit: saveEdit, saveEdits: saveEdits,
     revertEdit: revertEdit,
     editsExport: editsExport,
     subjectAreas: subjectAreas,

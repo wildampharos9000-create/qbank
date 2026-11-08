@@ -355,7 +355,7 @@ var QBViews = (function () {
     QBUI.setAction('settings', function () { location.hash = '#/settings'; });
     var now = Date.now();
     var due = 0, learned = 0;
-    RT.srs.forEach(function (s) { if (!QBSR.isNew(s)) { learned++; if (QBSR.isDue(s, now)) due++; } });
+    RT.srs.forEach(function (s) { if (!QBSR.isNew(s)) { learned++; if (QBSR.isDue(s, now) && !QBSR.isHidden(s, now)) due++; } });
 
     // what needs doing today
     var hero = h('div', { class: 'hero' },
@@ -610,6 +610,7 @@ var QBViews = (function () {
     var q = St.byId[params.get('id')];
     if (!q) return badLink(main);
     QBUI.setTitle((q.no ? '#' + q.no + ' · ' : '') + q.sheet);
+    QBUI.setAction('more', function () { QBCards.cardMenu(q, { from: 'q', onChanged: function () { QBUI.navigate(); } }); });
     var answered = false;
 
     // meta
@@ -686,7 +687,7 @@ var QBViews = (function () {
     main.appendChild(bm);
     main.appendChild(h('button', {
       class: 'btn secondary block', text: '\u270e Edit this card',
-      onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id); }
+      onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id) + '&from=q'; }
     }));
     var note = h('textarea', { class: 'mynote', placeholder: 'Your note for this question — exports to the workbook’s MY NOTES cell…' });
     note.value = RT.usernotes.get(q.id) || '';
@@ -1116,6 +1117,7 @@ var QBViews = (function () {
   // ================= FLASHCARDS =================
   QBUI.route('cards', function (params, main) {
     QBUI.setTitle('Review');
+    QBUI.setAction('stack', function () { location.hash = '#/cardbrowser'; });
     var scope = _pendingScope; _pendingScope = null;
     Promise.all([QBDB.get('kv', 'cardFilters'), loadSets()]).then(function (r) { buildCards(main, scope, r[0] || {}); });
   });
@@ -1223,6 +1225,7 @@ var QBViews = (function () {
       var now = Date.now(), nNew = 0, nDue = 0;
       pool.forEach(function (q) {
         var st = RT.srs.get(q.id);
+        if (QBSR.isHidden(st, now)) return;
         if (QBSR.isNew(st)) nNew++;
         else if (QBSR.isDue(st, now)) nDue++;
       });
@@ -1248,6 +1251,7 @@ var QBViews = (function () {
     var due = [], fresh = [];
     pool.forEach(function (q) {
       var s = RT.srs.get(q.id);
+      if (QBSR.isHidden(s, now)) return;
       if (QBSR.isNew(s)) fresh.push(q);
       else if (QBSR.isDue(s, now)) due.push({ q: q, due: s.due });
     });
@@ -1302,16 +1306,35 @@ var QBViews = (function () {
         location.hash = '#/cards';
       }
     });
+    var moreBtn = h('button', {
+      class: 'iconbtn ak-more', 'aria-label': 'Card menu', html: QBUI.icon('more'),
+      onclick: function (e) {
+        e.stopPropagation();
+        QBCards.cardMenu(q, {
+          from: 'session',
+          onChanged: function () { QBUI.navigate(); },
+          // buried, suspended or rescheduled: take it out of this session
+          onRemoved: function () {
+            for (var k = s.queue.length - 1; k >= s.idx; k--) if (s.queue[k].id === q.id) s.queue.splice(k, 1);
+            delete s.relearn[q.id];
+            persistSession();
+            QBUI.navigate();
+          }
+        });
+      }
+    });
     main.appendChild(h('div', { class: 'ak-top' },
       h('div', { class: 'fc-progress' },
         h('span', { class: 'ak-n new', text: String(nNew) }),
         h('span', { class: 'ak-n learn', text: String(nLearn) }),
         h('span', { class: 'ak-n rev', text: String(nRev) }),
         h('span', { class: 'ak-left', text: (total - s.idx) + ' left' + (inSet ? ' · ' + inSet.name : '') })),
-      saveExit, bm));
+      saveExit, bm, moreBtn));
     main.appendChild(h('div', { class: 'meter thin ak-meter' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' })));
 
     var card = h('div', { class: 'fc-card ak-card' });
+    var cflag = QBCards.flagOf(q.id);
+    if (cflag) { card.classList.add('flagged'); card.style.setProperty('--flag', QBCards.FLAGS[cflag].color); }
     var front = h('div', { class: 'ak-front' });
     var back = h('div', { class: 'fc-back ak-back' });
     card.appendChild(front); card.appendChild(back);
@@ -1786,152 +1809,7 @@ var QBViews = (function () {
   // back to the workbook. That keeps the workbook the source of truth while letting a wrong
   // taxonomy tag or a mangled option be fixed the moment it is spotted.
 
-  var EDIT_FIELDS = [
-    ['q',           'Question',      'area'],
-    ['A',           'Option A',      'line'],
-    ['B',           'Option B',      'line'],
-    ['C',           'Option C',      'line'],
-    ['D',           'Option D',      'line'],
-    ['answer',      'Answer letter', 'line'],
-    ['answerText',  'Answer text',   'line'],
-    ['correction',  'Correction (shown as a warning under the answer)', 'area'],
-    ['subjectArea', 'Subject area',  'line'],
-    ['topic',       'Topic',         'line'],
-    ['subtopic',    'Subtopic',      'line'],
-    ['type',        'Type',          'select', ['', 'Theory', 'Problem solving', 'Direct answer']],
-    ['status',      'Status',        'select', ['confirmed', 'unchecked', 'unknown']],
-    ['basis',       'Basis',         'area'],
-    ['flag',        'Flag',          'line'],
-    ['myNotes',     'MY NOTES',      'area'],
-    ['source',      'Source',        'line']
-  ];
-
-  function fieldValue(q, f) {
-    if (f === 'A' || f === 'B' || f === 'C' || f === 'D') return (q.choices && q.choices[f]) || '';
-    return q[f] == null ? '' : String(q[f]);
-  }
-
-  QBUI.route('edit', function (params, main) {
-    var id = params.get('id');
-    var q = St.byId[id];
-    if (!q) return badLink(main);
-    QBUI.setTitle('Edit ' + (q.no ? '#' + q.no : '') + ' · ' + q.sheet);
-
-    var rec = St.edits.get(id);
-    main.appendChild(h('p', { class: 'crumbs' },
-      h('span', { class: 'crumb-label', text: 'Card: ' }), h('span', { text: q.id })));
-    if (rec) {
-      main.appendChild(h('p', { class: 'muted', text:
-        'Edited ' + new Date(rec.at).toLocaleString() + '. Fields changed: ' +
-        Object.keys(rec.fields).join(', ') + '.' }));
-    }
-    main.appendChild(h('p', { class: 'muted', text:
-      'Edits are kept on this device and laid over the bundled bank. Export them from Settings, ' +
-      'then apply them to the workbook so the change becomes permanent.' }));
-
-    var inputs = {};
-    var original = {};
-    EDIT_FIELDS.forEach(function (spec) {
-      var f = spec[0], label = spec[1], kind = spec[2];
-      var val = fieldValue(q, f);
-      original[f] = (rec && f in rec.original) ? rec.original[f] : val;
-      var lab = h('label', { class: 'fieldlabel', text: label });
-      if (rec && f in rec.fields) {
-        lab.appendChild(h('span', { class: 'chip tiny-chip', text: 'changed' }));
-      }
-      main.appendChild(lab);
-      var el;
-      if (kind === 'area') el = h('textarea', { class: 'mynote edit-area' });
-      else if (kind === 'select') {
-        el = h('select', { class: 'edit-line' });
-        var optList = spec[3].slice();
-        if (f === 'type') {
-          // types created in the PC editor show up here too
-          var seen = {};
-          (St.questions || []).forEach(function (x) { if (x.type && optList.indexOf(x.type) < 0 && !seen[x.type]) { seen[x.type] = 1; } });
-          optList = optList.concat(Object.keys(seen).sort());
-        }
-        if (optList.indexOf(val) < 0) optList.push(val);
-        optList.forEach(function (o) { el.appendChild(h('option', { value: o, text: o || '(not set)' })); });
-      } else el = h('input', { type: 'text', class: 'edit-line' });
-      el.value = val;
-      inputs[f] = el;
-      main.appendChild(el);
-      // Taxonomy fields get their legal values offered, because typing a topic that the
-      // subject area does not own is the mistake this editor exists to fix, not to make.
-      if (f === 'subjectArea' || f === 'topic' || f === 'subtopic') {
-        var dl = h('datalist', { id: 'dl-' + f });
-        el.setAttribute('list', 'dl-' + f);
-        main.appendChild(dl);
-        var fill = function () {
-          dl.innerHTML = '';
-          var opts = [];
-          if (f === 'subjectArea') opts = QBStore.subjectAreas();
-          else {
-            var tops = QBStore.topicsFor(inputs.subjectArea ? inputs.subjectArea.value : q.subjectArea);
-            if (f === 'topic') opts = tops.map(function (t) { return t.name; });
-            else {
-              var cur = inputs.topic ? inputs.topic.value : q.topic;
-              tops.forEach(function (t) {
-                if (t.name.toLowerCase() === (cur || '').toLowerCase()) opts = t.subtopics;
-              });
-            }
-          }
-          opts.forEach(function (o) { dl.appendChild(h('option', { value: o })); });
-        };
-        el.addEventListener('focus', fill);
-        fill();
-      }
-      if (rec && f in rec.original && String(rec.original[f] || '') !== val) {
-        main.appendChild(h('p', { class: 'muted was-line', text: 'workbook says: ' + (rec.original[f] || '(empty)') }));
-      }
-    });
-
-    main.appendChild(h('button', {
-      class: 'btn block', text: 'Save changes',
-      onclick: function () {
-        var fields = {};
-        EDIT_FIELDS.forEach(function (spec) {
-          var f = spec[0];
-          var v = inputs[f].value;
-          if (f === 'answer') v = v.trim().toUpperCase().replace(/[^A-D]/g, '').slice(0, 1);
-          if (f === 'status') v = v.trim().toLowerCase();
-          if (String(v) !== String(fieldValue(q, f))) fields[f] = v;
-        });
-        if (!Object.keys(fields).length) { toast('Nothing changed'); return; }
-        if (fields.status && ['confirmed', 'unchecked', 'unknown'].indexOf(fields.status) < 0) {
-          toast('Status must be confirmed, unchecked or unknown'); return;
-        }
-        // A topic that its subject area does not own is the defect this editor is for.
-        // Warn, but do not block: the outline can legitimately be behind the bank.
-        var area = inputs.subjectArea.value.trim(), topic = inputs.topic.value.trim();
-        var owned = QBStore.topicsFor(area).map(function (t) { return t.name.toLowerCase(); });
-        if (topic && owned.length && owned.indexOf(topic.toLowerCase()) < 0) {
-          if (!confirm('"' + topic + '" is not a topic of "' + area + '".\n\nSave anyway?')) return;
-        }
-        QBStore.saveEdit(id, fields, original).then(function () {
-          toast('Saved');
-          location.hash = '#/q?id=' + encodeURIComponent(id);
-        });
-      }
-    }));
-
-    if (rec) {
-      main.appendChild(h('button', {
-        class: 'btn secondary block', text: '↺ Revert to the workbook',
-        onclick: function () {
-          QBStore.revertEdit(id).then(function () {
-            toast('Reverted');
-            location.hash = '#/q?id=' + encodeURIComponent(id);
-          });
-        }
-      }));
-    }
-    main.appendChild(h('button', {
-      class: 'btn secondary block', text: 'Cancel',
-      onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(id); }
-    }));
-  });
+  // the card editor lives in cards.js
 
   QBUI.route('settings', function (params, main) {
     QBUI.setTitle('Settings');
@@ -1982,21 +1860,14 @@ var QBViews = (function () {
 
     // ---- card edits ----
     var nEdits = St.edits.size;
-    main.appendChild(sectionLabel('Card edits and exports'));
-    main.appendChild(h('p', { class: 'footnote', text: nEdits
-      ? nEdits + ' card' + (nEdits === 1 ? '' : 's') + ' edited on this device. Export them and apply them to the workbook to make them permanent.'
-      : 'No cards edited on this device. Open any card and choose "Edit this card".' }));
+    main.appendChild(sectionLabel('Manage cards'));
+    main.appendChild(h('div', { class: 'group' },
+      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/cardbrowser?filter=all'; } },
+        h('span', { class: 'grow title', text: 'Card browser' }), h('span', { class: 'chev' })),
+      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/cardbrowser?filter=edited'; } },
+        h('span', { class: 'grow title', text: 'Edited cards' }), h('span', { class: 'value', text: String(nEdits) }), h('span', { class: 'chev' }))));
+    if (window.QBSync) main.appendChild(QBSync.settingsSection());
     if (nEdits) {
-      var list = h('div', { class: 'group' });
-      St.edits.forEach(function (rec, id) {
-        list.appendChild(h('button', {
-          class: 'row-item',
-          onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(id); }
-        }, h('div', { class: 'grow' },
-          h('div', { class: 'title', text: id }),
-          h('div', { class: 'sub', text: Object.keys(rec.fields).join(', ') }))));
-      });
-      main.appendChild(list);
       main.appendChild(h('button', {
         class: 'btn secondary block', text: 'Export card edits (JSON)',
         onclick: function () {

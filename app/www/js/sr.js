@@ -22,6 +22,9 @@
       ef: state.ef, ivl: state.ivl, reps: state.reps,
       lapses: state.lapses, due: state.due, last: now
     };
+    // card-management marks ride along: a flag stays, a bury ends once the card is answered
+    if (state.cf) s.cf = state.cf;
+    if (state.susp) s.susp = true;
     if (g === 0) {                      // Again
       s.reps = 0; s.lapses++; s.ivl = 0;
       s.ef = clamp(s.ef - 0.20, 1.3, 2.8);
@@ -56,8 +59,19 @@
     });
   }
 
+  // A suspended card never comes up; a buried one waits until its bury runs out.
+  function isHidden(state, now) {
+    return !!state && (!!state.susp || (!!state.bury && state.bury > (now || Date.now())));
+  }
+  // Anki's day rolls over at 4 am, so a card buried tonight is back tomorrow morning.
+  function nextDayStart(now) {
+    var d = new Date(now || Date.now());
+    if (d.getHours() >= 4) d.setDate(d.getDate() + 1);
+    d.setHours(4, 0, 0, 0);
+    return d.getTime();
+  }
   function isDue(state, now) { return state.due <= (now || Date.now()); }
   function isNew(state) { return !state || (state.reps === 0 && state.lapses === 0 && !state.last); }
 
-  return { newState: newState, grade: grade, preview: preview, isDue: isDue, isNew: isNew, DAY: DAY };
+  return { newState: newState, grade: grade, preview: preview, isDue: isDue, isNew: isNew, isHidden: isHidden, nextDayStart: nextDayStart, DAY: DAY };
 }));

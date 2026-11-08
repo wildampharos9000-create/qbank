@@ -43,6 +43,8 @@ var QBUpdate = (function () {
     try { if (a.bootOk) a.bootOk(); } catch (e) { /* older shell */ }
     var i = info();
     if (i && i.restartNeeded) showBanner(i);
+    // the shell checks for updates as the app opens; send the phone's edits up at the same time
+    if (window.QBSync) setTimeout(function () { QBSync.upload({ quiet: true }); }, 4000);
   }
 
   function fmtVersion(v) {
@@ -80,7 +82,7 @@ var QBUpdate = (function () {
       checkBtn.disabled = !!st.busy || st.state === 'checking' || st.state === 'downloading';
       restartRow.hidden = !(st.state === 'ready' || st.restartNeeded);
     }
-    checkBtn.onclick = function () { statusLine.textContent = 'Checking…'; checkBtn.disabled = true; a.checkForUpdate(); };
+    checkBtn.onclick = function () { statusLine.textContent = 'Checking…'; checkBtn.disabled = true; a.checkForUpdate(); if (window.QBSync) QBSync.upload(); };
     restartRow.onclick = restart;
     var unsub = subscribe(paint);
     // stop listening once the screen is gone
@@ -99,11 +101,14 @@ var QBUpdate = (function () {
     var tok = h('input', { type: 'password', placeholder: i.hasToken ? 'Saved (paste a new one to replace it)' : 'github_pat_…', autocapitalize: 'off', spellcheck: 'false' });
     det.appendChild(h('label', { class: 'fieldlabel', text: 'GitHub account' })); det.appendChild(owner);
     det.appendChild(h('label', { class: 'fieldlabel', text: 'Repository' })); det.appendChild(repo);
-    det.appendChild(h('label', { class: 'fieldlabel', text: 'Access token (read-only is enough)' })); det.appendChild(tok);
+    det.appendChild(h('label', { class: 'fieldlabel', text: 'Access token (read and write also uploads your edits)' })); det.appendChild(tok);
     det.appendChild(h('button', {
       class: 'btn block', text: 'Save and check',
       onclick: function () {
         a.setUpdateConfig(owner.value, repo.value, 'main', tok.value ? tok.value : null);
+        // the same token uploads edits when it can write to the repo
+        var t = tok.value;
+        if (window.QBSync) QBSync.setConfig(owner.value, repo.value, t || null).then(function () { if (t) QBSync.upload({ quiet: true }); });
         tok.value = '';
         QBUI.toast('Saved');
         a.checkForUpdate();

@@ -1,0 +1,656 @@
+/* Card management in the AnkiDroid manner: the card menu (edit, flag, bury, suspend,
+ * reset, set due date, card info), the card editor with proper "Filed under" pickers,
+ * and the card browser with search, filters and bulk actions.
+ *
+ * Scheduling marks live on the spaced-repetition state of the card (RT.srs):
+ *   cf   flag colour 1-7      susp  suspended      bury  ms epoch the bury ends
+ * Content changes (question, options, subject area, topic ...) are edits (QBStore.saveEdit)
+ * laid over the bundled bank and uploaded to GitHub by QBSync.
+ */
+var QBCards = (function () {
+  'use strict';
+  var h = QBUI.h, toast = QBUI.toast, RT = QBUI.RT;
+  var St = QBStore.state;
+  var DAY = 24 * 60 * 60 * 1000;
+
+  var FLAGS = [
+    null,
+    { name: 'Red', color: '#ff3b30' },
+    { name: 'Orange', color: '#ff9500' },
+    { name: 'Green', color: '#34c759' },
+    { name: 'Blue', color: '#007aff' },
+    { name: 'Pink', color: '#ff2d55' },
+    { name: 'Turquoise', color: '#30b0c7' },
+    { name: 'Purple', color: '#af52de' }
+  ];
+
+  // ---------- action sheet ----------
+  // A bottom sheet in the iOS manner: a title, a column of actions, Cancel apart.
+  var _open = null;
+  function closeSheet() { if (_open) _open(); }
+  function sheet(opts) {
+    closeSheet();
+    var scrim = h('div', { class: 'sh-scrim' });
+    var box = h('div', { class: 'sh', role: 'dialog' });
+    var panel = h('div', { class: 'sh-panel' });
+    if (opts.title || opts.message) {
+      panel.appendChild(h('div', { class: 'sh-head' },
+        opts.title ? h('div', { class: 'sh-title', text: opts.title }) : null,
+        opts.message ? h('div', { class: 'sh-msg', text: opts.message }) : null));
+    }
+    if (opts.content) panel.appendChild(h('div', { class: 'sh-content' }, opts.content));
+    (opts.items || []).forEach(function (it) {
+      if (!it) return;
+      var b = h('button', {
+        class: 'sh-item' + (it.danger ? ' danger' : '') + (it.on ? ' on' : ''),
+        onclick: function () { if (!it.keepOpen) close(); if (it.onclick) it.onclick(); }
+      },
+        it.swatch ? h('span', { class: 'sh-swatch', style: 'background:' + it.swatch }) : null,
+        h('span', { class: 'sh-label', text: it.label }),
+        it.detail ? h('span', { class: 'sh-detail', text: it.detail }) : null,
+        it.on ? h('span', { class: 'sh-check', text: '✓' }) : null);
+      panel.appendChild(b);
+    });
+    box.appendChild(panel);
+    if (opts.cancel !== false) box.appendChild(h('button', { class: 'sh-cancel', text: opts.cancelText || 'Cancel', onclick: function () { close(); } }));
+    document.body.appendChild(scrim);
+    document.body.appendChild(box);
+    void box.offsetWidth;
+    scrim.classList.add('open'); box.classList.add('open');
+    scrim.onclick = function () { close(); };
+    function onHash() { close(); }
+    window.addEventListener('hashchange', onHash);
+    var done = false;
+    function close() {
+      if (done) return; done = true;
+      _open = null;
+      window.removeEventListener('hashchange', onHash);
+      scrim.classList.remove('open'); box.classList.remove('open');
+      setTimeout(function () { scrim.remove(); box.remove(); }, 260);
+      if (opts.onclose) opts.onclose();
+    }
+    _open = close;
+    return close;
+  }
+
+  // ---------- card state ----------
+  function stateOf(id) { return RT.srs.get(id) || null; }
+  function patch(id, fn) {
+    var s = Object.assign({}, RT.srs.get(id) || QBSR.newState());
+    fn(s);
+    return QBUI.setSrs(id, s);
+  }
+  function patchMany(ids, fn) { return Promise.all(ids.map(function (id) { return patch(id, fn); })); }
+
+  function isSusp(id) { var s = stateOf(id); return !!(s && s.susp); }
+  function isBuried(id, now) { var s = stateOf(id); return !!(s && s.bury && s.bury > (now || Date.now())); }
+  function flagOf(id) { var s = stateOf(id); return (s && s.cf) || 0; }
+
+  function setFlag(ids, n) { return patchMany(ids, function (s) { if (n) s.cf = n; else delete s.cf; }); }
+  function setSuspended(ids, on) { return patchMany(ids, function (s) { if (on) s.susp = true; else delete s.susp; }); }
+  function setBuried(ids, on) { return patchMany(ids, function (s) { if (on) s.bury = QBSR.nextDayStart(); else delete s.bury; }); }
+  function forget(ids) {
+    return patchMany(ids, function (s) {
+      var keep = { cf: s.cf, susp: s.susp };
+      Object.keys(s).forEach(function (k) { delete s[k]; });
+      Object.assign(s, QBSR.newState());
+      if (keep.cf) s.cf = keep.cf;
+      if (keep.susp) s.susp = true;
+    });
+  }
+  // "3" = due in 3 days, "0" = today, "1-7" = spread at random over that range
+  function parseDays(txt) {
+    var m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(txt || '');
+    if (!m) return null;
+    var a = +m[1], b = m[2] != null ? +m[2] : a;
+    if (b < a) { var t = a; a = b; b = t; }
+    return { lo: a, hi: b };
+  }
+  function setDue(ids, range) {
+    var now = Date.now();
+    return patchMany(ids, function (s) {
+      var d = range.lo + Math.floor(Math.random() * (range.hi - range.lo + 1));
+      s.due = d === 0 ? now : now + d * DAY;
+      if (!s.reps) { s.reps = 1; s.last = now; }
+      s.ivl = Math.max(1, d);
+      delete s.bury;
+    });
+  }
+
+  function dueLabel(id, now) {
+    var s = stateOf(id);
+    if (s && s.susp) return { text: 'Suspended', cls: 'susp' };
+    if (s && s.bury && s.bury > now) return { text: 'Buried', cls: 'susp' };
+    if (QBSR.isNew(s)) return { text: 'New', cls: 'new' };
+    if (s.due <= now) return { text: 'Due', cls: 'due' };
+    return { text: rel(s.due - now), cls: '' };
+  }
+  function rel(ms) {
+    if (ms < 3600000) return Math.max(1, Math.round(ms / 60000)) + 'm';
+    if (ms < DAY) return Math.round(ms / 3600000) + 'h';
+    var d = Math.round(ms / DAY);
+    if (d < 30) return d + 'd';
+    if (d < 365) return (d / 30).toFixed(1).replace(/\.0$/, '') + 'mo';
+    return (d / 365).toFixed(1).replace(/\.0$/, '') + 'y';
+  }
+  function fmtDate(ms) {
+    return ms ? new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'never';
+  }
+  function filedPath(q) {
+    return [q.subjectArea, q.topic, q.subtopic && q.subtopic !== q.topic ? q.subtopic : null].filter(Boolean).join(' › ');
+  }
+
+  // ---------- flag / due / info sheets ----------
+  function flagSheet(ids, done) {
+    var cur = ids.length === 1 ? flagOf(ids[0]) : -1;
+    var items = FLAGS.slice(1).map(function (f, i) {
+      return { label: f.name, swatch: f.color, on: cur === i + 1, onclick: function () { setFlag(ids, i + 1).then(function () { toast(f.name + ' flag'); if (done) done(); }); } };
+    });
+    items.push({ label: 'No flag', on: cur === 0, onclick: function () { setFlag(ids, 0).then(function () { toast('Flag removed'); if (done) done(); }); } });
+    sheet({ title: ids.length > 1 ? 'Flag ' + ids.length + ' cards' : 'Flag card', items: items });
+  }
+
+  function dueSheet(ids, done) {
+    var inp = h('input', { type: 'text', inputmode: 'numeric', class: 'sh-input', placeholder: 'Days from today, e.g. 3 or 1-7' });
+    function apply(txt) {
+      var r = parseDays(txt);
+      if (!r) { toast('Type a number of days, like 3 or 1-7'); return false; }
+      setDue(ids, r).then(function () { toast(r.lo === 0 && r.hi === 0 ? 'Due today' : 'Due date set'); if (done) done(); });
+      return true;
+    }
+    var content = h('div', null, inp,
+      h('div', { class: 'sh-quick' },
+        [['Today', '0'], ['Tomorrow', '1'], ['3 days', '3'], ['1 week', '7'], ['1 month', '30']].map(function (p) {
+          return h('button', { class: 'capsule', text: p[0], onclick: function () { if (apply(p[1])) closeSheet(); } });
+        })));
+    sheet({
+      title: ids.length > 1 ? 'Set due date for ' + ids.length + ' cards' : 'Set due date',
+      message: 'A range like 1-7 spreads the cards over those days.',
+      content: content,
+      items: [{ label: 'Set', keepOpen: true, onclick: function () { if (apply(inp.value)) closeSheet(); } }]
+    });
+    setTimeout(function () { inp.focus(); }, 300);
+  }
+
+  function infoSheet(q) {
+    var s = stateOf(q.id), now = Date.now();
+    var a = RT.attempts.get(q.id);
+    var rec = St.edits.get(q.id);
+    var rows = [
+      ['Filed under', filedPath(q) || 'not filed'],
+      ['Source', [q.group, q.sheet, q.no ? '#' + q.no : ''].filter(Boolean).join(' · ')],
+      ['Card type', (q.kind === 'mcq' ? 'Multiple choice' : 'Open') + (q.type ? ' · ' + q.type : '')],
+      ['Answer status', q.status || 'unknown'],
+      ['Due', s && s.susp ? 'Suspended' : (s && s.bury > now ? 'Buried until ' + fmtDate(s.bury) : (QBSR.isNew(s) ? 'New' : fmtDate(s.due)))],
+      ['Interval', s && s.ivl ? s.ivl + ' day' + (s.ivl === 1 ? '' : 's') : '—'],
+      ['Ease', s && s.reps ? Math.round(s.ef * 100) + '%' : '—'],
+      ['Reviews', s ? String(s.reps || 0) : '0'],
+      ['Lapses', s ? String(s.lapses || 0) : '0'],
+      ['Last review', s && s.last ? fmtDate(s.last) : 'never'],
+      ['Answered right', a ? a.correct + ' of ' + a.n : 'not tried yet'],
+      ['Flag', flagOf(q.id) ? FLAGS[flagOf(q.id)].name : 'none'],
+      ['Edited', rec ? Object.keys(rec.fields).join(', ') + ' (' + fmtDate(Date.parse(rec.at)) + ')' : 'no'],
+      ['Card ID', q.id]
+    ];
+    var g = h('div', { class: 'sh-info' });
+    rows.forEach(function (r) { g.appendChild(h('div', { class: 'sh-info-row' }, h('span', { class: 'k', text: r[0] }), h('span', { class: 'v', text: r[1] }))); });
+    sheet({ title: 'Card info', content: g, cancelText: 'Done' });
+  }
+
+  // ---------- the card menu ----------
+  // ctx: { from: 'session'|'browser'|'q', onRemoved(), onChanged() }
+  function cardMenu(q, ctx) {
+    ctx = ctx || {};
+    var id = q.id, susp = isSusp(id), buried = isBuried(id);
+    var changed = function () { if (ctx.onChanged) ctx.onChanged(); };
+    var removed = function () { if (ctx.onRemoved) ctx.onRemoved(); else changed(); };
+    sheet({
+      title: (q.q || '').replace(/\s+/g, ' ').slice(0, 90) + ((q.q || '').length > 90 ? '…' : ''),
+      message: filedPath(q),
+      items: [
+        { label: 'Edit card', onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(id) + '&from=' + (ctx.from || 'q'); } },
+        { label: 'Flag card', detail: flagOf(id) ? FLAGS[flagOf(id)].name : '', onclick: function () { flagSheet([id], changed); } },
+        { label: buried ? 'Unbury card' : 'Bury card', detail: buried ? '' : 'until tomorrow', onclick: function () {
+          setBuried([id], !buried).then(function () { toast(buried ? 'Unburied' : 'Buried until tomorrow'); if (buried) changed(); else removed(); });
+        } },
+        { label: susp ? 'Unsuspend card' : 'Suspend card', onclick: function () {
+          setSuspended([id], !susp).then(function () { toast(susp ? 'Unsuspended' : 'Suspended'); if (susp) changed(); else removed(); });
+        } },
+        { label: 'Set due date…', onclick: function () { dueSheet([id], removed); } },
+        { label: 'Reset card…', danger: true, onclick: function () {
+          sheet({ title: 'Reset this card?', message: 'It becomes a new card again. Its review history is forgotten; the flag stays.',
+            items: [{ label: 'Reset card', danger: true, onclick: function () { forget([id]).then(function () { toast('Card reset'); changed(); }); } }] });
+        } },
+        { label: 'Card info', onclick: function () { infoSheet(q); } }
+      ]
+    });
+  }
+
+  // ---------- "Filed under" pickers ----------
+  var OTHER = '\u0000other';
+  function semesterAreas() {
+    var out = [];
+    ((St._taxonomy || {}).semesters || []).forEach(function (sem) {
+      out.push({ label: sem.name, areas: (sem.courses || []).map(function (c) { return c.name; }) });
+    });
+    return out;
+  }
+  function pickerRow(label, onChange) {
+    var sel = h('select', { class: 'fu-select' });
+    var txt = h('input', { type: 'text', class: 'fu-text', placeholder: 'Type a name', hidden: 'hidden' });
+    var row = h('label', { class: 'group-row fu-row' }, h('span', { class: 'fu-label', text: label }), sel, txt);
+    var api = {
+      row: row, sel: sel,
+      value: function () { return sel.value === OTHER ? txt.value.trim() : sel.value; },
+      fill: function (groups, current) {
+        sel.innerHTML = '';
+        var all = [];
+        sel.appendChild(h('option', { value: '', text: 'None' }));
+        groups.forEach(function (g) {
+          var parent = sel;
+          if (g.label) { parent = h('optgroup', { label: g.label }); sel.appendChild(parent); }
+          g.items.forEach(function (n) { all.push(n); parent.appendChild(h('option', { value: n, text: n })); });
+        });
+        if (current && all.indexOf(current) < 0) sel.insertBefore(h('option', { value: current, text: current + ' (not in the outline)' }), sel.children[1] || null);
+        sel.appendChild(h('option', { value: OTHER, text: 'Other…' }));
+        sel.value = current || '';
+        txt.hidden = true;
+      }
+    };
+    sel.addEventListener('change', function () {
+      txt.hidden = sel.value !== OTHER;
+      if (!txt.hidden) setTimeout(function () { txt.focus(); }, 50);
+      onChange();
+    });
+    txt.addEventListener('input', onChange);
+    return api;
+  }
+  // returns { el, value() -> {subjectArea, topic, subtopic} }
+  function filedUnder(init) {
+    var g = h('div', { class: 'group fu' });
+    var area, topic, sub;
+    function topicsNow() { return QBStore.topicsFor(area.value()); }
+    function fillTopics(cur) {
+      topic.fill([{ items: topicsNow().map(function (t) { return t.name; }) }], cur);
+    }
+    function fillSubs(cur) {
+      var t = topicsNow().filter(function (x) { return x.name.toLowerCase() === (topic.value() || '').toLowerCase(); })[0];
+      sub.fill([{ items: t ? t.subtopics : [] }], cur);
+    }
+    area = pickerRow('Subject area', function () {
+      var keepT = topic.value();
+      fillTopics(topicsNow().some(function (t) { return t.name === keepT; }) ? keepT : '');
+      fillSubs('');
+    });
+    topic = pickerRow('Topic', function () { fillSubs(''); });
+    sub = pickerRow('Subtopic', function () {});
+    area.fill(semesterAreas().map(function (s) { return { label: s.label, items: s.areas }; }), init.subjectArea);
+    fillTopics(init.topic);
+    fillSubs(init.subtopic);
+    g.appendChild(area.row); g.appendChild(topic.row); g.appendChild(sub.row);
+    return {
+      el: g,
+      value: function () { return { subjectArea: area.value(), topic: topic.value(), subtopic: sub.value() }; }
+    };
+  }
+
+  // ---------- the editor ----------
+  function fieldValue(q, f) {
+    if (/^[A-D]$/.test(f)) return (q.choices && q.choices[f]) || '';
+    return q[f] == null ? '' : String(q[f]);
+  }
+  function label(text) { return h('div', { class: 'section-label', text: text }); }
+  function autosize(t) {
+    var fit = function () { t.style.height = 'auto'; t.style.height = Math.max(22, t.scrollHeight) + 'px'; };
+    t.addEventListener('input', fit);
+    setTimeout(fit, 0);
+    return t;
+  }
+  function textRow(name, value, multi, placeholder) {
+    var el = multi ? autosize(h('textarea', { class: 'ed-area', rows: '1', placeholder: placeholder || '' }))
+                   : h('input', { type: 'text', class: 'ed-line', placeholder: placeholder || '' });
+    el.value = value;
+    return { row: h('label', { class: 'group-row ed-row' }, h('span', { class: 'ed-label', text: name }), el), el: el };
+  }
+  function segmented(options, value) {
+    var wrap = h('div', { class: 'segmented ed-seg' }), cur = value;
+    var btns = options.map(function (o) {
+      var b = h('button', { type: 'button', class: o[0] === value ? 'on' : '', text: o[1], onclick: function () {
+        cur = o[0]; btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      } });
+      wrap.appendChild(b);
+      return b;
+    });
+    return { el: wrap, value: function () { return cur; } };
+  }
+
+  function backTo(params, id) {
+    var from = params.get('from');
+    var fall = from === 'session' ? '#/cards/session' : from === 'browser' ? '#/cardbrowser' : '#/q?id=' + encodeURIComponent(id);
+    location.hash = fall;
+  }
+
+  QBUI.route('edit', function (params, main) {
+    var id = params.get('id');
+    var q = St.byId[id];
+    if (!q) { main.appendChild(h('p', { class: 'muted', text: 'That card is not in the bank.' })); return; }
+    QBUI.setTitle('Edit card');
+    var rec = St.edits.get(id);
+    var original = {};
+    QBStore.EDITABLE.forEach(function (f) { original[f] = (rec && f in rec.original) ? rec.original[f] : fieldValue(q, f); });
+
+    // ---- filed under (what this request is about: moving a card) ----
+    main.appendChild(label('Filed under'));
+    var fu = filedUnder({ subjectArea: q.subjectArea, topic: q.topic, subtopic: q.subtopic });
+    main.appendChild(fu.el);
+    if (rec && ('subjectArea' in rec.fields || 'topic' in rec.fields || 'subtopic' in rec.fields)) {
+      main.appendChild(h('p', { class: 'footnote', text: 'Was: ' + [original.subjectArea, original.topic, original.subtopic].filter(Boolean).join(' › ') }));
+    }
+
+    // ---- front ----
+    main.appendChild(label('Front'));
+    var fg = h('div', { class: 'group' });
+    var fq = textRow('Question', fieldValue(q, 'q'), true);
+    fg.appendChild(fq.row);
+    var opts = {};
+    ['A', 'B', 'C', 'D'].forEach(function (L) { opts[L] = textRow(L, fieldValue(q, L), true, 'Option ' + L); fg.appendChild(opts[L].row); });
+    main.appendChild(fg);
+
+    // ---- back ----
+    main.appendChild(label('Back'));
+    var bg = h('div', { class: 'group' });
+    var ans = segmented([['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['', 'None']], (fieldValue(q, 'answer') || '').toUpperCase());
+    bg.appendChild(h('div', { class: 'group-row ed-row' }, h('span', { class: 'ed-label', text: 'Answer' }), ans.el));
+    var fat = textRow('Answer text', fieldValue(q, 'answerText'), true);
+    var fcor = textRow('Correction', fieldValue(q, 'correction'), true, 'Shown as a warning under the answer');
+    var fmy = textRow('My notes', fieldValue(q, 'myNotes'), true);
+    [fat, fcor, fmy].forEach(function (x) { bg.appendChild(x.row); });
+    main.appendChild(bg);
+
+    // ---- details ----
+    main.appendChild(label('Details'));
+    var dg = h('div', { class: 'group' });
+    var types = ['', 'Theory', 'Problem solving', 'Direct answer'];
+    (St.questions || []).forEach(function (x) { if (x.type && types.indexOf(x.type) < 0) types.push(x.type); });
+    if (types.indexOf(fieldValue(q, 'type')) < 0) types.push(fieldValue(q, 'type'));
+    var ftype = h('select', { class: 'fu-select' });
+    types.forEach(function (t) { ftype.appendChild(h('option', { value: t, text: t || 'Not set' })); });
+    ftype.value = fieldValue(q, 'type');
+    dg.appendChild(h('label', { class: 'group-row fu-row' }, h('span', { class: 'fu-label', text: 'Type' }), ftype));
+    var stat = segmented([['confirmed', 'Confirmed'], ['unchecked', 'Unchecked'], ['unknown', 'Unknown']], (fieldValue(q, 'status') || 'unknown').toLowerCase());
+    dg.appendChild(h('div', { class: 'group-row ed-row' }, h('span', { class: 'ed-label', text: 'Status' }), stat.el));
+    var fbasis = textRow('Basis', fieldValue(q, 'basis'), true);
+    var fflag = textRow('Problem note', fieldValue(q, 'flag'), true, 'What is wrong with the source, if anything');
+    var fsrc = textRow('Source', fieldValue(q, 'source'), false);
+    [fbasis, fflag, fsrc].forEach(function (x) { dg.appendChild(x.row); });
+    main.appendChild(dg);
+
+    function collect() {
+      var v = fu.value();
+      var out = {
+        subjectArea: v.subjectArea, topic: v.topic, subtopic: v.subtopic,
+        q: fq.el.value, A: opts.A.el.value, B: opts.B.el.value, C: opts.C.el.value, D: opts.D.el.value,
+        answer: ans.value(), answerText: fat.el.value, correction: fcor.el.value, myNotes: fmy.el.value,
+        type: ftype.value, status: stat.value(), basis: fbasis.el.value, flag: fflag.el.value, source: fsrc.el.value
+      };
+      var fields = {};
+      Object.keys(out).forEach(function (f) { if (String(out[f]) !== fieldValue(q, f)) fields[f] = out[f]; });
+      return fields;
+    }
+    function save() {
+      var fields = collect();
+      if (!Object.keys(fields).length) { toast('Nothing changed'); backTo(params, id); return; }
+      if (!fq.el.value.trim()) { toast('The question cannot be empty'); return; }
+      QBStore.saveEdit(id, fields, original).then(function () {
+        toast('Saved');
+        if (window.QBSync) QBSync.changed();
+        backTo(params, id);
+      });
+    }
+    QBUI.setAction('check', save);
+    main.appendChild(h('button', { class: 'btn block', text: 'Save', onclick: save }));
+    if (rec) {
+      main.appendChild(h('button', {
+        class: 'link-btn danger', text: 'Undo all my edits to this card',
+        onclick: function () {
+          sheet({ title: 'Undo all edits?', message: 'The card goes back to what the question bank says.',
+            items: [{ label: 'Undo edits', danger: true, onclick: function () {
+              QBStore.revertEdit(id).then(function () { toast('Edits undone'); if (window.QBSync) QBSync.changed(); backTo(params, id); });
+            } }] });
+        }
+      }));
+    }
+    main.appendChild(h('button', { class: 'link-btn', text: 'Cancel', onclick: function () { backTo(params, id); } }));
+  });
+
+  // ---------- the card browser ----------
+  var B = { query: '', filter: 'all', area: '', topic: '', shown: 60, selected: null };
+  var CHIPS = [
+    ['all', 'All'], ['due', 'Due'], ['new', 'New'], ['flagged', 'Flagged'], ['suspended', 'Suspended'],
+    ['buried', 'Buried'], ['edited', 'Edited'], ['starred', 'Starred'], ['missed', 'Missed last time']
+  ];
+  function lc(s) { return (s || '').toLowerCase(); }
+
+  function results() {
+    var now = Date.now();
+    var terms = lc(B.query).split(/\s+/).filter(Boolean);
+    var out = [];
+    var qs = St.questions || [];
+    for (var i = 0; i < qs.length; i++) {
+      var q = qs[i];
+      if (B.area && q.subjectArea !== B.area) continue;
+      if (B.topic && q.topic !== B.topic) continue;
+      var s = RT.srs.get(q.id);
+      switch (B.filter) {
+        case 'due': if (!s || QBSR.isNew(s) || QBSR.isHidden(s, now) || s.due > now) continue; break;
+        case 'new': if (!QBSR.isNew(s) || QBSR.isHidden(s, now)) continue; break;
+        case 'flagged': if (!s || !s.cf) continue; break;
+        case 'suspended': if (!s || !s.susp) continue; break;
+        case 'buried': if (!s || !(s.bury > now)) continue; break;
+        case 'edited': if (!St.edits.has(q.id)) continue; break;
+        case 'starred': if (!RT.bookmarks.has(q.id)) continue; break;
+        case 'missed': var a = RT.attempts.get(q.id); if (!a || a.lastCorrect !== false) continue; break;
+      }
+      if (terms.length) {
+        var hay = lc(q.q + ' ' + Object.keys(q.choices || {}).map(function (k) { return q.choices[k]; }).join(' ') + ' ' +
+          q.answerText + ' ' + q.subjectArea + ' ' + q.topic + ' ' + q.subtopic + ' ' + q.id);
+        var ok = true;
+        for (var t = 0; t < terms.length; t++) if (hay.indexOf(terms[t]) < 0) { ok = false; break; }
+        if (!ok) continue;
+      }
+      out.push(q);
+    }
+    if (B.filter === 'due') out.sort(function (a, b) { return RT.srs.get(a.id).due - RT.srs.get(b.id).due; });
+    return out;
+  }
+
+  QBUI.route('cardbrowser', function (params, main) {
+    QBUI.setTitle('Card browser');
+    if (params.get('filter')) { B.filter = params.get('filter'); B.selected = null; }
+    var list = h('div', { class: 'group cb-list' });
+    var countEl = h('span', { class: 'cb-count' });
+    var selBtn = h('button', { class: 'link-btn cb-selbtn' });
+    var bar = h('div', { class: 'cb-bar', hidden: 'hidden' });
+    var current = [];
+
+    var search = h('input', { type: 'search', placeholder: 'Search cards', value: B.query, autocapitalize: 'off' });
+    var timer = null;
+    search.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { B.query = search.value; B.shown = 60; paint(); }, 180);
+    });
+    main.appendChild(search);
+
+    var chips = h('div', { class: 'cb-chips' });
+    CHIPS.forEach(function (c) {
+      chips.appendChild(h('button', { class: 'cb-chip' + (B.filter === c[0] ? ' on' : ''), text: c[1], onclick: function () {
+        B.filter = c[0]; B.shown = 60;
+        chips.querySelectorAll('.cb-chip').forEach(function (x) { x.classList.toggle('on', x.textContent === c[1]); });
+        paint();
+      } }));
+    });
+    main.appendChild(chips);
+
+    // subject area and topic narrowing
+    var areaSel = h('select', { class: 'cb-select' });
+    var topicSel = h('select', { class: 'cb-select' });
+    var areasInBank = {};
+    (St.questions || []).forEach(function (q) { if (q.subjectArea) areasInBank[q.subjectArea] = (areasInBank[q.subjectArea] || 0) + 1; });
+    areaSel.appendChild(h('option', { value: '', text: 'All subject areas' }));
+    var ordered = QBStore.subjectAreas().filter(function (a) { return areasInBank[a]; });
+    Object.keys(areasInBank).sort().forEach(function (a) { if (ordered.indexOf(a) < 0) ordered.push(a); });
+    ordered.forEach(function (a) { areaSel.appendChild(h('option', { value: a, text: a + '  (' + areasInBank[a] + ')' })); });
+    areaSel.value = B.area;
+    function fillTopicSel() {
+      topicSel.innerHTML = '';
+      topicSel.appendChild(h('option', { value: '', text: 'All topics' }));
+      var seen = {};
+      (St.questions || []).forEach(function (q) { if (q.subjectArea === B.area && q.topic) seen[q.topic] = (seen[q.topic] || 0) + 1; });
+      Object.keys(seen).sort().forEach(function (t) { topicSel.appendChild(h('option', { value: t, text: t + '  (' + seen[t] + ')' })); });
+      topicSel.value = B.topic;
+      topicSel.hidden = !B.area;
+    }
+    areaSel.addEventListener('change', function () { B.area = areaSel.value; B.topic = ''; B.shown = 60; fillTopicSel(); paint(); });
+    topicSel.addEventListener('change', function () { B.topic = topicSel.value; B.shown = 60; paint(); });
+    fillTopicSel();
+    main.appendChild(h('div', { class: 'cb-filters' }, areaSel, topicSel));
+
+    main.appendChild(h('div', { class: 'cb-tools' }, countEl, selBtn));
+    main.appendChild(list);
+    var more = h('button', { class: 'link-btn', text: 'Show more', onclick: function () { B.shown += 120; paint(true); } });
+    main.appendChild(more);
+    document.body.appendChild(bar);
+    // the bar lives outside the screen; take it away when the screen goes
+    var watch = function () { if (!document.body.contains(list)) { bar.remove(); document.body.classList.remove('cb-selecting'); window.removeEventListener('hashchange', watch); } };
+    window.addEventListener('hashchange', watch);
+
+    function selecting() { return !!B.selected; }
+    function setSelecting(on, firstId) {
+      B.selected = on ? new Set(firstId ? [firstId] : []) : null;
+      paint(true);
+    }
+    selBtn.onclick = function () {
+      if (!selecting()) setSelecting(true);
+      else setSelecting(false);
+    };
+
+    function row(q, now) {
+      var f = flagOf(q.id);
+      var d = dueLabel(q.id, now);
+      var on = selecting() && B.selected.has(q.id);
+      var r = h('div', { class: 'cb-row' + (on ? ' sel' : '') + (isSusp(q.id) ? ' susp' : ''), 'data-id': q.id },
+        selecting() ? h('span', { class: 'cb-tick' + (on ? ' on' : '') }) : null,
+        h('span', { class: 'cb-flag', style: f ? 'background:' + FLAGS[f].color : '' }),
+        h('div', { class: 'grow' },
+          h('div', { class: 'cb-q', text: (q.q || '').replace(/\s+/g, ' ') }),
+          h('div', { class: 'cb-sub', text: [q.subjectArea, q.topic].filter(Boolean).join(' · ') + (St.edits.has(q.id) ? '  · edited' : '') })),
+        h('span', { class: 'cb-due ' + d.cls, text: d.text }));
+      var pressTimer = null, longPressed = false;
+      r.addEventListener('touchstart', function () {
+        longPressed = false;
+        pressTimer = setTimeout(function () {
+          longPressed = true;
+          if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* ignore */ }
+          if (!selecting()) setSelecting(true, q.id);
+          else { toggle(q.id); }
+        }, 450);
+      }, { passive: true });
+      ['touchend', 'touchmove', 'touchcancel'].forEach(function (ev) { r.addEventListener(ev, function () { clearTimeout(pressTimer); }, { passive: true }); });
+      r.addEventListener('contextmenu', function (e) { e.preventDefault(); if (!selecting()) setSelecting(true, q.id); });
+      r.addEventListener('click', function () {
+        if (longPressed) { longPressed = false; return; }
+        if (selecting()) toggle(q.id);
+        else cardMenu(q, { from: 'browser', onChanged: function () { paint(true); }, onRemoved: function () { paint(true); } });
+      });
+      return r;
+    }
+    function toggle(id) {
+      if (B.selected.has(id)) B.selected.delete(id); else B.selected.add(id);
+      paint(true);
+    }
+
+    function paint(keepScroll) {
+      var y = window.scrollY;
+      current = results();
+      var now = Date.now();
+      list.innerHTML = '';
+      var n = Math.min(B.shown, current.length);
+      for (var i = 0; i < n; i++) list.appendChild(row(current[i], now));
+      if (!current.length) list.appendChild(h('div', { class: 'group-row' }, h('span', { class: 'sub', text: 'No cards match.' })));
+      more.hidden = current.length <= n;
+      var total = current.length.toLocaleString();
+      countEl.textContent = selecting() ? B.selected.size + ' selected of ' + total : total + ' card' + (current.length === 1 ? '' : 's');
+      selBtn.textContent = selecting() ? 'Done' : 'Select';
+      document.body.classList.toggle('cb-selecting', selecting());
+      paintBar();
+      if (keepScroll) window.scrollTo(0, y);
+    }
+
+    function ids() { return Array.from(B.selected || []); }
+    function afterBulk(msg) { toast(msg); paint(true); }
+    function paintBar() {
+      bar.hidden = !selecting();
+      if (!selecting()) return;
+      bar.innerHTML = '';
+      var none = !B.selected.size;
+      var allSusp = !none && ids().every(isSusp);
+      [
+        ['Move', function () { moveSheet(ids(), function (n) { afterBulk('Moved ' + n + ' card' + (n === 1 ? '' : 's')); }); }],
+        ['Flag', function () { flagSheet(ids(), function () { paint(true); }); }],
+        [allSusp ? 'Unsuspend' : 'Suspend', function () {
+          var list2 = ids();
+          setSuspended(list2, !allSusp).then(function () { afterBulk((allSusp ? 'Unsuspended ' : 'Suspended ') + list2.length); });
+        }],
+        ['More', function () {
+          var list3 = ids();
+          sheet({ title: list3.length + ' card' + (list3.length === 1 ? '' : 's') + ' selected', items: [
+            { label: 'Select all ' + current.length.toLocaleString(), onclick: function () { B.selected = new Set(current.map(function (q) { return q.id; })); paint(true); } },
+            { label: 'Clear selection', onclick: function () { B.selected = new Set(); paint(true); } },
+            list3.length ? { label: 'Bury until tomorrow', onclick: function () { setBuried(list3, true).then(function () { afterBulk('Buried ' + list3.length); }); } } : null,
+            list3.length ? { label: 'Unbury', onclick: function () { setBuried(list3, false).then(function () { afterBulk('Unburied ' + list3.length); }); } } : null,
+            list3.length ? { label: 'Set due date…', onclick: function () { dueSheet(list3, function () { paint(true); }); } } : null,
+            list3.length ? { label: 'Star', onclick: function () {
+              Promise.all(list3.filter(function (id) { return !RT.bookmarks.has(id); }).map(QBUI.toggleBookmark)).then(function () { afterBulk('Starred ' + list3.length); });
+            } } : null,
+            list3.length ? { label: 'Reset cards…', danger: true, onclick: function () {
+              sheet({ title: 'Reset ' + list3.length + ' cards?', message: 'They become new cards again and their review history is forgotten.',
+                items: [{ label: 'Reset', danger: true, onclick: function () { forget(list3).then(function () { afterBulk('Reset ' + list3.length); }); } }] });
+            } } : null
+          ] });
+        }]
+      ].forEach(function (b) {
+        var btn = h('button', { class: 'cb-bar-btn', text: b[0], onclick: b[1] });
+        if (none && b[0] !== 'More') btn.disabled = true;
+        bar.appendChild(btn);
+      });
+    }
+
+    paint();
+  });
+
+  // Move several cards to one place in the outline.
+  function moveSheet(idList, done) {
+    var first = St.byId[idList[0]] || {};
+    var fu = filedUnder({ subjectArea: first.subjectArea, topic: first.topic, subtopic: first.subtopic });
+    sheet({
+      title: 'Move ' + idList.length + ' card' + (idList.length === 1 ? '' : 's'),
+      message: 'Choose where they belong.',
+      content: fu.el,
+      items: [{ label: 'Move', keepOpen: true, onclick: function () {
+        var v = fu.value();
+        if (!v.subjectArea) { toast('Choose a subject area'); return; }
+        var edits = idList.map(function (id) { return { id: id, fields: v }; });
+        QBStore.saveEdits(edits).then(function () {
+          if (window.QBSync) QBSync.changed();
+          closeSheet();
+          done(idList.length);
+        });
+      } }]
+    });
+  }
+
+  return {
+    sheet: sheet, closeSheet: closeSheet, cardMenu: cardMenu, flagOf: flagOf, FLAGS: FLAGS,
+    isSusp: isSusp, isBuried: isBuried, parseDays: parseDays, filedUnder: filedUnder
+  };
+})();
