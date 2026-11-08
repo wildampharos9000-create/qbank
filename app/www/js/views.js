@@ -1365,7 +1365,9 @@ var QBViews = (function () {
     var q = s.queue[s.idx];
     var inSet = s.setId ? setById(s.setId) : null;
     QBUI.setTitle(inSet ? inSet.name : 'Review');
+    QBUI.setAction('edit', function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id) + '&from=session'; });
     s.relearn = s.relearn || {};
+    s.history = s.history || [];
     var nNew = 0, nLearn = 0, nRev = 0;
     for (var i = s.idx; i < s.queue.length; i++) {
       var id = s.queue[i].id;
@@ -1382,7 +1384,7 @@ var QBViews = (function () {
       }
     });
     var saveExit = h('button', {
-      class: 'link-btn save-exit', text: 'Save and leave',
+      class: 'link-btn save-exit', text: 'Save & leave',
       onclick: function () {
         if (!s.setId) {
           var st = makeSet('cards', 'Session ' + new Date().toLocaleDateString(), s.filters || {}, s.scopeQids);
@@ -1410,13 +1412,19 @@ var QBViews = (function () {
         });
       }
     });
+    // back to the card before this one, with its grade taken back (AnkiDroid's Undo)
+    var undoBtn = h('button', {
+      class: 'iconbtn ak-undo', 'aria-label': 'Previous card', html: QBUI.icon('undo'),
+      onclick: function (e) { e.stopPropagation(); undoLast(); }
+    });
+    if (!s.history.length) undoBtn.disabled = true;
     main.appendChild(h('div', { class: 'ak-top' },
       h('div', { class: 'fc-progress' },
         h('span', { class: 'ak-n new', text: String(nNew) }),
         h('span', { class: 'ak-n learn', text: String(nLearn) }),
         h('span', { class: 'ak-n rev', text: String(nRev) }),
         h('span', { class: 'ak-left', text: (total - s.idx) + ' left' + (inSet ? ' · ' + inSet.name : '') })),
-      saveExit, bm, moreBtn));
+      saveExit, undoBtn, bm, moreBtn));
     main.appendChild(h('div', { class: 'meter thin ak-meter' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' })));
 
     var card = h('div', { class: 'fc-card ak-card' });
@@ -1495,9 +1503,17 @@ var QBViews = (function () {
       setTimeout(function () { var hr = back.querySelector('.ak-hr'); if (hr && hr.scrollIntoView && card.scrollHeight > window.innerHeight * 0.7) hr.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
     }
     function grade(g) {
-      var prevState = RT.srs.get(q.id) || QBSR.newState();
+      var had = RT.srs.get(q.id);
+      var prevState = had || QBSR.newState();
+      var att = RT.attempts.get(q.id);
+      var entry = {
+        id: q.id, idx: s.idx, srs: had ? Object.assign({}, had) : null,
+        attempt: att ? Object.assign({}, att) : null, relearn: !!s.relearn[q.id],
+        graded: s.graded[q.id], result: s.results[q.id], inserted: -1, logKey: null
+      };
       QBUI.setSrs(q.id, QBSR.grade(prevState, g));
-      QBUI.logAttempt(q.id, g >= 2, 'cards');
+      var lp = QBUI.logAttempt(q.id, g >= 2, 'cards');
+      if (lp && lp.then) lp.then(function (k) { entry.logKey = k; });
       s.done++;
       s.graded[q.id] = g;
       s.results[q.id] = g >= 2;
@@ -1506,9 +1522,31 @@ var QBViews = (function () {
         s.relearn[q.id] = 1;
         var pos = Math.min(s.idx + 5, s.queue.length);
         s.queue.splice(pos, 0, q);
+        entry.inserted = pos;
       } else if (s.relearn[q.id]) delete s.relearn[q.id];
+      entry.again = g === 0;
+      s.history.push(entry);
+      if (s.history.length > 50) s.history.shift();
       s.idx++;
       persistSession();
+      QBUI.navigate();
+    }
+    function undoLast() {
+      var e = s.history.pop();
+      if (!e) return;
+      if (e.srs) QBUI.setSrs(e.id, e.srs);
+      else { RT.srs.delete(e.id); QBDB.del('srs', e.id); }
+      if (e.attempt) RT.attempts.set(e.id, e.attempt); else RT.attempts.delete(e.id);
+      if (e.logKey != null) QBDB.del('log', e.logKey);
+      if (e.inserted >= 0 && s.queue[e.inserted] && s.queue[e.inserted].id === e.id) s.queue.splice(e.inserted, 1);
+      if (e.relearn) s.relearn[e.id] = 1; else delete s.relearn[e.id];
+      if (e.graded === undefined) delete s.graded[e.id]; else s.graded[e.id] = e.graded;
+      if (e.result === undefined) delete s.results[e.id]; else s.results[e.id] = e.result;
+      s.done = Math.max(0, s.done - 1);
+      if (e.again) s.again = Math.max(0, s.again - 1);
+      s.idx = e.idx;
+      persistSession();
+      toast('Back to the previous card');
       QBUI.navigate();
     }
     // tapping anywhere on the card shows the answer (as in AnkiDroid); MCQ options answer directly
