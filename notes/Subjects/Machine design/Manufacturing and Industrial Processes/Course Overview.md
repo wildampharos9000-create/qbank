@@ -1,0 +1,13 @@
+# Manufacturing and Industrial Processes
+
+## Course Description
+Overview of manufacturing methods and industrial operations: casting (sand, die, investment), forming (forging, rolling, extrusion, drawing), metal cutting (turning, milling, drilling, grinding), welding and joining processes, powder metallurgy, and polymer processing. Also covers process planning, plant layout, material handling, production systems, and quality control basics.
+
+## Units
+Lec 3 units
+
+## Prerequisites
+Materials Science and Engineering for ME
+
+---
+*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
