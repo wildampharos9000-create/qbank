@@ -282,8 +282,19 @@ var QBUI = (function () {
     document.body.classList.toggle('top-level', topLevel);
     setAction(null);
     window.scrollTo(0, 0);
+    // screen transition: push forward, slide back, cross-fade between tabs,
+    // a short card swap when the reviewer moves to the next card
+    var hash = location.hash || '#/home', dir;
+    if (hash === _lastHash) dir = r.path === 'cards/session' ? 'card' : '';
+    else if (topLevel) { dir = 'fade'; _hist = [hash]; }
+    else if (_hist.length > 1 && _hist[_hist.length - 2] === hash) { dir = 'back'; _hist.pop(); }
+    else { dir = 'fwd'; _hist.push(hash); if (_hist.length > 50) _hist.shift(); }
+    _lastHash = hash;
+    main.classList.remove('anim-fwd', 'anim-back', 'anim-fade', 'anim-card');
+    if (dir) { void main.offsetWidth; main.classList.add('anim-' + dir); }
     fn(r.params, main);
   }
+  var _hist = [], _lastHash = null;
 
   // ---------- icons (SF-Symbols-like line icons, 24px grid) ----------
   var ICONS = {

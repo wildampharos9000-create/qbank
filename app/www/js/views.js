@@ -1265,91 +1265,124 @@ var QBViews = (function () {
     location.hash = '#/cards/session';
   }
 
+  // The reviewer, laid out like AnkiDroid: the card fills the screen, the counts sit on
+  // top (new blue, relearning red, review green), and one bar at the bottom holds
+  // "Show answer" and then the four answer buttons with their next intervals.
   QBUI.route('cards/session', function (params, main) {
     if (!_session || _session.idx >= _session.queue.length) return sessionSummary(main);
     var s = _session;
     var q = s.queue[s.idx];
-    QBUI.setTitle('Card ' + (s.done + 1));
     var inSet = s.setId ? setById(s.setId) : null;
+    QBUI.setTitle(inSet ? inSet.name : 'Review');
+    s.relearn = s.relearn || {};
+    var nNew = 0, nLearn = 0, nRev = 0;
+    for (var i = s.idx; i < s.queue.length; i++) {
+      var id = s.queue[i].id;
+      if (s.relearn[id]) nLearn++;
+      else if (QBSR.isNew(RT.srs.get(id))) nNew++;
+      else nRev++;
+    }
     var total = s.queue.length;
     var bm = h('button', {
       class: 'iconbtn bm-btn' + (RT.bookmarks.has(q.id) ? ' on' : ''), 'aria-label': 'Bookmark', html: QBUI.icon('star'),
-      onclick: function () {
+      onclick: function (e) {
+        e.stopPropagation();
         QBUI.toggleBookmark(q.id).then(function (on) { bm.classList.toggle('on', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); });
       }
     });
-    main.appendChild(h('div', { class: 'fc-head' },
-      h('div', { class: 'grow' },
-        h('div', { class: 'fc-progress', text: (total - s.idx) + ' left' + (s.again ? ' · ' + s.again + ' relearn' : '') + (inSet ? ' · ' + inSet.name : '') }),
-        h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' }))),
-      bm));
-    main.appendChild(h('button', {
-      class: 'link-btn save-exit',
-      text: inSet ? 'Save and leave' : 'Save this session and leave',
+    var saveExit = h('button', {
+      class: 'link-btn save-exit', text: 'Save and leave',
       onclick: function () {
         if (!s.setId) {
           var st = makeSet('cards', 'Session ' + new Date().toLocaleDateString(), s.filters || {}, s.scopeQids);
           s.setId = st.id;
         }
         persistSession();
-        toast('Saved. Pick it up from the top of the flashcards screen.');
+        toast('Saved. Pick it up from the top of the Review screen.');
         location.hash = '#/cards';
       }
-    }));
+    });
+    main.appendChild(h('div', { class: 'ak-top' },
+      h('div', { class: 'fc-progress' },
+        h('span', { class: 'ak-n new', text: String(nNew) }),
+        h('span', { class: 'ak-n learn', text: String(nLearn) }),
+        h('span', { class: 'ak-n rev', text: String(nRev) }),
+        h('span', { class: 'ak-left', text: (total - s.idx) + ' left' + (inSet ? ' · ' + inSet.name : '') })),
+      saveExit, bm));
+    main.appendChild(h('div', { class: 'meter thin ak-meter' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' })));
 
-    var card = h('div', { class: 'fc-card' });
-    main.appendChild(h('div', { class: 'fc-stage' }, card));
-    var back = h('div', { class: 'fc-back' });  // revealed answer + grade sit BELOW the card
-    main.appendChild(back);
+    var card = h('div', { class: 'fc-card ak-card' });
+    var front = h('div', { class: 'ak-front' });
+    var back = h('div', { class: 'fc-back ak-back' });
+    card.appendChild(front); card.appendChild(back);
+    main.appendChild(card);
+    var bar = h('div', { class: 'ak-bar' });
+    main.appendChild(bar);
 
     var answerable = q.kind === 'mcq' && !!q.answer && Object.keys(q.choices).length > 0;
     var btns = {}, answered = false;
 
+    function showAnswerBar() {
+      bar.innerHTML = '';
+      bar.appendChild(h('button', { class: 'ak-show', text: 'Show answer', onclick: function (e) { e.stopPropagation(); flip(); } }));
+    }
     function buildFront() {
-      card.innerHTML = ''; back.innerHTML = '';
+      front.innerHTML = ''; back.innerHTML = '';
+      card.classList.remove('flipped');
       answered = false; btns = {};
-      card.appendChild(h('div', { class: 'side-label', text: [q.subjectArea || q.group, answerable ? null : 'tap to reveal'].filter(Boolean).join(' · ') }));
-      card.appendChild(h('div', { class: 'qstem', text: q.q }));
+      front.appendChild(h('div', { class: 'side-label', text: q.subjectArea || q.group || '' }));
+      front.appendChild(h('div', { class: 'qstem', text: q.q }));
       if (q.kind === 'mcq') {
         QBStore.optionOrder(q).forEach(function (L, k) {
           var shown = 'ABCDEFGH'.charAt(k);
           var b = h('button', { class: 'choice', onclick: function (e) {
             e.stopPropagation();
-            if (answerable) answer(L); else reveal();
+            if (answerable) answer(L); else flip();
           } }, h('span', { class: 'letter', text: shown }), h('span', { text: q.choices[L] }));
-          btns[L] = b; card.appendChild(b);
+          btns[L] = b; front.appendChild(b);
         });
       }
+      showAnswerBar();
     }
-    // color the chosen button green/red (and mark the right one) WITHOUT wiping the card
+    function markKey() {
+      var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+      keys.forEach(function (K) { if (btns[K]) btns[K].classList.add('correct'); });
+      return keys;
+    }
+    // colour the chosen option green or red, mark the right one, then show the back
     function answer(L) {
       if (answered) return;
-      answered = true;
-      var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
-      var correct = keys.indexOf(L) >= 0;
-      btns[L].classList.add(correct ? 'correct' : 'wrong');
-      keys.forEach(function (K) { if (btns[K]) btns[K].classList.add('correct'); });
-      reveal();
+      var keys = markKey();
+      btns[L].classList.add(keys.indexOf(L) >= 0 ? 'correct' : 'wrong');
+      flip();
     }
-    function reveal() {
+    function flip() {
+      if (answered) return;
+      answered = true;
+      if (answerable) markKey();
+      card.classList.add('flipped');
       back.innerHTML = '';
-      back.appendChild(h('div', { class: 'solution' },
-        h('strong', { text: answerLine(q, 'No key recorded — grade yourself.') })));
+      back.appendChild(h('hr', { class: 'ak-hr' }));
+      back.appendChild(h('div', { class: 'solution ak-answer' },
+        h('strong', { text: answerLine(q, 'No key recorded. Grade yourself.') })));
       var cb2 = correctionBlock(q); if (cb2) back.appendChild(cb2);
       if (q.myNotes) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
       var un = RT.usernotes.get(q.id);
       if (un) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'My note: ' }), un));
       back.appendChild(whyButton(q));
       var fn = flagNote(q); if (fn) back.appendChild(fn);
-      // flip back: undo the answer and show the fresh options again
-      back.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function () { buildFront(); } }));
+      back.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function (e) { e.stopPropagation(); buildFront(); } }));
       var state = RT.srs.get(q.id) || QBSR.newState();
       var prev = QBSR.preview(state);
-      var row = h('div', { class: 'grade-row' });
+      var row = h('div', { class: 'grade-row ak-grades' });
       [['Again', 'g0'], ['Hard', 'g1'], ['Good', 'g2'], ['Easy', 'g3']].forEach(function (def, g) {
-        row.appendChild(h('button', { class: def[1], onclick: function () { grade(g); } }, def[0], h('small', { text: prev[g] })));
+        row.appendChild(h('button', { class: def[1], onclick: function (e) { e.stopPropagation(); grade(g); } },
+          h('small', { text: prev[g] }), def[0]));
       });
-      back.appendChild(row);
+      bar.innerHTML = '';
+      bar.appendChild(row);
+      // bring the answer into view on long cards
+      setTimeout(function () { var hr = back.querySelector('.ak-hr'); if (hr && hr.scrollIntoView && card.scrollHeight > window.innerHeight * 0.7) hr.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
     }
     function grade(g) {
       var prevState = RT.srs.get(q.id) || QBSR.newState();
@@ -1360,15 +1393,16 @@ var QBViews = (function () {
       s.results[q.id] = g >= 2;
       if (g === 0) { // re-queue a few cards later
         s.again++;
+        s.relearn[q.id] = 1;
         var pos = Math.min(s.idx + 5, s.queue.length);
         s.queue.splice(pos, 0, q);
-      }
+      } else if (s.relearn[q.id]) delete s.relearn[q.id];
       s.idx++;
       persistSession();
       QBUI.navigate();
     }
-    // open/problem cards (or MCQ with no key): tap the card body to reveal
-    card.onclick = function () { if (!answerable && !answered) { answered = true; reveal(); } };
+    // tapping anywhere on the card shows the answer (as in AnkiDroid); MCQ options answer directly
+    card.onclick = function () { if (!answered && !answerable) flip(); };
     buildFront();
   });
 

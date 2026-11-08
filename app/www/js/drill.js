@@ -308,7 +308,14 @@ var QBDrill = (function () {
       relayT = setTimeout(function () { if (focus && focus.row.scrollIntoView) focus.row.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 250);
     };
     function paintField(f) {
-      f.disp.textContent = f.expr || '';
+      // one span per character so a tap can put the caret between any two of them
+      var ex = f.expr || '';
+      if (f.pos == null || f.pos > ex.length) f.pos = ex.length;
+      f.disp.innerHTML = '';
+      for (var c = 0; c <= ex.length; c++) {
+        if (c === f.pos) f.disp.appendChild(f.caret);
+        if (c < ex.length) f.disp.appendChild(h('span', { class: 'ch', 'data-i': String(c), text: ex.charAt(c) }));
+      }
       f.box.classList.toggle('empty', !f.expr);
       var v = evaluate(f.expr);
       var showPrev = f.expr && /[+−\-×÷^√lnogπ()E]/.test(f.expr.replace(/^−/, ''));
@@ -317,13 +324,26 @@ var QBDrill = (function () {
     function makeField(a, scratch) {
       var disp = h('span', { class: 'f-expr' });
       var prev = h('span', { class: 'f-prev' });
-      var box = h('div', { class: 'f-box empty', role: 'textbox', tabindex: '0' }, disp, h('span', { class: 'caret' }));
+      var caret = h('span', { class: 'caret' });
+      var box = h('div', { class: 'f-box empty', role: 'textbox', tabindex: '0' }, disp);
       var row = h('div', { class: 'f-row' + (scratch ? ' scratch' : '') },
         h('div', { class: 'f-label' }, scratch ? h('span', { text: 'Scratch' }) : tex(a.label)),
         h('div', { class: 'f-main' }, box, prev),
         h('div', { class: 'f-unit', text: scratch ? '' : (a.unit || '') }));
-      var f = { a: a, box: box, disp: disp, prev: prev, row: row, expr: '', scratch: !!scratch, state: null };
-      box.addEventListener('click', function () { if (!f.locked) setFocus(f); });
+      var f = { a: a, box: box, disp: disp, prev: prev, row: row, expr: '', pos: 0, caret: caret, scratch: !!scratch, state: null };
+      box.addEventListener('click', function (e) {
+        if (f.locked) return;
+        var t = e.target;
+        if (t && t.classList && t.classList.contains('ch')) {
+          var i = +t.getAttribute('data-i');
+          var r = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+          f.pos = (r && r.width && e.clientX > r.left + r.width / 2) ? i + 1 : i;
+        } else if (focus === f) {
+          f.pos = (f.expr || '').length;   // tap on empty space: caret to the end
+        }
+        setFocus(f, true);
+        paintField(f);
+      });
       return f;
     }
     function showPart() {
@@ -419,7 +439,7 @@ var QBDrill = (function () {
       var part = it.parts[pi];
       revealed = true;
       fields.filter(function (f) { return !f.scratch; }).forEach(function (f) {
-        f.expr = fmtNum(f.a.value, f.a.dp).replace(/,/g, '');
+        f.expr = fmtNum(f.a.value, f.a.dp).replace(/,/g, ''); f.pos = f.expr.length;
         paintField(f); f.prev.textContent = '';
         f.box.classList.remove('no'); f.box.classList.add('shown'); f.locked = true;
       });
@@ -447,17 +467,22 @@ var QBDrill = (function () {
       if (k === 'check') return actions.querySelector('.btn:last-child') && actions.querySelector('.btn:last-child').click();
       var f = focus;
       if (!f || f.locked) return;
+      var ex = f.expr || '', p0 = f.pos == null ? ex.length : f.pos;
+      var ins = function (txt) { f.expr = ex.slice(0, p0) + txt + ex.slice(p0); f.pos = p0 + txt.length; };
       if (k === 'del') {
-        var m = /(ln\(|log\(|√\(|ANS)$/.exec(f.expr);
-        f.expr = m ? f.expr.slice(0, -m[0].length) : f.expr.slice(0, -1);
-      } else if (k === 'clear') f.expr = '';
-      else if (k === 'ans') { if (ans != null) f.expr += fmtNum(ans).replace(/,/g, ''); }
+        var m = /(ln\(|log\(|√\()$/.exec(ex.slice(0, p0));
+        var n = m ? m[0].length : (p0 > 0 ? 1 : 0);
+        f.expr = ex.slice(0, p0 - n) + ex.slice(p0); f.pos = p0 - n;
+      } else if (k === 'clear') { f.expr = ''; f.pos = 0; }
+      else if (k === 'left') { f.pos = Math.max(0, p0 - 1); }
+      else if (k === 'right') { f.pos = Math.min(ex.length, p0 + 1); }
+      else if (k === 'ans') { if (ans != null) ins(fmtNum(ans).replace(/,/g, '')); }
       else if (k === 'next') {
         var i = fields.indexOf(f);
         var nx = fields.slice(i + 1).concat(fields.slice(0, i)).filter(function (x) { return !x.locked; })[0];
         if (nx) setFocus(nx);
         return;
-      } else f.expr += k;
+      } else ins(k);
       if (f.box.classList.contains('no')) f.box.classList.remove('no');
       paintField(f);
       if (f.scratch) { var v = evaluate(f.expr); if (isFinite(v)) ans = v; }
@@ -465,9 +490,9 @@ var QBDrill = (function () {
     // desktop keyboard
     var onKey = function (e) {
       if (!document.body.contains(pad)) { document.removeEventListener('keydown', onKey); return; }
-      var map = { '*': '×', '/': '÷', '-': '−', 'Backspace': 'del', 'Enter': 'check', 'Tab': 'next', 'e': 'E', 'E': 'E' };
+      var map = { '*': '×', '/': '÷', '-': '−', 'Backspace': 'del', 'Enter': 'check', 'Tab': 'next', 'e': 'E', 'E': 'E', 'ArrowLeft': 'left', 'ArrowRight': 'right' };
       var k = map[e.key] || e.key;
-      if (/^[0-9.+^()×÷−E]$/.test(k) || ['del', 'check', 'next'].indexOf(k) >= 0) { e.preventDefault(); press(k); }
+      if (/^[0-9.+^()×÷−E]$/.test(k) || ['del', 'check', 'next', 'left', 'right'].indexOf(k) >= 0) { e.preventDefault(); press(k); }
     };
     document.addEventListener('keydown', onKey);
     showPart();
@@ -489,6 +514,8 @@ var QBDrill = (function () {
     var adjust = adjustPanel(pad);
     var strip = h('div', { class: 'pad-strip' },
       h('button', { class: 'pad-chip', text: 'Scratch', onclick: function () { onKey('scratch'); } }),
+      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move left', text: '\u2039', onclick: function () { onKey('left'); } }),
+      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move right', text: '\u203a', onclick: function () { onKey('right'); } }),
       h('button', { class: 'pad-chip', text: 'π', onclick: function () { onKey('π'); } }),
       h('button', { class: 'pad-chip', text: 'log', onclick: function () { onKey('log('); } }),
       h('button', { class: 'pad-chip', text: 'Adjust', onclick: function () { adjust.hidden = !adjust.hidden; } }),
