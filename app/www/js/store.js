@@ -91,11 +91,14 @@
         var hit = q.subjectArea ? null : topicIdx[lc(q.topic)];
         tNode = hit ? hit.topic : topicUnder(extraCourse(q.group), q.topic);
       }
-      var stName = q.subtopic;
-      if (stName && lc(stName) !== lc(tNode.name)) {
-        var st = tNode.subtopics.find(function (x) { return lc(x.name) === lc(stName); });
-        if (!st) { st = { name: stName, qids: [] }; tNode.subtopics.push(st); }
-        st.qids.push(q.id);
+      // a card may carry several subtopics ("A; B; C"); it is listed under each of them
+      var stNames = subtopicsOf(q).filter(function (n) { return lc(n) !== lc(tNode.name); });
+      if (stNames.length) {
+        stNames.forEach(function (stName) {
+          var st = tNode.subtopics.find(function (x) { return lc(x.name) === lc(stName); });
+          if (!st) { st = { name: stName, qids: [] }; tNode.subtopics.push(st); }
+          st.qids.push(q.id);
+        });
       } else {
         tNode.qids.push(q.id);
       }
@@ -112,7 +115,11 @@
       sem.courses.forEach(function (c) {
         c.topics.forEach(function (t) {
           t.subtopics = t.subtopics.filter(function (st) { return st.qids.length; });
-          t.count = t.qids.length + t.subtopics.reduce(function (a, st) { return a + st.qids.length; }, 0);
+          // a card under two subtopics still counts once
+          var seenQ = {};
+          t.qids.forEach(function (id) { seenQ[id] = 1; });
+          t.subtopics.forEach(function (st) { st.qids.forEach(function (id) { seenQ[id] = 1; }); });
+          t.count = Object.keys(seenQ).length;
         });
         c.topics = c.topics.filter(function (t) { return t.count > 0; });
         c.count = c.topics.reduce(function (a, t) { return a + t.count; }, 0);
@@ -141,6 +148,17 @@
         if (Array.isArray(n[k])) n[k].forEach(walk);
       });
     })(node);
+    var seen = {};
+    return out.filter(function (id) { if (seen[id]) return false; seen[id] = 1; return true; });
+  }
+
+  /** The subtopics of a card, as a list. The Subtopic field holds them joined with "; ". */
+  function subtopicsOf(q) {
+    var seen = {}, out = [];
+    String((q && q.subtopic) || '').split(/\s*;\s*/).forEach(function (n) {
+      n = n.trim();
+      if (n && !seen[lc(n)]) { seen[lc(n)] = 1; out.push(n); }
+    });
     return out;
   }
 
@@ -583,7 +601,7 @@
       if (lc(q.subjectArea) !== lc(area) || !q.topic) return;
       var t = out.find(function (x) { return lc(x.name) === lc(q.topic); });
       if (!t) { t = { name: q.topic, subtopics: [], own: true }; out.push(t); }
-      if (q.subtopic && !t.subtopics.some(function (x) { return lc(x) === lc(q.subtopic); })) t.subtopics.push(q.subtopic);
+      subtopicsOf(q).forEach(function (sn) { if (!t.subtopics.some(function (x) { return lc(x) === lc(sn); })) t.subtopics.push(sn); });
     });
     return out;
   }
@@ -659,6 +677,7 @@
     editsExport: editsExport,
     subjectAreas: subjectAreas,
     topicsFor: topicsFor,
+    subtopicsOf: subtopicsOf,
     EDITABLE: EDITABLE,
     displayLetter: displayLetter,
     reshuffle: reshuffle,

@@ -285,7 +285,16 @@ var QBCards = (function () {
       fillSubs('');
     });
     topic = pickerRow('Topic', function () { fillSubs(''); });
-    sub = pickerRow('Subtopic', function () {});
+    sub = (function () {
+      var cur = [];
+      var val = h('span', { class: 'fu-multi-val' });
+      var row = h('button', { class: 'group-row fu-row fu-multi', type: 'button', onclick: function () {
+        pickSubtopics(area.value(), topic.value(), cur, function (list) { cur = list; show(); });
+      } }, h('span', { class: 'fu-label', text: 'Subtopics' }), val, h('span', { class: 'tag-caret', text: '\u25BE' }));
+      function show() { val.textContent = cur.length ? cur.join('; ') : 'None'; val.classList.toggle('none', !cur.length); }
+      return { row: row, value: function () { return cur.join('; '); },
+        fill: function (groups, current) { cur = QBStore.subtopicsOf({ subtopic: current || '' }); show(); } };
+    })();
     area.fill(semesterAreas().map(function (s) { return { label: s.label, items: s.areas }; }), init.subjectArea);
     fillTopics(init.topic);
     fillSubs(init.subtopic);
@@ -294,6 +303,122 @@ var QBCards = (function () {
       el: g,
       value: function () { return { subjectArea: area.value(), topic: topic.value(), subtopic: sub.value() }; }
     };
+  }
+
+  // ---------- quick tags: subject area, topic and subtopics, changed from a list ----------
+  var MAX_SUBTOPICS = 5;
+  function originalOf(q) {
+    var rec = St.edits.get(q.id), o = {};
+    QBStore.EDITABLE.forEach(function (f) { o[f] = (rec && rec.original && f in rec.original) ? rec.original[f] : fieldValue(q, f); });
+    return o;
+  }
+  // A list to pick from, in a sheet. opts: { title, groups: [{label, items}], current: [names],
+  // multi, max, allowNone, onDone(names) }. A new name can be typed at the bottom.
+  function pickSheet(opts) {
+    var picked = (opts.current || []).slice();
+    var has = function (n) { return picked.some(function (x) { return x.toLowerCase() === n.toLowerCase(); }); };
+    var list = h('div', { class: 'pk-list' });
+    var count = h('div', { class: 'pk-count' });
+    var rows = [];
+    function paint() {
+      rows.forEach(function (r) { r.el.classList.toggle('on', has(r.name)); });
+      if (opts.multi) count.textContent = picked.length ? picked.length + ' chosen' + (opts.max ? ' (up to ' + opts.max + ')' : '') : 'None chosen';
+    }
+    function choose(name) {
+      if (!opts.multi) { closeSheet(); opts.onDone(name ? [name] : []); return; }
+      if (has(name)) picked = picked.filter(function (x) { return x.toLowerCase() !== name.toLowerCase(); });
+      else if (opts.max && picked.length >= opts.max) { toast('Up to ' + opts.max + ' subtopics on one card'); return; }
+      else picked.push(name);
+      paint();
+    }
+    function addRow(name, parent) {
+      var el = h('button', { class: 'pk-row', onclick: function (e) { e.stopPropagation(); choose(name); } },
+        h('span', { class: 'pk-name', text: name }), h('span', { class: 'pk-check', text: '✓' }));
+      rows.push({ name: name, el: el });
+      parent.appendChild(el);
+    }
+    var known = {};
+    (opts.groups || []).forEach(function (g) {
+      if (!g.items.length) return;
+      if (g.label) list.appendChild(h('div', { class: 'pk-group', text: g.label }));
+      g.items.forEach(function (n) { if (!known[n.toLowerCase()]) { known[n.toLowerCase()] = 1; addRow(n, list); } });
+    });
+    // values the card already has that the list does not offer stay visible and removable
+    picked.forEach(function (n) { if (!known[n.toLowerCase()]) { known[n.toLowerCase()] = 1; addRow(n, list); } });
+    if (!rows.length) list.appendChild(h('div', { class: 'pk-empty', text: 'Nothing listed yet. Type a name below.' }));
+    var txt = h('input', { type: 'text', class: 'pk-new', placeholder: 'New name' });
+    var add = h('button', { class: 'pk-add', text: 'Add', onclick: function (e) {
+      e.stopPropagation();
+      var n = txt.value.replace(/;/g, ',').trim();
+      if (!n) return;
+      if (!known[n.toLowerCase()]) { known[n.toLowerCase()] = 1; addRow(n, list); var em = list.querySelector('.pk-empty'); if (em) em.remove(); }
+      txt.value = '';
+      if (!opts.multi || !has(n)) choose(n);
+    } });
+    txt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add.click(); } });
+    var content = h('div', { class: 'pk' }, opts.multi ? count : null, list, h('div', { class: 'pk-newrow' }, txt, add));
+    var items = [];
+    if (opts.multi) items.push({ label: 'Done', onclick: function () { opts.onDone(picked); } });
+    else if (opts.allowNone !== false && picked.length) items.push({ label: 'Remove', danger: true, onclick: function () { opts.onDone([]); } });
+    sheet({ title: opts.title, content: content, items: items });
+    paint();
+    var cur = list.querySelector('.pk-row.on');
+    if (cur && cur.scrollIntoView) setTimeout(function () { cur.scrollIntoView({ block: 'center' }); }, 60);
+  }
+  function pickArea(current, onDone) {
+    pickSheet({ title: 'Subject area', current: current ? [current] : [],
+      groups: semesterAreas().map(function (s) { return { label: s.label, items: s.areas }; }), onDone: function (v) { onDone(v[0] || ''); } });
+  }
+  function pickTopic(area, current, onDone) {
+    pickSheet({ title: 'Topic' + (area ? ' in ' + area : ''), current: current ? [current] : [],
+      groups: [{ items: QBStore.topicsFor(area).map(function (t) { return t.name; }) }], onDone: function (v) { onDone(v[0] || ''); } });
+  }
+  function pickSubtopics(area, topic, current, onDone) {
+    var t = QBStore.topicsFor(area).filter(function (x) { return x.name.toLowerCase() === (topic || '').toLowerCase(); })[0];
+    pickSheet({ title: 'Subtopics' + (topic ? ' of ' + topic : ''), current: current, multi: true, max: MAX_SUBTOPICS,
+      groups: [{ items: t ? t.subtopics : [] }], onDone: onDone });
+  }
+  // The row of tags on a card. Each tag opens a list; a choice is saved at once.
+  // opts: { onChange() } called after a save.
+  function tagRow(q, opts) {
+    opts = opts || {};
+    var row = h('div', { class: 'side-label tagrow' });
+    function save(fields) {
+      var changed = {};
+      Object.keys(fields).forEach(function (f) { if (String(fields[f]) !== fieldValue(q, f)) changed[f] = fields[f]; });
+      if (!Object.keys(changed).length) return;
+      QBStore.saveEdit(q.id, changed, originalOf(q)).then(function () {
+        if (window.QBSync) QBSync.changed();
+        paint();
+        if (opts.onChange) opts.onChange();
+      });
+    }
+    function tag(text, placeholder, onclick) {
+      return h('button', { class: 'tag' + (text ? '' : ' empty'), onclick: function (e) { e.stopPropagation(); onclick(); } },
+        h('span', { class: 'tag-text', text: text || placeholder }), h('span', { class: 'tag-caret', text: '▾' }));
+    }
+    function paint() {
+      row.innerHTML = '';
+      var subs = QBStore.subtopicsOf(q);
+      row.appendChild(tag(q.subjectArea, 'Subject area', function () {
+        pickArea(q.subjectArea, function (a) {
+          // a topic that the new area does not own would file the card nowhere useful
+          var keep = !a || QBStore.topicsFor(a).some(function (t) { return t.name.toLowerCase() === (q.topic || '').toLowerCase(); });
+          save(keep ? { subjectArea: a } : { subjectArea: a, topic: '', subtopic: '' });
+          if (!keep && q.topic) toast('Topic cleared: it belongs to another subject area');
+        });
+      }));
+      row.appendChild(tag(q.topic, 'Topic', function () {
+        pickTopic(q.subjectArea, q.topic, function (t) {
+          save(t.toLowerCase() === (q.topic || '').toLowerCase() ? { topic: t } : { topic: t, subtopic: '' });
+        });
+      }));
+      row.appendChild(tag(subs.length > 1 ? subs[0] + ' +' + (subs.length - 1) : subs[0], 'Subtopic', function () {
+        pickSubtopics(q.subjectArea, q.topic, subs, function (list) { save({ subtopic: list.join('; ') }); });
+      }));
+    }
+    paint();
+    return row;
   }
 
   // ---------- the editor ----------
@@ -686,6 +811,7 @@ var QBCards = (function () {
 
   return {
     sheet: sheet, closeSheet: closeSheet, cardMenu: cardMenu, flagOf: flagOf, FLAGS: FLAGS,
-    isSusp: isSusp, isBuried: isBuried, parseDays: parseDays, filedUnder: filedUnder
+    isSusp: isSusp, isBuried: isBuried, parseDays: parseDays, filedUnder: filedUnder,
+    tagRow: tagRow, pickSheet: pickSheet
   };
 })();

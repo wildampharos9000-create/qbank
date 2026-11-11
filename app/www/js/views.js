@@ -1461,7 +1461,7 @@ var QBViews = (function () {
       front.innerHTML = ''; back.innerHTML = '';
       card.classList.remove('flipped');
       answered = false; btns = {};
-      front.appendChild(h('div', { class: 'side-label', text: q.subjectArea || q.group || '' }));
+      front.appendChild(window.QBCards && QBCards.tagRow ? QBCards.tagRow(q) : h('div', { class: 'side-label', text: q.subjectArea || q.group || '' }));
       front.appendChild(h('div', { class: 'qstem', text: q.q }));
       if (q.kind === 'mcq') {
         QBStore.optionOrder(q).forEach(function (L, k) {
