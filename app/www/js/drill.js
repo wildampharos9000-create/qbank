@@ -5,6 +5,14 @@
  *   numeric item: { id, type:'numeric', title?, stem, given?, parts: [ { ask, hint, work,
  *                   answers: [ { label (TeX), value, unit, tol (relative) | int:true, dp } ] } ] }
  *   recall item:  { id, type:'recall', ask, reveal }
+ *   numeric item with fresh numbers every time it is shown (no fixed values to memorise):
+ *     vars:   { rp: { min: 6, max: 14, step: 2 }, Pr1: { pick: [1.386, 1.2311] } }
+ *     calc:   { Pr2: "rp*Pr1", eta: "1 - 1/rp^0.2857" }      worked out in this order
+ *     ensure: [ "Pr2 > 5" ]                                    optional; numbers are redrawn until all hold
+ *     In stem, given, ask, hint and work write {{rp}} or {{Pr2:2}} (2 decimal places) to show a value.
+ *     An answer's value is then a name or a formula: { label, value: "Pr2", unit, dp }.
+ *     Formulas: + - * / ^ ( ), sqrt ln log exp abs min max round(x, dp), sin cos tan (radians),
+ *     sind cosd tand (degrees), asin acos atan, pi.
  * Progress: kv 'drillProgress' = { drillId: { itemId: { ok, tries, at } } }
  */
 var QBDrill = (function () {
@@ -137,6 +145,127 @@ var QBDrill = (function () {
     if (near(v * 1000) || near(v / 1000)) return 'unit';         // kW vs MW, kPa vs MPa
     return 'no';
   }
+  // ---------- items with fresh numbers ----------
+  var FN = {
+    sqrt: Math.sqrt, ln: Math.log, log: function (x) { return Math.log(x) / Math.LN10; }, exp: Math.exp, abs: Math.abs,
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sind: function (x) { return Math.sin(x * Math.PI / 180); }, cosd: function (x) { return Math.cos(x * Math.PI / 180); },
+    tand: function (x) { return Math.tan(x * Math.PI / 180); },
+    min: Math.min, max: Math.max,
+    round: function (x, dp) { var k = Math.pow(10, dp || 0); return Math.round(x * k) / k; }
+  };
+  // A formula with names: calc('rp*Pr1', { rp: 10, Pr1: 1.386 }) -> 13.86. NaN when it cannot be worked out.
+  function calc(src, env) {
+    var s = String(src), toks = [], i = 0, m;
+    while (i < s.length) {
+      var rest = s.slice(i);
+      if ((m = /^\s+/.exec(rest))) { i += m[0].length; continue; }
+      if ((m = /^(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?/.exec(rest))) { toks.push({ t: 'n', v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if ((m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest))) { toks.push({ t: 'id', v: m[0] }); i += m[0].length; continue; }
+      if ((m = /^(<=|>=|[-+*\/^(),<>])/.exec(rest))) { toks.push({ t: 'o', v: m[0] }); i += m[0].length; continue; }
+      return NaN;
+    }
+    var p = 0;
+    function is(v) { return toks[p] && toks[p].t === 'o' && toks[p].v === v; }
+    function cmp() {
+      var v = sum();
+      while (is('<') || is('>') || is('<=') || is('>=')) {
+        var o = toks[p++].v, r = sum();
+        v = (o === '<' ? v < r : o === '>' ? v > r : o === '<=' ? v <= r : v >= r) ? 1 : 0;
+      }
+      return v;
+    }
+    function sum() {
+      var v = prod();
+      while (is('+') || is('-')) { var o = toks[p++].v, r = prod(); v = o === '+' ? v + r : v - r; }
+      return v;
+    }
+    function prod() {
+      var v = unary();
+      while (is('*') || is('/')) { var o = toks[p++].v, r = unary(); v = o === '*' ? v * r : v / r; }
+      return v;
+    }
+    function unary() {
+      if (is('-')) { p++; return -unary(); }
+      if (is('+')) { p++; return unary(); }
+      return power();
+    }
+    function power() {
+      var b = atom();
+      if (is('^')) { p++; return Math.pow(b, unary()); }
+      return b;
+    }
+    function atom() {
+      var t = toks[p++];
+      if (!t) throw new Error('ended early');
+      if (t.t === 'n') return t.v;
+      if (t.t === 'o' && t.v === '(') { var v = cmp(); if (!is(')')) throw new Error('missing )'); p++; return v; }
+      if (t.t === 'id') {
+        if (is('(')) {
+          var f = FN[t.v]; if (!f) throw new Error('unknown function ' + t.v);
+          p++;
+          var args = [];
+          if (!is(')')) { args.push(cmp()); while (is(',')) { p++; args.push(cmp()); } }
+          if (!is(')')) throw new Error('missing )'); p++;
+          return f.apply(null, args);
+        }
+        if (t.v === 'pi') return Math.PI;
+        if (env && Object.prototype.hasOwnProperty.call(env, t.v)) return env[t.v];
+        throw new Error('unknown name ' + t.v);
+      }
+      throw new Error('unexpected ' + t.v);
+    }
+    try {
+      var out = cmp();
+      if (p < toks.length) return NaN;
+      return typeof out === 'number' && isFinite(out) ? out : NaN;
+    } catch (e) { return NaN; }
+  }
+  function draw(spec, rnd) {
+    if (typeof spec === 'number') return spec;
+    if (spec && spec.pick && spec.pick.length) return spec.pick[Math.floor(rnd() * spec.pick.length)];
+    var step = spec.step || 1, n = Math.floor((spec.max - spec.min) / step + 1e-9);
+    return +(spec.min + step * Math.floor(rnd() * (n + 1))).toPrecision(12);
+  }
+  // A copy of the item with numbers drawn, formulas worked out and {{name}} filled in.
+  // Items without "vars" are returned unchanged. Returns null when the item's formulas do not work.
+  function instantiate(it, rnd) {
+    if (!it || !it.vars) return it;
+    rnd = rnd || Math.random;
+    var env = null, tries = 0, k, ok;
+    for (; tries < 200; tries++) {
+      env = {}; ok = true;
+      for (k in it.vars) env[k] = draw(it.vars[k], rnd);
+      for (k in (it.calc || {})) { env[k] = calc(it.calc[k], env); if (isNaN(env[k])) ok = false; }
+      (it.ensure || []).forEach(function (c) { if (!(calc(c, env) > 0)) ok = false; });
+      if (ok) break;
+    }
+    if (!ok) return null;
+    function fill(txt) {
+      if (typeof txt !== 'string') return txt;
+      return txt.replace(/\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*(\d+))?\s*\}\}/g, function (all, name, dp) {
+        if (!Object.prototype.hasOwnProperty.call(env, name)) return all;
+        var v = env[name];
+        return dp != null ? fmtNum(v, +dp) : String(+v.toPrecision(10));
+      });
+    }
+    var bad = false;
+    var out = { id: it.id, type: 'numeric', title: it.title, stem: fill(it.stem), given: fill(it.given), fresh: true };
+    out.parts = (it.parts || []).map(function (pt) {
+      return {
+        ask: fill(pt.ask), hint: fill(pt.hint), work: fill(pt.work),
+        answers: (pt.answers || []).map(function (a) {
+          var b = {}, key;
+          for (key in a) b[key] = a[key];
+          if (typeof a.value === 'string') { b.value = calc(a.value, env); if (isNaN(b.value)) bad = true; }
+          if (a.dp != null && !a.int) b.value = +b.value.toFixed(a.dp);     // graded against the value as shown
+          return b;
+        })
+      };
+    });
+    return bad ? null : out;
+  }
+
   function tex(src, display) {
     var span = h('span', { class: 'tex' });
     if (typeof katex !== 'undefined') {
@@ -230,6 +359,10 @@ var QBDrill = (function () {
     main.innerHTML = '';
     if (r.idx >= r.items.length) return summary(main);
     var ref = r.items[r.idx], it = ref.item, d = r.drill;
+    if (it.vars) {
+      it = instantiate(it);
+      if (!it) { toast('This drill item has a formula that does not work; skipped.'); r.idx++; return showItem(main); }
+    }
     window.scrollTo(0, 0);
 
     main.appendChild(h('div', { class: 'drill-top' },
@@ -639,5 +772,6 @@ var QBDrill = (function () {
   QBUI.route('drill', renderHome);
   QBUI.route('drill/run', renderRun);
 
-  return { load: load, list: list, evaluate: evaluate, grade: grade, stats: drillRowStats, _fmt: fmtNum };
+  return { load: load, list: list, evaluate: evaluate, grade: grade, stats: drillRowStats, _fmt: fmtNum,
+    calc: calc, instantiate: instantiate };
 })();
