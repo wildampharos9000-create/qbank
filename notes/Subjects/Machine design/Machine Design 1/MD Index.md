@@ -11,6 +11,20 @@ board-subject: MD
 > [!info] What this note is
 > Entry point for Machine Design 1 (TAXONOMY §314–324). Machine Design 2 has its own folder next to this one.
 
+## Lesson reading packs (Mallare, Machine Design 1)
+
+| Note | Lesson | Question-bank topic |
+|---|---|---|
+| [[14.1 Introduction to Machine Design]] | 01 Introduction: stresses, elastic constants, fatigue, materials | Design stress, factor of safety & fatigue |
+| [[14.2 Tolerances and Manufacturing Allowances]] | 02 Limits, fits, ISO 286, GD&T | Limits, fits and tolerances |
+| [[14.3 Shaft Design]] | 03 Shafts: torsion, combined loading, ASME factors, rigidity | Shafts & keys |
+| [[14.4 Keys and Couplings]] | 04 Keys, splines, muff and flange couplings | Shafts & keys, Couplings |
+| [[14.5 Screws and Fasteners]] | 05 Threads, fastenings, bolt stresses, preload | Bolts, screws & power screws |
+| [[14.6 Power Screws]] | 06 Torque, self-locking, collar friction, efficiency | Bolts, screws & power screws |
+| [[14.7 Mechanical Springs]] | 07 Helical springs, Wahl factor, leaf springs | Springs |
+
+The lesson decks are in `Lesson/`. Figures are in `Images/`.
+
 ## Reading packs
 
 | Pack | Days | Status | Source |
@@ -35,4 +49,6 @@ The pack covers simple stresses (Ch. 4), torsional and bending stresses (Ch. 5),
 |---|---|
 | `Source Chapters/` | The five Khurmi and Gupta chapter PDFs the pack was built from |
 | `Topics/` | Question-bank cross-reference notes |
-| `Lesson/`, `School Activities/` | Empty; carried over from the old vault's course scaffold |
+| `Lesson/` | The seven Mallare lesson decks, one folder per lesson |
+| `Images/` | Figures used by the 14.x notes |
+| `School Activities/` | Empty |
