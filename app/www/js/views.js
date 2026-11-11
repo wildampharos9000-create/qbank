@@ -66,11 +66,20 @@ var QBViews = (function () {
   function answerLine(q, noKeyText) {
     if (!q.answer) return q.answerText ? 'Answer: ' + q.answerText : (noKeyText || 'No answer key recorded.');
     var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
-    var label = keys.map(function (L) {
-      var shown = QBStore.displayLetter(q, L);
-      return (shown && shown !== L) ? (shown + ' (printed as ' + L + ')') : L;
-    }).join(' or ');
+    var label = keys.map(function (L) { return QBStore.displayLetter(q, L) || L; }).join(' or ');
     return (keys.length > 1 ? 'Accepted answers: ' : 'Answer: ') + label + (q.answerText ? ' — ' + q.answerText : '');
+  }
+  // Options are shuffled, so the letter on screen can differ from the one the source printed.
+  // That only matters when there is written text under the answer that cites the printed letter.
+  function printedHint(q) {
+    var txt = [q.myNotes, q.correction, q.flag].join(' ');
+    // only when that text really names an option letter ("key changed C -> B", "option D")
+    if (!q.answer || !/\b(?:option|key|answer|choice|letter)s?\s*\(?[A-D]\b|\b[A-D]\s*(?:->|\u2192)\s*[A-D]\b/i.test(txt)) return null;
+    var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+    var moved = keys.filter(function (L) { var sh = QBStore.displayLetter(q, L); return sh && sh !== L; });
+    if (!moved.length) return null;
+    return h('div', { class: 'printed-hint', text: 'The notes use the letters as printed: ' +
+      moved.map(function (L) { return QBStore.displayLetter(q, L) + ' here is ' + L + ' in print'; }).join(', ') + '.' });
   }
 
   // A card whose printed key is wrong keeps that key, because the source is what it is.
@@ -717,6 +726,7 @@ var QBViews = (function () {
       solutionBox.style.display = '';
       solutionBox.appendChild(h('div', { class: 'solution' },
         h('strong', { text: answerLine(q) })));
+      var ph = printedHint(q); if (ph) solutionBox.appendChild(ph);
       var cb = correctionBlock(q); if (cb) solutionBox.appendChild(cb);
       if (q.myNotes) solutionBox.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
       solutionBox.appendChild(whyButton(q));
@@ -1419,6 +1429,8 @@ var QBViews = (function () {
       onclick: function (e) { e.stopPropagation(); undoLast(); }
     });
     if (!s.history.length) undoBtn.disabled = true;
+    var tb = document.querySelector('header.topbar');
+    if (tb && tb.offsetHeight) document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
     main.appendChild(h('div', { class: 'ak-top' },
       h('div', { class: 'fc-progress' },
         h('span', { class: 'ak-n new', text: String(nNew) }),
@@ -1484,13 +1496,16 @@ var QBViews = (function () {
       back.appendChild(h('hr', { class: 'ak-hr' }));
       back.appendChild(h('div', { class: 'solution ak-answer' },
         h('strong', { text: answerLine(q, 'No key recorded. Grade yourself.') })));
+      var ph2 = printedHint(q); if (ph2) back.appendChild(ph2);
       var cb2 = correctionBlock(q); if (cb2) back.appendChild(cb2);
       if (q.myNotes) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
       var un = RT.usernotes.get(q.id);
       if (un) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'My note: ' }), un));
-      back.appendChild(whyButton(q));
-      var fn = flagNote(q); if (fn) back.appendChild(fn);
-      back.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function (e) { e.stopPropagation(); buildFront(); } }));
+      var tools = h('div', { class: 'ak-tools' });
+      tools.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function (e) { e.stopPropagation(); buildFront(); } }));
+      var wb = whyButton(q); wb.textContent = 'Look up'; tools.appendChild(wb);
+      var fn = flagNote(q); if (fn) tools.appendChild(fn);
+      back.appendChild(tools);
       var state = RT.srs.get(q.id) || QBSR.newState();
       var prev = QBSR.preview(state);
       var row = h('div', { class: 'grade-row ak-grades' });
