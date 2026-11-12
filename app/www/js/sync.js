@@ -36,6 +36,17 @@ var QBSync = (function () {
     return btoa(bin);
   }
 
+  // A copy with every object's keys in sorted order (arrays keep their order). Maps keep the
+  // order entries were added in, which changes from session to session, so without this the
+  // same edits serialized differently and were uploaded again although nothing had changed.
+  function canon(v) {
+    if (Array.isArray(v)) return v.map(canon);
+    if (!v || typeof v !== 'object') return v;
+    var out = {};
+    Object.keys(v).sort().forEach(function (k) { out[k] = canon(v[k]); });
+    return out;
+  }
+
   // ---------- what gets uploaded ----------
   function payloads() {
     var RT = QBUI.RT, St = QBStore.state;
@@ -55,8 +66,8 @@ var QBSync = (function () {
       { path: 'sync/phone-edits.json', body: {
         format: 'qbank-phone-edits/1',
         note: 'Written by the QBank phone app. "edits" holds changed card fields and, under "original", what the bank said before.',
-        edits: edits, cards: cards, notes: notes, starred: starred, tagChanges: St.tagOverrides || [] } },
-      { path: 'sync/phone-progress.json', body: { format: 'qbank-phone-progress/1', srs: progress } }
+        edits: canon(edits), cards: canon(cards), notes: canon(notes), starred: starred, tagChanges: canon(St.tagOverrides || []) } },
+      { path: 'sync/phone-progress.json', body: { format: 'qbank-phone-progress/1', srs: canon(progress) } }
     ];
   }
 
