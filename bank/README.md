@@ -8,7 +8,7 @@ then run SYNC.bat on the PC.
 - Air-conditioning and Ventilation Systems: 525 cards
 - Basic Electrical Engineering: 86 cards
 - Basic Electronics: 30 cards
-- Basic Occupational Safety and Health: 93 cards
+- Basic Occupational Safety and Health: 95 cards
 - Calculus 1: 801 cards
 - Calculus 2: 297 cards
 - Chemistry for Engineers: 191 cards
@@ -17,7 +17,7 @@ then run SYNC.bat on the PC.
 - Control Engineering: 6 cards
 - DC and AC Machinery: 74 cards
 - Differential Equations: 262 cards
-- Dynamics of Rigid Bodies: 579 cards
+- Dynamics of Rigid Bodies: 584 cards
 - Engineering Data Analysis: 433 cards
 - Engineering Drawing: 11 cards
 - Engineering Economics: 882 cards
@@ -26,21 +26,21 @@ then run SYNC.bat on the PC.
 - Fluid Mechanics: 680 cards
 - General Mathematics: 2707 cards
 - Heat Transfer: 347 cards
-- Industrial Plant Engineering: 407 cards
+- Industrial Plant Engineering: 414 cards
 - ME Laws, Ethics, Codes and Standards: 173 cards
-- Machine Design 1: 781 cards
-- Machine Design 2: 992 cards
-- Machine Elements: 152 cards
-- Machine Shop Theory: 665 cards
-- Manufacturing and Industrial Processes: 187 cards
-- Materials Science and Engineering for ME: 604 cards
-- Mechanics of Deformable Bodies: 323 cards
-- Physics for Engineers 1: 120 cards
+- Machine Design 1: 812 cards
+- Machine Design 2: 1072 cards
+- Machine Elements: 166 cards
+- Machine Shop Theory: 690 cards
+- Manufacturing and Industrial Processes: 235 cards
+- Materials Science and Engineering for ME: 679 cards
+- Mechanics of Deformable Bodies: 339 cards
+- Physics for Engineers 1: 121 cards
 - Physics for Engineers 2: 33 cards
 - Power Plant Design with Renewable Energy: 1654 cards
 - Refrigeration Systems: 1223 cards
-- Statics of Rigid Bodies: 222 cards
+- Statics of Rigid Bodies: 232 cards
 - Thermodynamics 1: 1408 cards
 - Thermodynamics 2: 292 cards
-- Vibration Engineering: 31 cards
-- Workshop Theory and Practice: 115 cards
+- Vibration Engineering: 32 cards
+- Workshop Theory and Practice: 119 cards
