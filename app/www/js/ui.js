@@ -225,7 +225,7 @@ var QBUI = (function () {
   var RT = { srs: new Map(), bookmarks: new Map(), usernotes: new Map(), attempts: new Map() };
   function loadRuntime() {
     return Promise.all([
-      QBDB.getAll('srs'), QBDB.getAll('bookmarks'), QBDB.getAll('usernotes'), QBDB.getAll('log')
+      QBDB.getAll('srs'), QBDB.getAll('bookmarks'), QBDB.getAll('usernotes'), QBDB.getAll('log'), loadSorts()
     ]).then(function (r) {
       RT.srs = r[0]; RT.bookmarks = r[1]; RT.usernotes = r[2];
       RT.attempts = new Map();
@@ -292,17 +292,85 @@ var QBUI = (function () {
     window.scrollTo(0, 0);
     // screen transition: push forward, slide back, cross-fade between tabs,
     // a short card swap when the reviewer moves to the next card
-    var hash = location.hash || '#/home', dir;
-    if (hash === _lastHash) dir = r.path === 'cards/session' ? 'card' : '';
-    else if (topLevel) { dir = 'fade'; _hist = [hash]; }
-    else if (_hist.length > 1 && _hist[_hist.length - 2] === hash) { dir = 'back'; _hist.pop(); }
-    else { dir = 'fwd'; _hist.push(hash); if (_hist.length > 50) _hist.shift(); }
+    var hash = location.hash || '#/home', dir = '';
+    var p = _pending; _pending = null;
+    var last = _stack.length - 1;
+    if (p && p.t === 'back') {
+      _stack.length = Math.min(_stack.length, p.to + 1);
+      if (p.then) { _pending = { t: 'replace' }; location.replace(p.then); return; }
+      _stack[_stack.length - 1] = hash;
+      dir = 'back';
+    } else if (p && p.t === 'replace') {
+      if (_stack.length) _stack[last] = hash; else _stack.push(hash);
+      dir = topLevel ? 'fade' : (hash === _lastHash ? '' : 'fade');
+    } else if (p && p.t === 'push') {
+      _stack.push(hash); dir = topLevel ? 'fade' : 'fwd';
+    } else if (hash === _stack[last]) {
+      dir = r.path === 'cards/session' ? 'card' : '';      // the same screen drawn again
+    } else if (last > 0 && _stack[last - 1] === hash) {
+      _stack.pop(); dir = 'back';                         // the phone's Back, or the title-bar Back
+    } else {
+      _stack.push(hash); dir = topLevel ? 'fade' : 'fwd'; // a plain link
+    }
+    if (_stack.length > 60) _stack.splice(1, _stack.length - 60);
     _lastHash = hash;
     main.classList.remove('anim-fwd', 'anim-back', 'anim-fade', 'anim-card');
     if (dir) { void main.offsetWidth; main.classList.add('anim-' + dir); }
     fn(r.params, main);
   }
-  var _hist = [], _lastHash = null;
+
+  // ---------- history kept as a stack of screens ----------
+  // The phone's Back walks the browser history one entry at a time, so the history must only
+  // hold screens worth going back to. Moving sideways (next question, next card, switching a
+  // tab) replaces the current entry; returning to a screen that is already in the history
+  // steps back to it instead of adding it again. _stack mirrors the history entries made by
+  // this app, oldest first.
+  var _stack = [], _lastHash = null, _pending = null;
+  function cur() { return location.hash || '#/home'; }
+  /** Open a screen on top of the current one. */
+  function go(hash) {
+    if (hash === cur()) { navigate(); return; }
+    _pending = { t: 'push' }; location.hash = hash;
+  }
+  /** Show a screen in place of the current one (Back skips the current one). */
+  function swap(hash) {
+    if (hash === cur()) { navigate(); return; }
+    _pending = { t: 'replace' }; location.replace(hash);
+  }
+  /** Return to a screen: step back to it if it is in the history, else show it in place. */
+  function up(hash) {
+    var i = _stack.lastIndexOf(hash), last = _stack.length - 1;
+    if (i === last) { navigate(); return; }
+    if (i >= 0) { _pending = { t: 'back', to: i }; history.go(i - last); return; }
+    swap(hash);
+  }
+  /** Leave the current screen: one step back, or `fallback` when there is nothing behind. */
+  function leave(fallback) {
+    if (_stack.length > 1) { _pending = { t: 'back', to: _stack.length - 2 }; history.back(); }
+    else swap(fallback || '#/home');
+  }
+  /** Switch tab. Tabs sit directly above Today, so Back from any tab returns to Today. */
+  function tab(hash) {
+    if (hash === cur()) return;
+    if (hash === '#/home') { up('#/home'); return; }
+    var hi = _stack.lastIndexOf('#/home'), last = _stack.length - 1;
+    if (hi === last) { go(hash); return; }
+    if (hi >= 0) {
+      if (hi + 1 === last || _stack[hi + 1] === cur()) { swap(hash); return; }
+      _pending = { t: 'back', to: hi + 1, then: hash }; history.go(hi + 1 - last); return;
+    }
+    swap(hash);
+  }
+  /** Called once at start: put Today underneath whatever screen the app opened on. */
+  function startHistory() {
+    var h0 = cur();
+    if (h0 !== '#/home' && history.replaceState && history.pushState) {
+      history.replaceState(null, '', '#/home');
+      history.pushState(null, '', h0);
+      _stack = ['#/home', h0];
+    } else _stack = [h0];
+  }
+  function depth() { return _stack.length; }
 
   // ---------- icons (SF-Symbols-like line icons, 24px grid) ----------
   var ICONS = {
@@ -352,12 +420,41 @@ var QBUI = (function () {
     if (drawer && drawer.classList.contains('open')) drawer.classList.remove('open');
     if (scrim) scrim.hidden = true;
   }
+  // ---------- sort control for lists ----------
+  // A small "Sort by" pill over a list. The choice is remembered per list (kv listSorts).
+  // opts: {key, options: [[id, label], ...], onChange(id)}; returns {el, value()}.
+  var _sorts = null;
+  function loadSorts() {
+    if (_sorts) return Promise.resolve(_sorts);
+    return QBDB.get('kv', 'listSorts').then(function (v) { _sorts = v || {}; return _sorts; }, function () { _sorts = {}; return _sorts; });
+  }
+  function sortValue(key, fallback) { return (_sorts && _sorts[key]) || fallback; }
+  function sortControl(opts) {
+    var ids = opts.options.map(function (o) { return o[0]; });
+    var v = sortValue(opts.key, opts.options[0][0]);
+    if (ids.indexOf(v) < 0) v = opts.options[0][0];
+    var sel = h('select', { class: 'sort-select', 'aria-label': 'Sort by' });
+    opts.options.forEach(function (o) { sel.appendChild(h('option', { value: o[0], text: o[1] })); });
+    sel.value = v;
+    sel.addEventListener('change', function () {
+      v = sel.value;
+      _sorts = _sorts || {}; _sorts[opts.key] = v;
+      QBDB.set('kv', 'listSorts', _sorts);
+      if (opts.onChange) opts.onChange(v);
+    });
+    var el = h('label', { class: 'sort-pill' }, h('span', { class: 'sort-lbl', text: 'Sort' }), sel);
+    return { el: el, value: function () { return v; } };
+  }
+  // A plain-text comparison that ignores case and reads numbers as numbers ("Set 2" before "Set 10").
+  var _coll = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }) : null;
+  function cmpText(a, b) { a = a || ''; b = b || ''; return _coll ? _coll.compare(a, b) : (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0); }
+
   function setTitle(t) { document.getElementById('screenTitle').textContent = t; }
 
   return {
     h: h, esc: esc, toast: toast, renderMarkdown: renderMarkdown,
     slugify: slugify, uniqueSlugs: uniqueSlugs, noteHref: noteHref,
-    route: route, navigate: navigate, setTitle: setTitle, parseHash: parseHash,
+    route: route, navigate: navigate, go: go, swap: swap, sortControl: sortControl, loadSorts: loadSorts, sortValue: sortValue, cmpText: cmpText, up: up, leave: leave, tab: tab, startHistory: startHistory, depth: depth, setTitle: setTitle, parseHash: parseHash,
     icon: icon, setAction: setAction, applyTheme: applyTheme,
     RT: RT, loadRuntime: loadRuntime,
     setSrs: setSrs, toggleBookmark: toggleBookmark, setUserNote: setUserNote, logAttempt: logAttempt

@@ -406,7 +406,7 @@
       S.questions = bank.questions || [];
       S.sheets = bank.sheets || [];
       S.byId = {};
-      S.questions.forEach(function (q) { S.byId[q.id] = q; });
+      S.questions.forEach(function (q) { S.byId[q.id] = q; q.kind = kindOf(q); });
 
       // Edits are laid over the bank BEFORE the trees are built, so a card edited into a
       // different subject area or topic appears under the new one straight away.
@@ -466,6 +466,16 @@
                   'subjectArea', 'topic', 'subtopic', 'source', 'flag', 'myNotes',
                   'status', 'basis', 'correction'];
 
+  // How a card is reviewed. A card whose Type says it is a problem to solve is a
+  // problem card even when the source printed options under it; everything else with
+  // options is multiple choice, and a card with no options is open.
+  function isProblemType(t) { return /problem|solv|comput/i.test(t || ''); }
+  function kindOf(q) {
+    if (isProblemType(q.type)) return 'open';
+    return Object.keys(q.choices || {}).length ? 'mcq' : 'open';
+  }
+  function hasChoices(q) { return !!(q && q.choices && Object.keys(q.choices).length); }
+
   function applyOne(id, rec) {
     var q = S.byId[id];
     if (!q || !rec || !rec.fields) return;
@@ -479,7 +489,7 @@
         q[f] = rec.fields[f];
       }
     });
-    q.kind = Object.keys(q.choices || {}).length ? 'mcq' : 'open';
+    q.kind = kindOf(q);
     delete q._hay;          // the search haystack is cached per card; an edit invalidates it
     q.edited = true;
   }
@@ -563,7 +573,7 @@
           q[f] = rec.original[f];
         }
       });
-      q.kind = Object.keys(q.choices || {}).length ? 'mcq' : 'open';
+      q.kind = kindOf(q);
       delete q._hay;
       delete q.edited;
     }
@@ -573,6 +583,7 @@
 
   /** Rebuild everything derived from the questions, after an edit changed one. */
   function rebuild() {
+    S.version = (S.version || 0) + 1;    // anything cached from card placement is stale now
     S._selTrees = null;
     buildTrees(S._taxonomy || { semesters: [] });
   }
@@ -781,6 +792,8 @@
     searchQuestions: searchQuestions,
     searchPrimers: searchPrimers,
     filterQuestions: filterQuestions, warningOf: warningOf,
+    kindOf: kindOf, hasChoices: hasChoices, isProblemType: isProblemType,
+    version: function () { return S.version || 0; },
     saveSettings: saveSettings
   };
 }));

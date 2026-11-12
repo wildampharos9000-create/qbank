@@ -6,7 +6,8 @@ var QBViews = (function () {
 
   var _currentList = null;   // [qid,...] context for prev/next in question view
   var _session = null;       // active flashcard session
-  var _pendingScope = null;  // scope handed from browse -> cards config
+  var _pendingScope = null;  // fixed list of cards handed to a new set
+  var _pendingSetPref = null; // {pref, name}: filters a new set starts from (a topic, a sheet)
 
   // Accordion expand/collapse state, remembered for the app session.
   var _exp = { outline: new Set(), source: new Set(), primers: new Set() };
@@ -27,11 +28,12 @@ var QBViews = (function () {
     }[q.status] || q.status;
     return h('span', { class: 'chip ' + q.status, text: lbl });
   }
+  function kindLabel(q) {
+    if (QBStore.isProblemType(q.type)) return 'Problem solving';
+    return q.kind === 'mcq' ? 'Multiple choice' : 'Open';
+  }
   function kindChip(q) {
-    // format (multiple choice / open) and type (theory / problem solving) are separate things
-    var t = q.kind === 'mcq' ? 'MCQ' : 'open';
-    if (q.type) t += ' \u00b7 ' + String(q.type).toLowerCase();
-    return h('span', { class: 'chip info', text: t });
+    return h('span', { class: 'chip info', text: kindLabel(q) });
   }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
 
@@ -66,12 +68,19 @@ var QBViews = (function () {
   function answerLine(q, noKeyText) {
     if (!q.answer) return q.answerText ? 'Answer: ' + q.answerText : (noKeyText || 'No answer key recorded.');
     var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+    if (q.kind !== 'mcq') {
+      // options are not shown on a problem card, so the letter means nothing on screen
+      var vals = keys.map(function (L) { return (q.choices && q.choices[L]) || ''; }).filter(Boolean);
+      var txt = q.answerText || vals.join(' or ');
+      return txt ? (keys.length > 1 && !q.answerText ? 'Accepted answers: ' : 'Answer: ') + txt : (noKeyText || 'No answer key recorded.');
+    }
     var label = keys.map(function (L) { return QBStore.displayLetter(q, L) || L; }).join(' or ');
     return (keys.length > 1 ? 'Accepted answers: ' : 'Answer: ') + label + (q.answerText ? ' — ' + q.answerText : '');
   }
   // Options are shuffled, so the letter on screen can differ from the one the source printed.
   // That only matters when there is written text under the answer that cites the printed letter.
   function printedHint(q) {
+    if (q.kind !== 'mcq') return null;
     var txt = [q.myNotes, q.correction, q.flag].join(' ');
     // only when that text really names an option letter ("key changed C -> B", "option D")
     if (!q.answer || !/\b(?:option|key|answer|choice|letter)s?\s*\(?[A-D]\b|\b[A-D]\s*(?:->|\u2192)\s*[A-D]\b/i.test(txt)) return null;
@@ -80,6 +89,19 @@ var QBViews = (function () {
     if (!moved.length) return null;
     return h('div', { class: 'printed-hint', text: 'The notes use the letters as printed: ' +
       moved.map(function (L) { return QBStore.displayLetter(q, L) + ' here is ' + L + ' in print'; }).join(', ') + '.' });
+  }
+
+  // A problem card hides the options the source printed; they stay one tap away, because
+  // the notes and corrections often refer to them by letter.
+  function printedOptions(q) {
+    if (q.kind === 'mcq' || !QBStore.hasChoices(q)) return null;
+    var keys = (q.answers && q.answers.length) ? q.answers : [q.answer];
+    var box = h('div', { class: 'printed-opts' });
+    Object.keys(q.choices).sort().forEach(function (L) {
+      box.appendChild(h('div', { class: 'po-row' + (keys.indexOf(L) >= 0 ? ' po-key' : '') },
+        h('span', { class: 'letter', text: L }), h('span', { text: q.choices[L] })));
+    });
+    return h('details', { class: 'flagnote po' }, h('summary', { text: 'Options as printed' }), box);
   }
 
   // A card whose printed key is wrong keeps that key, because the source is what it is.
@@ -99,7 +121,7 @@ var QBViews = (function () {
     var markState = a ? (a.lastCorrect ? ' ✓' : ' ✗') : '';
     return h('button', {
       class: 'row-item',
-      onclick: function () { _currentList = listIds; location.hash = '#/q?id=' + encodeURIComponent(q.id); }
+      onclick: function () { _currentList = listIds; QBUI.go('#/q?id=' + encodeURIComponent(q.id)); }
     },
       h('div', { class: 'grow' },
         h('span', { class: 'title', text: (q.no ? q.no + '. ' : '') + q.q }),
@@ -109,30 +131,88 @@ var QBViews = (function () {
       h('span', { class: 'chev', text: '›' }));
   }
 
-  function renderQuestionList(main, qs, title, emptyMsg) {
-    QBUI.setTitle(title);
-    if (!qs.length) { main.appendChild(h('div', { class: 'empty', text: emptyMsg || 'No questions here.' })); return; }
-    var ids = qs.map(function (q) { return q.id; });
-    var listEl = h('div', { class: 'row-list' });
-    main.appendChild(h('p', { class: 'muted', text: qs.length + ' questions' }));
-    main.appendChild(listEl);
-    var shown = 0;
-    function more() {
-      var next = qs.slice(shown, shown + 100);
-      next.forEach(function (q) { listEl.appendChild(questionRow(q, ids)); });
-      shown += next.length;
-      moreBtn.style.display = shown < qs.length ? '' : 'none';
-    }
-    var moreBtn = h('button', { class: 'btn secondary block', text: 'Load more', onclick: more });
-    main.appendChild(moreBtn);
-    more();
+  // How question lists can be sorted. `bank` keeps the order the bank (or the search) gave.
+  var Q_SORTS = [['bank', 'Bank order'], ['az', 'Question A–Z'], ['wrong', 'Wrong last time first'],
+                 ['untried', 'Not tried first'], ['due', 'Due soonest'], ['area', 'Subject area']];
+  function sortQuestions(qs, how) {
+    if (how === 'bank') return qs;
+    var out = qs.slice(), now = Date.now();
+    function att(q) { return RT.attempts.get(q.id); }
+    function dueOf(q) { var st = RT.srs.get(q.id); return st && !QBSR.isNew(st) ? st.due : Infinity; }
+    var cmp = {
+      az: function (a, b) { return QBUI.cmpText(a.q, b.q); },
+      wrong: function (a, b) { var x = att(a), y = att(b); return ((y && y.lastCorrect === false) ? 1 : 0) - ((x && x.lastCorrect === false) ? 1 : 0); },
+      untried: function (a, b) { return (att(a) ? 1 : 0) - (att(b) ? 1 : 0); },
+      due: function (a, b) { return dueOf(a) - dueOf(b); },
+      area: function (a, b) { return QBUI.cmpText(a.subjectArea, b.subjectArea) || QBUI.cmpText(a.topic, b.topic); }
+    }[how];
+    if (!cmp) return qs;
+    // stable: equal items keep their bank order
+    return out.map(function (q, i) { return [q, i]; }).sort(function (x, y) { return cmp(x[0], y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
   }
 
-  function studyButton(main, qids, label) {
-    main.appendChild(h('button', {
-      class: 'btn block', text: label || 'Study these as flashcards',
-      onclick: function () { _pendingScope = { qids: qids.slice() }; location.hash = '#/cards'; }
-    }));
+  function renderQuestionList(main, qs, title, emptyMsg, sortKey, sortOpts) {
+    QBUI.setTitle(title);
+    if (!qs.length) { main.appendChild(h('div', { class: 'empty', text: emptyMsg || 'No questions here.' })); return; }
+    var listEl = h('div', { class: 'row-list' });
+    var countEl = h('span', { class: 'muted', text: qs.length + (qs.length === 1 ? ' question' : ' questions') });
+    var sorter = QBUI.sortControl({ key: sortKey || 'qlist', options: sortOpts || Q_SORTS, onChange: function () { paint(); } });
+    main.appendChild(h('div', { class: 'list-head' }, countEl, sorter.el));
+    main.appendChild(listEl);
+    var moreBtn = h('button', { class: 'btn secondary block', text: 'Load more', onclick: function () { more(); } });
+    main.appendChild(moreBtn);
+    var sorted = qs, ids = [], shown = 0;
+    function more() {
+      var next = sorted.slice(shown, shown + 100);
+      next.forEach(function (q) { listEl.appendChild(questionRow(q, ids)); });
+      shown += next.length;
+      moreBtn.style.display = shown < sorted.length ? '' : 'none';
+    }
+    function paint() {
+      sorted = sortQuestions(qs, sorter.value());
+      ids = sorted.map(function (q) { return q.id; });
+      listEl.innerHTML = ''; shown = 0;
+      more();
+    }
+    paint();
+  }
+
+  // The two things to do with a list of questions: practise them now, or keep them as a set.
+  // `setPref` holds the filters a new set should start from (a topic, a sheet, bookmarks).
+  function listActions(main, qids, setPref, setName, noSet) {
+    var row = h('div', { class: 'btnrow list-actions' },
+      h('button', { class: 'btn', text: 'Practise these', onclick: function () {
+        var pick = qids.slice();
+        for (var i = pick.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pick[i]; pick[i] = pick[j]; pick[j] = t; }
+        startPractice(pick.slice(0, 20), setName || 'Practice');
+        _practice.again = function () { listActionsAgain(qids, setName); };
+      } }),
+      noSet ? null : h('button', { class: 'btn secondary', text: 'Make a review set', onclick: function () {
+        _pendingSetPref = setPref ? { pref: setPref, name: setName } : null;
+        _pendingScope = setPref ? null : { qids: qids.slice() };
+        QBUI.go('#/cards/set?new=1' + (setPref ? '&pref=1' : '&scope=1'));
+      } }));
+    main.appendChild(row);
+  }
+  function listActionsAgain(qids, name) {
+    var pick = qids.slice();
+    for (var i = pick.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pick[i]; pick[i] = pick[j]; pick[j] = t; }
+    startPractice(pick.slice(0, 20), name || 'Practice', true);
+    _practice.again = function () { listActionsAgain(qids, name); };
+  }
+  // the key of a node in the filter trees plus every key under it
+  function keysUnder(axis, key) {
+    var out = [];
+    (function walk(list) {
+      list.forEach(function (n) {
+        if (n.key === key) (function all(x) { out.push(x.key); x.children.forEach(all); })(n);
+        else walk(n.children);
+      });
+    })(QBStore.selectionTrees()[axis]);
+    return out;
+  }
+  function studyButton(main, qids, label, setPref, setName) {
+    listActions(main, qids, setPref, setName);
   }
 
   // ================= accordion helpers =================
@@ -442,7 +522,7 @@ var QBViews = (function () {
   // ================= HOME =================
   QBUI.route('home', function (params, main) {
     QBUI.setTitle('Today');
-    QBUI.setAction('settings', function () { location.hash = '#/settings'; });
+    QBUI.setAction('settings', function () { QBUI.go('#/settings'); });
     var now = Date.now();
     var due = 0, learned = 0;
     RT.srs.forEach(function (s) { if (!QBSR.isNew(s)) { learned++; if (QBSR.isDue(s, now) && !QBSR.isHidden(s, now)) due++; } });
@@ -454,19 +534,19 @@ var QBViews = (function () {
         h('div', { class: 'hero-num', text: String(due) }),
         h('div', { class: 'hero-cap' },
           h('div', { class: 'hero-title', text: due === 1 ? 'card due' : 'cards due' }),
-          learned ? h('button', { class: 'hero-sub hero-link', text: learned + ' in rotation \u203a', onclick: function () { location.hash = '#/cardbrowser?filter=rotation'; } })
+          learned ? h('button', { class: 'hero-sub hero-link', text: learned + ' in rotation \u203a', onclick: function () { QBUI.go('#/cardbrowser?filter=rotation'); } })
                   : h('div', { class: 'hero-sub', text: 'Start a deck to build your rotation' }))));
     hero.appendChild(h('button', {
       class: 'btn block', text: due ? 'Review now' : 'Study new cards',
-      onclick: function () { if (due) startSession(defaultScope(), { maxNew: 0, maxRev: 500 }); else location.hash = '#/cards'; }
+      onclick: function () { if (due) startSession(defaultScope(), { maxNew: 0, maxRev: 500 }); else QBUI.tab('#/cards'); }
     }));
     main.appendChild(hero);
 
     main.appendChild(h('div', { class: 'tiles' },
       tile('bolt', 'Quick 10', 'Random questions', function () { randomQuiz(10); }),
-      tile('target', 'Build a quiz', 'Pick topics', function () { location.hash = '#/quiz'; }),
-      tile('star', 'Bookmarks', RT.bookmarks.size + ' saved', function () { location.hash = '#/qlist?bookmarked=1'; }),
-      tile('redo', 'Mistakes', 'Last answer wrong', function () { location.hash = '#/qlist?mistakes=1'; })));
+      tile('target', 'Build a quiz', 'Pick topics', function () { QBUI.go('#/quiz'); }),
+      tile('star', 'Bookmarks', RT.bookmarks.size + ' saved', function () { QBUI.go('#/qlist?bookmarked=1'); }),
+      tile('redo', 'Mistakes', mistakeCount() + ' to go over', function () { QBUI.go('#/qlist?mistakes=1'); })));
 
     // reviewers and drills (exam cramming)
     var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; })
@@ -485,7 +565,7 @@ var QBViews = (function () {
       var att = 0, corr = 0;
       qids.forEach(function (id) { var a = RT.attempts.get(id); if (a) { att++; if (a.lastCorrect) corr++; } });
       pg.appendChild(h('button', {
-        class: 'group-row nav', onclick: function () { location.hash = '#/browse?mode=source&group=' + encodeURIComponent(gr.group); }
+        class: 'group-row nav', onclick: function () { QBUI.tab('#/browse?mode=source&group=' + encodeURIComponent(gr.group)); }
       }, h('div', { class: 'grow' },
           h('span', { class: 'title', text: gr.group }),
           h('span', { class: 'sub', text: qids.length.toLocaleString() + ' questions · ' + att + ' tried' }),
@@ -498,6 +578,11 @@ var QBViews = (function () {
       (St.importedBankInfo ? ' (imported ' + new Date(St.importedBankInfo.at).toLocaleDateString() + ')' : '') }));
   });
 
+  function mistakeCount() {
+    var n = 0;
+    RT.attempts.forEach(function (a, id) { if (a.lastCorrect === false && St.byId[id]) n++; });
+    return n;
+  }
   // a square shortcut on the home screen
   function tile(icon, title, sub, fn) {
     return h('button', { class: 'tile', onclick: fn },
@@ -559,20 +644,37 @@ var QBViews = (function () {
     };
   }
   function randomQuiz(n) {
-    dealQuiz(QBStore.filterQuestions(defaultScope()).filter(function (q) { return q.kind === 'mcq' && q.answer; }), n);
+    dealQuiz(QBStore.filterQuestions(defaultScope()).filter(function (q) { return q.kind === 'mcq' && q.answer; }), n, 'Quick ' + n);
   }
 
   // ================= BROWSE =================
   QBUI.route('browse', function (params, main) {
     var mode = params.get('mode') || 'outline';
     var tabs = h('div', { class: 'btnrow' },
-      h('button', { class: 'btn ' + (mode === 'outline' ? '' : 'secondary'), text: 'Course outline', onclick: function () { location.hash = '#/browse?mode=outline'; } }),
-      h('button', { class: 'btn ' + (mode === 'source' ? '' : 'secondary'), text: 'Source sheets', onclick: function () { location.hash = '#/browse?mode=source'; } }));
+      h('button', { class: 'btn ' + (mode === 'outline' ? '' : 'secondary'), text: 'Course outline', onclick: function () { QBUI.swap('#/browse?mode=outline'); } }),
+      h('button', { class: 'btn ' + (mode === 'source' ? '' : 'secondary'), text: 'Source sheets', onclick: function () { QBUI.swap('#/browse?mode=source'); } }));
 
     if (mode === 'source') return browseSource(params, main, tabs);
     return browseOutline(params, main, tabs);
   });
 
+  // Browse lists can be shown in their own order, by name, or by size.
+  function browseSorter(main, firstLabel) {
+    var c = QBUI.sortControl({ key: 'browse', options: [['order', firstLabel], ['az', 'Name A–Z'], ['count', 'Most questions']],
+      onChange: function () { QBUI.navigate(); } });
+    return h('div', { class: 'list-head' }, h('span'), c.el);
+  }
+  // indices of `arr` in the chosen order (the indices are what the links use)
+  function browseOrder(arr, countOf, nameOf) {
+    var how = QBUI.sortValue('browse', 'order');
+    var idx = arr.map(function (x, i) { return i; });
+    if (how === 'order') return idx;
+    nameOf = nameOf || function (x) { return x.name; };
+    countOf = countOf || function (x) { return x.count || 0; };
+    return idx.sort(function (a, b) {
+      return how === 'az' ? QBUI.cmpText(nameOf(arr[a]), nameOf(arr[b])) || a - b : (countOf(arr[b]) - countOf(arr[a])) || a - b;
+    });
+  }
   function crumbLink(text, hash) { return h('a', { href: hash, text: text }); }
 
   // Course outline as a single nested accordion: Semester ▸ Course ▸ Topic ▸ (leaf rows).
@@ -581,6 +683,7 @@ var QBViews = (function () {
     var deepGroup = params.get('group'); // unused here, kept for clarity
     QBUI.setTitle('Browse · Courses');
     main.appendChild(tabs);
+    main.appendChild(browseSorter(main, 'Program order'));
     var list = h('div', { class: 'row-list' });
     St.outlineTree.forEach(function (sem, si) {
       var semKey = 's' + si;
@@ -590,7 +693,8 @@ var QBViews = (function () {
         [semHeader, h('span', { class: 'count', text: String(sem.count) })],
         function () {
           var inner = h('div', { class: 'acc-children' });
-          sem.courses.forEach(function (c, ci) {
+          browseOrder(sem.courses).forEach(function (ci) {
+            var c = sem.courses[ci];
             var cKey = semKey + 'c' + ci;
             var cHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: c.name }),
               h('span', { class: 'sub', text: c.group + ' · ' + c.topics.length + ' topics' }));
@@ -598,7 +702,8 @@ var QBViews = (function () {
               [cHeader, h('span', { class: 'count', text: String(c.count) })],
               function () {
                 var tInner = h('div', { class: 'acc-children' });
-                c.topics.forEach(function (t, ti) {
+                browseOrder(c.topics).forEach(function (ti) {
+                  var t = c.topics[ti];
                   var tKey = cKey + 't' + ti;
                   var tHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: t.name }),
                     h('span', { class: 'sub', text: t.subtopics.length ? t.subtopics.length + ' subtopics' : 'no subtopics' }));
@@ -620,7 +725,8 @@ var QBViews = (function () {
                           h('div', { class: 'grow' }, h('span', { class: 'title', text: '(directly tagged / general)' })),
                           h('span', { class: 'count', text: String(t.qids.length) }), h('span', { class: 'chev', text: '›' })));
                       }
-                      t.subtopics.forEach(function (stn, sti) {
+                      browseOrder(t.subtopics, function (x) { return x.qids.length; }).forEach(function (sti) {
+                        var stn = t.subtopics[sti];
                         leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti; } },
                           h('div', { class: 'grow' }, h('span', { class: 'title', text: stn.name })),
                           h('span', { class: 'count', text: String(stn.qids.length) }), h('span', { class: 'chev', text: '›' })));
@@ -645,8 +751,10 @@ var QBViews = (function () {
     if (group) _exp.source.add('g:' + group); // pre-open so the deep-link target is visible
     QBUI.setTitle(group ? 'Browse · ' + group : 'Browse · Sources');
     main.appendChild(tabs);
+    main.appendChild(browseSorter(main, 'Bank order'));
     var list = h('div', { class: 'row-list' });
-    St.sourceTree.forEach(function (g) {
+    browseOrder(St.sourceTree, null, function (x) { return x.group; }).forEach(function (gi) {
+      var g = St.sourceTree[gi];
       var gKey = 'g:' + g.group;
       var gHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: g.group }),
         h('span', { class: 'sub', text: g.sheets.length + ' sheets' }));
@@ -654,9 +762,10 @@ var QBViews = (function () {
         [gHeader, h('span', { class: 'count', text: String(g.count) })],
         function () {
           var inner = h('div', { class: 'acc-children' });
-          studyButton(inner, QBStore.collectQids(g));
+          studyButton(inner, QBStore.collectQids(g), null, { srcSel: keysUnder('source', 'g:' + g.group) }, g.group);
           var sheetList = h('div', { class: 'row-list' });
-          g.sheets.forEach(function (s) {
+          browseOrder(g.sheets, function (x) { return x.qids.length; }).forEach(function (si2) {
+            var s = g.sheets[si2];
             sheetList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=source&group=' + encodeURIComponent(g.group) + '&sheet=' + encodeURIComponent(s.name); } },
               h('div', { class: 'grow' }, h('span', { class: 'title', text: s.name })),
               h('span', { class: 'count', text: String(s.qids.length) }), h('span', { class: 'chev', text: '›' })));
@@ -672,34 +781,45 @@ var QBViews = (function () {
 
   // ================= QLIST =================
   QBUI.route('qlist', function (params, main) {
-    var qs = [], title = 'Questions';
+    var qs = [], title = 'Questions', pref = null, sortKey = 'qlist';
     if (params.get('bookmarked')) {
       qs = St.questions.filter(function (q) { return RT.bookmarks.has(q.id); });
-      title = 'Bookmarks';
+      title = 'Bookmarks'; pref = { bmOnly: true }; sortKey = 'bookmarks';
     } else if (params.get('mistakes')) {
       qs = St.questions.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
-      title = 'Mistakes (last attempt wrong)';
+      title = 'Mistakes'; pref = { mistOnly: true }; sortKey = 'mistakes';
+    } else if (params.get('set')) {
+      var st0 = setById(params.get('set'));
+      if (!st0) return loadSets().then(function () { if (setById(params.get('set'))) QBUI.navigate(); else badLink(main); });
+      qs = Array.from(setMembers(st0.filters, st0.scopeQids)).map(function (id) { return St.byId[id]; }).filter(Boolean);
+      title = st0.name;
+      if (qs.length) listActions(main, qs.map(function (q) { return q.id; }), null, st0.name, true);
+      return renderQuestionList(main, qs, title, 'No cards in this set.', 'qlist');
     } else if (params.get('mode') === 'source') {
       var g = St.sourceTree.find(function (x) { return x.group === params.get('group'); });
       var s = g && g.sheets.find(function (x) { return x.name === params.get('sheet'); });
       if (!s) return badLink(main);
       qs = s.qids.map(function (id) { return St.byId[id]; });
       title = s.name;
+      pref = { srcSel: keysUnder('source', 'g:' + g.group + '>h:' + s.name) };
     } else {
       var sem = St.outlineTree[+params.get('sem')];
       var course = sem && sem.courses[+params.get('course')];
       var topic = course && course.topics[+params.get('topic')];
       if (!topic) return badLink(main);
+      var tkey = 'a:' + course.name + '>t:' + topic.name;
       var st = params.get('st');
-      if (st === null) { qs = QBStore.collectQids(topic).map(function (id) { return St.byId[id]; }); title = topic.name; }
-      else if (st === 'general') { qs = topic.qids.map(function (id) { return St.byId[id]; }); title = topic.name + ' · general'; }
+      if (st === null) { qs = QBStore.collectQids(topic).map(function (id) { return St.byId[id]; }); title = topic.name; pref = { taxSel: keysUnder('taxonomy', tkey) }; }
+      else if (st === 'general') { qs = topic.qids.map(function (id) { return St.byId[id]; }); title = topic.name + ' · general'; pref = { taxSel: [tkey] }; }
       else {
         var stn = topic.subtopics[+st]; if (!stn) return badLink(main);
         qs = stn.qids.map(function (id) { return St.byId[id]; }); title = stn.name;
+        pref = { taxSel: [tkey + '>s:' + stn.name] };
       }
     }
-    if (qs.length) studyButton(main, qs.map(function (q) { return q.id; }));
-    renderQuestionList(main, qs, title);
+    if (qs.length) listActions(main, qs.map(function (q) { return q.id; }), pref, title);
+    renderQuestionList(main, qs, title, params.get('bookmarked') ? 'Nothing bookmarked yet. Tap the star on a card to keep it here.'
+      : params.get('mistakes') ? 'No mistakes to go over.' : null, sortKey);
   });
 
   // ================= QUESTION VIEW =================
@@ -711,12 +831,8 @@ var QBViews = (function () {
     var answered = false;
 
     // meta
-    var taxPath = [q.subjectArea, q.topic, q.subtopic && q.subtopic !== q.topic ? q.subtopic : null].filter(Boolean).join(' › ');
-    main.appendChild(h('p', { class: 'crumbs' },
-      h('span', { class: 'crumb-label', text: 'Taxonomy: ' }),
-      h('span', { text: taxPath || 'untagged' })));
-    var chipRow = h('p', {}, statusChip(q), kindChip(q), editedChip(q),
-      q.type ? h('span', { class: 'chip', text: q.type }) : null);
+    main.appendChild(QBCards.tagRow(q, { onChange: function () { QBUI.navigate(); } }));
+    var chipRow = h('p', { class: 'q-chips' }, statusChip(q), kindChip(q), editedChip(q));
     main.appendChild(chipRow);
     main.appendChild(h('div', { class: 'qstem', text: q.q }));
 
@@ -727,6 +843,7 @@ var QBViews = (function () {
       solutionBox.appendChild(h('div', { class: 'solution' },
         h('strong', { text: answerLine(q) })));
       var ph = printedHint(q); if (ph) solutionBox.appendChild(ph);
+      var po = printedOptions(q); if (po) solutionBox.appendChild(po);
       var cb = correctionBlock(q); if (cb) solutionBox.appendChild(cb);
       if (q.myNotes) solutionBox.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
       solutionBox.appendChild(whyButton(q));
@@ -774,23 +891,20 @@ var QBViews = (function () {
 
     // bookmark + user note
     var bm = h('button', {
-      class: 'btn secondary block',
-      text: RT.bookmarks.has(q.id) ? '★ Bookmarked (tap to remove)' : '☆ Bookmark',
+      class: 'btn secondary',
+      text: RT.bookmarks.has(q.id) ? 'Bookmarked' : 'Bookmark',
       onclick: function () {
-        QBUI.toggleBookmark(q.id).then(function (on) {
-          bm.textContent = on ? '★ Bookmarked (tap to remove)' : '☆ Bookmark';
-        });
+        QBUI.toggleBookmark(q.id).then(function (on) { bm.textContent = on ? 'Bookmarked' : 'Bookmark'; toast(on ? 'Bookmarked' : 'Bookmark removed'); });
       }
     });
-    main.appendChild(bm);
-    main.appendChild(h('button', {
-      class: 'btn secondary block', text: '\u270e Edit this card',
-      onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id) + '&from=q'; }
-    }));
-    var note = h('textarea', { class: 'mynote', placeholder: 'Your note for this question — exports to the workbook’s MY NOTES cell…' });
+    main.appendChild(h('div', { class: 'btnrow' }, bm, h('button', {
+      class: 'btn secondary', text: 'Edit card',
+      onclick: function () { QBUI.go('#/edit?id=' + encodeURIComponent(q.id) + '&from=q'); }
+    })));
+    var note = h('textarea', { class: 'mynote', placeholder: 'Your note for this question' });
     note.value = RT.usernotes.get(q.id) || '';
     note.addEventListener('blur', function () { QBUI.setUserNote(q.id, note.value.trim()); if (note.value.trim()) toast('Note saved'); });
-    main.appendChild(h('label', { class: 'fieldlabel', text: 'My note (exports to the spreadsheet)' }));
+    main.appendChild(h('label', { class: 'fieldlabel', text: 'My note' }));
     main.appendChild(note);
 
     main.appendChild(h('p', { class: 'muted src-line' },
@@ -801,9 +915,9 @@ var QBViews = (function () {
     if (_currentList && _currentList.length > 1) {
       var idx = _currentList.indexOf(q.id);
       var row = h('div', { class: 'btnrow' },
-        h('button', { class: 'btn secondary', text: '‹ Prev', disabled: idx <= 0 ? 'disabled' : null, onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(_currentList[idx - 1]) + (isQuiz ? '&quiz=1' : ''); } }),
+        h('button', { class: 'btn secondary', text: '‹ Prev', disabled: idx <= 0 ? 'disabled' : null, onclick: function () { QBUI.swap('#/q?id=' + encodeURIComponent(_currentList[idx - 1])); } }),
         h('button', { class: 'btn secondary', text: (idx + 1) + ' / ' + _currentList.length, disabled: 'disabled' }),
-        h('button', { class: 'btn secondary', text: 'Next ›', disabled: idx >= _currentList.length - 1 ? 'disabled' : null, onclick: function () { location.hash = '#/q?id=' + encodeURIComponent(_currentList[idx + 1]) + (isQuiz ? '&quiz=1' : ''); } }));
+        h('button', { class: 'btn secondary', text: 'Next ›', disabled: idx >= _currentList.length - 1 ? 'disabled' : null, onclick: function () { QBUI.swap('#/q?id=' + encodeURIComponent(_currentList[idx + 1])); } }));
       main.appendChild(row);
     }
   });
@@ -1002,6 +1116,7 @@ var QBViews = (function () {
     sc.quality = qualityOf(f);
     if (f.bmOnly) sc.bookmarked = new Set(RT.bookmarks.keys());
     var sets = [];
+    // picks that no longer exist (a renamed topic) match nothing rather than everything
     if (f.taxSel && f.taxSel.length) sets.push(QBStore.selectionQids(trees.taxonomy, QBStore.pruneSelection(trees.taxonomy, new Set(f.taxSel))));
     if (f.srcSel && f.srcSel.length) sets.push(QBStore.selectionQids(trees.source, QBStore.pruneSelection(trees.source, new Set(f.srcSel))));
     if (sets.length) sc.selectSets = sets;
@@ -1031,12 +1146,13 @@ var QBViews = (function () {
       graded: st.graded || {}, results: st.results || {},
       setId: st.id, filters: st.filters, scopeQids: st.scopeQids
     };
-    location.hash = '#/cards/session';
+    QBUI.go('#/cards/session');
   }
-  function restartSet(st) {
+  // `replace`: the session takes the place of the current screen (an editor, a summary)
+  function restartSet(st, replace) {
     st.queue = []; st.idx = 0; st.done = 0; st.again = 0; st.graded = {}; st.results = {};
     startSession(scopeFromFilters(st.filters, st.scopeQids),
-      { maxNew: st.filters.maxNew, maxRev: st.filters.maxRev, mistakesOnly: st.filters.mistOnly },
+      { maxNew: st.filters.maxNew, maxRev: st.filters.maxRev, mistakesOnly: st.filters.mistOnly, replace: replace },
       { setId: st.id, filters: st.filters, scopeQids: st.scopeQids });
   }
   function setProgress(st) {
@@ -1204,134 +1320,262 @@ var QBViews = (function () {
     return qs;
   }
 
-  function dealQuiz(pool, n) {
+  function dealQuiz(pool, n, title) {
     var avail = pool.slice(), pick = [];
     for (var i = 0; i < n && avail.length; i++) pick.push(avail.splice(Math.floor(Math.random() * avail.length), 1)[0]);
     if (!pick.length) { toast('Nothing matches these filters.'); return; }
-    _currentList = pick.map(function (q) { return q.id; });
-    location.hash = '#/q?id=' + encodeURIComponent(pick[0].id) + '&quiz=1';
+    startPractice(pick.map(function (q) { return q.id; }), title || 'Quiz');
+    _practice.again = function () { dealQuiz(pool, n, title); };
   }
 
-  // ================= FLASHCARDS =================
+  // ================= REVIEW: sets =================
+  // Review starts from a set. A set is a saved group of filters (topics, sources, card
+  // type, quality, limits) and nothing else decides what is in it: a card belongs to the
+  // set while it matches the filters, so a card edited into another topic leaves the set
+  // at once, including a session that is already running. A set also remembers where its
+  // last session stopped.
+  var _memo = { key: null, ids: null };
+  function setMembers(f, scopeQids) {
+    f = f || {};
+    var key = QBStore.version() + '|' + St.questions.length + '|' + JSON.stringify(f) + '|' + (scopeQids ? scopeQids.length + ':' + scopeQids[0] : '');
+    if (_memo.key === key && !f.mistOnly) return _memo.ids;
+    var pool = QBStore.filterQuestions(scopeFromFilters(f, scopeQids));
+    if (f.mistOnly) pool = pool.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
+    _memo = { key: key, ids: new Set(pool.map(function (q) { return q.id; })) };
+    return _memo.ids;
+  }
+  function setCounts(f, scopeQids) {
+    var ids = setMembers(f, scopeQids), now = Date.now(), due = 0, fresh = 0, n = 0;
+    ids.forEach(function (id) {
+      n++;
+      var s = RT.srs.get(id);
+      if (QBSR.isHidden(s, now)) return;
+      if (QBSR.isNew(s)) fresh++;
+      else if (QBSR.isDue(s, now)) due++;
+    });
+    return { total: n, due: due, fresh: fresh };
+  }
+  // "Thermodynamics 1 › Ideal gases, Refrigeration" - the highest picked level of each branch
+  function pickSummary(keys) {
+    if (!keys || !keys.length) return '';
+    var set = new Set(keys), out = [];
+    keys.forEach(function (k) {
+      var parent = k.lastIndexOf('>') > 0 ? k.slice(0, k.lastIndexOf('>')) : null;
+      if (parent && set.has(parent)) return;
+      var parts = k.split('>').map(function (p) { return p.replace(/^[a-z]:/, ''); });
+      out.push(parts.join(' › '));
+    });
+    return out.length > 2 ? out.slice(0, 2).join(', ') + ' and ' + (out.length - 2) + ' more' : out.join(', ');
+  }
+  function filterSummary(f, scopeQids) {
+    f = f || {};
+    var bits = [];
+    var t = pickSummary(f.taxSel), s = pickSummary(f.srcSel);
+    if (t) bits.push(t);
+    if (s) bits.push(s);
+    if (scopeQids && scopeQids.length) bits.push(scopeQids.length + ' cards picked in Browse');
+    if (!bits.length) bits.push('All subject areas');
+    if (f.mcq === false && f.open !== false) bits.push('problem-solving only');
+    if (f.open === false && f.mcq !== false) bits.push('multiple choice only');
+    if (f.bmOnly) bits.push('bookmarked');
+    if (f.mistOnly) bits.push('mistakes');
+    return bits.join(' · ');
+  }
+  // a set whose picked topics were all renamed or deleted must not quietly become "everything"
+  function setIsBroken(st) {
+    var f = st.filters || {}, trees = QBStore.selectionTrees();
+    if (f.taxSel && f.taxSel.length && !QBStore.pruneSelection(trees.taxonomy, new Set(f.taxSel)).size) return true;
+    if (f.srcSel && f.srcSel.length && !QBStore.pruneSelection(trees.source, new Set(f.srcSel)).size) return true;
+    return false;
+  }
+  function inProgress(st) { return !!(st.queue && st.queue.length && st.idx < st.queue.length); }
+  function openSet(st) {
+    st.used = Date.now(); persistSets();
+    if (inProgress(st)) resumeSet(st); else restartSet(st);
+  }
+  function deleteSet(st, after) {
+    QBCards.sheet({ title: 'Delete "' + st.name + '"?', message: 'Only the set goes. The cards and their review progress stay.',
+      items: [{ label: 'Delete set', danger: true, onclick: function () {
+        _sets = _sets.filter(function (x) { return x.id !== st.id; });
+        if (_session && _session.setId === st.id) _session.setId = null;
+        persistSets().then(after);
+      } }] });
+  }
+  function setMenu(st, after) {
+    QBCards.sheet({ title: st.name, message: filterSummary(st.filters, st.scopeQids), items: [
+      { label: 'Edit set', onclick: function () { QBUI.go('#/cards/set?id=' + encodeURIComponent(st.id)); } },
+      inProgress(st) ? { label: 'Start over', detail: 'deal a fresh session', onclick: function () { restartSet(st); } } : null,
+      { label: 'See its cards', onclick: function () { _currentList = Array.from(setMembers(st.filters, st.scopeQids)); QBUI.go('#/qlist?set=' + encodeURIComponent(st.id)); } },
+      { label: 'Delete set', danger: true, onclick: function () { deleteSet(st, after); } }
+    ] });
+  }
+
   QBUI.route('cards', function (params, main) {
     QBUI.setTitle('Review');
-    QBUI.setAction('stack', function () { location.hash = '#/cardbrowser'; });
-    var scope = _pendingScope; _pendingScope = null;
-    Promise.all([QBDB.get('kv', 'cardFilters'), loadSets()]).then(function (r) { buildCards(main, scope, r[0] || {}); });
+    QBUI.setAction('stack', function () { QBUI.go('#/cardbrowser'); });
+    if (_pendingScope) { QBUI.swap('#/cards/set?new=1&scope=1'); return; }
+    loadSets().then(function () { renderSetList(main); });
   });
 
-  function buildCards(main, scope, pref) {
+  function renderSetList(main) {
     main.innerHTML = '';
-    var rerender = function () { buildCards(main, scope, currentFilters()); };
+    var mine = _sets.filter(function (s) { return s.kind === 'cards'; });
+    var head = h('div', { class: 'section-label set-head' }, h('span', { text: 'Sets' }));
+    var sorter = QBUI.sortControl({ key: 'sets', options: [['used', 'Last used'], ['name', 'Name'], ['due', 'Most due'], ['created', 'Newest']],
+      onChange: function () { paint(); } });
+    if (mine.length > 1) head.appendChild(sorter.el);
+    main.appendChild(head);
+    var list = h('div', { class: 'group setlist2' });
+    main.appendChild(list);
+    main.appendChild(h('button', { class: 'btn block new-set', text: 'New set', onclick: function () { QBUI.go('#/cards/set?new=1'); } }));
+    main.appendChild(h('p', { class: 'footnote', text: 'A set keeps your filters. Cards join or leave it as you edit them.' }));
 
-    var saved = savedSetsBox('cards', rerender, function (st, restart) {
-      if (restart) restartSet(st); else resumeSet(st);
+    function row(opts) {
+      var c = opts.counts;
+      var right = h('div', { class: 'set-nums' },
+        c.due ? h('span', { class: 'ak-n rev', text: String(c.due) }) : null,
+        c.fresh ? h('span', { class: 'ak-n new', text: String(c.fresh) }) : null,
+        !c.due && !c.fresh ? h('span', { class: 'set-done', text: 'Done' }) : null);
+      var r = h('div', { class: 'group-row set-row2' + (opts.broken ? ' broken' : '') },
+        h('button', { class: 'grow set-open', onclick: opts.open },
+          h('span', { class: 'title', text: opts.name }),
+          h('span', { class: 'sub', text: opts.sub })),
+        right,
+        opts.menu ? h('button', { class: 'iconbtn more-btn', 'aria-label': 'Set options', html: QBUI.icon('more'), onclick: opts.menu }) : h('span', { class: 'more-gap' }));
+      return r;
+    }
+    function paint() {
+      list.innerHTML = '';
+      var all = setCounts({});
+      list.appendChild(row({ name: 'All cards', sub: 'Every subject area · ' + all.total.toLocaleString() + ' cards', counts: all,
+        open: function () { startSession(scopeFromFilters({}), { maxNew: St.settings.newPerDay || 20, maxRev: 200 }, { filters: {} }); } }));
+      var rows = mine.map(function (st) {
+        var broken = setIsBroken(st);
+        return { st: st, broken: broken, c: broken ? { total: 0, due: 0, fresh: 0 } : setCounts(st.filters, st.scopeQids) };
+      });
+      var how = sorter.value();
+      rows.sort(function (a, b) {
+        if (how === 'name') return QBUI.cmpText(a.st.name, b.st.name);
+        if (how === 'due') return (b.c.due - a.c.due) || (b.c.fresh - a.c.fresh);
+        if (how === 'created') return (b.st.created || 0) - (a.st.created || 0);
+        return (b.st.used || b.st.updated || 0) - (a.st.used || a.st.updated || 0);
+      });
+      rows.forEach(function (x) {
+        var st = x.st;
+        var sub = x.broken ? 'Its topics were renamed or removed. Edit the set.'
+          : filterSummary(st.filters, st.scopeQids) + ' · ' + x.c.total.toLocaleString() + ' cards' + (inProgress(st) ? ' · ' + st.idx + ' of ' + st.queue.length + ' done' : '');
+        list.appendChild(row({ name: st.name, sub: sub, counts: x.c, broken: x.broken,
+          open: function () { if (x.broken) QBUI.go('#/cards/set?id=' + encodeURIComponent(st.id)); else openSet(st); },
+          menu: function (e) { e.stopPropagation(); setMenu(st, function () { renderSetList(main); }); } }));
+      });
+    }
+    paint();
+  }
+
+  // ---- create or edit a set ----
+  QBUI.route('cards/set', function (params, main) {
+    var scope = params.get('scope') ? _pendingScope : null; _pendingScope = null;
+    var given = params.get('pref') ? _pendingSetPref : null; _pendingSetPref = null;
+    loadSets().then(function () {
+      var st = params.get('id') ? setById(params.get('id')) : null;
+      if (params.get('id') && !st) return badLink(main);
+      var f = st ? Object.assign({}, st.filters) : (given ? Object.assign({}, given.pref) : {});
+      var scopeQids = st ? st.scopeQids : (scope ? scope.qids : null);
+      buildSetEditor(main, st, f, scopeQids, given && given.name);
     });
-    if (saved) main.appendChild(saved);
-    main.appendChild(sectionLabel('New session'));
+  });
 
-    // Browse can hand over a fixed set of questions; the pickers then narrow WITHIN it.
-    if (scope) {
+  function buildSetEditor(main, st, pref, scopeQids, suggested) {
+    main.innerHTML = '';
+    QBUI.setTitle(st ? 'Edit set' : 'New set');
+    var n = _sets.filter(function (s) { return s.kind === 'cards'; }).length + 1;
+    var nameIn = h('input', { type: 'text', class: 'setname-in', value: st ? st.name : (suggested || ''), placeholder: 'Set ' + n });
+    main.appendChild(h('div', { class: 'group' }, h('label', { class: 'group-row input-row' }, h('span', { class: 'title', text: 'Name' }), nameIn)));
+
+    if (scopeQids && scopeQids.length) {
       main.appendChild(h('div', { class: 'scope-banner' },
         h('div', { class: 'grow' },
-          h('span', { class: 'title', text: 'Scope: ' + scope.qids.length + ' questions picked from Browse' }),
-          h('span', { class: 'sub', text: 'The filters below narrow this set.' })),
-        h('button', {
-          class: 'btn tiny secondary', text: 'Clear scope',
-          onclick: function () { buildCards(main, null, currentFilters()); }
-        })));
+          h('span', { class: 'title', text: 'Limited to ' + scopeQids.length + ' cards picked in Browse' }),
+          h('span', { class: 'sub', text: 'The filters below narrow these cards further.' })),
+        h('button', { class: 'btn tiny secondary', text: 'Remove limit', onclick: function () { var nm = nameIn.value; scopeQids = null; buildSetEditor(main, st, currentFilters(), null, nm); } })));
     }
 
-    // the picker counts every row against the other filters on this screen
-    var picker = makeFilterPicker(pref, function () { refresh(); }, function () {
-      return new Set(basePool().map(function (q) { return q.id; }));
-    });
+    main.appendChild(h('div', { class: 'section-label', text: 'Cards in this set' }));
+    var picker = makeFilterPicker(pref, function () { refresh(); }, function () { return basePool(); });
     main.appendChild(picker.el);
 
-    var mcq = check('MCQ cards', pref.mcq !== false), open = check('Open / problem cards', pref.open !== false);
-    var quality = qualityBoxes(pref, function () { refresh(); });
-    var bmOnly = check('Bookmarked only', !!pref.bmOnly);
-    var mistOnly = check('Mistakes only (last attempt wrong)', !!pref.mistOnly);
+    var mcq = check('Multiple-choice cards', pref.mcq !== false), open = check('Problem-solving and open cards', pref.open !== false);
     var types = h('div', { class: 'group' });
-    [mcq, open].forEach(function (c) { types.appendChild(c.el); });
+    [mcq, open].forEach(function (c) { types.appendChild(c.el); c.box.addEventListener('change', function () { refresh(); }); });
     main.appendChild(types);
 
-    // everything else is folded away: most sessions only touch the topic picks
     var more = h('details', { class: 'more-opts' }, h('summary', { text: 'More options' }));
+    var bmOnly = check('Bookmarked only', !!pref.bmOnly);
+    var mistOnly = check('Mistakes only (last attempt wrong)', !!pref.mistOnly);
     var og = h('div', { class: 'group' });
-    [bmOnly, mistOnly].forEach(function (c) { og.appendChild(c.el); });
+    [bmOnly, mistOnly].forEach(function (c) { og.appendChild(c.el); c.box.addEventListener('change', function () { refresh(); }); });
     var newIn = h('input', { type: 'text', inputmode: 'numeric', value: String(pref.maxNew != null ? pref.maxNew : (St.settings.newPerDay || 20)) });
     var revIn = h('input', { type: 'text', inputmode: 'numeric', value: String(pref.maxRev != null ? pref.maxRev : 100) });
-    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'New cards, at most' }), newIn));
-    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'Due reviews, at most' }), revIn));
+    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'New cards per session, at most' }), newIn));
+    og.appendChild(h('label', { class: 'group-row input-row' }, h('span', { class: 'grow title', text: 'Due reviews per session, at most' }), revIn));
+    [newIn, revIn].forEach(function (x) { x.addEventListener('input', function () { refresh(); }); });
     more.appendChild(og);
+    var quality = qualityBoxes(pref, function () { refresh(); });
     more.appendChild(quality.el);
     main.appendChild(more);
-    [mcq, open, bmOnly, mistOnly].forEach(function (c) {
-      c.box.addEventListener('change', function () { refresh(); });
-    });
 
     function currentFilters() {
-      var p = picker.pref();
+      var p = picker.pref(), qv = quality.value();
       return {
         mcq: mcq.box.checked, open: open.box.checked,
-        qVer: quality.value().qVer, qSrc: quality.value().qSrc, qWarn: quality.value().qWarn,
+        qVer: qv.qVer, qSrc: qv.qSrc, qWarn: qv.qWarn,
         bmOnly: bmOnly.box.checked, mistOnly: mistOnly.box.checked,
         maxNew: +newIn.value || 0, maxRev: +revIn.value || 0,
         taxSel: p.taxSel, srcSel: p.srcSel
       };
     }
-    // one place builds the scope, so the tree counts, the deck status and the session agree
-    function currentScope(ignoreSelection) {
-      var sc = scope ? { qids: scope.qids.slice() } : {};
-      sc.kinds = [];
-      if (mcq.box.checked) sc.kinds.push('mcq');
-      if (open.box.checked) sc.kinds.push('open');
-      sc.statuses = CLEAN_STATUSES;
-      sc.quality = qualityOf(quality.value());
-      if (bmOnly.box.checked) sc.bookmarked = new Set(RT.bookmarks.keys());
-      if (!ignoreSelection) {
-        var sets = picker.sets();
-        if (sets.length) sc.selectSets = sets;
-      }
-      return sc;
+    // what the tree rows count against: every filter on this screen except the trees
+    function basePool() {
+      var f = currentFilters(); f.taxSel = []; f.srcSel = [];
+      return setMembers(f, scopeQids);
     }
-    function applyMistakes(pool) {
-      if (!mistOnly.box.checked) return pool;
-      return pool.filter(function (q) { var a = RT.attempts.get(q.id); return a && a.lastCorrect === false; });
-    }
-    function basePool() { return applyMistakes(QBStore.filterQuestions(currentScope(true))); }
-    function savePrefs() { QBDB.set('kv', 'cardFilters', currentFilters()); }
-
-    more.appendChild(saveSetRow('cards', 'Review set ' + (_sets.filter(function (s) { return s.kind === 'cards'; }).length + 1),
-      currentFilters, function () { return scope ? scope.qids : null; }, rerender));
 
     var statusBox = h('div', { class: 'deck-status' });
-    var cta = h('div', { class: 'sticky-cta' }, statusBox, h('button', {
-      class: 'btn block', text: 'Start session',
-      onclick: function () {
-        savePrefs();
-        startSession(currentScope(), { maxNew: +newIn.value || 0, maxRev: +revIn.value || 0, mistakesOnly: mistOnly.box.checked },
-          { filters: currentFilters(), scopeQids: scope ? scope.qids : null });
+    var saveBtn = h('button', { class: 'btn block', text: st ? 'Save changes' : 'Create set', onclick: function () { save(false); } });
+    var startBtn = h('button', { class: 'btn secondary block', text: st ? 'Save and review' : 'Create and review', onclick: function () { save(true); } });
+    saveBtn.className = 'btn'; startBtn.className = 'btn secondary';
+    main.appendChild(h('div', { class: 'sticky-cta set-cta' }, statusBox, h('div', { class: 'btnrow' }, saveBtn, startBtn)));
+    if (st) main.appendChild(h('button', { class: 'link-btn danger', text: 'Delete this set', onclick: function () { deleteSet(st, function () { QBUI.up('#/cards'); }); } }));
+
+    function save(start) {
+      var f = currentFilters();
+      var name = nameIn.value.trim() || nameIn.placeholder;
+      var target = st;
+      if (!target) target = makeSet('cards', name, f, scopeQids);
+      else {
+        target.name = name; target.filters = f; target.scopeQids = scopeQids ? scopeQids.slice() : null;
+        target.updated = Date.now();
+        // cards that no longer fit leave the dealt queue; the place in it is kept
+        var ids = setMembers(f, target.scopeQids), q2 = [], idx = target.idx || 0;
+        (target.queue || []).forEach(function (id, i) { if (ids.has(id)) q2.push(id); else if (i < idx) idx--; });
+        target.queue = q2; target.idx = Math.max(0, Math.min(idx, q2.length));
+        if (_session && _session.setId === target.id) { _session.filters = f; _session.scopeQids = target.scopeQids; }
+        persistSets();
       }
-    }));
-    main.appendChild(cta);
+      toast(st ? 'Set saved' : 'Set created');
+      if (start) { target.used = Date.now(); persistSets(); restartSet(target, true); }
+      else QBUI.up('#/cards');
+    }
     function refresh() {
-      savePrefs();
       picker.recount();
-      var pool = applyMistakes(QBStore.filterQuestions(currentScope()));
-      var now = Date.now(), nNew = 0, nDue = 0;
-      pool.forEach(function (q) {
-        var st = RT.srs.get(q.id);
-        if (QBSR.isHidden(st, now)) return;
-        if (QBSR.isNew(st)) nNew++;
-        else if (QBSR.isDue(st, now)) nDue++;
-      });
+      var f = currentFilters();
+      var c = setCounts(f, scopeQids);
+      var nTake = Math.min(c.due, f.maxRev) + Math.min(c.fresh, f.maxNew);
       statusBox.innerHTML = '';
-      var nTake = Math.min(nDue, +revIn.value || 0) + Math.min(nNew, +newIn.value || 0);
-      statusBox.appendChild(h('div', { class: 'deck-line', text: pool.length
-        ? nTake + ' cards this session · ' + nDue + ' due · ' + nNew + ' new · ' + pool.length + ' in scope'
-        : 'Nothing matches these filters. Widen the topic or source picks.' }));
+      statusBox.appendChild(h('div', { class: 'deck-line', text: c.total
+        ? c.total.toLocaleString() + ' cards · ' + c.due + ' due · ' + c.fresh + ' new · next session ' + nTake
+        : 'No cards match these filters yet.' }));
+      startBtn.disabled = !nTake;
     }
     refresh();
   }
@@ -1356,7 +1600,7 @@ var QBViews = (function () {
     due.sort(function (a, b) { return a.due - b.due; });
     var queue = due.slice(0, opts.maxRev === 0 ? 0 : (opts.maxRev || 100)).map(function (x) { return x.q; })
       .concat(fresh.slice(0, opts.maxNew === 0 ? 0 : (opts.maxNew || 20)));
-    if (!queue.length) { toast('Nothing due and no new cards in this scope.'); return; }
+    if (!queue.length) { toast('Nothing due and no new cards here right now.'); return; }
     _session = {
       queue: queue, idx: 0, done: 0, again: 0, graded: {}, results: {},
       setId: (meta && meta.setId) || null,
@@ -1364,19 +1608,33 @@ var QBViews = (function () {
       scopeQids: (meta && meta.scopeQids) || null
     };
     persistSession();
-    location.hash = '#/cards/session';
+    if (opts.replace || QBUI.parseHash().path === 'cards/session') QBUI.swap('#/cards/session');
+    else QBUI.go('#/cards/session');
   }
 
   // The reviewer, laid out like AnkiDroid: the card fills the screen, the counts sit on
   // top (new blue, relearning red, review green), and one bar at the bottom holds
   // "Show answer" and then the four answer buttons with their next intervals.
+  // Cards that stopped matching the session's filters (edited into another topic, say)
+  // leave the queue. Returns how many left.
+  function pruneSession(s) {
+    if (!s || !s.filters || s.idx >= s.queue.length) return 0;
+    var mem = setMembers(s.filters, s.scopeQids), gone = 0;
+    for (var k = s.queue.length - 1; k >= s.idx; k--) {
+      if (!mem.has(s.queue[k].id)) { if (s.relearn) delete s.relearn[s.queue[k].id]; s.queue.splice(k, 1); gone++; }
+    }
+    if (gone) persistSession();
+    return gone;
+  }
   QBUI.route('cards/session', function (params, main) {
+    var gone = pruneSession(_session);
+    if (gone) toast(gone === 1 ? 'That card no longer fits this set, so it left the session.' : gone + ' cards no longer fit this set and left the session.');
     if (!_session || _session.idx >= _session.queue.length) return sessionSummary(main);
     var s = _session;
     var q = s.queue[s.idx];
     var inSet = s.setId ? setById(s.setId) : null;
     QBUI.setTitle(inSet ? inSet.name : 'Review');
-    QBUI.setAction('edit', function () { location.hash = '#/edit?id=' + encodeURIComponent(q.id) + '&from=session'; });
+    QBUI.setAction('edit', function () { QBUI.go('#/edit?id=' + encodeURIComponent(q.id) + '&from=session'); });
     s.relearn = s.relearn || {};
     s.history = s.history || [];
     var nNew = 0, nLearn = 0, nRev = 0;
@@ -1395,15 +1653,11 @@ var QBViews = (function () {
       }
     });
     var saveExit = h('button', {
-      class: 'link-btn save-exit', text: 'Save & leave',
+      class: 'link-btn save-exit', text: s.setId ? 'Save & leave' : 'Leave',
       onclick: function () {
-        if (!s.setId) {
-          var st = makeSet('cards', 'Session ' + new Date().toLocaleDateString(), s.filters || {}, s.scopeQids);
-          s.setId = st.id;
-        }
         persistSession();
-        toast('Saved. Pick it up from the top of the Review screen.');
-        location.hash = '#/cards';
+        if (s.setId) toast('Saved. Tap the set to carry on.');
+        QBUI.leave('#/cards');
       }
     });
     var moreBtn = h('button', {
@@ -1461,7 +1715,10 @@ var QBViews = (function () {
       front.innerHTML = ''; back.innerHTML = '';
       card.classList.remove('flipped');
       answered = false; btns = {};
-      front.appendChild(window.QBCards && QBCards.tagRow ? QBCards.tagRow(q) : h('div', { class: 'side-label', text: q.subjectArea || q.group || '' }));
+      // re-tagging a card here can move it out of the set; the session then drops it
+      front.appendChild(window.QBCards && QBCards.tagRow ? QBCards.tagRow(q, { onChange: function () {
+        if (s.filters && !setMembers(s.filters, s.scopeQids).has(q.id)) QBUI.navigate();
+      } }) : h('div', { class: 'side-label', text: q.subjectArea || q.group || '' }));
       front.appendChild(h('div', { class: 'qstem', text: q.q }));
       if (q.kind === 'mcq') {
         QBStore.optionOrder(q).forEach(function (L, k) {
@@ -1492,20 +1749,8 @@ var QBViews = (function () {
       answered = true;
       if (answerable) markKey();
       card.classList.add('flipped');
-      back.innerHTML = '';
-      back.appendChild(h('hr', { class: 'ak-hr' }));
-      back.appendChild(h('div', { class: 'solution ak-answer' },
-        h('strong', { text: answerLine(q, 'No key recorded. Grade yourself.') })));
-      var ph2 = printedHint(q); if (ph2) back.appendChild(ph2);
-      var cb2 = correctionBlock(q); if (cb2) back.appendChild(cb2);
-      if (q.myNotes) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
-      var un = RT.usernotes.get(q.id);
-      if (un) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'My note: ' }), un));
-      var tools = h('div', { class: 'ak-tools' });
-      tools.appendChild(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function (e) { e.stopPropagation(); buildFront(); } }));
-      var wb = whyButton(q); wb.textContent = 'Look up'; tools.appendChild(wb);
-      var fn = flagNote(q); if (fn) tools.appendChild(fn);
-      back.appendChild(tools);
+      var tools = backSide(back, q);
+      tools.insertBefore(h('button', { class: 'link-btn flip-btn', text: 'Undo answer', onclick: function (e) { e.stopPropagation(); buildFront(); } }), tools.firstChild);
       var state = RT.srs.get(q.id) || QBSR.newState();
       var prev = QBSR.preview(state);
       var row = h('div', { class: 'grade-row ak-grades' });
@@ -1581,11 +1826,129 @@ var QBViews = (function () {
       h('div', { class: 'big-score', text: n ? right + ' / ' + n : String(s.done) }),
       h('div', { class: 'hero-sub', text: (n ? 'answered right · ' : 'cards reviewed · ') + s.again + ' sent to relearn' })));
     if (st) {
-      main.appendChild(h('p', { class: 'muted', text: 'Saved to "' + st.name + '". Restart deals a fresh queue from the same filters.' }));
-      main.appendChild(h('button', { class: 'btn block', text: 'Restart this set', onclick: function () { restartSet(st); } }));
+      main.appendChild(h('p', { class: 'muted', text: 'Progress saved to "' + st.name + '".' }));
+      main.appendChild(h('button', { class: 'btn block', text: 'Review this set again', onclick: function () { restartSet(st, true); } }));
     }
-    main.appendChild(h('button', { class: 'btn ' + (st ? 'secondary ' : '') + 'block', text: 'Back to Review', onclick: function () { _session = null; location.hash = '#/cards'; } }));
-    main.appendChild(h('button', { class: 'btn secondary block', text: 'Home', onclick: function () { _session = null; location.hash = '#/home'; } }));
+    main.appendChild(h('button', { class: 'btn ' + (st ? 'secondary ' : '') + 'block', text: 'Back to sets', onclick: function () { _session = null; QBUI.up('#/cards'); } }));
+    main.appendChild(h('button', { class: 'btn secondary block', text: 'Today', onclick: function () { _session = null; QBUI.up('#/home'); } }));
+  }
+
+  // ================= PRACTICE RUN =================
+  // A one-off run through a handful of questions (Quick 10, a built quiz, a list) in the
+  // same card layout as Review. It records right and wrong but does not schedule anything.
+  var _practice = null;
+  function startPractice(ids, title, replace) {
+    if (!ids.length) { toast('Nothing to practise here.'); return; }
+    _practice = { ids: ids.slice(), idx: 0, picked: {}, title: title || 'Practice' };
+    if (replace || QBUI.parseHash().path === 'practice') QBUI.swap('#/practice'); else QBUI.go('#/practice');
+  }
+  QBUI.route('practice', function (params, main) {
+    var P = _practice;
+    if (!P) { QBUI.swap('#/home'); return; }
+    QBUI.setTitle(P.title);
+    if (P.idx >= P.ids.length) return practiceSummary(main, P);
+    var q = St.byId[P.ids[P.idx]];
+    if (!q) { P.ids.splice(P.idx, 1); QBUI.navigate(); return; }
+    QBUI.setAction('edit', function () { QBUI.go('#/edit?id=' + encodeURIComponent(q.id) + '&from=practice'); });
+    var right = 0, done = 0;
+    Object.keys(P.picked).forEach(function (k) { done++; if (P.picked[k].ok) right++; });
+    var prevBtn = h('button', { class: 'iconbtn ak-undo', 'aria-label': 'Previous question', html: QBUI.icon('undo'),
+      onclick: function () { P.idx = Math.max(0, P.idx - 1); QBUI.navigate(); } });
+    if (!P.idx) prevBtn.disabled = true;
+    var bm = h('button', {
+      class: 'iconbtn bm-btn' + (RT.bookmarks.has(q.id) ? ' on' : ''), 'aria-label': 'Bookmark', html: QBUI.icon('star'),
+      onclick: function () { QBUI.toggleBookmark(q.id).then(function (on) { bm.classList.toggle('on', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); }); }
+    });
+    var moreBtn = h('button', { class: 'iconbtn ak-more', 'aria-label': 'Card menu', html: QBUI.icon('more'),
+      onclick: function () { QBCards.cardMenu(q, { from: 'practice', onChanged: function () { QBUI.navigate(); } }); } });
+    main.appendChild(h('div', { class: 'ak-top' },
+      h('div', { class: 'fc-progress' },
+        h('span', { class: 'ak-left', text: (P.idx + 1) + ' of ' + P.ids.length + (done ? ' · ' + right + ' right' : '') })),
+      h('button', { class: 'link-btn save-exit', text: 'End', onclick: function () { P.idx = P.ids.length; QBUI.navigate(); } }),
+      prevBtn, bm, moreBtn));
+    main.appendChild(h('div', { class: 'meter thin ak-meter' }, h('div', { style: 'width:' + Math.round(100 * P.idx / P.ids.length) + '%' })));
+    var card = h('div', { class: 'fc-card ak-card' });
+    var front = h('div', { class: 'ak-front' }), back = h('div', { class: 'fc-back ak-back' });
+    card.appendChild(front); card.appendChild(back);
+    main.appendChild(card);
+    var bar = h('div', { class: 'ak-bar' });
+    main.appendChild(bar);
+
+    var answerable = q.kind === 'mcq' && !!q.answer;
+    var btns = {}, shown = false;
+    front.appendChild(QBCards.tagRow(q));
+    front.appendChild(h('div', { class: 'qstem', text: q.q }));
+    if (q.kind === 'mcq') {
+      QBStore.optionOrder(q).forEach(function (L, k) {
+        var b = h('button', { class: 'choice', onclick: function (e) { e.stopPropagation(); if (answerable) pick(L); else reveal(); } },
+          h('span', { class: 'letter', text: 'ABCDEFGH'.charAt(k) }), h('span', { text: q.choices[L] }));
+        btns[L] = b; front.appendChild(b);
+      });
+    }
+    function keys() { return (q.answers && q.answers.length) ? q.answers : [q.answer]; }
+    function pick(L) {
+      if (shown) return;
+      var ok = keys().indexOf(L) >= 0;
+      P.picked[q.id] = { L: L, ok: ok };
+      QBUI.logAttempt(q.id, ok, 'quiz');
+      reveal();
+    }
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      var had = P.picked[q.id];
+      if (answerable) {
+        keys().forEach(function (K) { if (btns[K]) btns[K].classList.add('correct'); });
+        if (had && !had.ok && btns[had.L]) btns[had.L].classList.add('wrong');
+      }
+      card.classList.add('flipped');
+      backSide(back, q);
+      bar.innerHTML = '';
+      if (!answerable && !had) {
+        // a problem or open card: say how it went
+        var row = h('div', { class: 'grade-row ak-grades two' });
+        row.appendChild(h('button', { class: 'g0', text: 'I got it wrong', onclick: function () { P.picked[q.id] = { ok: false }; QBUI.logAttempt(q.id, false, 'quiz'); next(); } }));
+        row.appendChild(h('button', { class: 'g2', text: 'I got it right', onclick: function () { P.picked[q.id] = { ok: true }; QBUI.logAttempt(q.id, true, 'quiz'); next(); } }));
+        bar.appendChild(row);
+      } else {
+        bar.appendChild(h('button', { class: 'ak-show', text: P.idx + 1 < P.ids.length ? 'Next' : 'See score', onclick: next }));
+      }
+    }
+    function next() { P.idx++; QBUI.navigate(); }
+    if (P.picked[q.id]) reveal();
+    else {
+      bar.appendChild(h('button', { class: 'ak-show', text: 'Show answer', onclick: function () { reveal(); } }));
+      card.onclick = function () { if (!answerable) reveal(); };
+    }
+  });
+  // the answer side of a card, shared by Review and practice
+  function backSide(back, q) {
+    back.innerHTML = '';
+    back.appendChild(h('hr', { class: 'ak-hr' }));
+    back.appendChild(h('div', { class: 'solution ak-answer' }, h('strong', { text: answerLine(q, 'No key recorded. Grade yourself.') })));
+    var ph = printedHint(q); if (ph) back.appendChild(ph);
+    var po = printedOptions(q); if (po) back.appendChild(po);
+    var cb = correctionBlock(q); if (cb) back.appendChild(cb);
+    if (q.myNotes) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'MY NOTES: ' }), q.myNotes));
+    var un = RT.usernotes.get(q.id);
+    if (un) back.appendChild(h('div', { class: 'solution' }, h('strong', { text: 'My note: ' }), un));
+    var tools = h('div', { class: 'ak-tools' });
+    var wb = whyButton(q); wb.textContent = 'Look up'; tools.appendChild(wb);
+    var fn = flagNote(q); if (fn) tools.appendChild(fn);
+    back.appendChild(tools);
+    return tools;
+  }
+  function practiceSummary(main, P) {
+    QBUI.setTitle('Score');
+    var right = 0, n = 0;
+    P.ids.forEach(function (id) { var x = P.picked[id]; if (x) { n++; if (x.ok) right++; } });
+    main.appendChild(h('div', { class: 'hero center' },
+      h('div', { class: 'big-score', text: right + ' / ' + n }),
+      h('div', { class: 'hero-sub', text: n < P.ids.length ? (P.ids.length - n) + ' skipped' : 'answered right' })));
+    var wrong = P.ids.filter(function (id) { return P.picked[id] && !P.picked[id].ok; });
+    if (wrong.length) main.appendChild(h('button', { class: 'btn block', text: 'Go over the ' + wrong.length + ' I missed', onclick: function () { startPractice(wrong, 'Missed ones', true); } }));
+    if (P.again) main.appendChild(h('button', { class: 'btn ' + (wrong.length ? 'secondary ' : '') + 'block', text: 'New draw', onclick: function () { P.again(); } }));
+    main.appendChild(h('button', { class: 'btn secondary block', text: 'Done', onclick: function () { _practice = null; QBUI.leave('#/home'); } }));
   }
 
   // ================= PRIMERS =================
@@ -1618,14 +1981,26 @@ var QBViews = (function () {
       if (revs.length) {
         var bySubj = {};
         revs.forEach(function (n) { (bySubj[n.subject || 'Other'] = bySubj[n.subject || 'Other'] || []).push(n); });
-        main.appendChild(h('div', { class: 'section-label big', text: 'Reviewer' }));
-        Object.keys(bySubj).sort().forEach(function (subj) {
-          var g = h('div', { class: 'group' });
-          g.appendChild(h('div', { class: 'group-head', text: subj }));
-          bySubj[subj].sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); })
-            .forEach(function (n) { g.appendChild(reviewerRow(n, true)); });
-          main.appendChild(g);
-        });
+        var revSort = QBUI.sortControl({ key: 'reviewers', options: [['new', 'Newest'], ['lesson', 'Lesson order'], ['az', 'Name A–Z']],
+          onChange: function () { paintRevs(); } });
+        main.appendChild(h('div', { class: 'section-label big list-head' }, h('span', { text: 'Reviewer' }), revSort.el));
+        var revBox = h('div');
+        main.appendChild(revBox);
+        var paintRevs = function () {
+          revBox.innerHTML = '';
+          var how = revSort.value();
+          Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (subj) {
+            var g = h('div', { class: 'group' });
+            g.appendChild(h('div', { class: 'group-head', text: subj }));
+            bySubj[subj].slice().sort(function (a, b) {
+              if (how === 'az') return QBUI.cmpText(a.title, b.title);
+              if (how === 'lesson') return QBUI.cmpText(a.lesson || a.title, b.lesson || b.title);
+              return (b.mtime || 0) - (a.mtime || 0);
+            }).forEach(function (n) { g.appendChild(reviewerRow(n, true)); });
+            revBox.appendChild(g);
+          });
+        };
+        paintRevs();
         main.appendChild(h('div', { class: 'section-label big', text: 'Subjects' }));
       }
       var mkeys = Object.keys(marks);
@@ -1882,7 +2257,9 @@ var QBViews = (function () {
         results.appendChild(pl);
       }
       if (qs.length) {
-        results.appendChild(h('p', { class: 'muted', text: 'Questions (' + qs.length + (qs.length === 30 ? '+' : '') + ')' }));
+        var sorter = QBUI.sortControl({ key: 'search', options: [['bank', 'Best match']].concat(Q_SORTS.slice(1)), onChange: function () { run(false); } });
+        results.appendChild(h('div', { class: 'list-head' }, h('span', { class: 'muted', text: 'Questions (' + qs.length + (qs.length === 30 ? '+' : '') + ')' }), sorter.el));
+        qs = sortQuestions(qs, sorter.value());
         var ids = qs.map(function (x) { return x.id; });
         var ql = h('div', { class: 'row-list' });
         qs.forEach(function (q) { ql.appendChild(questionRow(q, ids)); });

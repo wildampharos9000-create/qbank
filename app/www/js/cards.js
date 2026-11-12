@@ -179,7 +179,7 @@ var QBCards = (function () {
     var rows = [
       ['Filed under', filedPath(q) || 'not filed'],
       ['Source', [q.group, q.sheet, q.no ? '#' + q.no : ''].filter(Boolean).join(' · ')],
-      ['Card type', (q.kind === 'mcq' ? 'Multiple choice' : 'Open') + (q.type ? ' · ' + q.type : '')],
+      ['Card type', typeName(q)],
       ['Answer status', q.status || 'unknown'],
       ['Due', s && s.susp ? 'Suspended' : (s && s.bury > now ? 'Buried until ' + fmtDate(s.bury) : (QBSR.isNew(s) ? 'New' : fmtDate(s.due)))],
       ['Interval', s && s.ivl ? s.ivl + ' day' + (s.ivl === 1 ? '' : 's') : '—'],
@@ -197,6 +197,28 @@ var QBCards = (function () {
     sheet({ title: 'Card info', content: g, cancelText: 'Done' });
   }
 
+  // ---------- card type ----------
+  // The Type field decides how a card is reviewed: a problem-solving card is worked out and
+  // then checked, without its options, whatever the source printed under it.
+  var TYPES = [['Theory', 'Theory'], ['Problem solving', 'Problem solving'], ['Direct answer', 'Direct answer'], ['', 'Not set']];
+  function typeName(q) {
+    var how = q.kind === 'mcq' ? 'multiple choice' : (QBStore.hasChoices(q) ? 'options hidden' : 'open');
+    return (q.type || 'Not set') + ' · ' + how;
+  }
+  function typeSheet(q, done) {
+    sheet({ title: 'Card type', message: 'Problem-solving cards are reviewed without their options. Other cards show options when they have them.',
+      items: TYPES.map(function (t) {
+        return { label: t[1], on: (q.type || '') === t[0], onclick: function () {
+          if ((q.type || '') === t[0]) return;
+          QBStore.saveEdit(q.id, { type: t[0] }, originalOf(q)).then(function () {
+            if (window.QBSync) QBSync.changed();
+            toast('Card type: ' + t[1]);
+            if (done) done();
+          });
+        } };
+      }) });
+  }
+
   // ---------- the card menu ----------
   // ctx: { from: 'session'|'browser'|'q', onRemoved(), onChanged() }
   function cardMenu(q, ctx) {
@@ -208,7 +230,8 @@ var QBCards = (function () {
       title: (q.q || '').replace(/\s+/g, ' ').slice(0, 90) + ((q.q || '').length > 90 ? '…' : ''),
       message: filedPath(q),
       items: [
-        { label: 'Edit card', onclick: function () { location.hash = '#/edit?id=' + encodeURIComponent(id) + '&from=' + (ctx.from || 'q'); } },
+        { label: 'Edit card', onclick: function () { QBUI.go('#/edit?id=' + encodeURIComponent(id) + '&from=' + (ctx.from || 'q')); } },
+        { label: 'Card type', detail: typeName(q), onclick: function () { typeSheet(q, changed); } },
         { label: 'Flag card', detail: flagOf(id) ? FLAGS[flagOf(id)].name : '', onclick: function () { flagSheet([id], changed); } },
         { label: buried ? 'Unbury card' : 'Bury card', detail: buried ? '' : 'until tomorrow', onclick: function () {
           setBuried([id], !buried).then(function () { toast(buried ? 'Unburied' : 'Buried until tomorrow'); if (buried) changed(); else removed(); });
@@ -389,6 +412,7 @@ var QBCards = (function () {
       r.el = el;
       rows.push(r);
       parent.appendChild(el);
+      if (origOrder) origOrder.push(el);
     }
     var known = {};
     (opts.groups || []).forEach(function (g) {
@@ -415,7 +439,27 @@ var QBCards = (function () {
       editBtn.textContent = editing ? 'Finish editing' : 'Edit names';
       content.classList.toggle('editing', editing);
     } }) : null;
-    var content = h('div', { class: 'pk' }, h('div', { class: 'pk-top' }, opts.multi ? count : h('span'), editBtn),
+    // sort the names: the outline's own order, by name, or by how many cards carry them
+    var origOrder = Array.prototype.slice.call(list.childNodes);
+    var nCache = {};
+    function nCards(name) {
+      if (!opts.edit) return 0;
+      if (!(name in nCache)) nCache[name] = QBStore.tagCards(opts.edit.level, opts.edit.area, opts.edit.topic, name).length;
+      return nCache[name];
+    }
+    function applySort(how) {
+      list.innerHTML = '';
+      if (how === 'order') { origOrder.forEach(function (el) { list.appendChild(el); }); return; }
+      var rs = rows.slice().sort(function (x, y) {
+        return how === 'count' ? (nCards(y.name) - nCards(x.name)) || QBUI.cmpText(x.name, y.name) : QBUI.cmpText(x.name, y.name);
+      });
+      rs.forEach(function (r) { list.appendChild(r.el); });
+    }
+    var sortOpts = [['order', 'Outline order'], ['az', 'Name A–Z']];
+    if (opts.edit) sortOpts.push(['count', 'Most cards']);
+    var pkSort = rows.length > 5 ? QBUI.sortControl({ key: 'tagpick', options: sortOpts, onChange: applySort }) : null;
+    if (pkSort && pkSort.value() !== 'order') applySort(pkSort.value());
+    var content = h('div', { class: 'pk' }, h('div', { class: 'pk-top' }, opts.multi ? count : h('span'), pkSort ? pkSort.el : null, editBtn),
       list, h('div', { class: 'pk-newrow' }, txt, add));
     var items = [];
     if (opts.multi) items.push({ label: 'Done', onclick: function () { opts.onDone(picked); } });
@@ -516,15 +560,10 @@ var QBCards = (function () {
 
   // Leave the editor by stepping back, so the editor does not stay behind in the history and
   // Back from the card returns to where you were before, not into the editor again.
-  var _cameFrom = null;
-  window.addEventListener('hashchange', function (e) {
-    if (/#\/edit\?/.test(location.hash)) _cameFrom = (e.oldURL || '').split('#')[1] || null;
-  });
   function backTo(params, id) {
     var from = params.get('from');
-    var fall = from === 'session' ? '#/cards/session' : from === 'browser' ? '#/cardbrowser' : '#/q?id=' + encodeURIComponent(id);
-    if (_cameFrom && window.history.length > 1) { _cameFrom = null; window.history.back(); }
-    else location.replace(fall);
+    var fall = from === 'session' ? '#/cards/session' : from === 'practice' ? '#/practice' : from === 'browser' ? '#/cardbrowser' : '#/q?id=' + encodeURIComponent(id);
+    QBUI.leave(fall);
   }
 
   QBUI.route('edit', function (params, main) {
@@ -574,6 +613,7 @@ var QBCards = (function () {
     types.forEach(function (t) { ftype.appendChild(h('option', { value: t, text: t || 'Not set' })); });
     ftype.value = fieldValue(q, 'type');
     dg.appendChild(h('label', { class: 'group-row fu-row' }, h('span', { class: 'fu-label', text: 'Type' }), ftype));
+    dg.appendChild(h('div', { class: 'group-row ed-hint', text: 'Problem solving: reviewed without the options, as a problem to work out.' }));
     var stat = segmented([['confirmed', 'Confirmed'], ['unchecked', 'Unchecked'], ['unknown', 'Unknown']], (fieldValue(q, 'status') || 'unknown').toLowerCase());
     dg.appendChild(h('div', { class: 'group-row ed-row' }, h('span', { class: 'ed-label', text: 'Status' }), stat.el));
     var fbasis = textRow('Basis', fieldValue(q, 'basis'), true);
@@ -624,8 +664,11 @@ var QBCards = (function () {
   var B = { query: '', filter: 'all', area: '', topic: '', shown: 60, selected: null };
   var CHIPS = [
     ['all', 'All'], ['rotation', 'In rotation'], ['due', 'Due'], ['new', 'New'], ['flagged', 'Flagged'], ['suspended', 'Suspended'],
-    ['buried', 'Buried'], ['edited', 'Edited'], ['starred', 'Starred'], ['missed', 'Missed last time']
+    ['buried', 'Buried'], ['edited', 'Edited'], ['starred', 'Starred'], ['missed', 'Missed last time'],
+    ['problem', 'Problem solving']
   ];
+  var CB_SORTS = [['auto', 'Default'], ['due', 'Due date'], ['az', 'Question A–Z'], ['area', 'Subject area'],
+                  ['edited', 'Recently edited'], ['lapses', 'Most forgotten']];
   function lc(s) { return (s || '').toLowerCase(); }
 
   function results() {
@@ -648,6 +691,7 @@ var QBCards = (function () {
         case 'edited': if (!St.edits.has(q.id)) continue; break;
         case 'starred': if (!RT.bookmarks.has(q.id)) continue; break;
         case 'missed': var a = RT.attempts.get(q.id); if (!a || a.lastCorrect !== false) continue; break;
+        case 'problem': if (!QBStore.isProblemType(q.type)) continue; break;
       }
       if (terms.length) {
         var hay = lc(q.q + ' ' + Object.keys(q.choices || {}).map(function (k) { return q.choices[k]; }).join(' ') + ' ' +
@@ -658,7 +702,18 @@ var QBCards = (function () {
       }
       out.push(q);
     }
-    if (B.filter === 'due' || B.filter === 'rotation') out.sort(function (a, b) { return RT.srs.get(a.id).due - RT.srs.get(b.id).due; });
+    var how = QBUI.sortValue('cardbrowser', 'auto');
+    if (how === 'auto') how = (B.filter === 'due' || B.filter === 'rotation') ? 'due' : 'bank';
+    function dueOf(q) { var st = RT.srs.get(q.id); return st && !QBSR.isNew(st) ? st.due : Infinity; }
+    function editedAt(q) { var r = St.edits.get(q.id); return r && r.at ? Date.parse(r.at) : 0; }
+    var cmp = {
+      due: function (a, b) { return dueOf(a) - dueOf(b); },
+      az: function (a, b) { return QBUI.cmpText(a.q, b.q); },
+      area: function (a, b) { return QBUI.cmpText(a.subjectArea, b.subjectArea) || QBUI.cmpText(a.topic, b.topic); },
+      edited: function (a, b) { return editedAt(b) - editedAt(a); },
+      lapses: function (a, b) { var x = RT.srs.get(a.id), y = RT.srs.get(b.id); return ((y && y.lapses) || 0) - ((x && x.lapses) || 0); }
+    }[how];
+    if (cmp) out = out.map(function (q, i) { return [q, i]; }).sort(function (x, y) { return cmp(x[0], y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
     return out;
   }
 
@@ -715,7 +770,8 @@ var QBCards = (function () {
 
     var overview = h('div', { class: 'cb-overview' });
     main.appendChild(overview);
-    main.appendChild(h('div', { class: 'cb-tools' }, countEl, selBtn));
+    var cbSort = QBUI.sortControl({ key: 'cardbrowser', options: CB_SORTS, onChange: function () { B.shown = 60; paint(); } });
+    main.appendChild(h('div', { class: 'cb-tools' }, countEl, cbSort.el, selBtn));
     main.appendChild(list);
     var more = h('button', { class: 'link-btn', text: 'Show more', onclick: function () { B.shown += 120; paint(true); } });
     main.appendChild(more);

@@ -145,7 +145,7 @@
           origQ: obj.origQ || '',
           topic: obj.topic || '',
           subtopic: obj.subtopic || '',
-          kind: hasChoices ? 'mcq' : 'open',
+          kind: (hasChoices && !/problem|solv|comput/i.test(obj.type || '')) ? 'mcq' : 'open',
           status: readStatus(obj),
           basis: obj.basis || ''
         });
