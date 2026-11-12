@@ -393,8 +393,8 @@
 
     var pOverrides = (typeof QBDB !== 'undefined')
       ? Promise.all([QBDB.get('kv', 'importedBank'), QBDB.get('kv', 'importedPrimers'),
-                     QBDB.get('kv', 'settings'), QBDB.getAll('edits')])
-      : Promise.resolve([null, null, null, new Map()]);
+                     QBDB.get('kv', 'settings'), QBDB.getAll('edits'), QBDB.get('kv', 'tagOverrides')])
+      : Promise.resolve([null, null, null, new Map(), null]);
 
     return Promise.all([pData, pOverrides]).then(function (r) {
       var data = r[0], ovBank = r[1][0], ovPrimers = r[1][1], settings = r[1][2];
@@ -411,6 +411,8 @@
       // Edits are laid over the bank BEFORE the trees are built, so a card edited into a
       // different subject area or topic appears under the new one straight away.
       S._taxonomy = data.taxonomy || { semesters: [] };
+      S.tagOverrides = r[1][4] || [];
+      S.tagOverrides.forEach(function (o) { applyTagOverride(S._taxonomy, o); });
       applyEdits();
       S._selTrees = null;
       buildTrees(S._taxonomy);
@@ -605,6 +607,92 @@
     });
     return out;
   }
+  // ---------- renaming and deleting tag names ----------
+  // A rename or delete changes every card that carries the name (as ordinary card edits, so
+  // they reach the workbook) and is also remembered here, so a name that comes from the
+  // outline stops being offered. level: 'area' | 'topic' | 'subtopic'.
+  function applyTagOverride(tax, o) {
+    var to = o.to || '';
+    (tax.semesters || []).forEach(function (sem) {
+      if (o.level === 'area') {
+        var courses = sem.courses || [];
+        var src = courses.filter(function (c) { return lc(c.name) === lc(o.from); })[0];
+        if (!src) return;
+        var dst = to && courses.filter(function (c) { return c !== src && lc(c.name) === lc(to); })[0];
+        if (!to) sem.courses = courses.filter(function (c) { return c !== src; });
+        else if (dst) { mergeTopics(dst, src.topics || []); sem.courses = courses.filter(function (c) { return c !== src; }); }
+        else src.name = to;
+        return;
+      }
+      (sem.courses || []).forEach(function (c) {
+        if (lc(c.name) !== lc(o.area)) return;
+        var topics = c.topics || [];
+        if (o.level === 'topic') {
+          var t = topics.filter(function (x) { return lc(x.name) === lc(o.from); })[0];
+          if (!t) return;
+          var d = to && topics.filter(function (x) { return x !== t && lc(x.name) === lc(to); })[0];
+          if (!to) c.topics = topics.filter(function (x) { return x !== t; });
+          else if (d) { mergeSubs(d, t.subtopics || []); c.topics = topics.filter(function (x) { return x !== t; }); }
+          else t.name = to;
+          return;
+        }
+        topics.forEach(function (t) {
+          if (lc(t.name) !== lc(o.topic)) return;
+          var subs = t.subtopics || [];
+          var st = subs.filter(function (x) { return lc(x.name) === lc(o.from); })[0];
+          if (!st) return;
+          var exists = to && subs.some(function (x) { return x !== st && lc(x.name) === lc(to); });
+          if (!to || exists) t.subtopics = subs.filter(function (x) { return x !== st; });
+          else st.name = to;
+        });
+      });
+    });
+  }
+  function mergeSubs(dst, subs) {
+    dst.subtopics = dst.subtopics || [];
+    subs.forEach(function (s) { if (!dst.subtopics.some(function (x) { return lc(x.name) === lc(s.name); })) dst.subtopics.push(s); });
+  }
+  function mergeTopics(dst, topics) {
+    dst.topics = dst.topics || [];
+    topics.forEach(function (t) {
+      var d = dst.topics.filter(function (x) { return lc(x.name) === lc(t.name); })[0];
+      if (d) mergeSubs(d, t.subtopics || []); else dst.topics.push(t);
+    });
+  }
+  /** The cards that carry a tag name. */
+  function tagCards(level, area, topic, name) {
+    return (S.questions || []).filter(function (q) {
+      if (level === 'area') return lc(q.subjectArea) === lc(name);
+      if (lc(q.subjectArea) !== lc(area)) return false;
+      if (level === 'topic') return lc(q.topic) === lc(name);
+      return lc(q.topic) === lc(topic) && subtopicsOf(q).some(function (n) { return lc(n) === lc(name); });
+    });
+  }
+  /** Rename a tag on every card that carries it; an empty new name deletes it. */
+  function renameTag(level, area, topic, from, to) {
+    to = String(to || '').replace(/;/g, ',').trim();
+    if (!from || from === to) return Promise.resolve(0);
+    var list = tagCards(level, area, topic, from).map(function (q) {
+      var f = {};
+      if (level === 'area') { f.subjectArea = to; if (!to) { f.topic = ''; f.subtopic = ''; } }
+      else if (level === 'topic') { f.topic = to; if (!to) f.subtopic = ''; }
+      else {
+        var seen = {}, out = [];
+        subtopicsOf(q).forEach(function (n) {
+          var v = lc(n) === lc(from) ? to : n;
+          if (v && !seen[lc(v)]) { seen[lc(v)] = 1; out.push(v); }
+        });
+        f.subtopic = out.join('; ');
+      }
+      return { id: q.id, fields: f };
+    });
+    var o = { level: level, area: area || '', topic: topic || '', from: from, to: to, at: new Date().toISOString() };
+    S.tagOverrides = (S.tagOverrides || []).concat([o]);
+    applyTagOverride(S._taxonomy || { semesters: [] }, o);
+    dbSet('kv', 'tagOverrides', S.tagOverrides);
+    return saveEdits(list).then(function () { rebuild(); return list.length; });
+  }
+
   /** Subject areas that cards carry but the outline has not got. */
   function extraAreas() {
     var known = {}, out = [];
@@ -677,6 +765,8 @@
     editsExport: editsExport,
     subjectAreas: subjectAreas,
     topicsFor: topicsFor,
+    tagCards: tagCards,
+    renameTag: renameTag,
     subtopicsOf: subtopicsOf,
     EDITABLE: EDITABLE,
     displayLetter: displayLetter,

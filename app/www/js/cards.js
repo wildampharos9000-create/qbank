@@ -331,10 +331,63 @@ var QBCards = (function () {
       else picked.push(name);
       paint();
     }
+    // Edit mode: tapping a name opens a small editor under it to rename it, or delete it
+    // from every card that carries it.
+    var editing = false, openEd = null;
+    function closeEd() { if (openEd) { openEd.remove(); openEd = null; } }
+    function openEditor(r) {
+      var was = openEd && openEd._row === r;
+      closeEd();
+      if (was) return;
+      var n = QBStore.tagCards(opts.edit.level, opts.edit.area, opts.edit.topic, r.name).length;
+      var inp = h('input', { type: 'text', class: 'pk-new', value: r.name });
+      var del = h('button', { class: 'pk-del', text: 'Delete' });
+      var save = h('button', { class: 'pk-add', text: 'Save' });
+      var ed = h('div', { class: 'pk-ed' },
+        h('div', { class: 'pk-ed-row' }, inp, save),
+        h('div', { class: 'pk-ed-foot' },
+          h('span', { class: 'pk-ed-n', text: n === 1 ? 'On 1 card' : 'On ' + n + ' cards' }), del));
+      ed._row = r;
+      function apply(to) {
+        save.disabled = del.disabled = true;
+        QBStore.renameTag(opts.edit.level, opts.edit.area, opts.edit.topic, r.name, to).then(function (k) {
+          var from = r.name;
+          picked = picked.map(function (x) { return x.toLowerCase() === from.toLowerCase() ? to : x; }).filter(Boolean);
+          var dup = to && rows.some(function (o) { return o !== r && o.name.toLowerCase() === to.toLowerCase(); });
+          if (!to || dup) { r.el.remove(); rows = rows.filter(function (o) { return o !== r; }); }
+          else { r.name = to; r.el.querySelector('.pk-name').textContent = to; }
+          delete known[from.toLowerCase()]; if (to) known[to.toLowerCase()] = 1;
+          picked = picked.filter(function (x, i) { return picked.findIndex(function (y) { return y.toLowerCase() === x.toLowerCase(); }) === i; });
+          closeEd(); paint();
+          if (window.QBSync) QBSync.changed();
+          toast((to ? 'Renamed' : 'Deleted') + (k ? ' on ' + k + ' card' + (k === 1 ? '' : 's') : ''));
+          if (opts.onEdited) opts.onEdited();
+        });
+      }
+      save.onclick = function (e) {
+        e.stopPropagation();
+        var to = inp.value.replace(/;/g, ',').trim();
+        if (!to) { del.click(); return; }
+        if (to === r.name) { closeEd(); return; }
+        apply(to);
+      };
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save.click(); } });
+      var armed = false;
+      del.onclick = function (e) {
+        e.stopPropagation();
+        if (!armed) { armed = true; del.textContent = n ? 'Remove from ' + n + ' card' + (n === 1 ? '' : 's') + '?' : 'Delete?'; del.classList.add('armed'); return; }
+        apply('');
+      };
+      r.el.parentNode.insertBefore(ed, r.el.nextSibling);
+      openEd = ed;
+      setTimeout(function () { inp.focus(); if (ed.scrollIntoView) ed.scrollIntoView({ block: 'nearest' }); }, 30);
+    }
     function addRow(name, parent) {
-      var el = h('button', { class: 'pk-row', onclick: function (e) { e.stopPropagation(); choose(name); } },
-        h('span', { class: 'pk-name', text: name }), h('span', { class: 'pk-check', text: '✓' }));
-      rows.push({ name: name, el: el });
+      var r = { name: name };
+      var el = h('button', { class: 'pk-row', onclick: function (e) { e.stopPropagation(); if (editing) openEditor(r); else choose(r.name); } },
+        h('span', { class: 'pk-name', text: name }), h('span', { class: 'pk-check', text: '✓' }), h('span', { class: 'pk-pen', text: 'Edit' }));
+      r.el = el;
+      rows.push(r);
       parent.appendChild(el);
     }
     var known = {};
@@ -356,7 +409,14 @@ var QBCards = (function () {
       if (!opts.multi || !has(n)) choose(n);
     } });
     txt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add.click(); } });
-    var content = h('div', { class: 'pk' }, opts.multi ? count : null, list, h('div', { class: 'pk-newrow' }, txt, add));
+    var editBtn = opts.edit ? h('button', { class: 'pk-editbtn', text: 'Edit names', onclick: function (e) {
+      e.stopPropagation();
+      editing = !editing; closeEd();
+      editBtn.textContent = editing ? 'Finish editing' : 'Edit names';
+      content.classList.toggle('editing', editing);
+    } }) : null;
+    var content = h('div', { class: 'pk' }, h('div', { class: 'pk-top' }, opts.multi ? count : h('span'), editBtn),
+      list, h('div', { class: 'pk-newrow' }, txt, add));
     var items = [];
     if (opts.multi) items.push({ label: 'Done', onclick: function () { opts.onDone(picked); } });
     else if (opts.allowNone !== false && picked.length) items.push({ label: 'Remove', danger: true, onclick: function () { opts.onDone([]); } });
@@ -365,17 +425,19 @@ var QBCards = (function () {
     var cur = list.querySelector('.pk-row.on');
     if (cur && cur.scrollIntoView) setTimeout(function () { cur.scrollIntoView({ block: 'center' }); }, 60);
   }
-  function pickArea(current, onDone) {
-    pickSheet({ title: 'Subject area', current: current ? [current] : [],
+  function pickArea(current, onDone, onEdited) {
+    pickSheet({ title: 'Subject area', current: current ? [current] : [], edit: { level: 'area' }, onEdited: onEdited,
       groups: semesterAreas().map(function (s) { return { label: s.label, items: s.areas }; }), onDone: function (v) { onDone(v[0] || ''); } });
   }
-  function pickTopic(area, current, onDone) {
-    pickSheet({ title: 'Topic' + (area ? ' in ' + area : ''), current: current ? [current] : [],
+  function pickTopic(area, current, onDone, onEdited) {
+    pickSheet({ title: 'Topic' + (area ? ' in ' + area : ''), current: current ? [current] : [], onEdited: onEdited,
+      edit: area ? { level: 'topic', area: area } : null,
       groups: [{ items: QBStore.topicsFor(area).map(function (t) { return t.name; }) }], onDone: function (v) { onDone(v[0] || ''); } });
   }
-  function pickSubtopics(area, topic, current, onDone) {
+  function pickSubtopics(area, topic, current, onDone, onEdited) {
     var t = QBStore.topicsFor(area).filter(function (x) { return x.name.toLowerCase() === (topic || '').toLowerCase(); })[0];
     pickSheet({ title: 'Subtopics' + (topic ? ' of ' + topic : ''), current: current, multi: true, max: MAX_SUBTOPICS,
+      edit: area && topic ? { level: 'subtopic', area: area, topic: topic } : null, onEdited: onEdited,
       groups: [{ items: t ? t.subtopics : [] }], onDone: onDone });
   }
   // The row of tags on a card. Each tag opens a list; a choice is saved at once.
@@ -397,6 +459,7 @@ var QBCards = (function () {
       return h('button', { class: 'tag' + (text ? '' : ' empty'), onclick: function (e) { e.stopPropagation(); onclick(); } },
         h('span', { class: 'tag-text', text: text || placeholder }), h('span', { class: 'tag-caret', text: '▾' }));
     }
+    function edited() { paint(); if (opts.onChange) opts.onChange(); }
     function paint() {
       row.innerHTML = '';
       var subs = QBStore.subtopicsOf(q);
@@ -406,15 +469,15 @@ var QBCards = (function () {
           var keep = !a || QBStore.topicsFor(a).some(function (t) { return t.name.toLowerCase() === (q.topic || '').toLowerCase(); });
           save(keep ? { subjectArea: a } : { subjectArea: a, topic: '', subtopic: '' });
           if (!keep && q.topic) toast('Topic cleared: it belongs to another subject area');
-        });
+        }, edited);
       }));
       row.appendChild(tag(q.topic, 'Topic', function () {
         pickTopic(q.subjectArea, q.topic, function (t) {
           save(t.toLowerCase() === (q.topic || '').toLowerCase() ? { topic: t } : { topic: t, subtopic: '' });
-        });
+        }, edited);
       }));
       row.appendChild(tag(subs.length > 1 ? subs[0] + ' +' + (subs.length - 1) : subs[0], 'Subtopic', function () {
-        pickSubtopics(q.subjectArea, q.topic, subs, function (list) { save({ subtopic: list.join('; ') }); });
+        pickSubtopics(q.subjectArea, q.topic, subs, function (list) { save({ subtopic: list.join('; ') }); }, edited);
       }));
     }
     paint();

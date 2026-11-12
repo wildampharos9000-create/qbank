@@ -1436,7 +1436,7 @@ var QBViews = (function () {
         h('span', { class: 'ak-n new', text: String(nNew) }),
         h('span', { class: 'ak-n learn', text: String(nLearn) }),
         h('span', { class: 'ak-n rev', text: String(nRev) }),
-        h('span', { class: 'ak-left', text: (total - s.idx) + ' left' + (inSet ? ' · ' + inSet.name : '') })),
+        h('span', { class: 'ak-left', text: (total - s.idx) + ' left' })),
       saveExit, undoBtn, bm, moreBtn));
     main.appendChild(h('div', { class: 'meter thin ak-meter' }, h('div', { style: 'width:' + Math.round(100 * s.idx / Math.max(1, total)) + '%' })));
 

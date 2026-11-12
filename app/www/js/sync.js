@@ -55,7 +55,7 @@ var QBSync = (function () {
       { path: 'sync/phone-edits.json', body: {
         format: 'qbank-phone-edits/1',
         note: 'Written by the QBank phone app. "edits" holds changed card fields and, under "original", what the bank said before.',
-        edits: edits, cards: cards, notes: notes, starred: starred } },
+        edits: edits, cards: cards, notes: notes, starred: starred, tagChanges: St.tagOverrides || [] } },
       { path: 'sync/phone-progress.json', body: { format: 'qbank-phone-progress/1', srs: progress } }
     ];
   }
