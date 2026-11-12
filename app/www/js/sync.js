@@ -30,6 +30,18 @@ var QBSync = (function () {
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0).toString(16);
   }
+  // JSON with object keys sorted, so the same data always gives the same text (and hash).
+  // Maps reloaded from the database come back in a different order; without this the
+  // files were re-uploaded with identical content, just shuffled.
+  function canon(v) {
+    if (Array.isArray(v)) return v.map(canon);
+    if (v && typeof v === 'object') {
+      var o = {};
+      Object.keys(v).sort().forEach(function (k) { o[k] = canon(v[k]); });
+      return o;
+    }
+    return v;
+  }
   function b64(str) {
     var bytes = new TextEncoder().encode(str), bin = '';
     for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
@@ -114,7 +126,7 @@ var QBSync = (function () {
         var sent = 0;
         var chain = Promise.resolve();
         payloads().forEach(function (p) {
-          var text = JSON.stringify(p.body, null, 1);
+          var text = JSON.stringify(canon(p.body), null, 1);
           var hsh = hash32(text);
           if (hashes[p.path] === hsh && !opts.force) return;
           chain = chain.then(function () {
