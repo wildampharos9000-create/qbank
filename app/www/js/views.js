@@ -940,10 +940,13 @@ var QBViews = (function () {
 
   function makeFilterPicker(pref, onChange, baseFn) {
     var trees = QBStore.selectionTrees();
-    var sel = {
-      taxonomy: QBStore.pruneSelection(trees.taxonomy, new Set(pref.taxSel || [])),
-      source: QBStore.pruneSelection(trees.source, new Set(pref.srcSel || []))
-    };
+    function loadSel(axis, keys) { return QBStore.expandSelection(trees[axis], QBStore.pruneSelection(trees[axis], new Set(keys || []))); }
+    var sel = { taxonomy: loadSel('taxonomy', pref.taxSel), source: loadSel('source', pref.srcSel) };
+    // parent of every key, so unticking a subtopic can untick the topic above it
+    var parentOf = {};
+    ['taxonomy', 'source'].forEach(function (ax) {
+      (function walk(list, par) { list.forEach(function (n) { parentOf[n.key] = par; walk(n.children, n.key); }); })(trees[ax], null);
+    });
     var wrap = h('div', { class: 'picker' });
 
     function axis(id, title, hint, nodes) {
@@ -958,8 +961,11 @@ var QBViews = (function () {
       });
 
       function liveCount(n) { return counts ? (counts[n.key] || 0) : n.count; }
+      // A ticked key stands for the whole branch under it. Unticking part of a branch
+      // therefore unticks the levels above it, leaving only the parts still picked.
       function setSubtree(n, on) {
         (function walk(x) { if (on) set.add(x.key); else set.delete(x.key); x.children.forEach(walk); })(n);
+        if (!on) for (var k = parentOf[n.key]; k; k = parentOf[k]) set.delete(k);
       }
       function stateOf(n) {
         if (!n.children.length) return set.has(n.key) ? 'on' : 'off';
@@ -1070,8 +1076,10 @@ var QBViews = (function () {
       pref: function () { return { taxSel: Array.from(sel.taxonomy), srcSel: Array.from(sel.source) }; },
       active: function () { return sel.taxonomy.size + sel.source.size > 0; },
       load: function (p) {
-        sel.taxonomy = QBStore.pruneSelection(trees.taxonomy, new Set((p && p.taxSel) || []));
-        sel.source = QBStore.pruneSelection(trees.source, new Set((p && p.srcSel) || []));
+        // refill the same Set objects: each axis holds on to its own Set
+        [['taxonomy', p && p.taxSel], ['source', p && p.srcSel]].forEach(function (x) {
+          var fresh = loadSel(x[0], x[1]); sel[x[0]].clear(); fresh.forEach(function (k) { sel[x[0]].add(k); });
+        });
         axTax.refresh(); axSrc.refresh();
       },
       clear: function () { sel.taxonomy.clear(); sel.source.clear(); axTax.refresh(); axSrc.refresh(); }
@@ -1388,6 +1396,24 @@ var QBViews = (function () {
     if (f.srcSel && f.srcSel.length && !QBStore.pruneSelection(trees.source, new Set(f.srcSel)).size) return true;
     return false;
   }
+  // Deal the unreviewed part of a set's queue again from its current filters.
+  function redealRest(st) {
+    var f = st.filters || {}, now = Date.now();
+    var done = (st.queue || []).slice(0, st.idx || 0), doneSet = new Set(done);
+    var newSeen = done.filter(function (id) { var x = RT.srs.get(id); return x && (x.reps || 0) <= 1; }).length;
+    var due = [], fresh = [];
+    setMembers(f, st.scopeQids).forEach(function (id) {
+      if (doneSet.has(id)) return;
+      var x = RT.srs.get(id);
+      if (QBSR.isHidden(x, now)) return;
+      if (QBSR.isNew(x)) fresh.push(id);
+      else if (QBSR.isDue(x, now)) due.push(id);
+    });
+    due.sort(function (a, b) { return RT.srs.get(a).due - RT.srs.get(b).due; });
+    var maxRev = f.maxRev != null ? f.maxRev : 100, maxNew = f.maxNew != null ? f.maxNew : 20;
+    st.queue = done.concat(due.slice(0, maxRev), fresh.slice(0, Math.max(0, maxNew - newSeen)));
+    st.idx = done.length;
+  }
   function inProgress(st) { return !!(st.queue && st.queue.length && st.idx < st.queue.length); }
   function openSet(st) {
     st.used = Date.now(); persistSets();
@@ -1555,11 +1581,14 @@ var QBViews = (function () {
       else {
         target.name = name; target.filters = f; target.scopeQids = scopeQids ? scopeQids.slice() : null;
         target.updated = Date.now();
-        // cards that no longer fit leave the dealt queue; the place in it is kept
-        var ids = setMembers(f, target.scopeQids), q2 = [], idx = target.idx || 0;
-        (target.queue || []).forEach(function (id, i) { if (ids.has(id)) q2.push(id); else if (i < idx) idx--; });
-        target.queue = q2; target.idx = Math.max(0, Math.min(idx, q2.length));
-        if (_session && _session.setId === target.id) { _session.filters = f; _session.scopeQids = target.scopeQids; }
+        // A session in progress follows the new filters at once: what was already reviewed
+        // stays behind, and the rest of the queue is dealt again from the new filters.
+        if (inProgress(target)) redealRest(target);
+        if (_session && _session.setId === target.id) {
+          _session.filters = f; _session.scopeQids = target.scopeQids;
+          _session.queue = target.queue.map(function (id) { return St.byId[id]; }).filter(Boolean);
+          _session.idx = target.idx;
+        }
         persistSets();
       }
       toast(st ? 'Set saved' : 'Set created');

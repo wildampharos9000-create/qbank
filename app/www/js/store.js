@@ -288,14 +288,26 @@
   }
   // Union of the qids owned by every checked key. A checked parent contributes its
   // own directly-attached questions; its children contribute theirs.
+  // A checked key means that node and EVERYTHING under it as it stands now: a topic that is
+  // ticked keeps every card filed under it, including cards in subtopics created or
+  // re-filed after the pick. A node whose key is not checked contributes only through
+  // whichever of its children are checked.
   function selectionQids(nodes, checked) {
     var out = new Set();
+    function all(n) { n.qids.forEach(function (id) { out.add(id); }); n.children.forEach(all); }
     (function walk(list) {
       list.forEach(function (n) {
-        if (checked.has(n.key)) n.qids.forEach(function (id) { out.add(id); });
-        walk(n.children);
+        if (checked.has(n.key)) all(n);
+        else walk(n.children);
       });
     })(nodes);
+    return out;
+  }
+  // Tick every node under a ticked one, so a subtopic created after the pick shows ticked.
+  function expandSelection(nodes, checked) {
+    var out = new Set(checked);
+    function all(n) { out.add(n.key); n.children.forEach(all); }
+    (function walk(list) { list.forEach(function (n) { if (checked.has(n.key)) all(n); else walk(n.children); }); })(nodes);
     return out;
   }
   // Live per-node counts: how many of a node's questions survive the OTHER filters
@@ -786,7 +798,7 @@
     resolveWikilink: resolveWikilink,
     resolveAttachment: resolveAttachment,
     selectionTrees: selectionTrees,
-    selectionQids: selectionQids,
+    selectionQids: selectionQids, expandSelection: expandSelection,
     countSelection: countSelection,
     pruneSelection: pruneSelection,
     searchQuestions: searchQuestions,
