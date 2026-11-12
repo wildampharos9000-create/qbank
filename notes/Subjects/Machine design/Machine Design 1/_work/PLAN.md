@@ -17,3 +17,10 @@ Request (John, 2026-11-11): synthesize the 7 Mallare lesson decks into reading p
 - NOT done: independent arithmetic check by a second pass; figures taken from the slides themselves (only generated figures are embedded).
 
 NEXT: reviewers (`Reading Packs\<Lesson> - Reviewer.md`, type reviewer, drill: id), one per lesson, then drills (`<id>.drill.json`, fresh-number format).
+
+## 2026-11-12
+- Reviewers (7) and drills (7) written to `Reading Packs\`: `<Lesson> - Reviewer.md` and `md1-*.drill.json`.
+- Each drill: formulas from memory, problems with fresh numbers (41 in total), terms, theory check.
+- Every fresh-number problem reproduces the lecture answer at the lecture's numbers and was run 300 times with the app's own drill code.
+- Generator: cloud work folder `md1/gen/build.py` + `numeric.py` (not on the PC).
+- NEXT: independent second check of pack arithmetic; reading-program fix for single-question screenshots.
