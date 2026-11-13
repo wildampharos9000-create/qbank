@@ -17,30 +17,30 @@ then run SYNC.bat on the PC.
 - Control Engineering: 6 cards
 - DC and AC Machinery: 74 cards
 - Differential Equations: 262 cards
-- Dynamics of Rigid Bodies: 658 cards
+- Dynamics of Rigid Bodies: 659 cards
 - Engineering Data Analysis: 433 cards
 - Engineering Drawing: 11 cards
 - Engineering Economics: 882 cards
 - Engineering Management: 235 cards
 - Fluid Machineries: 522 cards
-- Fluid Mechanics: 680 cards
+- Fluid Mechanics: 690 cards
 - General Mathematics: 2707 cards
 - Heat Transfer: 347 cards
-- Industrial Plant Engineering: 417 cards
+- Industrial Plant Engineering: 422 cards
 - ME Laws, Ethics, Codes and Standards: 173 cards
-- Machine Design 1: 1048 cards
-- Machine Design 2: 1485 cards
+- Machine Design 1: 1050 cards
+- Machine Design 2: 1486 cards
 - Machine Elements: 204 cards
 - Machine Shop Theory: 742 cards
 - Manufacturing and Industrial Processes: 283 cards
 - Materials Science and Engineering for ME: 734 cards
-- Mechanics of Deformable Bodies: 477 cards
-- Physics for Engineers 1: 122 cards
+- Mechanics of Deformable Bodies: 478 cards
+- Physics for Engineers 1: 125 cards
 - Physics for Engineers 2: 33 cards
 - Power Plant Design with Renewable Energy: 1654 cards
-- Refrigeration Systems: 1223 cards
+- Refrigeration Systems: 1226 cards
 - Statics of Rigid Bodies: 264 cards
-- Thermodynamics 1: 1408 cards
-- Thermodynamics 2: 292 cards
+- Thermodynamics 1: 1427 cards
+- Thermodynamics 2: 294 cards
 - Vibration Engineering: 34 cards
 - Workshop Theory and Practice: 137 cards
