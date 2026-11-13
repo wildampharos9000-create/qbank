@@ -268,6 +268,10 @@ var QBDrill = (function () {
 
   function tex(src, display) {
     var span = h('span', { class: 'tex' });
+    // KaTeX has no middle dot in text mode: \text{lbf·ft} -> \text{lbf}\cdot\text{ft}
+    src = String(src || '').replace(/\\text\{([^{}]*)\}/g, function (m, body) {
+      return body.indexOf('·') < 0 ? m : body.split('·').map(function (p) { return '\\text{' + p + '}'; }).join('\\cdot ');
+    });
     if (typeof katex !== 'undefined') {
       try { katex.render(src, span, { throwOnError: false, displayMode: !!display }); return span; } catch (e) { /* fall through */ }
     }
@@ -275,6 +279,8 @@ var QBDrill = (function () {
     return span;
   }
   function md(src) { return QBUI.renderMarkdown(src || ''); }
+  // bank cards are plain text (their symbols must not be read as markdown or TeX)
+  function rich(src, plain) { return plain ? h('div', { class: 'plain', text: src || '' }) : md(src); }
 
   // ---------- drill home ----------
   function renderHome(params, main) {
@@ -365,7 +371,8 @@ var QBDrill = (function () {
     }
     window.scrollTo(0, 0);
 
-    main.appendChild(h('div', { class: 'drill-top' },
+    if (r.custom) r.custom.top(main, ref);
+    else main.appendChild(h('div', { class: 'drill-top' },
       h('div', { class: 'drill-count', text: d.sections[ref.sec].title + ' · ' + (r.idx + 1) + ' of ' + r.items.length }),
       h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
 
@@ -377,7 +384,8 @@ var QBDrill = (function () {
     numericItem(main, card, it);
   }
 
-  function record(it, ok, tries) {
+  function record(it, ok, tries, info) {
+    if (_run.custom) { _run.custom.record(_run.items[_run.idx], it, !!ok, tries || 0, info || {}); return; }
     var p = progOf(_run.drill.id);
     p[it.id] = { ok: !!ok, tries: tries || 0, at: Date.now() };
     if (ok) _run.firstTry++; else _run.missed.push(it.id);
@@ -387,8 +395,8 @@ var QBDrill = (function () {
 
   function recallItem(main, card, it) {
     card.classList.add('recall');
-    card.appendChild(h('div', { class: 'drill-ask' }, md(it.ask)));
-    var ans = h('div', { class: 'drill-reveal', hidden: 'hidden' }, md(it.reveal));
+    card.appendChild(h('div', { class: 'drill-ask' }, rich(it.ask, it.plain)));
+    var ans = h('div', { class: 'drill-reveal', hidden: 'hidden' }, rich(it.reveal, it.plain));
     card.appendChild(ans);
     var bar = h('div', { class: 'drill-actions' });
     var show = h('button', { class: 'btn block', text: 'Show answer', onclick: function () {
@@ -402,7 +410,7 @@ var QBDrill = (function () {
   }
 
   function numericItem(main, card, it) {
-    card.appendChild(h('div', { class: 'drill-stem' }, md(it.stem)));
+    card.appendChild(h('div', { class: 'drill-stem' }, rich(it.stem, it.plain)));
     if (it.given) {
       // one state per line: the given strings separate states with "; " and ". "
       var givenMd = it.given.replace(/;\s+/g, '\n\n').replace(/\.\s+(?=[A-Z0-9$])/g, '.\n\n');
@@ -414,7 +422,8 @@ var QBDrill = (function () {
     var area = h('div', { class: 'drill-part' });
     card.appendChild(area);
 
-    var pi = 0, wrongTotal = 0, revealed = false;
+    var pi = 0, wrongTotal = 0, revealed = false, peeked = false;
+    var partWord = (_run.custom && _run.custom.partWord) || 'Step';
     var fields = [], focus = null, ans = null;
     var feedback = h('div', { class: 'drill-feedback' });
     var actions = h('div', { class: 'drill-actions' });
@@ -483,8 +492,8 @@ var QBDrill = (function () {
       var part = it.parts[pi];
       area.innerHTML = ''; feedback.innerHTML = ''; feedback.className = 'drill-feedback';
       fields = [];
-      if (it.parts.length > 1) area.appendChild(h('div', { class: 'part-n', text: 'Step ' + (pi + 1) + ' of ' + it.parts.length }));
-      area.appendChild(h('div', { class: 'drill-ask' }, md(part.ask)));
+      if (it.parts.length > 1) area.appendChild(h('div', { class: 'part-n', text: partWord + ' ' + (pi + 1) + ' of ' + it.parts.length }));
+      if (part.ask) area.appendChild(h('div', { class: 'drill-ask' }, md(part.ask)));
       var fl = h('div', { class: 'f-list' });
       part.answers.forEach(function (a) { var f = makeField(a); fields.push(f); fl.appendChild(f.row); });
       area.appendChild(fl);
@@ -513,10 +522,10 @@ var QBDrill = (function () {
         actions.appendChild(row);
       } else {
         var last = pi >= it.parts.length - 1;
-        actions.appendChild(h('button', { class: 'btn block', text: last ? (_run.idx + 1 >= _run.items.length ? 'Finish' : 'Next question') : 'Next step',
+        actions.appendChild(h('button', { class: 'btn block', text: last ? (_run.custom ? 'Next' : (_run.idx + 1 >= _run.items.length ? 'Finish' : 'Next question')) : 'Next ' + partWord.toLowerCase(),
           onclick: function () {
             if (!last) { lockDone(); pi++; showPart(); return; }
-            record(it, !revealed && wrongTotal < 2, wrongTotal);
+            record(it, !revealed && wrongTotal < 2, wrongTotal, { peeked: peeked, revealed: revealed });
             next(main);
           } }));
       }
@@ -525,11 +534,12 @@ var QBDrill = (function () {
       var part = it.parts[pi];
       if (!part.hint) { toast('No formula hint for this one.'); return; }
       var old = area.querySelector('.drill-hint'); if (old) { old.remove(); return; }
+      peeked = true;
       area.insertBefore(h('div', { class: 'drill-hint' }, md(part.hint)), area.querySelector('.f-list'));
     }
     function workBlock(part, open) {
       if (!part.work) return null;
-      var det = h('details', { class: 'drill-work' }, h('summary', { text: 'Working' }), md(part.work));
+      var det = h('details', { class: 'drill-work' }, h('summary', { text: 'Working' }), rich(part.work, it.plain));
       if (open) det.open = true;
       return det;
     }
@@ -746,6 +756,7 @@ var QBDrill = (function () {
   }
 
   function summary(main) {
+    if (_run.custom) return _run.custom.summary(main);
     var r = _run, d = r.drill;
     QBUI.setTitle(d.title);
     var n = r.items.length;
@@ -772,6 +783,498 @@ var QBDrill = (function () {
   QBUI.route('drill', renderHome);
   QBUI.route('drill/run', renderRun);
 
-  return { load: load, list: list, evaluate: evaluate, grade: grade, stats: drillRowStats, _fmt: fmtNum,
+  // =====================================================================================
+  // The driller: problems by topic and level, kept in sets (like review sets).
+  //
+  // Data: data/drillbank.json { topics: [ topic ] }, built from QBank App\drillbank\*.json.
+  //   topic: { id, subject, title, lesson?, order?,
+  //            bank: [ { area, topic?, match?, not? } ]   bank cards used at the Difficult level
+  //            formulas: [ { id, name, tex | md, note? } ]  the topic's formula list
+  //            items: [ item ] }
+  //   item: a numeric item as above, plus tier: 'easy' | 'average' | 'difficult' | 'exam' and
+  //         f: [formula ids]. A one-answer item may give ask / ans / work / hint instead of parts.
+  //         Without a hint, the Formula button shows the formulas named in f.
+  // A new lesson under a topic = more formulas and items in that topic's file. Sets name
+  // topics and a level, never single items, so they pick the additions up by themselves.
+  // Saved: kv 'drillSets' = [ { id, name, topics: [ids], tier, count, created, used, last } ]
+  //        kv 'drillStats' = { itemId: { seen, right, ok, at } }
+  // =====================================================================================
+  var TIERS = [
+    ['easy', 'Easy', 'One formula. Substitute, often after rearranging it or fixing the units.'],
+    ['average', 'Average', 'Two or three formulas chained before the answer comes out.'],
+    ['difficult', 'Difficult', 'Board-exam problems. Two to three minutes each.'],
+    ['exam', 'Exam', 'Long problems in several parts, the kind set in a university exam.']
+  ];
+  function tierName(id) { var t = TIERS.filter(function (x) { return x[0] === id; })[0]; return t ? t[1] : id; }
+  var _bank = null, _sets = [], _dstats = {}, _btopics = null, _bver = -1, _adhoc = null;
+
+  function normItem(t, raw) {
+    var it = {}, k;
+    for (k in raw) it[k] = raw[k];
+    it.topic = t.id;
+    if (!it.type) it.type = 'numeric';
+    if (it.type === 'numeric' && !it.parts) it.parts = [{ ask: raw.ask || '', hint: raw.hint, work: raw.work, answers: [raw.ans] }];
+    var ftex = (raw.f || []).map(function (id) { return t._f[id]; }).filter(Boolean)
+      .map(function (f) { return '**' + f.name + '**\n\n' + (f.tex ? '$$' + f.tex + '$$' : (f.md || '')) + (f.note ? '\n\n' + f.note : ''); }).join('\n\n');
+    if (ftex) (it.parts || []).forEach(function (p) { if (!p.hint) p.hint = ftex; });
+    return it;
+  }
+  function loadBank() {
+    if (_bank) return Promise.resolve(_bank);
+    return Promise.all([
+      load(),
+      fetch('data/drillbank.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function () { return { topics: [] }; }),
+      QBDB.get('kv', 'drillSets'), QBDB.get('kv', 'drillStats')
+    ]).then(function (r) {
+      var b = {};
+      (r[1].topics || []).forEach(function (t) {
+        t._f = {};
+        (t.formulas || []).forEach(function (f) { t._f[f.id] = f; });
+        t.items = (t.items || []).map(function (it) { return normItem(t, it); });
+        b[t.id] = t;
+      });
+      _bank = b; _sets = r[2] || []; _dstats = r[3] || {};
+      return _bank;
+    });
+  }
+  function saveSets() { return QBDB.set('kv', 'drillSets', _sets); }
+  function saveStats() { return QBDB.set('kv', 'drillStats', _dstats); }
+  function setById(id) { return id === 'adhoc' ? _adhoc : _sets.filter(function (s) { return s.id === id; })[0]; }
+
+  // ---------- topics ----------
+  function bankUsable(q) { return QBStore.isProblemType(q.type) && q.status === 'confirmed' && q.q && q.answerText; }
+  // every Subject Area > Topic of the bank that has problem-solving cards (Difficult level only)
+  function bankOnlyTopics() {
+    var v = QBStore.version();
+    if (_btopics && _bver === v) return _btopics;
+    var m = {};
+    QBStore.state.questions.forEach(function (q) {
+      if (!bankUsable(q) || !q.subjectArea || !q.topic) return;
+      var id = 'bank:' + q.subjectArea + '>' + q.topic;
+      (m[id] = m[id] || { id: id, subject: q.subjectArea, title: q.topic, bankOnly: true, qids: [] }).qids.push(q.id);
+    });
+    _btopics = m; _bver = v;
+    return m;
+  }
+  function fileTopics() {
+    return Object.keys(_bank || {}).map(function (k) { return _bank[k]; }).sort(function (a, b) {
+      return QBUI.cmpText(a.subject, b.subject) || ((a.order || 0) - (b.order || 0)) || QBUI.cmpText(a.title, b.title);
+    });
+  }
+  function allTopics() {
+    var bo = bankOnlyTopics();
+    return fileTopics().concat(Object.keys(bo).map(function (k) { return bo[k]; }));
+  }
+  function topicById(id) { return (_bank && _bank[id]) || bankOnlyTopics()[id] || null; }
+  function bankCardsFor(t) {
+    var byId = QBStore.state.byId;
+    if (t.bankOnly) return t.qids.map(function (id) { return byId[id]; }).filter(function (q) { return q && bankUsable(q); });
+    var v = QBStore.version();
+    if (t._bq && t._bqv === v) return t._bq;
+    var out = [], seen = {};
+    (t.bank || []).forEach(function (s) {
+      var re = s.match ? new RegExp(s.match, 'i') : null, no = s.not ? new RegExp(s.not, 'i') : null;
+      QBStore.state.questions.forEach(function (q) {
+        if (seen[q.id] || q.subjectArea !== s.area || (s.topic && q.topic !== s.topic) || !bankUsable(q)) return;
+        var hay = q.q + ' ' + (q.subtopic || '');
+        if ((re && !re.test(hay)) || (no && no.test(hay))) return;
+        seen[q.id] = 1; out.push(q);
+      });
+    });
+    t._bq = out; t._bqv = v;
+    return out;
+  }
+  // A bank card as a drill item: one typed number when the answer is one number, else show-and-judge.
+  var NUM_ANS = /^\s*([-−]?)\s*\$?\s*([\d,]*\.?\d+)(?:\s*[x×]\s*10\s*\^?\s*([-−]?\d+))?\s*([^\d;,]{0,24})$/;
+  function cardItem(q) {
+    var notes = [q.correction, q.myNotes].filter(Boolean).join('\n\n');
+    if (!notes && q.basis) notes = String(q.basis).replace(/^[^:\]]*\]\s*:?\s*/, '').replace(/\s*Solutions?:.*$/i, '');
+    var work = 'Answer: ' + q.answerText + (notes ? '\n\n' + notes : '');
+    var m = NUM_ANS.exec(q.answerText || '');
+    if (m) {
+      var v = parseFloat(m[2].replace(/,/g, ''));
+      if (m[3]) v *= Math.pow(10, parseInt(m[3].replace('−', '-'), 10));
+      if (m[1]) v = -v;
+      if (isFinite(v)) return {
+        id: 'q:' + q.id, type: 'numeric', plain: true, card: q.id, stem: q.q,
+        parts: [{ ask: '', work: work, answers: [{ label: '\\text{Answer}', value: v, unit: (m[4] || '').trim(), tol: 0.015 }] }]
+      };
+    }
+    return { id: 'q:' + q.id, type: 'recall', plain: true, card: q.id, ask: q.q, reveal: work };
+  }
+  function statKey(x) { return x.card ? x.item.id : x.topic.id + '|' + x.item.id; }
+  function pool(topicIds, tier) {
+    var out = [];
+    (topicIds || []).forEach(function (id) {
+      var t = topicById(id);
+      if (!t) return;
+      (t.items || []).forEach(function (it) { if (it.tier === tier) out.push({ topic: t, item: it }); });
+      if (tier === 'difficult') bankCardsFor(t).forEach(function (q) { out.push({ topic: t, item: cardItem(q), card: true }); });
+    });
+    return out;
+  }
+  function tierCount(t, tier) {
+    var n = (t.items || []).filter(function (it) { return it.tier === tier; }).length;
+    if (tier === 'difficult') n += bankCardsFor(t).length;
+    return n;
+  }
+
+  // ---------- a run ----------
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  // Missed ones first, then ones never seen, then the rest; written problems ahead of bank cards.
+  function buildQueue(set) {
+    var p = pool(set.topics, set.tier), n = set.count || 10;
+    p.forEach(function (x) {
+      var s = _dstats[statKey(x)];
+      x._w = (s ? (s.ok ? 2 + Math.min(s.right || 0, 5) * 0.2 : 0) : 1) + (x.card ? 0.4 : 0) + Math.random() * 0.9;
+    });
+    p.sort(function (a, b) { return a._w - b._w; });
+    var q = p.slice(0, n);
+    // a small pool of fresh-number problems is gone round again with new numbers
+    var fresh = p.filter(function (x) { return x.item.vars; });
+    while (q.length < n && fresh.length && (set.tier === 'easy' || set.tier === 'average')) {
+      shuffle(fresh).slice(0, n - q.length).forEach(function (x) { q.push(x); });
+    }
+    return shuffle(q).map(function (x) { return { sec: 0, item: x.item, topic: x.topic, card: !!x.card, rep: 0 }; });
+  }
+  function fmtTime(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function newRun(set) {
+    var q = buildQueue(set);
+    if (!q.length) return false;
+    _run = { key: 'set|' + set.id, setId: set.id, items: q, idx: 0, firstTry: 0, missed: [], planned: q.length,
+      results: [], weak: {}, started: Date.now(), custom: makeCustom(set) };
+    return true;
+  }
+  function startSet(set) {
+    if (!newRun(set)) { toast('No problems at this level for these topics yet.'); return; }
+    if (set.id !== 'adhoc') { set.used = Date.now(); saveSets(); }
+    var hash = '#/driller/run?set=' + encodeURIComponent(set.id);
+    if (location.hash === hash) QBUI.navigate(); else QBUI.go(hash);
+  }
+  function makeCustom(set) {
+    var memor = set.tier === 'easy' || set.tier === 'average';
+    var itemStart = 0, shownIdx = -1;
+    return {
+      partWord: set.tier === 'exam' ? 'Part' : 'Step',
+      top: function (main, ref) {
+        var r = _run;
+        if (shownIdx !== r.idx) { shownIdx = r.idx; itemStart = Date.now(); }
+        var clock = h('span', { class: 'drill-clock' });
+        main.appendChild(h('div', { class: 'drill-top' },
+          h('div', { class: 'drill-count' },
+            h('span', { class: 'grow', text: ref.topic.title + ' · ' + (r.idx + 1) + ' of ' + r.items.length + (ref.rep ? ' · again' : '') }),
+            clock),
+          h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
+        if (!memor) {
+          var tick = function () {
+            if (!document.body.contains(clock)) { clearInterval(iv); return; }
+            clock.textContent = fmtTime((Date.now() - itemStart) / 1000);
+          };
+          var iv = setInterval(tick, 1000); tick();
+        }
+      },
+      record: function (ref, it, ok, tries, info) {
+        var r = _run, clean = ok && !(memor && info.peeked);
+        var sk = statKey(ref);
+        var s = _dstats[sk] || (_dstats[sk] = { seen: 0, right: 0 });
+        s.seen++; if (clean) s.right++; s.ok = clean; s.at = Date.now();
+        saveStats();
+        if (!ref.rep) { r.results.push({ ref: ref, ok: clean, secs: (Date.now() - itemStart) / 1000 }); if (clean) r.firstTry++; }
+        if (!clean) (ref.item.f || []).forEach(function (id) { var f = ref.topic._f && ref.topic._f[id]; if (f) r.weak[ref.topic.id + '|' + id] = f; });
+        // Easy and Average are for memorising: a problem that needed the formula or the answer comes back
+        if (memor && !clean && ref.rep < 2) {
+          r.items.splice(Math.min(r.items.length, r.idx + 3), 0, { sec: 0, item: ref.item, topic: ref.topic, card: ref.card, rep: ref.rep + 1 });
+        }
+      },
+      summary: function (main) {
+        var r = _run, secs = (Date.now() - r.started) / 1000;
+        QBUI.setTitle(set.name);
+        var right = r.firstTry, n = r.planned;
+        if (set.id !== 'adhoc') { set.last = { right: right, total: n, at: Date.now(), secs: Math.round(secs) }; saveSets(); }
+        main.appendChild(h('div', { class: 'hero center' },
+          h('div', { class: 'big-score', text: right + ' / ' + n }),
+          h('div', { class: 'hero-sub', text: memor ? 'right the first time, from memory' : 'right without showing the answer' }),
+          h('div', { class: 'hero-sub', text: tierName(set.tier) + ' · ' + fmtTime(secs) + ' in all' +
+            (!memor && r.results.length ? ' · ' + fmtTime(secs / r.results.length) + ' a problem' : '') })));
+        var weak = Object.keys(r.weak).map(function (k) { return r.weak[k]; });
+        if (weak.length) {
+          main.appendChild(h('div', { class: 'section-label', text: memor ? 'Formulas to go over' : 'Formulas behind the ones you missed' }));
+          var g = h('div', { class: 'group' });
+          weak.forEach(function (f) { g.appendChild(formulaRow(f)); });
+          main.appendChild(g);
+        }
+        main.appendChild(h('button', { class: 'btn block', text: 'Another round', onclick: function () { _run = null; startSet(set); } }));
+        main.appendChild(h('button', { class: 'btn secondary block', text: 'Done', onclick: function () { _run = null; QBUI.leave('#/driller'); } }));
+        _run = { key: 'done', setId: null, items: [], idx: 0 };
+      }
+    };
+  }
+  function formulaRow(f) {
+    return h('div', { class: 'group-row formula-row' },
+      h('div', { class: 'grow' }, h('span', { class: 'sub', text: f.name }), h('div', { class: 'formula-tex' }, f.tex ? tex(f.tex, true) : md(f.md)),
+        f.note ? h('div', { class: 'sub' }, md(f.note)) : null));
+  }
+
+  // ---------- Drill tab ----------
+  function setSummary(s) {
+    var names = (s.topics || []).map(function (id) { var t = topicById(id); return t ? t.title : null; }).filter(Boolean);
+    var txt = names.length > 2 ? names.slice(0, 2).join(', ') + ' and ' + (names.length - 2) + ' more' : names.join(', ');
+    var auto = s.name.indexOf(names[0] || '\u0000') === 0;      // named after its topics: do not list them twice
+    return tierName(s.tier) + ' · ' + (auto ? names.length + (names.length === 1 ? ' topic' : ' topics') : (txt || 'no topics')) + ' · ' + (s.count || 10) + ' a round';
+  }
+  function setMenu(s, redraw) {
+    QBCards.sheet({ title: s.name, items: [
+      { label: 'Edit', onclick: function () { QBUI.go('#/driller/set?id=' + encodeURIComponent(s.id)); } },
+      { label: 'Delete', danger: true, onclick: function () {
+        if (!confirm('Delete the set "' + s.name + '"? Your record on its problems stays.')) return;
+        _sets = _sets.filter(function (x) { return x !== s; }); saveSets().then(redraw);
+      } }
+    ] });
+  }
+  function renderTab(params, main) {
+    QBUI.setTitle('Drill');
+    loadBank().then(function () {
+      main.innerHTML = '';
+      var head = h('div', { class: 'section-label set-head' }, h('span', { text: 'Sets' }));
+      var sorter = QBUI.sortControl({ key: 'drillSets', options: [['used', 'Last used'], ['name', 'Name'], ['tier', 'Level'], ['created', 'Newest']],
+        onChange: function () { paint(); } });
+      if (_sets.length > 1) head.appendChild(sorter.el);
+      main.appendChild(head);
+      var list = h('div', { class: 'group setlist2' });
+      main.appendChild(list);
+      main.appendChild(h('button', { class: 'btn block new-set', text: 'New set', onclick: function () { QBUI.go('#/driller/set?new=1'); } }));
+      function paint() {
+        list.innerHTML = '';
+        if (!_sets.length) { list.appendChild(h('div', { class: 'group-row' }, h('div', { class: 'grow' },
+          h('span', { class: 'title', text: 'No sets yet' }),
+          h('span', { class: 'sub', text: 'A set is a choice of topics and a level. The problems are drawn fresh every round.' })))); return; }
+        var how = sorter.value(), order = TIERS.map(function (t) { return t[0]; });
+        _sets.slice().sort(function (a, b) {
+          if (how === 'name') return QBUI.cmpText(a.name, b.name);
+          if (how === 'tier') return (order.indexOf(a.tier) - order.indexOf(b.tier)) || QBUI.cmpText(a.name, b.name);
+          if (how === 'created') return (b.created || 0) - (a.created || 0);
+          return (b.used || b.created || 0) - (a.used || a.created || 0);
+        }).forEach(function (s) {
+          list.appendChild(h('div', { class: 'group-row set-row2' },
+            h('button', { class: 'grow set-open', onclick: function () { startSet(s); } },
+              h('span', { class: 'title', text: s.name }),
+              h('span', { class: 'sub', text: setSummary(s) })),
+            s.last ? h('span', { class: 'value', text: s.last.right + '/' + s.last.total }) : null,
+            h('button', { class: 'iconbtn more-btn', 'aria-label': 'Set options', html: QBUI.icon('more'),
+              onclick: function (e) { e.stopPropagation(); setMenu(s, function () { renderTab(params, main); }); } })));
+        });
+      }
+      paint();
+
+      var ft = fileTopics();
+      if (ft.length) {
+        var th = h('div', { class: 'section-label set-head' }, h('span', { text: 'Topics' }));
+        var tsort = QBUI.sortControl({ key: 'drillTopics', options: [['subject', 'Subject'], ['name', 'Name'], ['size', 'Most problems']],
+          onChange: function () { paintTopics(); } });
+        th.appendChild(tsort.el);
+        main.appendChild(th);
+        var tbox = h('div');
+        main.appendChild(tbox);
+        var paintTopics = function () {
+          tbox.innerHTML = '';
+          var howT = tsort.value(), rows = ft.slice();
+          if (howT === 'name') rows.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
+          if (howT === 'size') rows.sort(function (a, b) { return b.items.length - a.items.length; });
+          var g = null, lastSub = null;
+          rows.forEach(function (t) {
+            if (howT !== 'subject') { if (!g) { g = h('div', { class: 'group' }); tbox.appendChild(g); } }
+            else if (t.subject !== lastSub) { lastSub = t.subject; tbox.appendChild(h('div', { class: 'group-cap', text: t.subject })); g = h('div', { class: 'group' }); tbox.appendChild(g); }
+            g.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/driller/topic?id=' + encodeURIComponent(t.id)); } },
+              h('div', { class: 'grow' }, h('span', { class: 'title', text: t.title }),
+                h('span', { class: 'sub', text: (howT !== 'subject' ? t.subject + ' · ' : '') + (t.formulas || []).length + ' formulas · ' + t.items.length + ' problems' })),
+              h('span', { class: 'chev' })));
+          });
+        };
+        paintTopics();
+      }
+      var old = list_().slice().sort(function (a, b) { return QBUI.cmpText(a.subject, b.subject) || QBUI.cmpText(a.lesson, b.lesson); });
+      if (old.length) {
+        main.appendChild(h('div', { class: 'section-label', text: 'Lesson drills' }));
+        var g2 = h('div', { class: 'group' });
+        old.forEach(function (d) {
+          var st = stats(d);
+          g2.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/drill?id=' + encodeURIComponent(d.id)); } },
+            h('div', { class: 'grow' }, h('span', { class: 'title', text: d.title }),
+              h('span', { class: 'sub', text: d.subject + ' · ' + st.total + ' questions' + (st.done ? ' · ' + st.right + ' right' : '') })),
+            h('span', { class: 'chev' })));
+        });
+        main.appendChild(g2);
+        main.appendChild(h('p', { class: 'footnote', text: 'Lesson drills go with the reviewers: formulas from memory, terms and theory checks.' }));
+      }
+    });
+  }
+  function list_() { return list(); }
+
+  // one topic: start a round at any level, and its formula list
+  function renderTopic(params, main) {
+    loadBank().then(function () {
+      var t = topicById(params.get('id'));
+      if (!t) { main.appendChild(h('div', { class: 'empty', text: 'This topic is not in the app.' })); return; }
+      QBUI.setTitle(t.title);
+      main.appendChild(h('div', { class: 'hero' },
+        h('div', { class: 'hero-kicker', text: [t.subject, t.lesson].filter(Boolean).join(' · ') }),
+        h('div', { class: 'hero-title', text: t.title })));
+      main.appendChild(h('div', { class: 'section-label', text: 'Start a round of 10' }));
+      var g = h('div', { class: 'group' });
+      TIERS.forEach(function (tr) {
+        var n = tierCount(t, tr[0]);
+        g.appendChild(h('button', { class: 'group-row nav' + (n ? '' : ' dim'), onclick: function () {
+          if (!n) { toast('Nothing at this level yet.'); return; }
+          _adhoc = { id: 'adhoc', name: t.title, topics: [t.id], tier: tr[0], count: 10 };
+          startSet(_adhoc);
+        } },
+          h('div', { class: 'grow' }, h('span', { class: 'title', text: tr[1] }), h('span', { class: 'sub', text: tr[2] })),
+          h('span', { class: 'value', text: String(n) }), h('span', { class: 'chev' })));
+      });
+      main.appendChild(g);
+      if ((t.formulas || []).length) {
+        main.appendChild(h('div', { class: 'section-label', text: 'Formulas (' + t.formulas.length + ')' }));
+        var g2 = h('div', { class: 'group' });
+        t.formulas.forEach(function (f) { g2.appendChild(formulaRow(f)); });
+        main.appendChild(g2);
+      }
+    });
+  }
+
+  // create or edit a set
+  function renderSetEditor(params, main) {
+    loadBank().then(function () {
+      var st = params.get('id') ? setById(params.get('id')) : null;
+      if (params.get('id') && !st) { main.appendChild(h('div', { class: 'empty', text: 'This set is no longer there.' })); return; }
+      QBUI.setTitle(st ? 'Edit set' : 'New set');
+      var picked = {}, tier = st ? st.tier : 'easy', count = st ? (st.count || 10) : 10;
+      (st ? st.topics : []).forEach(function (id) { picked[id] = 1; });
+      var nameIn = h('input', { type: 'text', class: 'setname-in', value: st ? st.name : '', placeholder: 'Named after its topics' });
+      main.appendChild(h('div', { class: 'group' }, h('label', { class: 'group-row input-row' }, h('span', { class: 'title', text: 'Name' }), nameIn)));
+
+      main.appendChild(h('div', { class: 'section-label', text: 'Level' }));
+      var gl = h('div', { class: 'group' });
+      main.appendChild(gl);
+      main.appendChild(h('div', { class: 'section-label', text: 'Problems a round' }));
+      var seg = h('div', { class: 'segmented' });
+      [5, 10, 15, 20].forEach(function (n) {
+        seg.appendChild(h('button', { class: n === count ? 'on' : '', text: String(n), onclick: function () {
+          count = n; Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.textContent === String(n)); });
+        } }));
+      });
+      main.appendChild(h('div', { class: 'group' }, h('div', { class: 'group-row' }, seg)));
+
+      var th = h('div', { class: 'section-label set-head' }, h('span', { text: 'Topics' }));
+      var tsort = QBUI.sortControl({ key: 'drillPick', options: [['subject', 'Subject'], ['name', 'Name'], ['size', 'Most problems']], onChange: function () { paintTopics(); } });
+      th.appendChild(tsort.el);
+      main.appendChild(th);
+      var tbox = h('div');
+      main.appendChild(tbox);
+      var status = h('p', { class: 'footnote' });
+      main.appendChild(status);
+      var save = h('button', { class: 'btn block', text: 'Save', onclick: function () { commit(false); } });
+      var saveGo = h('button', { class: 'btn secondary block', text: 'Save and start', onclick: function () { commit(true); } });
+      main.appendChild(save); main.appendChild(saveGo);
+
+      function paintLevels() {
+        gl.innerHTML = '';
+        TIERS.forEach(function (tr) {
+          gl.appendChild(h('button', { class: 'group-row', onclick: function () { tier = tr[0]; paintLevels(); paintTopics(); } },
+            h('div', { class: 'grow' }, h('span', { class: 'title', text: tr[1] }), h('span', { class: 'sub', text: tr[2] })),
+            tier === tr[0] ? h('span', { class: 'tick', text: '✓' }) : null));
+        });
+      }
+      function topicRow(t) {
+        var n = tierCount(t, tier);
+        var row = h('button', { class: 'group-row pick-topic' + (n ? '' : ' dim') + (picked[t.id] ? ' picked' : ''), onclick: function () {
+          if (picked[t.id]) delete picked[t.id]; else picked[t.id] = 1;
+          paintTopics();
+        } },
+          h('div', { class: 'grow' }, h('span', { class: 'title', text: t.title }),
+            h('span', { class: 'sub', text: n ? n + (n === 1 ? ' problem' : ' problems') + ' at this level' : 'Nothing at this level yet' })),
+          picked[t.id] ? h('span', { class: 'tick', text: '✓' }) : null);
+        return row;
+      }
+      var _openSub = {};
+      function paintTopics() {
+        var y = window.scrollY;
+        tbox.innerHTML = '';
+        var how = tsort.value();
+        var ft = fileTopics(), bo = bankOnlyTopics();
+        var bt = Object.keys(bo).map(function (k) { return bo[k]; });
+        function sortRows(rows) {
+          if (how === 'name') rows.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
+          else if (how === 'size') rows.sort(function (a, b) { return tierCount(b, tier) - tierCount(a, tier); });
+          return rows;
+        }
+        function bySubject(rows, cap) {
+          var subs = {};
+          rows.forEach(function (t) { (subs[t.subject] = subs[t.subject] || []).push(t); });
+          Object.keys(subs).sort(QBUI.cmpText).forEach(function (s) {
+            var key = cap + s, n = subs[s].filter(function (t) { return picked[t.id]; }).length;
+            var det = h('details', { class: 'pick-subject' }, h('summary', {},
+              h('span', { class: 'grow', text: s }), n ? h('span', { class: 'count', text: n + ' picked' }) : null));
+            if (_openSub[key] || (cap === 'f' && _openSub[key] !== false)) det.open = true;
+            det.addEventListener('toggle', function () { _openSub[key] = det.open; });
+            var g = h('div', { class: 'group' });
+            subs[s].forEach(function (t) { g.appendChild(topicRow(t)); });
+            det.appendChild(g);
+            tbox.appendChild(det);
+          });
+        }
+        if (how === 'subject') {
+          bySubject(ft, 'f');
+          if (bt.length) {
+            tbox.appendChild(h('div', { class: 'group-cap', text: 'Straight from the question bank (Difficult level only)' }));
+            bySubject(bt, 'b');
+          }
+        } else {
+          var g = h('div', { class: 'group' });
+          sortRows(ft.concat(tier === 'difficult' ? bt : [])).forEach(function (t) { g.appendChild(topicRow(t)); });
+          tbox.appendChild(g);
+        }
+        var ids = Object.keys(picked), total = pool(ids, tier).length;
+        status.textContent = ids.length ? ids.length + (ids.length === 1 ? ' topic' : ' topics') + ' picked · ' + total + ' problems at the ' + tierName(tier) + ' level' +
+          (total && (tier === 'easy' || tier === 'average') ? ' (numbers change every time)' : '') : 'Pick at least one topic.';
+        save.disabled = saveGo.disabled = !ids.length || !total;
+        window.scrollTo(0, y);
+      }
+      function commit(start) {
+        var ids = Object.keys(picked).filter(function (id) { return topicById(id); });
+        if (!ids.length) return;
+        var auto = ids.map(function (id) { return topicById(id).title; });
+        var name = nameIn.value.trim() || ((auto.length > 2 ? auto.slice(0, 2).join(', ') + ' +' + (auto.length - 2) : auto.join(', ')) + ' · ' + tierName(tier));
+        var s = st;
+        if (!s) { s = { id: 'ds' + Date.now().toString(36), created: Date.now() }; _sets.push(s); }
+        s.name = name; s.topics = ids; s.tier = tier; s.count = count;
+        saveSets().then(function () {
+          if (start && newRun(s)) { s.used = Date.now(); saveSets(); QBUI.swap('#/driller/run?set=' + encodeURIComponent(s.id)); }
+          else QBUI.leave('#/driller');
+        });
+      }
+      paintLevels(); paintTopics();
+    });
+  }
+  function renderSetRun(params, main) {
+    loadBank().then(function () {
+      var set = setById(params.get('set'));
+      if (!set) { main.appendChild(h('div', { class: 'empty', text: 'This set is no longer there.' }));
+        main.appendChild(h('button', { class: 'btn block', text: 'Back to Drill', onclick: function () { QBUI.leave('#/driller'); } })); return; }
+      if (!_run || _run.setId !== set.id) {
+        if (!newRun(set)) { main.appendChild(h('div', { class: 'empty', text: 'No problems at this level for these topics yet.' })); return; }
+      }
+      QBUI.setTitle(set.name);
+      showItem(main);
+    });
+  }
+  QBUI.route('driller', renderTab);
+  QBUI.route('driller/set', renderSetEditor);
+  QBUI.route('driller/topic', renderTopic);
+  QBUI.route('driller/run', renderSetRun);
+
+  return { load: load, list: list, loadBank: loadBank, pool: pool, topics: allTopics, tiers: TIERS, cardItem: cardItem, evaluate: evaluate, grade: grade, stats: drillRowStats, _fmt: fmtNum,
     calc: calc, instantiate: instantiate };
 })();

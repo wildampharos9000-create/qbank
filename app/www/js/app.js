@@ -12,6 +12,8 @@
   document.getElementById('backBtn').addEventListener('click', function () { QBUI.leave('#/home'); });
   document.getElementById('backBtn').innerHTML = QBUI.icon('back');
   var mb = document.getElementById('menuBtn'); if (mb) mb.innerHTML = QBUI.icon('menu');
+  var sbtn = document.getElementById('searchBtn');
+  if (sbtn) { sbtn.innerHTML = QBUI.icon('search'); sbtn.addEventListener('click', function () { QBUI.go('#/search'); }); }
 
   // Primer drawer: open via topbar menu button, close via scrim tap.
   var menuBtn = document.getElementById('menuBtn');

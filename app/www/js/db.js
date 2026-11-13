@@ -58,7 +58,7 @@ var QBDB = (function () {
         obj[s] = {}; mem[s].forEach(function (v, k) { obj[s][k] = v; });
       });
       // kv holds big imports; only persist small keys
-      obj.kv = {}; mem.kv.forEach(function (v, k) { if (k === 'settings' || k === 'cardFilters' || k === 'quizFilters' || k === 'savedSets' || k === 'tagOverrides' || k === 'searchHistory' || k === 'listSorts') obj.kv[k] = v; });
+      obj.kv = {}; mem.kv.forEach(function (v, k) { if (k === 'settings' || k === 'cardFilters' || k === 'quizFilters' || k === 'savedSets' || k === 'drillSets' || k === 'tagOverrides' || k === 'searchHistory' || k === 'listSorts') obj.kv[k] = v; });
       localStorage.setItem('qbank-fallback', JSON.stringify(obj));
     } catch (e) {}
   }
