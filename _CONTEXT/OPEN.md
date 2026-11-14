@@ -5,6 +5,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Waiting on John
 - LOOKSFAM: each file needs a decision (bank real questions, skip gibberish).
 - `To extract\PIPE Reviewer\IPE\PtPx`: not opened yet; problem set or lesson?
+- Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair batch done 2026-11-15 (see logs/extraction.md). Still open, all UNCHECKED with the letter kept; need a source or John's call:
   - PIPE Bank 1-2399 #539 (first law, closed system): this deck keys kinetic energy, ATM E557 keys another option.
   - MD Elements & MCQ #57 (sprocket ratio): 8 times here, 10 times in MD TERMS 1-500 #324.
@@ -19,7 +20,9 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
 - Overnight chain (set up 2026-11-15 03:30): scheduled tasks overnight-batch-c (05:40), overnight-batch-d (10:00), overnight-batch-f (15:00) run batches C, D, F unattended; details in `_CONTEXT\overnight-chain-prompt.md`. Remove this item when F is done.
-- Batch B (Library screen) done 2026-11-15. Waiting for John's feedback from the phone (year groups, bar icons, Pin, Edit names). Next: batch C (Drill screen), then D, then F.
+- Batch B (Library screen) done 2026-11-15. Waiting for John's feedback from the phone (year groups, bar icons, Pin, Edit names).
+- Batch C (Drill screen) done 2026-11-15 (overnight run). Published 20261115-060023 by the 06:00 sync. Next: D, then F. Not yet seen in a browser or on the phone.
+- Batch C, choices made without John (say if any should change): Units and Dimensions topics are listed under Physics for Engineers 1 and Power Plant Engineering topics under Power Plant Design with Renewable Energy (taken from their bank entries); trig keys work in degrees; a round can have 1 to 500 problems; at most four scratch pads; topics with nothing at the chosen level are hidden, not greyed.
 - Batch A was not pushed to GitHub from the chat (attaching the repo was refused). Check after the next background sync that the phone shows the new bottom bar (Today, Library, Review, Drill, Cards) and that `sync\last-sync.log` shows "Reviewer notes: N (M from ...PIPE TUTOR)".
 - Batch E done 2026-11-15 (E1 writing skills, E2 bank skills). For John: on the Claude account, remove the July question-extraction, answer-verification and topic-tagging and upload the three new zips from `QBank App\skills` (steps in its README-INSTALL.md).
 - E2 skills tested on copies only; not yet used on a real batch. The first real extraction (for example REFRESHER SET 6: 51 new questions, 6 look like same-numbers duplicates) is the first full run; note there anything the scripts get wrong.
@@ -54,7 +57,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## App
 - Old test failures: test-ui (axis header live total, drill answers well-formed, editor "Filed under", sync upload crash at the end); test-logic (one card counted twice in the outline).
 - Tests not yet run since the classifier changed 15,512 card types on the PC (2026-11-12 18:56; now about 7,400 problem-solving cards).
-- Drill tab (2026-11-13, version 20261113-195632): waiting for John's feedback from the phone. test-ui.js has no checks for the Drill tab yet and was not run on the full bank after this change.
+- Drill tab: waiting for John's feedback from the phone (batch C changed it again on 2026-11-15). test-ui.js now checks the Drill tab, set editor and solving screen.
+- Drill: a few generated problems still give fewer than 10 different number sets (they draw from fixed lists of standard sizes); widen those lists by hand if they feel repetitive.
 - Drill topics still to write (formula list + Easy/Average/Exam problems): the other 13 power plant lessons (9.1 to 9.10, 9.13 to 9.15), then other subjects. Until then those topics offer the Difficult level only (bank problems).
 - Drill: the 178 new problems (Units and Dimensions 116, Machine Design 1 62) have had no independent second check of their arithmetic.
 - Drill: the `drillbank` folder is on the PC only (GitHub gets the built `app/www/data/drillbank.json`).

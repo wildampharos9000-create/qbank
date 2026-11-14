@@ -53,7 +53,7 @@ var QBDrill = (function () {
   }
 
   // ---------- math ----------
-  // Expressions as typed on the keypad: + − × ÷ ^ ( ) √ ln log π E (×10^n), implicit ×.
+  // Expressions as typed on the keypad: + − × ÷ ^ ( ) √ ln log sin cos tan (degrees) π E (×10^n), implicit ×.
   function evaluate(src) {
     var s = String(src || '').replace(/\s+/g, '');
     if (!s) return NaN;
@@ -63,7 +63,7 @@ var QBDrill = (function () {
       if ((m = /^(\d+\.?\d*|\.\d+)(E[−\-+]?\d+)?/.exec(rest))) {
         toks.push({ t: 'n', v: parseFloat(m[0].replace('−', '-')) }); i += m[0].length; continue;
       }
-      if ((m = /^(ln|log|√)/.exec(rest))) { toks.push({ t: 'f', v: m[0] }); i += m[0].length; continue; }
+      if ((m = /^(ln|log|√|sin|cos|tan)/.exec(rest))) { toks.push({ t: 'f', v: m[0] }); i += m[0].length; continue; }
       var c = s[i];
       if (c === 'π') { toks.push({ t: 'n', v: Math.PI }); i++; continue; }
       if ('+−-×*÷/^()'.indexOf(c) >= 0) {
@@ -112,6 +112,9 @@ var QBDrill = (function () {
         else arg = power();
         if (t.v === '√') return Math.sqrt(arg);
         if (t.v === 'ln') return Math.log(arg);
+        if (t.v === 'sin') return Math.sin(arg * Math.PI / 180);     // degrees, as on a board-exam calculator
+        if (t.v === 'cos') return Math.cos(arg * Math.PI / 180);
+        if (t.v === 'tan') return Math.tan(arg * Math.PI / 180);
         return Math.log(arg) / Math.LN10;
       }
       if (t.v === '(') { var v = expr(); if (peek() && peek().v === ')') p++; return v; }   // missing ")" at the end is forgiven
@@ -122,6 +125,50 @@ var QBDrill = (function () {
       if (p < toks.length) return NaN;
       return isFinite(v) ? v : NaN;
     } catch (e) { return NaN; }
+  }
+  // How each typed character is drawn in an answer box: a power is raised (the ^ itself is hidden
+  // once something follows it), √( … ) sits under a bar without its brackets, and E shows as ×10
+  // with a raised exponent. Every character stays its own span, so the caret can still be put
+  // between any two of them. Returns [{ text, cls }] in the order typed.
+  var FN_OPEN = /^(ln\(|log\(|√\(|sin\(|cos\(|tan\()/;
+  function mathMarks(ex) {
+    ex = String(ex || '');
+    var n = ex.length, out = [], i, j;
+    for (i = 0; i < n; i++) out.push({ text: ex.charAt(i), cls: [], lvl: 0, rad: 0 });
+    function close(from) {           // the ")" matching the "(" at from, or n when not typed yet
+      var d = 0;
+      for (var k = from; k < n; k++) { if (ex[k] === '(') d++; else if (ex[k] === ')') { d--; if (d === 0) return k; } }
+      return n;
+    }
+    function atomEnd(k) {            // end (exclusive) of the exponent that starts at k
+      if (ex[k] === '−' || ex[k] === '-') k++;
+      if (k >= n) return k;
+      if (ex[k] === '(') return Math.min(n, close(k) + 1);
+      var m = FN_OPEN.exec(ex.slice(k));
+      if (m) return Math.min(n, close(k + m[0].length - 1) + 1);
+      if (ex[k] === 'π') return k + 1;
+      var e = k; while (e < n && /[0-9.]/.test(ex[e])) e++;
+      return e;
+    }
+    for (i = 0; i < n; i++) {
+      var c = ex[i];
+      if (c === '^' || c === 'E') {
+        var end = atomEnd(i + 1);
+        if (c === 'E') { out[i].text = '×10'; out[i].cls.push('e10'); }
+        else out[i].cls.push(end > i + 1 ? 'ghost' : 'pw');
+        for (j = i + 1; j < end; j++) out[j].lvl++;
+      } else if (c === '√' && ex[i + 1] === '(') {
+        var cl = close(i + 1);
+        out[i + 1].cls.push('ghost');
+        if (cl < n) out[cl].cls.push('ghost');
+        for (j = i + 2; j < cl; j++) out[j].rad++;
+      }
+    }
+    return out.map(function (o) {
+      if (o.lvl) o.cls.push(o.lvl > 1 ? 'sup2' : 'sup');
+      if (o.rad) o.cls.push('rad');
+      return { text: o.text, cls: o.cls.join(' ') };
+    });
   }
   function fmtNum(v, dp) {
     if (!isFinite(v)) return '';
@@ -221,26 +268,50 @@ var QBDrill = (function () {
       return typeof out === 'number' && isFinite(out) ? out : NaN;
     } catch (e) { return NaN; }
   }
+  // More variety without leaving the author's range: a range with fewer than 12 values gets a
+  // finer step that divides the old one (so every old value can still come up), never with more
+  // decimals than the range itself was written with (whole-number ranges stay whole: teeth,
+  // bolts, rpm). { exact: true } on a range keeps it as written.
+  function decimals(x) { var s = String(x), i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; }
+  function fineStep(spec) {
+    if (spec._fine != null) return spec._fine;
+    var step = spec.step || 1, span = spec.max - spec.min, out = step;
+    if (!spec.exact && span > 0 && Math.floor(span / step + 1e-9) + 1 < 12) {
+      var dec = Math.max(decimals(spec.min), decimals(spec.max), decimals(step));
+      [2, 4, 5, 10].some(function (div) {
+        var s = +(step / div).toPrecision(12);
+        if (decimals(s) > dec) return false;
+        out = s;
+        return Math.floor(span / s + 1e-9) + 1 >= 12;
+      });
+    }
+    try { Object.defineProperty(spec, '_fine', { value: out, enumerable: false }); } catch (e) { /* frozen */ }
+    return out;
+  }
   function draw(spec, rnd) {
     if (typeof spec === 'number') return spec;
     if (spec && spec.pick && spec.pick.length) return spec.pick[Math.floor(rnd() * spec.pick.length)];
-    var step = spec.step || 1, n = Math.floor((spec.max - spec.min) / step + 1e-9);
+    var step = fineStep(spec), n = Math.floor((spec.max - spec.min) / step + 1e-9);
     return +(spec.min + step * Math.floor(rnd() * (n + 1))).toPrecision(12);
   }
+  var _lastDraw = {};      // item id -> the numbers drawn last time, so the next showing differs
   // A copy of the item with numbers drawn, formulas worked out and {{name}} filled in.
   // Items without "vars" are returned unchanged. Returns null when the item's formulas do not work.
   function instantiate(it, rnd) {
     if (!it || !it.vars) return it;
     rnd = rnd || Math.random;
-    var env = null, tries = 0, k, ok;
+    var env = null, tries = 0, k, ok, sig = '', key = (it.topic || '') + '|' + it.id;
     for (; tries < 200; tries++) {
       env = {}; ok = true;
       for (k in it.vars) env[k] = draw(it.vars[k], rnd);
+      sig = JSON.stringify(env);
+      if (tries < 30 && sig === _lastDraw[key]) { ok = false; continue; }     // same numbers as last time: draw again
       for (k in (it.calc || {})) { env[k] = calc(it.calc[k], env); if (isNaN(env[k])) ok = false; }
       (it.ensure || []).forEach(function (c) { if (!(calc(c, env) > 0)) ok = false; });
       if (ok) break;
     }
     if (!ok) return null;
+    _lastDraw[key] = sig;
     function fill(txt) {
       if (typeof txt !== 'string') return txt;
       return txt.replace(/\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*(\d+))?\s*\}\}/g, function (all, name, dp) {
@@ -279,6 +350,63 @@ var QBDrill = (function () {
     return span;
   }
   function md(src) { return QBUI.renderMarkdown(src || ''); }
+
+  // ---------- "Read more on this topic" ----------
+  // Where to read up on a problem: the reviewer for its topic, else the reading pack, else the
+  // matching section of the subject page. o = { reviewer (wikilink), subject, title, topic }.
+  var STOPW = { and: 1, of: 1, the: 1, a: 1, an: 1, in: 1, to: 1, for: 1, with: 1, on: 1, plant: 1, plants: 1, reviewer: 1 };
+  function words(s) {
+    return String(s || '').toLowerCase().replace(/&/g, ' ').split(/[^a-z0-9]+/)
+      .filter(function (w) { return w.length > 1 && !STOPW[w]; }).map(function (w) { return w.replace(/s$/, ''); });
+  }
+  function overlap(q, t) {
+    var a = words(q), b = words(t);
+    if (!a.length || !b.length) return 0;
+    return a.filter(function (w) { return b.indexOf(w) >= 0; }).length / a.length;
+  }
+  function readMoreFor(o) {
+    var St = QBStore.state;
+    if (!St || !St.primers) return null;
+    if (o.reviewer) { var r = QBStore.resolveWikilink(o.reviewer); if (r) return QBUI.noteHref(r); }
+    var qs = [o.title, o.topic].filter(Boolean);
+    if (!qs.length) return null;
+    function score(n) {
+      var tops = String(n.topic || '').toLowerCase().split(/\s*;\s*/), best = 0;
+      qs.forEach(function (q) {
+        if (tops.indexOf(String(q).toLowerCase()) >= 0) best = Math.max(best, 0.9);
+        best = Math.max(best, overlap(q, String(n.title || '').replace(/\s+-\s+[^-]*$/, '')));
+      });
+      return o.subject && n.subject !== o.subject ? best * 0.8 : best;
+    }
+    var kinds = ['reviewer', 'pack'];
+    for (var k = 0; k < kinds.length; k++) {
+      var top = null, ts = 0;
+      St.primers.forEach(function (n) { if (n.kind !== kinds[k]) return; var s = score(n); if (s > ts) { ts = s; top = n; } });
+      if (top && ts >= 0.6) return QBUI.noteHref(top);
+    }
+    var art = o.subject && (St.primerByPath['_articles/' + o.subject + '.md'] ||
+      St.primerByPath['_articles/' + o.subject.replace(/[\/:*?"<>|]/g, '-') + '.md']);
+    if (!art) return null;
+    var re = /^#{2,3}\s+(.+?)\s*$/gm, m, hd = null, hs = 0, body = String(art.body || '').replace(/```[\s\S]*?```/g, '');
+    while ((m = re.exec(body))) {
+      var s2 = Math.max.apply(null, qs.map(function (q) { return overlap(q, m[1]); }));
+      if (s2 > hs) { hs = s2; hd = m[1]; }
+    }
+    return QBUI.noteHref(art, hs >= 0.6 ? hd.replace(/\$([^$]+)\$/g, '$1') : null);
+  }
+  function readMoreBtn(href) {
+    if (!href) return null;
+    return h('button', { class: 'readmore-btn', 'aria-label': 'Read more on this topic',
+      html: QBUI.icon('library') + '<span>Read more</span>', onclick: function () { QBUI.go(href); } });
+  }
+  // what a problem in a set run is about: its bank card's filing, or its drill topic
+  function aboutRef(ref) {
+    var q = ref.card && QBStore.state.byId[ref.item.card];
+    if (q) return { subject: q.subjectArea, topic: q.topic, title: q.subtopic || q.topic };
+    var t = ref.topic || {};
+    if (t.parent) t = bankOnlyTopics()[t.parent] || t;
+    return { reviewer: t.reviewer, subject: homeSubject(t), title: t.title, topic: (t.bank || [])[0] && t.bank[0].topic };
+  }
   // bank cards are plain text (their symbols must not be read as markdown or TeX)
   function rich(src, plain) { return plain ? h('div', { class: 'plain', text: src || '' }) : md(src); }
 
@@ -367,14 +495,17 @@ var QBDrill = (function () {
     if (r.idx >= r.items.length) return summary(main);
     var ref = r.items[r.idx], it = ref.item, d = r.drill;
     if (it.vars) {
-      it = instantiate(it);
+      // drawn once per showing: coming back from "Read more" finds the same numbers
+      it = ref._inst || (ref._inst = instantiate(it));
       if (!it) { toast('This drill item has a formula that does not work; skipped.'); r.idx++; return showItem(main); }
     }
     window.scrollTo(0, 0);
 
     if (r.custom) r.custom.top(main, ref);
     else main.appendChild(h('div', { class: 'drill-top' },
-      h('div', { class: 'drill-count', text: d.sections[ref.sec].title + ' · ' + (r.idx + 1) + ' of ' + r.items.length }),
+      h('div', { class: 'drill-count' },
+        h('span', { class: 'grow', text: d.sections[ref.sec].title + ' · ' + (r.idx + 1) + ' of ' + r.items.length }),
+        readMoreBtn(readMoreFor({ reviewer: d.reviewer, subject: d.subject, title: d.title }))),
       h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
 
     var card = h('div', { class: 'drill-card' });
@@ -420,12 +551,16 @@ var QBDrill = (function () {
     }
     var done = h('div', { class: 'drill-done' });
     card.appendChild(done);
+    // scratch pads stay for every step of the problem, above the answer boxes
+    var scratchBox = h('div', { class: 'f-list scratch-list' });
+    card.appendChild(scratchBox);
     var area = h('div', { class: 'drill-part' });
     card.appendChild(area);
 
     var pi = 0, wrongTotal = 0, revealed = false, peeked = false;
     var partWord = (_run.custom && _run.custom.partWord) || 'Step';
-    var fields = [], focus = null, ans = null;
+    var fields = [], pads = [], focus = null, ans = null;
+    function every() { return pads.concat(fields); }
     var feedback = h('div', { class: 'drill-feedback' });
     var actions = h('div', { class: 'drill-actions' });
     main.appendChild(feedback);
@@ -436,7 +571,7 @@ var QBDrill = (function () {
     main.appendChild(spacer);
 
     function setFocus(f, quiet) {
-      fields.forEach(function (x) { x.box.classList.toggle('focus', x === f); });
+      every().forEach(function (x) { x.box.classList.toggle('focus', x === f); });
       focus = f;
       pad.classList.toggle('open', !!f);
       sizeSpacer();
@@ -455,9 +590,10 @@ var QBDrill = (function () {
       var ex = f.expr || '';
       if (f.pos == null || f.pos > ex.length) f.pos = ex.length;
       f.disp.innerHTML = '';
+      var marks = mathMarks(ex);
       for (var c = 0; c <= ex.length; c++) {
         if (c === f.pos) f.disp.appendChild(f.caret);
-        if (c < ex.length) f.disp.appendChild(h('span', { class: 'ch', 'data-i': String(c), text: ex.charAt(c) }));
+        if (c < ex.length) f.disp.appendChild(h('span', { class: 'ch' + (marks[c].cls ? ' ' + marks[c].cls : ''), 'data-i': String(c), text: marks[c].text }));
       }
       f.box.classList.toggle('empty', !f.expr);
       var v = evaluate(f.expr);
@@ -469,11 +605,15 @@ var QBDrill = (function () {
       var prev = h('span', { class: 'f-prev' });
       var caret = h('span', { class: 'caret' });
       var box = h('div', { class: 'f-box empty', role: 'textbox', tabindex: '0' }, disp);
+      var lbl = scratch ? h('span', { text: 'Scratch' }) : null;
+      var unit = h('div', { class: 'f-unit', text: scratch ? '' : (a.unit || '') });
       var row = h('div', { class: 'f-row' + (scratch ? ' scratch' : '') },
-        h('div', { class: 'f-label' }, scratch ? h('span', { text: 'Scratch' }) : tex(a.label)),
+        h('div', { class: 'f-label' }, scratch ? lbl : tex(a.label)),
         h('div', { class: 'f-main' }, box, prev),
-        h('div', { class: 'f-unit', text: scratch ? '' : (a.unit || '') }));
-      var f = { a: a, box: box, disp: disp, prev: prev, row: row, expr: '', pos: 0, caret: caret, scratch: !!scratch, state: null };
+        unit);
+      var f = { a: a, box: box, disp: disp, prev: prev, row: row, lbl: lbl, expr: '', pos: 0, caret: caret, scratch: !!scratch, state: null };
+      if (scratch) unit.appendChild(h('button', { class: 'pad-x', 'aria-label': 'Remove this scratch pad', text: '×',
+        onclick: function (e) { e.stopPropagation(); removePad(f); } }));
       box.addEventListener('click', function (e) {
         if (f.locked) return;
         var t = e.target;
@@ -505,12 +645,23 @@ var QBDrill = (function () {
       fields.forEach(paintField);
       actionsFor('answer');
     }
+    // up to four scratch pads; each works out its own value, and Ans takes the last one worked out
+    var MAX_PADS = 4;
     function addScratch() {
-      var fl = area.querySelector('.f-list');
-      if (!fl || fields.some(function (f) { return f.scratch; })) return;
+      if (pads.length >= MAX_PADS) { toast('Four scratch pads at most. Clear one with AC, or remove one with ×.'); return; }
       var f = makeField({}, true);
-      fields.unshift(f); fl.insertBefore(f.row, fl.firstChild);
+      pads.push(f); scratchBox.appendChild(f.row);
+      relabelPads();
       setFocus(f); paintField(f);
+    }
+    function removePad(f) {
+      var i = pads.indexOf(f);
+      if (i < 0) return;
+      pads.splice(i, 1); f.row.remove(); relabelPads();
+      if (focus === f) setFocus(fields.filter(function (x) { return !x.locked; })[0] || null, true);
+    }
+    function relabelPads() {
+      pads.forEach(function (f, i) { f.lbl.textContent = pads.length > 1 ? 'Pad ' + (i + 1) : 'Scratch'; });
     }
     function actionsFor(state) {
       actions.innerHTML = '';
@@ -614,7 +765,7 @@ var QBDrill = (function () {
       var ex = f.expr || '', p0 = f.pos == null ? ex.length : f.pos;
       var ins = function (txt) { f.expr = ex.slice(0, p0) + txt + ex.slice(p0); f.pos = p0 + txt.length; };
       if (k === 'del') {
-        var m = /(ln\(|log\(|√\()$/.exec(ex.slice(0, p0));
+        var m = /(ln\(|log\(|√\(|sin\(|cos\(|tan\()$/.exec(ex.slice(0, p0));
         var n = m ? m[0].length : (p0 > 0 ? 1 : 0);
         f.expr = ex.slice(0, p0 - n) + ex.slice(p0); f.pos = p0 - n;
       } else if (k === 'clear') { f.expr = ''; f.pos = 0; }
@@ -622,8 +773,8 @@ var QBDrill = (function () {
       else if (k === 'right') { f.pos = Math.min(ex.length, p0 + 1); }
       else if (k === 'ans') { if (ans != null) ins(fmtNum(ans).replace(/,/g, '')); }
       else if (k === 'next') {
-        var i = fields.indexOf(f);
-        var nx = fields.slice(i + 1).concat(fields.slice(0, i)).filter(function (x) { return !x.locked; })[0];
+        var all = every(), i = all.indexOf(f);
+        var nx = all.slice(i + 1).concat(all.slice(0, i)).filter(function (x) { return !x.locked; })[0];
         if (nx) setFocus(nx);
         return;
       } else ins(k);
@@ -643,12 +794,15 @@ var QBDrill = (function () {
   }
 
   function keypad(onKey) {
+    // Laid out like a scientific calculator: functions on a short top row, digits in the
+    // middle, the four operations down the right edge, editing keys in the last column.
     var rows = [
-      [['(', '('], [')', ')'], ['xʸ', '^'], ['√', '√('], ['⌫', 'del', 'fn']],
-      [['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷', 'op'], ['AC', 'clear', 'fn']],
-      [['4', '4'], ['5', '5'], ['6', '6'], ['×', '×', 'op'], ['ln', 'ln(', 'fn']],
-      [['1', '1'], ['2', '2'], ['3', '3'], ['−', '−', 'op'], ['E', 'E', 'fn']],
-      [['0', '0'], ['.', '.'], ['ans', 'ans', 'fn'], ['+', '+', 'op'], ['next', 'next', 'fn']]
+      [['sin°', 'sin(', 'fx'], ['cos°', 'cos(', 'fx'], ['tan°', 'tan(', 'fx'], ['log', 'log(', 'fx'], ['ln', 'ln(', 'fx']],
+      [['(', '(', 'fn'], [')', ')', 'fn'], ['x²', '^2', 'fn'], ['xʸ', '^', 'fn'], ['√', '√(', 'fn']],
+      [['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷', 'op'], ['⌫', 'del', 'fn']],
+      [['4', '4'], ['5', '5'], ['6', '6'], ['×', '×', 'op'], ['AC', 'clear', 'fn']],
+      [['1', '1'], ['2', '2'], ['3', '3'], ['−', '−', 'op'], ['Ans', 'ans', 'fn']],
+      [['0', '0'], ['.', '.'], ['×10ⁿ', 'E', 'fn'], ['+', '+', 'op'], ['π', 'π', 'fn']]
     ];
     var pad = h('div', { class: 'keypad' });
     // Gboard-style placement: drag the bar to raise or lower the keypad; the Adjust
@@ -657,19 +811,18 @@ var QBDrill = (function () {
     pad.appendChild(grip);
     var adjust = adjustPanel(pad);
     var strip = h('div', { class: 'pad-strip' },
-      h('button', { class: 'pad-chip', text: 'Scratch', onclick: function () { onKey('scratch'); } }),
-      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move left', text: '\u2039', onclick: function () { onKey('left'); } }),
-      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move right', text: '\u203a', onclick: function () { onKey('right'); } }),
-      h('button', { class: 'pad-chip', text: 'π', onclick: function () { onKey('π'); } }),
-      h('button', { class: 'pad-chip', text: 'log', onclick: function () { onKey('log('); } }),
+      h('button', { class: 'pad-chip scratch-chip', text: '+ Scratch', onclick: function () { onKey('scratch'); } }),
+      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move left', text: '‹', onclick: function () { onKey('left'); } }),
+      h('button', { class: 'pad-chip arrow', 'aria-label': 'Move right', text: '›', onclick: function () { onKey('right'); } }),
+      h('button', { class: 'pad-chip', text: 'Next box', onclick: function () { onKey('next'); } }),
       h('button', { class: 'pad-chip', text: 'Adjust', onclick: function () { adjust.hidden = !adjust.hidden; } }),
       h('button', { class: 'pad-chip hide-chip', 'aria-label': 'Hide keypad', text: 'Hide', onclick: function () { onKey('hide'); } }));
     pad.appendChild(adjust);
     pad.appendChild(strip);
-    rows.forEach(function (r) {
-      var row = h('div', { class: 'pad-row' });
+    rows.forEach(function (r, ri) {
+      var row = h('div', { class: 'pad-row' + (ri === 0 ? ' fx-row' : '') });
       r.forEach(function (k) {
-        var label = k[0] === 'next' ? 'next' : k[0] === 'ans' ? 'ans' : k[0];
+        var label = k[0];
         row.appendChild(h('button', {
           class: 'key' + (k[2] ? ' ' + k[2] : ''), text: label, 'data-k': k[1],
           onpointerdown: function (e) { e.preventDefault(); },
@@ -797,7 +950,8 @@ var QBDrill = (function () {
   //         Without a hint, the Formula button shows the formulas named in f.
   // A new lesson under a topic = more formulas and items in that topic's file. Sets name
   // topics and a level, never single items, so they pick the additions up by themselves.
-  // Saved: kv 'drillSets' = [ { id, name, topics: [ids], tier, count, created, used, last } ]
+  // Saved: kv 'drillSets' = [ { id, name, topics: [ids], tier, count (1-500, typed), created, used, last } ]
+  //        a topic id may be a written topic, 'bank:<area>><topic>' or a bank subtopic 'bank:<area>><topic>>><subtopic>'
   //        kv 'drillStats' = { itemId: { seen, right, ok, at } }
   // =====================================================================================
   var TIERS = [
@@ -849,11 +1003,19 @@ var QBDrill = (function () {
     var v = QBStore.version();
     if (_btopics && _bver === v) return _btopics;
     var m = {};
+    // a topic's subtopics are pickable on their own: id 'bank:<area>><topic>>><subtopic>'
     QBStore.state.questions.forEach(function (q) {
       if (!bankUsable(q) || !q.subjectArea || !q.topic) return;
       var id = 'bank:' + q.subjectArea + '>' + q.topic;
-      (m[id] = m[id] || { id: id, subject: q.subjectArea, title: q.topic, bankOnly: true, qids: [] }).qids.push(q.id);
+      var t = m[id] || (m[id] = { id: id, subject: q.subjectArea, title: q.topic, bankOnly: true, qids: [], subs: [] });
+      t.qids.push(q.id);
+      if (q.subtopic) {
+        var sid = id + '>>' + q.subtopic, s = m[sid];
+        if (!s) { s = m[sid] = { id: sid, subject: q.subjectArea, title: q.subtopic, bankOnly: true, parent: id, qids: [] }; t.subs.push(s); }
+        s.qids.push(q.id);
+      }
     });
+    Object.keys(m).forEach(function (k) { if (m[k].subs) m[k].subs.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); }); });
     _btopics = m; _bver = v;
     return m;
   }
@@ -864,7 +1026,36 @@ var QBDrill = (function () {
   }
   function allTopics() {
     var bo = bankOnlyTopics();
-    return fileTopics().concat(Object.keys(bo).map(function (k) { return bo[k]; }));
+    return fileTopics().concat(Object.keys(bo).map(function (k) { return bo[k]; }).filter(function (t) { return !t.parent; }));
+  }
+  // Written topics are listed under the bank subject their problems belong to, so there is one
+  // subject list (no separate Machine Design / Power Plant / Units and Dimensions block on top).
+  // The subject is the area of the topic's first bank entry, or of a topic with the same
+  // "subject" line that has one (Units and Dimensions -> Physics for Engineers 1).
+  function homeSubject(t) {
+    if (!t || t.bankOnly) return t ? t.subject : '';
+    if (t._home) return t._home;
+    var home = (t.bank || [])[0] && t.bank[0].area;
+    if (!home) fileTopics().some(function (o) { var b = o.subject === t.subject && (o.bank || [])[0]; if (b) home = b.area; return !!b; });
+    return (t._home = home || t.subject);
+  }
+  // bank topics that written topics already cover (their problems come up there at Difficult)
+  function coveredBank() {
+    var c = {};
+    fileTopics().forEach(function (t) { (t.bank || []).forEach(function (b) { if (b.topic) c['bank:' + b.area + '>' + b.topic] = 1; }); });
+    return c;
+  }
+  // [{ name, topics }] by subject name; inside a subject the written topics first (lesson order), then the bank's
+  function subjectTree(withBank, keepIds) {
+    var subs = {}, cov = coveredBank(), bo = withBank ? bankOnlyTopics() : {};
+    fileTopics().forEach(function (t) { var s = homeSubject(t); (subs[s] = subs[s] || []).push(t); });
+    Object.keys(bo).sort(function (a, b) { return QBUI.cmpText(bo[a].title, bo[b].title); }).forEach(function (k) {
+      var t = bo[k];
+      if (t.parent) return;
+      if (cov[t.id] && !(keepIds && (keepIds[t.id] || (t.subs || []).some(function (x) { return keepIds[x.id]; })))) return;
+      (subs[t.subject] = subs[t.subject] || []).push(t);
+    });
+    return Object.keys(subs).sort(QBUI.cmpText).map(function (s) { return { name: s, topics: subs[s] }; });
   }
   function topicById(id) { return (_bank && _bank[id]) || bankOnlyTopics()[id] || null; }
   function bankCardsFor(t) {
@@ -905,12 +1096,13 @@ var QBDrill = (function () {
   }
   function statKey(x) { return x.card ? x.item.id : x.topic.id + '|' + x.item.id; }
   function pool(topicIds, tier) {
-    var out = [];
+    var out = [], seen = {};
+    function add(x) { var k = statKey(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }   // a topic and its own subtopic: each card once
     (topicIds || []).forEach(function (id) {
       var t = topicById(id);
       if (!t) return;
-      (t.items || []).forEach(function (it) { if (it.tier === tier) out.push({ topic: t, item: it }); });
-      if (tier === 'difficult') bankCardsFor(t).forEach(function (q) { out.push({ topic: t, item: cardItem(q), card: true }); });
+      (t.items || []).forEach(function (it) { if (it.tier === tier) add({ topic: t, item: it }); });
+      if (tier === 'difficult') bankCardsFor(t).forEach(function (q) { add({ topic: t, item: cardItem(q), card: true }); });
     });
     return out;
   }
@@ -967,7 +1159,7 @@ var QBDrill = (function () {
         main.appendChild(h('div', { class: 'drill-top' },
           h('div', { class: 'drill-count' },
             h('span', { class: 'grow', text: ref.topic.title + ' · ' + (r.idx + 1) + ' of ' + r.items.length + (ref.rep ? ' · again' : '') }),
-            clock),
+            clock, readMoreBtn(readMoreFor(aboutRef(ref)))),
           h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
         if (!memor) {
           var tick = function () {
@@ -1035,18 +1227,30 @@ var QBDrill = (function () {
       } }
     ] });
   }
+  // a folded subject block (closed by default); its open state is kept while the app runs
+  var _folds = {};
+  function foldBlock(key, title, countEl, fill, openDefault) {
+    var det = h('details', { class: 'pick-subject fold-subject' }, h('summary', {}, h('span', { class: 'grow', text: title }), countEl));
+    det.open = _folds[key] != null ? _folds[key] : !!openDefault;
+    det.addEventListener('toggle', function () { _folds[key] = det.open; });
+    var g = h('div', { class: 'group' });
+    fill(g);
+    det.appendChild(g);
+    return det;
+  }
   function renderTab(params, main) {
     QBUI.setTitle('Drill');
     loadBank().then(function () {
       main.innerHTML = '';
-      var head = h('div', { class: 'section-label set-head' }, h('span', { text: 'Sets' }));
+      // ---- sets: Sort and New set sit in the heading, so nothing trails below the list ----
+      var head = h('div', { class: 'section-label set-head' }, h('span', { class: 'grow', text: 'Sets' }));
       var sorter = QBUI.sortControl({ key: 'drillSets', options: [['used', 'Last used'], ['name', 'Name'], ['tier', 'Level'], ['created', 'Newest']],
         onChange: function () { paint(); } });
       if (_sets.length > 1) head.appendChild(sorter.el);
+      head.appendChild(h('button', { class: 'capsule new-set', text: '+ New set', onclick: function () { QBUI.go('#/driller/set?new=1'); } }));
       main.appendChild(head);
       var list = h('div', { class: 'group setlist2' });
       main.appendChild(list);
-      main.appendChild(h('button', { class: 'btn block new-set', text: 'New set', onclick: function () { QBUI.go('#/driller/set?new=1'); } }));
       function paint() {
         list.innerHTML = '';
         if (!_sets.length) { list.appendChild(h('div', { class: 'group-row' }, h('div', { class: 'grow' },
@@ -1070,32 +1274,41 @@ var QBDrill = (function () {
       }
       paint();
 
-      var ft = fileTopics();
-      if (ft.length) {
-        var th = h('div', { class: 'section-label set-head' }, h('span', { text: 'Topics' }));
-        var tsort = QBUI.sortControl({ key: 'drillTopics', options: [['subject', 'Subject'], ['name', 'Name'], ['size', 'Most problems']],
-          onChange: function () { paintTopics(); } });
-        th.appendChild(tsort.el);
-        main.appendChild(th);
-        var tbox = h('div');
-        main.appendChild(tbox);
-        var paintTopics = function () {
-          tbox.innerHTML = '';
-          var howT = tsort.value(), rows = ft.slice();
-          if (howT === 'name') rows.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
-          if (howT === 'size') rows.sort(function (a, b) { return b.items.length - a.items.length; });
-          var g = null, lastSub = null;
-          rows.forEach(function (t) {
-            if (howT !== 'subject') { if (!g) { g = h('div', { class: 'group' }); tbox.appendChild(g); } }
-            else if (t.subject !== lastSub) { lastSub = t.subject; tbox.appendChild(h('div', { class: 'group-cap', text: t.subject })); g = h('div', { class: 'group' }); tbox.appendChild(g); }
-            g.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/driller/topic?id=' + encodeURIComponent(t.id)); } },
-              h('div', { class: 'grow' }, h('span', { class: 'title', text: t.title }),
-                h('span', { class: 'sub', text: (howT !== 'subject' ? t.subject + ' · ' : '') + (t.formulas || []).length + ' formulas · ' + t.items.length + ' problems' })),
-              h('span', { class: 'chev' })));
-          });
-        };
-        paintTopics();
+      // ---- practise one topic: one subject list, every subject folded ----
+      var tree = subjectTree(false);
+      if (!tree.length) return;
+      var th = h('div', { class: 'section-label set-head' }, h('span', { class: 'grow', text: 'Practise a topic' }));
+      var tsort = QBUI.sortControl({ key: 'drillTopics', options: [['subject', 'Subject'], ['name', 'Name'], ['size', 'Most problems']],
+        onChange: function () { paintTopics(); } });
+      th.appendChild(tsort.el);
+      main.appendChild(th);
+      var tbox = h('div', { class: 'drill-topics' });
+      main.appendChild(tbox);
+      function topicNav(t, showSubject) {
+        return h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/driller/topic?id=' + encodeURIComponent(t.id)); } },
+          h('div', { class: 'grow' }, h('span', { class: 'title', text: t.title }),
+            h('span', { class: 'sub', text: (showSubject ? homeSubject(t) + ' · ' : '') + (t.formulas || []).length + ' formulas · ' + t.items.length + ' problems' })),
+          h('span', { class: 'chev' }));
       }
+      function paintTopics() {
+        tbox.innerHTML = '';
+        var how = tsort.value();
+        if (how === 'subject') {
+          tree.forEach(function (s) {
+            tbox.appendChild(foldBlock('tab:' + s.name, s.name, h('span', { class: 'count', text: String(s.topics.length) }),
+              function (g) { s.topics.forEach(function (t) { g.appendChild(topicNav(t, false)); }); }, false));
+          });
+          return;
+        }
+        var all = [];
+        tree.forEach(function (s) { all = all.concat(s.topics); });
+        if (how === 'name') all.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
+        else all.sort(function (a, b) { return b.items.length - a.items.length; });
+        var g = h('div', { class: 'group' });
+        all.forEach(function (t) { g.appendChild(topicNav(t, true)); });
+        tbox.appendChild(g);
+      }
+      paintTopics();
     });
   }
   function list_() { return list(); }
@@ -1107,7 +1320,7 @@ var QBDrill = (function () {
       if (!t) { main.appendChild(h('div', { class: 'empty', text: 'This topic is not in the app.' })); return; }
       QBUI.setTitle(t.title);
       main.appendChild(h('div', { class: 'hero' },
-        h('div', { class: 'hero-kicker', text: [t.subject, t.lesson].filter(Boolean).join(' · ') }),
+        h('div', { class: 'hero-kicker', text: [homeSubject(t), t.lesson].filter(Boolean).join(' · ') }),
         h('div', { class: 'hero-title', text: t.title })));
       main.appendChild(h('div', { class: 'section-label', text: 'Start a round of 10' }));
       var g = h('div', { class: 'group' });
@@ -1122,6 +1335,10 @@ var QBDrill = (function () {
           h('span', { class: 'value', text: String(n) }), h('span', { class: 'chev' })));
       });
       main.appendChild(g);
+      var more = readMoreFor(aboutRef({ topic: t }));
+      if (more) main.appendChild(h('div', { class: 'group' }, h('button', { class: 'group-row nav topic-read', onclick: function () { QBUI.go(more); } },
+        h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Read more on this topic' }), h('span', { class: 'sub', text: 'The reviewer, or the reading pack when there is no reviewer' })),
+        h('span', { class: 'chev' }))));
       if ((t.formulas || []).length) {
         main.appendChild(h('div', { class: 'section-label', text: 'Formulas (' + t.formulas.length + ')' }));
         var g2 = h('div', { class: 'group' });
@@ -1131,7 +1348,9 @@ var QBDrill = (function () {
     });
   }
 
-  // create or edit a set
+  // create or edit a set: name, level and size in one short block; topics folded by subject;
+  // Save stays at the bottom of the screen however far the topic list runs.
+  var MAX_COUNT = 500;
   function renderSetEditor(params, main) {
     loadBank().then(function () {
       var st = params.get('id') ? setById(params.get('id')) : null;
@@ -1139,98 +1358,156 @@ var QBDrill = (function () {
       QBUI.setTitle(st ? 'Edit set' : 'New set');
       var picked = {}, tier = st ? st.tier : 'easy', count = st ? (st.count || 10) : 10;
       (st ? st.topics : []).forEach(function (id) { picked[id] = 1; });
+      var openSub = {}, openTopic = {};
+      function lc(s) { return String(s || '').toLowerCase(); }
+
       var nameIn = h('input', { type: 'text', class: 'setname-in', value: st ? st.name : '', placeholder: 'Named after its topics' });
-      main.appendChild(h('div', { class: 'group' }, h('label', { class: 'group-row input-row' }, h('span', { class: 'title', text: 'Name' }), nameIn)));
+      var lvlSeg = h('div', { class: 'segmented level-seg' });
+      var lvlNote = h('div', { class: 'level-note' });
+      var countIn = h('input', { type: 'number', class: 'count-in', min: '1', max: String(MAX_COUNT), step: '1', inputmode: 'numeric',
+        value: String(count), 'aria-label': 'Problems a round' });
+      function setCount(n, quiet) {
+        n = Math.round(+n);
+        if (!isFinite(n) || n < 1) n = 1;
+        if (n > MAX_COUNT) n = MAX_COUNT;
+        count = n;
+        if (!quiet) countIn.value = String(n);
+        paintStatus();
+      }
+      countIn.addEventListener('input', function () { if (+countIn.value >= 1) setCount(countIn.value, true); });
+      countIn.addEventListener('change', function () { setCount(countIn.value); });
+      var stepper = h('div', { class: 'stepper' },
+        h('button', { class: 'step-btn', 'aria-label': 'Fewer', text: '−', onclick: function () { setCount(count - (count > 20 ? 5 : 1)); } }),
+        countIn,
+        h('button', { class: 'step-btn', 'aria-label': 'More', text: '+', onclick: function () { setCount(count + (count >= 20 ? 5 : 1)); } }));
+      main.appendChild(h('div', { class: 'group set-form' },
+        h('label', { class: 'group-row input-row' }, h('span', { class: 'title', text: 'Name' }), nameIn),
+        h('div', { class: 'group-row level-row' }, lvlSeg, lvlNote),
+        h('div', { class: 'group-row count-row' }, h('span', { class: 'title grow', text: 'Problems a round' }), stepper)));
 
-      main.appendChild(h('div', { class: 'section-label', text: 'Level' }));
-      var gl = h('div', { class: 'group' });
-      main.appendChild(gl);
-      main.appendChild(h('div', { class: 'section-label', text: 'Problems a round' }));
-      var seg = h('div', { class: 'segmented' });
-      [5, 10, 15, 20].forEach(function (n) {
-        seg.appendChild(h('button', { class: n === count ? 'on' : '', text: String(n), onclick: function () {
-          count = n; Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.textContent === String(n)); });
-        } }));
-      });
-      main.appendChild(h('div', { class: 'group' }, h('div', { class: 'group-row' }, seg)));
-
-      var th = h('div', { class: 'section-label set-head' }, h('span', { text: 'Topics' }));
+      var th = h('div', { class: 'section-label set-head' }, h('span', { class: 'grow', text: 'Topics' }));
       var tsort = QBUI.sortControl({ key: 'drillPick', options: [['subject', 'Subject'], ['name', 'Name'], ['size', 'Most problems']], onChange: function () { paintTopics(); } });
       th.appendChild(tsort.el);
       main.appendChild(th);
-      var tbox = h('div');
+      var findIn = h('input', { type: 'search', class: 'topic-find', placeholder: 'Find a topic or subtopic' });
+      var findT = null;
+      findIn.addEventListener('input', function () { clearTimeout(findT); findT = setTimeout(paintTopics, 150); });
+      main.appendChild(findIn);
+      var tbox = h('div', { class: 'pick-topics' });
       main.appendChild(tbox);
-      var status = h('p', { class: 'footnote' });
-      main.appendChild(status);
-      var save = h('button', { class: 'btn block', text: 'Save', onclick: function () { commit(false); } });
-      var saveGo = h('button', { class: 'btn secondary block', text: 'Save and start', onclick: function () { commit(true); } });
-      main.appendChild(save); main.appendChild(saveGo);
+      var hiddenNote = h('p', { class: 'footnote' });
+      main.appendChild(hiddenNote);
+      var status = h('div', { class: 'set-status' });
+      var save = h('button', { class: 'btn', text: 'Save', onclick: function () { commit(false); } });
+      var saveGo = h('button', { class: 'btn secondary', text: 'Save and start', onclick: function () { commit(true); } });
+      main.appendChild(h('div', { class: 'sticky-cta set-save' }, status, h('div', { class: 'btnrow' }, saveGo, save)));
 
       function paintLevels() {
-        gl.innerHTML = '';
+        lvlSeg.innerHTML = '';
         TIERS.forEach(function (tr) {
-          gl.appendChild(h('button', { class: 'group-row', onclick: function () { tier = tr[0]; paintLevels(); paintTopics(); } },
-            h('div', { class: 'grow' }, h('span', { class: 'title', text: tr[1] }), h('span', { class: 'sub', text: tr[2] })),
-            tier === tr[0] ? h('span', { class: 'tick', text: '✓' }) : null));
+          lvlSeg.appendChild(h('button', { class: tier === tr[0] ? 'on' : '', text: tr[1], 'data-tier': tr[0],
+            onclick: function () { tier = tr[0]; paintLevels(); paintTopics(); } }));
+        });
+        lvlNote.textContent = TIERS.filter(function (x) { return x[0] === tier; })[0][2];
+      }
+      // a subtopic whose topic is picked as well is covered by the topic
+      function cleanIds() {
+        return Object.keys(picked).filter(function (id) { var t = topicById(id); return t && !(t.parent && picked[t.parent]); });
+      }
+      function paintStatus() {
+        var ids = cleanIds(), total = pool(ids, tier).length, txt;
+        if (!ids.length) txt = 'Pick at least one topic.';
+        else {
+          txt = ids.length + (ids.length === 1 ? ' topic' : ' topics') + ' · ' + total + (total === 1 ? ' problem' : ' problems') + ' at the ' + tierName(tier) + ' level';
+          if (total && (tier === 'easy' || tier === 'average')) txt += '; numbers change every time';
+          else if (total && total < count) txt += '; a round will have ' + total;
+        }
+        status.textContent = txt;
+        save.disabled = saveGo.disabled = !ids.length || !total;
+      }
+      function toggleTopic(t) {
+        if (picked[t.id]) delete picked[t.id];
+        else { picked[t.id] = 1; (t.subs || []).forEach(function (s) { delete picked[s.id]; }); }
+        paintTopics();
+      }
+      function toggleSub(t, s) {
+        var subs = t.subs || [];
+        if (picked[t.id]) { delete picked[t.id]; subs.forEach(function (x) { if (x !== s) picked[x.id] = 1; }); }
+        else if (picked[s.id]) delete picked[s.id];
+        else {
+          picked[s.id] = 1;
+          if (subs.every(function (x) { return picked[x.id]; })) { subs.forEach(function (x) { delete picked[x.id]; }); picked[t.id] = 1; }
+        }
+        paintTopics();
+      }
+      function topicRows(t, g, showSubject, q) {
+        var n = tierCount(t, tier), on = !!picked[t.id];
+        var subs = (t.subs || []).filter(function (s) { return picked[s.id] || tierCount(s, tier); });
+        var part = on ? 0 : subs.filter(function (s) { return picked[s.id]; }).length;
+        var bits = [];
+        if (showSubject) bits.push(homeSubject(t));
+        if (!t.bankOnly) bits.push((t.formulas || []).length + ' formulas');
+        bits.push(n ? n + (n === 1 ? ' problem' : ' problems') : 'nothing at this level');
+        if (part) bits.push(part + ' of ' + subs.length + ' subtopics');
+        var open = subs.length > 1 && (!!openTopic[t.id] ||
+          (!!q && lc(t.title).indexOf(q) < 0 && subs.some(function (s) { return lc(s.title).indexOf(q) >= 0; })));
+        g.appendChild(h('div', { class: 'group-row pick-topic' + (n ? '' : ' dim') + (on ? ' picked' : part ? ' part' : '') },
+          h('button', { class: 'grow pick-main', onclick: function () { toggleTopic(t); } },
+            h('span', { class: 'title', text: t.title }), h('span', { class: 'sub', text: bits.join(' · ') })),
+          on || part ? h('span', { class: 'tick', text: on ? '✓' : '–' }) : null,
+          subs.length > 1 ? h('button', { class: 'iconbtn sub-toggle' + (open ? ' open' : ''), 'aria-label': (open ? 'Hide' : 'Show') + ' the subtopics',
+            text: '›', onclick: function () { openTopic[t.id] = !open; paintTopics(); } }) : null));
+        if (open) subs.forEach(function (s) {
+          var sn = tierCount(s, tier), son = on || !!picked[s.id];
+          g.appendChild(h('button', { class: 'group-row pick-sub' + (son ? ' picked' : ''), onclick: function () { toggleSub(t, s); } },
+            h('div', { class: 'grow' }, h('span', { class: 'title', text: s.title }), h('span', { class: 'sub', text: sn + (sn === 1 ? ' problem' : ' problems') })),
+            son ? h('span', { class: 'tick', text: '✓' }) : null));
         });
       }
-      function topicRow(t) {
-        var n = tierCount(t, tier);
-        var row = h('button', { class: 'group-row pick-topic' + (n ? '' : ' dim') + (picked[t.id] ? ' picked' : ''), onclick: function () {
-          if (picked[t.id]) delete picked[t.id]; else picked[t.id] = 1;
-          paintTopics();
-        } },
-          h('div', { class: 'grow' }, h('span', { class: 'title', text: t.title }),
-            h('span', { class: 'sub', text: n ? n + (n === 1 ? ' problem' : ' problems') + ' at this level' : 'Nothing at this level yet' })),
-          picked[t.id] ? h('span', { class: 'tick', text: '✓' }) : null);
-        return row;
-      }
-      var _openSub = {};
       function paintTopics() {
         var y = window.scrollY;
         tbox.innerHTML = '';
-        var how = tsort.value();
-        var ft = fileTopics(), bo = bankOnlyTopics();
-        var bt = Object.keys(bo).map(function (k) { return bo[k]; });
-        function sortRows(rows) {
-          if (how === 'name') rows.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
-          else if (how === 'size') rows.sort(function (a, b) { return tierCount(b, tier) - tierCount(a, tier); });
-          return rows;
+        var how = tsort.value(), q = lc(findIn.value).trim(), hidden = 0;
+        function hasPick(t) { return picked[t.id] || (t.subs || []).some(function (s) { return picked[s.id]; }); }
+        function keep(t, subj) {
+          if (q && lc(t.title).indexOf(q) < 0 && lc(subj).indexOf(q) < 0 &&
+            !(t.subs || []).some(function (s) { return lc(s.title).indexOf(q) >= 0; })) return false;
+          if (hasPick(t)) return true;
+          if (!tierCount(t, tier)) { hidden++; return false; }
+          return true;
         }
-        function bySubject(rows, cap) {
-          var subs = {};
-          rows.forEach(function (t) { (subs[t.subject] = subs[t.subject] || []).push(t); });
-          Object.keys(subs).sort(QBUI.cmpText).forEach(function (s) {
-            var key = cap + s, n = subs[s].filter(function (t) { return picked[t.id]; }).length;
-            var det = h('details', { class: 'pick-subject' }, h('summary', {},
-              h('span', { class: 'grow', text: s }), n ? h('span', { class: 'count', text: n + ' picked' }) : null));
-            if (_openSub[key] || (cap === 'f' && _openSub[key] !== false)) det.open = true;
-            det.addEventListener('toggle', function () { _openSub[key] = det.open; });
+        var tree = subjectTree(true, picked);
+        if (how === 'subject') {
+          tree.forEach(function (s) {
+            var rows = s.topics.filter(function (t) { return keep(t, s.name); });
+            if (!rows.length) return;
+            var n = rows.filter(hasPick).length;
+            var det = h('details', { class: 'pick-subject fold-subject' }, h('summary', {},
+              h('span', { class: 'grow', text: s.name }),
+              n ? h('span', { class: 'count on', text: n + ' picked' }) : h('span', { class: 'count', text: String(rows.length) })));
+            det.open = q ? true : (openSub[s.name] != null ? openSub[s.name] : !!n);
+            det.addEventListener('toggle', function () { if (!q) openSub[s.name] = det.open; });
             var g = h('div', { class: 'group' });
-            subs[s].forEach(function (t) { g.appendChild(topicRow(t)); });
+            rows.forEach(function (t) { topicRows(t, g, false, q); });
             det.appendChild(g);
             tbox.appendChild(det);
           });
-        }
-        if (how === 'subject') {
-          bySubject(ft, 'f');
-          if (bt.length) {
-            tbox.appendChild(h('div', { class: 'group-cap', text: 'Straight from the question bank (Difficult level only)' }));
-            bySubject(bt, 'b');
-          }
         } else {
-          var g = h('div', { class: 'group' });
-          sortRows(ft.concat(tier === 'difficult' ? bt : [])).forEach(function (t) { g.appendChild(topicRow(t)); });
-          tbox.appendChild(g);
+          var all = [];
+          tree.forEach(function (s) { s.topics.forEach(function (t) { if (keep(t, s.name)) all.push(t); }); });
+          if (how === 'name') all.sort(function (a, b) { return QBUI.cmpText(a.title, b.title); });
+          else all.sort(function (a, b) { return tierCount(b, tier) - tierCount(a, tier); });
+          if (all.length) { var g2 = h('div', { class: 'group' }); all.forEach(function (t) { topicRows(t, g2, true, q); }); tbox.appendChild(g2); }
         }
-        var ids = Object.keys(picked), total = pool(ids, tier).length;
-        status.textContent = ids.length ? ids.length + (ids.length === 1 ? ' topic' : ' topics') + ' picked · ' + total + ' problems at the ' + tierName(tier) + ' level' +
-          (total && (tier === 'easy' || tier === 'average') ? ' (numbers change every time)' : '') : 'Pick at least one topic.';
-        save.disabled = saveGo.disabled = !ids.length || !total;
+        if (!tbox.children.length) tbox.appendChild(h('div', { class: 'empty', text: q ? 'No topic matches “' + findIn.value.trim() + '”.' : 'Nothing at this level yet.' }));
+        hiddenNote.textContent = hidden ? hidden + (hidden === 1 ? ' topic has' : ' topics have') + ' nothing at the ' + tierName(tier) + ' level, so ' +
+          (hidden === 1 ? 'it is' : 'they are') + ' not listed' + (tier !== 'difficult' ? ' (problems from the question bank are at the Difficult level)' : '') + '.' : '';
+        paintStatus();
         window.scrollTo(0, y);
       }
       function commit(start) {
-        var ids = Object.keys(picked).filter(function (id) { return topicById(id); });
+        setCount(countIn.value);
+        var ids = cleanIds();
         if (!ids.length) return;
         var auto = ids.map(function (id) { return topicById(id).title; });
         var name = nameIn.value.trim() || ((auto.length > 2 ? auto.slice(0, 2).join(', ') + ' +' + (auto.length - 2) : auto.join(', ')) + ' · ' + tierName(tier));

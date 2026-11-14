@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-15 03:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-15 06:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20795 cards** in 93 sheets; workbook saved 2026-11-15 01:28
@@ -9,24 +9,21 @@
 - newest backup: `backups\master-pre-classify-20261115-012745.xlsx` (20 backups kept)
 
 ## App
-- web/manifest.json version **20261115-033020** (built 2026-11-14T19:30:20.100Z, minShell 2, 383 files); note: Synced from the PC
+- web/manifest.json version **20261115-060023** (built 2026-11-14T22:00:23.844Z, minShell 2, 383 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-15 03:30
-- phone-edits.json from 2026-11-15 03:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-15 06:00
+- phone-edits.json from 2026-11-15 06:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-15 03:35): 2486 questions found, 899 already in the bank, 1573 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-15 06:05): 2486 questions found, 899 already in the bank, 1573 new
 - card classifier last run 2026-11-15 01:28; 1 cards changed, 0 left alone because they had changed.
 - study vault: 38 reading packs, 9 reviewers, 10 drills
 
 ## Changes seen at this run
-- changed `package.json` (md5 4e71be859337e0ddf99100249cbc4529, was 57487934; file time 2026-11-15 03:26)
-- changed `tools/test-ui.js` (md5 1acc52422a6308e4912fae598ca8b556, was 5dac888e; file time 2026-11-15 03:25)
-- changed `web/css/app.css` (md5 07e74ad2076cb630016b08851816ceef, was bf1ccee7; file time 2026-11-15 03:25)
-- changed `web/js/db.js` (md5 ba8caed78771641074fc4be666c52ed2, was a3f14749; file time 2026-11-15 03:25)
-- changed `web/js/ui.js` (md5 76f1f8c4bb5e2b042c78739936e2071c, was f543ba0e; file time 2026-11-15 03:25)
-- changed `web/js/views.js` (md5 106cee2e90d5e26f5527b6d40743053d, was d42db733; file time 2026-11-15 03:25)
-- app published as version 20261115-033020 (was 20261115-030026); note: Synced from the PC
+- changed `tools/test-ui.js` (md5 8eb02bd12220dccfbc93648665fe3534, was 1acc5242; file time 2026-11-15 05:55)
+- changed `web/css/app.css` (md5 83cb42e4f57618627d244e2d83da83d9, was 07e74ad2; file time 2026-11-15 05:54)
+- changed `web/js/drill.js` (md5 e18899300a88b27810cdd00b6b24745e, was a8faf71a; file time 2026-11-15 05:57)
+- app published as version 20261115-060023 (was 20261115-053020); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -43,7 +40,7 @@
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
 | intake-config.json | 9d88b61dde0b64a50e7d027c543e6f8d | 2026-11-11 13:34 |
-| package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:26 |
+| package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
@@ -81,22 +78,22 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
-| tools/test-ui.js | 1acc52422a6308e4912fae598ca8b556 | 2026-11-15 03:25 |
+| tools/test-ui.js | 8eb02bd12220dccfbc93648665fe3534 | 2026-11-15 05:55 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
-| web/css/app.css | 07e74ad2076cb630016b08851816ceef | 2026-11-15 03:25 |
+| web/css/app.css | 83cb42e4f57618627d244e2d83da83d9 | 2026-11-15 05:54 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | f1be9c89a462a5496d3a46d8161bcc2a | 2026-11-12 15:02 |
-| web/js/db.js | ba8caed78771641074fc4be666c52ed2 | 2026-11-15 03:25 |
-| web/js/drill.js | a8faf71a094d72201b3ae20d69bd94ab | 2026-11-14 19:41 |
+| web/js/db.js | ba8caed78771641074fc4be666c52ed2 | 2026-11-15 03:45 |
+| web/js/drill.js | e18899300a88b27810cdd00b6b24745e | 2026-11-15 05:57 |
 | web/js/parser.js | db51308540620816c3747b155465bb4d | 2026-11-12 15:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
 | web/js/store.js | 4cd9e599ddadc9ef02858ead7b98284c | 2026-11-12 15:32 |
 | web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-11-14 19:41 |
-| web/js/ui.js | 76f1f8c4bb5e2b042c78739936e2071c | 2026-11-15 03:25 |
+| web/js/ui.js | 76f1f8c4bb5e2b042c78739936e2071c | 2026-11-15 03:45 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |
-| web/js/views.js | 106cee2e90d5e26f5527b6d40743053d | 2026-11-15 03:25 |
+| web/js/views.js | 106cee2e90d5e26f5527b6d40743053d | 2026-11-15 03:45 |
 | web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-07-19 01:35 |

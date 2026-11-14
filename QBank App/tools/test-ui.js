@@ -765,6 +765,82 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   await go('#/review'); await sleep(120);
   ok($$('#screen .rev-row').length > 0, 'the Review tab shows the reviewers');
 
+  // ================= Drill screen (edit list batch C, 2026-11-15) =================
+  ok(Math.abs(E('sin(30)') - 0.5) < 1e-12 && Math.abs(E('2cos(60)') - 1) < 1e-12, 'sin and cos work in degrees');
+  {
+    const spec = { id: 'v1', vars: { a: { min: 10, max: 20, step: 5 } }, stem: '{{a}}', parts: [{ ask: '', answers: [{ label: 'a', value: 'a' }] }] };
+    const vals = new Set(); for (let i = 0; i < 300; i++) vals.add(+w.QBDrill.instantiate(spec).stem);
+    ok(vals.size > 3 && [...vals].every(v => Number.isInteger(v) && v >= 10 && v <= 20), 'a short range gets more values, whole and inside the range (' + [...vals].sort((a, b) => a - b).join(',') + ')');
+    const ex = JSON.parse(JSON.stringify(spec)); ex.id = 'v2'; ex.vars.a.exact = true;
+    const v2 = new Set(); for (let i = 0; i < 300; i++) v2.add(+w.QBDrill.instantiate(ex).stem);
+    ok(v2.size === 3, 'a range marked exact keeps its own values');
+    const two = { id: 'v3', vars: { a: { pick: [1, 2] } }, stem: '{{a}}', parts: [{ ask: '', answers: [{ label: 'a', value: 'a' }] }] };
+    let same = 0, last = null; for (let i = 0; i < 50; i++) { const s = w.QBDrill.instantiate(two).stem; if (s === last) same++; last = s; }
+    ok(same === 0, 'the same numbers never come up twice in a row');
+  }
+  await go('#/driller'); await sleep(250);
+  ok(!!$('#screen .set-head .new-set'), 'New set sits in the Sets heading');
+  const tabSubj = $$('#screen .drill-topics details.fold-subject');
+  const subjNames = tabSubj.map(d => d.querySelector('summary .grow').textContent);
+  ok(tabSubj.length > 0 && tabSubj.every(d => !d.open), 'topic subjects fold and start closed (' + tabSubj.length + ')');
+  ok(!subjNames.some(n => ['Machine Design', 'Power Plant Engineering', 'Units and Dimensions'].includes(n)) && subjNames.includes('Machine Design 1'),
+    'no separate Machine Design / Power Plant / Units block: written topics sit under their subjects (' + subjNames.join(', ') + ')');
+  $('#screen .new-set').click(); await sleep(250);
+  ok(w.location.hash.includes('driller/set') && !!$('#screen .sticky-cta.set-save'), 'the set editor keeps Save in a bar at the bottom of the screen');
+  ok($$('#screen .level-seg button').length === 4, 'the four levels are one segmented control');
+  const cntIn = $('#screen .count-in');
+  cntIn.value = '45'; cntIn.dispatchEvent(new w.Event('change')); await sleep(20);
+  ok(cntIn.value === '45', 'any number of problems a round can be typed (45, no cap at 20)');
+  const easyRows = $$('#screen .pick-topics .pick-topic');
+  ok(easyRows.length > 0 && easyRows.every(r => !r.classList.contains('dim')), 'at Easy only topics with Easy problems are listed (' + easyRows.length + ')');
+  ok(/not listed/.test($('#screen .footnote').textContent), 'a note says how many topics are left out at this level');
+  easyRows[0].querySelector('.pick-main').click(); await sleep(40);
+  ok(/^1 topic/.test($('#screen .set-status').textContent) && !$$('#screen .set-save .btn').some(b => b.disabled), 'picking a topic enables Save (' + $('#screen .set-status').textContent + ')');
+  $$('#screen .level-seg button').find(b => b.textContent === 'Difficult').click(); await sleep(80);
+  let tg = $('#screen .pick-topics .sub-toggle');
+  ok(!!tg, 'at Difficult, bank topics with subtopics can be opened');
+  if (tg) {
+    tg.click(); await sleep(60);
+    const subRow = $('#screen .pick-sub');
+    ok(!!subRow, 'the subtopics are listed under their topic');
+    if (subRow) { subRow.click(); await sleep(60); ok(/^2 topics/.test($('#screen .set-status').textContent), 'a single subtopic can be picked (' + $('#screen .set-status').textContent + ')'); }
+  }
+  const findIn = $('#screen .topic-find');
+  findIn.value = 'spring'; findIn.dispatchEvent(new w.Event('input')); await sleep(250);
+  const fRows = $$('#screen .pick-topics .pick-topic');
+  ok(fRows.length > 0 && fRows.every(r => /spring/i.test(r.textContent + r.closest('details').querySelector('summary').textContent) || r.classList.contains('picked') || r.classList.contains('part')),
+    'Find narrows the topics to the ones that match (' + fRows.length + ')');
+  findIn.value = ''; findIn.dispatchEvent(new w.Event('input')); await sleep(250);
+  $$('#screen .level-seg button').find(b => b.textContent === 'Easy').click(); await sleep(80);
+  $$('#screen .set-save .btn').find(b => b.textContent === 'Save and start').click(); await sleep(300);
+  const savedSets = await new Promise(r => w.QBDB.get('kv', 'drillSets').then(r));
+  ok(savedSets && savedSets.some(s => s.count === 45), 'the set is saved with 45 problems a round');
+  ok(w.location.hash.includes('driller/run') && !!$('.keypad'), 'Save and start opens the round with the keypad');
+  ok($$('.keypad .pad-row.fx-row .key').map(b => b.getAttribute('data-k')).join(' ') === 'sin( cos( tan( log( ln(', 'the keypad has a function row (sin, cos, tan, log, ln)');
+  ok(!!$$('.keypad .key').find(b => b.getAttribute('data-k') === '^2') && !!$$('.keypad .key').find(b => b.getAttribute('data-k') === 'E' && b.textContent === '×10ⁿ'), 'x² and ×10ⁿ keys are on the keypad');
+  $('#screen .f-list:not(.scratch-list) .f-box').click(); await sleep(20);
+  key('clear'); key('2'); key('^'); key('3');
+  ok(!!$('.f-box.focus .ch.sup') && !!$('.f-box.focus .ch.ghost') && /= 8/.test($('.f-row .f-box.focus').parentNode.querySelector('.f-prev').textContent), 'a power shows raised in the answer box (2^3 = 8)');
+  key('clear'); key('√('); key('9');
+  ok(!!$('.f-box.focus .ch.rad'), 'a square root shows under a bar');
+  key('clear');
+  const chip = t => $$('.keypad .pad-chip').find(b => b.textContent === t);
+  chip('+ Scratch').click(); await sleep(20); chip('+ Scratch').click(); await sleep(20);
+  const padLabels = () => $$('.scratch-list .f-row .f-label').map(e => e.textContent);
+  ok(padLabels().join(',') === 'Pad 1,Pad 2', 'more than one scratch pad (' + padLabels().join(',') + ')');
+  $('.scratch-list .pad-x').click(); await sleep(20);
+  ok(padLabels().join(',') === 'Scratch', 'a scratch pad can be removed');
+  const stemBefore = $('#screen .drill-stem').textContent;
+  const rm = $('#screen .readmore-btn');
+  ok(!!rm, 'the solving screen has a Read more button');
+  if (rm) {
+    rm.click(); await sleep(200);
+    ok(w.location.hash.indexOf('#/article') === 0 || w.location.hash.indexOf('#/primer') === 0, 'Read more opens the reviewer or reading pack (' + w.location.hash.slice(0, 60) + ')');
+    w.history.back(); await sleep(250);
+    ok(w.location.hash.includes('driller/run') && $('#screen .drill-stem') && $('#screen .drill-stem').textContent === stemBefore, 'Back returns to the same problem with the same numbers');
+  }
+  await go('#/driller'); await sleep(150);
+
   // ---------- card management ----------
   const FW = BANK.find(q => /flywheel/i.test(q.q) && q.subjectArea !== 'Machine Elements');
   await go('#/cardbrowser'); await sleep(40);
