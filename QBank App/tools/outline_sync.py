@@ -168,6 +168,10 @@ def main():
     if not a.write:
         print("\nDry run. Re-run with --write to rewrite %s." % OUTLINE)
         return
+    with open(ol, encoding="utf-8") as f:
+        if f.read() == text:                     # nothing new: no rewrite, no backup folder
+            print("\n%s already holds every topic in the workbook; not rewritten." % OUTLINE)
+            return
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     bak = os.path.join(a.folder, "QBank App", "backups", "outline-%s" % stamp)
     os.makedirs(bak, exist_ok=True)

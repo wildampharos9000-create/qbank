@@ -60,7 +60,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## PC programs
 - test-ui.js does not start on the PC: Node v22.11.0 cannot load jsdom's `@exodus/bytes` part (ERR_REQUIRE_ESM). Fix: newer Node (22.12 or later) in `buildtools\node`, or an older jsdom. Until then the screen tests cannot be run here.
-- Workflow split (2026-11-15): the sync test was not run (needs John's OK). First SYNC.bat by hand should say "A sync is already running. Stopping it first" if the old 1:27 sync is still stuck, then finish OK. Check `sync\last-save.log` shows "Project files: ..." and `sync\last-read.log` moves past "MD Problems 2.pptx" (set aside after two cut-off runs).
+- Workflow split (2026-11-15): sync, save and reader tasks tested OK. Not yet seen: a hand-started SYNC.bat stopping a running sync; and `sync\last-read.log` moving past "MD Problems 2.pptx" (set aside after two cut-off runs).
 - Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
 - The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.
 - GitHub connector in Claude Code cannot see `qbank` (404); Git with the token file works.

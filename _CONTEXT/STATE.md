@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-15 02:29; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-15 03:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20795 cards** in 93 sheets; workbook saved 2026-11-15 01:28
@@ -9,18 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261115-012745.xlsx` (20 backups kept)
 
 ## App
-- web/manifest.json version **20261115-012845** (built 2026-11-14T17:28:45.157Z, minShell 2, 383 files); note: Synced from the PC
+- web/manifest.json version **20261115-030026** (built 2026-11-14T19:00:26.603Z, minShell 2, 383 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-15 02:29
-- phone-edits.json from 2026-11-15 01:27: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-15 03:00
+- phone-edits.json from 2026-11-15 03:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-15 02:29): 2486 questions found, 898 already in the bank, 1574 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-15 03:05): 2486 questions found, 899 already in the bank, 1573 new
 - card classifier last run 2026-11-15 01:28; 1 cards changed, 0 left alone because they had changed.
 - study vault: 38 reading packs, 9 reviewers, 10 drills
 
 ## Changes seen at this run
-- none since the previous run
+- changed `tools/outline_sync.py` (md5 250ccce0211bb4d57c8e8ba755652069, was 3d965403; file time 2026-11-15 02:51)
+- app published as version 20261115-030026 (was 20261115-023026); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -51,7 +52,7 @@
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
 | tools/intake.py | 8e5705086b21fc500b91186146b02ccc | 2026-11-15 02:16 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
-| tools/outline_sync.py | 3d9654031e0b548c07c827c6a1af21a0 | 2026-11-15 02:16 |
+| tools/outline_sync.py | 250ccce0211bb4d57c8e8ba755652069 | 2026-11-15 02:51 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
