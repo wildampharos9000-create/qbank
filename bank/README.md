@@ -37,10 +37,10 @@ then run SYNC.bat on the PC.
 - Mechanics of Deformable Bodies: 513 cards
 - Physics for Engineers 1: 129 cards
 - Physics for Engineers 2: 33 cards
-- Power Plant Design with Renewable Energy: 1680 cards
+- Power Plant Design with Renewable Energy: 1679 cards
 - Refrigeration Systems: 1238 cards
 - Statics of Rigid Bodies: 265 cards
 - Thermodynamics 1: 1465 cards
-- Thermodynamics 2: 301 cards
+- Thermodynamics 2: 302 cards
 - Vibration Engineering: 34 cards
 - Workshop Theory and Practice: 137 cards
