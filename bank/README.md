@@ -31,7 +31,7 @@ then run SYNC.bat on the PC.
 - Machine Design 1: 1112 cards
 - Machine Design 2: 1631 cards
 - Machine Elements: 198 cards
-- Machine Shop Theory: 760 cards
+- Machine Shop Theory: 759 cards
 - Manufacturing and Industrial Processes: 294 cards
 - Materials Science and Engineering for ME: 731 cards
 - Mechanics of Deformable Bodies: 513 cards
