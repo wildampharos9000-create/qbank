@@ -1,32 +1,41 @@
-# QBank skills — install bundle & status (2026-07-17)
+﻿# QBank skills: what is here and how they are installed
 
-These are UPDATED copies of the skills that maintain the ME-board question bank.
-**Installing them is a manual step you do — I can't register skills into your app from
-a session.** In the desktop app: Settings -> Capabilities (Skills), and for each folder
-below add/replace the skill from its `SKILL.md` (copy the whole folder, scripts
-included). Until you install them, your live skills are the OLD versions.
+This folder holds the master copies of the project's skills (saved to GitHub with
+the rest of `QBANK`). Updated 2026-11-15, edit list batch E1.
 
-## What changed, per skill
-- **answer-verification** — REWRITTEN. Iron Rule (no "verified" without a written
-  receipt), audit-first workflow, stem-integrity gate, `qbank_lint.py` enforcement
-  gate. + MANIFEST.md (literal checklist) + PROJECT-PROFILE.md. Scripts: qbank_audit,
-  qbank_reflag, qbank_lint.
-- **topic-tagging** — NEW skill. Closed list at the SUBJECT level, but EXTENSIBLE at
-  topic/subtopic level: coin a new specific subtopic (or topic) under an existing
-  parent instead of dumping in "General". Scripts: topic_vocab, topic_check (+ shared
-  qbank_audit).
-- **question-extraction** — UPDATED. Schema corrected 13 -> 15 columns (Topic +
-  Subtopic, filled later by topic-tagging); added a Stem-integrity section + the
-  stem-integrity addendum so truncated stems are caught at the source.
-- **anki-deck-builder** — UPDATED (small). Now aware of the new `NEEDS REVIEW` / `dupe`
-  statuses from the honest re-flag; includes needs-review cards tagged, excludes
-  corrupted/dupe, status mapping matches the app.
-- **primer-builder** — UNCHANGED. Already topic-aware and decoupled from the
-  flag/verification mechanics; nothing this session affects it. Included here only so
-  the bundle is complete.
+## The skills
 
-## Shared scripts
-`qbank_audit.py` (defect scan), `qbank_reflag.py` (honest bulk re-flag), `qbank_lint.py`
-(verification gate), `topic_vocab.py` + `topic_check.py` (topic vocabulary + gate).
-Need `openpyxl` (`pip install openpyxl`). Run directly from this folder anytime, e.g.
-`python3 QBank App/skills/answer-verification/scripts/qbank_lint.py "<workbook folder>"`.
+| Skill | Job | State |
+|---|---|---|
+| `reading-pack-builder` | Long teaching notes: lesson packs (continuous or by days), subject pages, note trees for a book | Rewritten 2026-11-15. Merges the old reading-pack-builder, article-page-creator and primer-builder. |
+| `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15. Replaces study-material-builder. |
+| `card-builder` | New cards written into the master workbook | New 2026-11-15. Replaces anki-deck-builder (the app replaced Anki). |
+| `question-extraction` | Cards read out of source files | Old (2026-07). To be rewritten in batch E2 as the second filter after the reading program. |
+| `answer-verification` | Checking card keys | Old (2026-07). Batch E2: cheaper in tokens. |
+| `topic-tagging` | Subject Area / Topic / Subtopic | Old (2026-07). Batch E2: second filter after the classifier. |
+
+All three document-writing skills run the `declauding` skill on their prose before delivery.
+
+The retired skills (anki-deck-builder, article-page-creator, primer-builder) are in
+`QBANK\_Archive\skills-before-2026-11-15`.
+
+## Where Claude finds them
+
+- **Claude Code on this PC**: copies of the three new skills are in
+  `C:\Users\mqrkd\.claude\skills\`. After changing a skill here, copy its folder
+  there again (or ask Claude to).
+- **Claude account (app, Cowork, chat)**: the three new skills were uploaded on 2026-11-15 as the zip files in this folder. After changing a skill, rebuild its zip (forward-slash paths) and upload it again. The description in the SKILL.md header must be one plain line with no < or > (a folded `>-` block is refused as invalid characters).
+
+## Scripts
+
+- `reading-pack-builder\scripts\pack_lint.py`, `article_lint.py`: pack and subject-page checks.
+- `reviewer-builder\scripts\reviewer_lint.py`: reviewer note checks.
+- `reviewer-builder\scripts\drill_check.js`: runs a `.drill.json` through the app's own
+  drill engine (`web\js\drill.js`) 300 times per problem. Run it from this folder tree
+  (it finds the engine by its own location) with `QBank App\buildtools\node\node.exe`.
+- `card-builder\scripts\add_cards.py`: checks new cards and appends them to the master
+  workbook with a backup.
+- `answer-verification\scripts\`, `topic-tagging\scripts\`: unchanged since July.
+
+Python needs `openpyxl` (`pip install openpyxl`).
+

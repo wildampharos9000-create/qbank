@@ -1,109 +1,86 @@
 ---
 name: topic-tagging
-description: >-
-  Assign or repair the Topic / Subtopic classification of a question bank against a
-  fixed, authoritative taxonomy. Use when the user wants to "tag the questions by
-  topic", "fix the topic column", "re-tag", "classify these questions", "why is this
-  under the wrong subject", or after the audit reports TOPIC_LEAK / TOPIC_MISSING /
-  TOPIC_PENDING. Works by having the model pick from a CLOSED per-subject list (never
-  free text), and closes with a deterministic checker that rejects any topic that
-  does not belong to the question's subject. Built to run correctly on a low
-  model, because the legal choices are enumerated and the check is mechanical.
+description: File the cards of John's MASTER Question Bank.xlsx under Subject Area, Topic and Subtopic from TOPIC OUTLINE.md, and settle card types, as the second filter after the free classifier on the PC (classify.py). The classifier suggests; this skill reads each suggestion with its question and decides Y (take it), K (keep, and stop asking) or C (both wrong, file it here), files cards with no topic or off the outline by hand, and writes everything through the classifier's own apply step with a backup and undo record. App edits are authoritative and are never moved. Use when the user says tag, re-tag, fix the topics, decide the classifier suggestions, why is this card under the wrong subject, or after new cards land with no filing.
 ---
 
-# Topic Tagging (closed-list, checked)
+# Topic tagging (second filter after the classifier)
 
-Classify each question into `Topic` (and `Subtopic`) so the app's course-outline
-browse is trustworthy. The failure this prevents: a sewage question filed under
-"Differential equations", or a spring factor-of-safety question under "Fire
-protection". Those happen when tags are assigned as free text by content similarity
-with no guardrail. The guardrail here is a **closed list per subject**.
+Two passes, in this order:
 
-## The rules: subject is fixed, the taxonomy is EXTENSIBLE
+1. **The classifier** (`QBank App\tools\classify.py`, free, runs on the PC; full run
+   with `CLASSIFY-CARDS.bat`, card types also checked by every sync) compares every
+   card with the cards most like it and suggests a different place or card type where
+   both of its checks agree. It is right about four times in five, so it never moves a
+   card's filing by itself. It writes `classify\last-proposals.json` and
+   `classify\SUGGESTIONS.xlsx`.
+2. **This skill** decides each suggestion with the question in front of it, and files
+   what the classifier cannot (cards with no topic, cards off the outline, a new sheet).
 
-1. **Subject is fixed and never crossed.** A question's subject is the workbook it
-   lives in (MATH / MD / PIPE). Tag it by CONTENT, but the topic you choose must
-   belong to a subject — you never invent a cross-subject link. (A general-reviewer
-   question about chemistry sitting in the PIPE bank is tagged `Chemistry`, which is
-   a MATH-subject topic used by content — that is allowed and expected.)
+## Fixed points
 
-2. **Prefer an existing topic/subtopic** from `topic_vocab.json`.
+- **The outline is the list of places.** `QBANK\TOPIC OUTLINE.md`: `### Subject Area`,
+  `- **Topic**`, indented `- Subtopic`. Every place written must be on it, spelled
+  exactly. Up to 5 subtopics per card, joined with `"; "`.
+- **App edits are authoritative** (John, 2026-11-15). Topics and subtopics John makes
+  or sets in the app stay; the sync adds new names to the outline
+  (`outline_sync.py --write`). A name missing from the outline means the outline is
+  behind: never move cards out of it. Cards whose filing was set on the phone are
+  listed in `classify\locked.json` with a time; `apply_tags.py` refuses to move them.
+- **Card type**: `Problem solving` when a value is computed from given data; `Theory`
+  (John says "MCQ") for recall, a law or code value, a formula to recognise, or a
+  question that needs its options; `Direct answer` for open recall cards.
+- Filing never touches the question, options, key, Status or Basis.
 
-3. **If nothing fits, EXTEND the taxonomy — do not force-fit or dump in "General".**
-   - No subtopic fits under the right topic? **Create a new, specific subtopic** under
-     that topic (a short descriptive name). Never leave the subtopic blank and never
-     use "General" as a dumping ground when a real subtopic is describable.
-   - No topic fits under the right subject? **Create a new topic** under that subject,
-     then REGISTER it: add it to `topic_vocab.json` under the correct subject so the
-     checker stays authoritative. New topics should be rare; new subtopics are normal.
-   - Extension only ever adds a child under an EXISTING parent in the correct subject.
-     It never creates a new subject and never moves an item across subjects.
+## How to decide
 
-"General" is a valid bucket only for items that genuinely have no more specific
-subtopic (a true catch-all definition). If you can name what the item is about, that
-name is the subtopic.
+- File by what the card tests, not a word in it ("bacteria in sewage" tests wastewater,
+  not biology).
+- Keep similar cards together. Choices made on 2026-11-15 (log `logs\tools.md`): pure
+  torsion goes to Mechanics of Deformable Bodies > Torsion, shaft design to Machine
+  Design 1 > Shafts & keys, punching force to Sheet-metal & press work.
+- Where the outline has two near-identical subtopics ("Foundation design" and
+  "Foundation design & materials"), keep the card where it is (K).
+- Names the classifier makes up and the outline lacks ("Solving", "Metrics and
+  performance") are never used: C with an outline place, or K.
+- A family of cards filed wrong together is not caught by the classifier. When a
+  decision exposes one, run `review.py cards --ids-file` on that family.
 
 ## Workflow
 
-**Step 0 - Build the controlled vocabulary (once).**
-```
-python3 scripts/topic_vocab.py "FOLDER-with-TAXONOMY-and-TOPIC-OUTLINE" --out topic_vocab.json
-```
-This reads the human-authored taxonomy (GROUP I = MATH, II = PIPE, III = MD) and emits
-`topic_vocab.json`: for each subject, the allowed topics and their subtopics. This is
-authoritative — it is NOT derived from the current (possibly wrong) tags, so it can't
-inherit their errors. If it reports UNMAPPED courses, add them to `OVERRIDES` at the
-top of the script and re-run.
+Scripts: `QBank App\skills\topic-tagging\scripts\` (they use `QBank App\tools\classify.py`).
+Python is `py`; Excel closed. Work folder: `Set aside (not for extraction)\Old work files\scripts-<date>-tags-<name>`.
 
-**Step 1 - Find what needs tagging.**
-```
-python3 scripts/topic_check.py "WORKBOOK-FOLDER" --vocab topic_vocab.json
-```
-Writes `topic-check.json`. Verdicts per row: `OK`, `WRONG_SUBJECT` (hard error —
-topic belongs to another subject), `UNKNOWN_TOPIC` (not in any list — a name variant
-or off-list), `PENDING` (blank / `Unclassified (pending re-tag)`). Re-tag every row
-that is not `OK`.
+1. Read `_CONTEXT\STATE.md` (top), `OPEN.md` and the last entries of `logs\tools.md`.
+2. **Classifier suggestions.** Run the classifier if its output is old
+   (`py "QBank App\tools\classify.py"`, a few minutes), then `py review.py suggestions`.
+   Pages `Topic-NN.txt`, `Subtopic-NN.txt`, `Type-NN.txt`, 150 lines each:
+   ```
+   7| TD1>Ideal gas>Processes ==> TD2>Gas cycles>Otto cycle [s]
+     Q: An Otto engine has a compression ratio of 8 ... || A: 56.5%
+   ```
+   Write one line per item in `dec-T00.txt` (for Topic-00), `dec-S00.txt`, `dec-Y00.txt`:
+   `7 Y`, `8 K`, `9 C TD2>Gas cycles>Diesel cycle` (subtopic pages: `C <Subtopic>`;
+   type pages: `C Theory`). Every line of a page gets a decision.
+3. **Hand filing.** `py review.py cards --blank` (no topic), `--off` (off the outline),
+   `--sheet "<sheet>"` (a new batch) or `--ids-file <file>`. It writes `Cards-NN.txt`
+   and `outline.txt` (the places of only the areas involved). Write `tags.txt`:
+   `MD|MD Elements & MCQ|1 => ME > Bearings > Rolling bearings`.
+4. **Check, then write**: `py apply_tags.py <work>` checks every place against the
+   outline, the phone locks and the card's current filing, and prints the problems;
+   fix until clean. Then `py apply_tags.py <work> --go`: written through
+   `classify.apply_changes` (backup `QBank App\backups\master-pre-classify-<time>.xlsx`,
+   undo with CLASSIFY-CARDS.bat, U), and K cards added to `classify\keep.json`
+   (backed up first) so the classifier stops suggesting them.
+5. **Check the whole bank**: `py review.py check` counts cards off the outline; it must
+   not go up. Then in `QBank App`: `buildtools\node\node.exe tools\build-data.js` and
+   `buildtools\node\node.exe tools\test-logic.js`. Ask before `SYNC.bat`.
+6. **Record** in `_CONTEXT\logs\tools.md`: counts of Y / K / C / hand-filed, cards
+   written, backup and undo record, off-outline count before and after, work folder.
+   Update `OPEN.md`.
 
-**Step 2 - Classify from the closed list, one subject at a time.**
-For each row to fix, read the QUESTION, then choose the single best topic **from that
-subject's list in `topic_vocab.json`** — you may not type a topic that is not on the
-list. Then choose the best subtopic under that topic (or leave subtopic blank if none
-fits). Write `Topic` and `Subtopic`. Guidance:
-- Classify by what the question TESTS, not by a surface word. "Most of the bacteria in
-  sewage are..." tests wastewater knowledge -> PIPE `Plant utilities & water systems`
-  / `Sewage & waste`, regardless of the word "bacteria".
-- If two topics fit, pick the more specific. If genuinely none fit, use the subject's
-  closest general topic and note it; do not invent a new topic name.
-- Do numeric batches: pull the sheet to JSON, propose `{row: [topic, subtopic]}`, and
-  apply with a script — but validate every proposed topic against the closed list
-  BEFORE writing (reject anything not in the subject's list).
+## Outline changes
 
-**Step 3 - Check to close. Not done until WRONG_SUBJECT = 0.**
-```
-python3 scripts/topic_check.py "WORKBOOK-FOLDER" --vocab topic_vocab.json
-```
-Must report `WRONG_SUBJECT: 0`. `PENDING` should trend to 0 as you tag. `UNKNOWN_TOPIC`
-should be 0 (any left are name typos — fix the tag to match the vocabulary exactly).
-
-## Notes for this project
-- MATH topic tags were ~72% scrambled by an earlier pass and were quarantined to
-  `Unclassified (pending re-tag)` — MATH needs a full re-tag from the closed list.
-  MATH keys/answers are fine; only the topic column is being rebuilt.
-- The bank's Topic values follow `TOPIC OUTLINE.md` naming; the vocabulary builder
-  uses those names so tags match the app's course-outline tree exactly.
-- Re-tagging only touches `Topic` / `Subtopic`. Never change `Question`, options,
-  `Answer`, or `Flag` here — that's the answer-verification skill's job.
-- After a re-tag, rebuild the app bundle: `node QBank App/tools/build-data.js "SOURCE-FOLDER"`.
-
-## Authority of the subject-area list (added after the General Mathematics incident)
-
-The vault's Master Topic Index is the single authority on WHICH subject areas exist
-and which topics belong to each course. The tagging outline (TOPIC OUTLINE.md) must
-mirror it, never lead it: one production incident lumped five precalculus topics
-under Calculus 1 because a regenerated outline had silently diverged from the master
-index's General Mathematics split, and the error surfaced only when a reader opened
-the wrong-shaped course. Before any re-tag or outline regeneration, diff the
-outline's course list against the master index and reconcile toward the index.
-Display-only areas (supplementary articles beyond the bank) must NOT enter the
-outline at all — the outline is this skill's closed vocabulary, and padding it with
-question-less areas corrupts the per-subject choice lists the checker enforces.
+New topics are rare and are John's call (he makes them in the app; the sync carries
+them to the outline). If no place fits, file at the closest place, list the cards in
+`OPEN.md` and propose the new topic or subtopic to John. Do not edit `TOPIC OUTLINE.md`
+by hand without his yes; if he agrees, add it under the right parent, then file.

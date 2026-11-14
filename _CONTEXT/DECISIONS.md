@@ -9,7 +9,7 @@ Changed only when a decision changes; the log entry that changed it is named in 
 - To extract: `QBANK\To extract\`. Done: `QBANK\DONE\ALL REVIEWERS\`. Not for extraction: `QBANK\Set aside (not for extraction)\`. Old scripts: `Set aside (not for extraction)\Old work files\scripts-20261011`.
 - App: `QBANK\QBank App` (web/, android/, android-src/, tools/). GitHub repo `wildampharos9000-create/qbank`, private, branch main.
 
-- Git (from 2026-11-14) [tools.md 2026-11-14]: `QBANK` is a Git checkout of the `qbank` repository. `.gitignore` lists what stays on the PC (token, master workbook, backups, source reviewers, `Set aside`, `_Archive`, `_References`, rebuildable folders). The repository folders `app`, `bank`, `notes`, `sync` are left out of the checkout (sparse checkout) and are written only by `publish.js` and the phone. `tools\git-save.ps1` commits and pushes the project files at the end of every sync; Git gets the token through `tools\git-credential-qbank.sh` (reads `publish-token.txt`, never prints it). Git itself: `C:\Program Files\Git\cmd\git.exe`.
+- Git (from 2026-11-14) [tools.md 2026-11-14]: `QBANK` is a Git checkout of the `qbank` repository. `.gitignore` lists what stays on the PC (token, master workbook, backups, source reviewers, `Set aside`, `_Archive`, `_References`, rebuildable folders). The repository folders `app`, `bank`, `notes`, `sync` are left out of the checkout (sparse checkout) and are written only by `publish.js` and the phone. `tools\git-save.ps1` commits and pushes the project files every 30 minutes (scheduled task "QBank Save Work", since 2026-11-15); Git gets the token through `tools\git-credential-qbank.sh` (reads `publish-token.txt`, never prints it). Git itself: `C:\Program Files\Git\cmd\git.exe`.
 - Work now happens in Claude Code on the PC (folder `QBANK`), not Cowork. The Cowork rules "commit under a new name / check md5" no longer apply.
 
 ## Question bank
@@ -40,13 +40,18 @@ Changed only when a decision changes; the log entry that changed it is named in 
 - Design file in Figma: "QBank app screens" https://www.figma.com/design/r49RIQ5Y8gzLxLIqcT1Gh2 (Light mode only; Starter plan). Screens are built with use_figma; html_to_figma does not work from the sandbox.
 
 ## Sync and PC programs
-- Background sync every 30 minutes (Windows scheduled task, `sync.ps1 -Auto`): phone edits -> workbook -> build -> publish -> read reviewers (24 min) -> work record.
+- One sync launcher (John, 2026-11-15): `SYNC.bat` only. Started by hand it stops a running sync first, then syncs; STOP-SYNC.bat and PUBLISH.bat are in `_Archive`. The sync is only: phone edits -> workbook -> outline (outline_sync) -> card types -> build -> publish.
+- Background jobs (all hidden, set up by SETUP-AUTO-SYNC.bat, one log each in `QBank App\sync`): "QBank Sync" (`sync.ps1 -Auto`, :00/:30, never stops a running sync), "QBank Read Reviewers" (`read-reviewers.ps1 -Auto`, :05/:35, 25 min, cut off at 28 min; a file the reader hangs on twice is set aside), "QBank Save Work" (`save-work.ps1 -Auto`, :15/:45: context.py then git-save). Anything new that should run by itself gets its own task, not a step in the sync. (tools.md 2026-11-15)
+- App edits are authoritative (John, 2026-11-15): topics and subtopics John makes in the app are kept and are added to TOPIC OUTLINE.md (`outline_sync.py --write`, run by every sync since 2026-11-15). A name missing from the outline means the outline is behind; never move cards out of it. "A; B" in Subtopic = two subtopics. (tools.md 2026-11-15)
 - For Subject Area, Topic, Subtopic and Type, a phone edit is written even when the workbook no longer matches its recorded "was" value; other fields still refuse. (tools.md 2026-11-12)
-- Classifier: card type may be written by the program when sure; topic and subtopic are never written without John's Y/K in SUGGESTIONS.xlsx.
+- Classifier: card type may be written by the program when sure; topic and subtopic are never written without a Y/K decision (John asked Claude to make these decisions, 2026-11-15). Card types: John calls them "problem solving / MCQ"; the workbook label for MCQ is still `Theory`.
 - The reading program skips `_READ`, `DONE`, `_DUPLICATES`, `LOOKSFAM`, `_work_tmp`, `_SET ASIDE - TEXTBOOKS`, `Reference Books & Reviewers` (config `intake-config.json`).
 
 ## Writing
 - Chat replies: plain language, no internal shorthand. Study material: professor register, no gimmick headers; generated content is never self-aware about its sources or the project.
+- Skills (2026-11-15, batch E1) [tools.md 2026-11-15]: long notes = `reading-pack-builder`, reviewers / formula sheets / lesson drills = `reviewer-builder`, new bank cards = `card-builder`. anki-deck-builder, article-page-creator, primer-builder and study-material-builder are retired. Master copies in `QBank App\skills`, Claude Code copies in `C:\Users\mqrkd\.claude\skills`.
+- Every skill that writes a document runs the declauding skill on its prose (John, 2026-11-14). Existing reading packs: only Machine Design 1 and Power Plant Engineering for now.
+- Reading pack content standard (John, 2026-11-14): quick facts in callout boxes (Capote and Mandawe manner) on top of the existing callouts, plus in-depth discussion and worked examples (Agulan, Mallare, Cengel and Boles, Khurmi and Gupta), and a diagram wherever possible.
 
 ## Screen layout (2026-11-14, edit list batch A)
 - Bottom bar: Today, Library, Review, Drill, Cards. Review holds only Reviewers and Lesson drills. Cards holds the review sets and the card browser (the outline and source trees open from there). Custom drill sets stay on Drill; lesson drills are on Review.

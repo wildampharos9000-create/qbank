@@ -1,0 +1,525 @@
+---
+name: reading-pack-builder
+description: Write reading packs for John's ME board vault - long teaching notes that let a reader skip the lecture and still answer the problem set. Three shapes - a lesson pack built from named decks, lesson PDFs or reviewer chapters (continuous, or split into days when a day count is given); a subject-area page in the manner of an encyclopedia article; and a numbered note tree that digests a book or standard. Use when the user asks for a reading pack, lecture material, a primer, study notes on a named source, an article page for a subject, or to make a book or chapter digestible. Replaces the old article-page-creator and primer-builder skills. Short exam-focused reviewers and drills belong to reviewer-builder; bank cards belong to card-builder.
+---
+
+# Reading Pack Builder
+
+A reading pack is a **study runway**. A reader with the prerequisites who has
+not attended the lecture reads it front to back and can then answer the problem
+set without opening the slides. It is not a summary, an outline, or a formula
+sheet with commentary.
+
+This skill merges three older ones (2026-11-15, edit list batch E1):
+- `reading-pack-builder` gave the lesson-pack shape, citations, worked-example
+  rules, footnoted corrections, appendices, figures and the pack linter. All
+  of it is kept.
+- `article-page-creator` gave the subject-area page shape, the coverage
+  contract against the topic outline, the word floor and the TeX hazard list.
+  Kept as Shape 2.
+- `primer-builder` gave the numbered note tree for a book or standard. Kept as
+  Shape 3. Its "Jargon decoder" and "Theory check" callouts now serve every
+  shape.
+- Dropped: the old Wikipedia lead with exam-weight facts, "Further study"
+  reading lists, the July paths (`ME FILES V2`, `Obsidian/Mechanical
+  Engineering`), the device-bridge delivery steps and the Cowork mtime guard.
+
+## Which skill does what
+
+| Deliverable | Skill |
+|---|---|
+| Long teaching note (pack, subject page, note tree) | **this skill** |
+| Short exam-focused reviewer (terms, formulas, worked answers, traps) plus its `.drill.json` | `reviewer-builder` |
+| New cards in the master workbook, review sets, Anki export | `card-builder` |
+| Cards read out of a source file | `question-extraction` |
+
+## Pick the shape first
+
+| The request | Shape |
+|---|---|
+| Named decks, lesson PDFs or reviewer chapters, often with a problem set | **1. Lesson pack** (continuous by default) |
+| ...and the user names days or nights ("3-day pack", "1 night") | **1. Lesson pack, day mode** |
+| One page for a whole subject area or topic outline branch | **2. Subject page** |
+| A book, standard or long reviewer with no lesson deck behind it | **3. Note tree** |
+
+If it is genuinely ambiguous and expensive, ask once; otherwise pick and say
+which. Compressing N days into fewer is reorganizing, never deleting.
+
+## The content standard (John, 2026-11-14, every pack from now on)
+
+Two layers in every section:
+
+1. **Quick facts in callout boxes, in the manner of Capote and Mandawe.** Short,
+   exam-ready statements a reader can scan in seconds: a definition, a typical
+   value range, a board-fixed convention, a one-line rule. Use `> [!tip] Quick
+   fact` (one fact per box, or a short list of related facts). They come on top
+   of the callouts already in use; they never replace the teaching prose.
+2. **In-depth discussion and worked examples, in the manner of Agulan, Mallare,
+   Cengel and Boles, Khurmi and Gupta.** The mechanism explained through
+   physics, derivations where the board needs them, every worked example in
+   full.
+
+**A diagram wherever one is possible**: schematic, T-s or P-v plot, free body,
+cross-section, flow path. Extract it from the source or draw it (see Figures).
+Where a diagram cannot be drawn cleanly, describe it in words.
+
+When checking an existing pack against this standard (batch F), report what is
+missing (quick-fact callouts, diagrams) before changing anything. Do not rework
+a pack wholesale unless John asks.
+
+## Rule zero: never self-aware about production
+
+The text may help the reader **navigate** ("Section 7 is the performance
+calculation", "this builds on Day 2's control volume"). It never mentions
+**production**: extraction, OCR, tools, token budgets, what was hard to read,
+what was skipped, the question bank, the taxonomy, tagging or coverage
+decisions. Coverage gaps go in the source index as facts ("the deck is
+image-only; cited by slide title"). Source attribution is a citation, never a
+framing sentence like "The official course description reads:". Test each
+paragraph: would it appear in a printed textbook chapter? If not, cut it.
+
+## Voice (professor register)
+
+John, 2026-07: "very AI - too shallow. I need to read it like an actual professor."
+
+1. Plain, descriptive headings. No gimmick titles.
+2. No consumer-life metaphors, no personification. A comparison stays only when
+   it carries real explanatory weight (a standard textbook example, actual
+   engineering practice, the principle restated in numbers).
+3. Explain the mechanism through physics, then give the number.
+4. Define every term of art at first use (`[!info]` definition block).
+5. Explain, do not name-drop: if the source cites a case, tell what it showed.
+6. Honest status: exact result vs idealization, physical law vs board-fixed
+   definition ("1 boiler hp = 35,322 kJ/h is a definition"). A contested claim
+   gets a `> [!question] Theory check` saying who disputes it.
+7. Bold the load-bearing phrases, so the bold alone recovers the argument.
+8. One idea per paragraph; three or more parallel items become a list.
+9. Tight prose around the math. John has asked for less commentary, not more.
+10. Nothing invented. Outside context is labelled as such.
+
+## Inputs (gather all before drafting)
+
+1. The source decks and handouts; note slide and page counts.
+2. Reviewer chapters, often scanned (Capote and Mandawe, Mallare, Agulan,
+   reviewer PDFs under `QBANK\DONE\ALL REVIEWERS`); note the pages used.
+3. The problem set, if one exists. It drives depth and order.
+4. Property tables the problems need. Parse them into Python once and compute
+   from them.
+5. Prior packs on the topic: carry their worked examples and figures forward.
+6. The target subject's existing notes and its `N. Course Overview.md`.
+7. `QBANK\TOPIC OUTLINE.md`: the authoritative subject / topic / subtopic list.
+   The pack's `topic` and `subtopic` properties use these names exactly.
+8. Bank cards on the topic (read their stems, never cite them): they show which
+   concepts the board asks and how deep.
+9. Day budget, only if the user gave one.
+
+## Source extraction
+
+Extract once into a work folder and read from the extracts afterwards.
+
+```bash
+for p in $(seq 1 $N); do pdftotext -f $p -l $p -layout deck.pdf extract/deck/p$(printf %02d $p).txt; done
+pdftoppm -r 110 -png deck.pdf extract/deck/pg
+pdftoppm -r 200 -gray -png -f A -l B chapter.pdf scan/ch4
+for p in scan/ch4*.png; do tesseract "$p" "ocr/$(basename "$p" .png)" --psm 4; done
+pdfimages -list deck.pdf ; pdfimages -png -p deck.pdf imgs/deck/i
+```
+
+- If a PDF command times out, do not guess its output: rerun it page by page or
+  in chunks of at most 5 pages.
+- Drop images that repeat on more than two pages (backgrounds, logos) and
+  anything under about 120 px; triage the rest on a contact sheet.
+- Read page renders for what the text layer loses (tables, equations drawn as
+  images, figure labels). OCR of formulas is unreliable: check every formula
+  against the scan.
+
+## Planning and filing
+
+Write the plan and confirm it with the user before writing prose:
+
+- **File map**: note title, target folder, sources feeding it (deck + slide
+  range, handout pages, reviewer pages, prior pack sections).
+- **Split rule** for multi-subject sources: ideal-cycle theory to the
+  thermodynamics subject; plant hardware and plant problems to the plant
+  subject; fuels and combustion to combustion; fans and pumps to fluid
+  machinery. Cross-link both ways. **File by topic outline, not by which course
+  the deck came from.**
+- **Vault convention**: vault root `C:\Users\mqrkd\Desktop\Claude\PROJECT\Subjects\`,
+  groups `Mathematics`, `Power and Industrial Plant Engineering`,
+  `Machine design`. Each subject folder holds `N. Course Overview.md`, numbered
+  notes `N.x Title.md` at the subject root, `Images\`, `Reading Packs\`,
+  `QBANK data\`. No colons in file names.
+- **Superseded packs** move to `_superseded\` (or the subject's `_Superseded\`)
+  with a manifest table mapping every old section to its new home. Nothing is
+  deleted.
+
+### How the app picks packs up (`QBank App\tools\build-data.js`)
+
+- A note with `type: reading-pack` anywhere under `PROJECT\Subjects` (outside
+  `_` folders and outside a `Reading Packs` folder) becomes a **Library pack**,
+  listed under its frontmatter `subject`, which must match a course name. The
+  leading number in the file name (`9.8`, `14.4`) orders it.
+- File names containing `Day` or `Night` are **left out of the Library**.
+  Day-mode packs are for Obsidian reading.
+- A `reading-pack` or `formula-sheet` inside a `Reading Packs` folder is listed
+  as a **reviewer** on the Review tab instead. So is every note in
+  `PROJECT\PIPE TUTOR`.
+- Figures are found by file name anywhere in the vault (`![[name.png]]`) and
+  shrunk to WebP. A name that does not resolve is reported as "pack image not
+  found" in the sync log.
+
+## Shape 1. Lesson pack
+
+### Continuous mode (default)
+
+```
+---
+frontmatter (see project profile)
+---
+# <Topic>
+> [!abstract] Overview
+> - bold-led bullets: what the pack covers, section by section
+> - which PS problems are worked here, and which live in another note
+
+**Sources.** decks, handouts, reviewer pages, with the short citation form of each
+**How to read this pack.** which sections are description, which are calculation
+**Assumed background.** with [[links]] to the notes that supply it
+
+## 1. <Section>          numbered H2 sections, H3 subsections (7.1, 7.2 ...)
+> [!tip] Quick fact       short exam-ready facts (content standard, layer 1)
+> [!info] Term            definition blocks
+> [!example] Worked Example N. <title> (Sample Problem k)
+> > [!success] Answer
+> [!note]                 where an assumption lives, what the board tests
+
+## N. Self-checks         5 to 8 folded questions
+## Appendix A. Formula sheet
+## Appendix B. Board traps
+## Appendix C. Source index
+## Appendix D. ...        optional (course context, PS readiness map)
+
+[^footnote-id]: corrections, after the appendices
+```
+
+Worked examples sit inside the section that teaches their method, labelled with
+their problem-set number.
+
+### Day mode (only when the user gives a day count)
+
+```
+# <Topic> - <N> Day Reading Pack
+Header block: coverage, source decks + slide counts, how to use it, assumed background
+
+# Day 1 - <plain descriptive title>
+> [!abstract] What this day is for
+## <Section>
+> [!quote] Slides 12-14
+> [!example] Worked example
+> [!note] Teaching note
+> [!question]- Self-check         3 to 6 per day; answers in a nested fold
+# Day 2 ... Day N
+# Appendix A - Consolidated formula sheet
+# Appendix B - Error register / traps
+# Appendix C - Source index
+# Appendix D - Problem set readiness map   [only when a PS exists]
+```
+
+Sizing: a 60-slide deck is 3 to 4 days; 75 slides of equation-heavy material
+is 2 to 3 days; a day past about 2,500 words of prose plus examples is split.
+
+### Sequencing (both modes)
+
+Foundational, then applied, then computational: concepts and the system-level
+picture; component description; performance metrics and definitions by
+convention; full energy balances and multi-step computation last. With a
+problem set, work backwards from what each question needs.
+
+## Shape 2. Subject page
+
+One long page for a subject area or an outline branch.
+
+```
+# <Subject area>          exactly one H1
+Lead: 3 to 6 paragraphs, no heading: what the subject is, where it is used,
+      how it connects to its neighbours (with [[links]] to sibling pages when
+      the course title is wider than the page)
+## <Section>              one per outline topic, plus textbook-skeleton extras
+### <Subsection>          one per outline subtopic, or a declared merge
+#### <Sub-subsection>     clusters too specific for H3
+## Self-checks
+## Appendix A. Formula sheet / B. Board traps / C. Sources
+```
+
+- **Coverage contract**: every outline topic under the area maps to an H2,
+  every subtopic to a heading or a declared merge in `map.json`
+  (subtopic -> heading). Write the merges at skeleton time.
+- Use a standard textbook table of contents as the skeleton and graft the
+  outline's topics onto it.
+- **Word floor 1,500**; plan first drafts at 1,600 or more (math-heavy pages
+  count fewer words than they look). Heavy areas run 2,500 to 3,500.
+- At least one `[!example]` per major section.
+- Lint with `scripts/article_lint.py` (coverage, word floor, self-awareness)
+  and then with `scripts/pack_lint.py`.
+
+## Shape 3. Note tree (a book, standard or long reviewer)
+
+- **Home note** at the root: what the source is, the one central idea, how to
+  read the notes, a start-here pointer, a fully linked table of contents.
+- **Central-concept note** when one idea underpins everything, linked from
+  every mention.
+- Numbered hierarchy `Unit N - Title\N.M Title.md`; every folder gets a
+  `<FOLDER> - Index.md` that narrates how its children fit together.
+- One core idea per leaf, stated first in a `[!summary]`, about 400 to 900 words.
+- Every leaf ends with `## Links`: previous / next / parent index.
+- Index notes carry frontmatter too (`type: index`).
+- Confirm the numbered outline with the user before drafting; draft leaves
+  bottom-up; write index notes and Home last.
+- Sizing: a chapter is one unit of 4 to 8 leaves; a full book is built unit by
+  unit, with Home marking what is covered in full.
+- Check: no orphans, every wikilink resolves, prev/next chains complete.
+
+## Definition blocks
+
+```markdown
+> [!info] Degrees of superheat
+> **Degrees of superheat** is the difference between the actual temperature of a
+> superheated vapor and the saturation temperature at its pressure.
+>
+> One or two sentences of explanation: mechanism, where it shows up in a plant.
+>
+> Formula: $^\circ\text{SH} = t_{\text{actual}} - t_{\text{sat}}$
+>
+> Units:  deg C ( deg F)
+>
+> Example: steam at 300  deg C and 5 MPa, $t_{\text{sat}} = 263.94\ ^\circ\text{C}$: 36.06  deg C.
+>
+> *(Agulan L1.0, slide 24)*
+```
+
+Omit a line only when it has no content. Lists of advantages, types and
+components are tables or bullet lists, not one block per item.
+
+## Citations are non-negotiable
+
+Every block of source-derived content carries its source:
+`*(Agulan L2.1, slide 23)*`, `*(Capote & Mandawe p. 421)*`,
+`*(Mallare Deck 2, slide 41)*`. Ranges are fine; silence is not. Appendix C is
+built from these. Never cite the question bank.
+
+## Worked examples
+
+Reproduce every worked example and every problem-set problem in full, filling
+in the steps the source skipped.
+
+- **Compute before writing.** Solve each note's examples in a Python script
+  (`solve/sNN.py`) reading the parsed tables; copy numbers from its output.
+  Cross-check steam states with IAPWS-IF97 (`pip install iapws`).
+- Problem statement with citation, then a one-line **Basis** (assumptions,
+  tables).
+- Bold step headers; under each, the equation, the substitution line, the
+  result, each on its own line. **Units carried through every substitution.**
+- Table lookups show the bracketing rows as a small table with the
+  interpolated row in bold, then the factor $f$ and the result.
+- Final answer in a nested `> > [!success] Answer`.
+- **Never leave self-correcting narration** ("too large, recheck",
+  "recompute:"). Fix the numbers offstage. Teaching the reader to sanity-check
+  an answer is welcome.
+- Ambiguous problems: state the assumption in Basis and footnote it. Wrong
+  source answers: give the correct one, footnote the printed one and where it
+  went wrong. A source formula that disagrees with its own example: use the
+  correct form and footnote both.
+- When the source has theory only, build board-format examples on its own
+  relations and say so in the header.
+
+## Corrections: footnotes
+
+The text states the **corrected** information. Each correction gets a marker at
+the corrected statement and a definition after the appendices:
+
+```markdown
+[^isolated]: The lecture states that "the entropy of any isolated system always
+increases." The law also covers the reversible limit, in which the entropy stays
+constant; the correct statement is that it **never decreases**. *(Agulan L1.0, slide 27)*
+```
+
+Short kebab-case ids. Never a callout per correction, never a footnote
+definition inside a callout. Also footnote table-edition differences
+(Keenan-Keyes vs Cengel/IAPWS), misprints and impossible data. Recompute before
+calling something an error.
+
+## Self-checks
+
+Folded, testing reasoning and traps rather than a number three lines up:
+
+```markdown
+> [!question]- 2. An engine has an IMEP of 1050 kPa and a BMEP of 900 kPa. What
+> happens to its mechanical efficiency at half load?
+> > [!success]- Answer
+> > $e_m = 900/1050 = 85.7\ \%$; friction MEP stays near 150 kPa, so at half load ...
+```
+
+## Appendices
+
+- **A. Formula sheet**: every relation used, grouped, symbols and units defined.
+- **B. Board traps**: sign conventions, gauge vs absolute, per-unit-mass vs
+  rate, board-fixed definitions, formula forms that differ between sources.
+  Ten to fifteen entries.
+- **C. Source index**: one table per source, every slide or page mapped to its
+  section or to "not used (title / duplicate / decorative)".
+- **D.** Only when useful: PS readiness map, course context.
+
+## Math and Obsidian conventions
+
+- Inline `$...$`, display `$$...$$`; never `\(...\)` or `\[...\]`. A literal
+  dollar is `\$`.
+- Word subscripts in `\text{}`: `$\eta_{\text{th}}$`.
+- KaTeX hazards that broke real pages: a superscript needs a base
+  (`{}^\circ\text{API}`, not `^\circ API`); no middle dot inside `\text{}`
+  (write `\text{kJ/kmol}\cdot\text{K}`); the peso sign has no glyph inside math
+  (write PHP in math, keep the sign in prose); keep display math on one line
+  inside callouts. KaTeX soft-fails print the bad token in red with no error
+  class, so check renders visually.
+- Writing TeX from Python: raw strings only (`\f` and `\b` otherwise turn into
+  control characters and destroy `\frac` and `\bar`). Scan for `\x0c` / `\x08`
+  after any scripted patch.
+- Callouts: `[!abstract]` overview or day framing, `[!tip] Quick fact`,
+  `[!info]` definition, `[!example]` worked example, `[!success]` answer,
+  `[!note]` teaching note, `[!warning]` trap, `[!important]` the why behind a
+  key move, `[!question] Theory check`, `[!question]-` folded self-check,
+  `[!quote]` source wording, `[!summary]` core idea (note trees). Leave a blank
+  line between consecutive callouts or they merge. Tables inside callouts use
+  `> |` rows.
+- Embeds `![[name.png|480]]`, wikilinks `[[note title]]`,
+  `[[note#heading|text]]`. Never relative markdown image links.
+
+## Tables
+
+Redo every readable source table in markdown, units in the header row. A table
+that truly cannot be rebuilt is embedded as a cropped image with a caption.
+
+## Figures
+
+Embed each figure **at the point of discussion**, never in a gallery.
+
+- **Extracted**: images from the deck, or 200 dpi crops of page renders when
+  the figure is vector art. Screenshotted equations are re-typeset in LaTeX.
+- **Generated**: when the source figure is missing or blurry, or an example
+  deserves its own diagram, draw it with matplotlib from computed data, one
+  script per note (`solve/figsNN.py`).
+- **Open every PNG before embedding** and fix clipped labels, overlaps and
+  wrong arrows.
+- Name `<note#>-NN-description.png` (unique across the vault) in the subject's
+  `Images\`; follow each embed with an italic caption citing the slide or the
+  data basis.
+
+## Adding to existing notes
+
+- Never rewrite the user's text. Add a headed section
+  (`## Lecture additions: <course> <lesson> <topic>`) with only what is
+  missing, filed in the note it belongs to.
+- Edit by exact-string replacement that matches once; append footnote
+  definitions at the end of the file.
+- Re-read the note just before editing; John may have changed it in Obsidian.
+
+## Index maintenance
+
+After filing, update every map that points at the notes: the subject's
+`N. Course Overview.md`, any subject index note (`PPE Index.md`,
+`MD Index.md`), `Subjects\ME BOARDS - Master Topic Index.md`, and source-index
+rows in sibling notes. Fix broken links met on the way.
+
+## Savepoints and resume
+
+Keep `PLAN.md` in the work folder: request, confirmed decisions, file map,
+status log appended after every deliverable, ending with a `NEXT` line. Write
+long notes in parts and assemble. On resume, read `PLAN.md` first and continue
+at `NEXT`; do not re-extract what exists.
+
+Work folder: `QBANK\Set aside (not for extraction)\Old work files\scripts-<date>-<name>`
+(the project's rule for batch scripts), or a subject `_work\` folder for a
+multi-session pack.
+
+## Verification and the declauding pass
+
+1. **Declauding pass** (required, John's rule 2026-11-14): run the `declauding`
+   skill on every new or rewritten prose section before delivery. It rewrites
+   model-sounding constructions; check afterwards that every number, formula,
+   citation and footnote survived unchanged. It does not touch math, tables,
+   code or quoted source text.
+2. **Lint** every note with `scripts/pack_lint.py` (add `--days` for day mode,
+   `--slides` for source coverage, `--vault` for link checks). Errors block
+   delivery. Subject pages also pass `scripts/article_lint.py`.
+3. **Link check** across the vault: every `[[link]]` and `![[embed]]` resolves.
+4. **Independent arithmetic check** for packs with worked examples: separate
+   read-only agents (only if the user agrees to the cost), split by file, each
+   recomputing every substitution line in Python, reporting only errors above
+   about 0.3 % or a wrong unit, sign or formula. Fix with corrected text and a
+   footnote where the source was at fault.
+5. The app picks the pack up at the next background sync. To see it sooner,
+   run the closing sequence in the project instructions (build, tests); ask
+   before running `SYNC.bat`.
+
+## Delivery and record
+
+- Write Markdown and figures straight into the vault folder on the PC.
+- Do not write a file when a chat answer would do; do not create duplicate
+  variants of an existing pack; never delete (retire to `_superseded`).
+- Close with the project routine: entry in `QBANK\_CONTEXT\logs\study-material.md`
+  (what was filed where, corrections that matter, checks run and not run),
+  open items in `OPEN.md`.
+- Report to John in a few plain lines.
+
+## Scripts
+
+- `scripts/pack_lint.py PACK.md [--vault DIR] [--days] [--slides SPEC,...]`:
+  frontmatter keys, one H1, `[!abstract]`, math delimiters, embeds and links,
+  footnotes, callout merging, production phrasing, self-checks, appendices,
+  citations, day sections, source-index coverage.
+- `scripts/article_lint.py`: subject-page checks (coverage against a topic
+  slice JSON and `map.json`, word floor, self-awareness phrases, example
+  fumbles). Run with `-h` for usage.
+
+---
+
+## Project profile - John's ME board vault
+
+- John: BS ME at NEUST, preparing for the Philippine ME board. Groups: I
+  Mathematics (MESL in the bank), II Power and Industrial Plant Engineering
+  (PIPE), III Machine Design (MD).
+- Subject prefixes: Thermodynamics 1 = 1.x, Thermodynamics 2 = 2.x, Combustion
+  Engineering = 5.x, Fluid Machineries = 6.x, Power Plant Engineering = 9.x,
+  Machine Design 1 = 14.x. Check a subject's `N. Course Overview.md` for others.
+- Sources: Agulan ME 414 Lesson decks and Problem Solving handouts; Mallare
+  decks; Capote and Mandawe *Power Plant Engineering Reviewer*; Cengel 7e SI
+  appendix; Khurmi and Gupta *Machine Design*. Philippine sources use older
+  Keenan-Keyes steam values: compute with Cengel 7e / IAPWS-IF97 and footnote
+  differences.
+- Frontmatter (Shape 1 and 2):
+  ```yaml
+  type: reading-pack
+  area: Power and Industrial Plant Engineering   # or Machine Design, Mathematics
+  subject: Power Plant Engineering               # must match the course name the app lists
+  topic: "Diesel power plants"                   # TOPIC OUTLINE.md name, quoted
+  subtopic: [ ... ]                              # outline subtopic names
+  concepts: [ ... ]
+  sources: [ "Agulan L4.0, slides 1-31", ... ]
+  status: unread                                 # only John moves it on
+  board-subject: PIPE                            # PIPE | MD | MESL
+  tags: [ ... ]
+  ```
+  Add `days: N` in day mode and `supersedes:` when a pack replaces another.
+  Note trees use `type: primer` on leaves and `type: index` on index notes.
+- Exemplars: continuous `9.8 Diesel Power Plants`, `5.2 Combustion and Flue Gas
+  Analysis`, `2.3 Vapor and Combined Power Cycles`, `14.1` to `14.7` (Machine
+  Design 1); day mode, the Steam Power Plant 3-Day pack in
+  `Power Plant Engineering\Reading Packs\_Superseded\`; note tree, the
+  10 Rules of Casting vault (Campbell's *Castings Practice*).
+- Binding preferences: every calculation step on its own line, inline math,
+  boxed answers, lookups with bracketing rows and interpolation factor,
+  minimal prose around the math, plain headers, no metaphors, corrections in
+  the text with footnotes, diagrams included, tables redone in markdown, no
+  colons in file names. He reads in Obsidian and in the phone app, so math,
+  embeds and links must be right the first time.
+- Declauding scope for EXISTING packs (John, 2026-11-14): only Machine Design 1
+  and Power Plant Engineering for now; report against the content standard
+  before rewriting. New packs always get the pass.

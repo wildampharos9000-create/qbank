@@ -1,163 +1,105 @@
 ---
 name: answer-verification
-description: >-
-  Verify a multiple-choice question bank and flag every row by status, so it can
-  be trusted for study. Use after questions are extracted into a spreadsheet, or
-  when the user wants to "check the answers", "verify the answer key", "flag the
-  questions", "find items with no answer", "solve the keyless ones", or clean a
-  question-bank .xlsx. This HARDENED version runs a deterministic audit first,
-  forbids marking anything "verified" without a written basis, gates verification
-  behind stem-integrity and topic-sanity checks, and finishes with a mechanical
-  linter that FAILS if any "verified" row still has an open defect. Built to run
-  correctly even on a low-capability model, because the detection is done by
-  scripts, not by judgement.
+description: Check the answer keys of cards already in John's MASTER Question Bank.xlsx and record each verdict in Status and Basis, cheaply - a script picks only the cards that need it (by CardID list, status, sheet, or an audit finding) into compact 40-card pages with their twins, every number is solved in one Python file per page, and a second script checks the verdicts and writes them with a backup. Use when the user asks to check or verify answers or keys, fix wrong keys, work the UNCHECKED cards, settle cards a reviewer disagrees with, or close the possible-bank-errors list in OPEN.md. New cards from a source belong to question-extraction; filing belongs to topic-tagging.
 ---
 
-# Answer Verification (hardened)
+# Answer verification (token-lean)
 
-Audit a question bank so the user can trust it. Every row ends with a `Flag`
-describing its state; no answer is asserted without a basis; remaining gaps are
-named honestly, never papered over. **A wrong answer silently shown as correct is
-the worst outcome** - worse than an admitted "couldn't solve this one." Bias toward
-marking uncertainty over guessing.
+A card's trust lives in two columns of `QBANK\MASTER Question Bank.xlsx`, sheet
+`Questions`: **Status** and **Basis**. This skill changes them, and the key and text
+when they are wrong. It replaces the July method (long receipts with fixed tokens,
+URLs, a solutions PDF, `qbank_batch.py` / `qbank_commit.py`): that cost many tokens per
+card and is retired. The cost now goes into solving, not into writing.
 
-Schema (all sheets):
+## The three statuses
 
-```
-No. | Question | A | B | C | D | Answer | Answer text | Type | Flag | MY NOTES | Source | Orig Q# | Topic | Subtopic
-```
+| Status | Means |
+|---|---|
+| `CONFIRMED` | The answer itself was checked: recomputed, settled by a definition or governing rule, or agrees with a twin that was checked. |
+| `UNCHECKED` | Copied faithfully, letter filled, but only the source stands behind it: a reviewer-only value, an assumption, or sources that disagree. |
+| `UNKNOWN` | No answer, or a known defect nobody can repair yet. Not dealt by default. |
 
-## Why this version exists
+`UNCHECKED` means "could not verify", never "checked and wrong". If the basis says the
+key is wrong, fix the key (or rewrite an option); if that cannot be done, `UNKNOWN`.
 
-An earlier pass wrote the token `FACT-CHECKED:` on ~38% of the bank **with nothing
-after the colon** - a badge with no evidence. Corrupted stems (a question truncated
-to "sewage is known as:") and cross-subject topic tags (a sewage item filed under
-"Differential equations") sailed through wearing that badge. The lesson: *intent
-isn't enough; verification has to be mechanically enforced.* This skill makes the
-proof mandatory and checkable.
+Basis grades (the bracket at the start): `[checked]`, `[checked; key changed B -> C]`,
+`[checked; printed text corrected]`, `[checked; no printed option was correct, option C rewritten]`,
+`[settled; more than one option accepted]`, `[reviewer answer]`, `[source conflict]`,
+`[stem incomplete]`. The script builds `[checked; key changed X -> Y]` by itself.
 
-## THE IRON RULE
+## Rules (John's, `_CONTEXT\DECISIONS.md`)
 
-**"Verified" is a claim that requires a receipt.** A verification token is valid
-only if it carries, in plain text, the basis for the claim:
+- Every card gets its own check. A shared reason tag says where to look, never the answer.
+- Wrong key: change it and say why. No printed option right: rewrite the most-wrong
+  option to the right value and key it. Several right: accept all (`key: B,D`).
+  Misprint: fix the text and say so.
+- Source conflict or reviewer-only fact: `UNCHECKED`, letter kept, the conflict named.
+- Change a theory key only on a clear rule or definition, or two agreeing sources.
+  When in doubt, `UNCHECKED` with the reason.
 
-- a **recomputation** (`RECOMPUTED: 4800/6400 x 360 = 270 deg`), or
-- a **source** (`SOURCE-CONFIRMED: printed key p39`, `stem restored from <file> p<n>`), or
-- a **cross-reference** (`CONFIRMED vs twin #722`), or
-- a **stated definition/law** (`DEF: evaporator = HX where refrigerant boils`).
+## How tokens are saved
 
-A bare `FACT-CHECKED:` with an empty reason is **forbidden** and is treated by the
-tooling as UNVERIFIED. If you cannot write the receipt, the row is not verified.
+1. **Pick, do not browse.** `pick.py` reads the workbook; the chat never sees more than
+   the worksheet page in hand. Never print the bank or a whole sheet.
+2. **Pages of 40.** Read one page, write its verdicts, apply, then the next page. Do
+   not re-read a page or a file already read.
+3. **Twins first.** The worksheet shows cards with the same stem and their keys. A twin
+   with the same numbers that is `CONFIRMED` with a written basis settles the card in
+   one line ("Same problem and numbers as <CardID>, checked: ...").
+4. **All arithmetic in one `calc.py` per page**, one printed line per card (value and the
+   option it matches). Never work a solution out in prose, never print intermediate
+   tables. Steam and refrigerant properties: use the values the stem gives; if it gives
+   none, take them from the card's twins or the reviewer's own tables, and say so.
+5. **Short basis.** One or two plain sentences, about 250 characters: the rule or the
+   computation in short (`T = 30P/(pi n) = 3,581 N-m; L = 2T/(D Ss b) = 31.8 mm, B`) and
+   its source when it is not arithmetic. No solutions file.
+6. **Chat stays short**: counts and the cards that need John.
 
-## The workflow is tool-driven (this is what makes it model-proof)
+## Workflow
 
-Detection is mechanical. You (the model) only adjudicate the residue. Run the scripts
-in `scripts/`; do not eyeball 8,000 rows.
+Scripts: `QBank App\skills\answer-verification\scripts\`. Python is `py`; Excel closed.
 
-**Step 0 - AUDIT FIRST. Never verify against an unaudited sheet.**
-```
-python3 scripts/qbank_audit.py "<workbook folder>" --out audit
-```
-This writes `audit/audit-findings.json` (per-row defect codes) and `audit/audit-report.md`.
-Codes: `STEM_VALUE_ERR`, `STEM_TRUNC_HARD`, `STEM_TRUNC_SOFT`, `OPTION_BLEED`,
-`MCQ_NO_KEY`, `FEW_OPTIONS`, `EMPTY_STAMP`, `NO_FLAG`, `TOPIC_MISSING`, `TOPIC_LEAK`,
-`TOPIC_PENDING`, `DUP_CONFLICT`, `DUP`. **You may not mark any row verified until its
-audit findings are resolved.** Work the findings list, not your intuition about which
-rows "look fine."
+1. Read `_CONTEXT\STATE.md` (top), `OPEN.md` and the last entries of the log for the
+   kind of work (`logs\extraction.md` for bank repairs). Agree the scope with John.
+2. **Pick**, for example:
+   - a list of cards in OPEN.md or a file: `py pick.py --ids-file list.txt`
+   - the disagreements question-extraction found: `py pick.py --ids-file <work>\disagree.txt`
+   - a sheet's UNCHECKED cards: `py pick.py --status UNCHECKED --sheet "MD Problems 3"`
+   - audit findings: `py pick.py --audit KEY_TEXT_MISMATCH,MCQ_NO_KEY`
+   It prints the work folder (`Set aside (not for extraction)\Old work files\scripts-<date>-verify-<name>`).
+3. **Verdicts.** For each page write `calc.py`, run it, then add the page's blocks to
+   `verdicts.txt` (format in `apply_verdicts.py`'s header):
+   ```
+   @ MD|MDSP IBONG|356
+   grade: checked; printed text corrected
+   set Question: A 75 mm diameter shaft ... allowable shearing stress is 200 MPa ...
+   basis: REFRESHER SET 1 #99 prints 200 MPa. T = 3,581 N-m; F = 95,504 N; L = 31.83 mm, option B.
+   ```
+   A card picked but left without a block is simply not changed. Cut-off stems: restore
+   them from a twin or the source page (`Source` and `Orig Q#`; render a PDF page with
+   question-extraction's `look.py`). An item that cannot be repaired at all
+   (stem and options from two different questions): `quarantine: <why>`.
+   Run the `declauding` skill on the basis lines; check no number changed.
+4. **Check, then write**: `py apply_verdicts.py <work>` lists every change and every
+   problem; fix and repeat until it is clean. Then
+   `py apply_verdicts.py <work> --apply --tag verify-<name>` (backup in
+   `QBank App\backups`). Read the `changes-<time>.txt` it leaves: each reason must sit
+   on its own card.
+5. **Close**: `py "QBank App\tools\qbank_lint.py" "<QBANK>"` must pass (no CONFIRMED
+   card with a hard defect). Then in `QBank App`: `buildtools\node\node.exe tools\build-data.js`
+   and `buildtools\node\node.exe tools\test-logic.js`. Ask before `SYNC.bat`.
+6. **Record**: entry in `_CONTEXT\logs\extraction.md` (keys changed, text fixed, set
+   UNCHECKED, quarantined, backup, work folder, checks). Remove settled cards from
+   `OPEN.md`; add the ones that need a source or John's call.
 
-**Step 1 - STEM GATE (precedes the answer, always).**
-You cannot verify an answer to a question you cannot fully read.
-- `STEM_VALUE_ERR` / `STEM_TRUNC_HARD` -> the stem is broken. Recover it from the
-  source (`Source` column -> `pdftotext -layout -f <p> -l <p>`; rasterize with
-  `pdftoppm` if the text is an image). If recovered, restore the stem and cite the
-  page. If not recoverable, mark `CORRUPTED:` - **never** verify it.
-- `STEM_TRUNC_SOFT` (stem starts mid-sentence: the extractor lost the opening) -> go
-  to source and restore the opening. If the answer is already solved and only the
-  stem is cosmetically clipped, you may keep the answer but note the stem is clipped.
-  Real example: `#721 "sewage is known as:"` -> source gave `"The chemical most
-  commonly used to speed sedimentation of sewage is known as:"`, key Lime confirmed.
+## Where wrong keys hide (look here first, still check each card)
 
-**Step 2 - KEY GATE (the classic verification pass).**
-- **Recompute every computational item from the stem.** Do not trust a keyed numeric.
-  Show enough work to be auditable; write it in the token.
-- **Corroborate theory items against 2-3 independent sources before CHANGING a key.**
-- Correct wrong keys: update `Answer` AND `Answer text`, and record `KEY CHANGED X->Y
-  - <reason>`. Solve keyless-but-solvable items: fill the answer and record
-  `SOLVED -> X - <reason>`. Approximate-only -> `UNCERTAIN: <why>`. Flawed source ->
-  `error`. `MCQ_NO_KEY` must end resolved, never left verified-with-no-answer.
-
-**Step 3 - TOPIC GATE.**
-`TOPIC_LEAK` (topic belongs to a different subject) and `TOPIC_MISSING` are NOT your
-job to fix by hand here - hand them to the **topic-tagging** skill. But a row is not
-"done" while it is mis-filed. If topic-tagging has not run, leave the flag noting the
-mismatch; do not call it verified-and-classified.
-
-**Step 4 - HONOR MY NOTES.** Treat anything in `MY NOTES` as an instruction. Resolve
-it, write the outcome to `Flag` prefixed `[USER REVIEW]`, then clear the note (with
-openpyxl, clear via `ws.cell(r,c).value = None`; `ws.cell(r,c,None)` does NOT clear).
-
-**Step 5 - LINT TO CLOSE. The pass is not done until this exits 0.**
-```
-python3 scripts/qbank_lint.py "<workbook folder>"
-```
-It re-runs the audit and FAILS if any row that would display as "verified" is also a
-bare stamp, a broken (hard) stem, keyless, or a conflicting-key duplicate. If it exits
-non-zero, you are not finished - fix the listed rows and run again. A weak model cannot
-"accidentally pass" this; the check is mechanical.
-
-## Optional: honest bulk re-flag
-
-To make an existing, over-stamped bank honest in one deterministic pass (downgrade
-undocumented stamps to `NEEDS REVIEW`, mark corrupted stems, quarantine leaked topics
-to `Unclassified (pending re-tag)`, preserve genuinely-documented flags), run:
-```
-python3 scripts/qbank_reflag.py "<workbook folder>" --findings audit/audit-findings.json   # add --dry-run first
-```
-Back up the workbooks first. This never rewrites question content or keys - only
-`Flag` / `Topic` / `Subtopic` - and preserves the original topic inside the flag note.
-
-## Flag / status vocabulary (plain ASCII only, e.g. `->` not arrows)
-
-- `FACT-CHECKED: <receipt>` - confirmed correct, WITH a written basis (Iron Rule).
-- `KEY CHANGED X->Y - <reason>` - corrected key; state old->new and why.
-- `SOLVED -> X - <reason>` - keyless item solved; `SOLVED (options lost) - answer: <v>`
-  for option-less items (value in `Answer text`, no letter).
-- `UNCERTAIN: <reason>` - defective/ambiguous item or an approximation not fully
-  trusted; keep the best answer and say why.
-- `NEEDS REVIEW: <reason>` - not yet re-verified (e.g. an old undocumented stamp).
-- `CORRUPTED: <reason>` - unreadable/mangled as printed; needs the original document.
-  Never fake a reconstruction.
-
-App status mapping (parser.js `statusFromFlag`, kept in sync): `corrupted` > `needs
-review` / `conflicting key` > `dupe` > `uncertain` > (`fact-check`/`verified`/`solved`/
-`answered`/`corrected`) = **verified** > `error` > `other`. Keep the linter's
-`app_status()` identical to this so "verified" means one thing everywhere.
-
-## Deliverables per fixed item (all of them)
-
-1. The `Flag` receipt. 2. `Answer` AND `Answer text` (every correction and every
-keyless solve - never leave a solved item blank or a correction showing the old
-letter). 3. For computational items, the worked solution in the append-only companion
-`ME_Board_Computational_Solutions.pdf` (build a reportlab addendum and pypdf-merge it;
-never rebuild - the PDF is the only durable cumulative record).
-
-## Systematic error patterns (check first, still verify each)
-
-Key errors cluster and repeat. Localized bad-key ranges; digit-scramble option sets
-(all four are permutations of the same digits - the bad key points at a scramble);
-unit-trap twins (kW/hp, psia/psig, kW/TR, degC labeled K); psychrometric definition
-trios; steam-trap / refrigerant-control definition swaps; repeating twins across
-sheets with conflicting keys (fix together, cross-ref both); back-solvable truncated
-stems. See `PROJECT-PROFILE.md` for the concrete ME-board specifics (formulas,
-proven wrong-key patterns, source quirks).
-
-## Operational gotchas
-
-- openpyxl: clear a cell with `.value = None`; never write a workbook that's open in
-  Excel (lock file) - write a copy, overwrite after the user confirms it's closed.
-- Treat temp dirs as ephemeral; recreate apply scripts each session; have apply
-  scripts SKIP rows already carrying a valid token so re-runs are harmless.
-- Keep `Source` + `Orig Q#` intact - they're how a corrupted row gets fixed later.
-- Spreadsheet row = item number + 1 (header row). State which you mean.
-
-**Read `MANIFEST.md` for the literal numbered checklist to follow on every run.**
+- Runs of bad keys in one stretch of a source; option sets whose four values are the
+  same digits in another order (the key points at a scramble).
+- Unit traps: kW and hp, psia and psig, kW and TR, degC labelled K, short and metric ton.
+- Straight-line interpolation where the property is not linear (boiling point vs
+  pressure); keyed values that are the source's rounding of a different formula.
+- Psychrometric and steam-trap or refrigerant-control definitions swapped between twins.
+- The same question on two sheets with different keys: settle both together, citing each other.
+- Stems that lost a number (the key only works with a value the stem no longer gives):
+  back-solve it, restore it from a twin, or `[stem incomplete]` and UNCHECKED.

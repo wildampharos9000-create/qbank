@@ -223,7 +223,10 @@ def main():
         c = ws.cell(r, idx[col])
         c.value = new if new != "" else None
         c.alignment = WRAP
-    wb.save(xl)
+    # save to a side file first and swap it in, so a sync stopped half-way never leaves a broken workbook
+    tmp = xl + ".saving.xlsx"
+    wb.save(tmp)
+    os.replace(tmp, xl)
     print("\nApplied %d cells to %s. Backup: %s" % (len(plan), MASTER, bak))
     if any("NEW topic" in w for w in warnings):
         print("New topics were used. Run:  python3 outline_sync.py --write")

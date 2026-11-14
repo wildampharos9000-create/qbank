@@ -208,3 +208,19 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-15 01:13
 - app published as version 20261115-004234 (was 20261115-002710); note: Synced from the PC
+
+## 2026-11-15 02:16
+- added `tools/save-work.ps1` (md5 e773b8ef7261a6bd5ec2df9f4e27b8f9)
+- changed `SYNC.bat` (md5 aff68c1862f825ef8d3ed711cd752cf9, was 8306d918; file time 2026-11-15 02:09)
+- changed `tools/apply_card_edits.py` (md5 5b103c70b4707097a4bdf6a8de10856c, was 96340df8; file time 2026-11-15 02:08)
+- changed `tools/classify.py` (md5 8dd610cd19854c66f61983e4281b13f6, was d6f5c49b; file time 2026-11-15 01:25)
+- changed `tools/intake.py` (md5 8e5705086b21fc500b91186146b02ccc, was 25b4489a; file time 2026-11-15 02:08)
+- changed `tools/outline_sync.py` (md5 3d9654031e0b548c07c827c6a1af21a0, was 66d2d363; file time 2026-11-15 02:08)
+- changed `tools/read-reviewers.ps1` (md5 7b544ce57ffec812b69db30bc7879ee3, was b72d5c55; file time 2026-11-15 02:09)
+- changed `tools/setup-auto-sync.ps1` (md5 43b7c4b7675bb4a8728dfc1b549b4765, was 7171418d; file time 2026-11-15 02:11)
+- changed `tools/sync.ps1` (md5 e7446059b3243d0719b4d7ba7c19cadc, was 5ad8afdd; file time 2026-11-15 02:09)
+- removed `PUBLISH.bat`
+- removed `STOP-SYNC.bat`
+- bank: 20795 cards (-1)
+  - MD: 5495 -> 5494
+- app published as version 20261115-012845 (was 20261115-004234); note: Synced from the PC

@@ -188,6 +188,7 @@ def read_outline(folder):
     if not os.path.exists(path):
         return tax
     for line in open(path, encoding='utf-8'):
+        line = re.sub(r'\s*<!--.*?-->', '', line)   # outline_sync marks the lines it added
         m = re.match(r'^###\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
         if m:
             area = m.group(1).strip(); tax.setdefault(area, {}); topic = None; continue

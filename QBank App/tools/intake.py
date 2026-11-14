@@ -945,6 +945,21 @@ def main():
         _PROGRESS['doing'] = os.path.basename(path)
         _PROGRESS['start'] = time.time()
         log('%s  %s' % (bar(k, len(work)), os.path.relpath(path, root)))
+        # A file that hangs the reader would stop every later run at the same place. Each start on a
+        # file is counted in state.json before reading; a run that ends normally clears the count.
+        # A file whose earlier runs were all cut off (stopped from outside) twice is set aside.
+        prev = state.get(path, {}) if state.get(path, {}).get('id') == fid else {}
+        tries = prev.get('started', 0) + 1
+        if tries > 2 and not prev.get('done'):
+            state[path] = {'id': fid, 'done': True, 'name': name, 'bank': bank_stamp,
+                           'error': 'set aside: the reader hung on this file twice; read it by hand if needed'}
+            log('      set aside: the reader hung on this file in two earlier runs.')
+            with open(state_path, 'w', encoding='utf-8') as f:
+                json.dump(state, f, ensure_ascii=False, indent=0)
+            continue
+        state[path] = dict(prev, id=fid, done=False, name=name, started=tries)
+        with open(state_path, 'w', encoding='utf-8') as f:
+            json.dump(state, f, ensure_ascii=False, indent=0)
         cache_path = os.path.join(out, 'cache', fid + '.json')
         try:
             cache, finished = read_file(path, cache_path, deadline, cfg['max_pages_per_file'])

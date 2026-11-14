@@ -60,10 +60,18 @@ cached in `wiki\_packimg`, so only new or edited figures are converted.
 The phone app downloads new content from the private GitHub repository `qbank`
 (owner and repository are in `update-config.json`). Only files that changed are sent.
 
-- **Publish an update:** double-click `PUBLISH.bat`. It rebuilds `web/data` from the master
-  workbook and the vault, then uploads what changed. It needs `publish-token.txt` in this
-  folder: one line, a fine-grained GitHub token with *Contents: Read and write* on `qbank`.
-  Add a short note with `PUBLISH.bat --notes "geothermal drill fixes"` if you like.
+- **Publish an update:** double-click `SYNC.bat` (it first stops a sync that is already
+  running). It brings in the phone edits, rebuilds `web/data` from the master workbook and
+  the vault, then uploads what changed. It needs `publish-token.txt` in this folder: one
+  line, a fine-grained GitHub token with *Contents: Read and write* on `qbank`.
+  Add a short note with `SYNC.bat --notes "geothermal drill fixes"` if you like.
+- **What runs by itself** (three Windows scheduled tasks, all hidden, set up by
+  `SETUP-AUTO-SYNC.bat`; each writes its own log in `sync\`):
+  - "QBank Sync", every 30 minutes at :00 and :30: the same sync as `SYNC.bat` (`last-sync.log`).
+  - "QBank Read Reviewers", at :05 and :35: reads new files in To extract for up to
+    25 minutes; a file the reader hangs on twice is set aside (`last-read.log`).
+  - "QBank Save Work", at :15 and :45: updates `_CONTEXT\STATE.md` and saves the project
+    files to GitHub with Git (`last-save.log`).
 - **On the phone:** QBank checks when it opens (Settings > Updates shows the state). When a
   download finishes, a banner offers Restart. Progress, bookmarks and notes are untouched.
   The phone needs its own token (read-only is enough), entered once under Settings > Updates.

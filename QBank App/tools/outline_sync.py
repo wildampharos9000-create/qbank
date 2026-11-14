@@ -69,9 +69,12 @@ def bank_counts(xl):
     for r in rows:
         if not r[i["Question"]]:
             continue
-        c[(str(r[i["Subject Area"]] or "").strip(),
-           str(r[i["Topic"]] or "").strip(),
-           str(r[i["Subtopic"]] or "").strip())] += 1
+        area = str(r[i["Subject Area"]] or "").strip()
+        topic = str(r[i["Topic"]] or "").strip()
+        # a card may carry several subtopics ("A; B"), as the app allows; count it under each
+        subs = [x.strip() for x in str(r[i["Subtopic"]] or "").split(";") if x.strip()] or [""]
+        for sub in subs:
+            c[(area, topic, sub)] += 1
     return c
 
 
@@ -169,7 +172,9 @@ def main():
     bak = os.path.join(a.folder, "QBank App", "backups", "outline-%s" % stamp)
     os.makedirs(bak, exist_ok=True)
     shutil.copy(ol, os.path.join(bak, OUTLINE))
-    open(ol, "w", encoding="utf-8").write(text)
+    with open(ol + ".saving", "w", encoding="utf-8") as f:   # swap in whole, so a stopped sync never leaves half an outline
+        f.write(text)
+    os.replace(ol + ".saving", ol)
     print("\nRewrote %s. Backup: %s" % (OUTLINE, bak))
 
 
