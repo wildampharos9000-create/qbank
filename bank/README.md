@@ -5,42 +5,42 @@ Do not edit these files: edit a card in the QBank app (it uploads to `sync/`) or
 then run SYNC.bat on the PC.
 
 - Advanced Mathematics for ME: 236 cards
-- Air-conditioning and Ventilation Systems: 527 cards
-- Basic Electrical Engineering: 88 cards
-- Basic Electronics: 30 cards
-- Basic Occupational Safety and Health: 95 cards
-- Calculus 1: 802 cards
-- Calculus 2: 297 cards
-- Chemistry for Engineers: 191 cards
-- Combustion Engineering: 481 cards
-- Computer Fundamentals and Programming: 6 cards
-- Control Engineering: 6 cards
-- DC and AC Machinery: 77 cards
+- Air-conditioning and Ventilation Systems: 539 cards
+- Basic Electrical Engineering: 85 cards
+- Basic Electronics: 31 cards
+- Basic Occupational Safety and Health: 87 cards
+- Calculus 1: 796 cards
+- Calculus 2: 296 cards
+- Chemistry for Engineers: 182 cards
+- Combustion Engineering: 459 cards
+- Computer Fundamentals and Programming: 5 cards
+- Control Engineering: 7 cards
+- DC and AC Machinery: 68 cards
 - Differential Equations: 262 cards
-- Dynamics of Rigid Bodies: 667 cards
-- Engineering Data Analysis: 451 cards
-- Engineering Drawing: 11 cards
-- Engineering Economics: 884 cards
-- Engineering Management: 235 cards
-- Fluid Machineries: 532 cards
-- Fluid Mechanics: 711 cards
-- General Mathematics: 2759 cards
-- Heat Transfer: 352 cards
+- Dynamics of Rigid Bodies: 673 cards
+- Engineering Data Analysis: 450 cards
+- Engineering Drawing: 10 cards
+- Engineering Economics: 881 cards
+- Engineering Management: 233 cards
+- Fluid Machineries: 522 cards
+- Fluid Mechanics: 693 cards
+- General Mathematics: 2725 cards
+- Heat Transfer: 356 cards
 - Industrial Plant Engineering: 428 cards
-- ME Laws, Ethics, Codes and Standards: 173 cards
-- Machine Design 1: 1124 cards
-- Machine Design 2: 1602 cards
-- Machine Elements: 207 cards
-- Machine Shop Theory: 743 cards
-- Manufacturing and Industrial Processes: 289 cards
-- Materials Science and Engineering for ME: 735 cards
+- ME Laws, Ethics, Codes and Standards: 175 cards
+- Machine Design 1: 1112 cards
+- Machine Design 2: 1631 cards
+- Machine Elements: 198 cards
+- Machine Shop Theory: 760 cards
+- Manufacturing and Industrial Processes: 294 cards
+- Materials Science and Engineering for ME: 731 cards
 - Mechanics of Deformable Bodies: 513 cards
-- Physics for Engineers 1: 129 cards
-- Physics for Engineers 2: 33 cards
-- Power Plant Design with Renewable Energy: 1679 cards
-- Refrigeration Systems: 1238 cards
-- Statics of Rigid Bodies: 265 cards
-- Thermodynamics 1: 1465 cards
-- Thermodynamics 2: 302 cards
-- Vibration Engineering: 34 cards
-- Workshop Theory and Practice: 137 cards
+- Physics for Engineers 1: 119 cards
+- Physics for Engineers 2: 32 cards
+- Power Plant Design with Renewable Energy: 1703 cards
+- Refrigeration Systems: 1252 cards
+- Statics of Rigid Bodies: 258 cards
+- Thermodynamics 1: 1490 cards
+- Thermodynamics 2: 330 cards
+- Vibration Engineering: 35 cards
+- Workshop Theory and Practice: 139 cards
