@@ -163,10 +163,11 @@ var QBSync = (function () {
   }
 
   // ---------- Settings ----------
-  function settingsSection() {
+  // bare: no heading and no footnote of its own (Settings shows it under "Updates and uploads")
+  function settingsSection(bare) {
     var h = QBUI.h;
     var wrap = h('div');
-    wrap.appendChild(h('div', { class: 'section-label', text: 'Sync to GitHub' }));
+    if (!bare) wrap.appendChild(h('div', { class: 'section-label', text: 'Sync to GitHub' }));
     var g = h('div', { class: 'group' });
     var line = h('span', { class: 'sub', text: 'Checking…' });
     var up = h('button', { class: 'group-row action', text: 'Upload now', disabled: 'disabled' });
@@ -187,7 +188,7 @@ var QBSync = (function () {
     } }));
     g.appendChild(det);
     wrap.appendChild(g);
-    wrap.appendChild(h('p', { class: 'footnote', text: 'Edits, flags, suspended cards, stars and notes upload to sync/ in the repo whenever QBank checks for updates, so the PC can apply them.' }));
+    if (!bare) wrap.appendChild(h('p', { class: 'footnote', text: 'Edits, flags, suspended cards, stars and notes upload to sync/ in the repo whenever QBank checks for updates, so the PC can apply them.' }));
 
     function paint() {
       Promise.all([cfg(), QBDB.get('kv', 'syncStatus')]).then(function (r) {

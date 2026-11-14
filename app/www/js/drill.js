@@ -288,6 +288,7 @@ var QBDrill = (function () {
       var d = _drills[params.get('id')];
       if (!d) { main.appendChild(h('div', { class: 'empty', text: 'This drill is not in the app.' })); return; }
       QBUI.setTitle(d.title);
+      QBUI.recent({ kind: 'Lesson drill', title: d.title, hash: '#/drill?id=' + encodeURIComponent(d.id) });
       var st = stats(d);
       var pending = allItems(d).filter(function (x) { var r = progOf(d.id)[x.item.id]; return !r || !r.ok; });
       var missed = allItems(d).filter(function (x) { var r = progOf(d.id)[x.item.id]; return r && !r.ok; });
@@ -950,7 +951,7 @@ var QBDrill = (function () {
   }
   function startSet(set) {
     if (!newRun(set)) { toast('No problems at this level for these topics yet.'); return; }
-    if (set.id !== 'adhoc') { set.used = Date.now(); saveSets(); }
+    if (set.id !== 'adhoc') { set.used = Date.now(); saveSets(); QBUI.recent({ kind: 'Drill set', title: set.name, hash: '#/driller/run?set=' + encodeURIComponent(set.id) }); }
     var hash = '#/driller/run?set=' + encodeURIComponent(set.id);
     if (location.hash === hash) QBUI.navigate(); else QBUI.go(hash);
   }
@@ -1094,20 +1095,6 @@ var QBDrill = (function () {
           });
         };
         paintTopics();
-      }
-      var old = list_().slice().sort(function (a, b) { return QBUI.cmpText(a.subject, b.subject) || QBUI.cmpText(a.lesson, b.lesson); });
-      if (old.length) {
-        main.appendChild(h('div', { class: 'section-label', text: 'Lesson drills' }));
-        var g2 = h('div', { class: 'group' });
-        old.forEach(function (d) {
-          var st = stats(d);
-          g2.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/drill?id=' + encodeURIComponent(d.id)); } },
-            h('div', { class: 'grow' }, h('span', { class: 'title', text: d.title }),
-              h('span', { class: 'sub', text: d.subject + ' · ' + st.total + ' questions' + (st.done ? ' · ' + st.right + ' right' : '') })),
-            h('span', { class: 'chev' })));
-        });
-        main.appendChild(g2);
-        main.appendChild(h('p', { class: 'footnote', text: 'Lesson drills go with the reviewers: formulas from memory, terms and theory checks.' }));
       }
     });
   }

@@ -256,6 +256,8 @@ var QBUI = (function () {
 
   // ---------- router ----------
   var routes = {};
+  // screens that belong to a tab without sharing its address
+  var TAB_OF = { browse: 'cards', cardbrowser: 'cards', drill: 'review' };
   function route(name, fn) { routes[name] = fn; }
   function parseHash() {
     var hRaw = location.hash || '#/home';
@@ -271,10 +273,11 @@ var QBUI = (function () {
     main.innerHTML = '';
     // nav highlight + back button
     var seg = r.path.split('/')[0];
+    seg = TAB_OF[seg] || seg;
     document.querySelectorAll('#bottomNav button').forEach(function (b) {
       b.classList.toggle('active', (b.getAttribute('data-nav') || '').indexOf('#/' + seg) === 0);
     });
-    var topLevel = ['home', 'browse', 'cards', 'primers', 'driller'].indexOf(r.path) !== -1;
+    var topLevel = ['home', 'primers', 'review', 'driller', 'cards'].indexOf(r.path) !== -1;
     document.getElementById('backBtn').style.display = topLevel ? 'none' : '';
     var sb = document.getElementById('searchBtn');
     if (sb) sb.hidden = !topLevel;
@@ -378,6 +381,7 @@ var QBUI = (function () {
   var ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     browse: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    review: '<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12.5h6M9 16.5h4"/>',
     cards: '<rect x="3" y="6" width="14" height="14" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/>',
     library: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 21h13"/><path d="M9 7h6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
@@ -409,6 +413,29 @@ var QBUI = (function () {
     if (!name) { b.hidden = true; b.onclick = null; b.innerHTML = ''; return; }
     b.innerHTML = icon(name); b.setAttribute('aria-label', name); b.onclick = fn; b.hidden = false;
   }
+  // ---------- recents: the last things opened anywhere in the app (shown on Today) ----------
+  var _recents = null;
+  function loadRecents() {
+    if (_recents) return Promise.resolve(_recents);
+    return QBDB.get('kv', 'recents').then(function (v) { _recents = Array.isArray(v) ? v : []; return _recents; },
+      function () { _recents = []; return _recents; });
+  }
+  /** e: { kind, title, hash, path? }. The newest entry for a screen replaces its older one. */
+  function recent(e) {
+    if (!e || !e.hash || !e.title) return;
+    loadRecents().then(function () {
+      _recents = _recents.filter(function (x) { return x.hash !== e.hash; });
+      _recents.unshift({ kind: e.kind || '', title: e.title, hash: e.hash, path: e.path || '', at: Date.now() });
+      if (_recents.length > 12) _recents.length = 12;
+      QBDB.set('kv', 'recents', _recents);
+    });
+  }
+  function forgetRecent(hash) {
+    if (!_recents) return;
+    _recents = _recents.filter(function (x) { return x.hash !== hash; });
+    QBDB.set('kv', 'recents', _recents);
+  }
+
   function applyTheme(t) {
     var dark = t === 'dark' || ((!t || t === 'auto') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -457,7 +484,7 @@ var QBUI = (function () {
   return {
     h: h, esc: esc, toast: toast, renderMarkdown: renderMarkdown,
     slugify: slugify, uniqueSlugs: uniqueSlugs, noteHref: noteHref,
-    route: route, navigate: navigate, go: go, swap: swap, sortControl: sortControl, loadSorts: loadSorts, sortValue: sortValue, cmpText: cmpText, up: up, leave: leave, tab: tab, startHistory: startHistory, depth: depth, setTitle: setTitle, parseHash: parseHash,
+    route: route, navigate: navigate, recent: recent, loadRecents: loadRecents, forgetRecent: forgetRecent, go: go, swap: swap, sortControl: sortControl, loadSorts: loadSorts, sortValue: sortValue, cmpText: cmpText, up: up, leave: leave, tab: tab, startHistory: startHistory, depth: depth, setTitle: setTitle, parseHash: parseHash,
     icon: icon, setAction: setAction, applyTheme: applyTheme,
     RT: RT, loadRuntime: loadRuntime,
     setSrs: setSrs, toggleBookmark: toggleBookmark, setUserNote: setUserNote, logAttempt: logAttempt

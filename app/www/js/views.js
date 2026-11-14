@@ -548,15 +548,32 @@ var QBViews = (function () {
       tile('star', 'Bookmarks', RT.bookmarks.size + ' saved', function () { QBUI.go('#/qlist?bookmarked=1'); }),
       tile('redo', 'Mistakes', mistakeCount() + ' to go over', function () { QBUI.go('#/qlist?mistakes=1'); })));
 
-    // reviewers and drills (exam cramming)
-    var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; })
-      .sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); }).slice(0, 4);
-    if (revs.length) {
-      main.appendChild(sectionLabel('Reviewers', 'See all', '#/primers'));
+    // Recents: the last things opened anywhere in the app
+    var recBox = h('div');
+    main.appendChild(recBox);
+    QBUI.loadRecents().then(function (list) {
+      var rows = list.filter(function (e) { return !e.path || St.primerByPath[e.path]; }).slice(0, 5);
+      if (!rows.length) return;
+      recBox.appendChild(sectionLabel('Recents'));
       var g = h('div', { class: 'group' });
-      revs.forEach(function (n) { g.appendChild(reviewerRow(n)); });
-      main.appendChild(g);
-    }
+      rows.forEach(function (e) {
+        g.appendChild(h('button', { class: 'group-row nav', onclick: function () {
+          var m = e.hash.match(/^#\/cards\?open=(.+)$/);
+          if (!m) { QBUI.go(e.hash); return; }
+          // a review set: start it from here, so Back from the session returns to Today
+          loadSets().then(function () {
+            var st = _sets.filter(function (x) { return x.id === decodeURIComponent(m[1]); })[0];
+            if (st && !setIsBroken(st)) openSet(st);
+            else { QBUI.forgetRecent(e.hash); toast('That set is no longer there.'); QBUI.navigate(); }
+          });
+        } },
+          h('div', { class: 'grow' },
+            h('span', { class: 'title', text: e.title }),
+            h('span', { class: 'sub', text: [e.kind, agoText(e.at)].filter(Boolean).join(' \u00b7 ') })),
+          h('span', { class: 'chev' })));
+      });
+      recBox.appendChild(g);
+    });
 
     main.appendChild(sectionLabel('Progress'));
     var pg = h('div', { class: 'group' });
@@ -565,7 +582,7 @@ var QBViews = (function () {
       var att = 0, corr = 0;
       qids.forEach(function (id) { var a = RT.attempts.get(id); if (a) { att++; if (a.lastCorrect) corr++; } });
       pg.appendChild(h('button', {
-        class: 'group-row nav', onclick: function () { QBUI.tab('#/browse?mode=source&group=' + encodeURIComponent(gr.group)); }
+        class: 'group-row nav', onclick: function () { QBUI.go('#/browse?mode=source&group=' + encodeURIComponent(gr.group)); }
       }, h('div', { class: 'grow' },
           h('span', { class: 'title', text: gr.group }),
           h('span', { class: 'sub', text: qids.length.toLocaleString() + ' questions · ' + att + ' tried' }),
@@ -578,6 +595,14 @@ var QBViews = (function () {
       (St.importedBankInfo ? ' (imported ' + new Date(St.importedBankInfo.at).toLocaleDateString() + ')' : '') }));
   });
 
+  function agoText(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 2) return 'just now';
+    if (m < 60) return m + ' min ago';
+    if (m < 60 * 24) return Math.round(m / 60) + ' h ago';
+    var d = Math.round(m / 1440);
+    return d === 1 ? 'yesterday' : d + ' days ago';
+  }
   function mistakeCount() {
     var n = 0;
     RT.attempts.forEach(function (a, id) { if (a.lastCorrect === false && St.byId[id]) n++; });
@@ -647,6 +672,93 @@ var QBViews = (function () {
     dealQuiz(QBStore.filterQuestions(defaultScope()).filter(function (q) { return q.kind === 'mcq' && q.answer; }), n, 'Quick ' + n);
   }
 
+  // ================= REVIEW (reviewers + lesson drills) =================
+  var _revOpen = {};
+  // one collapsible block per subject; `key` remembers whether it was left open
+  function foldGroup(key, title, count, openByDefault, fill) {
+    var det = h('details', { class: 'pick-subject fold-subject' }, h('summary', {},
+      h('span', { class: 'grow', text: title }), h('span', { class: 'count', text: String(count) })));
+    if (_revOpen[key] === undefined ? openByDefault : _revOpen[key]) det.open = true;
+    det.addEventListener('toggle', function () { _revOpen[key] = det.open; });
+    var g = h('div', { class: 'group' });
+    fill(g);
+    det.appendChild(g);
+    return det;
+  }
+  QBUI.route('review', function (params, main) {
+    QBUI.setTitle('Review');
+    Promise.all([loadPlaces(), window.QBDrill ? QBDrill.load() : null]).then(function () {
+      // ---- reviewers ----
+      var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; });
+      var revSort = QBUI.sortControl({ key: 'reviewers', options: [['new', 'Newest'], ['lesson', 'Lesson order'], ['az', 'Name A\u2013Z']],
+        onChange: function () { paintRevs(); } });
+      main.appendChild(h('div', { class: 'section-label set-head' }, h('span', { text: 'Reviewers' }), revs.length > 1 ? revSort.el : null));
+      var revBox = h('div');
+      main.appendChild(revBox);
+      function paintRevs() {
+        revBox.innerHTML = '';
+        if (!revs.length) { revBox.appendChild(h('div', { class: 'group' }, h('div', { class: 'group-row' }, h('div', { class: 'grow' },
+          h('span', { class: 'title', text: 'No reviewers yet' }),
+          h('span', { class: 'sub', text: 'They arrive with the next update from the PC.' }))))); return; }
+        var how = revSort.value(), bySubj = {}, newest = {};
+        revs.forEach(function (n) {
+          var k = n.subject || 'Other';
+          (bySubj[k] = bySubj[k] || []).push(n);
+          newest[k] = Math.max(newest[k] || 0, n.mtime || 0);
+        });
+        var subs = Object.keys(bySubj).sort(function (a, b) { return how === 'new' ? (newest[b] - newest[a]) || QBUI.cmpText(a, b) : QBUI.cmpText(a, b); });
+        var first = Object.keys(bySubj).sort(function (a, b) { return newest[b] - newest[a]; })[0];
+        subs.forEach(function (subj) {
+          revBox.appendChild(foldGroup('r:' + subj, subj, bySubj[subj].length, subj === first, function (g) {
+            bySubj[subj].slice().sort(function (a, b) {
+              if (how === 'az') return QBUI.cmpText(a.title, b.title);
+              if (how === 'lesson') return QBUI.cmpText(a.lesson || a.title, b.lesson || b.title);
+              return (b.mtime || 0) - (a.mtime || 0);
+            }).forEach(function (n) { g.appendChild(reviewerRow(n, true)); });
+          }));
+        });
+      }
+      paintRevs();
+
+      // ---- lesson drills ----
+      var drills = window.QBDrill ? QBDrill.list() : [];
+      var drSort = QBUI.sortControl({ key: 'lessonDrills', options: [['lesson', 'Lesson order'], ['new', 'Newest'], ['az', 'Name A\u2013Z']],
+        onChange: function () { paintDrills(); } });
+      main.appendChild(h('div', { class: 'section-label set-head' }, h('span', { text: 'Lesson drills' }), drills.length > 1 ? drSort.el : null));
+      var drBox = h('div');
+      main.appendChild(drBox);
+      function paintDrills() {
+        drBox.innerHTML = '';
+        if (!drills.length) { drBox.appendChild(h('div', { class: 'group' }, h('div', { class: 'group-row' }, h('div', { class: 'grow' },
+          h('span', { class: 'title', text: 'No lesson drills yet' }),
+          h('span', { class: 'sub', text: 'A lesson drill is made with each reviewer, for quizzes and exams.' }))))); return; }
+        var how = drSort.value(), bySubj = {}, newest = {};
+        drills.forEach(function (d) {
+          var k = d.subject || 'Other';
+          (bySubj[k] = bySubj[k] || []).push(d);
+          newest[k] = Math.max(newest[k] || 0, d.mtime || 0);
+        });
+        var first = Object.keys(bySubj).sort(function (a, b) { return newest[b] - newest[a]; })[0];
+        Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (subj) {
+          drBox.appendChild(foldGroup('d:' + subj, subj, bySubj[subj].length, subj === first, function (g) {
+            bySubj[subj].slice().sort(function (a, b) {
+              if (how === 'az') return QBUI.cmpText(a.title, b.title);
+              if (how === 'new') return (b.mtime || 0) - (a.mtime || 0);
+              return QBUI.cmpText(a.lesson || a.title, b.lesson || b.title);
+            }).forEach(function (d) {
+              var st = QBDrill.stats(d.id) || { total: 0, done: 0, right: 0 };
+              g.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/drill?id=' + encodeURIComponent(d.id)); } },
+                h('div', { class: 'grow' }, h('span', { class: 'title', text: d.title }),
+                  h('span', { class: 'sub', text: st.total + ' questions' + (st.done ? ' \u00b7 ' + st.right + ' right' : '') })),
+                h('span', { class: 'chev' })));
+            });
+          }));
+        });
+      }
+      paintDrills();
+    });
+  });
+
   // ================= BROWSE =================
   QBUI.route('browse', function (params, main) {
     var mode = params.get('mode') || 'outline';
@@ -681,7 +793,7 @@ var QBViews = (function () {
   // Leaves route to the existing #/qlist screen, which keeps the "Study as flashcards" flow.
   function browseOutline(params, main, tabs) {
     var deepGroup = params.get('group'); // unused here, kept for clarity
-    QBUI.setTitle('Browse · Courses');
+    QBUI.setTitle('By subject and topic');
     main.appendChild(tabs);
     main.appendChild(browseSorter(main, 'Program order'));
     var list = h('div', { class: 'row-list' });
@@ -1417,6 +1529,7 @@ var QBViews = (function () {
   function inProgress(st) { return !!(st.queue && st.queue.length && st.idx < st.queue.length); }
   function openSet(st) {
     st.used = Date.now(); persistSets();
+    QBUI.recent({ kind: 'Review set', title: st.name, hash: '#/cards?open=' + encodeURIComponent(st.id) });
     if (inProgress(st)) resumeSet(st); else restartSet(st);
   }
   function deleteSet(st, after) {
@@ -1437,16 +1550,20 @@ var QBViews = (function () {
   }
 
   QBUI.route('cards', function (params, main) {
-    QBUI.setTitle('Review');
-    QBUI.setAction('stack', function () { QBUI.go('#/cardbrowser'); });
+    QBUI.setTitle('Cards');
     if (_pendingScope) { QBUI.swap('#/cards/set?new=1&scope=1'); return; }
-    loadSets().then(function () { renderSetList(main); });
+    var openId = params.get('open');
+    loadSets().then(function () {
+      // an address kept in Recents; Today opens the set itself, so this is only a fallback
+      if (openId) { QBUI.swap('#/cards'); return; }
+      renderSetList(main);
+    });
   });
 
   function renderSetList(main) {
     main.innerHTML = '';
     var mine = _sets.filter(function (s) { return s.kind === 'cards'; });
-    var head = h('div', { class: 'section-label set-head' }, h('span', { text: 'Sets' }));
+    var head = h('div', { class: 'section-label set-head' }, h('span', { text: 'Review sets' }));
     var sorter = QBUI.sortControl({ key: 'sets', options: [['used', 'Last used'], ['name', 'Name'], ['due', 'Most due'], ['created', 'Newest']],
       onChange: function () { paint(); } });
     if (mine.length > 1) head.appendChild(sorter.el);
@@ -1455,6 +1572,20 @@ var QBViews = (function () {
     main.appendChild(list);
     main.appendChild(h('button', { class: 'btn block new-set', text: 'New set', onclick: function () { QBUI.go('#/cards/set?new=1'); } }));
     main.appendChild(h('p', { class: 'footnote', text: 'A set keeps your filters. Cards join or leave it as you edit them.' }));
+
+    // the card browser: every card, or the bank laid out by topic or by source
+    main.appendChild(sectionLabel('Card browser'));
+    var bg = h('div', { class: 'group' });
+    var brow = function (title, sub, hash, value) {
+      bg.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go(hash); } },
+        h('div', { class: 'grow' }, h('span', { class: 'title', text: title }), h('span', { class: 'sub', text: sub })),
+        value ? h('span', { class: 'value', text: value }) : null, h('span', { class: 'chev' })));
+    };
+    brow('All cards', 'Search, filter, edit and organise', '#/cardbrowser?filter=all', St.questions.length.toLocaleString());
+    brow('By subject and topic', 'The course outline', '#/browse?mode=outline');
+    brow('By source', 'Reviewer files and their sheets', '#/browse?mode=source');
+    if (St.edits.size) brow('Edited cards', 'Cards you changed in the app', '#/cardbrowser?filter=edited', String(St.edits.size));
+    main.appendChild(bg);
 
     function row(opts) {
       var c = opts.counts;
@@ -2187,6 +2318,8 @@ var QBViews = (function () {
     QBUI.setTitle(n.title.replace(/\s+-\s+Reviewer$/, ''));
     _article = { note: n, heads: articleHeadings(n) };
     _curSec = null;
+    QBUI.recent({ kind: n.kind === 'reviewer' ? 'Reviewer' : (n.kind === 'pack' ? 'Reading pack' : 'Subject page'),
+      title: n.title.replace(/\s+-\s+Reviewer$/, ''), hash: '#/article?path=' + encodeURIComponent(n.path), path: n.path });
     var md = QBUI.renderMarkdown(n.body);
     md.classList.add('reader');
     // the page's own H1 becomes the large title of the header below
@@ -2391,8 +2524,10 @@ var QBViews = (function () {
   QBUI.route('settings', function (params, main) {
     QBUI.setTitle('Settings');
 
-    main.appendChild(sectionLabel('Updates'));
+    main.appendChild(sectionLabel('Updates and uploads'));
     main.appendChild(QBUpdate.settingsSection());
+    if (window.QBSync) main.appendChild(QBSync.settingsSection(true));
+    main.appendChild(h('p', { class: 'footnote', text: 'Checking for updates also uploads your edits, marks and notes, so the PC can apply them. One token does both.' }));
 
     main.appendChild(sectionLabel('Appearance'));
     var themes = [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']];
@@ -2430,39 +2565,26 @@ var QBViews = (function () {
     main.appendChild(cg);
     main.appendChild(h('p', { class: 'footnote', text: 'A card keeps the same shuffle every time you meet it. Reshuffle deals every card a fresh order.' }));
 
-    main.appendChild(sectionLabel('Data'));
-    main.appendChild(h('div', { class: 'group' },
-      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/import'; } },
-        h('span', { class: 'grow title', text: 'Import a workbook or notes' }), h('span', { class: 'chev' }))));
-
-    // ---- card edits ----
-    var nEdits = St.edits.size;
-    main.appendChild(sectionLabel('Manage cards'));
-    main.appendChild(h('div', { class: 'group' },
-      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/cardbrowser?filter=all'; } },
-        h('span', { class: 'grow title', text: 'Card browser' }), h('span', { class: 'chev' })),
-      h('button', { class: 'group-row nav', onclick: function () { location.hash = '#/cardbrowser?filter=edited'; } },
-        h('span', { class: 'grow title', text: 'Edited cards' }), h('span', { class: 'value', text: String(nEdits) }), h('span', { class: 'chev' }))));
-    if (window.QBSync) main.appendChild(QBSync.settingsSection());
-    if (nEdits) {
-      main.appendChild(h('button', {
-        class: 'btn secondary block', text: 'Export card edits (JSON)',
-        onclick: function () {
-          var json = JSON.stringify(QBStore.editsExport(), null, 1);
-          var name = 'qbank-card-edits-' + new Date().toISOString().slice(0, 10) + '.json';
-          if (window.QBAndroid && window.QBAndroid.saveFile) {
-            window.QBAndroid.saveFile(name, json); toast('Saved to Downloads');
-          } else {
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-            a.download = name; a.click();
-          }
-        }
-      }));
-    }
-
+    // ---- files and backups: rarely needed, so folded away ----
+    main.appendChild(sectionLabel('Files and backups'));
     var xg = h('div', { class: 'group' });
-    main.appendChild(xg);
+    var fold = h('details', { class: 'group-details flush' }, h('summary', { text: 'Import, export and reset' }), xg);
+    main.appendChild(h('div', { class: 'group' }, fold));
+    function saveText(name, json, done) {
+      if (window.QBAndroid && window.QBAndroid.saveFile) { window.QBAndroid.saveFile(name, json); toast(done || 'Saved to Downloads'); }
+      else {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        a.download = name; a.click();
+      }
+    }
+    xg.appendChild(h('button', { class: 'group-row nav', onclick: function () { QBUI.go('#/import'); } },
+      h('span', { class: 'grow title', text: 'Import a workbook or notes' }), h('span', { class: 'chev' })));
+    if (St.edits.size) xg.appendChild(h('button', {
+      class: 'group-row action', text: 'Export card edits (' + St.edits.size + ')',
+      onclick: function () { saveText('qbank-card-edits-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(QBStore.editsExport(), null, 1)); }
+    }));
+
     xg.appendChild(h('button', {
       class: 'group-row action', text: 'Export progress (JSON)',
       onclick: function () {
@@ -2510,14 +2632,14 @@ var QBViews = (function () {
       }
     }));
 
-    main.appendChild(h('div', { class: 'group' }, h('button', {
+    xg.appendChild(h('button', {
       class: 'group-row action danger', text: 'Reset all study progress',
       onclick: function () {
         if (!confirm('Delete all card history, attempts, bookmarks and notes?')) return;
         Promise.all([QBDB.clear('srs'), QBDB.clear('log'), QBDB.clear('bookmarks'), QBDB.clear('usernotes')])
           .then(QBUI.loadRuntime).then(function () { toast('Progress cleared'); });
       }
-    })));
+    }));
 
     main.appendChild(h('p', { class: 'footnote center', text: 'QBank · ' + (St.meta.questionCount || 0) + ' questions · ' + (St.meta.primerCount || 0) + ' notes · data built ' + (St.meta.built ? new Date(St.meta.built).toLocaleDateString() : 'n/a') }));
   });
