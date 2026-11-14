@@ -1,26 +1,26 @@
-# STATE (written by tools\context.py at 2026-11-14 21:43; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-15 01:13; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **20796 cards** in 93 sheets; workbook saved 2026-11-14 20:57
+- **20796 cards** in 93 sheets; workbook saved 2026-11-15 00:31
 - by group: MD 5495, MESL 7168, PIPE 8133
 - by status: CONFIRMED 19606, UNCHECKED 1190
 - by type: Theory 9989, Problem solving 8358, (blank) 1982, Direct answer 467
 - _QUARANTINE sheet: 80 rows
-- newest backup: `backups\master-pre-editor-20261114-171004.xlsx` (15 backups kept)
+- newest backup: `backups\master-pre-classify-20261115-003042.xlsx` (16 backups kept)
 
 ## App
-- web/manifest.json version **20261114-205852** (built 2026-11-14T12:58:52.004Z, minShell 2, 383 files); note: Synced from the PC
+- web/manifest.json version **20261115-004234** (built 2026-11-14T16:42:34.887Z, minShell 2, 383 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-14 21:43
-- phone-edits.json from 2026-11-14 20:57: 27 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-15 01:13
+- phone-edits.json from 2026-11-15 00:41: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-14 21:43): 2486 questions found, 899 already in the bank, 1573 new
-- card classifier last run 2026-11-14 20:58; nothing applied
+- reading program (To extract\_READ\STATUS.md, 2026-11-15 01:13): 2486 questions found, 898 already in the bank, 1574 new
+- card classifier last run 2026-11-15 00:42; nothing applied
 - study vault: 38 reading packs, 9 reviewers, 10 drills
 
 ## Changes seen at this run
-- app published as version 20261114-205852 (was 20261114-202759); note: Synced from the PC
+- app published as version 20261115-004234 (was 20261115-002710); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
