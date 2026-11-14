@@ -1,0 +1,950 @@
+{
+ "id": "md1-fasteners",
+ "subject": "Machine Design 1",
+ "title": "Screws and Fasteners",
+ "order": 5,
+ "formulas": [
+  {
+   "id": "f01",
+   "name": "Lead",
+   "md": "$l = \\text{starts} \\times p$"
+  },
+  {
+   "id": "f02",
+   "name": "Stress area",
+   "md": "$A_s = \\dfrac{\\pi}{4}\\left(\\dfrac{d_p + d_c}{2}\\right)^2$; take from the table"
+  },
+  {
+   "id": "f03",
+   "name": "Tensile stress",
+   "md": "$\\sigma_t = P/A_s$"
+  },
+  {
+   "id": "f04",
+   "name": "Initial tension, tight joint",
+   "md": "$P_i = 2840\\,d$ N, $d$ in mm"
+  },
+  {
+   "id": "f05",
+   "name": "Tightening torque",
+   "md": "$T = 0.20\\,F_i D$ dry; $0.15\\,F_i D$ lubricated"
+  },
+  {
+   "id": "f06",
+   "name": "Thread shear, screw",
+   "md": "$\\tau_s = P/(\\pi d_c b n)$"
+  },
+  {
+   "id": "f07",
+   "name": "Thread shear, nut",
+   "md": "$\\tau_n = P/(\\pi d b n)$"
+  },
+  {
+   "id": "f08",
+   "name": "Thread crushing",
+   "md": "$\\sigma_c = P/[\\pi(d^2 - d_c^2)n]$ as printed"
+  },
+  {
+   "id": "f09",
+   "name": "Bending from misalignment",
+   "md": "$\\sigma_b = xE/(2l)$"
+  },
+  {
+   "id": "f10",
+   "name": "Combined, shear",
+   "md": "$\\tau_{max} = \\tfrac{1}{2}\\sqrt{\\sigma_t^2 + 4\\tau^2}$"
+  },
+  {
+   "id": "f11",
+   "name": "Combined, tensile",
+   "md": "$\\sigma_{t(max)} = \\sigma_t/2 + \\tfrac{1}{2}\\sqrt{\\sigma_t^2 + 4\\tau^2}$"
+  },
+  {
+   "id": "f12",
+   "name": "Resultant bolt load",
+   "md": "$P = P_1 + KP_2$"
+  },
+  {
+   "id": "f13",
+   "name": "Joint constant",
+   "md": "$K = a/(1 + a) = k_b/(k_b + k_m)$"
+  },
+  {
+   "id": "f14",
+   "name": "Coupling bolts",
+   "md": "$T = F \\times R \\times n$"
+  },
+  {
+   "id": "f15",
+   "name": "BSW",
+   "md": "55°"
+  },
+  {
+   "id": "f16",
+   "name": "BA",
+   "md": "47.5°"
+  },
+  {
+   "id": "f17",
+   "name": "American National, Unified, Metric",
+   "md": "60°"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "A bolt with a stress area of {{As}} mm² carries {{P}} kN in tension. The steel yields at {{sy}} MPa.",
+   "vars": {
+    "As": {
+     "pick": [
+      58,
+      84.3,
+      115,
+      157,
+      245,
+      353
+     ]
+    },
+    "P": {
+     "min": 5,
+     "max": 60,
+     "step": 1
+    },
+    "sy": {
+     "pick": [
+      240,
+      300,
+      340,
+      420,
+      640
+     ]
+    }
+   },
+   "calc": {
+    "n": "sy*As/(P*1000)"
+   },
+   "ensure": [
+    "sy*As/(P*1000) > 1.3",
+    "sy*As/(P*1000) < 8"
+   ],
+   "ask": "Find the factor of safety on yield.",
+   "ans": {
+    "label": "N",
+    "value": "n",
+    "unit": "",
+    "dp": 2
+   },
+   "work": "$\\sigma_t = P/A_s = ({{P}} \\times 10^3)/{{As}}$ MPa; $N = \\sigma_y/\\sigma_t = {{n:2}}$"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "f04"
+   ],
+   "type": "numeric",
+   "stem": "A fluid-tight joint needs an initial tension of {{Pi}} kN in each bolt.",
+   "vars": {
+    "Pi": {
+     "min": 30,
+     "max": 100,
+     "step": 2
+    }
+   },
+   "calc": {
+    "d": "Pi*1000/2840"
+   },
+   "ask": "Find the bolt diameter from the empirical rule.",
+   "ans": {
+    "label": "d",
+    "value": "d",
+    "unit": "mm",
+    "dp": 1
+   },
+   "work": "$P_i = 2840d$, so $d = ({{Pi}} \\times 10^3)/2840 = {{d:1}}$ mm"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "f05"
+   ],
+   "type": "numeric",
+   "stem": "A wrench torque of {{T}} N·m is applied to a lubricated M{{d}} bolt.",
+   "vars": {
+    "T": {
+     "min": 40,
+     "max": 600,
+     "step": 20
+    },
+    "d": {
+     "pick": [
+      12,
+      16,
+      20,
+      24,
+      30
+     ]
+    }
+   },
+   "calc": {
+    "F": "T*1000/(0.15*d)/1000"
+   },
+   "ask": "Find the preload produced.",
+   "ans": {
+    "label": "F_i",
+    "value": "F",
+    "unit": "kN",
+    "dp": 1
+   },
+   "work": "$T = 0.15F_iD$, so $F_i = ({{T}} \\times 10^3)/(0.15 \\times {{d}})$ N $= {{F:1}}$ kN"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "f12",
+    "f13"
+   ],
+   "type": "numeric",
+   "stem": "A bolt of stiffness {{kb}} MN/m clamps members of stiffness {{km}} MN/m with a preload of {{P1}} kN. An external load of {{P2}} kN then pulls on the joint.",
+   "vars": {
+    "kb": {
+     "min": 200,
+     "max": 600,
+     "step": 50
+    },
+    "km": {
+     "min": 600,
+     "max": 2400,
+     "step": 100
+    },
+    "P1": {
+     "min": 10,
+     "max": 60,
+     "step": 5
+    },
+    "P2": {
+     "min": 5,
+     "max": 40,
+     "step": 5
+    }
+   },
+   "calc": {
+    "K": "kb/(kb+km)",
+    "P": "P1+kb/(kb+km)*P2"
+   },
+   "ask": "Find the resultant load on the bolt.",
+   "ans": {
+    "label": "P",
+    "value": "P",
+    "unit": "kN",
+    "dp": 2
+   },
+   "work": "$K = k_b/(k_b + k_m) = {{K:3}}$; $P = P_1 + KP_2 = {{P:2}}$ kN"
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "f06"
+   ],
+   "type": "numeric",
+   "stem": "A screw with a core diameter of {{dc}} mm carries {{P}} kN. The nut engages {{n}} threads, each {{b}} mm wide at the root.",
+   "vars": {
+    "dc": {
+     "pick": [
+      13.5,
+      16.9,
+      20.3,
+      25.7
+     ]
+    },
+    "P": {
+     "min": 10,
+     "max": 60,
+     "step": 5
+    },
+    "n": {
+     "min": 5,
+     "max": 10,
+     "step": 1
+    },
+    "b": {
+     "pick": [
+      1,
+      1.25,
+      1.5,
+      1.75
+     ]
+    }
+   },
+   "calc": {
+    "t": "P*1000/(pi*dc*b*n)"
+   },
+   "ask": "Find the shear stress in the threads of the screw.",
+   "ans": {
+    "label": "\\tau_s",
+    "value": "t",
+    "unit": "MPa",
+    "dp": 1
+   },
+   "work": "$\\tau_s = P/(\\pi d_cbn) = ({{P}} \\times 10^3)/[\\pi({{dc}})({{b}})({{n}})] = {{t:1}}$ MPa"
+  },
+  {
+   "id": "e6",
+   "tier": "easy",
+   "f": [
+    "f10"
+   ],
+   "type": "numeric",
+   "stem": "A bolt shank carries a tensile stress of {{st}} MPa together with a shear stress of {{ta}} MPa. The allowable shear stress is {{al}} MPa.",
+   "vars": {
+    "st": {
+     "min": 40,
+     "max": 120,
+     "step": 10
+    },
+    "ta": {
+     "min": 20,
+     "max": 60,
+     "step": 5
+    },
+    "al": {
+     "min": 70,
+     "max": 100,
+     "step": 10
+    }
+   },
+   "calc": {
+    "tm": "0.5*sqrt(st^2+4*ta^2)",
+    "n": "al/(0.5*sqrt(st^2+4*ta^2))"
+   },
+   "ask": "Find the ratio of the allowable shear stress to the maximum shear stress.",
+   "ans": {
+    "label": "",
+    "value": "n",
+    "unit": "",
+    "dp": 2
+   },
+   "work": "$\\tau_{max} = \\tfrac12\\sqrt{\\sigma_t^2 + 4\\tau^2} = {{tm:1}}$ MPa; ratio $= {{al}}/{{tm:1}} = {{n:2}}$"
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "The head of a cylinder with a {{D}} mm bore is held by {{n}} studs. The gas pressure is {{p}} MPa. The allowable tensile stress of the studs is {{st}} MPa, based on the gas load alone.",
+   "vars": {
+    "D": {
+     "min": 200,
+     "max": 500,
+     "step": 25
+    },
+    "n": {
+     "pick": [
+      8,
+      10,
+      12,
+      16
+     ]
+    },
+    "p": {
+     "min": 0.7,
+     "max": 2.1,
+     "step": 0.1
+    },
+    "st": {
+     "min": 30,
+     "max": 60,
+     "step": 5
+    }
+   },
+   "calc": {
+    "A": "p*pi/4*D^2/(n*st)"
+   },
+   "ask": "Find the stress area each stud needs.",
+   "ans": {
+    "label": "A_s",
+    "value": "A",
+    "unit": "mm²",
+    "dp": 1
+   },
+   "work": "$F = p(\\pi/4)D^2$; per stud $F/{{n}}$; $A_s = F/(n\\sigma_t) = {{A:1}}$ mm²"
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "f04",
+    "f12",
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "An M{{d}} bolt (stress area $A_s$ = {{As}} mm²) is tightened by the empirical rule for a fluid-tight joint. In service it takes an external load of {{P2}} kN, and the joint constant is {{K}}.",
+   "vars": {
+    "d": {
+     "pick": [
+      16,
+      20,
+      24,
+      30
+     ]
+    },
+    "P2": {
+     "min": 5,
+     "max": 40,
+     "step": 5
+    },
+    "K": {
+     "pick": [
+      0.25,
+      0.3,
+      0.5,
+      0.6
+     ]
+    }
+   },
+   "calc": {
+    "As": "157*(d<18)+245*(d>18)*(d<22)+353*(d>22)*(d<27)+561*(d>27)",
+    "P1": "2840*d/1000",
+    "P": "2840*d/1000+K*P2",
+    "s": "(2840*d+K*P2*1000)/(157*(d<18)+245*(d>18)*(d<22)+353*(d>22)*(d<27)+561*(d>27))"
+   },
+   "ask": "Find the tensile stress in the bolt.",
+   "ans": {
+    "label": "\\sigma_t",
+    "value": "s",
+    "unit": "MPa",
+    "dp": 1
+   },
+   "work": "$P_1 = 2840({{d}})$ N $= {{P1:2}}$ kN; $P = P_1 + KP_2 = {{P:2}}$ kN; $\\sigma_t = P/A_s = {{s:1}}$ MPa"
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "f03",
+    "f04",
+    "f05",
+    "f12",
+    "f13"
+   ],
+   "type": "numeric",
+   "stem": "The cover of a steam cylinder with a {{D}} mm bore is held by {{n}} M{{d}} studs (stress area {{As}} mm² each). The steam pressure is {{p}} MPa. The studs are tightened by the empirical rule for a fluid-tight joint, and a soft gasket gives a joint constant of {{K}}.",
+   "vars": {
+    "D": {
+     "min": 250,
+     "max": 450,
+     "step": 25
+    },
+    "n": {
+     "pick": [
+      8,
+      10,
+      12
+     ]
+    },
+    "d": {
+     "pick": [
+      16,
+      20,
+      24,
+      30
+     ]
+    },
+    "p": {
+     "min": 0.8,
+     "max": 1.6,
+     "step": 0.1
+    },
+    "K": {
+     "pick": [
+      0.5,
+      0.6,
+      0.75
+     ]
+    }
+   },
+   "calc": {
+    "As": "157*(d<18)+245*(d>18)*(d<22)+353*(d>22)*(d<27)+561*(d>27)",
+    "P2": "p*pi/4*D^2/n/1000",
+    "P1": "2840*d/1000",
+    "P": "2840*d/1000+K*p*pi/4*D^2/n/1000",
+    "s": "(2840*d+K*p*pi/4*D^2/n)/(157*(d<18)+245*(d>18)*(d<22)+353*(d>22)*(d<27)+561*(d>27))",
+    "Tq": "0.2*2840*d*d/1000"
+   },
+   "parts": [
+    {
+     "ask": "Find the external load on each stud.",
+     "answers": [
+      {
+       "label": "P_2",
+       "value": "P2",
+       "unit": "kN",
+       "dp": 2
+      }
+     ],
+     "work": "$P_2 = p(\\pi/4)D^2/n = ({{p}})(\\pi/4)({{D}})^2/{{n}}$ N $= {{P2:2}}$ kN"
+    },
+    {
+     "ask": "Find the initial tension in each stud.",
+     "answers": [
+      {
+       "label": "P_1",
+       "value": "P1",
+       "unit": "kN",
+       "dp": 2
+      }
+     ],
+     "work": "$P_1 = 2840d = 2840({{d}})$ N $= {{P1:2}}$ kN"
+    },
+    {
+     "ask": "Find the resultant load on each stud.",
+     "answers": [
+      {
+       "label": "P",
+       "value": "P",
+       "unit": "kN",
+       "dp": 2
+      }
+     ],
+     "work": "$P = P_1 + KP_2 = {{P1:2}} + {{K}}({{P2:2}}) = {{P:2}}$ kN"
+    },
+    {
+     "ask": "Find the tensile stress.",
+     "answers": [
+      {
+       "label": "\\sigma_t",
+       "value": "s",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ],
+     "work": "$\\sigma_t = P/A_s = {{s:1}}$ MPa"
+    },
+    {
+     "ask": "Find the tightening torque with dry threads.",
+     "answers": [
+      {
+       "label": "T",
+       "value": "Tq",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ],
+     "work": "$T = 0.20P_1d = 0.20({{P1:2}} \\times 10^3)({{d}})$ N·mm $= {{Tq:1}}$ N·m"
+    }
+   ]
+  },
+  {
+   "id": "FA1",
+   "type": "numeric",
+   "vars": {
+    "As": {
+     "pick": [
+      245,
+      353,
+      561,
+      694
+     ]
+    },
+    "s": {
+     "pick": [
+      42,
+      60,
+      80
+     ]
+    }
+   },
+   "calc": {
+    "Pk": "s*As/1000"
+   },
+   "stem": "A bolt has a stress area of {{As}} mm². The safe tensile stress is {{s}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the safe tensile load.",
+     "hint": "$P = \\sigma_t A_s$",
+     "work": "$P = {{s}} \\times {{As}} = {{Pk:2}}$ kN",
+     "answers": [
+      {
+       "label": "P",
+       "value": "Pk",
+       "unit": "kN",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA2",
+   "type": "numeric",
+   "vars": {
+    "d": {
+     "pick": [
+      16,
+      20,
+      24,
+      30
+     ]
+    }
+   },
+   "calc": {
+    "Pi": "2840*d",
+    "Td": "0.2*Pi*d/1000",
+    "Tl": "0.15*Pi*d/1000"
+   },
+   "stem": "A {{d}} mm bolt is tightened to make a fluid-tight joint.",
+   "parts": [
+    {
+     "ask": "Find the initial tension by the empirical rule.",
+     "hint": "$P_i = 2840\\,d$ newtons",
+     "work": "$P_i = 2840 \\times {{d}} = {{Pi:0}}$ N",
+     "answers": [
+      {
+       "label": "P_i",
+       "value": "Pi",
+       "unit": "N",
+       "dp": 0
+      }
+     ]
+    },
+    {
+     "ask": "Find the tightening torque for that tension, dry and lubricated.",
+     "hint": "$T = 0.20F_iD$ dry; $0.15F_iD$ lubricated",
+     "work": "Dry: ${{Td:1}}$ N·m; lubricated: ${{Tl:1}}$ N·m",
+     "answers": [
+      {
+       "label": "T_{dry}",
+       "value": "Td",
+       "unit": "N·m",
+       "dp": 1
+      },
+      {
+       "label": "T_{lub}",
+       "value": "Tl",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA3",
+   "type": "numeric",
+   "vars": {
+    "P": {
+     "pick": [
+      30,
+      40,
+      60,
+      80
+     ]
+    },
+    "s": {
+     "pick": [
+      80,
+      100,
+      120
+     ]
+    }
+   },
+   "calc": {
+    "As": "P*1000/s"
+   },
+   "stem": "An eye bolt lifts {{P}} kN. The tensile stress is not to exceed {{s}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the required stress area.",
+     "hint": "$A_s = P/\\sigma_t$; then choose the next bolt above it from the table.",
+     "work": "$A_s = {{P}} \\times 10^3/{{s}} = {{As:1}}$ mm²",
+     "answers": [
+      {
+       "label": "A_s",
+       "value": "As",
+       "unit": "mm²",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA4",
+   "type": "numeric",
+   "vars": {
+    "T": {
+     "pick": [
+      25,
+      40,
+      60,
+      100
+     ]
+    },
+    "n": {
+     "pick": [
+      4,
+      6
+     ]
+    },
+    "R": {
+     "pick": [
+      30,
+      40,
+      50
+     ]
+    },
+    "tau": {
+     "pick": [
+      30,
+      40
+     ]
+    }
+   },
+   "calc": {
+    "F": "T*1000/(R*n)",
+    "d": "sqrt(4*F/(pi*tau))"
+   },
+   "stem": "A flange coupling transmits {{T}} N·m through {{n}} bolts at a radius of {{R}} mm. The allowable shear stress is {{tau}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the shear force on each bolt.",
+     "hint": "$T = F \\times R \\times n$",
+     "work": "$F = {{T}} \\times 10^3/({{R}} \\times {{n}}) = {{F:2}}$ N",
+     "answers": [
+      {
+       "label": "F",
+       "value": "F",
+       "unit": "N",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the required bolt diameter.",
+     "hint": "$\\tau = F/(\\pi d^2/4)$",
+     "work": "$d = \\sqrt{4 \\times {{F:2}}/(\\pi \\times {{tau}})} = {{d:2}}$ mm",
+     "answers": [
+      {
+       "label": "d",
+       "value": "d",
+       "unit": "mm",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA5",
+   "type": "numeric",
+   "vars": {
+    "P1": {
+     "min": 20,
+     "max": 40,
+     "step": 5
+    },
+    "P2": {
+     "min": 10,
+     "max": 30,
+     "step": 5
+    },
+    "km": {
+     "pick": [
+      3,
+      4,
+      9
+     ]
+    }
+   },
+   "calc": {
+    "Kj": "1/(1+km)",
+    "Pr": "P1+Kj*P2"
+   },
+   "stem": "A bolt has a preload of {{P1}} kN. The clamped members are {{km}} times as stiff as the bolt. An external load of {{P2}} kN is applied.",
+   "parts": [
+    {
+     "ask": "Find the joint constant.",
+     "hint": "$K = k_b/(k_b + k_m)$",
+     "work": "$K = 1/(1 + {{km}}) = {{Kj:2}}$",
+     "answers": [
+      {
+       "label": "K",
+       "value": "Kj",
+       "unit": "",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the resultant load on the bolt.",
+     "hint": "$P = P_1 + KP_2$",
+     "work": "$P = {{P1}} + {{Kj:2}} \\times {{P2}} = {{Pr:2}}$ kN",
+     "answers": [
+      {
+       "label": "P",
+       "value": "Pr",
+       "unit": "kN",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA6",
+   "type": "numeric",
+   "vars": {
+    "st": {
+     "min": 60,
+     "max": 120,
+     "step": 10
+    },
+    "ta": {
+     "min": 40,
+     "max": 80,
+     "step": 10
+    }
+   },
+   "calc": {
+    "tm": "sqrt(st^2+4*ta^2)/2",
+    "sm": "st/2+tm"
+   },
+   "stem": "At one section a bolt carries a tensile stress of {{st}} MPa and a shear stress of {{ta}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the maximum shear stress.",
+     "hint": "$\\tau_{max} = \\tfrac{1}{2}\\sqrt{\\sigma_t^2 + 4\\tau^2}$",
+     "work": "$\\tau_{max} = {{tm:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\tau_{max}",
+       "value": "tm",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    },
+    {
+     "ask": "Find the maximum tensile stress.",
+     "hint": "$\\sigma_{t(max)} = \\sigma_t/2 + \\tau_{max}$",
+     "work": "$\\sigma_{t(max)} = {{st}}/2 + {{tm:1}} = {{sm:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma_{t(max)}",
+       "value": "sm",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "FA7",
+   "type": "numeric",
+   "vars": {
+    "dv": {
+     "pick": [
+      75,
+      100,
+      125
+     ]
+    },
+    "p": {
+     "pick": [
+      1.2,
+      1.6,
+      2
+     ]
+    },
+    "r": {
+     "pick": [
+      6,
+      8,
+      10
+     ]
+    }
+   },
+   "calc": {
+    "F": "p*pi/4*dv^2",
+    "Wt": "F/r",
+    "Pf": "F-Wt",
+    "As": "Pf/50"
+   },
+   "stem": "A lever safety valve has a diameter of {{dv}} mm and blows off at {{p}} N/mm². The leverage ratio is {{r}}. The permissible tensile stress of the fulcrum stud is 50 MPa.",
+   "parts": [
+    {
+     "ask": "Find the force on the valve and the weight needed on the lever.",
+     "hint": "$F = pA$; moments about the fulcrum: $W = F/\\text{ratio}$",
+     "work": "$F = {{F:0}}$ N; $W = {{Wt:0}}$ N",
+     "answers": [
+      {
+       "label": "F",
+       "value": "F",
+       "unit": "N",
+       "dp": 0
+      },
+      {
+       "label": "W",
+       "value": "Wt",
+       "unit": "N",
+       "dp": 0
+      }
+     ]
+    },
+    {
+     "ask": "Find the load on the fulcrum and the stress area it needs.",
+     "hint": "Equilibrium of the lever: $P = F - W$",
+     "work": "$P = {{F:0}} - {{Wt:0}} = {{Pf:0}}$ N\n\n$A_s = {{Pf:0}}/50 = {{As:1}}$ mm²",
+     "answers": [
+      {
+       "label": "P",
+       "value": "Pf",
+       "unit": "N",
+       "dp": 0
+      },
+      {
+       "label": "A_s",
+       "value": "As",
+       "unit": "mm²",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  }
+ ],
+ "bank": [
+  {
+   "area": "Machine Design 1",
+   "topic": "Bolts, screws & power screws",
+   "not": "power screw|jack|square.thread|acme|lead screw"
+  }
+ ],
+ "lesson": "Lesson 05 Screws and Fasteners",
+ "reviewer": "Screws and Fasteners - Reviewer"
+}

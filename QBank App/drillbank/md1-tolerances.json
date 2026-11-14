@@ -1,0 +1,906 @@
+{
+ "id": "md1-tolerances",
+ "subject": "Machine Design 1",
+ "title": "Tolerances and Manufacturing Allowances",
+ "order": 2,
+ "formulas": [
+  {
+   "id": "f01",
+   "name": "Tolerance",
+   "md": "Upper limit − Lower limit (always positive)"
+  },
+  {
+   "id": "f02",
+   "name": "Upper deviation",
+   "md": "Upper limit − Basic size"
+  },
+  {
+   "id": "f03",
+   "name": "Lower deviation",
+   "md": "Lower limit − Basic size"
+  },
+  {
+   "id": "f04",
+   "name": "Allowance",
+   "md": "Lower limit of hole − Upper limit of shaft"
+  },
+  {
+   "id": "f05",
+   "name": "Maximum clearance",
+   "md": "Upper limit of hole − Lower limit of shaft"
+  },
+  {
+   "id": "f06",
+   "name": "Minimum clearance",
+   "md": "Lower limit of hole − Upper limit of shaft"
+  },
+  {
+   "id": "f07",
+   "name": "Maximum interference",
+   "md": "Upper limit of shaft − Lower limit of hole"
+  },
+  {
+   "id": "f08",
+   "name": "Minimum interference",
+   "md": "Lower limit of shaft − Upper limit of hole"
+  },
+  {
+   "id": "f09",
+   "name": "Check",
+   "md": "(Max − min clearance) or (max − min interference) or (max clearance + max interference, transition) = hole tolerance + shaft tolerance"
+  },
+  {
+   "id": "f10",
+   "name": "Worst-case stack-up",
+   "md": "Sum of basic sizes ± sum of tolerances"
+  },
+  {
+   "id": "f11",
+   "name": "Change of fit with temperature",
+   "md": "$(\\alpha_{\\text{hole part}} - \\alpha_{\\text{shaft part}})\\,d\\,\\Delta T$ added to the clearance"
+  },
+  {
+   "id": "f12",
+   "name": "Capital letter",
+   "md": "Hole fundamental deviation (position of zone)"
+  },
+  {
+   "id": "f13",
+   "name": "Lowercase letter",
+   "md": "Shaft fundamental deviation"
+  },
+  {
+   "id": "f14",
+   "name": "Number",
+   "md": "IT grade (size of zone); lower is tighter"
+  },
+  {
+   "id": "f15",
+   "name": "H",
+   "md": "Hole with lower deviation zero (hole-basis)"
+  },
+  {
+   "id": "f16",
+   "name": "h",
+   "md": "Shaft with upper deviation zero (shaft-basis)"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "f04",
+    "f01"
+   ],
+   "type": "numeric",
+   "stem": "A hole-basis clearance fit has a basic size of {{B}} mm, a hole tolerance of {{th}} mm, a shaft tolerance of {{ts}} mm and an allowance of {{al}} mm.",
+   "vars": {
+    "B": {
+     "pick": [
+      25,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    "th": {
+     "pick": [
+      0.021,
+      0.025,
+      0.03,
+      0.035
+     ]
+    },
+    "ts": {
+     "pick": [
+      0.013,
+      0.016,
+      0.019,
+      0.022
+     ]
+    },
+    "al": {
+     "pick": [
+      0.009,
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "calc": {
+    "su": "B-al",
+    "sl": "B-al-ts"
+   },
+   "parts": [
+    {
+     "ask": "Find the limits of the shaft.",
+     "answers": [
+      {
+       "label": "\\text{upper}",
+       "value": "su",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      },
+      {
+       "label": "\\text{lower}",
+       "value": "sl",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      }
+     ],
+     "work": "Hole: {{B}} to ${{B}} + {{th}}$. Shaft upper $= {{B}} - {{al}} = {{su:3}}$ mm; lower $= {{su:3}} - {{ts}} = {{sl:3}}$ mm"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "f05",
+    "f09"
+   ],
+   "type": "numeric",
+   "stem": "A hole-basis clearance fit has a hole tolerance of {{th}} mm, a shaft tolerance of {{ts}} mm and an allowance of {{al}} mm.",
+   "vars": {
+    "th": {
+     "pick": [
+      0.021,
+      0.025,
+      0.03,
+      0.035
+     ]
+    },
+    "ts": {
+     "pick": [
+      0.013,
+      0.016,
+      0.019,
+      0.022
+     ]
+    },
+    "al": {
+     "pick": [
+      0.009,
+      0.02,
+      0.025,
+      0.04
+     ]
+    }
+   },
+   "calc": {
+    "c": "th+ts+al"
+   },
+   "ask": "Find the maximum clearance.",
+   "ans": {
+    "label": "C_{max}",
+    "value": "c",
+    "unit": "mm",
+    "dp": 3
+   },
+   "work": "Maximum clearance = allowance + hole tolerance + shaft tolerance $= {{c:3}}$ mm"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "f07",
+    "f08"
+   ],
+   "type": "numeric",
+   "stem": "A {{B}} mm hole has limits {{B}}.000 and ${{B}} + {{th}}$ mm. The shaft must give a minimum interference of {{mi}} mm with a shaft tolerance of {{ts}} mm.",
+   "vars": {
+    "B": {
+     "pick": [
+      30,
+      50,
+      75,
+      100
+     ]
+    },
+    "th": {
+     "pick": [
+      0.021,
+      0.025,
+      0.03
+     ]
+    },
+    "mi": {
+     "pick": [
+      0.01,
+      0.018,
+      0.025
+     ]
+    },
+    "ts": {
+     "pick": [
+      0.013,
+      0.016,
+      0.019
+     ]
+    }
+   },
+   "calc": {
+    "sl": "B+th+mi",
+    "su": "B+th+mi+ts",
+    "im": "th+mi+ts"
+   },
+   "parts": [
+    {
+     "ask": "Find the shaft limits and the maximum interference.",
+     "answers": [
+      {
+       "label": "\\text{lower}",
+       "value": "sl",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      },
+      {
+       "label": "\\text{upper}",
+       "value": "su",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      },
+      {
+       "label": "I_{max}",
+       "value": "im",
+       "unit": "mm",
+       "dp": 3
+      }
+     ],
+     "work": "Lower shaft $=$ upper hole $+ {{mi}} = {{sl:3}}$ mm; upper $= {{su:3}}$ mm; $I_{max} = {{su:3}} - {{B}} = {{im:3}}$ mm"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "f11"
+   ],
+   "type": "numeric",
+   "stem": "A bronze bushing ($\\alpha = 18 \\times 10^{-6}$ /°C) is pressed into a steel housing ($\\alpha = 11.7 \\times 10^{-6}$ /°C) with an interference of {{i}} mm at a fit diameter of {{d}} mm. In service both run {{dT}} °C hotter.",
+   "vars": {
+    "i": {
+     "pick": [
+      0.02,
+      0.03,
+      0.04,
+      0.05
+     ]
+    },
+    "d": {
+     "min": 30,
+     "max": 120,
+     "step": 10
+    },
+    "dT": {
+     "min": 30,
+     "max": 90,
+     "step": 10
+    }
+   },
+   "calc": {
+    "n": "i+(18-11.7)*0.000001*d*dT"
+   },
+   "ask": "Find the interference in service.",
+   "ans": {
+    "label": "I",
+    "value": "n",
+    "unit": "mm",
+    "dp": 4
+   },
+   "work": "The bushing grows more than the bore: $I = {{i}} + (18 - 11.7)(10^{-6})({{d}})({{dT}}) = {{n:4}}$ mm"
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "f11"
+   ],
+   "type": "numeric",
+   "stem": "A steel hub is to be shrunk onto a {{B}} mm shaft. The bore is machined {{i}} mm smaller than the shaft. $\\alpha = 11.7 \\times 10^{-6}$ /°C and the shop is at 20 °C.",
+   "vars": {
+    "B": {
+     "min": 50,
+     "max": 300,
+     "step": 25
+    },
+    "i": {
+     "pick": [
+      0.05,
+      0.08,
+      0.1,
+      0.15,
+      0.2
+     ]
+    },
+    "c": {
+     "pick": [
+      0.03,
+      0.05,
+      0.08
+     ]
+    }
+   },
+   "calc": {
+    "T": "20+(i+c)/(0.0000117*B)"
+   },
+   "ensure": [
+    "(i+c)/(0.0000117*B) < 420"
+   ],
+   "ask": "To what temperature must the hub be heated to slide on with {{c}} mm of clearance?",
+   "ans": {
+    "label": "t",
+    "value": "T",
+    "unit": "°C",
+    "dp": 0
+   },
+   "work": "$\\Delta T = ({{i}} + {{c}})/(\\alpha B) = ({{i}} + {{c}})/[(11.7 \\times 10^{-6})({{B}})]$; $t = 20 + \\Delta T = {{T:0}}$ °C"
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "f10"
+   ],
+   "type": "numeric",
+   "stem": "Three parts with thicknesses ${{a}} \\pm {{ta}}$, ${{b}} \\pm {{tb}}$ and ${{c}} \\pm {{tc}}$ mm are stacked in a slot machined to ${{s}} \\pm {{ts}}$ mm.",
+   "vars": {
+    "a": {
+     "min": 10,
+     "max": 30,
+     "step": 2
+    },
+    "b": {
+     "min": 12,
+     "max": 40,
+     "step": 2
+    },
+    "c": {
+     "min": 8,
+     "max": 25,
+     "step": 1
+    },
+    "ta": {
+     "pick": [
+      0.02,
+      0.05,
+      0.1
+     ]
+    },
+    "tb": {
+     "pick": [
+      0.03,
+      0.05,
+      0.08
+     ]
+    },
+    "tc": {
+     "pick": [
+      0.02,
+      0.04,
+      0.06
+     ]
+    },
+    "g": {
+     "pick": [
+      0.3,
+      0.4,
+      0.5,
+      0.6
+     ]
+    },
+    "ts": {
+     "pick": [
+      0.05,
+      0.1
+     ]
+    }
+   },
+   "calc": {
+    "s": "a+b+c+g",
+    "mx": "g+ts+ta+tb+tc",
+    "mn": "g-ts-ta-tb-tc"
+   },
+   "ensure": [
+    "g-ts-ta-tb-tc > 0.01"
+   ],
+   "parts": [
+    {
+     "ask": "Find the largest and the smallest gap that can result.",
+     "answers": [
+      {
+       "label": "\\text{max}",
+       "value": "mx",
+       "unit": "mm",
+       "dp": 2
+      },
+      {
+       "label": "\\text{min}",
+       "value": "mn",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "Nominal gap $= {{s}} - ({{a}} + {{b}} + {{c}}) = {{g}}$ mm; the tolerances add: $\\pm({{ts}} + {{ta}} + {{tb}} + {{tc}})$. Gap from ${{mn:2}}$ to ${{mx:2}}$ mm"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "f01",
+    "f04",
+    "f05",
+    "f06",
+    "f09",
+    "f11"
+   ],
+   "type": "numeric",
+   "stem": "A steel shaft runs in an aluminium housing. The fit is hole-basis on a basic size of {{B}} mm: the hole tolerance is {{th}} mm, the upper deviation of the shaft is $-{{es}}$ mm and the shaft tolerance is {{ts}} mm. $\\alpha_{Al} = 23 \\times 10^{-6}$ /°C, $\\alpha_{steel} = 11.7 \\times 10^{-6}$ /°C.",
+   "vars": {
+    "B": {
+     "pick": [
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    "th": {
+     "pick": [
+      0.025,
+      0.03,
+      0.035
+     ]
+    },
+    "es": {
+     "pick": [
+      0.009,
+      0.025,
+      0.03,
+      0.05
+     ]
+    },
+    "ts": {
+     "pick": [
+      0.016,
+      0.019,
+      0.022
+     ]
+    },
+    "dT": {
+     "min": 30,
+     "max": 70,
+     "step": 10
+    }
+   },
+   "calc": {
+    "hu": "B+th",
+    "su": "B-es",
+    "sl": "B-es-ts",
+    "cx": "th+es+ts",
+    "cn": "es",
+    "sum": "th+ts",
+    "ch": "(23-11.7)*0.000001*B*dT",
+    "cn2": "es+(23-11.7)*0.000001*B*dT"
+   },
+   "parts": [
+    {
+     "ask": "Find the limits of the hole.",
+     "answers": [
+      {
+       "label": "\\text{lower}",
+       "value": "B",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      },
+      {
+       "label": "\\text{upper}",
+       "value": "hu",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      }
+     ],
+     "work": "Hole basis: lower limit = basic size $= {{B}}$ mm; upper $= {{B}} + {{th}} = {{hu:3}}$ mm"
+    },
+    {
+     "ask": "Find the limits of the shaft.",
+     "answers": [
+      {
+       "label": "\\text{upper}",
+       "value": "su",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      },
+      {
+       "label": "\\text{lower}",
+       "value": "sl",
+       "unit": "mm",
+       "dp": 3,
+       "tol": 6e-06
+      }
+     ],
+     "work": "Upper $= {{B}} - {{es}} = {{su:3}}$ mm; lower $= {{su:3}} - {{ts}} = {{sl:3}}$ mm"
+    },
+    {
+     "ask": "Find the maximum and the minimum clearance.",
+     "answers": [
+      {
+       "label": "C_{max}",
+       "value": "cx",
+       "unit": "mm",
+       "dp": 3
+      },
+      {
+       "label": "C_{min}",
+       "value": "cn",
+       "unit": "mm",
+       "dp": 3
+      }
+     ],
+     "work": "$C_{max} = {{hu:3}} - {{sl:3}} = {{cx:3}}$ mm; $C_{min} = {{B}} - {{su:3}} = {{cn:3}}$ mm. Check: $C_{max} - C_{min} = {{sum:3}}$ = sum of the tolerances."
+    },
+    {
+     "ask": "The assembly warms by {{dT}} °C. Find the minimum clearance when warm.",
+     "answers": [
+      {
+       "label": "C'_{min}",
+       "value": "cn2",
+       "unit": "mm",
+       "dp": 4
+      }
+     ],
+     "work": "The housing grows more than the shaft: change $= (23 - 11.7)(10^{-6})({{B}})({{dT}}) = {{ch:4}}$ mm; $C_{min} = {{cn2:4}}$ mm"
+    }
+   ]
+  },
+  {
+   "id": "TO1",
+   "type": "numeric",
+   "vars": {
+    "B": {
+     "pick": [
+      40,
+      50,
+      60,
+      80
+     ]
+    },
+    "hu": {
+     "pick": [
+      0.025,
+      0.03,
+      0.046
+     ]
+    },
+    "su": {
+     "pick": [
+      0.025,
+      0.06,
+      0.08
+     ]
+    },
+    "st": {
+     "pick": [
+      0.016,
+      0.03,
+      0.046
+     ]
+    }
+   },
+   "calc": {
+    "HL": "B",
+    "HU": "B+hu",
+    "SU": "B-su",
+    "SL": "B-su-st",
+    "cmax": "HU-SL",
+    "cmin": "HL-SU"
+   },
+   "stem": "Clearance fit. Hole: {{HL:3}} to {{HU:3}} mm. Shaft: {{SL:3}} to {{SU:3}} mm.",
+   "parts": [
+    {
+     "ask": "Find the maximum clearance.",
+     "hint": "Largest hole minus smallest shaft.",
+     "work": "$C_{max} = {{HU:3}} - {{SL:3}} = {{cmax:3}}$ mm",
+     "answers": [
+      {
+       "label": "C_{max}",
+       "value": "cmax",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    },
+    {
+     "ask": "Find the minimum clearance (allowance).",
+     "hint": "Smallest hole minus largest shaft.",
+     "work": "$C_{min} = {{HL:3}} - {{SU:3}} = {{cmin:3}}$ mm",
+     "answers": [
+      {
+       "label": "C_{min}",
+       "value": "cmin",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "TO2",
+   "type": "numeric",
+   "vars": {
+    "B": {
+     "pick": [
+      30,
+      40,
+      50
+     ]
+    },
+    "hu": {
+     "pick": [
+      0.021,
+      0.025
+     ]
+    },
+    "sl": {
+     "pick": [
+      0.026,
+      0.035,
+      0.043
+     ]
+    },
+    "st": {
+     "pick": [
+      0.013,
+      0.016
+     ]
+    }
+   },
+   "calc": {
+    "HL": "B",
+    "HU": "B+hu",
+    "SL": "B+sl",
+    "SU": "B+sl+st",
+    "imax": "SU-HL",
+    "imin": "SL-HU"
+   },
+   "stem": "Interference fit. Hole: {{HL:3}} to {{HU:3}} mm. Shaft: {{SL:3}} to {{SU:3}} mm.",
+   "parts": [
+    {
+     "ask": "Find the maximum interference.",
+     "hint": "Largest shaft minus smallest hole.",
+     "work": "$I_{max} = {{SU:3}} - {{HL:3}} = {{imax:3}}$ mm",
+     "answers": [
+      {
+       "label": "I_{max}",
+       "value": "imax",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    },
+    {
+     "ask": "Find the minimum interference.",
+     "hint": "Smallest shaft minus largest hole.",
+     "work": "$I_{min} = {{SL:3}} - {{HU:3}} = {{imin:3}}$ mm",
+     "answers": [
+      {
+       "label": "I_{min}",
+       "value": "imin",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "TO3",
+   "type": "numeric",
+   "vars": {
+    "B": {
+     "pick": [
+      30,
+      50,
+      60
+     ]
+    },
+    "hu": {
+     "pick": [
+      0.025,
+      0.03
+     ]
+    },
+    "sl": {
+     "pick": [
+      0.002,
+      0.003,
+      0.009
+     ]
+    },
+    "st": {
+     "pick": [
+      0.013,
+      0.016
+     ]
+    }
+   },
+   "calc": {
+    "HL": "B",
+    "HU": "B+hu",
+    "SL": "B+sl",
+    "SU": "B+sl+st",
+    "cmax": "HU-SL",
+    "imax": "SU-HL"
+   },
+   "stem": "Transition fit. Hole: {{HL:3}} to {{HU:3}} mm. Shaft: {{SL:3}} to {{SU:3}} mm.",
+   "parts": [
+    {
+     "ask": "Find the maximum clearance.",
+     "hint": "Largest hole minus smallest shaft.",
+     "work": "$C_{max} = {{HU:3}} - {{SL:3}} = {{cmax:3}}$ mm",
+     "answers": [
+      {
+       "label": "C_{max}",
+       "value": "cmax",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    },
+    {
+     "ask": "Find the maximum interference.",
+     "hint": "Largest shaft minus smallest hole.",
+     "work": "$I_{max} = {{SU:3}} - {{HL:3}} = {{imax:3}}$ mm",
+     "answers": [
+      {
+       "label": "I_{max}",
+       "value": "imax",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "TO4",
+   "type": "numeric",
+   "vars": {
+    "n": {
+     "min": 3,
+     "max": 5,
+     "step": 1
+    },
+    "t": {
+     "pick": [
+      10,
+      12.5,
+      20,
+      25
+     ]
+    },
+    "tol": {
+     "pick": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "calc": {
+    "hi": "n*(t+tol)",
+    "lo": "n*(t-tol)"
+   },
+   "stem": "{{n}} plates, each ${{t}} \\pm {{tol}}$ mm thick, are stacked.",
+   "parts": [
+    {
+     "ask": "Find the largest and smallest stack.",
+     "hint": "Tolerances add: sum of basic sizes ± sum of tolerances.",
+     "work": "Largest: ${{n}}({{t}} + {{tol}}) = {{hi:2}}$ mm; smallest: ${{n}}({{t}} - {{tol}}) = {{lo:2}}$ mm",
+     "answers": [
+      {
+       "label": "max",
+       "value": "hi",
+       "unit": "mm",
+       "dp": 2
+      },
+      {
+       "label": "min",
+       "value": "lo",
+       "unit": "mm",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "TO5",
+   "type": "numeric",
+   "vars": {
+    "d": {
+     "pick": [
+      40,
+      50,
+      62,
+      80
+     ]
+    },
+    "Top": {
+     "pick": [
+      80,
+      100,
+      120
+     ]
+    }
+   },
+   "calc": {
+    "loss": "(23-12)*d*(Top-20)/1000000"
+   },
+   "stem": "A steel bearing is pressed into an aluminium housing at a fit diameter of {{d}} mm. $\\alpha_{Al} = 23 \\times 10^{-6}$ /°C, $\\alpha_{steel} = 12 \\times 10^{-6}$ /°C. The assembly warms from 20 °C to {{Top}} °C.",
+   "parts": [
+    {
+     "ask": "By how much is the interference reduced?",
+     "hint": "$\\Delta = (\\alpha_{Al} - \\alpha_{steel})\\,d\\,\\Delta T$",
+     "work": "$\\Delta = 11 \\times 10^{-6} \\times {{d}} \\times ({{Top}} - 20) = {{loss:4}}$ mm",
+     "answers": [
+      {
+       "label": "\\Delta",
+       "value": "loss",
+       "unit": "mm",
+       "dp": 4
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  }
+ ],
+ "lesson": "Lesson 02 Tolerance and Manufacturing Allowance",
+ "reviewer": "Tolerances and Manufacturing Allowances - Reviewer"
+}

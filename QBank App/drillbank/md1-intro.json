@@ -1,0 +1,1035 @@
+{
+ "id": "md1-intro",
+ "subject": "Machine Design 1",
+ "title": "Introduction to Machine Design",
+ "order": 1,
+ "formulas": [
+  {
+   "id": "f01",
+   "name": "Stress: Normal stress",
+   "md": "$\\sigma = F/A$ ; $A$ perpendicular to $F$"
+  },
+  {
+   "id": "f02",
+   "name": "Stress: Shear stress",
+   "md": "$\\tau = V/A$ ; $A$ parallel to $V$"
+  },
+  {
+   "id": "f03",
+   "name": "Stress: Bearing stress",
+   "md": "$\\sigma_b = P/(d\\,t)$ ; projected area"
+  },
+  {
+   "id": "f04",
+   "name": "Stress: Punching force",
+   "md": "$F = \\tau_{ult}\\,\\pi d\\,t$ ; round hole"
+  },
+  {
+   "id": "f05",
+   "name": "Stress: Factor of safety",
+   "md": "$N = \\sigma_y/\\sigma_w$ ; ultimate strength for brittle materials"
+  },
+  {
+   "id": "f06",
+   "name": "Strain and elastic constants: Hooke's law",
+   "md": "$\\sigma = E\\varepsilon$, $\\tau = G\\gamma$"
+  },
+  {
+   "id": "f07",
+   "name": "Strain and elastic constants: Linear strain",
+   "md": "$\\varepsilon = \\Delta L/L$"
+  },
+  {
+   "id": "f08",
+   "name": "Strain and elastic constants: Axial deformation",
+   "md": "$\\delta = FL/(AE)$"
+  },
+  {
+   "id": "f09",
+   "name": "Strain and elastic constants: Poisson's ratio",
+   "md": "$\\nu = -\\varepsilon_{\\text{lateral}}/\\varepsilon_{\\text{linear}}$"
+  },
+  {
+   "id": "f10",
+   "name": "Strain and elastic constants: Bulk modulus",
+   "md": "$K = \\sigma/\\varepsilon_v$"
+  },
+  {
+   "id": "f11",
+   "name": "Strain and elastic constants: Relations",
+   "md": "$E = 2G(1+\\nu) = 3K(1-2\\nu) = 9KG/(3K+G)$"
+  },
+  {
+   "id": "f12",
+   "name": "Thermal, impact, energy: Thermal deformation",
+   "md": "$\\delta_T = \\alpha L \\Delta T$"
+  },
+  {
+   "id": "f13",
+   "name": "Thermal, impact, energy: Thermal stress, fully restrained",
+   "md": "$\\sigma = E\\alpha\\Delta T$"
+  },
+  {
+   "id": "f14",
+   "name": "Thermal, impact, energy: Thermal stress, with a gap",
+   "md": "$\\sigma = E(\\alpha L\\Delta T - \\text{gap})/L$"
+  },
+  {
+   "id": "f15",
+   "name": "Thermal, impact, energy: Impact stress",
+   "md": "$\\sigma' = \\sigma_{st}\\left(1 + \\sqrt{1 + 2h/\\delta_{st}}\\right)$"
+  },
+  {
+   "id": "f16",
+   "name": "Thermal, impact, energy: Modulus of resilience",
+   "md": "$U_r = \\sigma_y^2/(2E)$"
+  },
+  {
+   "id": "f17",
+   "name": "Torsion and bending: Torsional shear stress",
+   "md": "$\\tau = Tr/J$; solid: $16T/(\\pi d^3)$"
+  },
+  {
+   "id": "f18",
+   "name": "Torsion and bending: Polar moment",
+   "md": "solid $\\pi d^4/32$; hollow $\\pi(d_o^4 - d_i^4)/32$"
+  },
+  {
+   "id": "f19",
+   "name": "Torsion and bending: Angle of twist",
+   "md": "$\\theta = TL/(JG)$, radians"
+  },
+  {
+   "id": "f20",
+   "name": "Torsion and bending: Series shafts",
+   "md": "$T$ equal, $\\theta$ adds"
+  },
+  {
+   "id": "f21",
+   "name": "Torsion and bending: Parallel shafts",
+   "md": "$\\theta$ equal, $T$ adds, $T_1/T_2 = J_1G_1/(J_2G_2)$ for equal lengths"
+  },
+  {
+   "id": "f22",
+   "name": "Torsion and bending: Bending stress",
+   "md": "$\\sigma_b = Mc/I$; solid round: $32M/(\\pi d^3)$"
+  },
+  {
+   "id": "f23",
+   "name": "Cyclic stress: Mean stress",
+   "md": "$\\sigma_m = (\\sigma_{max} + \\sigma_{min})/2$"
+  },
+  {
+   "id": "f24",
+   "name": "Cyclic stress: Alternating stress",
+   "md": "$\\sigma_a = (\\sigma_{max} - \\sigma_{min})/2$"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "f01",
+    "f05"
+   ],
+   "type": "numeric",
+   "stem": "A round tie bar must carry {{F}} kN in tension. The steel yields at {{sy}} MPa and the factor of safety on yield is {{n}}.",
+   "vars": {
+    "F": {
+     "min": 20,
+     "max": 200,
+     "step": 10
+    },
+    "sy": {
+     "pick": [
+      250,
+      300,
+      350,
+      420
+     ]
+    },
+    "n": {
+     "pick": [
+      2,
+      2.5,
+      3,
+      4
+     ]
+    }
+   },
+   "calc": {
+    "d": "sqrt(4*F*1000*n/(pi*sy))"
+   },
+   "ask": "Find the minimum diameter.",
+   "ans": {
+    "label": "d",
+    "value": "d",
+    "unit": "mm",
+    "dp": 2
+   },
+   "work": "$\\sigma_w = {{sy}}/{{n}}$ MPa; $d = \\sqrt{4F/(\\pi\\sigma_w)} = {{d:2}}$ mm"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "f08"
+   ],
+   "type": "numeric",
+   "stem": "A steel rod {{L}} m long and {{d}} mm in diameter stretches {{dl}} mm under an axial pull. $E = 200$ GPa.",
+   "vars": {
+    "L": {
+     "min": 1,
+     "max": 5,
+     "step": 0.5
+    },
+    "d": {
+     "min": 10,
+     "max": 40,
+     "step": 2
+    },
+    "dl": {
+     "min": 0.2,
+     "max": 2,
+     "step": 0.1
+    }
+   },
+   "calc": {
+    "F": "dl*pi/4*d^2*200000/(L*1000)/1000"
+   },
+   "ensure": [
+    "dl*200000/(L*1000) < 250"
+   ],
+   "ask": "Find the pull.",
+   "ans": {
+    "label": "F",
+    "value": "F",
+    "unit": "kN",
+    "dp": 2
+   },
+   "work": "$F = \\delta AE/L = ({{dl}})(\\pi/4)({{d}})^2(200\\,000)/({{L}} \\times 1000)$ N $= {{F:2}}$ kN"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "A {{d}} mm pin bears on a plate {{t}} mm thick. The allowable bearing stress is {{sb}} MPa.",
+   "vars": {
+    "d": {
+     "min": 10,
+     "max": 40,
+     "step": 2
+    },
+    "t": {
+     "min": 6,
+     "max": 25,
+     "step": 1
+    },
+    "sb": {
+     "min": 80,
+     "max": 160,
+     "step": 10
+    }
+   },
+   "calc": {
+    "P": "sb*d*t/1000"
+   },
+   "ask": "Find the safe load on the pin in bearing.",
+   "ans": {
+    "label": "P",
+    "value": "P",
+    "unit": "kN",
+    "dp": 2
+   },
+   "work": "$P = \\sigma_b\\,d\\,t = ({{sb}})({{d}})({{t}})$ N $= {{P:2}}$ kN"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "f13"
+   ],
+   "type": "numeric",
+   "stem": "A steel pipe is fixed between two rigid anchors at {{t1}} °C. $E = 200$ GPa and $\\alpha = 11.7 \\times 10^{-6}$ /°C.",
+   "vars": {
+    "t1": {
+     "min": 15,
+     "max": 30,
+     "step": 5
+    },
+    "t2": {
+     "min": 60,
+     "max": 180,
+     "step": 10
+    }
+   },
+   "calc": {
+    "s": "200000*11.7e-6*(t2-t1)"
+   },
+   "ask": "Find the compressive stress when it is heated to {{t2}} °C.",
+   "ans": {
+    "label": "\\sigma",
+    "value": "s",
+    "unit": "MPa",
+    "dp": 1
+   },
+   "work": "$\\sigma = E\\alpha\\Delta T = (200\\,000)(11.7 \\times 10^{-6})({{t2}} - {{t1}}) = {{s:1}}$ MPa"
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "f17"
+   ],
+   "type": "numeric",
+   "stem": "A solid shaft {{d}} mm in diameter is limited to a shear stress of {{tau}} MPa.",
+   "vars": {
+    "d": {
+     "min": 20,
+     "max": 100,
+     "step": 5
+    },
+    "tau": {
+     "min": 35,
+     "max": 70,
+     "step": 5
+    }
+   },
+   "calc": {
+    "T": "tau*pi*d^3/16/1000"
+   },
+   "ask": "Find the torque it can carry.",
+   "ans": {
+    "label": "T",
+    "value": "T",
+    "unit": "N·m",
+    "dp": 0
+   },
+   "work": "$T = \\tau\\pi d^3/16 = ({{tau}})\\pi({{d}})^3/16$ N·mm $= {{T:0}}$ N·m"
+  },
+  {
+   "id": "e6",
+   "tier": "easy",
+   "f": [
+    "f11"
+   ],
+   "type": "numeric",
+   "stem": "A metal has $E = {{E}}$ GPa and a Poisson ratio of {{nu}}.",
+   "vars": {
+    "E": {
+     "pick": [
+      200,
+      207,
+      105,
+      70,
+      117
+     ]
+    },
+    "nu": {
+     "pick": [
+      0.25,
+      0.28,
+      0.3,
+      0.33,
+      0.35
+     ]
+    }
+   },
+   "calc": {
+    "G": "E/(2*(1+nu))",
+    "K": "E/(3*(1-2*nu))"
+   },
+   "parts": [
+    {
+     "ask": "Find the shear modulus and the bulk modulus.",
+     "answers": [
+      {
+       "label": "G",
+       "value": "G",
+       "unit": "GPa",
+       "dp": 2
+      },
+      {
+       "label": "K",
+       "value": "K",
+       "unit": "GPa",
+       "dp": 2
+      }
+     ],
+     "work": "$G = E/[2(1+\\nu)] = {{G:2}}$ GPa; $K = E/[3(1-2\\nu)] = {{K:2}}$ GPa"
+    }
+   ]
+  },
+  {
+   "id": "e7",
+   "tier": "easy",
+   "f": [
+    "f16"
+   ],
+   "type": "numeric",
+   "stem": "A spring steel yields at {{sy}} MPa. $E = 207$ GPa.",
+   "vars": {
+    "sy": {
+     "min": 400,
+     "max": 1400,
+     "step": 50
+    }
+   },
+   "calc": {
+    "u": "sy^2/(2*207000)*1000"
+   },
+   "ask": "Find its modulus of resilience.",
+   "ans": {
+    "label": "U_r",
+    "value": "u",
+    "unit": "kJ/m³",
+    "dp": 0
+   },
+   "work": "$U_r = \\sigma_y^2/(2E) = ({{sy}})^2/(2 \\times 207\\,000)$ MJ/m³ $= {{u:0}}$ kJ/m³"
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "f17",
+    "f19"
+   ],
+   "type": "numeric",
+   "stem": "A solid steel shaft {{L}} m long must transmit {{T}} N·m. The shear stress must not exceed {{tau}} MPa and the twist must not exceed {{th}}°. $G = 80$ GPa.",
+   "vars": {
+    "L": {
+     "min": 1,
+     "max": 4,
+     "step": 0.5
+    },
+    "T": {
+     "min": 400,
+     "max": 6000,
+     "step": 200
+    },
+    "tau": {
+     "min": 40,
+     "max": 70,
+     "step": 5
+    },
+    "th": {
+     "pick": [
+      1,
+      1.5,
+      2,
+      3
+     ]
+    }
+   },
+   "calc": {
+    "d1": "(16*T*1000/(pi*tau))^(1/3)",
+    "d2": "(32*T*1000*L*1000/(pi*80000*th*pi/180))^(1/4)",
+    "d": "max((16*T*1000/(pi*tau))^(1/3),(32*T*1000*L*1000/(pi*80000*th*pi/180))^(1/4))"
+   },
+   "ask": "Find the minimum diameter.",
+   "ans": {
+    "label": "d",
+    "value": "d",
+    "unit": "mm",
+    "dp": 1
+   },
+   "work": "Strength: $d = \\sqrt[3]{16T/(\\pi\\tau)} = {{d1:1}}$ mm. Rigidity: $d = \\sqrt[4]{32TL/(\\pi G\\theta)} = {{d2:1}}$ mm. The larger governs: ${{d:1}}$ mm"
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "f08"
+   ],
+   "type": "numeric",
+   "stem": "A steel rod {{ds}} mm in diameter and {{Ls}} mm long is joined end to end to an aluminium rod {{da}} mm in diameter and {{La}} mm long. The assembly carries an axial tension of {{P}} kN. $E_s = 200$ GPa, $E_a = 70$ GPa.",
+   "vars": {
+    "ds": {
+     "min": 12,
+     "max": 30,
+     "step": 2
+    },
+    "Ls": {
+     "min": 300,
+     "max": 900,
+     "step": 50
+    },
+    "da": {
+     "min": 16,
+     "max": 40,
+     "step": 2
+    },
+    "La": {
+     "min": 300,
+     "max": 900,
+     "step": 50
+    },
+    "P": {
+     "min": 10,
+     "max": 60,
+     "step": 5
+    }
+   },
+   "calc": {
+    "e": "P*1000*(Ls/(pi/4*ds^2*200000)+La/(pi/4*da^2*70000))"
+   },
+   "ensure": [
+    "P*1000/(pi/4*ds^2) < 240",
+    "P*1000/(pi/4*da^2) < 150"
+   ],
+   "ask": "Find the total elongation.",
+   "ans": {
+    "label": "\\delta",
+    "value": "e",
+    "unit": "mm",
+    "dp": 3
+   },
+   "work": "$\\delta = P\\left[\\dfrac{L_s}{A_sE_s} + \\dfrac{L_a}{A_aE_a}\\right] = {{e:3}}$ mm"
+  },
+  {
+   "id": "d3",
+   "tier": "difficult",
+   "f": [
+    "f04",
+    "f01"
+   ],
+   "type": "numeric",
+   "stem": "Holes are punched in a plate {{t}} mm thick with an ultimate shear strength of {{tu}} MPa. The compressive stress in the punch must not exceed {{sc}} MPa.",
+   "vars": {
+    "t": {
+     "min": 6,
+     "max": 25,
+     "step": 1
+    },
+    "tu": {
+     "min": 250,
+     "max": 400,
+     "step": 25
+    },
+    "sc": {
+     "min": 600,
+     "max": 1000,
+     "step": 50
+    }
+   },
+   "calc": {
+    "d": "4*t*tu/sc"
+   },
+   "ask": "Find the smallest hole that can be punched.",
+   "ans": {
+    "label": "d",
+    "value": "d",
+    "unit": "mm",
+    "dp": 2
+   },
+   "work": "$\\tau_u\\,\\pi dt = \\sigma_c\\,\\pi d^2/4$, so $d = 4t\\tau_u/\\sigma_c = 4({{t}})({{tu}})/{{sc}} = {{d:2}}$ mm"
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "f01",
+    "f02",
+    "f03",
+    "f05",
+    "f08"
+   ],
+   "type": "numeric",
+   "stem": "A steel tie rod {{L}} m long ends in an eye that is pinned to a clevis; the pin is in double shear. The rod carries {{P}} kN. The steel yields at {{sy}} MPa and the factor of safety is {{n}}. The pin has an allowable shear stress of {{tau}} MPa, and the allowable bearing stress between pin and eye is {{sb}} MPa. $E = 200$ GPa.",
+   "vars": {
+    "L": {
+     "min": 1,
+     "max": 3,
+     "step": 0.5
+    },
+    "P": {
+     "min": 20,
+     "max": 120,
+     "step": 10
+    },
+    "sy": {
+     "pick": [
+      250,
+      300,
+      350
+     ]
+    },
+    "n": {
+     "pick": [
+      2,
+      2.5,
+      3
+     ]
+    },
+    "tau": {
+     "min": 40,
+     "max": 80,
+     "step": 10
+    },
+    "sb": {
+     "min": 80,
+     "max": 140,
+     "step": 10
+    }
+   },
+   "calc": {
+    "sw": "sy/n",
+    "dr": "sqrt(4*P*1000/(pi*sy/n))",
+    "dp": "sqrt(2*P*1000/(pi*tau))",
+    "t": "P*1000/(sb*sqrt(2*P*1000/(pi*tau)))",
+    "e": "sy/n*L*1000/200000"
+   },
+   "parts": [
+    {
+     "ask": "Find the working stress and the rod diameter.",
+     "answers": [
+      {
+       "label": "\\sigma_w",
+       "value": "sw",
+       "unit": "MPa",
+       "dp": 1
+      },
+      {
+       "label": "d",
+       "value": "dr",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "$\\sigma_w = {{sy}}/{{n}} = {{sw:1}}$ MPa; $d = \\sqrt{4P/(\\pi\\sigma_w)} = {{dr:2}}$ mm"
+    },
+    {
+     "ask": "Find the pin diameter.",
+     "answers": [
+      {
+       "label": "d_p",
+       "value": "dp",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "Double shear: $P = 2(\\pi d_p^2/4)\\tau$, so $d_p = \\sqrt{2P/(\\pi\\tau)} = {{dp:2}}$ mm"
+    },
+    {
+     "ask": "Find the thickness of the eye for bearing on that pin.",
+     "answers": [
+      {
+       "label": "t",
+       "value": "t",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "$t = P/(\\sigma_b d_p) = {{t:2}}$ mm"
+    },
+    {
+     "ask": "Find the elongation of the rod at the working stress.",
+     "answers": [
+      {
+       "label": "\\delta",
+       "value": "e",
+       "unit": "mm",
+       "dp": 3
+      }
+     ],
+     "work": "$\\delta = \\sigma_wL/E = ({{sw:1}})({{L}} \\times 1000)/200\\,000 = {{e:3}}$ mm"
+    }
+   ]
+  },
+  {
+   "id": "IN1",
+   "type": "numeric",
+   "vars": {
+    "d": {
+     "min": 16,
+     "max": 30,
+     "step": 2
+    },
+    "t": {
+     "min": 6,
+     "max": 12,
+     "step": 2
+    },
+    "tau": {
+     "pick": [
+      250,
+      300,
+      350
+     ]
+    }
+   },
+   "calc": {
+    "As": "pi*d*t",
+    "F": "tau*As/1000",
+    "sc": "F*1000/(pi/4*d^2)"
+   },
+   "stem": "A punch press stamps a {{d}} mm diameter hole in a {{t}} mm thick steel plate. The ultimate shear strength of the plate is {{tau}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the minimum punching force.",
+     "hint": "Sheared area is the wall of the slug: $A_s = \\pi d t$",
+     "work": "$A_s = \\pi({{d}})({{t}}) = {{As:2}}$ mm²\n\n$F = \\tau A_s = {{tau}} \\times {{As:2}} = {{F:2}}$ kN",
+     "answers": [
+      {
+       "label": "F",
+       "value": "F",
+       "unit": "kN",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the compressive stress in the punch.",
+     "hint": "$\\sigma_c = F/(\\pi d^2/4)$",
+     "work": "$\\sigma_c = {{F:2}} \\times 1000 / (\\tfrac{\\pi}{4} \\times {{d}}^2) = {{sc:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma_c",
+       "value": "sc",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "IN2",
+   "type": "numeric",
+   "vars": {
+    "L": {
+     "min": 1500,
+     "max": 3000,
+     "step": 500
+    },
+    "gap": {
+     "pick": [
+      0.3,
+      0.5,
+      0.8
+     ]
+    },
+    "dT": {
+     "min": 50,
+     "max": 90,
+     "step": 10
+    },
+    "al": {
+     "pick": [
+      12,
+      18,
+      23
+     ]
+    },
+    "E": {
+     "pick": [
+      70,
+      100,
+      200
+     ]
+    }
+   },
+   "calc": {
+    "df": "al*L*dT/1000000",
+    "bl": "df-gap",
+    "sig": "E*1000*bl/L"
+   },
+   "stem": "A {{L}} mm bar sits between two rigid walls with a gap of {{gap}} mm at one end. $E = {{E}}$ GPa, $\\alpha = {{al}} \\times 10^{-6}$ /°C. Its temperature rises by {{dT}} °C.",
+   "parts": [
+    {
+     "ask": "Find the free thermal expansion.",
+     "hint": "$\\delta_T = \\alpha L \\Delta T$",
+     "work": "$\\delta_T = {{al}} \\times 10^{-6} \\times {{L}} \\times {{dT}} = {{df:3}}$ mm",
+     "answers": [
+      {
+       "label": "\\delta_T",
+       "value": "df",
+       "unit": "mm",
+       "dp": 3
+      }
+     ]
+    },
+    {
+     "ask": "Find the stress in the bar.",
+     "hint": "Only the expansion beyond the gap is blocked: $\\sigma = E(\\delta_T - \\text{gap})/L$",
+     "work": "Blocked: ${{df:3}} - {{gap}} = {{bl:3}}$ mm\n\n$\\sigma = {{E}} \\times 1000 \\times {{bl:3}} / {{L}} = {{sig:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma",
+       "value": "sig",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "ensure": [
+    "bl > 0.05"
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "IN3",
+   "type": "numeric",
+   "vars": {
+    "Kb": {
+     "pick": [
+      120,
+      140,
+      160,
+      170
+     ]
+    },
+    "G": {
+     "pick": [
+      70,
+      76,
+      80
+     ]
+    }
+   },
+   "calc": {
+    "E": "9*Kb*G/(3*Kb+G)",
+    "nu": "E/(2*G)-1"
+   },
+   "stem": "An isotropic metal has bulk modulus $K = {{Kb}}$ GPa and shear modulus $G = {{G}}$ GPa.",
+   "parts": [
+    {
+     "ask": "Find Young's modulus.",
+     "hint": "$E = 9KG/(3K + G)$",
+     "work": "$E = 9({{Kb}})({{G}})/(3 \\times {{Kb}} + {{G}}) = {{E:1}}$ GPa",
+     "answers": [
+      {
+       "label": "E",
+       "value": "E",
+       "unit": "GPa",
+       "dp": 1
+      }
+     ]
+    },
+    {
+     "ask": "Find Poisson's ratio.",
+     "hint": "$E = 2G(1 + \\nu)$",
+     "work": "$\\nu = {{E:1}}/(2 \\times {{G}}) - 1 = {{nu:3}}$",
+     "answers": [
+      {
+       "label": "\\nu",
+       "value": "nu",
+       "unit": "",
+       "dp": 3
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "IN4",
+   "type": "numeric",
+   "vars": {
+    "Do": {
+     "pick": [
+      30,
+      32,
+      36,
+      40
+     ]
+    },
+    "T": {
+     "min": 800,
+     "max": 1500,
+     "step": 100
+    }
+   },
+   "calc": {
+    "Js": "pi/32*20^4",
+    "Jb": "pi/32*(Do^4-20^4)",
+    "r": "Js*80/(Jb*40)",
+    "Tb": "T/(1+r)",
+    "tb": "Tb*1000*(Do/2)/Jb"
+   },
+   "stem": "A solid steel core 20 mm in diameter ($G = 80$ GPa) is pressed into a brass sleeve of 20 mm inside and {{Do}} mm outside diameter ($G = 40$ GPa). The composite shaft carries {{T}} N·m.",
+   "parts": [
+    {
+     "ask": "Find the torque carried by the brass sleeve.",
+     "hint": "Equal twist: $T_s/T_b = J_sG_s/(J_bG_b)$",
+     "work": "$J_s = {{Js:0}}$, $J_b = {{Jb:0}}$ mm⁴; $T_s/T_b = {{r:4}}$\n\n$T_b = {{T}}/(1 + {{r:4}}) = {{Tb:1}}$ N·m",
+     "answers": [
+      {
+       "label": "T_b",
+       "value": "Tb",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ]
+    },
+    {
+     "ask": "Find the maximum shear stress in the brass.",
+     "hint": "$\\tau = T_b r/J_b$ at the outer radius",
+     "work": "$\\tau_b = {{Tb:1}} \\times 1000 \\times ({{Do}}/2)/{{Jb:0}} = {{tb:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\tau_b",
+       "value": "tb",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "IN5",
+   "type": "numeric",
+   "vars": {
+    "sr": {
+     "min": 100,
+     "max": 200,
+     "step": 10
+    },
+    "ss": {
+     "min": 20,
+     "max": 60,
+     "step": 10
+    }
+   },
+   "calc": {
+    "smax": "sr+ss",
+    "smin": "ss-sr",
+    "sm": "(smax+smin)/2",
+    "sa": "(smax-smin)/2"
+   },
+   "stem": "A rotating axle has a completely reversed bending stress of ±{{sr}} MPa at its outer fibres. A steady axial tension then adds a uniform stress of +{{ss}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the maximum and minimum stresses.",
+     "hint": "The two normal stresses add algebraically.",
+     "work": "$\\sigma_{max} = {{sr}} + {{ss}} = {{smax}}$ MPa; $\\sigma_{min} = -{{sr}} + {{ss}} = {{smin}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma_{max}",
+       "value": "smax",
+       "unit": "MPa",
+       "dp": 0
+      },
+      {
+       "label": "\\sigma_{min}",
+       "value": "smin",
+       "unit": "MPa",
+       "dp": 0
+      }
+     ]
+    },
+    {
+     "ask": "Find the mean and alternating stresses.",
+     "hint": "$\\sigma_m = (\\sigma_{max} + \\sigma_{min})/2$; $\\sigma_a = (\\sigma_{max} - \\sigma_{min})/2$",
+     "work": "$\\sigma_m = {{sm}}$ MPa; $\\sigma_a = {{sa}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma_m",
+       "value": "sm",
+       "unit": "MPa",
+       "dp": 0
+      },
+      {
+       "label": "\\sigma_a",
+       "value": "sa",
+       "unit": "MPa",
+       "dp": 0
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "IN6",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      400,
+      500,
+      600
+     ]
+    },
+    "h": {
+     "pick": [
+      20,
+      50,
+      100
+     ]
+    },
+    "Ar": {
+     "pick": [
+      300,
+      400,
+      500
+     ]
+    }
+   },
+   "calc": {
+    "sst": "W/Ar",
+    "dst": "W*2000/(Ar*200000)",
+    "f": "1+sqrt(1+2*h/dst)",
+    "s": "sst*f"
+   },
+   "stem": "A weight of {{W}} N falls {{h}} mm onto the collar of a vertical steel bar 2 m long with a cross-section of {{Ar}} mm². $E = 200$ GPa.",
+   "parts": [
+    {
+     "ask": "Find the static stress and static deflection.",
+     "hint": "$\\sigma_{st} = W/A$; $\\delta_{st} = WL/(AE)$",
+     "work": "$\\sigma_{st} = {{sst:3}}$ MPa; $\\delta_{st} = {{dst:5}}$ mm",
+     "answers": [
+      {
+       "label": "\\sigma_{st}",
+       "value": "sst",
+       "unit": "MPa",
+       "dp": 3
+      },
+      {
+       "label": "\\delta_{st}",
+       "value": "dst",
+       "unit": "mm",
+       "dp": 5
+      }
+     ]
+    },
+    {
+     "ask": "Find the impact stress.",
+     "hint": "$\\sigma' = \\sigma_{st}(1 + \\sqrt{1 + 2h/\\delta_{st}})$",
+     "work": "Impact factor $= {{f:2}}$\n\n$\\sigma' = {{sst:3}} \\times {{f:2}} = {{s:1}}$ MPa",
+     "answers": [
+      {
+       "label": "\\sigma'",
+       "value": "s",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  }
+ ],
+ "bank": [
+  {
+   "area": "Machine Design 1",
+   "topic": "Design stress, factor of safety & fatigue"
+  }
+ ],
+ "lesson": "Lesson 01 Introduction to Machine Design",
+ "reviewer": "Introduction to Machine Design - Reviewer"
+}

@@ -1,0 +1,28 @@
+def C(b): return ("CONFIRMED",b)
+def U(b): return ("UNCHECKED",b)
+def X(b): return ("UNKNOWN",b)
+I="PIPE|IBONG PIPE|"
+V={
+I+"800": X("The stem is truncated at 'Heat rejected from the condenser amount...', and that figure is what fixes the mass flow the answer depends on. The refrigerating effect itself is clear - h7 - h4 = 1442.60 - 390.6 = 1052.0 kJ/kg - but without the flow it cannot be turned into tons. The bank also carries this same problem at card 203 keyed 13.24 TR against this card's 49.5 TR, so the two copies disagree. Needs the source page."),
+I+"801": C("[recomputed] Charles's law at constant pressure: V2 = V1*T2/T1 = 35.0(273.15/295.15) = 32.39 mL. Key C exact. The temperatures must be absolute - using 0 and 22 Celsius directly would give zero."),
+I+"803": C("[recomputed] At 25 C the saturation pressure is 3.169 kPa, so at 70 percent relative humidity pv = 2.218 kPa. W = 0.622*pv/(P - pv) = 0.622(2.218)/(101.325 - 2.218) = 0.0139 kg/kg dry air. Key A. (The source page labels the 3.169 kPa as 'Psat 34 C', which is a misprint - 3.169 kPa is the saturation pressure at 25 C.)"),
+I+"804": C("[recomputed] T2 = T1(p2/p1)^((n-1)/n) = 305.15(0.5)^0.2 = 265.6 K, a fall of 39.5 K. The polytropic specific heat is cn = cv(k - n)/(1 - n) = 0.7186(0.15)/(-0.25) = -0.4312 kJ/kg-K, so Q = 1(-0.4312)(-39.5) = +17.0 kJ - heat ADDED even though the gas cools, because for 1 < n < k the expansion work exceeds the fall in internal energy. Key B."),
+I+"805": C("[recomputed] Q = m*cp*dT = 50(4.187)(25) = 5,233.75 kW. Key B exact."),
+I+"806": X("[recomputed] The water takes 500 kW at 5 kg/s, so its rise is 500/(5*4.187) = 23.9 K and it leaves at 58.9 C. That value is not among the options - it falls between B (53.45) and C (63.66) - and the keyed 63.66 would need a specific heat of 3.49 kJ/kg-K, which is not water's. Card 821 is the same calculation on different numbers and comes out exactly on its key, so the method is not in doubt."),
+I+"807": X("The recorded answer is right - rho = p/RT = 101.325/(0.287*295.15) = 1.196 kg/m3, so the specific weight is 1.196(9.8066) = 11.73 N/m3 - but the four option cells hold a one-ton-of-refrigeration option set (3.517 kW, 12,000 kW, 211 kJ/min, all of the above) belonging to a neighbouring question. The card cannot be dealt until the options are re-extracted."),
+I+"809": C("[recomputed] Propane has M = 44.1, so R = 8.3143/44.1 = 0.1886 kJ/kg-K, and m = pV/RT = 280(2)/(0.1886*313.15) = 9.48 kg. Key D."),
+I+"811": X("[recomputed] p = rho*g*h = 920(9.8066)(1.5) = 13,533 Pa acting on pi(1)^2/4 = 0.7854 m2 gives F = 10,629 N. One newton is 100,000 dynes, so the force is 106.3 x 10^7 dynes - a power of ten above the largest option. The digits 106.33 are right and the exponent in the whole option set is wrong; the keyed 106.33 x 10^6 cannot stand."),
+I+"813": C("[recomputed] The source supplies the truncated tail: enthalpy 208 Btu/lb. For liquid water h in Btu/lb is very nearly (T - 32) in Fahrenheit degrees, so T = 240 F = 115.6 C - and the steam table agrees, hf reaching 483.9 kJ/kg (= 208 Btu/lb) at about 115.5 C. Key B."),
+I+"815": C("[recomputed] T2 = 303.15(6^0.4) = 620.8 K after compression. Constant-volume heat addition: T3 = T2 + Qv/cv = 620.8 + 600/0.7186 = 1,455.7 K. Then constant-pressure burn to the cut-off: T4 = 2.5(1455.7) = 3,639 K = 3,366 C. Key B. WATCH OPTION A - 3638.5 is the same answer left in KELVIN, which is the trap the option set is built on."),
+I+"816": C("[recomputed] For minimum work the stages share the ratio equally: each stage takes (700/100)^(1/3) = 1.913. So the first intercooler sits at 100(1.913) = 191.3 kPa and the second - the one between the 2nd and 3rd stages - at 100(1.913)^2 = 365.9 kPa. Key A. NOTE the options are labelled kW; the unit is a misprint for kPa."),
+I+"817": C("[recomputed] h = 1.007*t + W(2501 + 1.805*t) = 1.007(30) + 0.015(2501 + 54.2) = 30.21 + 38.33 = 68.5 kJ/kg dry air. Key A."),
+I+"820": C("[recomputed] The pressure is gauge, so absolute = 198.675 + 101.325 = 300 kPa. Nitrogen has R = 8.3143/28 = 0.2969 kJ/kg-K, so m = pV/RT = 300(6)/(0.2969*313.15) = 19.4 kg. Key B. Forgetting to add the atmosphere gives 12.8 kg, which is the error the question is set to catch."),
+I+"821": C("[recomputed] 5 litres per second of water is 5 kg/s, so dT = Q/(m*cp) = 300/(5*4.187) = 14.33 K and the water leaves at 25 + 14.33 = 39.33 C. Key A exact."),
+I+"822": C("[recomputed] Constant volume, so p2 = p1*T2/T1 with absolute temperatures: 103(698.15/368.15) = 195.3 kPa. Key B. The mass is not needed."),
+I+"823": C("[recomputed] Constant pressure, so Q = m*cp*dT = 15(1.0062)(220) = 3,320 kJ. Key C. Using cv instead would give 2,371 kJ - the distinction between cp and cv is the whole question."),
+I+"824": C("[recomputed] T2 = T1*rp^((k-1)/k) = 305.15(8^0.2857) = 552.8 K, so the compressor work is cp(T2 - T1) = 1.0062(247.6) = 249 kJ/kg. Key A."),
+I+"825": C("[recomputed] Inverting W = 0.622*pv/(P - pv): pv = W*P/(0.622 + W) = 0.027(101.325)/0.649 = 4.215 kPa. Key A exact."),
+I+"826": C("[recomputed] h = u + pv, so v = (h - u)/p = (2400 - 2200)/950 = 0.2105 m3/kg. Key A exact. No gas properties are needed - the definition of enthalpy does the whole job."),
+I+"827": C("[recomputed] Carnot efficiency = 1 - TL/TH, so TH = TL/(1 - eff) = 293.15/0.40 = 732.9 K = 459.7 C. Key A. The temperatures must be absolute throughout; using 20 C directly gives nonsense."),
+I+"828": C("[recomputed] T2 = T1(p2/p1)^((n-1)/n) = 583.15(0.25)^0.2 = 441.9 K. For a polytropic process W = R(T1 - T2)/(n - 1) = 0.287(141.2)/0.25 = +162.1 kJ/kg, positive because the gas is expanding and doing work. Key A."),
+}

@@ -1,0 +1,717 @@
+{
+ "id": "units-volume-flow",
+ "subject": "Units and Dimensions",
+ "title": "Length, volume, mass and flow",
+ "order": 2,
+ "formulas": [
+  {
+   "id": "len",
+   "name": "Length",
+   "tex": "1\\ \\text{in} = 25.4\\ \\text{mm},\\quad 1\\ \\text{ft} = 0.3048\\ \\text{m},\\quad 1\\ \\text{mi} = 5280\\ \\text{ft} = 1.6093\\ \\text{km}"
+  },
+  {
+   "id": "vol",
+   "name": "Volume",
+   "tex": "1\\ \\text{ft}^3 = 7.4805\\ \\text{gal} = 28.317\\ \\text{L},\\quad 1\\ \\text{gal} = 231\\ \\text{in}^3 = 3.7854\\ \\text{L},\\quad 1\\ \\text{bbl} = 42\\ \\text{gal}"
+  },
+  {
+   "id": "mass",
+   "name": "Mass",
+   "tex": "1\\ \\text{lbm} = 0.45359\\ \\text{kg},\\quad 1\\ \\text{short ton} = 2000\\ \\text{lbm},\\quad 1\\ \\text{metric ton} = 2204.6\\ \\text{lbm},\\quad 1\\ \\text{long ton} = 2240\\ \\text{lbm}"
+  },
+  {
+   "id": "rho",
+   "name": "Density of water",
+   "tex": "\\rho_w = 62.4\\ \\text{lbm/ft}^3 = 8.34\\ \\text{lbm/gal} = 1000\\ \\text{kg/m}^3,\\qquad 1\\ \\text{lbm/ft}^3 = 16.018\\ \\text{kg/m}^3"
+  },
+  {
+   "id": "flow",
+   "name": "Flow",
+   "tex": "1\\ \\text{ft}^3\\!/\\text{s} = 448.83\\ \\text{gpm},\\quad 1\\ \\text{gpm} = 0.06309\\ \\text{L/s},\\qquad \\dot m = \\rho Q = \\rho AV"
+  },
+  {
+   "id": "spd",
+   "name": "Speed",
+   "tex": "60\\ \\text{mi/h} = 88\\ \\text{ft/s},\\qquad 1\\ \\text{m/s} = 196.85\\ \\text{ft/min}"
+  },
+  {
+   "id": "sg",
+   "name": "Specific gravity scales",
+   "tex": "SG = \\dfrac{\\rho}{\\rho_w},\\qquad {}^\\circ\\text{API} = \\dfrac{141.5}{SG} - 131.5,\\qquad {}^\\circ\\text{Bé} = \\dfrac{140}{SG} - 130\\ (\\text{lighter than water})"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "vol"
+   ],
+   "type": "numeric",
+   "stem": "A rectangular day tank measures {{L}} ft by {{W}} ft and is filled to a depth of {{h}} in.",
+   "vars": {
+    "L": {
+     "min": 3,
+     "max": 12,
+     "step": 1
+    },
+    "W": {
+     "min": 2,
+     "max": 8,
+     "step": 1
+    },
+    "h": {
+     "min": 18,
+     "max": 60,
+     "step": 6
+    }
+   },
+   "calc": {
+    "G": "L*W*h/12*7.4805"
+   },
+   "ask": "Find the volume of liquid in gallons.",
+   "ans": {
+    "label": "V",
+    "value": "G",
+    "unit": "gal",
+    "dp": 0
+   },
+   "work": "$V = ({{L}})({{W}})({{h}}/12)$ ft³ $\\times 7.4805 = {{G:0}}$ gal"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "rho",
+    "sg"
+   ],
+   "type": "numeric",
+   "stem": "A drum holds {{V}} gal of oil with a specific gravity of {{sg}}.",
+   "vars": {
+    "V": {
+     "min": 30,
+     "max": 500,
+     "step": 10
+    },
+    "sg": {
+     "pick": [
+      0.82,
+      0.85,
+      0.88,
+      0.9,
+      0.92
+     ]
+    }
+   },
+   "calc": {
+    "m": "V/7.4805*62.4*sg"
+   },
+   "ask": "Find the mass of the oil.",
+   "ans": {
+    "label": "m",
+    "value": "m",
+    "unit": "lbm",
+    "dp": 0
+   },
+   "work": "$m = ({{V}}/7.4805)(62.4)({{sg}}) = {{m:0}}$ lbm"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "flow"
+   ],
+   "type": "numeric",
+   "stem": "A duct {{a}} in by {{b}} in must carry {{Q}} ft³/min of air.",
+   "vars": {
+    "a": {
+     "min": 12,
+     "max": 36,
+     "step": 2
+    },
+    "b": {
+     "min": 8,
+     "max": 24,
+     "step": 2
+    },
+    "Q": {
+     "min": 800,
+     "max": 6000,
+     "step": 200
+    }
+   },
+   "calc": {
+    "Vv": "Q*144/(a*b)"
+   },
+   "ask": "Find the air velocity in the duct.",
+   "ans": {
+    "label": "V",
+    "value": "Vv",
+    "unit": "ft/min",
+    "dp": 0
+   },
+   "work": "$V = Q/A = {{Q}}/[({{a}})({{b}})/144] = {{Vv:0}}$ ft/min"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "flow"
+   ],
+   "type": "numeric",
+   "stem": "A pump is rated at {{Q}} gpm.",
+   "vars": {
+    "Q": {
+     "min": 50,
+     "max": 1500,
+     "step": 50
+    }
+   },
+   "calc": {
+    "q": "Q*0.0630902",
+    "h": "Q*0.0630902*3.6"
+   },
+   "parts": [
+    {
+     "ask": "Express the capacity in L/s and in m³/h.",
+     "answers": [
+      {
+       "label": "Q",
+       "value": "q",
+       "unit": "L/s",
+       "dp": 2
+      },
+      {
+       "label": "Q",
+       "value": "h",
+       "unit": "m³/h",
+       "dp": 1
+      }
+     ],
+     "work": "${{Q}} \\times 0.06309 = {{q:2}}$ L/s; $\\times 3.6 = {{h:1}}$ m³/h"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "len",
+    "mass"
+   ],
+   "type": "numeric",
+   "stem": "A steel shaft is {{d}} in in diameter and {{L}} ft long. Steel weighs 0.284 lbm/in³.",
+   "vars": {
+    "d": {
+     "min": 1.5,
+     "max": 6,
+     "step": 0.5
+    },
+    "L": {
+     "min": 4,
+     "max": 20,
+     "step": 2
+    }
+   },
+   "calc": {
+    "m": "pi/4*d^2*L*12*0.284*0.453592"
+   },
+   "ask": "Find its mass in kilograms.",
+   "ans": {
+    "label": "m",
+    "value": "m",
+    "unit": "kg",
+    "dp": 1
+   },
+   "work": "$V = (\\pi/4)({{d}})^2({{L}} \\times 12)$ in³; $\\times 0.284$ lbm/in³ $\\times 0.45359 = {{m:1}}$ kg"
+  },
+  {
+   "id": "e6",
+   "tier": "easy",
+   "f": [
+    "sg",
+    "rho"
+   ],
+   "type": "numeric",
+   "stem": "A fuel oil has a gravity of {{api}} °API.",
+   "vars": {
+    "api": {
+     "min": 18,
+     "max": 42,
+     "step": 2
+    }
+   },
+   "calc": {
+    "sgv": "141.5/(api+131.5)",
+    "w": "141.5/(api+131.5)*62.4/7.4805"
+   },
+   "parts": [
+    {
+     "ask": "Find its specific gravity and its density in lbm/gal.",
+     "answers": [
+      {
+       "label": "SG",
+       "value": "sgv",
+       "unit": "",
+       "dp": 4
+      },
+      {
+       "label": "\\rho",
+       "value": "w",
+       "unit": "lbm/gal",
+       "dp": 3
+      }
+     ],
+     "work": "$SG = 141.5/({{api}} + 131.5) = {{sgv:4}}$; $\\rho = SG \\times 62.4/7.4805 = {{w:3}}$ lbm/gal"
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "tier": "average",
+   "f": [
+    "flow"
+   ],
+   "type": "numeric",
+   "stem": "Water flows at {{Q}} gpm through a pipe with an inside diameter of {{d}} in.",
+   "vars": {
+    "Q": {
+     "min": 40,
+     "max": 1200,
+     "step": 20
+    },
+    "d": {
+     "pick": [
+      2.067,
+      3.068,
+      4.026,
+      6.065,
+      7.981
+     ]
+    }
+   },
+   "calc": {
+    "Vv": "Q/448.83/(pi/4*(d/12)^2)"
+   },
+   "ask": "Find the mean velocity.",
+   "ans": {
+    "label": "V",
+    "value": "Vv",
+    "unit": "ft/s",
+    "dp": 2
+   },
+   "work": "$Q = {{Q}}/448.83$ ft³/s; $A = (\\pi/4)({{d}}/12)^2$ ft²; $V = Q/A = {{Vv:2}}$ ft/s"
+  },
+  {
+   "id": "a2",
+   "tier": "average",
+   "f": [
+    "mass"
+   ],
+   "type": "numeric",
+   "stem": "A boiler burns {{mf}} metric tons of coal per day, firing continuously.",
+   "vars": {
+    "mf": {
+     "min": 20,
+     "max": 400,
+     "step": 10
+    }
+   },
+   "calc": {
+    "r": "mf*2204.62/24"
+   },
+   "ask": "Find the firing rate in lbm/h.",
+   "ans": {
+    "label": "\\dot m",
+    "value": "r",
+    "unit": "lbm/h",
+    "dp": 0
+   },
+   "work": "${{mf}} \\times 2204.6/24 = {{r:0}}$ lbm/h"
+  },
+  {
+   "id": "a3",
+   "tier": "average",
+   "f": [
+    "flow",
+    "mass"
+   ],
+   "type": "numeric",
+   "stem": "A fan handles {{Q}} ft³/min of air with a density of 0.075 lbm/ft³.",
+   "vars": {
+    "Q": {
+     "min": 2000,
+     "max": 40000,
+     "step": 1000
+    }
+   },
+   "calc": {
+    "m": "Q*0.075*0.453592/60"
+   },
+   "ask": "Find the mass flow rate in kg/s.",
+   "ans": {
+    "label": "\\dot m",
+    "value": "m",
+    "unit": "kg/s",
+    "dp": 3
+   },
+   "work": "$\\dot m = ({{Q}})(0.075)$ lbm/min $\\times 0.45359/60 = {{m:3}}$ kg/s"
+  },
+  {
+   "id": "a4",
+   "tier": "average",
+   "f": [
+    "flow",
+    "rho",
+    "sg"
+   ],
+   "type": "numeric",
+   "stem": "Brine with a specific gravity of {{sg}} flows at {{V}} ft/s in a pipe of {{d}} in inside diameter.",
+   "vars": {
+    "sg": {
+     "pick": [
+      1.1,
+      1.15,
+      1.2,
+      1.05
+     ]
+    },
+    "V": {
+     "min": 3,
+     "max": 10,
+     "step": 0.5
+    },
+    "d": {
+     "pick": [
+      2.067,
+      3.068,
+      4.026,
+      6.065
+     ]
+    }
+   },
+   "calc": {
+    "m": "62.4*sg*V*pi/4*(d/12)^2*3600"
+   },
+   "ask": "Find the mass flow rate in lbm/h.",
+   "ans": {
+    "label": "\\dot m",
+    "value": "m",
+    "unit": "lbm/h",
+    "dp": 0
+   },
+   "work": "$\\dot m = \\rho AV = (62.4 \\times {{sg}})(\\pi/4)({{d}}/12)^2({{V}})(3600) = {{m:0}}$ lbm/h"
+  },
+  {
+   "id": "a5",
+   "tier": "average",
+   "f": [
+    "len",
+    "spd"
+   ],
+   "type": "numeric",
+   "stem": "A conveyor belt runs over a {{D}} in head pulley turning at {{N}} rpm.",
+   "vars": {
+    "D": {
+     "min": 12,
+     "max": 36,
+     "step": 2
+    },
+    "N": {
+     "min": 40,
+     "max": 160,
+     "step": 10
+    }
+   },
+   "calc": {
+    "v": "pi*D/12*N",
+    "s": "pi*D/12*N/196.85"
+   },
+   "parts": [
+    {
+     "ask": "Find the belt speed in ft/min and in m/s.",
+     "answers": [
+      {
+       "label": "V",
+       "value": "v",
+       "unit": "ft/min",
+       "dp": 0
+      },
+      {
+       "label": "V",
+       "value": "s",
+       "unit": "m/s",
+       "dp": 2
+      }
+     ],
+     "work": "$V = \\pi DN/12 = {{v:0}}$ ft/min; $\\div 196.85 = {{s:2}}$ m/s"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "vol",
+    "rho"
+   ],
+   "type": "numeric",
+   "stem": "A vertical cylindrical tank {{D}} ft in diameter and {{H}} ft high is filled with oil of specific gravity {{sg}} by a pump delivering {{Q}} gpm.",
+   "vars": {
+    "D": {
+     "min": 8,
+     "max": 30,
+     "step": 2
+    },
+    "H": {
+     "min": 10,
+     "max": 30,
+     "step": 2
+    },
+    "sg": {
+     "pick": [
+      0.85,
+      0.88,
+      0.9,
+      0.92
+     ]
+    },
+    "Q": {
+     "min": 100,
+     "max": 800,
+     "step": 50
+    }
+   },
+   "calc": {
+    "t": "pi/4*D^2*H*7.4805/Q/60",
+    "w": "pi/4*D^2*H*62.4*sg/2000"
+   },
+   "parts": [
+    {
+     "ask": "Find the filling time in hours and the mass of oil in short tons.",
+     "answers": [
+      {
+       "label": "t",
+       "value": "t",
+       "unit": "h",
+       "dp": 2
+      },
+      {
+       "label": "m",
+       "value": "w",
+       "unit": "tons",
+       "dp": 1
+      }
+     ],
+     "work": "$V = (\\pi/4)D^2H$; time $= V(7.4805)/Q/60 = {{t:2}}$ h; mass $= V(62.4)({{sg}})/2000 = {{w:1}}$ short tons"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "len",
+    "vol"
+   ],
+   "type": "numeric",
+   "stem": "A car averages {{mpg}} miles per gallon.",
+   "vars": {
+    "mpg": {
+     "min": 14,
+     "max": 48,
+     "step": 2
+    }
+   },
+   "calc": {
+    "kl": "mpg*1.609344/3.78541",
+    "l100": "100/(mpg*1.609344/3.78541)"
+   },
+   "parts": [
+    {
+     "ask": "Express this in km/L and in litres per 100 km.",
+     "answers": [
+      {
+       "label": "",
+       "value": "kl",
+       "unit": "km/L",
+       "dp": 2
+      },
+      {
+       "label": "",
+       "value": "l100",
+       "unit": "L/100 km",
+       "dp": 2
+      }
+     ],
+     "work": "${{mpg}} \\times 1.6093/3.7854 = {{kl:2}}$ km/L; $100/{{kl:2}} = {{l100:2}}$ L/100 km"
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "tier": "difficult",
+   "f": [
+    "flow",
+    "rho",
+    "mass"
+   ],
+   "type": "numeric",
+   "stem": "A cooling tower circulates {{Q}} gpm of water. Make-up is {{pc}} % of the circulation.",
+   "vars": {
+    "Q": {
+     "min": 500,
+     "max": 12000,
+     "step": 500
+    },
+    "pc": {
+     "pick": [
+      1.5,
+      2,
+      2.5,
+      3
+     ]
+    }
+   },
+   "calc": {
+    "m": "Q*pc/100*62.4/7.4805*60*24/2204.62"
+   },
+   "ask": "Find the make-up water in metric tons per day.",
+   "ans": {
+    "label": "m",
+    "value": "m",
+    "unit": "t/day",
+    "dp": 1
+   },
+   "work": "${{Q}}({{pc}}/100)$ gpm $\\times 8.342$ lbm/gal $\\times 1440$ min/day $\\div 2204.6 = {{m:1}}$ t/day"
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "vol",
+    "flow",
+    "rho",
+    "mass"
+   ],
+   "type": "numeric",
+   "stem": "Crude oil of specific gravity {{sg}} is pumped at {{bpd}} barrels per day through a pipeline of {{d}} in inside diameter into a storage tank {{Dt}} ft in diameter and {{Ht}} ft high.",
+   "vars": {
+    "sg": {
+     "pick": [
+      0.84,
+      0.86,
+      0.88,
+      0.9
+     ]
+    },
+    "bpd": {
+     "min": 10000,
+     "max": 60000,
+     "step": 5000
+    },
+    "d": {
+     "pick": [
+      7.981,
+      10.02,
+      11.938,
+      13.25
+     ]
+    },
+    "Dt": {
+     "min": 60,
+     "max": 120,
+     "step": 10
+    },
+    "Ht": {
+     "min": 30,
+     "max": 48,
+     "step": 6
+    }
+   },
+   "calc": {
+    "gpm": "bpd*42/1440",
+    "cfs": "bpd*42/1440/448.83",
+    "V": "bpd*42/1440/448.83/(pi/4*(d/12)^2)",
+    "Vm": "bpd*42/1440/448.83/(pi/4*(d/12)^2)*0.3048",
+    "mh": "bpd*42/24/7.4805*62.4*sg",
+    "kgs": "bpd*42/24/7.4805*62.4*sg*0.453592/3600",
+    "tf": "pi/4*Dt^2*Ht*7.4805/42/bpd*24"
+   },
+   "parts": [
+    {
+     "ask": "Find the flow in gpm and in ft³/s.",
+     "answers": [
+      {
+       "label": "Q",
+       "value": "gpm",
+       "unit": "gpm",
+       "dp": 1
+      },
+      {
+       "label": "Q",
+       "value": "cfs",
+       "unit": "ft³/s",
+       "dp": 3
+      }
+     ],
+     "work": "${{bpd}} \\times 42/1440 = {{gpm:1}}$ gpm; $\\div 448.83 = {{cfs:3}}$ ft³/s"
+    },
+    {
+     "ask": "Find the velocity in the line, in ft/s and in m/s.",
+     "answers": [
+      {
+       "label": "V",
+       "value": "V",
+       "unit": "ft/s",
+       "dp": 2
+      },
+      {
+       "label": "V",
+       "value": "Vm",
+       "unit": "m/s",
+       "dp": 2
+      }
+     ],
+     "work": "$V = Q/A = {{cfs:3}}/[(\\pi/4)({{d}}/12)^2] = {{V:2}}$ ft/s $= {{Vm:2}}$ m/s"
+    },
+    {
+     "ask": "Find the mass flow in lbm/h and in kg/s.",
+     "answers": [
+      {
+       "label": "\\dot m",
+       "value": "mh",
+       "unit": "lbm/h",
+       "dp": 0
+      },
+      {
+       "label": "\\dot m",
+       "value": "kgs",
+       "unit": "kg/s",
+       "dp": 2
+      }
+     ],
+     "work": "$\\dot m = \\rho Q = (62.4 \\times {{sg}})({{cfs:3}})(3600) = {{mh:0}}$ lbm/h $= {{kgs:2}}$ kg/s"
+    },
+    {
+     "ask": "Find the time to fill the tank, in hours.",
+     "answers": [
+      {
+       "label": "t",
+       "value": "tf",
+       "unit": "h",
+       "dp": 1
+      }
+     ],
+     "work": "Tank volume $(\\pi/4)({{Dt}})^2({{Ht}})(7.4805)/42$ bbl, divided by ${{bpd}}/24$ bbl/h: ${{tf:1}}$ h"
+    }
+   ]
+  }
+ ],
+ "bank": [
+  {
+   "area": "Physics for Engineers 1",
+   "topic": "Units, dimensions & conversions"
+  }
+ ]
+}

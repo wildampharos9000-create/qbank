@@ -1,0 +1,721 @@
+{
+ "id": "units-thermal",
+ "subject": "Units and Dimensions",
+ "title": "Gas constants and thermal properties",
+ "order": 6,
+ "formulas": [
+  {
+   "id": "R",
+   "name": "Gas constant",
+   "tex": "R = \\dfrac{\\bar R}{M},\\qquad \\bar R = 1545\\ \\tfrac{\\text{ft·lbf}}{\\text{lbmol·}^\\circ\\text{R}} = 1.986\\ \\tfrac{\\text{Btu}}{\\text{lbmol·}^\\circ\\text{R}} = 8.314\\ \\tfrac{\\text{kJ}}{\\text{kmol·K}}",
+   "note": "Air: 53.34 ft·lbf/lbm·°R = 0.287 kJ/kg·K."
+  },
+  {
+   "id": "ig",
+   "name": "Ideal gas in English units",
+   "tex": "pV = mRT",
+   "note": "$p$ in lbf/ft² (psia × 144), $V$ in ft³, $T$ in °R."
+  },
+  {
+   "id": "cp",
+   "name": "Specific heats",
+   "tex": "c_p - c_v = \\dfrac{R}{J},\\quad J = 778.17;\\qquad \\text{air: } c_p = 0.24,\\ c_v = 0.171\\ \\tfrac{\\text{Btu}}{\\text{lbm·}^\\circ\\text{R}}"
+  },
+  {
+   "id": "k",
+   "name": "Thermal conductivity",
+   "tex": "1\\ \\tfrac{\\text{Btu}}{\\text{h·ft·}^\\circ\\text{F}} = 1.7307\\ \\tfrac{\\text{W}}{\\text{m·K}} = 12\\ \\tfrac{\\text{Btu·in}}{\\text{h·ft}^2\\text{·}^\\circ\\text{F}}"
+  },
+  {
+   "id": "U",
+   "name": "Heat transfer coefficient",
+   "tex": "1\\ \\tfrac{\\text{Btu}}{\\text{h·ft}^2\\text{·}^\\circ\\text{F}} = 5.678\\ \\tfrac{\\text{W}}{\\text{m}^2\\text{·K}}"
+  },
+  {
+   "id": "mu",
+   "name": "Viscosity",
+   "tex": "1\\ \\tfrac{\\text{lbf·s}}{\\text{ft}^2} = 47.88\\ \\text{Pa·s},\\qquad 1\\ \\text{cP} = 10^{-3}\\ \\text{Pa·s},\\qquad 1\\ \\text{ft}^2\\!/\\text{s} = 0.0929\\ \\text{m}^2\\!/\\text{s}"
+  },
+  {
+   "id": "cond",
+   "name": "Conduction through a wall",
+   "tex": "Q = \\dfrac{kA\\,\\Delta T}{L}"
+  },
+  {
+   "id": "isen",
+   "name": "Isentropic compression",
+   "tex": "\\dfrac{T_2}{T_1} = \\left(\\dfrac{p_2}{p_1}\\right)^{(k-1)/k}"
+  },
+  {
+   "id": "re",
+   "name": "Reynolds number in English units",
+   "tex": "Re = \\dfrac{\\rho V D}{\\mu\\,g_c}\\quad (\\mu \\text{ in lbf·s/ft}^2)"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "ig",
+    "R"
+   ],
+   "type": "numeric",
+   "stem": "Air is at {{p}} psia and {{t}} °F.",
+   "vars": {
+    "p": {
+     "min": 14,
+     "max": 120,
+     "step": 2
+    },
+    "t": {
+     "min": 40,
+     "max": 300,
+     "step": 10
+    }
+   },
+   "calc": {
+    "r": "p*144/(53.34*(t+459.67))"
+   },
+   "ask": "Find its density.",
+   "ans": {
+    "label": "\\rho",
+    "value": "r",
+    "unit": "lbm/ft³",
+    "dp": 4
+   },
+   "work": "$\\rho = p/(RT) = ({{p}} \\times 144)/[53.34({{t}} + 459.67)] = {{r:4}}$ lbm/ft³"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "R"
+   ],
+   "type": "numeric",
+   "stem": "A gas has a molecular weight of {{M}}.",
+   "vars": {
+    "M": {
+     "pick": [
+      16.04,
+      28.01,
+      44.01,
+      2.016,
+      32.0,
+      17.03,
+      4.003
+     ]
+    }
+   },
+   "calc": {
+    "R": "1545.35/M",
+    "Rb": "1.9859/M"
+   },
+   "parts": [
+    {
+     "ask": "Find its gas constant in ft·lbf/lbm·°R and in Btu/lbm·°R.",
+     "answers": [
+      {
+       "label": "R",
+       "value": "R",
+       "unit": "ft·lbf/lbm·°R",
+       "dp": 2
+      },
+      {
+       "label": "R",
+       "value": "Rb",
+       "unit": "Btu/lbm·°R",
+       "dp": 4
+      }
+     ],
+     "work": "$R = 1545/{{M}} = {{R:2}}$ ft·lbf/lbm·°R; $\\div 778.17 = {{Rb:4}}$ Btu/lbm·°R"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "ig"
+   ],
+   "type": "numeric",
+   "stem": "A {{V}} ft³ receiver holds air at {{p}} psig and {{t}} °F. Atmospheric pressure is 14.7 psia.",
+   "vars": {
+    "V": {
+     "min": 20,
+     "max": 400,
+     "step": 10
+    },
+    "p": {
+     "min": 60,
+     "max": 250,
+     "step": 10
+    },
+    "t": {
+     "min": 60,
+     "max": 120,
+     "step": 5
+    }
+   },
+   "calc": {
+    "m": "(p+14.7)*144*V/(53.34*(t+459.67))"
+   },
+   "ask": "Find the mass of air in the receiver.",
+   "ans": {
+    "label": "m",
+    "value": "m",
+    "unit": "lbm",
+    "dp": 2
+   },
+   "work": "$m = pV/(RT) = ({{p}} + 14.7)(144)({{V}})/[53.34({{t}} + 459.67)] = {{m:2}}$ lbm"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "k"
+   ],
+   "type": "numeric",
+   "stem": "An insulation catalogue lists a conductivity of {{k}} Btu·in/h·ft²·°F.",
+   "vars": {
+    "k": {
+     "min": 0.2,
+     "max": 0.6,
+     "step": 0.02
+    }
+   },
+   "calc": {
+    "w": "k/12*1.7307"
+   },
+   "ask": "Express it in W/m·K.",
+   "ans": {
+    "label": "k",
+    "value": "w",
+    "unit": "W/m·K",
+    "dp": 4
+   },
+   "work": "${{k}}/12$ Btu/h·ft·°F $\\times 1.7307 = {{w:4}}$ W/m·K"
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "cp"
+   ],
+   "type": "numeric",
+   "stem": "A gas has $c_p = {{cp}}$ Btu/lbm·°R and a gas constant of {{R}} ft·lbf/lbm·°R.",
+   "vars": {
+    "i": {
+     "pick": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "calc": {
+    "cp": "0.24*(i<1.5)+0.248*(i>1.5)*(i<2.5)+0.202*(i>2.5)*(i<3.5)+0.532*(i>3.5)*(i<4.5)+0.219*(i>4.5)",
+    "R": "53.34*(i<1.5)+55.16*(i>1.5)*(i<2.5)+35.11*(i>2.5)*(i<3.5)+96.35*(i>3.5)*(i<4.5)+48.28*(i>4.5)",
+    "cv": "cp-R/778.17",
+    "kk": "cp/(cp-R/778.17)"
+   },
+   "parts": [
+    {
+     "ask": "Find $c_v$ and the ratio $k$.",
+     "answers": [
+      {
+       "label": "c_v",
+       "value": "cv",
+       "unit": "Btu/lbm·°R",
+       "dp": 4
+      },
+      {
+       "label": "k",
+       "value": "kk",
+       "unit": "",
+       "dp": 3
+      }
+     ],
+     "work": "$c_v = c_p - R/J = {{cp}} - {{R}}/778.17 = {{cv:4}}$; $k = c_p/c_v = {{kk:3}}$"
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "tier": "average",
+   "f": [
+    "cond",
+    "k"
+   ],
+   "type": "numeric",
+   "stem": "A furnace wall {{L}} in thick has a conductivity of {{k}} Btu/h·ft·°F. Its faces are at {{t1}} °F and {{t2}} °F, and its area is {{A}} ft².",
+   "vars": {
+    "L": {
+     "min": 4,
+     "max": 18,
+     "step": 1
+    },
+    "k": {
+     "min": 0.4,
+     "max": 1.2,
+     "step": 0.1
+    },
+    "t1": {
+     "min": 600,
+     "max": 1800,
+     "step": 100
+    },
+    "t2": {
+     "min": 120,
+     "max": 300,
+     "step": 20
+    },
+    "A": {
+     "min": 50,
+     "max": 400,
+     "step": 25
+    }
+   },
+   "calc": {
+    "q": "k*A*(t1-t2)/(L/12)",
+    "w": "k*A*(t1-t2)/(L/12)/3412.14"
+   },
+   "parts": [
+    {
+     "ask": "Find the heat loss in Btu/h and in kW.",
+     "answers": [
+      {
+       "label": "Q",
+       "value": "q",
+       "unit": "Btu/h",
+       "dp": 0
+      },
+      {
+       "label": "Q",
+       "value": "w",
+       "unit": "kW",
+       "dp": 2
+      }
+     ],
+     "work": "$Q = kA\\Delta T/L = ({{k}})({{A}})({{t1}} - {{t2}})/({{L}}/12) = {{q:0}}$ Btu/h $= {{w:2}}$ kW"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "tier": "average",
+   "f": [
+    "ig"
+   ],
+   "type": "numeric",
+   "stem": "A blower handles {{m}} lbm/min of air at {{p}} psia and {{t}} °F.",
+   "vars": {
+    "m": {
+     "min": 20,
+     "max": 600,
+     "step": 10
+    },
+    "p": {
+     "pick": [
+      14.7,
+      14.2,
+      13.5,
+      12.8
+     ]
+    },
+    "t": {
+     "min": 40,
+     "max": 160,
+     "step": 10
+    }
+   },
+   "calc": {
+    "q": "m*53.34*(t+459.67)/(p*144)"
+   },
+   "ask": "Find the volume flow.",
+   "ans": {
+    "label": "Q",
+    "value": "q",
+    "unit": "ft³/min",
+    "dp": 0
+   },
+   "work": "$Q = \\dot mRT/p = ({{m}})(53.34)({{t}} + 459.67)/({{p}} \\times 144) = {{q:0}}$ ft³/min"
+  },
+  {
+   "id": "a3",
+   "tier": "average",
+   "f": [
+    "U"
+   ],
+   "type": "numeric",
+   "stem": "A heat exchanger has an overall coefficient of {{U}} W/m²·K, a surface of {{A}} ft² and a log mean temperature difference of {{dt}} °F.",
+   "vars": {
+    "U": {
+     "min": 200,
+     "max": 1500,
+     "step": 50
+    },
+    "A": {
+     "min": 100,
+     "max": 2000,
+     "step": 50
+    },
+    "dt": {
+     "min": 15,
+     "max": 90,
+     "step": 5
+    }
+   },
+   "calc": {
+    "q": "U/5.678*A*dt"
+   },
+   "ask": "Find the duty in Btu/h.",
+   "ans": {
+    "label": "Q",
+    "value": "q",
+    "unit": "Btu/h",
+    "dp": 0
+   },
+   "work": "$U = {{U}}/5.678$ Btu/h·ft²·°F; $Q = UA\\,LMTD = {{q:0}}$ Btu/h"
+  },
+  {
+   "id": "a4",
+   "tier": "average",
+   "f": [
+    "mu"
+   ],
+   "type": "numeric",
+   "stem": "An oil has a viscosity of {{c}} cP and a specific gravity of {{sg}}.",
+   "vars": {
+    "c": {
+     "min": 10,
+     "max": 300,
+     "step": 10
+    },
+    "sg": {
+     "pick": [
+      0.85,
+      0.88,
+      0.9,
+      0.92
+     ]
+    }
+   },
+   "calc": {
+    "nu": "c*0.001/(sg*1000)*10.7639*10000"
+   },
+   "ask": "Find the kinematic viscosity in ft²/s. Enter the value multiplied by $10^4$.",
+   "ans": {
+    "label": "\\nu \\times 10^4",
+    "value": "nu",
+    "unit": "ft²/s",
+    "dp": 3
+   },
+   "work": "$\\nu = \\mu/\\rho = ({{c}} \\times 10^{-3})/({{sg}} \\times 1000)$ m²/s $\\times 10.764 = {{nu:3}} \\times 10^{-4}$ ft²/s"
+  },
+  {
+   "id": "a5",
+   "tier": "average",
+   "f": [
+    "ig",
+    "R"
+   ],
+   "type": "numeric",
+   "stem": "A {{V}} ft³ cylinder contains carbon dioxide ($M = 44.01$) at {{p}} psia and {{t}} °F.",
+   "vars": {
+    "V": {
+     "min": 2,
+     "max": 40,
+     "step": 1
+    },
+    "p": {
+     "min": 200,
+     "max": 900,
+     "step": 50
+    },
+    "t": {
+     "min": 60,
+     "max": 110,
+     "step": 10
+    }
+   },
+   "calc": {
+    "m": "p*144*V/(1545.35/44.01*(t+459.67))",
+    "n": "p*144*V/(1545.35*(t+459.67))"
+   },
+   "parts": [
+    {
+     "ask": "Find the mass of gas and the number of pound-moles.",
+     "answers": [
+      {
+       "label": "m",
+       "value": "m",
+       "unit": "lbm",
+       "dp": 2
+      },
+      {
+       "label": "n",
+       "value": "n",
+       "unit": "lbmol",
+       "dp": 4
+      }
+     ],
+     "work": "$n = pV/(\\bar RT) = ({{p}} \\times 144)({{V}})/[1545({{t}} + 459.67)] = {{n:4}}$ lbmol; $m = 44.01\\,n = {{m:2}}$ lbm"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "isen",
+    "cp"
+   ],
+   "type": "numeric",
+   "stem": "A compressor takes in {{m}} lbm/min of air at 14.7 psia and {{t1}} °F and compresses it isentropically ($k = 1.4$) to {{p2}} psia.",
+   "vars": {
+    "m": {
+     "min": 10,
+     "max": 200,
+     "step": 10
+    },
+    "t1": {
+     "min": 60,
+     "max": 100,
+     "step": 10
+    },
+    "p2": {
+     "min": 60,
+     "max": 150,
+     "step": 10
+    }
+   },
+   "calc": {
+    "T2": "(t1+459.67)*(p2/14.7)^(0.4/1.4)-459.67",
+    "hp": "m*0.24*((t1+459.67)*(p2/14.7)^(0.4/1.4)-(t1+459.67))/42.41"
+   },
+   "parts": [
+    {
+     "ask": "Find the discharge temperature and the power required.",
+     "answers": [
+      {
+       "label": "t_2",
+       "value": "T2",
+       "unit": "°F",
+       "dp": 0
+      },
+      {
+       "label": "P",
+       "value": "hp",
+       "unit": "hp",
+       "dp": 1
+      }
+     ],
+     "work": "$T_2 = ({{t1}} + 459.67)({{p2}}/14.7)^{0.2857}$, so $t_2 = {{T2:0}}$ °F. $P = \\dot mc_p(T_2 - T_1)/42.41 = {{hp:1}}$ hp"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "re"
+   ],
+   "type": "numeric",
+   "stem": "Water at 60 °F ($\\rho = 62.4$ lbm/ft³, $\\mu = 2.36 \\times 10^{-5}$ lbf·s/ft²) flows at {{V}} ft/s in a pipe of {{d}} in inside diameter.",
+   "vars": {
+    "V": {
+     "min": 2,
+     "max": 12,
+     "step": 0.5
+    },
+    "d": {
+     "pick": [
+      1.049,
+      2.067,
+      3.068,
+      4.026,
+      6.065
+     ]
+    }
+   },
+   "calc": {
+    "re": "62.4*V*(d/12)/(2.36e-5*32.174)/1000"
+   },
+   "ask": "Find the Reynolds number. Enter it in thousands.",
+   "ans": {
+    "label": "Re \\times 10^{-3}",
+    "value": "re",
+    "unit": "",
+    "dp": 1
+   },
+   "work": "$Re = \\rho VD/(\\mu g_c) = (62.4)({{V}})({{d}}/12)/[(2.36 \\times 10^{-5})(32.174)] = {{re:1}} \\times 10^3$"
+  },
+  {
+   "id": "d3",
+   "tier": "difficult",
+   "f": [
+    "cond",
+    "k",
+    "U"
+   ],
+   "type": "numeric",
+   "stem": "A cold-room wall is made of {{L1}} in of brick ($k = 0.4$ Btu/h·ft·°F) and {{L2}} in of cork board ($k = 0.025$ Btu/h·ft·°F). The surface temperatures are {{t1}} °F outside and {{t2}} °F inside.",
+   "vars": {
+    "L1": {
+     "min": 4,
+     "max": 12,
+     "step": 1
+    },
+    "L2": {
+     "min": 2,
+     "max": 8,
+     "step": 1
+    },
+    "t1": {
+     "min": 80,
+     "max": 100,
+     "step": 5
+    },
+    "t2": {
+     "min": -10,
+     "max": 35,
+     "step": 5
+    }
+   },
+   "calc": {
+    "q": "(t1-t2)/(L1/12/0.4+L2/12/0.025)",
+    "w": "(t1-t2)/(L1/12/0.4+L2/12/0.025)*3.15459"
+   },
+   "parts": [
+    {
+     "ask": "Find the heat gain per square foot, and express it in W/m².",
+     "answers": [
+      {
+       "label": "q",
+       "value": "q",
+       "unit": "Btu/h·ft²",
+       "dp": 2
+      },
+      {
+       "label": "q",
+       "value": "w",
+       "unit": "W/m²",
+       "dp": 2
+      }
+     ],
+     "work": "$R = L_1/k_1 + L_2/k_2 = ({{L1}}/12)/0.4 + ({{L2}}/12)/0.025$; $q = \\Delta T/R = {{q:2}}$ Btu/h·ft² $\\times 3.155 = {{w:2}}$ W/m²"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "ig",
+    "cp"
+   ],
+   "type": "numeric",
+   "stem": "An air receiver of {{V}} ft³ is at {{p1}} psig and {{t1}} °F. A compressor adds air until the gauge shows {{p2}} psig with the air at {{t2}} °F. Atmospheric pressure is 14.7 psia.",
+   "vars": {
+    "V": {
+     "min": 100,
+     "max": 600,
+     "step": 50
+    },
+    "p1": {
+     "min": 20,
+     "max": 60,
+     "step": 5
+    },
+    "t1": {
+     "min": 60,
+     "max": 80,
+     "step": 5
+    },
+    "p2": {
+     "min": 120,
+     "max": 200,
+     "step": 10
+    },
+    "t2": {
+     "min": 110,
+     "max": 160,
+     "step": 10
+    }
+   },
+   "calc": {
+    "m1": "(p1+14.7)*144*V/(53.34*(t1+459.67))",
+    "m2": "(p2+14.7)*144*V/(53.34*(t2+459.67))",
+    "dm": "(p2+14.7)*144*V/(53.34*(t2+459.67))-(p1+14.7)*144*V/(53.34*(t1+459.67))",
+    "fa": "((p2+14.7)*144*V/(53.34*(t2+459.67))-(p1+14.7)*144*V/(53.34*(t1+459.67)))*53.34*527.67/(14.7*144)",
+    "q": "(p2+14.7)*144*V/(53.34*(t2+459.67))*0.171*(t2-t1)",
+    "p3": "(p2+14.7)*(t1+459.67)/(t2+459.67)-14.7"
+   },
+   "parts": [
+    {
+     "ask": "Find the mass of air in the receiver at the start.",
+     "answers": [
+      {
+       "label": "m_1",
+       "value": "m1",
+       "unit": "lbm",
+       "dp": 2
+      }
+     ],
+     "work": "$m_1 = ({{p1}} + 14.7)(144)({{V}})/[53.34({{t1}} + 459.67)] = {{m1:2}}$ lbm"
+    },
+    {
+     "ask": "Find the mass at the end.",
+     "answers": [
+      {
+       "label": "m_2",
+       "value": "m2",
+       "unit": "lbm",
+       "dp": 2
+      }
+     ],
+     "work": "$m_2 = ({{p2}} + 14.7)(144)({{V}})/[53.34({{t2}} + 459.67)] = {{m2:2}}$ lbm"
+    },
+    {
+     "ask": "Find the mass added, and its volume as free air at 14.7 psia and 68 °F.",
+     "answers": [
+      {
+       "label": "\\Delta m",
+       "value": "dm",
+       "unit": "lbm",
+       "dp": 2
+      },
+      {
+       "label": "V_{fa}",
+       "value": "fa",
+       "unit": "ft³",
+       "dp": 0
+      }
+     ],
+     "work": "$\\Delta m = {{dm:2}}$ lbm; $V = \\Delta m\\,RT/p = \\Delta m(53.34)(527.67)/(14.7 \\times 144) = {{fa:0}}$ ft³"
+    },
+    {
+     "ask": "The receiver then cools back to {{t1}} °F. Find the heat given up and the final gauge pressure.",
+     "answers": [
+      {
+       "label": "Q",
+       "value": "q",
+       "unit": "Btu",
+       "dp": 0
+      },
+      {
+       "label": "p_3",
+       "value": "p3",
+       "unit": "psig",
+       "dp": 1
+      }
+     ],
+     "work": "$Q = m_2c_v(t_2 - t_1) = ({{m2:2}})(0.171)({{t2}} - {{t1}}) = {{q:0}}$ Btu; $p_3 = ({{p2}} + 14.7)\\dfrac{{{t1}} + 459.67}{{{t2}} + 459.67} - 14.7 = {{p3:1}}$ psig"
+    }
+   ]
+  }
+ ]
+}

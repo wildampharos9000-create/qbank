@@ -1,0 +1,906 @@
+{
+ "id": "md1-keys",
+ "subject": "Machine Design 1",
+ "title": "Keys and Couplings",
+ "order": 4,
+ "formulas": [
+  {
+   "id": "f01",
+   "name": "Keys: Force on the key",
+   "md": "$F = 2T/D$"
+  },
+  {
+   "id": "f02",
+   "name": "Keys: Shear",
+   "md": "$T = S_s\\,w\\,L\\,(D/2)$; $S_s = 2T/(wLD)$"
+  },
+  {
+   "id": "f03",
+   "name": "Keys: Crushing",
+   "md": "$T = S_c\\,(h/2)\\,L\\,(D/2)$; $S_c = 4T/(hLD)$"
+  },
+  {
+   "id": "f04",
+   "name": "Keys: Splines in shear",
+   "md": "$S_s = 2T/(wLDN_t)$"
+  },
+  {
+   "id": "f05",
+   "name": "Keys: Square key",
+   "md": "$w = h = D/4$; $S_c = 2S_s$"
+  },
+  {
+   "id": "f06",
+   "name": "Keys: Shaft strength factor",
+   "md": "$e = 1 - 0.2(w/d) - 1.1(h/d)$, $h$ = keyway depth $= t/2$"
+  },
+  {
+   "id": "f07",
+   "name": "Keys: Torque of a keyed shaft",
+   "md": "$T = e\\,(\\pi/16)\\,S_s\\,d^3$"
+  },
+  {
+   "id": "f08",
+   "name": "Muff coupling: Sleeve",
+   "md": "$D = 2d + 13\\ \\text{mm}$; $L = 3.5d$"
+  },
+  {
+   "id": "f09",
+   "name": "Muff coupling: Sleeve stress",
+   "md": "$\\tau_c = 16TD/[\\pi(D^4 - d^4)]$"
+  },
+  {
+   "id": "f10",
+   "name": "Muff coupling: Key length per shaft",
+   "md": "$l = L/2$"
+  },
+  {
+   "id": "f11",
+   "name": "Flange coupling: Proportions",
+   "md": "$D = 2d$; $L = 1.5d$; $D_1 = 3d$; $D_2 = 4d$; $t_f = 0.5d$; $t_p = 0.25d$"
+  },
+  {
+   "id": "f12",
+   "name": "Flange coupling: Hub",
+   "md": "$T = (\\pi/16)\\,\\tau_c\\,(D^4 - d^4)/D$"
+  },
+  {
+   "id": "f13",
+   "name": "Flange coupling: Flange",
+   "md": "$T = (\\pi D^2/2)\\,\\tau_c\\,t_f$"
+  },
+  {
+   "id": "f14",
+   "name": "Flange coupling: Bolts, shear",
+   "md": "$T = n\\,(\\pi/4)\\,d_1^2\\,\\tau_b\\,(D_1/2)$"
+  },
+  {
+   "id": "f15",
+   "name": "Flange coupling: Bolts, crushing",
+   "md": "$T = n\\,d_1\\,t_f\\,\\sigma_{cb}\\,(D_1/2)$"
+  },
+  {
+   "id": "f16",
+   "name": "Flange coupling: Design torque",
+   "md": "$T_{max} = T_{mean} \\times SF$"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "f02"
+   ],
+   "type": "numeric",
+   "stem": "A key {{w}} mm wide and {{L}} mm long is fitted to a {{D}} mm shaft. The allowable shear stress of the key is {{ss}} MPa.",
+   "vars": {
+    "w": {
+     "pick": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    },
+    "L": {
+     "min": 40,
+     "max": 150,
+     "step": 10
+    },
+    "D": {
+     "min": 30,
+     "max": 90,
+     "step": 5
+    },
+    "ss": {
+     "min": 40,
+     "max": 65,
+     "step": 5
+    }
+   },
+   "calc": {
+    "T": "ss*w*L*D/2/1000"
+   },
+   "ask": "Find the torque the key can carry in shear.",
+   "ans": {
+    "label": "T",
+    "value": "T",
+    "unit": "N·m",
+    "dp": 0
+   },
+   "work": "$T = S_s\\,wL\\,(D/2) = ({{ss}})({{w}})({{L}})({{D}}/2)$ N·mm $= {{T:0}}$ N·m"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "A {{D}} mm shaft transmits {{T}} N·m through a key {{h}} mm thick. The allowable crushing stress is {{sc}} MPa.",
+   "vars": {
+    "D": {
+     "min": 30,
+     "max": 90,
+     "step": 5
+    },
+    "T": {
+     "min": 200,
+     "max": 3000,
+     "step": 100
+    },
+    "h": {
+     "pick": [
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    },
+    "sc": {
+     "min": 70,
+     "max": 120,
+     "step": 10
+    }
+   },
+   "calc": {
+    "L": "4*T*1000/(h*sc*D)"
+   },
+   "ask": "Find the length of key needed against crushing.",
+   "ans": {
+    "label": "L",
+    "value": "L",
+    "unit": "mm",
+    "dp": 1
+   },
+   "work": "$L = 4T/(hS_cD) = 4({{T}} \\times 10^3)/[({{h}})({{sc}})({{D}})] = {{L:1}}$ mm"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "f01"
+   ],
+   "type": "numeric",
+   "stem": "A gear keyed to a {{D}} mm shaft transmits {{P}} kW at {{N}} rpm.",
+   "vars": {
+    "D": {
+     "min": 30,
+     "max": 100,
+     "step": 5
+    },
+    "P": {
+     "min": 5,
+     "max": 90,
+     "step": 5
+    },
+    "N": {
+     "min": 150,
+     "max": 900,
+     "step": 50
+    }
+   },
+   "calc": {
+    "F": "2*P*1000*60/(2*pi*N)/(D/1000)/1000"
+   },
+   "ask": "Find the force on the key.",
+   "ans": {
+    "label": "F",
+    "value": "F",
+    "unit": "kN",
+    "dp": 2
+   },
+   "work": "$T = 60P/(2\\pi N)$; $F = 2T/D = {{F:2}}$ kN"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "f14"
+   ],
+   "type": "numeric",
+   "stem": "A flange coupling has {{n}} bolts of {{d1}} mm diameter on a {{D1}} mm bolt circle. The allowable shear stress of the bolts is {{tb}} MPa.",
+   "vars": {
+    "n": {
+     "pick": [
+      3,
+      4,
+      6,
+      8
+     ]
+    },
+    "d1": {
+     "pick": [
+      10,
+      12,
+      16,
+      20
+     ]
+    },
+    "D1": {
+     "min": 90,
+     "max": 300,
+     "step": 10
+    },
+    "tb": {
+     "min": 30,
+     "max": 60,
+     "step": 5
+    }
+   },
+   "calc": {
+    "T": "n*pi/4*d1^2*tb*D1/2/1000"
+   },
+   "ask": "Find the torque capacity of the bolts.",
+   "ans": {
+    "label": "T",
+    "value": "T",
+    "unit": "N·m",
+    "dp": 0
+   },
+   "work": "$T = n(\\pi/4)d_1^2\\,\\tau_b\\,(D_1/2) = {{T:0}}$ N·m"
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "f06",
+    "f07"
+   ],
+   "type": "numeric",
+   "stem": "A keyway {{w}} mm wide and {{h}} mm deep is cut in a {{d}} mm shaft.",
+   "vars": {
+    "w": {
+     "pick": [
+      10,
+      12,
+      14,
+      16,
+      18
+     ]
+    },
+    "h": {
+     "pick": [
+      4,
+      4.5,
+      5,
+      5.5,
+      6
+     ]
+    },
+    "d": {
+     "min": 40,
+     "max": 80,
+     "step": 5
+    }
+   },
+   "calc": {
+    "e": "1-0.2*w/d-1.1*h/d"
+   },
+   "ask": "Find the shaft strength factor.",
+   "ans": {
+    "label": "e",
+    "value": "e",
+    "unit": "",
+    "dp": 3
+   },
+   "work": "$e = 1 - 0.2(w/d) - 1.1(h/d) = 1 - 0.2({{w}}/{{d}}) - 1.1({{h}}/{{d}}) = {{e:3}}$"
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "f02",
+    "f05"
+   ],
+   "type": "numeric",
+   "stem": "A square key is to be as strong in shear as the {{d}} mm shaft it drives is in torsion. The allowable shear stress is {{ts}} MPa for the shaft and {{tk}} MPa for the key. The key width is one quarter of the shaft diameter.",
+   "vars": {
+    "d": {
+     "min": 30,
+     "max": 100,
+     "step": 5
+    },
+    "ts": {
+     "min": 40,
+     "max": 56,
+     "step": 2
+    },
+    "tk": {
+     "min": 40,
+     "max": 65,
+     "step": 5
+    }
+   },
+   "calc": {
+    "L": "pi*d*ts/(2*tk)"
+   },
+   "ask": "Find the length of the key.",
+   "ans": {
+    "label": "L",
+    "value": "L",
+    "unit": "mm",
+    "dp": 1
+   },
+   "work": "$(\\pi/16)\\tau_sd^3 = \\tau_k\\,(d/4)\\,L\\,(d/2)$, so $L = \\pi d\\tau_s/(2\\tau_k) = {{L:1}}$ mm"
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "f14",
+    "f16"
+   ],
+   "type": "numeric",
+   "stem": "A flange coupling transmits {{P}} kW at {{N}} rpm with a service factor of {{sf}}. There are {{n}} bolts on a {{D1}} mm bolt circle, with an allowable shear stress of {{tb}} MPa.",
+   "vars": {
+    "P": {
+     "min": 15,
+     "max": 150,
+     "step": 5
+    },
+    "N": {
+     "min": 150,
+     "max": 900,
+     "step": 50
+    },
+    "sf": {
+     "pick": [
+      1.25,
+      1.35,
+      1.5
+     ]
+    },
+    "n": {
+     "pick": [
+      4,
+      6,
+      8
+     ]
+    },
+    "D1": {
+     "min": 120,
+     "max": 300,
+     "step": 20
+    },
+    "tb": {
+     "min": 30,
+     "max": 50,
+     "step": 5
+    }
+   },
+   "calc": {
+    "T": "P*1000*60/(2*pi*N)*sf",
+    "d": "sqrt(8*P*1000*60/(2*pi*N)*sf*1000/(n*pi*tb*D1))"
+   },
+   "ask": "Find the bolt diameter.",
+   "ans": {
+    "label": "d_1",
+    "value": "d",
+    "unit": "mm",
+    "dp": 2
+   },
+   "work": "$T_{max} = {{sf}} \\times 60P/(2\\pi N) = {{T:1}}$ N·m; $d_1 = \\sqrt{8T/(n\\pi\\tau_bD_1)} = {{d:2}}$ mm"
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "f02",
+    "f03",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f16"
+   ],
+   "type": "numeric",
+   "stem": "A cast-iron flange coupling joins two shafts transmitting {{P}} kW at {{N}} rpm; the design torque is {{sf}} times the mean. Shafts, bolts and keys: 40 MPa in shear, 80 MPa in crushing. Use the standard proportions: hub diameter $2d$, bolt circle $3d$, flange thickness $0.5d$, square key of width $d/4$, and {{n}} bolts.",
+   "vars": {
+    "P": {
+     "min": 10,
+     "max": 90,
+     "step": 5
+    },
+    "N": {
+     "min": 200,
+     "max": 900,
+     "step": 50
+    },
+    "sf": {
+     "pick": [
+      1.25,
+      1.35,
+      1.5
+     ]
+    },
+    "n": {
+     "pick": [
+      3,
+      4,
+      6
+     ]
+    }
+   },
+   "calc": {
+    "T": "P*1000*60/(2*pi*N)*sf",
+    "d": "(16*P*1000*60/(2*pi*N)*sf*1000/(pi*40))^(1/3)",
+    "th": "16*P*1000*60/(2*pi*N)*sf*1000*2/(pi*15*((16*P*1000*60/(2*pi*N)*sf*1000/(pi*40))^(1/3))^3)",
+    "Lk": "8*P*1000*60/(2*pi*N)*sf*1000/(80*((16*P*1000*60/(2*pi*N)*sf*1000/(pi*40))^(1/3))^2)*2",
+    "db": "sqrt(8*P*1000*60/(2*pi*N)*sf*1000/(n*pi*40*3*(16*P*1000*60/(2*pi*N)*sf*1000/(pi*40))^(1/3)))",
+    "tf": "P*1000*60/(2*pi*N)*sf*1000/(pi*2*((16*P*1000*60/(2*pi*N)*sf*1000/(pi*40))^(1/3))^3*0.5)"
+   },
+   "parts": [
+    {
+     "ask": "Find the design torque.",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ],
+     "work": "$T = {{sf}} \\times 60P/(2\\pi N) = {{T:1}}$ N·m"
+    },
+    {
+     "ask": "Find the shaft diameter.",
+     "answers": [
+      {
+       "label": "d",
+       "value": "d",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "$d = \\sqrt[3]{16T/(\\pi \\times 40)} = {{d:2}}$ mm"
+    },
+    {
+     "ask": "Find the shear stress in the hub (hollow, outside diameter $2d$).",
+     "answers": [
+      {
+       "label": "\\tau_c",
+       "value": "th",
+       "unit": "MPa",
+       "dp": 2
+      }
+     ],
+     "work": "$T = (\\pi/16)\\tau_c(D^4 - d^4)/D$ with $D = 2d$: $\\tau_c = 32T/(15\\pi d^3) = {{th:2}}$ MPa"
+    },
+    {
+     "ask": "Find the key length for crushing (square key, $w = h = d/4$).",
+     "answers": [
+      {
+       "label": "L",
+       "value": "Lk",
+       "unit": "mm",
+       "dp": 1
+      }
+     ],
+     "work": "$L = 4T/(hS_cd)$ with $h = d/4$: $L = 16T/(80d^2) = {{Lk:1}}$ mm"
+    },
+    {
+     "ask": "Find the bolt diameter.",
+     "answers": [
+      {
+       "label": "d_1",
+       "value": "db",
+       "unit": "mm",
+       "dp": 2
+      }
+     ],
+     "work": "$T = n(\\pi/4)d_1^2(40)(3d/2)$, so $d_1 = {{db:2}}$ mm"
+    },
+    {
+     "ask": "Find the shear stress in the flange at the hub (thickness $0.5d$).",
+     "answers": [
+      {
+       "label": "\\tau_f",
+       "value": "tf",
+       "unit": "MPa",
+       "dp": 2
+      }
+     ],
+     "work": "$T = (\\pi D^2/2)\\tau_ft_f$ with $D = 2d$, $t_f = 0.5d$: $\\tau_f = T/(\\pi d^3) = {{tf:2}}$ MPa"
+    }
+   ]
+  },
+  {
+   "id": "KE1",
+   "type": "numeric",
+   "vars": {
+    "d": {
+     "pick": [
+      40,
+      50,
+      60
+     ]
+    },
+    "w": {
+     "pick": [
+      12,
+      14,
+      16,
+      18
+     ]
+    },
+    "t": {
+     "pick": [
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "calc": {
+    "T": "pi/16*42*d^3",
+    "l1": "T/(w*42*d/2)",
+    "l2": "T/(t/2*70*d/2)",
+    "l": "max(l1,l2)"
+   },
+   "stem": "A rectangular key {{w}} mm wide and {{t}} mm thick is fitted to a {{d}} mm shaft. Shearing and crushing stresses for the key are 42 MPa and 70 MPa. The key must carry the full torque of the shaft, whose allowable shear stress is 42 MPa.",
+   "parts": [
+    {
+     "ask": "Find the torque the shaft can transmit.",
+     "hint": "$T = (\\pi/16)\\tau d^3$",
+     "work": "$T = {{T:0}}$ N·mm",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·mm",
+       "dp": 0
+      }
+     ]
+    },
+    {
+     "ask": "Find the key length for shear and for crushing.",
+     "hint": "$T = l\\,w\\,\\tau\\,d/2$; $T = l\\,(t/2)\\,\\sigma_c\\,d/2$",
+     "work": "Shear: $l = {{l1:2}}$ mm; crushing: $l = {{l2:2}}$ mm; use the larger, ${{l:2}}$ mm",
+     "answers": [
+      {
+       "label": "l_{shear}",
+       "value": "l1",
+       "unit": "mm",
+       "dp": 2
+      },
+      {
+       "label": "l_{crush}",
+       "value": "l2",
+       "unit": "mm",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "KE2",
+   "type": "numeric",
+   "vars": {
+    "T": {
+     "pick": [
+      800,
+      1000,
+      1500,
+      2000
+     ]
+    },
+    "D": {
+     "pick": [
+      50,
+      60,
+      70
+     ]
+    },
+    "w": {
+     "pick": [
+      16,
+      18,
+      20
+     ]
+    },
+    "h": {
+     "pick": [
+      10,
+      11,
+      12
+     ]
+    },
+    "L": {
+     "min": 80,
+     "max": 120,
+     "step": 10
+    }
+   },
+   "calc": {
+    "Ss": "2*T*1000/(w*L*D)",
+    "Sc": "4*T*1000/(h*L*D)"
+   },
+   "stem": "A {{D}} mm shaft transmits {{T}} N·m through a key {{w}} mm wide, {{h}} mm thick and {{L}} mm long.",
+   "parts": [
+    {
+     "ask": "Find the shear stress in the key.",
+     "hint": "$S_s = 2T/(wLD)$",
+     "work": "$S_s = 2({{T}} \\times 10^3)/({{w}} \\times {{L}} \\times {{D}}) = {{Ss:1}}$ MPa",
+     "answers": [
+      {
+       "label": "S_s",
+       "value": "Ss",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    },
+    {
+     "ask": "Find the crushing stress in the key.",
+     "hint": "$S_c = 4T/(hLD)$",
+     "work": "$S_c = 4({{T}} \\times 10^3)/({{h}} \\times {{L}} \\times {{D}}) = {{Sc:1}}$ MPa",
+     "answers": [
+      {
+       "label": "S_c",
+       "value": "Sc",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "KE3",
+   "type": "numeric",
+   "vars": {
+    "w": {
+     "pick": [
+      10,
+      12,
+      14
+     ]
+    },
+    "h": {
+     "pick": [
+      4,
+      5,
+      6
+     ]
+    },
+    "d": {
+     "pick": [
+      40,
+      45,
+      50
+     ]
+    }
+   },
+   "calc": {
+    "e": "1-0.2*w/d-1.1*h/d",
+    "T": "e*pi/16*56*d^3/1000"
+   },
+   "stem": "A keyway {{w}} mm wide and {{h}} mm deep is cut in a {{d}} mm shaft whose allowable shear stress is 56 MPa.",
+   "parts": [
+    {
+     "ask": "Find the shaft strength factor.",
+     "hint": "$e = 1 - 0.2(w/d) - 1.1(h/d)$",
+     "work": "$e = 1 - 0.2({{w}}/{{d}}) - 1.1({{h}}/{{d}}) = {{e:4}}$",
+     "answers": [
+      {
+       "label": "e",
+       "value": "e",
+       "unit": "",
+       "dp": 4
+      }
+     ]
+    },
+    {
+     "ask": "Find the torque the keyed shaft can carry.",
+     "hint": "$T = e(\\pi/16)\\tau d^3$",
+     "work": "$T = {{T:1}}$ N·m",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "KE4",
+   "type": "numeric",
+   "vars": {
+    "T": {
+     "pick": [
+      400,
+      600,
+      800,
+      1000
+     ]
+    },
+    "n": {
+     "pick": [
+      4,
+      6
+     ]
+    },
+    "D1": {
+     "pick": [
+      105,
+      125,
+      150
+     ]
+    },
+    "tb": {
+     "pick": [
+      40,
+      56
+     ]
+    }
+   },
+   "calc": {
+    "d1": "sqrt(T*1000/(n*pi/4*tb*D1/2))"
+   },
+   "stem": "A flange coupling transmits {{T}} N·m through {{n}} bolts on a {{D1}} mm bolt circle. The allowable shear stress of the bolts is {{tb}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the required bolt diameter.",
+     "hint": "$T = n(\\pi/4)d_1^2\\tau_b(D_1/2)$",
+     "work": "$d_1 = \\sqrt{{{T}} \\times 10^3/[{{n}}(\\pi/4)({{tb}})({{D1}}/2)]} = {{d1:2}}$ mm",
+     "answers": [
+      {
+       "label": "d_1",
+       "value": "d1",
+       "unit": "mm",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "KE5",
+   "type": "numeric",
+   "vars": {
+    "D": {
+     "pick": [
+      70,
+      80,
+      100
+     ]
+    },
+    "tf": {
+     "pick": [
+      11,
+      15,
+      17.5,
+      20
+     ]
+    },
+    "tc": {
+     "pick": [
+      8,
+      10,
+      15
+     ]
+    }
+   },
+   "calc": {
+    "T": "pi*D^2/2*tc*tf/1000"
+   },
+   "stem": "A flange coupling hub of {{D}} mm outside diameter has a flange {{tf}} mm thick, in cast iron with an allowable shear stress of {{tc}} MPa.",
+   "parts": [
+    {
+     "ask": "Find the torque the flange can carry in shear at the hub.",
+     "hint": "$T = (\\pi D^2/2)\\tau_c t_f$",
+     "work": "$T = (\\pi \\times {{D}}^2/2)({{tc}})({{tf}}) = {{T:1}}$ N·m",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "KE6",
+   "type": "numeric",
+   "vars": {
+    "P": {
+     "pick": [
+      30,
+      40,
+      50
+     ]
+    },
+    "N": {
+     "pick": [
+      250,
+      350,
+      450
+     ]
+    }
+   },
+   "calc": {
+    "T": "60*P*1000/(2*pi*N)",
+    "d": "(16*T*1000/(pi*40))^(1/3)"
+   },
+   "stem": "Two shafts are joined by a muff coupling transmitting {{P}} kW at {{N}} rpm. The allowable shear stress of the shafts is 40 MPa.",
+   "parts": [
+    {
+     "ask": "Find the torque and the minimum shaft diameter.",
+     "hint": "$T = 60P/(2\\pi N)$; $d = \\sqrt[3]{16T/(\\pi\\tau)}$",
+     "work": "$T = {{T:2}}$ N·m\n\n$d = {{d:1}}$ mm. The sleeve then has $D = 2d + 13$ mm and $L = 3.5d$ on the adopted shaft size.",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 2
+      },
+      {
+       "label": "d",
+       "value": "d",
+       "unit": "mm",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  }
+ ],
+ "bank": [
+  {
+   "area": "Machine Design 1",
+   "topic": "Shafts & keys",
+   "match": "\\bkeys?\\b|keyway|spline|coupling"
+  },
+  {
+   "area": "Machine Design 1",
+   "topic": "Couplings"
+  }
+ ],
+ "lesson": "Lesson 04 Keys and Couplings",
+ "reviewer": "Keys and Couplings - Reviewer"
+}

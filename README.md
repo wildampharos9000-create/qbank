@@ -1,15 +1,50 @@
-# QBank
+# QBANK folder
 
-The shared copy of John's ME board-exam study files, kept in step between the PC and the QBank phone app.
+## What is here
 
-| Folder | What it holds | Written by |
-|---|---|---|
-| `app/` | The app the phone downloads (`manifest.json` lists every file and its hash) | PC, `SYNC.bat` |
-| `bank/` | A readable copy of `MASTER Question Bank.xlsx`, one file per subject area, one card per line | PC, `SYNC.bat` |
-| `notes/` | The Obsidian vault (`PROJECT` folder): every note and the images the notes use | PC, `SYNC.bat` |
-| `sync/` | What the phone sends: card edits, flags, suspended cards, stars, notes and review progress | Phone |
+| Item | What it is |
+|---|---|
+| `MASTER Question Bank.xlsx` | The question bank. This file is the master copy. |
+| `TOPIC OUTLINE.md`, `TAXONOMY*.md`, `TOPIC RULES.json`, `taxonomy.json` | The subject and topic outline the bank is filed under. |
+| `ANSWER CONFLICTS.md`, `UNEXTRACTABLE ITEMS.md` | Running logs kept by the extraction and verification work. |
+| `DONE\` | Source files already extracted into the bank. |
+| `To extract\` | Source files not yet extracted (MATH, MD and PIPE reviewers). |
+| `_References\` | Formula sheet and the worked-solutions PDFs. |
+| `TUTORS\` | Tutor notes and tutor context files. |
+| `Reports\` | Past reports: merges, repairs, fact-checks, topic list. |
+| `QBank App\` | The phone app: its code, build scripts and backups. |
+| `_Archive\` | Old copies kept for safety: the three original workbooks, older merges, old exports. |
 
-The workbook on the PC stays the master copy of the bank. A card edited on the phone travels:
-phone, then `sync/phone-edits.json`, then `SYNC.bat` writes it into the workbook (after asking), then `bank/` and `app/` are rebuilt, and the phone drops its own copy of the edit once the bank says the same thing.
+The Obsidian vault is the separate `PROJECT` folder next to this one.
 
-Nothing here is edited by hand.
+## How the phone, this PC and GitHub stay in step
+
+Windows runs a task called **QBank Sync** every 30 minutes in the background. Each run:
+
+1. downloads the card edits made on the phone,
+2. writes them into `MASTER Question Bank.xlsx` (a backup goes to `QBank App\backups` first),
+3. rebuilds the app from the workbook and the vault,
+4. uploads anything that changed to GitHub, where the phone picks it up.
+
+Nothing needs to be run by hand. To sync right away, double-click `QBank App\SYNC.bat`.
+The log of the last automatic run is `QBank App\sync\last-sync.log`.
+If the workbook is open in Excel during a run, the edits wait for the next run.
+
+## New reviewer files: the reading program
+
+Put a reviewer file (PDF, picture, .pptx or .docx) anywhere inside `To extract\`. Nothing else is needed.
+After its usual four steps, every QBank Sync run also reads the files in `To extract\` for up to 12 minutes,
+on this PC, with free open-source software (the first run downloads it, about 150 MB). A long file is
+read over several runs.
+
+What it leaves in `To extract\_READ\`:
+
+| Item | What it is |
+|---|---|
+| `STATUS.md` | One line per file: pages read, questions found, how many the bank already has, how many are new. |
+| `new\` | For each file, only the questions the bank does not have yet. These are not cards yet: each one still has to be checked. |
+| `text\` | The full text of every file, page by page. Lessons and handouts end up here too, ready for reading packs. |
+| `cache\`, `state.json` | The program's own memory of what it has read. Safe to delete; it then reads everything again. |
+
+The program never changes `MASTER Question Bank.xlsx`. Which folders it reads, and which it skips, is in
+`QBank App\intake-config.json`.

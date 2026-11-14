@@ -1,0 +1,82 @@
+# App development log
+
+Newest at the bottom. Entries before 2026-11-12 were copied from the old project docs (app-changes-2026-11-11, machine-design-1-and-tag-dropdowns, tag-name-editing, direct-publish-and-progress, review-sets-back-fix). Earlier history (v1 build, update-without-reinstall, reviewer section) is in `QBank App\README.md` and memory file `qbank-android-app.md`.
+
+## 2026-11-11 - Drills with fresh numbers
+What: a numeric drill item may carry `vars` ({min,max,step} or {pick:[...]}), `calc` (name -> formula, in order) and `ensure` (conditions; numbers are redrawn until they hold). Text fields use `{{name}}` or `{{name:2}}`; an answer's `value` may be a name or formula. `QBDrill.instantiate(item)` draws the numbers each time; `QBDrill.calc(formula, env)` is the evaluator (no eval; unknown names give NaN). Items without `vars` unchanged.
+Files: web/js/drill.js md5 e619cbe1311929751dc6720ab30e33f2 (published 13:34).
+Checks: 300 draws of a sample item in Node; all 229 existing drill items unchanged.
+
+## 2026-11-11 - Answered-card screen in a review session
+What: answer line shows only the app's letter ("Answer: B - Flywheel"); the old "(printed as C)" is gone. A hint line "The notes use the letters as printed: B here is C in print." appears only when MY NOTES, the correction or the flag names an option letter (`printedHint(q)`, also on the question view). "Undo answer", "Look up" and "Verification note" in one quiet row (`.ak-tools`; classes `.flip-btn`, `.why-btn`, `.flagnote` kept for test-ui.js). Counter strip (`.ak-top`) sticky under the title bar; `--topbar-h` set from the header height.
+Kept on purpose: the three counters plus "N left" (AnkiDroid layout) and "Show answer" on multiple-choice cards.
+Files: views.js 9c1ffd0cc64be9c8686aac74294d2f64, app.css 3660090d3ba58d5b1321b70b4a9aa8e2.
+Checks: test-ui.js on a reduced 3-area copy, identical before and after up to line 290; not run on the full bank.
+
+## 2026-11-12 - Tag dropdowns on the review card, several subtopics
+What: three chips above the question (area, topic, subtopic(s)); tapping opens a bottom list; a choice saves at once (`QBStore.saveEdit`); a new name can be typed. Changing the area clears a topic it does not own; changing the topic clears subtopics. Up to 5 subtopics joined with `"; "` in the Subtopic field (`QBStore.subtopicsOf(q)`); Browse lists a card under each subtopic, topic counts do not double-count. Card editor's Subtopic row uses the same multi-pick list.
+Files: views.js bfd247f6e236e47d76dcb1d4c63823ac, cards.js d81d04ea3d12b0d6da0260e834723c66, store.js 243663cc3e065205ba10163a2da20022, app.css 5850f081c83aa748dce9f4a26b2a6e80.
+Checks: phone-sized window; test-ui.js identical to baseline on the reduced copy.
+
+## 2026-11-12 - Direct publishing to GitHub from a chat
+Why: John's standing instruction: every app change goes to the phone at once, without waiting for the PC's 30-minute sync.
+How: attach `wildampharos9000-create/qbank` with push access and clone. Layout: `app/manifest.json` + `app/www/...` (what the phone downloads), `bank/`, `notes/` (vault copy), `sync/` (written by the phone; never touch). Fetch and reset to `origin/main`; copy changed web files into `app/www/`; rebuild `app/manifest.json` as `tools/publish.js` does (version `YYYYMMDD-HHMMSS` Philippine time, `built` ISO, `minShell`, `notes`, plain SHA-1 and size of every file under `app/www`); commit; push. Write the same files to `QBANK\QBank App\web\...` too.
+New reviewers and drills without the PC: append the reviewer to `app/www/data/primers.json` (`notes[]` entry: path `_reviewer/<subject>/<file>.md`, title, body without frontmatter, kind `reviewer`, subject, topic, lesson, drill, mtime) and the drill to `app/www/data/drills.json`, update counts in `data/meta.json`, copy the files into `notes/`.
+Published: 20261112-081101 (the seven Machine Design 1 reviewers and drills).
+
+## 2026-11-12 - Tag name editing and review header fix
+What: each tag list has "Edit names": rename or delete (second tap confirms with the card count). `QBStore.renameTag(level, area, topic, from, to)` edits every card carrying the name through `saveEdits` (syncs to the workbook); empty `to` deletes (a deleted topic clears subtopics; a deleted area clears topic and subtopic); renaming onto an existing name merges. Each rename also stored in kv `tagOverrides`, replayed on the outline at load (`applyTagOverride`), uploaded in `sync/phone-edits.json` as `tagChanges`. `QBStore.tagCards(...)` lists the cards. Review header: counter line no longer repeats the set name; "N left" shrinks instead of running under "Save & leave".
+Files: css/app.css 9e66f950..., js/cards.js a7641bdc..., js/db.js 1b73cfd7..., js/store.js 0ecd5162..., js/sync.js 628c8af3..., js/views.js ea5200f8... (PC copies checked by md5).
+Published: 20261112-090137 (commit 3578e94).
+Left open: the PC does not apply `tagChanges` to TOPIC OUTLINE.md yet.
+
+## 2026-11-12 - Review sets, Back fix, card type, practice runs, sorting
+What:
+- Back: ui.js keeps a stack of screens (`QBUI.go` opens on top, `swap` replaces, `up(hash)` steps back to a screen already in the history, `leave` one step back, `tab` switches tab with Today underneath; `startHistory` puts Today under the start screen). Sideways moves (Prev/Next, outline/source switch, next card, editor Save/Cancel, session start from the set editor) add no Back steps.
+- Review = sets: `#/cards` lists sets (All cards first) with due/new counts, Sort, New set, and a menu per set (Edit, Start over, See its cards, Delete). `#/cards/set?new=1` / `?id=` is the editor (name, Topics and Sources pickers, card types, bookmarked, mistakes, per-session limits, card quality). Membership by filters only (`setMembers`, cached on `QBStore.version()`); a running session drops cards that stop matching (`pruneSession`) with a toast. Browse lists have "Practise these" and "Make a review set".
+- Card type: `QBStore.kindOf(q)`; problem cards hide options, show the value, "Options as printed" folded under the answer; card menu "Card type"; card browser chip "Problem solving".
+- Practice runs (`#/practice`): Quick 10, Build a quiz, saved quiz sets, "Practise these"; review-card layout, score with "Go over the N I missed" and "New draw"; logs attempts to the mistakes pile, no scheduling.
+- Sorting: `QBUI.sortControl`, remembered in kv `listSorts`, on question lists, sets, card browser, search, Browse, tag lists, Library reviewers.
+- Figma file "QBank app screens" built: page Components (colour variables, 14 icons, Button, Choice, Tab item/bar, Title bar, List row, Tag chip, Sort pill, Grade bar; font Roboto) and page Screens (Today, Review sets, New set, Review card answered, Practice problem card).
+Files: js/app.js 21427407..., js/cards.js f1be9c89..., js/db.js e165b10e..., js/parser.js db513085..., js/store.js 8b00d768..., js/ui.js 27bc7769..., js/views.js 45dcd015..., css/app.css 5a73453c..., tools/test-ui.js 0c2b94db....
+Published: 20261112-150150 (commit fe5070d).
+Checks: full bank (18,854 cards): test-ui 283 passes; remaining failures were already failing before (listed in OPEN.md). test-logic: same 2 old failures.
+
+## 2026-11-13 - Drill tab: topics, four levels, drill sets
+Why: John asked for the drill to be a feature of its own like card review: sets that draw problems for chosen topics, a formula list per topic that can grow with new lessons, and four levels (Easy, Average, Difficult, Exam).
+What:
+- Bottom bar is now Today, Browse, Review, Drill, Library. Search is a magnifier in the title bar of every tab screen (`#searchBtn`, opens `#/search` with Back).
+- Drill data: one file per topic in `QBank App\drillbank\<id>.json` = { id, subject, title, lesson, order, bank: [{area, topic, match, not}], formulas: [{id, name, tex or md, note}], items: [...] }. An item is a numeric drill item (same format as before: vars / calc / ensure / parts) plus `tier` (easy, average, difficult, exam) and `f` (formula ids). A one-answer item may use ask / ans / work instead of parts. `tools\build-data.js` bundles the folder into `web\data\drillbank.json` (a missing folder leaves the old file alone).
+- To add a lesson to a topic: add formulas and items to that topic's file (keep the ids already there, since the practice record is keyed by topic id + item id). Sets store topic ids and a level only, so they pick the additions up.
+- Levels: Easy and Average repeat a problem (fresh numbers) up to two more times in the round when the Formula button or the answer was used; Difficult and Exam show a clock and do not repeat. Difficult also draws the bank's problem-solving cards (CONFIRMED only) for the topic's `bank` entries: one typed number when the answer text is one number with a unit (1.5 % tolerance), otherwise show the answer and judge. Bank-only topics (every Subject Area > Topic with such cards) can be picked at the Difficult level.
+- Screens (all in `web\js\drill.js`, object `QBDrill`): `#/driller` (sets with Sort, New set, Topics with Sort, Lesson drills = the old per-lesson drills, still at `#/drill?id=`), `#/driller/set?new=1|id=` (name, level, 5/10/15/20 a round, topic picker by subject), `#/driller/topic?id=` (round of 10 at any level, formula list), `#/driller/run?set=`. Saved in kv `drillSets` and `drillStats`. The old runner got hooks (`_run.custom`: top, record, summary, partWord).
+- First topics (18 files, 387 problems): Units and Dimensions x8 (mass and g_c; length, volume, mass, flow; pressure and head; energy, power, heat; temperature; gas constants and thermal properties; machine design in English units; dimensions), 116 new problems; Machine Design 1 x7 (the 41 fresh-number problems from the lesson drills as Average/Exam plus 62 new Easy, Difficult and Exam problems; formula lists taken from the lesson drills); Power Plant x3 (steam tables and power chain, geothermal, combined cycle: the numeric items of the three lesson drills, levelled by section).
+Files: web/js/drill.js 438fe40a5ce981cd68db87122326ea09, js/ui.js 9a47d5d48b8499bb6936b1a99e7c736f, js/app.js 30fd821f07000a8122e5dda6a2e63b6a, js/db.js 2fbd38a271374857b89ee754768c7dac, index.html dcf5c9c6bdb631aaeecbb2514289acc3, css/app.css 37687b62ed50fe0c64a057c7a5d633f9, data/drillbank.json e1796a16f7c3d50e9462bc84d9103983, tools/build-data.js 91e990a24213e3450cb6b08b34c529e6 (PC copies checked by md5).
+Published: 20261113-195632 (commit c3f417c).
+Checks: every problem drawn 300 times in Node (no failed formula, no unfilled name; `sweep.js`); every formula and problem text rendered with KaTeX, 0 errors; a jsdom walk through the new screens on a 5-area copy of the bank (tabs, search button, new set, a full Average round with repeats, score, Difficult round with clock, old lesson drill) all passed (`smoke.js`). Not run: test-ui.js and test-logic.js on the full bank; not seen on the phone.
+Not checked by a second person or program: the arithmetic of the 178 new problems (answers are formulas worked out by the app; the formulas were reviewed once while writing).
+Scripts: `Set aside (not for extraction)\Old work files\scripts-20261113-driller` (the .py files generated the topic files once; the JSON files in `drillbank` are now the master copies and are edited directly).
+
+## 2026-11-14 - Edit list batch A: bottom bar and what lives on each screen
+Why: batch A of John's edit list of 2026-11-14 (`EDITS-2026-11-14.md`).
+What:
+- Bottom bar is now Today, Library, Review, Drill, Cards (`index.html`). Library and Browse swapped places and Browse became Cards.
+- Cards tab (`#/cards`, title "Cards"): section "Review sets" (the old Review screen, unchanged) and section "Card browser" with rows All cards (`#/cardbrowser?filter=all`), By subject and topic (`#/browse?mode=outline`), By source (`#/browse?mode=source`) and, when there are any, Edited cards. The old Browse outline is no longer a tab: it opens from the Cards tab with a Back button. The stack icon in the title bar is gone (the card browser has its own row now).
+- Review tab (new route `#/review`): only two sections, Reviewers and Lesson drills. Both are grouped by subject in blocks that fold (`foldGroup`, classes `pick-subject fold-subject`); the subject with the newest file starts open, the rest closed; each section has a Sort control (keys `reviewers`, `lessonDrills`). Lesson drills were removed from the Drill tab (`drill.js` renderTab); the drill screens themselves (`#/drill?id=`) are unchanged.
+- Reviewers from PIPE TUTOR: `tools/build-data.js` now also reads every note in `Desktop\Claude\PROJECT\PIPE TUTOR` (constant `TUTOR_ROOT`, env `QB_TUTOR`; folders starting with `_` are skipped) and lists it as a reviewer under the subject in its `subject:` or `area:` line. Notes named "Tutor Context..." or typed `index` are left out. A note with the same file name as a reviewer already in the vault is listed once (the vault copy). Figures are found by file name in the vault or in the tutor folder. The vault reviewers (Machine Design 1 and the others) stay listed.
+- Today: the short reviewer list was replaced by Recents, the last five things opened anywhere: reading packs and reviewers (article screen), review sets (`openSet`), drill sets (`startSet`), lesson drills. Kept in kv `recents` (12 entries, newest first, one per screen; `QBUI.recent`, `QBUI.loadRecents`, `QBUI.forgetRecent`; added to the fallback list in `db.js`). A review set tapped in Recents starts from Today, so Back from the session returns to Today. Progress rows on Today open with Back instead of switching tab.
+- Settings: four sections. "Updates and uploads" holds the update block and the upload block under one heading with one footnote (`QBSync.settingsSection(true)` drops its own heading and footnote). Appearance and Cards unchanged. "Files and backups" is one folded row ("Import, export and reset") holding Import, Export card edits, Export progress, Export my notes, Reset. The "Manage cards" section is gone (card browser and edited cards are on the Cards tab).
+- `ui.js`: top-level screens are home, primers, review, driller, cards; `TAB_OF` lights the Cards tab on `browse` and `cardbrowser` and the Review tab on `drill`; new icon `review`.
+Files (PC, `QBank App`):
+- web/index.html c43a614014e3680a423a2cb8bbb67805
+- web/css/app.css bf1ccee7eb05b7ceba428e35338075a2
+- web/js/ui.js f543ba0ea74ad3482f5fa70676910cc9
+- web/js/db.js a3f147494777b78d2bfd13b543a317bc
+- web/js/sync.js 21d3d8ddf02dfd7abfaab2748529e144
+- web/js/drill.js a8faf71a094d72201b3ae20d69bd94ab
+- web/js/views.js d42db73329009d6316b1c537882da250
+- tools/build-data.js cd3691c9b0f88386e301e8cc1183cee4
+- tools/test-ui.js 5dac888e5c2ffbd4e73381e63e17b5af
+Published: NOT pushed to GitHub from the chat (attaching the repo was refused in this chat). The files are on the PC, so the background sync publishes them; the PIPE TUTOR reviewers appear after that sync rebuilds the data.
+Checks: test-ui.js on the full bank (20,796 cards), before: 292 passes and the 3 old failures; after: 320 passes and the same 3 old failures (28 new checks for the bottom bar, Cards tab, Review tab, Recents, Settings). build-data.js run on a small test bank with the real PIPE TUTOR notes: 10 tutor notes listed, the duplicate listed once, "Tutor Context" left out. Not run: the full build on the PC, test-logic.js. Not seen on the phone.
+Left open: Pin (batch B) will add pinned reading packs to Recents. Scripts: `Set aside (not for extraction)\Old work files\scripts-20261114-batchA`.

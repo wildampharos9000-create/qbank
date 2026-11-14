@@ -1,0 +1,1086 @@
+{
+ "id": "md1-power-screws",
+ "subject": "Machine Design 1",
+ "title": "Power Screws",
+ "order": 6,
+ "formulas": [
+  {
+   "id": "f01",
+   "name": "Mean diameter, square thread",
+   "md": "$d_m = d - p/2$"
+  },
+  {
+   "id": "f02",
+   "name": "Lead",
+   "md": "$L = n\\,p$"
+  },
+  {
+   "id": "f03",
+   "name": "Lead angle",
+   "md": "$\\tan\\alpha = L/(\\pi d_m)$"
+  },
+  {
+   "id": "f04",
+   "name": "Friction angle",
+   "md": "$\\tan\\phi = \\mu$"
+  },
+  {
+   "id": "f05",
+   "name": "Effective friction",
+   "md": "$\\mu' = \\mu\\sec\\beta$"
+  },
+  {
+   "id": "f06",
+   "name": "Effort to raise",
+   "md": "$P = W\\,\\dfrac{\\tan\\alpha + \\mu'}{1 - \\mu'\\tan\\alpha} = W\\tan(\\alpha + \\phi')$"
+  },
+  {
+   "id": "f07",
+   "name": "Effort to lower",
+   "md": "$P = W\\,\\dfrac{\\mu' - \\tan\\alpha}{1 + \\mu'\\tan\\alpha} = W\\tan(\\phi' - \\alpha)$"
+  },
+  {
+   "id": "f08",
+   "name": "Thread torque",
+   "md": "$T = P\\,d_m/2$"
+  },
+  {
+   "id": "f09",
+   "name": "Collar torque",
+   "md": "$T_c = \\mu_c W R_c$, $R_c = (D_o + D_i)/4$"
+  },
+  {
+   "id": "f10",
+   "name": "Total torque",
+   "md": "$T_{total} = T_{thread} + T_{collar}$"
+  },
+  {
+   "id": "f11",
+   "name": "Self-locking",
+   "md": "$\\mu' \\ge \\tan\\alpha$"
+  },
+  {
+   "id": "f12",
+   "name": "Nut speed",
+   "md": "$V_L = L\\,N/60$"
+  },
+  {
+   "id": "f13",
+   "name": "Screw speed",
+   "md": "$N = V_L/L$"
+  },
+  {
+   "id": "f14",
+   "name": "Power",
+   "md": "$P_{in} = T_{total}\\,(2\\pi N/60)$; $P_{out} = W V_L$"
+  },
+  {
+   "id": "f15",
+   "name": "Efficiency",
+   "md": "$\\eta = \\dfrac{WL}{2\\pi T_{total}} = \\dfrac{T_0}{T_{total}}$, $T_0 = \\dfrac{W d_m}{2}\\tan\\alpha$"
+  },
+  {
+   "id": "f16",
+   "name": "Efficiency, square thread, no collar",
+   "md": "$\\eta = \\tan\\alpha/\\tan(\\alpha + \\phi)$"
+  },
+  {
+   "id": "f17",
+   "name": "Square",
+   "md": "0° ; 1.000"
+  },
+  {
+   "id": "f18",
+   "name": "Acme",
+   "md": "14.5° ; 1.033"
+  },
+  {
+   "id": "f19",
+   "name": "Metric trapezoidal",
+   "md": "15° ; 1.035"
+  },
+  {
+   "id": "f20",
+   "name": "V",
+   "md": "30° ; 1.155"
+  }
+ ],
+ "items": [
+  {
+   "id": "e1",
+   "tier": "easy",
+   "f": [
+    "f01",
+    "f02",
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "A {{n}}-start square thread has a major diameter of {{d}} mm and a pitch of {{p}} mm.",
+   "vars": {
+    "n": {
+     "pick": [
+      1,
+      2,
+      3
+     ]
+    },
+    "d": {
+     "min": 24,
+     "max": 80,
+     "step": 4
+    },
+    "p": {
+     "pick": [
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   },
+   "calc": {
+    "a": "atan(n*p/(pi*(d-p/2)))*180/pi"
+   },
+   "ask": "Find the lead angle.",
+   "ans": {
+    "label": "\\alpha",
+    "value": "a",
+    "unit": "°",
+    "dp": 2
+   },
+   "work": "$d_m = {{d}} - {{p}}/2$; $L = {{n}}({{p}})$; $\\alpha = \\tan^{-1}[L/(\\pi d_m)] = {{a:2}}$°"
+  },
+  {
+   "id": "e2",
+   "tier": "easy",
+   "f": [
+    "f16",
+    "f04"
+   ],
+   "type": "numeric",
+   "stem": "A square-threaded screw has a lead angle of {{a}}° and a coefficient of friction of {{mu}}. There is no collar friction.",
+   "vars": {
+    "a": {
+     "min": 3,
+     "max": 9,
+     "step": 0.5
+    },
+    "mu": {
+     "pick": [
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.18
+     ]
+    }
+   },
+   "calc": {
+    "e": "tand(a)/tan(a*pi/180+atan(mu))*100"
+   },
+   "ask": "Find the efficiency when raising the load.",
+   "ans": {
+    "label": "\\eta",
+    "value": "e",
+    "unit": "%",
+    "dp": 1
+   },
+   "work": "$\\phi = \\tan^{-1}{{mu}}$; $\\eta = \\tan\\alpha/\\tan(\\alpha + \\phi) = {{e:1}}$ %"
+  },
+  {
+   "id": "e3",
+   "tier": "easy",
+   "f": [
+    "f06",
+    "f08"
+   ],
+   "type": "numeric",
+   "stem": "A square-threaded jack of {{dm}} mm mean diameter raises {{W}} kN. For its thread $\\tan\\alpha = {{ta}}$ and $\\mu = {{mu}}$.",
+   "vars": {
+    "dm": {
+     "min": 30,
+     "max": 70,
+     "step": 5
+    },
+    "W": {
+     "min": 10,
+     "max": 80,
+     "step": 5
+    },
+    "ta": {
+     "pick": [
+      0.05,
+      0.06,
+      0.07,
+      0.08
+     ]
+    },
+    "mu": {
+     "pick": [
+      0.1,
+      0.12,
+      0.15
+     ]
+    }
+   },
+   "calc": {
+    "T": "W*(ta+mu)/(1-mu*ta)*dm/2"
+   },
+   "ask": "Find the torque at the threads.",
+   "ans": {
+    "label": "T",
+    "value": "T",
+    "unit": "N·m",
+    "dp": 1
+   },
+   "work": "$P = W(\\tan\\alpha + \\mu)/(1 - \\mu\\tan\\alpha)$; $T = Pd_m/2 = {{T:1}}$ N·m"
+  },
+  {
+   "id": "e4",
+   "tier": "easy",
+   "f": [
+    "f09"
+   ],
+   "type": "numeric",
+   "stem": "A thrust collar of {{Do}} mm outside and {{Di}} mm inside diameter carries {{W}} kN. $\\mu_c = {{mc}}$.",
+   "vars": {
+    "Do": {
+     "min": 60,
+     "max": 120,
+     "step": 10
+    },
+    "Di": {
+     "min": 20,
+     "max": 50,
+     "step": 5
+    },
+    "W": {
+     "min": 10,
+     "max": 80,
+     "step": 5
+    },
+    "mc": {
+     "pick": [
+      0.1,
+      0.12,
+      0.15,
+      0.2
+     ]
+    }
+   },
+   "calc": {
+    "T": "mc*W*(Do+Di)/4"
+   },
+   "ask": "Find the collar friction torque.",
+   "ans": {
+    "label": "T_c",
+    "value": "T",
+    "unit": "N·m",
+    "dp": 1
+   },
+   "work": "$R_c = ({{Do}} + {{Di}})/4$ mm; $T_c = \\mu_cWR_c = {{T:1}}$ N·m"
+  },
+  {
+   "id": "e5",
+   "tier": "easy",
+   "f": [
+    "f11",
+    "f03"
+   ],
+   "type": "numeric",
+   "stem": "A single-start screw has a mean diameter of {{dm}} mm and a lead of {{L}} mm.",
+   "vars": {
+    "dm": {
+     "min": 20,
+     "max": 60,
+     "step": 2
+    },
+    "L": {
+     "pick": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   },
+   "calc": {
+    "m": "L/(pi*dm)"
+   },
+   "ask": "Find the smallest coefficient of friction for which the screw is self-locking.",
+   "ans": {
+    "label": "\\mu",
+    "value": "m",
+    "unit": "",
+    "dp": 4
+   },
+   "work": "Self-locking needs $\\mu \\ge \\tan\\alpha = L/(\\pi d_m) = {{m:4}}$"
+  },
+  {
+   "id": "e6",
+   "tier": "easy",
+   "f": [
+    "f12",
+    "f02"
+   ],
+   "type": "numeric",
+   "stem": "A {{n}}-start screw of {{p}} mm pitch turns at {{N}} rpm.",
+   "vars": {
+    "n": {
+     "pick": [
+      1,
+      2,
+      3
+     ]
+    },
+    "p": {
+     "pick": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    "N": {
+     "min": 30,
+     "max": 300,
+     "step": 10
+    }
+   },
+   "calc": {
+    "v": "n*p*N/60"
+   },
+   "ask": "Find the speed of the nut.",
+   "ans": {
+    "label": "V",
+    "value": "v",
+    "unit": "mm/s",
+    "dp": 1
+   },
+   "work": "$V = LN/60 = ({{n}} \\times {{p}})({{N}})/60 = {{v:1}}$ mm/s"
+  },
+  {
+   "id": "d1",
+   "tier": "difficult",
+   "f": [
+    "f01",
+    "f03",
+    "f06",
+    "f08",
+    "f09"
+   ],
+   "type": "numeric",
+   "stem": "A screw jack with a single-start square thread of {{d}} mm major diameter and {{p}} mm pitch raises {{W}} kN. $\\mu = {{mu}}$ at the threads. The load rests on a collar of {{Dc}} mm mean diameter with $\\mu_c = {{mc}}$. The operator pulls at the end of a handle {{Lh}} mm long.",
+   "vars": {
+    "d": {
+     "min": 30,
+     "max": 60,
+     "step": 5
+    },
+    "p": {
+     "pick": [
+      6,
+      8,
+      10
+     ]
+    },
+    "W": {
+     "min": 10,
+     "max": 60,
+     "step": 5
+    },
+    "mu": {
+     "pick": [
+      0.1,
+      0.12,
+      0.15
+     ]
+    },
+    "Dc": {
+     "min": 40,
+     "max": 80,
+     "step": 10
+    },
+    "mc": {
+     "pick": [
+      0.1,
+      0.15,
+      0.2
+     ]
+    },
+    "Lh": {
+     "min": 400,
+     "max": 900,
+     "step": 100
+    }
+   },
+   "calc": {
+    "ta": "p/(pi*(d-p/2))",
+    "T1": "W*(d-p/2)/2*(p/(pi*(d-p/2))+mu)/(1-mu*p/(pi*(d-p/2)))",
+    "T2": "mc*W*Dc/2",
+    "F": "(W*(d-p/2)/2*(p/(pi*(d-p/2))+mu)/(1-mu*p/(pi*(d-p/2)))+mc*W*Dc/2)*1000/Lh"
+   },
+   "ask": "Find the force the operator must apply.",
+   "ans": {
+    "label": "F",
+    "value": "F",
+    "unit": "N",
+    "dp": 0
+   },
+   "work": "$d_m = {{d}} - {{p}}/2$; $\\tan\\alpha = {{ta:4}}$; thread torque ${{T1:1}}$ N·m; collar torque ${{T2:1}}$ N·m; $F = (T_1 + T_2)/L_h = {{F:0}}$ N"
+  },
+  {
+   "id": "d2",
+   "tier": "difficult",
+   "f": [
+    "f14",
+    "f16"
+   ],
+   "type": "numeric",
+   "stem": "A square-threaded screw with a lead angle of {{a}}° and $\\mu = {{mu}}$ drives a press ram against {{W}} kN at {{v}} m/min. Collar friction is negligible.",
+   "vars": {
+    "a": {
+     "min": 3,
+     "max": 8,
+     "step": 0.5
+    },
+    "mu": {
+     "pick": [
+      0.1,
+      0.12,
+      0.15
+     ]
+    },
+    "W": {
+     "min": 20,
+     "max": 150,
+     "step": 10
+    },
+    "v": {
+     "min": 0.3,
+     "max": 2,
+     "step": 0.1
+    }
+   },
+   "calc": {
+    "e": "tand(a)/tan(a*pi/180+atan(mu))",
+    "P": "W*v/60/(tand(a)/tan(a*pi/180+atan(mu)))"
+   },
+   "ask": "Find the power needed at the screw.",
+   "ans": {
+    "label": "P",
+    "value": "P",
+    "unit": "kW",
+    "dp": 2
+   },
+   "work": "$\\eta = \\tan\\alpha/\\tan(\\alpha + \\phi) = {{e:3}}$; $P = WV/\\eta = ({{W}})({{v}}/60)/{{e:3}} = {{P:2}}$ kW"
+  },
+  {
+   "id": "x1",
+   "tier": "exam",
+   "f": [
+    "f01",
+    "f03",
+    "f06",
+    "f07",
+    "f08",
+    "f11",
+    "f16"
+   ],
+   "type": "numeric",
+   "stem": "A single-start square-threaded screw of {{d}} mm major diameter and {{p}} mm pitch carries an axial load of {{W}} kN. $\\mu = {{mu}}$. Collar friction is negligible.",
+   "vars": {
+    "d": {
+     "min": 30,
+     "max": 70,
+     "step": 5
+    },
+    "p": {
+     "pick": [
+      6,
+      8,
+      10
+     ]
+    },
+    "W": {
+     "min": 15,
+     "max": 80,
+     "step": 5
+    },
+    "mu": {
+     "pick": [
+      0.12,
+      0.15,
+      0.18
+     ]
+    }
+   },
+   "calc": {
+    "dm": "d-p/2",
+    "dc": "d-p",
+    "ta": "p/(pi*(d-p/2))",
+    "al": "atan(p/(pi*(d-p/2)))*180/pi",
+    "Tr": "W*(d-p/2)/2*(p/(pi*(d-p/2))+mu)/(1-mu*p/(pi*(d-p/2)))",
+    "Tl": "W*(d-p/2)/2*(mu-p/(pi*(d-p/2)))/(1+mu*p/(pi*(d-p/2)))",
+    "e": "p/(pi*(d-p/2))*(1-mu*p/(pi*(d-p/2)))/(p/(pi*(d-p/2))+mu)*100",
+    "sc": "W*1000/(pi/4*(d-p)^2)",
+    "ts": "16*W*(d-p/2)/2*(p/(pi*(d-p/2))+mu)/(1-mu*p/(pi*(d-p/2)))*1000/(pi*(d-p)^3)",
+    "tm": "sqrt((W*1000/(pi/4*(d-p)^2)/2)^2+(16*W*(d-p/2)/2*(p/(pi*(d-p/2))+mu)/(1-mu*p/(pi*(d-p/2)))*1000/(pi*(d-p)^3))^2)"
+   },
+   "ensure": [
+    "mu > p/(pi*(d-p/2)) + 0.02"
+   ],
+   "parts": [
+    {
+     "ask": "Find the mean diameter and the lead angle.",
+     "answers": [
+      {
+       "label": "d_m",
+       "value": "dm",
+       "unit": "mm",
+       "dp": 1
+      },
+      {
+       "label": "\\alpha",
+       "value": "al",
+       "unit": "°",
+       "dp": 2
+      }
+     ],
+     "work": "$d_m = {{d}} - {{p}}/2 = {{dm:1}}$ mm; $\\tan\\alpha = {{p}}/(\\pi d_m) = {{ta:4}}$, $\\alpha = {{al:2}}$°"
+    },
+    {
+     "ask": "Find the torque to raise the load.",
+     "answers": [
+      {
+       "label": "T_R",
+       "value": "Tr",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ],
+     "work": "$T_R = \\dfrac{Wd_m}{2}\\cdot\\dfrac{\\tan\\alpha + \\mu}{1 - \\mu\\tan\\alpha} = {{Tr:1}}$ N·m"
+    },
+    {
+     "ask": "Find the torque to lower the load.",
+     "answers": [
+      {
+       "label": "T_L",
+       "value": "Tl",
+       "unit": "N·m",
+       "dp": 1
+      }
+     ],
+     "work": "$T_L = \\dfrac{Wd_m}{2}\\cdot\\dfrac{\\mu - \\tan\\alpha}{1 + \\mu\\tan\\alpha} = {{Tl:1}}$ N·m. It is positive, so the screw is self-locking."
+    },
+    {
+     "ask": "Find the efficiency when raising.",
+     "answers": [
+      {
+       "label": "\\eta",
+       "value": "e",
+       "unit": "%",
+       "dp": 1
+      }
+     ],
+     "work": "$\\eta = T_0/T_R$ with $T_0 = (Wd_m/2)\\tan\\alpha$: ${{e:1}}$ %"
+    },
+    {
+     "ask": "Find the direct compressive stress and the torsional shear stress at the core.",
+     "answers": [
+      {
+       "label": "\\sigma_c",
+       "value": "sc",
+       "unit": "MPa",
+       "dp": 1
+      },
+      {
+       "label": "\\tau",
+       "value": "ts",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ],
+     "work": "$d_c = {{d}} - {{p}} = {{dc}}$ mm; $\\sigma_c = W/(\\pi d_c^2/4) = {{sc:1}}$ MPa; $\\tau = 16T_R/(\\pi d_c^3) = {{ts:1}}$ MPa"
+    },
+    {
+     "ask": "Find the maximum shear stress in the screw.",
+     "answers": [
+      {
+       "label": "\\tau_{max}",
+       "value": "tm",
+       "unit": "MPa",
+       "dp": 1
+      }
+     ],
+     "work": "$\\tau_{max} = \\sqrt{(\\sigma_c/2)^2 + \\tau^2} = {{tm:1}}$ MPa"
+    }
+   ]
+  },
+  {
+   "id": "PS1",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    "dm": {
+     "pick": [
+      40,
+      50,
+      60
+     ]
+    },
+    "p": {
+     "pick": [
+      8,
+      10,
+      12.5
+     ]
+    },
+    "mu": {
+     "pick": [
+      0.12,
+      0.15,
+      0.18
+     ]
+    },
+    "muc": {
+     "pick": [
+      0.15,
+      0.18
+     ]
+    },
+    "Rc": {
+     "pick": [
+      25,
+      30,
+      35
+     ]
+    }
+   },
+   "calc": {
+    "ta": "p/(pi*dm)",
+    "Pe": "W*1000*(ta+mu)/(1-mu*ta)",
+    "Tt": "Pe*dm/2000",
+    "Tc": "muc*W*Rc",
+    "Tot": "Tt+Tc",
+    "eta": "W*p/(2*pi*Tot)*100"
+   },
+   "stem": "A screw jack has single-start square threads of {{dm}} mm mean diameter and {{p}} mm pitch and raises {{W}} kN. The thrust collar has a mean radius of {{Rc}} mm. $\\mu = {{mu}}$ for the threads and {{muc}} for the collar.",
+   "parts": [
+    {
+     "ask": "Find $\\tan\\alpha$ and the tangential effort at the threads.",
+     "hint": "$\\tan\\alpha = p/(\\pi d_m)$; $P = W(\\tan\\alpha + \\mu)/(1 - \\mu\\tan\\alpha)$",
+     "work": "$\\tan\\alpha = {{ta:4}}$\n\n$P = {{Pe:1}}$ N",
+     "answers": [
+      {
+       "label": "\\tan\\alpha",
+       "value": "ta",
+       "unit": "",
+       "dp": 4
+      },
+      {
+       "label": "P",
+       "value": "Pe",
+       "unit": "N",
+       "dp": 1
+      }
+     ]
+    },
+    {
+     "ask": "Find the thread torque, the collar torque and the total.",
+     "hint": "$T = P d_m/2$; $T_c = \\mu_c W R_c$",
+     "work": "$T_{thread} = {{Tt:2}}$ N·m; $T_{collar} = {{Tc:2}}$ N·m; total ${{Tot:2}}$ N·m",
+     "answers": [
+      {
+       "label": "T_{thread}",
+       "value": "Tt",
+       "unit": "N·m",
+       "dp": 2
+      },
+      {
+       "label": "T_{collar}",
+       "value": "Tc",
+       "unit": "N·m",
+       "dp": 2
+      },
+      {
+       "label": "T_{total}",
+       "value": "Tot",
+       "unit": "N·m",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the overall efficiency.",
+     "hint": "$\\eta = WL/(2\\pi T_{total})$",
+     "work": "$\\eta = {{eta:2}}$ %",
+     "answers": [
+      {
+       "label": "\\eta",
+       "value": "eta",
+       "unit": "%",
+       "dp": 2
+      }
+     ]
+    }
+   ],
+   "tier": "exam",
+   "f": []
+  },
+  {
+   "id": "PS2",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      50,
+      75,
+      100
+     ]
+    },
+    "dout": {
+     "pick": [
+      36,
+      40,
+      50
+     ]
+    },
+    "p": {
+     "pick": [
+      6,
+      8
+     ]
+    },
+    "mu": {
+     "pick": [
+      0.1,
+      0.12
+     ]
+    },
+    "v": {
+     "pick": [
+      240,
+      300,
+      480
+     ]
+    }
+   },
+   "calc": {
+    "dm": "dout-p/2",
+    "ta": "p/(pi*dm)",
+    "Pe": "W*1000*(ta+mu)/(1-mu*ta)",
+    "T": "Pe*dm/2000",
+    "N": "v/p",
+    "Pw": "T*2*pi*N/60"
+   },
+   "stem": "A motor-driven screw moves a nut against {{W}} kN at {{v}} mm/min. Single square thread, {{p}} mm pitch, {{dout}} mm major diameter, $\\mu = {{mu}}$.",
+   "parts": [
+    {
+     "ask": "Find the mean diameter and the torque.",
+     "hint": "$d_m = d_o - p/2$; $T = P d_m/2$",
+     "work": "$d_m = {{dm}}$ mm; $\\tan\\alpha = {{ta:4}}$; $P = {{Pe:0}}$ N\n\n$T = {{T:2}}$ N·m",
+     "answers": [
+      {
+       "label": "d_m",
+       "value": "dm",
+       "unit": "mm",
+       "dp": 1
+      },
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the screw speed and the motor power.",
+     "hint": "$N = v/\\text{lead}$; power $= T\\omega$",
+     "work": "$N = {{v}}/{{p}} = {{N:1}}$ rpm\n\nPower $= {{T:2}} \\times 2\\pi({{N:1}})/60 = {{Pw:0}}$ W",
+     "answers": [
+      {
+       "label": "N",
+       "value": "N",
+       "unit": "rpm",
+       "dp": 1
+      },
+      {
+       "label": "P",
+       "value": "Pw",
+       "unit": "W",
+       "dp": 0
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "PS3",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      8,
+      10,
+      15,
+      20
+     ]
+    },
+    "dm": {
+     "pick": [
+      40,
+      50,
+      60
+     ]
+    },
+    "L": {
+     "pick": [
+      6,
+      8,
+      10,
+      12.5
+     ]
+    },
+    "mu": {
+     "pick": [
+      0.12,
+      0.15,
+      0.18
+     ]
+    }
+   },
+   "calc": {
+    "ta": "L/(pi*dm)",
+    "Tl": "W*dm/2*(mu-ta)/(1+mu*ta)",
+    "Tr": "W*dm/2*(ta+mu)/(1-mu*ta)",
+    "eta": "ta/((ta+mu)/(1-mu*ta))*100"
+   },
+   "stem": "A square-threaded screw of {{dm}} mm mean diameter and {{L}} mm lead holds a load of {{W}} kN. $\\mu = {{mu}}$.",
+   "parts": [
+    {
+     "ask": "Find the torque to lower the load (threads only).",
+     "hint": "$T = (Wd_m/2)(\\mu - \\tan\\alpha)/(1 + \\mu\\tan\\alpha)$",
+     "work": "$\\tan\\alpha = {{ta:4}}$, less than $\\mu$, so the screw is self-locking\n\n$T_{lower} = {{Tl:2}}$ N·m",
+     "answers": [
+      {
+       "label": "T_{lower}",
+       "value": "Tl",
+       "unit": "N·m",
+       "dp": 2
+      }
+     ]
+    },
+    {
+     "ask": "Find the torque to raise it and the thread efficiency.",
+     "hint": "$\\eta = \\tan\\alpha/\\tan(\\alpha + \\phi)$",
+     "work": "$T_{raise} = {{Tr:2}}$ N·m; $\\eta = {{eta:1}}$ %",
+     "answers": [
+      {
+       "label": "T_{raise}",
+       "value": "Tr",
+       "unit": "N·m",
+       "dp": 2
+      },
+      {
+       "label": "\\eta",
+       "value": "eta",
+       "unit": "%",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "ensure": [
+    "mu > ta + 0.01"
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "PS4",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      15,
+      20,
+      25
+     ]
+    },
+    "dm": {
+     "pick": [
+      30,
+      36,
+      40
+     ]
+    },
+    "L": {
+     "pick": [
+      5,
+      6,
+      8
+     ]
+    },
+    "mu": {
+     "pick": [
+      0.1,
+      0.12,
+      0.15
+     ]
+    }
+   },
+   "calc": {
+    "ta": "L/(pi*dm)",
+    "me": "mu/cosd(14.5)",
+    "T": "W*dm/2*(ta+me)/(1-me*ta)",
+    "eta": "ta/((ta+me)/(1-me*ta))*100"
+   },
+   "stem": "An Acme screw (29° thread) has a mean diameter of {{dm}} mm and a lead of {{L}} mm, with $\\mu = {{mu}}$. It raises {{W}} kN; there is no collar.",
+   "parts": [
+    {
+     "ask": "Find the effective coefficient of friction.",
+     "hint": "$\\mu' = \\mu\\sec\\beta$, $\\beta = 14.5°$",
+     "work": "$\\mu' = {{mu}}/\\cos 14.5° = {{me:4}}$",
+     "answers": [
+      {
+       "label": "\\mu'",
+       "value": "me",
+       "unit": "",
+       "dp": 4
+      }
+     ]
+    },
+    {
+     "ask": "Find the torque to raise the load and the efficiency.",
+     "hint": "Square-thread formula with $\\mu'$",
+     "work": "$\\tan\\alpha = {{ta:4}}$\n\n$T = {{T:1}}$ N·m; $\\eta = {{eta:1}}$ %",
+     "answers": [
+      {
+       "label": "T",
+       "value": "T",
+       "unit": "N·m",
+       "dp": 1
+      },
+      {
+       "label": "\\eta",
+       "value": "eta",
+       "unit": "%",
+       "dp": 1
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  },
+  {
+   "id": "PS5",
+   "type": "numeric",
+   "vars": {
+    "W": {
+     "pick": [
+      400,
+      600,
+      1000
+     ]
+    },
+    "Di": {
+     "pick": [
+      50,
+      60
+     ]
+    },
+    "Do": {
+     "pick": [
+      80,
+      90,
+      100
+     ]
+    },
+    "muc": {
+     "pick": [
+      0.12,
+      0.15
+     ]
+    },
+    "p": {
+     "pick": [
+      8,
+      10
+     ]
+    },
+    "v": {
+     "pick": [
+      3,
+      6
+     ]
+    }
+   },
+   "calc": {
+    "Rc": "(Di+Do)/4",
+    "Tc": "muc*W*Rc/1000",
+    "N": "v*1000/p"
+   },
+   "stem": "A nut carries {{W}} N on a flat face of {{Di}} mm inside and {{Do}} mm outside diameter, $\\mu_c = {{muc}}$. The screw has {{p}} mm pitch and turns so that the nut advances at {{v}} m/min.",
+   "parts": [
+    {
+     "ask": "Find the mean collar radius and the collar torque.",
+     "hint": "$R_c = (D_i + D_o)/4$; $T_c = \\mu_c W R_c$",
+     "work": "$R_c = {{Rc}}$ mm; $T_c = {{Tc:3}}$ N·m",
+     "answers": [
+      {
+       "label": "R_c",
+       "value": "Rc",
+       "unit": "mm",
+       "dp": 1
+      },
+      {
+       "label": "T_c",
+       "value": "Tc",
+       "unit": "N·m",
+       "dp": 3
+      }
+     ]
+    },
+    {
+     "ask": "Find the speed of rotation.",
+     "hint": "$N = V_L/p$",
+     "work": "$N = {{v}} \\times 1000/{{p}} = {{N:0}}$ rpm",
+     "answers": [
+      {
+       "label": "N",
+       "value": "N",
+       "unit": "rpm",
+       "dp": 0
+      }
+     ]
+    }
+   ],
+   "tier": "average",
+   "f": []
+  }
+ ],
+ "bank": [
+  {
+   "area": "Machine Design 1",
+   "topic": "Bolts, screws & power screws",
+   "match": "power screw|jack|square.thread|acme|lead screw"
+  }
+ ],
+ "lesson": "Lesson 06 Power Screws",
+ "reviewer": "Power Screws - Reviewer"
+}

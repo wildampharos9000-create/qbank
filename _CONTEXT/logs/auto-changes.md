@@ -1,0 +1,189 @@
+# Changes noticed by tools\context.py
+
+One entry per sync in which an app or tool file, the bank count, the app version or the vault changed. Written by the script; newest at the bottom. The *why* of each change is in the hand-written logs next to this file.
+
+## 2026-11-12 19:55
+- first run: fingerprints recorded as the starting point
+
+## 2026-11-12 20:02
+- app published as version 20261112-195721 (was 20261112-195538); note: Synced from the PC
+
+## 2026-11-12 21:05
+- bank: 19611 cards (+757)
+  - MD: 3857 -> 4614
+- app published as version 20261112-202725 (was 20261112-195721); note: Synced from the PC
+
+## 2026-11-12 21:23
+- app published as version 20261112-212227 (was 20261112-202725); note: 
+
+## 2026-11-12 22:05
+- app published as version 20261112-212709 (was 20261112-212227); note: Synced from the PC
+
+## 2026-11-12 22:33
+- app published as version 20261112-222709 (was 20261112-212709); note: Synced from the PC
+
+## 2026-11-12 22:57
+- app published as version 20261112-225709 (was 20261112-222709); note: Synced from the PC
+
+## 2026-11-12 23:27
+- app published as version 20261112-232709 (was 20261112-225709); note: Synced from the PC
+
+## 2026-11-12 23:57
+- app published as version 20261112-235731 (was 20261112-232709); note: Synced from the PC
+
+## 2026-11-13 00:27
+- app published as version 20261113-002709 (was 20261112-235731); note: Synced from the PC
+
+## 2026-11-13 00:57
+- app published as version 20261113-005709 (was 20261113-002709); note: Synced from the PC
+
+## 2026-11-13 01:27
+- app published as version 20261113-012709 (was 20261113-005709); note: Synced from the PC
+
+## 2026-11-13 01:57
+- app published as version 20261113-015708 (was 20261113-012709); note: Synced from the PC
+
+## 2026-11-13 02:27
+- app published as version 20261113-022711 (was 20261113-015708); note: Synced from the PC
+
+## 2026-11-13 02:57
+- app published as version 20261113-025708 (was 20261113-022711); note: Synced from the PC
+
+## 2026-11-13 03:27
+- app published as version 20261113-032710 (was 20261113-025708); note: Synced from the PC
+
+## 2026-11-13 03:57
+- app published as version 20261113-035732 (was 20261113-032710); note: Synced from the PC
+
+## 2026-11-13 04:27
+- app published as version 20261113-042708 (was 20261113-035732); note: Synced from the PC
+
+## 2026-11-13 04:57
+- app published as version 20261113-045709 (was 20261113-042708); note: Synced from the PC
+
+## 2026-11-13 05:27
+- app published as version 20261113-052708 (was 20261113-045709); note: Synced from the PC
+
+## 2026-11-13 05:57
+- app published as version 20261113-055711 (was 20261113-052708); note: Synced from the PC
+
+## 2026-11-13 06:27
+- app published as version 20261113-062710 (was 20261113-055711); note: Synced from the PC
+
+## 2026-11-13 06:57
+- app published as version 20261113-065709 (was 20261113-062710); note: Synced from the PC
+
+## 2026-11-13 07:27
+- app published as version 20261113-072709 (was 20261113-065709); note: Synced from the PC
+
+## 2026-11-13 08:36
+- bank: 20224 cards (+613)
+  - MD: 4614 -> 5227
+- app published as version 20261113-075712 (was 20261113-072709); note: Synced from the PC
+
+## 2026-11-13 09:42
+- bank: 20283 cards (+59)
+  - MD: 5227 -> 5286
+- app published as version 20261113-085709 (was 20261113-075712); note: Synced from the PC
+
+## 2026-11-13 10:03
+- app published as version 20261113-095716 (was 20261113-085709); note: Synced from the PC
+
+## 2026-11-13 10:27
+- app published as version 20261113-102711 (was 20261113-095716); note: Synced from the PC
+
+## 2026-11-13 10:57
+- app published as version 20261113-105713 (was 20261113-102711); note: Synced from the PC
+
+## 2026-11-13 11:27
+- app published as version 20261113-112712 (was 20261113-105713); note: Synced from the PC
+
+## 2026-11-13 11:57
+- app published as version 20261113-115714 (was 20261113-112712); note: Synced from the PC
+
+## 2026-11-13 12:27
+- app published as version 20261113-122715 (was 20261113-115714); note: Synced from the PC
+
+## 2026-11-13 12:57
+- app published as version 20261113-125738 (was 20261113-122715); note: Synced from the PC
+
+## 2026-11-13 13:27
+- app published as version 20261113-132714 (was 20261113-125738); note: Synced from the PC
+
+## 2026-11-13 13:57
+- app published as version 20261113-135714 (was 20261113-132714); note: Synced from the PC
+
+## 2026-11-13 15:16
+- bank: 20411 cards (+128)
+  - MD: 5286 -> 5298
+  - MESL: 7072 -> 7078
+  - PIPE: 7925 -> 8035
+- app published as version 20261113-142713 (was 20261113-135714); note: Synced from the PC
+
+## 2026-11-13 16:02
+- bank: 20796 cards (+385)
+  - MD: 5298 -> 5495
+  - MESL: 7078 -> 7168
+  - PIPE: 8035 -> 8133
+- app published as version 20261113-152713 (was 20261113-142713); note: Synced from the PC
+
+## 2026-11-13 17:09
+- app published as version 20261113-162720 (was 20261113-152713); note: Synced from the PC
+
+## 2026-11-13 17:30
+- app published as version 20261113-172716 (was 20261113-162720); note: Synced from the PC
+
+## 2026-11-13 17:57
+- app published as version 20261113-175712 (was 20261113-172716); note: Synced from the PC
+
+## 2026-11-13 18:27
+- app published as version 20261113-182714 (was 20261113-175712); note: Synced from the PC
+
+## 2026-11-13 18:57
+- app published as version 20261113-185718 (was 20261113-182714); note: Synced from the PC
+
+## 2026-11-13 19:15
+- app published as version 20261113-191444 (was 20261113-185718); note: 
+
+## 2026-11-13 20:01
+- changed `tools/build-data.js` (md5 91e990a24213e3450cb6b08b34c529e6, was 47830b60; file time 2026-11-13 19:56)
+- changed `web/css/app.css` (md5 37687b62ed50fe0c64a057c7a5d633f9, was 5a73453c; file time 2026-11-13 19:56)
+- changed `web/index.html` (md5 dcf5c9c6bdb631aaeecbb2514289acc3, was ee47634d; file time 2026-11-13 19:56)
+- changed `web/js/app.js` (md5 30fd821f07000a8122e5dda6a2e63b6a, was 21427407; file time 2026-11-13 19:56)
+- changed `web/js/db.js` (md5 2fbd38a271374857b89ee754768c7dac, was e165b10e; file time 2026-11-13 19:56)
+- changed `web/js/drill.js` (md5 438fe40a5ce981cd68db87122326ea09, was e619cbe1; file time 2026-11-13 19:56)
+- changed `web/js/ui.js` (md5 9a47d5d48b8499bb6936b1a99e7c736f, was 27bc7769; file time 2026-11-13 19:56)
+- app published as version 20261113-192715 (was 20261113-191444); note: Synced from the PC
+
+## 2026-11-13 20:30
+- app published as version 20261113-202709 (was 20261113-192715); note: Synced from the PC
+
+## 2026-11-14 10:12
+- app published as version 20261114-101145 (was 20261113-202709); note: Synced from the PC
+
+## 2026-11-14 17:08
+- app published as version 20261114-170838 (was 20261114-101145); note: Synced from the PC
+
+## 2026-11-14 18:02
+- app published as version 20261114-172727 (was 20261114-170838); note: Synced from the PC
+
+## 2026-11-14 18:30
+- app published as version 20261114-182711 (was 20261114-172727); note: Synced from the PC
+
+## 2026-11-14 18:57
+- app published as version 20261114-185707 (was 20261114-182711); note: Synced from the PC
+
+## 2026-11-14 19:27
+- app published as version 20261114-192712 (was 20261114-185707); note: Synced from the PC
+
+## 2026-11-14 19:57
+- changed `tools/build-data.js` (md5 cd3691c9b0f88386e301e8cc1183cee4, was 91e990a2; file time 2026-11-14 19:41)
+- changed `tools/test-ui.js` (md5 5dac888e5c2ffbd4e73381e63e17b5af, was b662f8d5; file time 2026-11-14 19:41)
+- changed `web/css/app.css` (md5 bf1ccee7eb05b7ceba428e35338075a2, was 37687b62; file time 2026-11-14 19:41)
+- changed `web/index.html` (md5 c43a614014e3680a423a2cb8bbb67805, was dcf5c9c6; file time 2026-11-14 19:41)
+- changed `web/js/db.js` (md5 a3f147494777b78d2bfd13b543a317bc, was 2fbd38a2; file time 2026-11-14 19:41)
+- changed `web/js/drill.js` (md5 a8faf71a094d72201b3ae20d69bd94ab, was 438fe40a; file time 2026-11-14 19:41)
+- changed `web/js/sync.js` (md5 21d3d8ddf02dfd7abfaab2748529e144, was ef872cc4; file time 2026-11-14 19:41)
+- changed `web/js/ui.js` (md5 f543ba0ea74ad3482f5fa70676910cc9, was 9a47d5d4; file time 2026-11-14 19:41)
+- changed `web/js/views.js` (md5 d42db73329009d6316b1c537882da250, was d45b76d4; file time 2026-11-14 19:41)
+- app published as version 20261114-195716 (was 20261114-192712); note: Synced from the PC
