@@ -102,6 +102,22 @@ if ($pull -eq 0) {
   }
 }
 
+# Card types: the classifier's sure ones are written here without asking (tools\classify.py
+# --type-only --apply; a backup is made first when it changes anything). Topic and subtopic are
+# never changed here: those stay suggestions (CLASSIFY-CARDS.bat). Runs only when the workbook
+# changed since the classifier last looked, and can never fail the sync.
+$master = Join-Path $Bank 'MASTER Question Bank.xlsx'
+$clsStamp = Join-Path $Root 'classify\last-type-check.txt'
+if ($py -and (Test-Path $master) -and (Test-Path (Join-Path $Root 'tools\classify.py'))) {
+  if ((-not (Test-Path $clsStamp)) -or ((Get-Item $master).LastWriteTime -gt (Get-Item $clsStamp).LastWriteTime)) {
+    Write-Host ''
+    Write-Host 'Checking the card types of new and changed cards'
+    $c = Invoke-Tool $py @((Join-Path $Root 'tools\classify.py'), '--type-only', '--apply')
+    if ($c -eq 0) { Set-Content -Path $clsStamp -Value (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') -Encoding ASCII }
+    else { Write-Host 'Card types were not checked this time (see above); the next sync tries again.' -ForegroundColor Yellow }
+  }
+}
+
 Show-Step 3 'Building the app data (the slowest step, often 1 to 3 minutes)'
 $b = Invoke-Tool 'node' @((Join-Path $Root 'tools\build-data.js'))
 if ($b -ne 0) {

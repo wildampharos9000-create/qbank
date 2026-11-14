@@ -66,3 +66,11 @@ What:
 - Not moved: the loose outline and log files in `QBANK` and `QBank App` (`TAXONOMY*.md`, `TOPIC RULES.json`, `ANSWER CONFLICTS.md`, `UNEXTRACTABLE ITEMS.md`, `topic-check.json`, `articles-manifest.json`, `CURRICULUM CROSS-REFERENCE.md`): the skills in `QBank App\skills` read them by path, so they move when those skills are rewritten (edit list, skills batch). `Set aside` also stays where it is (`intake.py` and the scripts rule point at it).
 - John's updated edit list is kept as `_CONTEXT\EDITS-latest-from-John.txt`.
 Checks: test-logic.js: the same 2 old failures, everything else passes. test-ui.js does not start on this PC: the copy of Node in use (v22.11.0) cannot load a part of jsdom in `node_modules` (ERR_REQUIRE_ESM); no app code was changed in this work. git-save.ps1 run by hand once (result in the next lines of this log if it failed; otherwise it worked).
+
+## 2026-11-14 - Sure card types are applied by the sync
+Why: John asked why he has to confirm the classifier himself, and agreed to let the sync write the sure card types.
+What:
+- `tools\sync.ps1`: before the build step, runs `classify.py --type-only --apply` when `MASTER Question Bank.xlsx` is newer than `classify\last-type-check.txt` (written after each successful check). In both the background and the manual sync. A failure (for example Excel has the workbook open) is printed and never fails the sync.
+- `tools\classify.py`: with `--apply` and nothing to write, the workbook is left alone and no backup is made (before, it made a backup and re-saved the workbook even for zero changes).
+- Unchanged: topic and subtopic are never written by the program; they stay suggestions in `classify\SUGGESTIONS.xlsx`. The type-only run writes `SUGGESTIONS (card type only).xlsx` and rewrites `STATUS.md` without the topic counts; a full run (CLASSIFY-CARDS.bat) brings them back.
+Checks: on the real bank (20,796 cards): `--type-only` 13 s, 0 sure, 1,072 to decide; `--type-only --apply` 22 s, workbook time unchanged, no new backup. sync.ps1 parses with no errors. Not exercised: a run that really changes cards (none were due; the writing code is the same as the run of 2026-11-13), and the step inside a background sync.

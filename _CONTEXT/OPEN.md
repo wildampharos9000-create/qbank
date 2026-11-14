@@ -81,7 +81,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
 - The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.
 - GitHub connector in Claude Code cannot see `qbank` (404); Git with the token file works.
-- The classifier is not part of the background sync; new cards get a type only when CLASSIFY-CARDS.bat is run.
+- Classifier in the sync (2026-11-14): sure card types are now written by every sync. Not yet seen changing a card (none were due); check `sync\last-sync.log` for "Checking the card types" after new cards are added. Topic and subtopic suggestions still need a decision: John wants Claude to go through them (tagging skill as second filter), not to mark Y/K himself.
 - A topic that is wrong for a whole family of similar cards is not caught by the classifier.
 - The PowerShell changes of 2026-11-12 (batch files, progress bars, sync step for the work record) have not been seen running in a chat; check `sync\last-sync.log` after the next background sync.
 

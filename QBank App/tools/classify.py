@@ -637,7 +637,8 @@ def main():
             if p['tier'] == 'sure' or m == 'Y':
                 ch.append((p['cid'], p['to'], p['now']))
         try:
-            written = apply_changes(ch, a.bank)
+            # nothing to write: leave the workbook alone and make no backup (the sync runs this often)
+            written = apply_changes(ch, a.bank) if ch else None
         except PermissionError:
             log('The workbook is open in Excel. Close it and run this again. Nothing was changed.')
             return 1
