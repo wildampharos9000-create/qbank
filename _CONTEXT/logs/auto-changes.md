@@ -187,3 +187,12 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - changed `web/js/ui.js` (md5 f543ba0ea74ad3482f5fa70676910cc9, was 9a47d5d4; file time 2026-11-14 19:41)
 - changed `web/js/views.js` (md5 d42db73329009d6316b1c537882da250, was d45b76d4; file time 2026-11-14 19:41)
 - app published as version 20261114-195716 (was 20261114-192712); note: Synced from the PC
+
+## 2026-11-14 20:28
+- added `tools/git-save.ps1` (md5 4f9250e111febd9ac66c29dd292246f7)
+- changed `tools/classify.py` (md5 d6f5c49be561364b4a02a2adec42e238, was 038d120a; file time 2026-11-14 20:19)
+- changed `tools/sync.ps1` (md5 5ad8afddbc18e62d661de2f49e6dc7af, was 0887ae7d; file time 2026-11-14 20:19)
+- app published as version 20261114-202759 (was 20261114-195716); note: Synced from the PC
+
+## 2026-11-14 21:43
+- app published as version 20261114-205852 (was 20261114-202759); note: Synced from the PC
