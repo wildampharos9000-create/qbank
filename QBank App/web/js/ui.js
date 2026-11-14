@@ -401,6 +401,9 @@ var QBUI = (function () {
     toc: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="18" r=".9" fill="currentColor"/>',
     bookmark: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',
     bookmarkOn: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="currentColor"/>',
+    open: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    pin: '<path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5z"/><path d="M12 13v7.5"/>',
+    pinOn: '<path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5z" fill="currentColor"/><path d="M12 13v7.5"/>',
     textsize: '<path d="M3 18 7.5 6 12 18M4.6 14h5.8M14 18l3.25-8.5L20.5 18M15.1 15.3h4.3"/>'
   };
   function icon(name) {
@@ -434,6 +437,24 @@ var QBUI = (function () {
     if (!_recents) return;
     _recents = _recents.filter(function (x) { return x.hash !== hash; });
     QBDB.set('kv', 'recents', _recents);
+  }
+
+  // ---------- pins: reading packs and pages pinned in the Library (shown first in Recents on Today) ----------
+  var _pins = null;
+  function loadPins() {
+    if (_pins) return Promise.resolve(_pins);
+    return QBDB.get('kv', 'libPins').then(function (v) { _pins = Array.isArray(v) ? v : []; return _pins; },
+      function () { _pins = []; return _pins; });
+  }
+  function isPinned(hash) { return !!(_pins && _pins.some(function (x) { return x.hash === hash; })); }
+  /** e: { kind, title, hash, path?, key? }. Pins it, or unpins it when already pinned; returns true when now pinned. */
+  function togglePin(e) {
+    if (!_pins) _pins = [];
+    var was = isPinned(e.hash);
+    if (was) _pins = _pins.filter(function (x) { return x.hash !== e.hash; });
+    else _pins.unshift({ kind: e.kind || '', title: e.title, hash: e.hash, path: e.path || '', key: e.key || '', at: Date.now() });
+    QBDB.set('kv', 'libPins', _pins);
+    return !was;
   }
 
   function applyTheme(t) {
@@ -484,7 +505,7 @@ var QBUI = (function () {
   return {
     h: h, esc: esc, toast: toast, renderMarkdown: renderMarkdown,
     slugify: slugify, uniqueSlugs: uniqueSlugs, noteHref: noteHref,
-    route: route, navigate: navigate, recent: recent, loadRecents: loadRecents, forgetRecent: forgetRecent, go: go, swap: swap, sortControl: sortControl, loadSorts: loadSorts, sortValue: sortValue, cmpText: cmpText, up: up, leave: leave, tab: tab, startHistory: startHistory, depth: depth, setTitle: setTitle, parseHash: parseHash,
+    route: route, navigate: navigate, recent: recent, loadRecents: loadRecents, loadPins: loadPins, isPinned: isPinned, togglePin: togglePin, forgetRecent: forgetRecent, go: go, swap: swap, sortControl: sortControl, loadSorts: loadSorts, sortValue: sortValue, cmpText: cmpText, up: up, leave: leave, tab: tab, startHistory: startHistory, depth: depth, setTitle: setTitle, parseHash: parseHash,
     icon: icon, setAction: setAction, applyTheme: applyTheme,
     RT: RT, loadRuntime: loadRuntime,
     setSrs: setSrs, toggleBookmark: toggleBookmark, setUserNote: setUserNote, logAttempt: logAttempt

@@ -329,17 +329,42 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   if (St.primers.length > 2) {
     ok(screenText().includes('General Mathematics'), 'ladder lists General Mathematics');
     ok(screenText().includes('Numerical Methods') && screenText().includes('Mechatronics'), 'ladder lists supplementary areas');
-    const supRow = $$('#screen .acc-head').find(b => b.textContent.includes('Numerical Methods'));
-    ok(!!supRow && supRow.textContent.includes('supplementary'), 'supplementary rows are labeled');
+    // batch B: subjects grouped by year level, folded by default; reviewers folded too
+    const years = $$('#screen details.year-group');
+    ok(years.length >= 4 && years.every(d => !d.open) && years[0].textContent.includes('1st Year'), `subjects are grouped by year level, folded (${years.length})`);
+    const revFold = $('#screen details.lib-reviewers');
+    ok(!revFold || !revFold.open, 'the reviewer block starts folded');
+    const barTitle = b => (b.querySelector('.title') || {}).textContent;
+    const advHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Advanced Mathematics for ME');
+    ok(!!advHead && advHead.textContent.includes('Numerical Methods'), 'Numerical Methods sits under Advanced Mathematics');
+    ok(!$$('#screen details.year-group > .fold-body > .row-list > .acc > .acc-head').some(b => barTitle(b) === 'Numerical Methods'), 'Numerical Methods is no longer its own subject');
+    advHead.click(); await sleep(30);
+    const nmHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Numerical Methods');
+    ok(!!nmHead && nmHead.textContent.includes('supplementary'), 'supplementary rows are labeled');
+    const mechHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Mechatronics');
+    ok(!!mechHead && mechHead.closest('details.year-group').textContent.includes('Control Engineering'), 'Mechatronics is its own subject beside Control Engineering');
     ok(screenText().includes('Calculus 1'), 'ladder lists Calculus 1');
-    const calcHead = $$('#screen .acc-head').find(b => b.textContent.includes('Calculus 1'));
+    const calcHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Calculus 1');
     ok(!!calcHead && calcHead.textContent.includes('article'), 'Calculus 1 row is marked as an article');
+    ok(['Open', 'Pin', 'Edit'].every(l => calcHead.querySelector('.bar-ico[aria-label="' + l + '"]')), 'a subject bar carries Open, Pin and Edit icons');
+    ok(!$$('#screen .btn').some(b => b.textContent.includes('Open the full page')), 'the old blue Open button is gone');
     calcHead.click(); await sleep(30);
-    const openBtn = $$('#screen .btn').find(b => b.textContent.includes('Open the full page'));
-    ok(!!openBtn, 'expanded area offers the full page');
-    const secRow = $$('#screen .row-item.sec')[0];
+    ok(calcHead.classList.contains('open'), 'tapping a subject bar expands it');
+    const secBars = Array.from(calcHead.parentNode.children[1].querySelectorAll('.lib-bar'));
+    ok(secBars.length > 2, 'expanded area lists its topics as bars');
+    const withSubs = secBars.find(b => !b.classList.contains('leaf'));
+    if (withSubs) {
+      withSubs.click(); await sleep(20);
+      ok(withSubs.classList.contains('open') && withSubs.parentNode.children[1].querySelectorAll('.lib-bar').length > 0, 'a topic bar expands to its subtopics');
+      withSubs.click(); await sleep(20);
+      ok(!withSubs.classList.contains('open'), 'tapping it again folds it');
+    }
+    calcHead.click(); await sleep(20);
+    ok(!calcHead.classList.contains('open'), 'tapping the subject bar again folds it');
+    calcHead.click(); await sleep(20);
+    const secRow = secBars[0];
     ok(!!secRow, 'expanded area lists sections/subsections');
-    secRow.click(); await sleep(80);                        // deep-link into the article
+    secRow.querySelector('.ico-open').click(); await sleep(80);   // deep-link into the article
     ok(w.location.hash.startsWith('#/article'), 'section tap opens the article route');
     ok(!!$('#screen .md'), 'article page renders');
     ok(!$('#articleBar').hidden, 'article bar replaces the bottom nav');
@@ -395,10 +420,33 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
         titles.findIndex(t => t.startsWith('9.9 ')) < titles.findIndex(t => t.startsWith('9.10 ')), 'packs are listed in note-number order (9.9 before 9.10)');
       const pkHead = $$('#screen .acc-head').find(b => b.textContent.startsWith('9.8 Diesel'));
       pkHead.click(); await sleep(40);
-      const openPack = Array.from(pkHead.parentNode.children[1].querySelectorAll('.btn')).find(b => b.textContent.includes('Open the reading pack'));
-      ok(!!openPack, 'an expanded pack offers to open it');
+      ok(!!pkHead.querySelector('.ico-open'), 'a pack bar offers to open it');
       const pkBody = pkHead.parentNode.children[1];   // this pack's own rows (other areas may still be open)
-      const pkSecs = Array.from(pkBody.querySelectorAll('.row-item.sec'));
+      const pkSecs = Array.from(pkBody.querySelectorAll('.lib-bar'));
+      // Pin: the pack goes to the top of the subject section and into Recents on Today
+      pkHead.querySelector('.ico-pin').click(); await sleep(60);
+      const pins = await new Promise(r => w.QBDB.get('kv', 'libPins').then(r));
+      ok(Array.isArray(pins) && pins.length === 1 && pins[0].path.includes('_packs') && pins[0].title.startsWith('9.8 '), 'Pin stores the reading pack');
+      ok(!!$('#screen .lib-pins') && $('#screen .lib-pins').textContent.includes('9.8 Diesel'), 'a pinned pack shows at the top of the subject section');
+      // Edit: rename the sections under a pack (names only)
+      pkHead.querySelector('.ico-edit').click(); await sleep(30);
+      const inputs = $$('#screen .lib-edit input');
+      ok(inputs.length === pkSecs.length && inputs.length > 3, 'Edit lists the names under the bar');
+      inputs[0].value = 'My renamed section';
+      $$('#screen .lib-edit .btn').find(b => b.textContent === 'Save').click(); await sleep(150);
+      ok(screenText().includes('My renamed section'), 'a renamed item shows its new name');
+      await go('#/home'); await sleep(80);
+      const rec = $$('#screen .group-row.nav').find(r => r.textContent.includes('9.8 Diesel'));
+      ok(!!rec && rec.textContent.includes('Pinned'), 'the pinned pack is in Recents on Today');
+      await go('#/primers?r=packs2'); await sleep(80);
+      const pkHead2 = $$('#screen .acc-head').find(b => b.textContent.startsWith('9.8 Diesel') && !b.closest('.lib-pins'));
+      ok(!!pkHead2 && pkHead2.classList.contains('open'), 'an open pack stays open after a repaint');
+      pkHead2.querySelector('.ico-edit').click(); await sleep(30);
+      $$('#screen .lib-edit input')[0].value = '';
+      $$('#screen .lib-edit .btn').find(b => b.textContent === 'Save').click(); await sleep(150);
+      ok(!screenText().includes('My renamed section'), 'an empty box brings back the original name');
+      $('#screen .lib-pins .ico-unpin').click(); await sleep(60);
+      ok(!$('#screen .lib-pins'), 'Unpin removes it from the pinned list');
       ok(pkSecs.length > 3, 'an expanded pack lists its sections');
       pkSecs[2].click(); await sleep(120);
       ok(w.location.hash.startsWith('#/article') && w.location.hash.includes('_packs'), 'a pack section opens in the reader');

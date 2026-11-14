@@ -80,3 +80,19 @@ Files (PC, `QBank App`):
 Published: NOT pushed to GitHub from the chat (attaching the repo was refused in this chat). The files are on the PC, so the background sync publishes them; the PIPE TUTOR reviewers appear after that sync rebuilds the data.
 Checks: test-ui.js on the full bank (20,796 cards), before: 292 passes and the 3 old failures; after: 320 passes and the same 3 old failures (28 new checks for the bottom bar, Cards tab, Review tab, Recents, Settings). build-data.js run on a small test bank with the real PIPE TUTOR notes: 10 tutor notes listed, the duplicate listed once, "Tutor Context" left out. Not run: the full build on the PC, test-logic.js. Not seen on the phone.
 Left open: Pin (batch B) will add pinned reading packs to Recents. Scripts: `Set aside (not for extraction)\Old work files\scripts-20261114-batchA`.
+
+## 2026-11-15 - Edit list batch B: Library screen
+Why: batch B of John's edit list of 2026-11-14 (`EDITS-2026-11-14.md`).
+What:
+- Reviewers block on the Library is now one folded block ("Reviewers", with its count), closed by default; its Sort control sits inside it.
+- Subjects are grouped by year level (1st to 4th Year, from the semester names in the outline), each year a folded block, closed by default. A Sort control over Subjects: Program order, Name A-Z, Last read (kv `listSorts.librarySubjects`).
+- Every subject, topic and subtopic bar is a `.lib-bar` with icons at the right end: Open (full page), Pin, Edit (names of the items under it). Tapping the bar opens or folds it; a bar with nothing under it opens its page. The blue "Open the full page" / "Open the reading pack" buttons are gone. Subject with packs: packs (topics) with their sections; plus "Subject overview page". Subject with an article only: its H2 sections as topics, H3 as subtopics.
+- Pin (kv `libPins`; `QBUI.loadPins`, `isPinned`, `togglePin`): pinned items show in a "Pinned" list at the top of Subjects, pinned packs go first inside their subject, and Today's Recents lists pinned items first ("Pinned · Reading pack"), then the last 5 things opened.
+- Edit renames only how items are listed in the Library (kv `libNames`, keys `pk|path`, `s|path#section-id`, `a|path`); the pages themselves are not changed. An empty box brings back the original name.
+- Numerical Methods now sits inside Advanced Mathematics for ME (as a supplementary article). Mechatronics stays its own subject after Control Engineering, labelled "elective article".
+- `libPins` and `libNames` added to the kv keys kept by the fallback store (`db.js`).
+- Tests now run on the PC: `node --experimental-require-module tools/test-ui.js` gets past the jsdom ERR_REQUIRE_ESM error on Node 22.11 (`npm test` uses it now).
+Files (PC, `QBank App`): web/js/views.js 106cee2e90d5e26f5527b6d40743053d, web/js/ui.js 76f1f8c4bb5e2b042c78739936e2071c, web/js/db.js ba8caed78771641074fc4be666c52ed2, web/css/app.css 07e74ad2076cb630016b08851816ceef, tools/test-ui.js 1acc52422a6308e4912fae598ca8b556, package.json.
+Checks: test-ui.js on the full bank: 339 passes, 3 old failures (axis header live total, drill answers well-formed, editor "Filed under"); about 20 new checks for year groups, folded reviewers, icons, expand/fold, Numerical Methods placement, Pin, Edit, Recents. test-logic.js: same 2 old failures before and after (question twice in outline; taxonomy counts 20,820 vs 20,795). Not seen on the phone.
+Published: 20261115-033020 by the background QBank Sync at 03:30 (6 files uploaded, "Sync finished OK").
+Scripts: `Set aside (not for extraction)\Old work files\scripts-20261115-batchB`.

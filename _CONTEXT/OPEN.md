@@ -18,7 +18,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
-- Next: batch B (Library screen). It also adds Pin, and pinned reading packs must then show in Recents on Today (`QBUI.recent` in `ui.js`).
+- Overnight chain (set up 2026-11-15 03:30): scheduled tasks overnight-batch-c (05:40), overnight-batch-d (10:00), overnight-batch-f (15:00) run batches C, D, F unattended; details in `_CONTEXT\overnight-chain-prompt.md`. Remove this item when F is done.
+- Batch B (Library screen) done 2026-11-15. Waiting for John's feedback from the phone (year groups, bar icons, Pin, Edit names). Next: batch C (Drill screen), then D, then F.
 - Batch A was not pushed to GitHub from the chat (attaching the repo was refused). Check after the next background sync that the phone shows the new bottom bar (Today, Library, Review, Drill, Cards) and that `sync\last-sync.log` shows "Reviewer notes: N (M from ...PIPE TUTOR)".
 - Batch E done 2026-11-15 (E1 writing skills, E2 bank skills). For John: on the Claude account, remove the July question-extraction, answer-verification and topic-tagging and upload the three new zips from `QBank App\skills` (steps in its README-INSTALL.md).
 - E2 skills tested on copies only; not yet used on a real batch. The first real extraction (for example REFRESHER SET 6: 51 new questions, 6 look like same-numbers duplicates) is the first full run; note there anything the scripts get wrong.
@@ -59,7 +60,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Drill: the `drillbank` folder is on the PC only (GitHub gets the built `app/www/data/drillbank.json`).
 
 ## PC programs
-- test-ui.js does not start on the PC: Node v22.11.0 cannot load jsdom's `@exodus/bytes` part (ERR_REQUIRE_ESM). Fix: newer Node (22.12 or later) in `buildtools\node`, or an older jsdom. Until then the screen tests cannot be run here.
+- test-ui.js runs on the PC with `buildtools\node\node.exe --experimental-require-module tools\test-ui.js` (Node 22.11 needs the flag for jsdom). A newer Node (22.12 or later) would make the flag unnecessary.
 - Workflow split (2026-11-15): sync, save and reader tasks tested OK. Not yet seen: a hand-started SYNC.bat stopping a running sync; and `sync\last-read.log` moving past "MD Problems 2.pptx" (set aside after two cut-off runs).
 - Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
 - The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.

@@ -337,26 +337,48 @@ var QBViews = (function () {
     return (_headCache[note.path] = out);
   }
   // Courses flattened in program order - the ladder (no semester layer).
-  // SUPPLEMENTS are article-only areas beyond the question bank's courses,
-  // spliced in at their curriculum-logical positions.
+  // SUPPLEMENTS are article-only areas beyond the question bank's courses.
+  // `under`: listed inside another subject (Numerical Methods sits in Advanced Mathematics).
+  // `after`: its own subject, placed after the named one (Mechatronics, once Elective 2).
   var SUPPLEMENTS = [
-    { name: 'Numerical Methods', after: 'Advanced Mathematics for ME' },
-    { name: 'Mechatronics', after: 'Control Engineering' }
+    { name: 'Numerical Methods', under: 'Advanced Mathematics for ME' },
+    { name: 'Mechatronics', after: 'Control Engineering', elective: true }
   ];
-  function courseLadder() {
-    var seen = {}, out = [];
+  function yearOf(semName) {
+    var m = /^(\d+\s*(st|nd|rd|th)\s+Year)/i.exec(semName || '');
+    return m ? m[1] : (semName || 'Other');
+  }
+  // [{ year, subjects: [{ name, order, elective, nested: [supplement names] }] }] in program order
+  function libraryLadder() {
+    var years = [], byYear = {}, subj = {}, order = 0;
     St.outlineTree.forEach(function (sem) {
-      sem.courses.forEach(function (c) { if (!seen[c.name]) { seen[c.name] = 1; out.push(c); } });
+      var y = yearOf(sem.name);
+      if (!byYear[y]) { byYear[y] = { year: y, subjects: [] }; years.push(byYear[y]); }
+      sem.courses.forEach(function (c) {
+        if (subj[c.name]) return;
+        subj[c.name] = { name: c.name, order: order++, nested: [], year: byYear[y] };
+        byYear[y].subjects.push(subj[c.name]);
+      });
     });
     SUPPLEMENTS.forEach(function (sup) {
-      if (seen[sup.name] || !articleFor(sup.name)) return;
-      var node = { name: sup.name, supplementary: true, topics: [] };
-      var idx = -1;
-      for (var i = 0; i < out.length; i++) if (out[i].name === sup.after) { idx = i; break; }
-      if (idx === -1) out.push(node); else out.splice(idx + 1, 0, node);
-      seen[sup.name] = 1;
+      if (subj[sup.name] || !articleFor(sup.name)) return;
+      var host = subj[sup.under];
+      if (host) { host.nested.push(sup.name); return; }
+      var after = subj[sup.after || sup.under];
+      var node = { name: sup.name, elective: !!sup.elective, nested: [] };
+      if (after) {
+        node.order = after.order + 0.5;
+        node.year = after.year;
+        var list = after.year.subjects;
+        list.splice(list.indexOf(after) + 1, 0, node);
+      } else {
+        if (!years.length || years[years.length - 1].year !== 'Other') years.push({ year: 'Other', subjects: [] });
+        node.order = order++;
+        years[years.length - 1].subjects.push(node);
+      }
+      subj[sup.name] = node;
     });
-    return out;
+    return years;
   }
   function topFolders() {
     var f = {};
@@ -551,8 +573,12 @@ var QBViews = (function () {
     // Recents: the last things opened anywhere in the app
     var recBox = h('div');
     main.appendChild(recBox);
-    QBUI.loadRecents().then(function (list) {
-      var rows = list.filter(function (e) { return !e.path || St.primerByPath[e.path]; }).slice(0, 5);
+    Promise.all([QBUI.loadRecents(), QBUI.loadPins()]).then(function (res) {
+      var list = res[0], okRow = function (e) { return !e.path || St.primerByPath[e.path]; };
+      // pinned reading packs and pages first (pinned in the Library), then the latest activity
+      var pinned = {};
+      var pins = res[1].filter(okRow).map(function (e) { pinned[e.hash] = 1; return { kind: 'Pinned · ' + e.kind, title: e.title, hash: e.hash, path: e.path, pinned: true }; });
+      var rows = pins.concat(list.filter(function (e) { return okRow(e) && !pinned[e.hash]; }).slice(0, 5));
       if (!rows.length) return;
       recBox.appendChild(sectionLabel('Recents'));
       var g = h('div', { class: 'group' });
@@ -569,7 +595,7 @@ var QBViews = (function () {
         } },
           h('div', { class: 'grow' },
             h('span', { class: 'title', text: e.title }),
-            h('span', { class: 'sub', text: [e.kind, agoText(e.at)].filter(Boolean).join(' \u00b7 ') })),
+            h('span', { class: 'sub', text: [e.kind, e.pinned ? '' : agoText(e.at)].filter(Boolean).join(' \u00b7 ') })),
           h('span', { class: 'chev' })));
       });
       recBox.appendChild(g);
@@ -2111,6 +2137,188 @@ var QBViews = (function () {
     main.appendChild(h('button', { class: 'btn secondary block', text: 'Done', onclick: function () { _practice = null; QBUI.leave('#/home'); } }));
   }
 
+  // ================= LIBRARY bars =================
+  // Display names John gave in the Library (kv libNames: key -> name); only the Library uses them.
+  var _libNames = null, _libRepaintPins = null, pinsNow = null, _libOpen = {};
+  function loadLibNames() {
+    if (_libNames) return Promise.resolve(_libNames);
+    return QBDB.get('kv', 'libNames').then(function (v) { return (_libNames = v || {}); }, function () { return (_libNames = {}); });
+  }
+  function libName(key, fallback) { return (key && _libNames && _libNames[key]) || fallback; }
+  // a folded block (year level, reviewers), closed by default; its state is kept while the app runs
+  function libFold(key, title, count, cls, fill) {
+    var det = h('details', { class: 'pick-subject fold-subject ' + cls }, h('summary', {},
+      h('span', { class: 'grow', text: title }), h('span', { class: 'count', text: String(count) })));
+    var body = h('div', { class: 'fold-body' });
+    fill(body);
+    det.appendChild(body);
+    if (_libOpen[key]) det.open = true;
+    det.addEventListener('toggle', function () { _libOpen[key] = det.open; });
+    return det;
+  }
+  function artHash(n, secId) { return '#/article?path=' + encodeURIComponent(n.path) + (secId ? '&sec=' + encodeURIComponent(secId) : ''); }
+  // A Library bar. Tapping it opens or closes what is under it; a bar with nothing under it opens its page.
+  // Icons at the right end: Open (full page), Pin, Edit (the names of what is under it).
+  // o: { key, title, sub, open: hash, pin: {kind, title, hash, path, key}, children: fn -> node, names: fn -> [{key, name, orig}] }
+  function libBar(o) {
+    var kids = h('div', { class: 'acc-children' });
+    var head = h('div', { class: 'row-item acc-head lib-bar' + (o.children ? '' : ' leaf'), role: 'button', tabindex: '0' });
+    var tools = h('span', { class: 'bar-tools' });
+    function ico(name, label, fn) {
+      var b = h('button', { class: 'bar-ico ico-' + label.toLowerCase(), 'aria-label': label, title: label });
+      b.innerHTML = QBUI.icon(name);
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); fn(b); });
+      return b;
+    }
+    if (o.open) tools.appendChild(ico('open', 'Open', function () { location.hash = o.open; }));
+    if (o.pin) {
+      var on = QBUI.isPinned(o.pin.hash);
+      var pb = ico(on ? 'pinOn' : 'pin', on ? 'Unpin' : 'Pin', function () {
+        var now = QBUI.togglePin(o.pin);
+        toast(now ? 'Pinned: shown first in the Library and on Today' : 'Unpinned');
+        QBUI.loadPins().then(function (p) { pinsNow = p; if (_libRepaintPins) _libRepaintPins(); });
+        pb.innerHTML = QBUI.icon(now ? 'pinOn' : 'pin');
+        pb.setAttribute('aria-label', now ? 'Unpin' : 'Pin'); pb.title = now ? 'Unpin' : 'Pin';
+        pb.classList.toggle('on', now);
+      });
+      if (on) pb.classList.add('on');
+      tools.appendChild(pb);
+    }
+    if (o.names && o.children) tools.appendChild(ico('edit', 'Edit', function () { editNames(); }));
+    head.appendChild(h('div', { class: 'grow' }, h('span', { class: 'title', text: o.title }), o.sub ? h('span', { class: 'sub', text: o.sub }) : null));
+    head.appendChild(tools);
+    head.appendChild(h('span', { class: 'chev', text: '›' }));
+    function show(open) {
+      if (open) _exp.primers.add(o.key); else _exp.primers.delete(o.key);
+      if (open && !kids.dataset.built) { kids.innerHTML = ''; kids.appendChild(o.children()); kids.dataset.built = '1'; }
+      kids.style.display = open ? '' : 'none';
+      head.classList.toggle('open', open);
+    }
+    function toggle() {
+      if (!o.children) { if (o.open) location.hash = o.open; return; }
+      show(!_exp.primers.has(o.key));
+    }
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+    // rename what is under this bar (names only; the pages themselves are not changed)
+    function editNames() {
+      var items = o.names();
+      if (!items.length) { toast('Nothing to rename here'); return; }
+      _exp.primers.add(o.key);
+      head.classList.add('open');
+      kids.innerHTML = ''; delete kids.dataset.built;
+      var form = h('div', { class: 'lib-edit' });
+      form.appendChild(h('p', { class: 'muted', text: 'Rename the items under ' + o.title + '. Leave a box empty to keep the original name.' }));
+      var inputs = items.map(function (it) {
+        var inp = h('input', { type: 'text', placeholder: it.orig, 'aria-label': it.orig });
+        inp.value = it.name || '';
+        form.appendChild(inp);
+        return inp;
+      });
+      form.appendChild(h('div', { class: 'btn-row' },
+        h('button', { class: 'btn', text: 'Save', onclick: function () {
+          loadLibNames().then(function (names) {
+            items.forEach(function (it, i) {
+              var v = inputs[i].value.trim();
+              if (!v || v === it.orig) delete names[it.key]; else names[it.key] = v;
+            });
+            return QBDB.set('kv', 'libNames', names);
+          }).then(function () { toast('Names saved'); QBUI.navigate(); });
+        } }),
+        h('button', { class: 'btn secondary', text: 'Cancel', onclick: function () { kids.innerHTML = ''; show(true); } })));
+      kids.appendChild(form);
+      kids.style.display = '';
+      if (inputs[0]) inputs[0].focus();
+    }
+    var wrap = h('div', { class: 'acc' }, head, kids);
+    if (o.children && _exp.primers.has(o.key)) show(true); else kids.style.display = 'none';
+    return wrap;
+  }
+  // H2 sections of a page, each with its H3 subsections
+  function sectionTree(n) {
+    var out = [];
+    articleHeadings(n).forEach(function (hd) {
+      if (hd.lvl === 2) out.push({ hd: hd, subs: [] });
+      else if (hd.lvl === 3 && out.length) out[out.length - 1].subs.push(hd);
+    });
+    return out;
+  }
+  function secKey(n, hd) { return 's|' + n.path + '#' + hd.id; }
+  function sectionBars(n, deep) {
+    var rl = h('div', { class: 'row-list' });
+    sectionTree(n).forEach(function (s) {
+      var hd = s.hd, title = libName(secKey(n, hd), hd.text);
+      var subs = deep ? s.subs : [];
+      rl.appendChild(libBar({ key: 'sec:' + n.path + '#' + hd.id, title: title,
+        open: artHash(n, hd.id), pin: { kind: 'Section', title: title, hash: artHash(n, hd.id), path: n.path, key: secKey(n, hd) },
+        children: subs.length ? function () {
+          var il = h('div', { class: 'row-list' });
+          subs.forEach(function (sh) {
+            var st = libName(secKey(n, sh), sh.text);
+            il.appendChild(libBar({ key: 'sec:' + n.path + '#' + sh.id, title: st, open: artHash(n, sh.id),
+              pin: { kind: 'Section', title: st, hash: artHash(n, sh.id), path: n.path, key: secKey(n, sh) } }));
+          });
+          return il;
+        } : null,
+        names: function () { return subs.map(function (sh) { return { key: secKey(n, sh), name: libName(secKey(n, sh), ''), orig: sh.text }; }); } }));
+    });
+    return rl;
+  }
+  function sectionNames(n) {
+    return sectionTree(n).map(function (s) { return { key: secKey(n, s.hd), name: libName(secKey(n, s.hd), ''), orig: s.hd.text }; });
+  }
+  function packBar(n) {
+    var title = libName('pk|' + n.path, n.title);
+    return libBar({ key: 'pk:' + n.path, title: title,
+      sub: nSecOf(n) + ' sections' + (placeText(n) ? ' · ' + placeText(n) : ''),
+      open: QBUI.noteHref(n), pin: { kind: 'Reading pack', title: title, hash: QBUI.noteHref(n), path: n.path, key: 'pk|' + n.path },
+      children: function () { return sectionBars(n, false); },
+      names: function () { return sectionNames(n); } });
+  }
+  function shortTitle(x) { return x.title.replace(/\s+-\s+.*$/, ''); }
+  function subjectBar(c) {
+    // pinned packs go to the top of their subject
+    var packs = c.packs.slice().sort(function (a, b) { return (QBUI.isPinned(QBUI.noteHref(b)) ? 1 : 0) - (QBUI.isPinned(QBUI.noteHref(a)) ? 1 : 0); });
+    var art = c.art;
+    var sub;
+    if (packs.length) sub = packs.length + (packs.length === 1 ? ' reading pack' : ' reading packs') + (art ? ' · overview page' : '');
+    else if (art) sub = nSecOf(art) + ' sections · ' + (c.elective ? 'elective article' : 'article');
+    else sub = 'notes';
+    if (c.extra.length) sub += ' · with ' + c.extra.map(shortTitle).join(', ');
+    return libBar({ key: 'subj:' + c.name, title: c.name, sub: sub,
+      open: art ? artHash(art) : null,
+      pin: art ? { kind: 'Subject page', title: c.name, hash: artHash(art), path: art.path, key: '' } : null,
+      children: function () {
+        var inner = h('div', {});
+        var rl = h('div', { class: 'row-list' });
+        if (packs.length) {
+          packs.forEach(function (n) { rl.appendChild(packBar(n)); });
+          if (art) rl.appendChild(libBar({ key: 'ov:' + art.path, title: libName('a|' + art.path, 'Subject overview page'), sub: nSecOf(art) + ' sections',
+            open: artHash(art), pin: { kind: 'Subject page', title: c.name, hash: artHash(art), path: art.path, key: '' },
+            children: function () { return sectionBars(art, true); }, names: function () { return sectionNames(art); } }));
+        } else if (art) {
+          inner.appendChild(sectionBars(art, true));
+        } else if (c.folder) {
+          renderPrimerTree(inner, c.name, function (path) { location.hash = '#/primer?path=' + encodeURIComponent(path); }, null);
+        }
+        c.extra.forEach(function (x) {
+          var t = libName('a|' + x.path, shortTitle(x));
+          rl.appendChild(libBar({ key: 'ex:' + x.path, title: t, sub: nSecOf(x) + ' sections · supplementary article',
+            open: artHash(x), pin: { kind: 'Subject page', title: t, hash: artHash(x), path: x.path, key: 'a|' + x.path },
+            children: function () { return sectionBars(x, true); }, names: function () { return sectionNames(x); } }));
+        });
+        if (rl.childNodes.length) inner.appendChild(rl);
+        return inner;
+      },
+      names: function () {
+        var items = packs.length ? packs.map(function (n) { return { key: 'pk|' + n.path, name: libName('pk|' + n.path, ''), orig: n.title }; })
+          : (art ? sectionNames(art) : []);
+        if (packs.length && art) items.push({ key: 'a|' + art.path, name: libName('a|' + art.path, ''), orig: 'Subject overview page' });
+        c.extra.forEach(function (x) { items.push({ key: 'a|' + x.path, name: libName('a|' + x.path, ''), orig: shortTitle(x) }); });
+        return items;
+      } });
+  }
+
   // ================= PRIMERS =================
   // The ladder: subject areas in program order. An area with an article page
   // expands to its sections/subsections; areas without fall back to their note folders.
@@ -2122,8 +2330,9 @@ var QBViews = (function () {
         h('button', { class: 'btn', text: 'Import notes (.md)', onclick: function () { location.hash = '#/import'; } })));
       return;
     }
-    Promise.all([loadMarks(), loadPlaces()]).then(function (res) {
+    Promise.all([loadMarks(), loadPlaces(), loadLibNames(), QBUI.loadPins()]).then(function (res) {
       var marks = res[0];
+      pinsNow = res[3];
       // the page left half-read most recently
       var last = Object.keys(_places).filter(function (k) { return St.primerByPath[k] && !_places[k].done && _places[k].frac > 0.02; })
         .sort(function (a, b) { return _places[b].ts - _places[a].ts; })[0];
@@ -2135,17 +2344,14 @@ var QBViews = (function () {
           h('span', { class: 'cc-bar' }, h('span', { style: 'width:' + Math.round(_places[last].frac * 100) + '%' })),
           h('span', { class: 'cc-sub', text: Math.round(_places[last].frac * 100) + '% read' })));
       }
-      // REVIEWER: the short exam notes (summaries of the lessons) and their drills,
-      // grouped by subject, newest first
+      // REVIEWERS: the short exam notes, folded away by default so the subjects show first
       var revs = St.primers.filter(function (n) { return n.kind === 'reviewer'; });
       if (revs.length) {
         var bySubj = {};
         revs.forEach(function (n) { (bySubj[n.subject || 'Other'] = bySubj[n.subject || 'Other'] || []).push(n); });
         var revSort = QBUI.sortControl({ key: 'reviewers', options: [['new', 'Newest'], ['lesson', 'Lesson order'], ['az', 'Name A–Z']],
           onChange: function () { paintRevs(); } });
-        main.appendChild(h('div', { class: 'section-label big list-head' }, h('span', { text: 'Reviewer' }), revSort.el));
         var revBox = h('div');
-        main.appendChild(revBox);
         var paintRevs = function () {
           revBox.innerHTML = '';
           var how = revSort.value();
@@ -2161,8 +2367,32 @@ var QBViews = (function () {
           });
         };
         paintRevs();
-        main.appendChild(h('div', { class: 'section-label big', text: 'Subjects' }));
+        main.appendChild(libFold('::reviewers', 'Reviewers', revs.length, 'lib-reviewers', function (body) {
+          body.appendChild(h('div', { class: 'fold-tools' }, revSort.el));
+          body.appendChild(revBox);
+        }));
       }
+
+      // SUBJECTS: pinned pages first, saved sections, then the subjects grouped by year level
+      var subjSort = QBUI.sortControl({ key: 'librarySubjects', options: [['order', 'Program order'], ['az', 'Name A–Z'], ['recent', 'Last read']],
+        onChange: function () { paintSubjects(); } });
+      main.appendChild(h('div', { class: 'section-label big list-head' }, h('span', { text: 'Subjects' }), subjSort.el));
+      var pinBox = h('div');
+      main.appendChild(pinBox);
+      _libRepaintPins = function () {
+        pinBox.innerHTML = '';
+        var pins = (pinsNow || []).filter(function (e) { return !e.path || St.primerByPath[e.path]; });
+        if (!pins.length) return;
+        var pl = h('div', { class: 'row-list lib-pins' });
+        pl.appendChild(h('div', { class: 'group-head', text: 'Pinned' }));
+        pins.forEach(function (e) {
+          pl.appendChild(libBar({ key: 'pin:' + e.hash, title: libName(e.key, e.title), sub: e.kind,
+            open: e.hash, pin: e }));
+        });
+        pinBox.appendChild(pl);
+      };
+      _libRepaintPins();
+
       var mkeys = Object.keys(marks);
       if (mkeys.length) {
         var savedHeader = h('div', { class: 'grow' },
@@ -2185,85 +2415,42 @@ var QBViews = (function () {
           })));
       }
 
-      // one expandable row per reading pack: open the pack, or jump to a section
-      function packRow(n, keyPrefix) {
-        var heads = articleHeadings(n).filter(function (x) { return x.lvl === 2; });
-        var ph = h('div', { class: 'grow' },
-          h('span', { class: 'title', text: n.title }),
-          h('span', { class: 'sub', text: heads.length + ' sections' + (placeText(n) ? ' · ' + placeText(n) : '') }));
-        return accordion(_exp.primers, keyPrefix + n.path, [ph], function () {
-          var inner = h('div', {});
-          inner.appendChild(h('button', { class: 'btn block', text: 'Open the reading pack', onclick: function () { location.hash = QBUI.noteHref(n); } }));
-          var il = h('div', { class: 'row-list' });
-          heads.forEach(function (hd) {
-            il.appendChild(h('button', {
-              class: 'row-item sec sec-2',
-              onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(n.path) + '&sec=' + encodeURIComponent(hd.id); }
-            }, h('div', { class: 'grow' }, h('span', { class: 'title', text: hd.text })), h('span', { class: 'chev', text: '›' })));
-          });
-          inner.appendChild(il);
-          return inner;
-        });
-      }
-
-      var list = h('div', { class: 'row-list' });
       var used = { '_articles': 1, '_packs': 1 };
       var shownSubjects = {};
-      courseLadder().forEach(function (c) {
-        var packs = packsFor(c.name);
-        var art = articleFor(c.name);
-        if (packs.length) {
-          used[c.name] = 1; shownSubjects[c.name] = 1;
-          var ph = h('div', { class: 'grow' },
-            h('span', { class: 'title', text: c.name }),
-            h('span', { class: 'sub', text: packs.length + (packs.length === 1 ? ' reading pack' : ' reading packs') }));
-          list.appendChild(accordion(_exp.primers, 'p:' + c.name, [ph], function () {
-            var inner = h('div', { class: 'row-list' });
-            packs.forEach(function (n) { inner.appendChild(packRow(n, 'pk:')); });
-            if (art) inner.appendChild(h('button', {
-              class: 'row-item', onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path); }
-            }, h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Subject overview page' }),
-              h('span', { class: 'sub', text: nSecOf(art) + ' sections' })), h('span', { class: 'chev', text: '›' })));
-            return inner;
-          }));
-        } else if (art) {
-          used[c.name] = 1;
-          var heads = articleHeadings(art).filter(function (x) { return x.lvl <= 3; });
-          var nSec = heads.filter(function (x) { return x.lvl === 2; }).length;
-          var header = h('div', { class: 'grow' },
-            h('span', { class: 'title', text: c.name }),
-            h('span', { class: 'sub', text: nSec + ' sections · ' + (c.supplementary ? 'supplementary article' : 'article') }));
-          list.appendChild(accordion(_exp.primers, 'a:' + c.name, [header], function () {
-            var inner = h('div', {});
-            inner.appendChild(h('button', {
-              class: 'btn block', text: 'Open the full page',
-              onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path); }
-            }));
-            var il = h('div', { class: 'row-list' });
-            heads.forEach(function (hd) {
-              il.appendChild(h('button', {
-                class: 'row-item sec sec-' + hd.lvl,
-                onclick: function () { location.hash = '#/article?path=' + encodeURIComponent(art.path) + '&sec=' + encodeURIComponent(hd.id); }
-              }, h('div', { class: 'grow' }, h('span', { class: 'title', text: hd.text })),
-                h('span', { class: 'chev', text: '›' })));
-            });
-            inner.appendChild(il);
-            return inner;
-          }));
-        } else if (St.primers.some(function (n) { return n.path.indexOf(c.name + '/') === 0; })) {
-          used[c.name] = 1;
-          var header2 = h('div', { class: 'grow' },
-            h('span', { class: 'title', text: c.name }),
-            h('span', { class: 'sub', text: 'notes' }));
-          list.appendChild(accordion(_exp.primers, c.name, [header2], function () {
-            var inner = h('div', {});
-            renderPrimerTree(inner, c.name, function (path) { location.hash = '#/primer?path=' + encodeURIComponent(path); }, null);
-            return inner.firstChild || inner;
-          }));
-        }
-        // a subject with nothing to read yet is left out rather than listed empty
+      var ladder = libraryLadder();
+      // which subjects have something to read, and when one was last read
+      ladder.forEach(function (y) {
+        y.subjects = y.subjects.filter(function (c) {
+          c.packs = packsFor(c.name);
+          c.art = articleFor(c.name);
+          c.extra = c.nested.map(articleFor).filter(Boolean);
+          c.folder = !c.packs.length && !c.art && St.primers.some(function (n) { return n.path.indexOf(c.name + '/') === 0; });
+          var paths = c.packs.concat(c.art ? [c.art] : [], c.extra).map(function (n) { return n.path; });
+          c.lastRead = Math.max.apply(null, [0].concat(paths.map(function (p) { return (_places[p] && _places[p].ts) || 0; })));
+          if (c.packs.length || c.art || c.folder) { used[c.name] = 1; if (c.packs.length) shownSubjects[c.name] = 1; return true; }
+          return false;   // a subject with nothing to read yet is left out rather than listed empty
+        });
       });
-      main.appendChild(list);
+      var subjBox = h('div');
+      main.appendChild(subjBox);
+      function paintSubjects() {
+        subjBox.innerHTML = '';
+        var how = subjSort.value();
+        ladder.forEach(function (y) {
+          if (!y.subjects.length) return;
+          var list = y.subjects.slice().sort(function (a, b) {
+            if (how === 'az') return QBUI.cmpText(a.name, b.name);
+            if (how === 'recent') return (b.lastRead - a.lastRead) || (a.order - b.order);
+            return a.order - b.order;
+          });
+          subjBox.appendChild(libFold('y:' + y.year, y.year, list.length, 'year-group', function (body) {
+            var rl = h('div', { class: 'row-list' });
+            list.forEach(function (c) { rl.appendChild(subjectBar(c)); });
+            body.appendChild(rl);
+          }));
+        });
+      }
+      paintSubjects();
 
       // packs whose subject is not one of the ladder's subject areas
       var orphan = St.primers.filter(function (n) { return n.kind === 'pack' && !shownSubjects[n.subject]; });
@@ -2272,7 +2459,7 @@ var QBViews = (function () {
         main.appendChild(h('p', { class: 'muted', text: 'Other reading packs' }));
         var ol = h('div', { class: 'row-list' });
         orphan.sort(function (a, b) { return numKey(a.num) < numKey(b.num) ? -1 : 1; })
-          .forEach(function (n) { ol.appendChild(packRow(n, 'po:')); });
+          .forEach(function (n) { ol.appendChild(packBar(n)); });
         main.appendChild(ol);
       }
 
