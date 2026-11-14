@@ -140,6 +140,16 @@ if ($py -and (Test-Path (Join-Path $Root 'tools\context.py'))) {
   $null = Invoke-Tool $py @((Join-Path $Root 'tools\context.py'))
 }
 
+# Project files (app code, tools, work record, skills) go to GitHub with Git (tools\git-save.ps1).
+# It can never fail the sync.
+if (Test-Path (Join-Path $PSScriptRoot 'git-save.ps1')) {
+  Write-Host ''
+  Write-Host 'Saving the project files to GitHub'
+  $ErrorActionPreference = 'Continue'
+  try { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'git-save.ps1') 2>&1 | ForEach-Object { Write-Host ([string]$_) } } catch { Write-Host ('Not saved: ' + $_) }
+  $ErrorActionPreference = 'Stop'
+}
+
 Write-Host ''
 if ($failed) { Write-Host ('Sync finished WITH PROBLEMS at ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')) -ForegroundColor Red }
 else { Write-Host ('Sync finished OK at ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')) -ForegroundColor Green }

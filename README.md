@@ -17,6 +17,23 @@
 
 The Obsidian vault is the separate `PROJECT` folder next to this one.
 
+## What is on GitHub and what stays on this PC
+
+This folder is linked to the private GitHub repository `qbank` with Git (since 2026-11-14).
+
+| On GitHub (saved with full history) | On this PC only |
+|---|---|
+| `QBank App\` code: `web`, `tools`, `android-src`, `android` (without build output), `drillbank`, `skills`, `editor`, the `.bat` files | `QBank App\publish-token.txt` (the secret key) |
+| `_CONTEXT\` (the work record) | `MASTER Question Bank.xlsx` and `QBank App\backups` |
+| The outline files and logs listed above, `Reports\`, `TUTORS\` | `To extract\`, `DONE\`, `Set aside (not for extraction)\`, `_References\`, `_Archive\` |
+| | Anything that can be rebuilt: `buildtools`, `node_modules`, `web\data`, `QBank.apk` |
+
+The list of what stays on the PC is the file `.gitignore` in this folder. GitHub also holds four folders that
+are not kept here: `app` (what the phone downloads), `bank` (a readable copy of every card), `notes` (the vault)
+and `sync` (what the phone uploads). The sync writes the first three; the phone writes the last.
+
+Project files are saved to GitHub at the end of every sync (`QBank App\tools\git-save.ps1`).
+
 ## How the phone, this PC and GitHub stay in step
 
 Windows runs a task called **QBank Sync** every 30 minutes in the background. Each run:

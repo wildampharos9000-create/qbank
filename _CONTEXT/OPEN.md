@@ -76,6 +76,11 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Drill: the `drillbank` folder is on the PC only (GitHub gets the built `app/www/data/drillbank.json`).
 
 ## PC programs
+- test-ui.js does not start on the PC: Node v22.11.0 cannot load jsdom's `@exodus/bytes` part (ERR_REQUIRE_ESM). Fix: newer Node (22.12 or later) in `buildtools\node`, or an older jsdom. Until then the screen tests cannot be run here.
+- Git save step (2026-11-14): check `sync\last-sync.log` after a background sync for the line "Project files: ...".
+- Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
+- The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.
+- GitHub connector in Claude Code cannot see `qbank` (404); Git with the token file works.
 - The classifier is not part of the background sync; new cards get a type only when CLASSIFY-CARDS.bat is run.
 - A topic that is wrong for a whole family of similar cards is not caught by the classifier.
 - The PowerShell changes of 2026-11-12 (batch files, progress bars, sync step for the work record) have not been seen running in a chat; check `sync\last-sync.log` after the next background sync.
