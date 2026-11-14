@@ -1,30 +1,40 @@
 ﻿# QBank skills: what is here and how they are installed
 
 This folder holds the master copies of the project's skills (saved to GitHub with
-the rest of `QBANK`). Updated 2026-11-15, edit list batch E1.
+the rest of `QBANK`). Updated 2026-11-15, edit list batches E1 and E2.
 
 ## The skills
 
 | Skill | Job | State |
 |---|---|---|
-| `reading-pack-builder` | Long teaching notes: lesson packs (continuous or by days), subject pages, note trees for a book | Rewritten 2026-11-15. Merges the old reading-pack-builder, article-page-creator and primer-builder. |
-| `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15. Replaces study-material-builder. |
-| `card-builder` | New cards written into the master workbook | New 2026-11-15. Replaces anki-deck-builder (the app replaced Anki). |
-| `question-extraction` | Cards read out of source files | Old (2026-07). To be rewritten in batch E2 as the second filter after the reading program. |
-| `answer-verification` | Checking card keys | Old (2026-07). Batch E2: cheaper in tokens. |
-| `topic-tagging` | Subject Area / Topic / Subtopic | Old (2026-07). Batch E2: second filter after the classifier. |
+| `reading-pack-builder` | Long teaching notes: lesson packs (continuous or by days), subject pages, note trees for a book | Rewritten 2026-11-15 (E1). Merges the old reading-pack-builder, article-page-creator and primer-builder. |
+| `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15 (E1). Replaces study-material-builder. |
+| `card-builder` | New cards written into the master workbook | New 2026-11-15 (E1). Replaces anki-deck-builder (the app replaced Anki). |
+| `question-extraction` | Cards read out of source files | Rewritten 2026-11-15 (E2): second filter after the reading program (`tools\intake.py`); writes through card-builder's `add_cards.py`. |
+| `answer-verification` | Checking the keys of cards in the bank | Rewritten 2026-11-15 (E2): picks only the cards to check, 40 per page, short Basis; replaces the July receipts, solutions PDF and `qbank_batch.py` / `qbank_commit.py`. |
+| `topic-tagging` | Subject Area / Topic / Subtopic and card type | Rewritten 2026-11-15 (E2): second filter after the classifier (`tools\classify.py`); writes through its apply step. |
 
-All three document-writing skills run the `declauding` skill on their prose before delivery.
+The document-writing skills run the `declauding` skill on their prose before delivery;
+the three bank skills run it on the Basis lines they write.
 
-The retired skills (anki-deck-builder, article-page-creator, primer-builder) are in
-`QBANK\_Archive\skills-before-2026-11-15`.
+Retired versions (anki-deck-builder, article-page-creator, primer-builder, and the July
+question-extraction, answer-verification and topic-tagging, with their old scripts) are
+in `QBANK\_Archive\skills-before-2026-11-15`.
 
 ## Where Claude finds them
 
-- **Claude Code on this PC**: copies of the three new skills are in
-  `C:\Users\mqrkd\.claude\skills\`. After changing a skill here, copy its folder
-  there again (or ask Claude to).
-- **Claude account (app, Cowork, chat)**: the three new skills were uploaded on 2026-11-15 as the zip files in this folder. After changing a skill, rebuild its zip (forward-slash paths) and upload it again. The description in the SKILL.md header must be one plain line with no < or > (a folded `>-` block is refused as invalid characters).
+- **Claude Code on this PC**: copies of all six are in `C:\Users\mqrkd\.claude\skills\`.
+  After changing a skill here, copy its folder there again (or ask Claude to). The
+  scripts are always run from this folder (`QBank App\skills\...`): they find the bank
+  and the app tools by their own location.
+- **Claude account (app, Cowork, chat)**: upload the zip files in this folder. The E1
+  zips were uploaded on 2026-11-15. The E2 zips (`question-extraction.zip`,
+  `answer-verification.zip`, `topic-tagging.zip`) replace the July skills of the same
+  names: remove the old ones from the account first, then upload. After changing a
+  skill, rebuild its zip (forward-slash paths) and upload it again. The description in
+  the SKILL.md header must be one plain line with no < or > (a folded `>-` block is
+  refused as invalid characters). The bank skills' scripts need the PC; in a chat
+  without the PC they serve as instructions only.
 
 ## Scripts
 
@@ -35,7 +45,15 @@ The retired skills (anki-deck-builder, article-page-creator, primer-builder) are
   (it finds the engine by its own location) with `QBank App\buildtools\node\node.exe`.
 - `card-builder\scripts\add_cards.py`: checks new cards and appends them to the master
   workbook with a backup.
-- `answer-verification\scripts\`, `topic-tagging\scripts\`: unchanged since July.
+- `question-extraction\scripts\queue.py` (worksheet from the reading program's output,
+  each question beside its closest bank card), `to_cards.py` (decisions to `cards.json`
+  for `add_cards.py`), `look.py` (renders a PDF page to read by eye).
+- `answer-verification\scripts\pick.py` (cards to check, by ID list, status, sheet or
+  audit finding), `apply_verdicts.py` (checks and writes verdicts with a backup).
+- `topic-tagging\scripts\review.py` (pages of classifier suggestions or cards to file,
+  and a whole-bank outline check), `apply_tags.py` (checks and writes through
+  `tools\classify.py`; refuses cards filed in the app).
+- The closing tools stay in `QBank App\tools`: `qbank_audit.py`, `qbank_lint.py`.
 
-Python needs `openpyxl` (`pip install openpyxl`).
-
+Python needs `openpyxl` (`pip install openpyxl`); `look.py` needs PyMuPDF, which the
+reading program installs.

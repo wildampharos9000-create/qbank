@@ -20,7 +20,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
 - Next: batch B (Library screen). It also adds Pin, and pinned reading packs must then show in Recents on Today (`QBUI.recent` in `ui.js`).
 - Batch A was not pushed to GitHub from the chat (attaching the repo was refused). Check after the next background sync that the phone shows the new bottom bar (Today, Library, Review, Drill, Cards) and that `sync\last-sync.log` shows "Reviewer notes: N (M from ...PIPE TUTOR)".
-- Batch E1 done 2026-11-15 (writing skills). Next in batch E: E2 (question-extraction as second filter after the reading program, answer-verification cheaper in tokens, topic-tagging as second filter after the classifier), in its own thread.
+- Batch E done 2026-11-15 (E1 writing skills, E2 bank skills). For John: on the Claude account, remove the July question-extraction, answer-verification and topic-tagging and upload the three new zips from `QBank App\skills` (steps in its README-INSTALL.md).
+- E2 skills tested on copies only; not yet used on a real batch. The first real extraction (for example REFRESHER SET 6: 51 new questions, 6 look like same-numbers duplicates) is the first full run; note there anything the scripts get wrong.
 - Batch A, waiting for John's feedback from the phone: the Review tab lists every note in PIPE TUTOR (reading packs, formula sheets, drill sets written as notes, a problem set solution). If some kinds should not be there, say which.
 
 ## Extraction still to do (order suggested 2026-11-12)
@@ -64,7 +65,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.
 - GitHub connector in Claude Code cannot see `qbank` (404); Git with the token file works.
 - Classifier in the sync (2026-11-14): sure card types are now written by every sync. Not yet seen changing a card (none were due); check `sync\last-sync.log` after new cards are added. Topic and subtopic suggestions: all decided by Claude on 2026-11-15.
-- 13 cards have a subject area but no topic (Thermodynamics 1: 5, Thermodynamics 2: 6, Fluid Mechanics: 1, Machine Elements: 1; ids in logs/tools.md 2026-11-15). Were these left blank on purpose in the app? If not, Claude can tag them.
+- 13 cards have a subject area but no topic (Thermodynamics 1: 5, Thermodynamics 2: 6, Fluid Mechanics: 1, Machine Elements: 1; ids in logs/tools.md 2026-11-15). Were these left blank on purpose in the app? If not, Claude can tag them. Found 2026-11-15 (E2): 8 of them were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937), so the topic-tagging skill will not move them unless John says so; the other 5 (MD Elements & MCQ #1, PIPE Bank #3142, IBONG PIPE #609, ALCO Problem Sets #86, 87) can be tagged any time.
 - Outline: lines added by outline_sync carry a comment and sit at the end of their topic; reorder them by hand if wanted.
 - A topic that is wrong for a whole family of similar cards is not caught by the classifier.
 - The PowerShell changes of 2026-11-12 (batch files, progress bars, sync step for the work record) have not been seen running in a chat; check `sync\last-sync.log` after the next background sync.

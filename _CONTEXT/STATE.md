@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-15 02:16; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-15 02:29; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20795 cards** in 93 sheets; workbook saved 2026-11-15 01:28
@@ -11,29 +11,16 @@
 ## App
 - web/manifest.json version **20261115-012845** (built 2026-11-14T17:28:45.157Z, minShell 2, 383 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-15 01:34
+- last background sync: unfinished or running at 2026-11-15 02:29
 - phone-edits.json from 2026-11-15 01:27: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-15 01:13): 2486 questions found, 898 already in the bank, 1574 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-15 02:29): 2486 questions found, 898 already in the bank, 1574 new
 - card classifier last run 2026-11-15 01:28; 1 cards changed, 0 left alone because they had changed.
 - study vault: 38 reading packs, 9 reviewers, 10 drills
 
 ## Changes seen at this run
-- added `tools/save-work.ps1` (md5 e773b8ef7261a6bd5ec2df9f4e27b8f9)
-- changed `SYNC.bat` (md5 aff68c1862f825ef8d3ed711cd752cf9, was 8306d918; file time 2026-11-15 02:09)
-- changed `tools/apply_card_edits.py` (md5 5b103c70b4707097a4bdf6a8de10856c, was 96340df8; file time 2026-11-15 02:08)
-- changed `tools/classify.py` (md5 8dd610cd19854c66f61983e4281b13f6, was d6f5c49b; file time 2026-11-15 01:25)
-- changed `tools/intake.py` (md5 8e5705086b21fc500b91186146b02ccc, was 25b4489a; file time 2026-11-15 02:08)
-- changed `tools/outline_sync.py` (md5 3d9654031e0b548c07c827c6a1af21a0, was 66d2d363; file time 2026-11-15 02:08)
-- changed `tools/read-reviewers.ps1` (md5 7b544ce57ffec812b69db30bc7879ee3, was b72d5c55; file time 2026-11-15 02:09)
-- changed `tools/setup-auto-sync.ps1` (md5 43b7c4b7675bb4a8728dfc1b549b4765, was 7171418d; file time 2026-11-15 02:11)
-- changed `tools/sync.ps1` (md5 e7446059b3243d0719b4d7ba7c19cadc, was 5ad8afdd; file time 2026-11-15 02:09)
-- removed `PUBLISH.bat`
-- removed `STOP-SYNC.bat`
-- bank: 20795 cards (-1)
-  - MD: 5495 -> 5494
-- app published as version 20261115-012845 (was 20261115-004234); note: Synced from the PC
+- none since the previous run
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -45,26 +32,26 @@
 | PREVIEW.bat | 72d8cf9c556aace9c75351795975577e | 2026-07-18 15:32 |
 | READ-REVIEWERS.bat | b446959017ae63f8c1eae18007794323 | 2026-11-12 08:17 |
 | SETUP-AUTO-SYNC.bat | 567e8bd927fae8631f944adaedeb7a91 | 2026-11-08 12:33 |
-| SYNC.bat | aff68c1862f825ef8d3ed711cd752cf9 | 2026-11-15 02:09 |
+| SYNC.bat | aff68c1862f825ef8d3ed711cd752cf9 | 2026-11-15 02:16 |
 | android-src/AndroidManifest.xml | 5cfa1d6e65cb1032fd4dfd0d7ad802b4 | 2026-11-06 23:44 |
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
 | intake-config.json | 9d88b61dde0b64a50e7d027c543e6f8d | 2026-11-11 13:34 |
 | package.json | 57487934f31d97e1ad7e7bb07377e3bc | 2026-08-11 07:35 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
-| tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:08 |
+| tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
 | tools/build-data.js | cd3691c9b0f88386e301e8cc1183cee4 | 2026-11-14 19:41 |
 | tools/build-master.py | 99611c36a838adf12cacd439cec79ad1 | 2026-07-23 22:40 |
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
-| tools/classify.py | 8dd610cd19854c66f61983e4281b13f6 | 2026-11-15 01:25 |
+| tools/classify.py | 8dd610cd19854c66f61983e4281b13f6 | 2026-11-15 02:16 |
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
 | tools/context.py | f05fe292eeb448e65e9676c02dec07e1 | 2026-11-12 19:40 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
-| tools/intake.py | 8e5705086b21fc500b91186146b02ccc | 2026-11-15 02:08 |
+| tools/intake.py | 8e5705086b21fc500b91186146b02ccc | 2026-11-15 02:16 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
-| tools/outline_sync.py | 3d9654031e0b548c07c827c6a1af21a0 | 2026-11-15 02:08 |
+| tools/outline_sync.py | 3d9654031e0b548c07c827c6a1af21a0 | 2026-11-15 02:16 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
@@ -80,13 +67,13 @@
 | tools/qbank_sweep_pdf.py | c008a8bd7a05ecf9610b624178e062e9 | 2026-07-29 00:57 |
 | tools/qbank_sweep_xlsx.py | db34dbda287631c30b8cc8e73577b882 | 2026-07-29 00:17 |
 | tools/quarantine.py | cb5cc9019f14c8829e589e7051dcead2 | 2026-08-09 04:36 |
-| tools/read-reviewers.ps1 | 7b544ce57ffec812b69db30bc7879ee3 | 2026-11-15 02:09 |
+| tools/read-reviewers.ps1 | 7b544ce57ffec812b69db30bc7879ee3 | 2026-11-15 02:16 |
 | tools/reextract.py | 9bb94c3f15862c7ca2b6025816ba84fc | 2026-08-09 04:36 |
-| tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:09 |
-| tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:11 |
+| tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
+| tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
-| tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:09 |
+| tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
 | tools/test-ui.js | 5dac888e5c2ffbd4e73381e63e17b5af | 2026-11-14 19:41 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
