@@ -95,9 +95,20 @@ printed one).
 - Short: about 500 to 1,700 words. If it grows past that, the material belongs
   in the reading pack.
 - The content standard from `reading-pack-builder` applies in small: quick
-  facts may sit in `> [!tip] Quick fact` boxes; a diagram goes in when one
-  makes a formula clearer (reuse the reading pack's figure by its file name,
-  `![[14.4-03-flange-coupling.png|420]]`).
+  facts may sit in `> [!tip] Quick fact` boxes.
+- **Figures are required** (John, 2026-11-15). The reviewer carries the
+  lesson's key diagrams, usually 3 to 6: the ones a reader needs to read the
+  formulas (dimension letters, force directions, part names, the shape of a
+  curve). Put each beside the formula or term it explains, at width 420, with
+  an italic caption on the next line citing the slide:
+  `![[14.4-03-flange-coupling.png|420]]` then `*Flange coupling, bolt circle
+  D_b. Slide 30.*`. Reuse the reading pack's figures by file name. If the pack
+  has none, pull them from the lesson the same way the reading pack does
+  (`reading-pack-builder\scripts\fig_extract.py survey`, then `crop` or
+  `image`) and save them in the subject's `Images\` under the pack's numbering,
+  so the pack can use them too. `reviewer_lint.py` fails a reviewer with no
+  figure unless the frontmatter says `figures: none` (lesson with no
+  diagrams at all).
 - Same voice as the reading packs: professor register, plain headings, no
   metaphors, never self-aware about production (no mention of extraction,
   tools, the question bank or what was skipped).
@@ -178,7 +189,8 @@ The `ask` is a short prompt; the `reveal` is the formula or a one-sentence answe
 
 1. Read the lesson source and its reading pack (or note that there is none).
    Read `QBANK\TOPIC OUTLINE.md` for the topic name.
-2. List what the lesson can ask; that list becomes the `[!abstract]`.
+2. List what the lesson can ask; that list becomes the `[!abstract]`. List
+   the key diagrams too (from the pack's figures, or the survey of the lesson).
 3. Solve every worked answer and every numeric drill item in a Python script
    (work folder `QBANK\Set aside (not for extraction)\Old work files\scripts-<date>-<name>`).
 4. Write the reviewer note and the drill file.

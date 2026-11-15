@@ -133,3 +133,12 @@ Found: of the 13 cards with no topic, 8 (PIPE Bank 1-2399 #285, 544, 823, 1487, 
 Not done: the E2 zips are not yet uploaded to the Claude account (John). The skills have not been used on a real batch yet.
 - Test run by hand (02:51, John's OK): sync finished OK in under a minute; nothing new to upload. The old 1:27 sync had already ended, so the "stop it first" path was not exercised. The scheduled "QBank Sync" at 02:30 also finished OK with the new setup.
 - `outline_sync.py` now skips the rewrite and the backup folder when the outline already holds every topic (it used to make a backup every sync).
+
+## 2026-11-15 - Diagrams required in reading packs and reviewers
+Why: John noticed the Machine Design 1 packs and reviewers (Mallare lessons) have almost no diagrams. The skills only said "a diagram wherever one is possible", nothing checked it, and the extraction recipe used poppler (`pdftoppm`, `pdfimages`), which is not installed on this PC. Result: 7 drawn charts across 7 packs, none from the slides; 14.4 Keys and 14.5 Fasteners have none; no reviewer has any.
+What (master copies in `QBank App\skills\`, copied to `C:\Users\mqrkd\.claude\skills\`, zips rebuilt; old zips in `QBANK\_Archive\skill-zips-before-figures-2026-11-15`):
+- `reading-pack-builder`: new `scripts\fig_extract.py` (PyMuPDF): `survey` renders every page, saves every embedded picture that is not a logo or background, and drafts a figure list; `crop` cuts a box from a page at 200 dpi; `image` saves one picture. SKILL.md: diagrams required; a figure list `_work\figures.md` (extract / redraw / skip with reason for every source diagram) shown in the plan; captions required.
+- `pack_lint.py`: error when a pack has no figures (unless `figures: none`); warning per numbered section without a figure and per figure without a caption; new `--figures LIST` fails when a listed figure is not embedded or a skip has no reason.
+- `reviewer-builder`: 3 to 6 key diagrams required, reused from the pack or pulled from the lesson with fig_extract; `reviewer_lint.py` errors on a reviewer with no figure (unless `figures: none`).
+Checks: survey run on `04_Keys & Coupling.pptx.pdf` (54 pages: 80 pictures kept on 44 slides). Lints run on the MD1 notes: 14.4 and 14.5 fail (no figures), the other packs warn per section, all 7 reviewers fail. `--figures` tested with a made-up list (missing embed and reasonless skip both caught).
+Not done: the MD1 packs and reviewers themselves have not had diagrams added yet. The two new zips are not uploaded to the Claude account (John).

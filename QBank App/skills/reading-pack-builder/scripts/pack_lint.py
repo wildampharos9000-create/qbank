@@ -7,6 +7,11 @@ usage: pack_lint.py PACK.md [PACK.md ...] [--vault DIR ...] [--days] [--slides S
   --days        day mode: require '# Day N' / '## Day N' sections, each with an [!abstract] block
   --slides      coverage of the Appendix C source-index tables, one spec per table in order:
                 'N' = slides 1..N, 'a-b' = pages a..b, '-' = skip that table
+  --figures F   the figure list (_work/figures.md): every row marked extract or redraw must
+                be embedded in one of the packs given; every skip needs a reason
+
+A pack with no figures is an error unless its frontmatter says `figures: none`;
+a numbered section without a figure, or a figure without a caption, is a warning.
 
 Errors block delivery; warnings are advisory.
 """
@@ -62,6 +67,21 @@ def source_tables(lines):
     return [rows[1:] for rows in tables]  # drop header row
 
 
+def read_figures(path):
+    """Rows of the figure list (_work/figures.md): | Slide | Title | Found | Decision | File | Reason |."""
+    rows = []
+    for l in open(path, encoding='utf-8'):
+        c = [x.strip() for x in l.strip().strip('|').split('|')]
+        if len(c) < 6 or not re.match(r'^\d', c[0]):
+            continue
+        f = re.sub(r'^!?\[\[|\]\]$', '', c[4]).split('|')[0].strip()
+        rows.append({'slide': c[0], 'decision': c[3].lower(), 'file': f, 'reason': c[5]})
+    return rows
+
+
+figures, figures_embedded = None, set()
+
+
 def lint(path, notes, imgs, days=False, slides=None):
     errs, warns = [], []
     base = os.path.basename(path)
@@ -111,6 +131,35 @@ def lint(path, notes, imgs, days=False, slides=None):
         t = m.group(1).strip().rstrip('\\')
         if notes and t not in notes:
             warns.append(f'unresolved link [[{t}]]')
+
+    # figures (John, 2026-11-15: diagrams from the lesson are required, not optional)
+    embeds = re.findall(r'!\[\[([^\]|#]+)', s)
+    no_figs = re.search(r'^figures:\s*none\b', s[:s.find('\n---\n', 4)] if s.startswith('---\n') else '', re.M)
+    if not embeds and not no_figs:
+        errs.append('no figures at all (embed the lesson diagrams; "figures: none" in the frontmatter only if the source truly has none)')
+    sec_starts = [i for i, l in enumerate(lines) if re.match(r'^#{1,2} (\d+\.|Day \d+)', l)
+                  and not re.search(r'Self-checks|Appendix', l)]
+    for k, i in enumerate(sec_starts):
+        end = sec_starts[k + 1] if k + 1 < len(sec_starts) else len(lines)
+        block = '\n'.join(lines[i:end])
+        if '![[' not in block and not no_figs:
+            warns.append(f'section without a figure: {lines[i][:60]}')
+    for i, l in enumerate(lines):
+        if l.startswith('![[') and not (i + 1 < len(lines) and re.match(r'^\*[^*].*\*\s*$', lines[i + 1])):
+            warns.append(f'L{i + 1}: figure without an italic caption on the next line')
+    if figures:
+        for row in figures:
+            dec, fname = row['decision'], row['file']
+            if dec in ('extract', 'redraw'):
+                if not fname:
+                    errs.append(f'figure list, slide {row["slide"]}: {dec} but no file name')
+                elif fname.lower() not in {e.strip().lower() for e in figures_embedded}:
+                    errs.append(f'figure list, slide {row["slide"]}: {fname} not embedded in any pack given')
+            elif dec == 'skip':
+                if not row['reason']:
+                    errs.append(f'figure list, slide {row["slide"]}: skipped with no reason')
+            else:
+                errs.append(f'figure list, slide {row["slide"]}: decision "{dec}" (use extract, redraw or skip)')
 
     # footnotes (corrections)
     refs = set(re.findall(r'\[\^([^\]]+)\](?!:)', s))
@@ -192,8 +241,12 @@ if __name__ == '__main__':
             days = True
         elif a == '--slides':
             slides = args.pop(0).split(',')
+        elif a == '--figures':
+            figures = read_figures(args.pop(0))
         else:
             files.append(a)
+    for p in files:
+        figures_embedded |= set(re.findall(r'!\[\[([^\]|#]+)', open(p, encoding='utf-8').read()))
     notes, imgs = vault_index(vaults) if vaults else (set(), set())
     bad = 0
     for p in files:

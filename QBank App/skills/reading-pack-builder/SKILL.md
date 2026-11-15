@@ -59,12 +59,19 @@ Two layers in every section:
    physics, derivations where the board needs them, every worked example in
    full.
 
-**A diagram wherever one is possible**: schematic, T-s or P-v plot, free body,
-cross-section, flow path. Extract it from the source or draw it (see Figures).
-Where a diagram cannot be drawn cleanly, describe it in words.
+**Diagrams are required, not optional** (John, 2026-11-15, after the Machine
+Design packs came out with almost none). Every diagram in the lesson that
+teaches something (part pictures, cross-sections, free bodies, nomenclature
+drawings, schematics, T-s or P-v plots, flow paths, the figures of the worked
+examples) is carried into the pack, extracted from the source or redrawn. On
+top of that, draw one wherever a section has none and a picture would help.
+The figure list (see Figures) records the decision for every source diagram,
+and the linter blocks delivery when one is missing. Words alone are the last
+resort, for a diagram that can be neither cropped cleanly nor redrawn.
 
 When checking an existing pack against this standard (batch F), report what is
-missing (quick-fact callouts, diagrams) before changing anything. Do not rework
+missing (quick-fact callouts, diagrams; `pack_lint.py` lists every section
+without a figure) before changing anything. Do not rework
 a pack wholesale unless John asks.
 
 ## Rule zero: never self-aware about production
@@ -117,6 +124,22 @@ John, 2026-07: "very AI - too shallow. I need to read it like an actual professo
 
 Extract once into a work folder and read from the extracts afterwards.
 
+**Figures first.** On this PC the poppler tools (`pdftoppm`, `pdfimages`) are
+not installed; PyMuPDF is. Run the survey on every source PDF:
+
+```bash
+python scripts/fig_extract.py survey "deck.pdf" _work/figs/deck
+```
+
+It renders each page (`pg-NN.png`), saves every embedded picture that is not
+a logo or background (`img-pNN-K.png`), and writes `figures-draft.md`, one row
+per slide holding a picture or a drawing. Open the renders, then copy the rows
+that matter into the figure list (see Figures). `fig_extract.py crop` cuts a
+box out of a page at 200 dpi (for vector drawings, or a picture together with
+its labels); `fig_extract.py image` saves one embedded picture.
+
+Text and scans (poppler and tesseract, where installed):
+
 ```bash
 for p in $(seq 1 $N); do pdftotext -f $p -l $p -layout deck.pdf extract/deck/p$(printf %02d $p).txt; done
 pdftoppm -r 110 -png deck.pdf extract/deck/pg
@@ -139,6 +162,9 @@ Write the plan and confirm it with the user before writing prose:
 
 - **File map**: note title, target folder, sources feeding it (deck + slide
   range, handout pages, reviewer pages, prior pack sections).
+- **Figure list** (`_work/figures.md`, from the survey): every source diagram
+  with its decision, and the count shown in the plan ("Keys: 31 figures to
+  extract, 4 to redraw, 9 skipped as photos of the same part").
 - **Split rule** for multi-subject sources: ideal-cycle theory to the
   thermodynamics subject; plant hardware and plant problems to the plant
   subject; fuels and combustion to combustion; fans and pumps to fluid
@@ -399,18 +425,48 @@ that truly cannot be rebuilt is embedded as a cropped image with a caption.
 
 ## Figures
 
-Embed each figure **at the point of discussion**, never in a gallery.
+The pack carries the lesson's diagrams. Embed each figure **at the point of
+discussion**, never in a gallery.
 
-- **Extracted**: images from the deck, or 200 dpi crops of page renders when
-  the figure is vector art. Screenshotted equations are re-typeset in LaTeX.
-- **Generated**: when the source figure is missing or blurry, or an example
-  deserves its own diagram, draw it with matplotlib from computed data, one
-  script per note (`solve/figsNN.py`).
+**The figure list** (`_work/figures.md`) is a table with one row per source
+diagram:
+
+```markdown
+| Slide | Title on the slide | Found | Decision | File | Reason / note |
+|---|---|---|---|---|---|
+| 9 | Types of Keys (Sunk Keys) | img-p09-1.png 770x690 | extract | 14.4-02-sunk-key-types.png | |
+| 15 | Mechanics of a Sunk Key | vector drawing | redraw | 14.4-05-key-forces.png | labels too small to crop |
+| 5 | Real-World Applications | img-p05-1.png | skip | | stock photo, repeats slide 7 |
+```
+
+- Decision is `extract`, `redraw` or `skip`. Skip only for decoration, stock
+  photos with no teaching content, a repeat of a figure already kept, or a
+  table of numbers (tables are redone in markdown, see Tables). Every skip
+  says why.
+- `pack_lint.py --figures _work/figures.md` fails when an extract or redraw
+  row is not embedded in the pack, or a skip has no reason.
+
+**Kinds of figure**
+
+- **Extracted** (the default): the embedded picture from the deck, or a 200
+  dpi crop of the page when the figure is vector art or its labels sit in
+  separate text boxes (`fig_extract.py crop`). Trim the slide title and
+  background out of the crop. Screenshotted equations are re-typeset in LaTeX,
+  never embedded.
+- **Redrawn**: when the source figure is missing, blurry, or crowded with
+  slide clutter, or an example deserves its own diagram, draw it with
+  matplotlib from computed data, one script per note (`solve/figsNN.py`).
+- Each worked example with a drawing in the source keeps that drawing next to
+  its Given.
 - **Open every PNG before embedding** and fix clipped labels, overlaps and
   wrong arrows.
 - Name `<note#>-NN-description.png` (unique across the vault) in the subject's
-  `Images\`; follow each embed with an italic caption citing the slide or the
-  data basis.
+  `Images\`; embed with a width (`![[14.4-02-sunk-key-types.png|480]]`) and
+  follow each embed, on the next line, with an italic caption citing the slide
+  or the data basis (`*Sunk keys: rectangular, square, taper. Slide 9.*`).
+- The linter errors on a pack with no figures (unless the frontmatter says
+  `figures: none` because the source truly has none), and warns on every
+  numbered section without one and every figure without a caption.
 
 ## Adding to existing notes
 
@@ -447,7 +503,8 @@ multi-session pack.
    citation and footnote survived unchanged. It does not touch math, tables,
    code or quoted source text.
 2. **Lint** every note with `scripts/pack_lint.py` (add `--days` for day mode,
-   `--slides` for source coverage, `--vault` for link checks). Errors block
+   `--slides` for source coverage, `--vault` for link checks, `--figures
+   _work/figures.md` for the figure list; the figure check is required). Errors block
    delivery. Subject pages also pass `scripts/article_lint.py`.
 3. **Link check** across the vault: every `[[link]]` and `![[embed]]` resolves.
 4. **Independent arithmetic check** for packs with worked examples: separate
@@ -471,8 +528,11 @@ multi-session pack.
 
 ## Scripts
 
-- `scripts/pack_lint.py PACK.md [--vault DIR] [--days] [--slides SPEC,...]`:
-  frontmatter keys, one H1, `[!abstract]`, math delimiters, embeds and links,
+- `scripts/fig_extract.py survey|crop|image`: finds the diagrams in a lesson
+  PDF and pulls them out (PyMuPDF; run with no arguments for usage).
+- `scripts/pack_lint.py PACK.md [--vault DIR] [--days] [--slides SPEC,...] [--figures LIST]`:
+  frontmatter keys, one H1, `[!abstract]`, math delimiters, figures (none at
+  all, sections without one, captions, the figure list), embeds and links,
   footnotes, callout merging, production phrasing, self-checks, appendices,
   citations, day sections, source-index coverage.
 - `scripts/article_lint.py`: subject-page checks (coverage against a topic

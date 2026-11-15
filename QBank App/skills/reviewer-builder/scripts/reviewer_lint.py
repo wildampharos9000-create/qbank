@@ -98,6 +98,13 @@ def lint(path, notes, files):
             errs.append(f'drill "{d}" named in frontmatter but {d}.drill.json not found in the vault')
     if t == 'reviewer' and not fm.get('drill'):
         warns.append('no drill: in frontmatter (the Review tab shows a Drill button only when one is named)')
+    # figures (John, 2026-11-15): the key diagrams of the lesson belong in the reviewer
+    if t == 'reviewer' and '![[' not in body and fm.get('figures', '').lower() != 'none':
+        errs.append('no figures (embed the lesson\'s key diagrams; "figures: none" in the frontmatter only if the lesson has none)')
+    lines = body.split('\n')
+    for i, l in enumerate(lines):
+        if l.startswith('![[') and not (i + 1 < len(lines) and re.match(r'^\*[^*].*\*\s*$', lines[i + 1])):
+            warns.append(f'figure without an italic caption on the next line: {l[:60]}')
     if not re.search(r'\[\[[^\]]+\]\]', body):
         warns.append('no link to the full reading pack')
 
