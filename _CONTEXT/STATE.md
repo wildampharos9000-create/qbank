@@ -1,26 +1,26 @@
-# STATE (written by tools\context.py at 2026-11-15 23:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-16 00:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **20795 cards** in 93 sheets; workbook saved 2026-11-15 22:50
+- **20795 cards** in 93 sheets; workbook saved 2026-11-16 00:17
 - by group: MD 5494, MESL 7168, PIPE 8133
-- by status: CONFIRMED 19633, UNCHECKED 1162
+- by status: CONFIRMED 19736, UNCHECKED 1059
 - by type: Theory 10164, Problem solving 9236, (blank) 928, Direct answer 467
 - _QUARANTINE sheet: 81 rows
-- newest backup: `backups\master-pre-verify-disputed-20261115-225031.xlsx` (21 backups kept)
+- newest backup: `backups\master-pre-verify-ibong-pipe-p3-20261116-001730.xlsx` (30 backups kept)
 
 ## App
-- web/manifest.json version **20261115-230128** (built 2026-11-15T15:01:28.516Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261116-003041** (built 2026-11-15T16:30:41.029Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-15 23:02
-- phone-edits.json from 2026-11-15 23:00: 7 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-16 00:30
+- phone-edits.json from 2026-11-16 00:30: 7 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-15 22:35): 2374 questions found, 874 already in the bank, 1488 new
-- card classifier last run 2026-11-15 23:01; nothing applied
+- reading program (To extract\_READ\STATUS.md, 2026-11-16 00:11): 2374 questions found, 873 already in the bank, 1489 new
+- card classifier last run 2026-11-16 00:22; nothing applied
 - study vault: 38 reading packs, 9 reviewers, 10 drills
 
 ## Changes seen at this run
-- app published as version 20261115-230128 (was 20261115-223039); note: Synced from the PC
+- app published as version 20261116-003041 (was 20261116-000341); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |

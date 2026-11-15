@@ -6,7 +6,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
   - Lost degree signs (59° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
-  - New AERC Day Exams 2 cards UNCHECKED (key rests on an assumption): ADE-52, 119, 128, 133, 191, 194, 233 (brake force direction not stated), 251 (clutch type not stated; uniform wear assumed). Photos 218 and 221 skipped (handbook table needed; no data printed).
+  - AERC Day Exams 2 cards still UNCHECKED (key rests on an assumption): ADE-119, 128, 133, 191. ADE-52, 194, 233 and 251 were settled on 2026-11-16 (logs/extraction.md). Photos 218 and 221 skipped (handbook table needed; no data printed).
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
@@ -28,16 +28,14 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Decks the reading program cannot read: MD Elements 01/05/07/09 (keys are animations), Elements 06/08 and Hard Terms 1-3 (old .ppt).
 - Note: the reading program's "new" count includes many reworded bank cards; real new is probably 2,000-2,500.
 
-- MD Exam 3: 69 new cards on sheet "Machine Elements Past Board" are UNCHECKED (reviewer-only table values and rules); list in `logs\extraction.md` 2026-11-12.
-- MD Terms Refresher (2026-11-12): 68 new cards on sheet "MD Terms Refresher" are UNCHECKED (reviewer-only values); list in `logs\extraction.md`.
-- MD TERMS 1-500 (2026-11-13): 51 new cards (MD Terms Refresher #439-588) are UNCHECKED; list in `logs\extraction.md`.
+- Machine Elements Past Board: 55 cards still UNCHECKED (reviewer-only table values and rules). Checked 2026-11-16: 13 confirmed; for the rest a web search found no source (motor-power table, Khurmi/Faires rules), and the searches are written in each card's Basis.
+- MD Terms Refresher: 114 cards still UNCHECKED (Faires and Machinery's Handbook rule-of-thumb values). 5 confirmed on 2026-11-16; the rest need the book pages, which are not online.
 - The closing sequence (lint, build, tests) was not run from the chat for MD Exam 3, TERMS REFRESHER or MD TERMS 1-500 (no shell on the PC); the background sync builds the app data. Not run for MD Problems 3 either. Check after the next sync that the bank shows 20,283 cards.
 - Moved to DONE 2026-11-13 (by Claude): MD Exam 3.pdf, TERMS REFRESHER folder, MD Problems 3.pdf, MD 500 ELEMENTS.pdf (now under DONE\ALL REVIEWERS\MDSP), REFRESHER SET 1 and SET 2 (now under DONE\ALL REVIEWERS\MIXED\REFRESHERS).
 - STANDING RULE (John, 2026-11-13): after extracting a source file or folder, Claude moves it to QBANK\DONE itself, mirroring its path under To extract (create the folders as needed; move, never delete). John is not asked to do it.
-- MD 500 ELEMENTS (2026-11-13): 10 new cards (sheet "MD 500 Elements") are UNCHECKED; list in `logs\extraction.md`. Lint/build/tests not run from the chat.
-- MD Problems 3 (2026-11-13): 21 new cards (sheet "MD Problems 3") are UNCHECKED; list in `logs\extraction.md`.
-- REFRESHER SET 2 (2026-11-13): 1 new card (sheet "Refresher Set 2", RS2-21) is UNCHECKED. Lint/build/tests not run from the chat; check after the next sync that the bank shows 20,368 cards.
-- REFRESHER SET 1 (2026-11-13): 2 new cards (sheet "Refresher Set 1", RS1-54 and RS1-83) are UNCHECKED. Lint/build/tests not run from the chat; check after the next sync that the bank shows 20,330 cards.
+- MD 500 Elements: 10 cards still UNCHECKED (workshop MCQ keys; #11 rubber elongation: sources disagree).
+- MD Problems 3: 13 cards still UNCHECKED (spring and bolt design-chart answers, garbled #168). 8 settled on 2026-11-16 (key changed on #75, option rewritten on #323).
+- Refresher Set 2 RS2-21 and Refresher Set 1 RS1-83 still UNCHECKED (turbine head convention; sprocket centre-distance rule). RS1-54 settled 2026-11-16.
 - REFRESHER SET 3 (2026-11-13): 43 new cards (sheet "Refresher Set 3", CardID <group>|Refresher Set 3|1-43) all CONFIRMED (own solutions); 57 skipped as same-numbers duplicates. Bank 20,411 cards; check after the next sync. Lint/build/tests not run from the chat. Moved to DONE\ALL REVIEWERS\MIXED\REFRESHERS\REFRESHER SET 3.
 - WEEKLY EXAM 1 (2026-11-13): 82 new cards (sheet "Weekly Exam 1", CardID MESL|Weekly Exam 1|1-82) all CONFIRMED (own solutions); 3 skipped as same-numbers duplicates (WE1-59, 68, 85). Bank 20,493 cards (md5 8a780d98bc505789b64e1aa00d6d8717); check after the next sync. Lint/build/tests not run from the chat. Moved to DONE\ALL REVIEWERS\MIXED\WEEKLY EXAMS\WEEKLY EXAM 1. Backup: QBank App\backups\master-pre-we1-20261113.xlsx.
 - WEEKLY EXAM 1 judgement calls: #67 keyed population SD 1.63 (sample SD 2.0 not offered); #15 option C printed '5i + 2k + 3k', corrected to 5i + 2j + 3k; #47 question reworded to ask seats per row before the change (30); #75 keyed $4.66 (exact 4.667); #19 keyed Infinity.
@@ -46,6 +44,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - REFRESHER SET 4 RS4-40 has a rewritten option C (13.71, no printed option was correct).
 
 - REFRESHER SET 5 (2026-11-13): 33 new cards (sheet "Refresher Set 5") all CONFIRMED (own solutions); 67 skipped as same-numbers duplicates. Bank 20,796 cards (md5 ec0524bbc9adb6a31687f6584acaab12); check after the next sync. Lint/build/tests not run from the chat. Moved to DONE\ALL REVIEWERS\MIXED\REFRESHERS\REFRESHER SET 5. RS5-66 option D rewritten (0.05 m3/s). Source misprints seen on photos 58 (hg at 23 C) and 62 (cv 0.1786); bank cards AERC Day Exams #349 and More Practice Solving #133 unchanged.
+
+- UNCHECKED cards (answer-verification, 2026-11-16): 1,059 left of 1,162. Next: IBONG PIPE pages 4-5 (work folder scripts-20261116-verify-ibong-pipe, re-pick first), then PIPE Bank 1-2399 (227, mostly theory), MDSP IBONG (84), MESL Elements (81), PIPE Elements 5/12/101. Many old IBONG PIPE bases say "stem truncated" although the stems were restored since; recompute them.
 
 ## App
 - Old test failures: test-ui (axis header live total, drill answers well-formed, editor "Filed under", sync upload crash at the end); test-logic (one card counted twice in the outline).
