@@ -13,6 +13,7 @@ Changed only when a decision changes; the log entry that changed it is named in 
 - Work now happens in Claude Code on the PC (folder `QBANK`), not Cowork. The Cowork rules "commit under a new name / check md5" no longer apply.
 
 ## Question bank
+- Source conflicts (John, 2026-11-15): Claude settles disputed keys from web sources itself and writes the reasoning in the card note (Basis / MY NOTES); UNCHECKED only when no source settles it. LOOKSFAM is disregarded completely.
 - Extraction rules live in memory (`areas/qbank-all-reviewers.md`, `verify-every-card-individually.md`): every card checked on its own; wrong key changed and explained; no right option -> rewrite the most-wrong one; several right -> accept all; misprint -> fix text; reviewer-only facts or source conflicts -> UNCHECKED with the answer letter still filled; same question same numbers -> skip; different numbers -> new card.
 - Status column has three values; trust lives there and in Basis, never in prose. Basis wording: `[checked] ...`, `[checked; key changed X -> Y] ...`, `[checked; printed text corrected] ...`, `[checked; no printed option was correct, option X rewritten] ...`, `[settled; more than one option accepted] ...`. MY NOTES = same text without the bracket.
 - Group MESL replaced MATH (2026-09-29).

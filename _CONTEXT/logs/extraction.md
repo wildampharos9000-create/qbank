@@ -195,3 +195,11 @@ Display: degree signs restored on MDSP IBONG #692, #734, #749, #757 and E&MCQ #3
 Files: backup `QBank App\backups\master-pre-keyfix-20261115.xlsx` (md5 fdcc7068...). Another session wrote 1,063 card types into the bank after that backup; this batch was applied on top of that newer version, so both sets of changes are in. Bank now 20,795 cards (+1 in _QUARANTINE, 81 rows), md5 53dbef6d606e992bdab314ca3448ea02. Scripts and the full change list (dry.txt) in `Set aside (not for extraction)\Old work files\scripts-20261115-keyfix`.
 Checks: build-data.js wrote 20,795 questions; test-logic.js shows only the 2 old failures; test-ui.js not run (Node too old). Not published; the next background sync carries it to the phone.
 Left open: in OPEN.md.
+
+## 2026-11-15 - Disputed keys settled by web lookup (answer-verification skill)
+What: the 9 cards OPEN.md listed as needing a source or John's call, plus two twins found in the bank. John asked to settle them from web sources and write the reasoning in the card notes (Basis and MY NOTES).
+Now CONFIRMED, key kept: E&MCQ #57 (8 times; chain drive guidance: above 8:1 use two steps), MDSP IBONG #719 (60 m/min, inside published HSS ranges for brass), ATM PIPE Bank #3 (kinetic energy).
+Keys changed: E&MCQ #224 B -> D (80 m/min; 40 is below every published range); PIPE Bank #2559 A -> D (1:100, per PME-Code permit forms); MDSP IBONG #931 option B rewritten 60 tons and keyed (3 x 0.25 x 80); MDSL ATM #72 option D rewritten 15.28 kN and keyed (one sliding face, as checked twin AERC Day Exams 2 #76).
+Text fixed: MDSP IBONG #876 stem restored with 50 kW (back-solved from the key, 49.95 kW); PIPE Bank #539 stem "not included" -> "included", key A kept.
+Files: backup `QBank App\backups\master-pre-verify-disputed-20261115-225031.xlsx`; work folder `Set aside (not for extraction)\Old work files\scripts-20261115-verify-disputed`. Lint PASS; build-data 20,795 cards; test-logic 2 old failures (outline counts one card twice), nothing new. Not synced.
+The 20,796 vs 20,795 card count difference is the card quarantined in the 2026-11-15 key repair (MDSP IBONG #774).
