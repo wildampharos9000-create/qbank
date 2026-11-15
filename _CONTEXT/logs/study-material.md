@@ -34,5 +34,6 @@ F1 (declauding):
 - The other 18 packs are unchanged (byte-identical to the copies in `before\`). Line endings briefly changed during the edit and were put back (LF, as before).
 F2 (content standard): report in `_CONTEXT\F2-pack-check-2026-11-15.md`. In short: no pack has `[!tip] Quick fact` boxes yet (the facts exist as bold rule lines, tables and traps, ready to lift); discussion and worked examples meet the standard everywhere; diagrams are mostly in place, with the sections without a figure listed and the ones worth drawing marked. The MD One Night pack has no figures at all. Three PPE figures (9.5, 9.8 twice, 9.9) have no italic caption.
 Checks: `pack_lint.py` on the 22 lesson packs, 0 errors before and after (warnings only for sections without a figure and the 3 missing captions).
+Published: 20261115-153023 by the background QBank Sync at 15:30 (the 5 changed packs uploaded; "Sync finished OK").
 Not done (needs John): adding the quick-fact boxes and the missing figures; John asked for a report first.
 Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-batchF` (`f1_edits.py`, `f2_survey.py`, `closers.py`, `lf_fix.py`, scan results in `lint\`, copies of the 23 packs before the change in `before\`).
