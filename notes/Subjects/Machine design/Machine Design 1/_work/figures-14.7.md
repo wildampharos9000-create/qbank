@@ -49,3 +49,5 @@ Source: 07_Mechanical Spring Design.pdf (survey in _work/figs/07).
 | 32 | Nipping of Leaf Springs | img-p32-1.png | skip |  | formula strip (typeset equation); re-typeset in LaTeX in the pack |
 | 32 | Nipping of Leaf Springs | img-p32-2.png 1695x1365 | extract | 14.7-21-leaf-spring-nip.png |  |
 | 33 | Design Problem 3 | img-p33-1.png; img-p33-2.png | skip |  | formula strip (typeset equation); re-typeset in LaTeX in the pack |
+| 16 | Deflection and Spring Rate | formula only, no drawing | redraw | 14.7-22-load-against-deflection.png | drawn 2026-11-15 from the spring-rate formula (F2 content standard) |
+| 26 | Springs in Series and Parallel | table, no drawing | redraw | 14.7-23-springs-in-series-and-parallel.png | drawn 2026-11-15 from the table |

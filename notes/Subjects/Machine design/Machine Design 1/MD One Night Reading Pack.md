@@ -28,6 +28,8 @@ created: 2026-09-16
 
 **Where the sources are wrong.** The chapters contain a number of misprints, a few of them serious, and the two lecture decks contain some errors of their own. Each one is flagged in an orange warning box where it occurs, and every warning ends with a green **Correct** box that states the formula, value or method to use instead. All of them are collected in the errata table in Part F, with the section of this pack where each is discussed.
 
+**Figures.** The diagrams come from Mallare's Machine Design 1 lesson slides and are cited as Mallare L01, L03 or L04 with the slide number. The same figures appear in [[14.1 Introduction to Machine Design]], [[14.3 Shaft Design]] and [[14.4 Keys and Couplings]].
+
 ## How to use tonight
 
 Work in blocks and take the breaks. For each computational example, write down the governing equation and the free-body or stress picture before you read the solution. Most board mistakes happen in that setup step, not in the arithmetic. Convert every angle of twist to radians before it enters $T/J = C\theta/l$. Calculator angle mode matters only for sines, cosines and tangents, and those appear here in degrees (gear pressure angles, belt and load inclinations).
@@ -104,6 +106,9 @@ The chapter recognises four kinds of load:
 3. **Suddenly applied or shock load.** Applied or removed suddenly.
 4. **Impact load.** Applied with an initial velocity.
 
+![[14.1-03-compressive-tensile-shear-forces.png|320]]
+*Compressive force, tensile force and shear force on a member. Mallare L01, slide 7.*
+
 A part resists a dead load more easily than a live load, and a live load more easily than a shock load. This ordering is the reason the factors of safety in Table 4.3 grow from left to right.
 
 **Stress** is the internal resisting force per unit area of a section. **Strain** is the deformation per unit length.
@@ -116,9 +121,15 @@ For a tensile load these are the tensile stress $\sigma_t$ and tensile strain $\
 
 Units: $1\ \text{Pa} = 1\ \text{N/m}^2$, $1\ \text{MPa} = 10^6\ \text{N/m}^2 = 1\ \text{N/mm}^2$, and $1\ \text{GPa} = 10^9\ \text{N/m}^2 = 1\ \text{kN/mm}^2$.
 
+> [!tip] Quick fact
+> Four kinds of load: dead (steady), live (variable), suddenly applied (shock), and impact, which is applied with an initial velocity.
+
 ### A2. Hooke's law and Young's modulus
 
 Within the elastic limit, stress is proportional to strain. The constant of proportionality is Young's modulus.
+
+![[14.1-05-hookes-law-elastic-region.png|420]]
+*Elastic region of the stress-strain curve: its slope is Young's modulus E. Mallare L01, slide 9.*
 
 $$
 \sigma = E\,\varepsilon, \qquad E = \frac{\sigma}{\varepsilon} = \frac{P\,l}{A\,\delta l} \quad\Longrightarrow\quad \delta l = \frac{P\,l}{A\,E}
@@ -190,6 +201,9 @@ $$
 >
 > - The load on the rod is pressure times the **piston** area, while the stress uses the **rod** area. Mixing the two is a common slip.
 > - A slender rod must also be checked as a column. The chapter ignores buckling, so do the same unless a problem asks for it.
+
+> [!tip] Quick fact
+> Hooke's law holds up to the proportional limit: $\sigma = E\varepsilon$, $\delta l = Pl/(AE)$.
 
 ### A3. Shear stress, single and double shear, punching
 
@@ -273,9 +287,16 @@ where $\tau_u$ is the ultimate shear strength of the plate.
 > - The sheared area is a cylinder ($\pi d t$), while the punch stress uses its cross-section ($\pi d^2/4$). The ratio of the two is what limits small holes in thick plate.
 > - Punching uses the **ultimate** shear strength because the plate must actually fail.
 
+> [!tip] Quick fact
+> Punching force $P = \pi d t\,\tau_u$: the sheared area is the circumference of the hole times the plate thickness.
+> Pin shear stress: single shear $4P/(\pi d^2)$; double shear $2P/(\pi d^2)$.
+
 ### A4. Shear modulus or modulus of rigidity
 
 Within the elastic limit, shear stress is proportional to shear strain $\phi$, which is the angular distortion in radians.
+
+![[14.1-06-shear-modulus-block.png|380]]
+*Shear deformation of a block: shear stress over shear strain gives the shear modulus, written G on the slide and C in this pack. Mallare L01, slide 9.*
 
 $$
 \tau \propto \phi, \qquad \tau = C\,\phi, \qquad \frac{\tau}{\phi} = C
@@ -316,9 +337,15 @@ $C$ is the modulus of rigidity, also written $G$ or $N$.
 > - The sheared area is the face parallel to the force, here the 50 by 80 base.
 > - Shear strain is an angle; for small angles the sideways movement is simply $\phi$ times the height.
 
+> [!tip] Quick fact
+> $\tau = C\phi$, with the shear strain $\phi$ in radians. In this pack $C$ is the shear modulus.
+
 ### A5. Bearing stress and bearing pressure
 
 **Bearing (crushing) stress** is the localised compressive stress at the contact surface of two members that are **at rest** relative to each other, as in riveted, cotter and knuckle joints. It is computed on the projected area $d\,t$ of each rivet:
+
+![[14.1-07-bearing-stress-lap-joint.png|420]]
+*Bearing stress in a pinned lap joint: the projected area A_b = d × t of the hole carries P_b. Mallare L01, slide 10.*
 
 $$
 \sigma_b \;(\text{or } \sigma_c) = \frac{P}{d\,t\,n}
@@ -355,9 +382,15 @@ $$
 > - In a lap joint the rivets are in single shear, so the shear area per rivet is one circle.
 > - Bearing stress uses $d\,t$, a rectangle, not the circle. The board likes to offer the circle-area answer as a distractor.
 
+> [!tip] Quick fact
+> Bearing stress is for members at rest (riveted, cotter, knuckle joints); bearing pressure is for surfaces in relative motion (journals, crank pins). Both use the projected area.
+
 ### A6. The stress-strain diagram and tensile-test quantities
 
 A standard specimen is loaded gradually and load and extension are recorded. Stress is load divided by the **original** area; strain is extension divided by the **gauge length**. For mild steel the curve shows these points:
+
+![[14.1-01-stress-strain-diagram-mild-steel.png|520]]
+*Stress-strain diagram for mild steel, schematic. The slide labels the points P, E, Y, U and R (proportional limit, elastic limit, yield point, ultimate strength, rupture), where the text here uses A to F. Mallare L01, slide 12.*
 
 1. **Proportional limit (A).** End of the straight line; Hooke's law holds up to here.
 2. **Elastic limit (B).** Highest stress with no permanent set. In practice A and B are taken as the same.
@@ -450,6 +483,9 @@ $$
 > - Specimens 1 and 2 are not similar ($l/\sqrt{A}$ of 5.59 against 16.33), which is why their elongations differ (29 % against 22 %).
 > - Always quote the gauge length with a percentage elongation; the number means little without it.
 
+> [!tip] Quick fact
+> Breaking stress is lower than ultimate stress only because the original area is used; the true stress keeps rising to fracture.
+
 ### A7. Working stress and factor of safety
 
 The **working stress** (design, safe or allowable stress) is kept below the stress at which the part fails. Failure here means loss of function, which for most machine parts is the onset of permanent deformation, not fracture.
@@ -508,6 +544,9 @@ The choice of factor depends on: the reliability of material properties and thei
 > - The table values are large because they are applied to **ultimate** strength and also absorb uncertainty about the load. A factor on yield is naturally smaller.
 > - Identify the load type first (steady, live or shock); it picks the column of Table 4.3.
 
+> [!tip] Quick fact
+> Static load: factor of safety = yield stress / working stress for ductile materials, ultimate stress / working stress for brittle ones.
+
 ### A8. Stresses in composite bars
 
 A composite bar is made of two or more materials joined so that they extend or contract together. Two conditions govern it: the **strains are equal**, and the **loads add up**.
@@ -554,9 +593,15 @@ The ratio $E_1/E_2$ is the **modular ratio**. Each material takes load in propor
 > - Check: $\sigma_s/\sigma_b = 2.0 = E_s/E_b$, the modular ratio.
 > - The brass carries more load than the steel here even though its stress is lower, because its area is much larger.
 
+> [!tip] Quick fact
+> In a composite bar the strains are equal, so $\sigma_1/E_1 = \sigma_2/E_2$.
+
 ### A9. Thermal stresses
 
 A bar free to expand develops no stress when heated. If the expansion is prevented, the suppressed strain produces a stress.
+
+![[14.1-37-bar-with-gap-between-walls.png|300]]
+*Bar fixed to the left wall with a small gap to the right wall: only the expansion beyond the gap is blocked. Mallare L01, slide 49.*
 
 $$
 \delta l = l\,\alpha\,t, \qquad \varepsilon = \frac{\delta l}{l} = \alpha\,t, \qquad \sigma_{th} = \alpha\,t\,E
@@ -648,9 +693,16 @@ and the heating needed satisfies $\pi D = \pi d\,(1 + \alpha t)$, so $\alpha t =
 > - The length $l$ cancels because every term is a strain.
 > - Each pin is in double shear: it is cut where it crosses the gap on each side of the rod.
 
+> [!tip] Quick fact
+> Fully restrained bar: $\sigma = \alpha t E$.
+> Two materials fastened together and heated: the one with the higher coefficient goes into compression, the other into tension.
+
 ### A10. Poisson's ratio and volumetric strain
 
 Every direct stress produces a **linear strain** in its own direction and a **lateral strain** of opposite sign in every direction at right angles to it. Within the elastic limit their ratio is constant:
+
+![[14.1-11-poissons-ratio.png|320]]
+*A bar stretched along its length gets thinner: Poisson's ratio is lateral strain over longitudinal strain. Mallare L01, slide 15.*
 
 $$
 \frac{\text{lateral strain}}{\text{linear strain}} = \text{constant} = \frac{1}{m} = \mu
@@ -721,9 +773,18 @@ The first form is the second with $\varepsilon_y = \varepsilon_z = -\varepsilon/
 > - The sum form gives the same result: $5\times10^{-4} - 1.5\times10^{-4} - 1.5\times10^{-4} = 2\times10^{-4}$.
 > - A tensile bar gains volume whenever $\mu < 0.5$.
 
+> [!tip] Quick fact
+> Volumetric strain is the sum of the three linear strains: $\varepsilon_v = \varepsilon_x + \varepsilon_y + \varepsilon_z$.
+
 ### A11. Bulk modulus and the relations among E, C and K
 
 When a body carries three equal mutually perpendicular direct stresses $\sigma$, the ratio of that stress to the volumetric strain is the **bulk modulus**:
+
+![[14.1-12-bulk-modulus-cube.png|300]]
+*Cube under equal stress σ on all faces (hydrostatic): the bulk modulus links that stress to the volume change. Mallare L01, slide 16.*
+
+![[14.1-13-four-elastic-constants.png|440]]
+*Young's modulus, shear modulus, bulk modulus and Poisson's ratio: the deformation each one describes. Mallare L01, slide 17.*
 
 $$
 K = \frac{\sigma}{\delta V/V}
@@ -760,9 +821,15 @@ $$
 > - The $m$ forms give the same numbers: $K = (3.56)(205)/[3(1.56)] = 156.2$ GPa.
 > - Poisson's ratio is very sensitive to $E/C$; a 1 % error in either modulus shifts $\mu$ by about 0.013.
 
+> [!tip] Quick fact
+> Only two elastic constants are independent: $C = E/[2(1+\mu)]$, $K = E/[3(1-2\mu)]$. Since $K > 0$, $\mu$ cannot exceed 0.5.
+
 ### A12. Impact stress
 
 A load $W$ falls through a height $h$ onto a collar at the end of a bar of area $A$ and length $l$. Equate the strain energy stored to the potential energy lost, which includes the extra drop $\delta l$ while the bar stretches:
+
+![[14.1-14-impact-on-collar.png|300]]
+*Weight W dropped through h onto a collar at the end of a bar of length l, stretching it by δl. Mallare L01, slide 19.*
 
 $$
 \frac{1}{2}\,P\,\delta l = W(h + \delta l), \qquad P = \sigma_i A, \qquad \delta l = \frac{\sigma_i\, l}{E}
@@ -808,9 +875,15 @@ With $h = 0$, $\sigma_i = 2W/A$: a **suddenly applied** load produces **twice** 
 > - Energy check with unrounded values: $\tfrac{1}{2}(91.47)(500)(0.9147) = 20\,915$ N·mm, and $W(h+\delta l) = 1000(20.9147) = 20\,915$ N·mm.
 > - The approximation $\sqrt{2WhE/(Al)} = 89.4$ MPa is within 2.5 % here.
 
+> [!tip] Quick fact
+> A suddenly applied load ($h = 0$) gives $\sigma_i = 2W/A$, twice the stress of the same load applied gradually.
+
 ### A13. Resilience
 
 The energy stored in a body strained within the elastic limit is **strain energy**. The strain energy stored by external loading within the elastic limit is **resilience**; the maximum that can be stored up to the elastic limit is **proof resilience**; and proof resilience per unit volume is the **modulus of resilience**, a measure of a material's capacity to absorb shock.
+
+![[14.1-15-toughness-and-resilience.png|400]]
+*Toughness is the whole area under the stress-strain curve; resilience is the area of the elastic part only. Mallare L01, slide 20.*
 
 $$
 U = \frac{\sigma^2\,V}{2E}, \qquad \text{modulus of resilience} = \frac{\sigma^2}{2E}
@@ -852,6 +925,9 @@ The torsion value is half the pure-shear value because the shear stress in a sha
 > - In (d) the stress is just below the 240 MPa elastic limit, so the elastic formula is still valid. Had it come out higher, the result would be meaningless.
 > - $1\ \text{N·mm/mm}^3 = 1\ \text{MPa} = 1\ \text{MJ/m}^3$, so the modulus of resilience in (b) is 144 kJ/m³.
 
+> [!tip] Quick fact
+> Strain energy per unit volume: $\sigma^2/(2E)$ in tension or compression, $\tau^2/(2C)$ in shear, $\tau^2/(4C)$ in torsion of a solid shaft.
+
 ---
 
 ## Part B. Torsional and bending stresses in machine parts, Chapter 5
@@ -863,6 +939,9 @@ Machine parts are often loaded in pure torsion, pure bending, or both at once, u
 ### B1. Torsional shear stress
 
 Two equal and opposite couples in parallel planes put a member in torsion. The shear stress is zero on the axis and greatest at the outer surface. The **torsion equation** is
+
+![[14.1-17-twisted-shaft-stress.png|360]]
+*Shear stress on a twisted shaft: zero at the centre, highest at the surface. Mallare L01, slide 21.*
 
 $$
 \frac{T}{J} = \frac{\tau}{r} = \frac{C\,\theta}{l}
@@ -997,9 +1076,15 @@ $$
 > - Always size by both criteria and take the larger diameter.
 > - Stiffness scales with $d^4$ and strength with $d^3$, so long shafts are usually stiffness-limited.
 
+> [!tip] Quick fact
+> Torsion equation $T/J = \tau/r = C\theta/l$, with $\theta$ in radians. Solid shaft: $T = (\pi/16)\tau d^3$.
+
 ### B2. Shafts in series and in parallel
 
 **Series.** Two shafts of different sizes joined end to end, driven at one end and resisted at the other, carry the **same torque**, and their twists add:
+
+![[14.1-18-shafts-in-series.png|420]]
+*Two shafts in series between a free end and a fixed end: the same torque passes through both, and the twists add. Mallare L01, slide 22.*
 
 $$
 \theta = \theta_1 + \theta_2 = \frac{T\,l_1}{C_1 J_1} + \frac{T\,l_2}{C_2 J_2}, \qquad \text{same material: } \theta = \frac{T}{C}\left(\frac{l_1}{J_1} + \frac{l_2}{J_2}\right)
@@ -1064,9 +1149,15 @@ For the same material, $T_1/T_2 = (l_2/l_1)(J_1/J_2)$. The stiffer branch, meani
 > - Check the twist from shaft 2: $(0.8114\times10^6)(600)/[(80\times10^3)(251\,300)] = 0.0242$ rad, as required.
 > - The thinner shaft takes less torque but runs at the higher stress. Check every branch.
 
+> [!tip] Quick fact
+> Series: the same torque, and the twists add. Parallel: the same twist, and the torques add.
+
 ### B3. Bending stress in straight beams
 
 The bending formula assumes a homogeneous, isotropic material obeying Hooke's law; plane sections remaining plane; layers free to extend or contract independently; the same $E$ in tension and compression; and loads in the plane of bending.
+
+![[14.1-19-bending-stress-in-beam.png|420]]
+*Bending stress in a beam: compression on one side, tension on the other, zero at the neutral axis. Mallare L01, slide 23.*
 
 Under a bending moment the fibres on one side shorten and those on the other lengthen. The **neutral surface** between them does neither; its trace on a cross-section is the **neutral axis**. The **bending equation** is
 
@@ -1207,6 +1298,9 @@ The table's $y$ is the distance to the **bottom** fibre (the base of the triangl
 >
 > - The major axis lies in the plane of rotation, which is the plane of bending, so it is the $a$ that is cubed in $I$.
 > - The tangential force is shared equally among the arms. That is an assumption, and a generous one for a cast pulley.
+
+> [!tip] Quick fact
+> Bending equation $M/I = \sigma/y = E/R$, or $\sigma = M/Z$, with $y$ measured from the centroidal (neutral) axis.
 
 ### B4. Bending stress in curved beams
 
@@ -1404,9 +1498,18 @@ $$
 > - With an unsymmetric section the outer fibre, although it has the larger radius, can govern because it is so much farther from the neutral axis.
 > - If only tension were limited, 1709 N would be quoted; at that load the outer fibre would carry 127 MPa in compression.
 
+> [!tip] Quick fact
+> In a curved beam the neutral axis shifts toward the centre of curvature; $e = R - R_n$ is the distance between the centroidal and neutral axes.
+
 ### B5. Principal stresses and principal planes
 
 At any point in a loaded body there are three mutually perpendicular planes that carry only direct stress and no shear. These are the **principal planes**, and the stresses on them are the **principal stresses**; one is the maximum and one the minimum. The planes carrying the maximum shear stress are the **planes of maximum shear**.
+
+![[14.3-19-principal-stresses.png|400]]
+*Stresses on the given element, and the principal stresses σ1, σ2 on the element turned through θp. Mallare L03, slide 42.*
+
+![[14.3-20-mohrs-circle.png|420]]
+*Mohr's circle: centre at the average stress, radius τ_max, principal stresses σ1 and σ2 where it crosses the axis. Mallare L03, slide 42.*
 
 For a two-dimensional element with direct stresses $\sigma_1$ and $\sigma_2$ and shear stress $\tau$, the stresses on an oblique plane whose normal makes an angle $\theta$ with the direction of $\sigma_1$ are:
 
@@ -1491,6 +1594,9 @@ Since the root always exceeds $\sigma_1/2$, $\sigma_{t2}$ has the opposite sign 
 >
 > - Check: substituting $\theta = 12.2°$ into the $\sigma_n$ equation returns 85.4 MPa, and $\tau_\theta$ returns zero.
 > - $\sigma_{t1} + \sigma_{t2} = \sigma_1 + \sigma_2 = 50$ MPa. The sum of normal stresses is invariant, a quick check on any answer.
+
+> [!tip] Quick fact
+> With one direct stress $\sigma$ and a shear stress $\tau$: $\tau_{\max} = \tfrac12\sqrt{\sigma^2 + 4\tau^2}$ and $\sigma_{\max} = \sigma/2 + \tau_{\max}$.
 
 ### B6. Principal stresses in the design of machine members
 
@@ -1654,6 +1760,9 @@ $$
 > - For a ductile shaft the design answer is the Tresca value, 727 N·m, or von Mises, 839 N·m. The Rankine value is not safe for ductile steel.
 > - Von Mises allows about 15 % more torque than Tresca in this combination. For a fibre carrying $\sigma$ and $\tau$, the two theories agree only when $\tau = 0$.
 
+> [!tip] Quick fact
+> Brittle materials: Rankine (maximum principal stress). Ductile materials: Tresca (maximum shear stress) or von Mises (distortion energy), von Mises preferred.
+
 ### B8. Eccentric loading, direct and bending stresses combined
 
 A load whose line of action is parallel to the centroidal axis but offset from it by an **eccentricity** $e$ is an eccentric load (C-clamps, punch frames, brackets, offset links). Add two equal and opposite forces $P$ at the centroid. One of them with the original load forms a couple $P e$; the other produces a uniform direct stress. For a compressive load:
@@ -1767,9 +1876,15 @@ In the chapter's notation, $e_x$ is the offset measured **perpendicular to** the
 > - A pull on the flange side bends the flange into tension, which is the favourable arrangement for cast iron.
 > - The eccentricity is measured to the **centroid**, not to the flange face.
 
+> [!tip] Quick fact
+> Middle-third rule: a load on a rectangle causes no tension when $e \le b/6$.
+
 ### B9. Shear stresses in beams
 
 A beam carrying a bending moment almost always carries a shear force too. The shear stress is not uniform: it is zero at the outer fibres and, for ordinary sections, greatest at the neutral axis.
+
+![[14.3-14-transverse-and-longitudinal-shear.png|380]]
+*Transverse shear in a beam comes with an equal longitudinal shear. Mallare L03, slide 33.*
 
 $$
 \tau = \frac{F}{I\,b}\,A\,\bar{y}
@@ -1853,6 +1968,9 @@ $$
 > - The web carries almost all of the shear. The common approximation $F/(H\,b) = 120\,000/(300\times9) = 44.4$ MPa lies between the web's junction and peak values.
 > - Check by $A\bar{y}$: area above the neutral axis $3465$ mm², centroid $116.2$ mm from it, giving the same 50.5 MPa.
 
+> [!tip] Quick fact
+> Beam shear stress is largest at the neutral axis: $1.5\,\tau_{\text{avg}}$ for a rectangle, $\tfrac43\tau_{\text{avg}}$ for a circle.
+
 ---
 
 ## Part C. Variable stresses in machine parts, Chapter 6
@@ -1865,13 +1983,22 @@ Few machine parts see only static load. Axles, shafts, crankshafts, connecting r
 
 Consider a loaded beam rotating about its axis. A fibre at the top is in compression; half a revolution later it is at the bottom and in tension. Stresses that swing from a value in compression to the same value in tension are **completely reversed** or **cyclic** stresses. The chapter names three other patterns:
 
+![[14.1-21-fluctuating-stress-types.png|480]]
+*Kinds of cyclic stress against time: reversed, repeated and fluctuating, with mean and alternating parts. Mallare L01, slide 25.*
+
 - **Fluctuating stress:** varies between a minimum and a maximum of the **same** sign.
 - **Repeated stress:** varies from **zero** to a maximum.
 - **Alternating stress:** varies between a minimum and a maximum of **opposite** sign.
 
+> [!tip] Quick fact
+> Fluctuating: between two values of the same sign. Repeated: from zero to a maximum. Alternating: between values of opposite sign.
+
 ### C2. Fatigue and the endurance limit
 
 A material under repeated stress can fail below its yield stress. This is **fatigue**. It proceeds by the growth of fine, initially microscopic cracks and may give no warning. It depends on the size of the part, on the relative magnitudes of the static and fluctuating loads, and on the number of load reversals.
+
+![[14.3-31-rotating-beam-fatigue-test.png|440]]
+*Rotating-beam fatigue test: as the loaded specimen turns, each fibre passes from maximum tension to maximum compression once per turn. Mallare L03, slide 64.*
 
 In the **rotating beam test**, a mirror-polished standard specimen is rotated while loaded in bending, so every surface fibre sees a completely reversed stress. The number of cycles to failure is recorded for several stress levels and plotted as the stress-cycle curve. Below a certain stress the specimen does not fail however many cycles are applied. That stress is the **endurance limit** or fatigue limit $\sigma_e$: the maximum completely reversed bending stress a polished standard specimen withstands for an infinite number of cycles, usually taken as $10^7$. For other kinds of loading the term **endurance strength** is used.
 
@@ -2027,9 +2154,16 @@ For steel, $\sigma_e$ is about 0.8 to 0.9 of the yield stress $\sigma_y$.
 > - The corrections together cut the endurance limit to about half of the laboratory value.
 > - The surface factor must be read at the **ultimate** strength of the material, not at the endurance limit.
 
+> [!tip] Quick fact
+> Empirical endurance limit: $\sigma_e \approx 0.5\,\sigma_u$ for steel, 0.4 for cast steel, 0.35 for cast iron, 0.3 for non-ferrous metals.
+> Load factors: 1 for reversed bending, about 0.8 for reversed axial load, about 0.55 for reversed torsion (ductile).
+
 ### C4. Stress concentration
 
 Where a part changes shape abruptly (fillets, notches, holes, keyways, splines, scratches), the simple stress distribution no longer holds and the stress near the discontinuity rises well above the average. This is **stress concentration**. The maximum occurs at the boundary of the discontinuity and acts parallel to it.
+
+![[14.3-32-stress-flow-at-shoulder.png|400]]
+*Stress flow lines crowd together at a change of section: stress concentration. Mallare L03, slide 66.*
 
 The **theoretical or form stress concentration factor** is
 
@@ -2232,6 +2366,10 @@ Reading the tables: $K_t$ **rises** as the fillet gets sharper (smaller $r/d$) a
 > - $q = 0$ means the notch has no fatigue effect ($K_f = 1$); $q = 1$ means the full theoretical effect ($K_f = K_t$).
 > - Divide the endurance limit by $K_f$, or equivalently multiply the variable stress by $K_f$. Never do both.
 
+> [!tip] Quick fact
+> Elliptical hole in a wide plate: $K_t = 1 + 2a/b$, with $a$ the semi-axis across the load.
+> Stress concentration cannot be removed, only reduced: gradual changes of section, fillets, no needless holes or notches.
+
 ### C5. Fatigue stress concentration factor and notch sensitivity
 
 Under cyclic loading the effect of a notch is usually **less** than $K_t$ predicts. The effective factor is defined from tests:
@@ -2253,6 +2391,9 @@ $$
 Fig. 6.14 gives $q$ against notch radius for two steels and an aluminium alloy (based on data with $h/r < 3$). In words: $q$ rises steeply with notch radius and levels off near 1. Quenched and tempered steel reaches values close to 1 at radii of about 1 mm; normalized or annealed steel rises more slowly (roughly 0.9 or more at 3 to 4 mm); wrought aluminium alloys are the least notch sensitive of the three. Harder, finer-grained materials are more notch sensitive.
 
 *Status:* empirical; the curves do not apply to keyways.
+
+> [!tip] Quick fact
+> $K_f = 1 + q(K_t - 1)$, with $q$ the notch sensitivity.
 
 ### C6. Combined steady and variable stress by Gerber, Goodman and Soderberg
 
@@ -2476,6 +2617,9 @@ $$
 > - This is the case flagged in the warning above: the book would report the larger (Goodman) value.
 > - Mean and variable **moments** divided by the same $Z$ give the mean and variable stresses.
 
+> [!tip] Quick fact
+> For the same data Gerber is the least conservative and Soderberg (based on yield) the most. Goodman is based on ultimate strength.
+
 ### C7. Combined variable normal stress and variable shear stress
 
 When a part carries both a variable normal stress and a variable shear stress, each is first converted into an **equivalent steady stress** using the Soderberg relation, and the two are then combined by a static theory of failure.
@@ -2660,6 +2804,21 @@ A **key** is a piece of mild steel inserted between a shaft and the hub or boss 
 5. **Feather key.** A parallel key fixed to one member (screwed to the shaft, or with double gib heads) that transmits torque while allowing axial movement. Its proportions are those of the rectangular sunk key.
 6. **Woodruff key.** A segment of a disc sitting in a curved recess milled in the shaft, used widely in machine tools and automobiles. It adjusts itself to any taper in the hub, suits tapered shaft ends, and its depth prevents it from rolling over. Against it: the deep seat weakens the shaft, and it cannot be used as a feather.
 
+![[14.4-04-square-and-rectangular-sunk-key.png|380]]
+*Square sunk key (width equal to thickness) and rectangular sunk key (wider than it is thick): half in the shaft, half in the hub. Mallare L04, slide 9.*
+
+![[14.4-05-taper-sunk-key.png|480]]
+*Taper sunk key: width w, thickness t, top tapered 1 in 100. Mallare L04, slide 9.*
+
+![[14.4-06-gib-head-key.png|440]]
+*Gib-head key: taper 1:100 on top, head at 38° for the drift used to withdraw it. Mallare L04, slide 10.*
+
+![[14.4-07-woodruff-key.png|440]]
+*Woodruff key: a semicircular disc sitting in a semicircular seat in the shaft, so it can tilt to suit a tapered hub. Mallare L04, slide 11.*
+
+![[14.4-09-feather-keys.png|480]]
+*Feather keys: parallel keys fixed to the shaft (a) or to the hub (b), so the hub can slide along the shaft. Mallare L04, slide 12.*
+
 $$
 \text{rectangular sunk key: } w = \frac{d}{4}, \quad t = \frac{2w}{3} = \frac{d}{6}; \qquad \text{square key: } w = t = \frac{d}{4}
 $$
@@ -2667,6 +2826,9 @@ $$
 *Status:* rule-of-thumb proportions. Standard sizes (Table 13.1) are used in practice.
 
 **Saddle keys** fit a keyway in the hub only. A **flat saddle key** sits on a flat on the shaft and can slip round under load, so it is used for light loads. A **hollow saddle key** is curved to fit the shaft and holds by friction; it suits light loads and temporary fastening, such as setting eccentrics and cams.
+
+![[14.4-08-saddle-and-tangent-keys.png|480]]
+*Flat and hollow saddle keys (keyway in the hub only), and tangent keys. Mallare L04, slide 12.*
 
 > [!warning] Error in the chapter's answer key, objective question 4
 > The question asks for the key made from a cylindrical disc with a segmental cross-section. The key gives (d), flat saddle key.
@@ -2727,9 +2889,15 @@ $$
 > - The standard key is larger than the thumb-rule key here. In design problems, use the table when it is given.
 > - The taper of 1 in 100 on a rectangular sunk key is on the **top** face only.
 
+> [!tip] Quick fact
+> Rectangular sunk key: $w = d/4$, $t = 2w/3 = d/6$, taper 1 in 100 on the top face only. Square sunk key: $w = t = d/4$.
+
 ### D2. Forces on a sunk key and its strength
 
 Two kinds of force act on a key: forces $F_1$ from the tight fit of the key in its seat, which cause compressive stresses of uncertain size, and forces $F$ from the transmitted torque, which cause shearing and crushing. The torque forces are concentrated near the input end because the shaft twists inside the hub. In design, the fitting forces are **neglected** and the torque forces are taken as **uniform** along the key.
+
+![[14.4-12-key-shear-and-crushing-areas.png|450]]
+*Shearing area w × L and crushing area (h/2) × L of a key, with the two stress formulas; the slide writes the crushing stress as S_s, where it means the crushing stress. Mallare L04, slide 16.*
 
 With key length $l$, width $w$, thickness $t$, shaft diameter $d$, and allowable shear and crushing stresses $\tau$ and $\sigma_c$ for the key:
 
@@ -2892,9 +3060,15 @@ so the torque capacity is $T = S_c\,h\,L\,n\,D_m/2$.
 > - The splines are checked at the mean diameter, the shaft at the minor diameter, where its section is smallest.
 > - Doubling the number of splines doubles the bearing area; so does doubling the engaged length.
 
+> [!tip] Quick fact
+> Shearing area $l\,w$, crushing area $l\,t/2$, both with the force at radius $d/2$. A key with $w = d/4$ has the full strength of the shaft when $l = 1.571\,d\,\tau_1/\tau$.
+
 ### D3. Effect of keyways
 
 A keyway weakens a shaft in two ways: it removes material and it concentrates stress at its corners. H. F. Moore's experimental relation gives the **shaft strength factor** $e$, the ratio of the strength with the keyway to the strength without it:
+
+![[14.4-14-keyway-in-shaft-proportions.png|300]]
+*Keyway in a shaft of diameter D: width b ≈ D/4, depth h ≈ D/8. Mallare L04, slide 18.*
 
 $$
 e = 1 - 0.2\left(\frac{w}{d}\right) - 1.1\left(\frac{h}{d}\right), \qquad h = \frac{t}{2}
@@ -2935,9 +3109,15 @@ $$
 > - The depth term dominates: the coefficient on $h/d$ is five and a half times that on $w/d$.
 > - A sliding key in a long keyway increases the angle of twist by about 20 %.
 
+> [!tip] Quick fact
+> Moore's shaft strength factor: $e = 1 - 0.2(w/d) - 1.1(h/d)$, with $h = t/2$ the keyway depth.
+
 ### D4. Shaft couplings, their purpose, requirements and types
 
 Shafts are usually available only up to about 7 m long, so longer lines must be joined by couplings. Couplings are used to connect separately made units (a motor and a generator) and allow their disconnection; to allow for misalignment or introduce flexibility; to reduce the transmission of shock; and to protect against overload. A **coupling** makes a permanent or semi-permanent connection; a **clutch** connects and disconnects at will.
+
+![[14.4-03-types-of-couplings-chart.png|380]]
+*Types of couplings: rigid, sleeve, flange, clamp, bushed, universal, gear, Oldham, jaw, bellows, diaphragm, fluid. Mallare L04, slide 6.*
 
 A good coupling should be easy to connect and disconnect, transmit full power without loss, hold the shafts in alignment, reduce shock transmission, and have no projecting parts.
 
@@ -2959,9 +3139,15 @@ A good coupling should be easy to connect and disconnect, transmit full power wi
 | Double universal joint | Two Hooke's joints (D10) | Larger angles, smoother speed | Vehicle drive shafts |
 | Constant-velocity (CV) joint | Balls running in grooves (D10) | Changing angle at constant speed | Front and all-wheel-drive axles |
 
+> [!tip] Quick fact
+> Rigid couplings (muff, clamp, flange) need perfectly aligned shafts. Flexible couplings (bushed-pin, universal, Oldham) take lateral or angular misalignment.
+
 ### D5. Sleeve or muff coupling
 
 A cast iron hollow cylinder, bored to the shaft diameter, is fitted over both shaft ends and held by a gib-head key. The torque passes from shaft to key to sleeve to key to shaft, so each element must be strong enough. The usual proportions *(rule)* are:
+
+![[14.4-16-sleeve-muff-coupling.png|340]]
+*Sleeve or muff coupling: one hollow cylinder over both shaft ends. Mallare L04, slide 29.*
 
 $$
 D = 2d + 13\ \text{mm}, \qquad L = 3.5\,d
@@ -3012,9 +3198,15 @@ and it is checked with the shear and crushing equations of D2. The key is made i
 > - The cast iron muff is lightly stressed because its polar modulus is large; the sleeve dimensions are set by the proportions, not by strength.
 > - Check order: shaft, sleeve, key in shear, key in crushing.
 
+> [!tip] Quick fact
+> Muff coupling: $D = 2d + 13$ mm, $L = 3.5d$; each shaft has a key of length $L/2$. The sleeve is checked as a hollow shaft.
+
 ### D6. Clamp or compression coupling
 
 The muff is split into two cast iron halves, bolted together round the shaft ends with 2, 4 or 6 studs or bolts, whose nuts are recessed into the castings. A single key fits both shaft keyways. It suits heavy duty at moderate speed, and the shafts need not be moved axially to assemble or dismantle it. The proportions are the same as for the muff coupling, $D = 2d + 13$ mm and $L = 3.5d$. The muff and key are designed as in D5.
+
+![[14.4-17-split-muff-clamp-coupling.png|380]]
+*Clamp or split-muff coupling: the sleeve in two halves, bolted together. Mallare L04, slide 29.*
 
 **Clamping bolts.** Torque is transmitted by the key and by **friction** between muff and shaft. With $n$ bolts of root diameter $d_b$ and allowable tensile stress $\sigma_t$, and friction coefficient $\mu$:
 
@@ -3074,6 +3266,12 @@ with $\mu$ about 0.3.
 ### D7. Flange couplings
 
 Two cast iron flanges are keyed to the shaft ends, with faces machined square to the axis, and bolted together. A spigot on one flange enters a recess in the other to align the shafts. Flange couplings suit heavy loads and large shafting.
+
+![[14.4-24-unprotected-flange-coupling-proportions.png|500]]
+*Unprotected flange coupling with its proportions: hub D = 2d, hub length L = 1.5d, bolt circle D1 = 3d, flange D2 = 4d, flange thickness tf. Mallare L04, slide 39.*
+
+![[14.4-21-protective-flange-coupling-section.png|340]]
+*Half section through a flange coupling: recessed bolt heads, spacer plate, large fillet radius at the hub. Mallare L04, slide 37.*
 
 **1. Unprotected type.** Each shaft is keyed to its flange boss with a countersunk key, and the flanges are bolted with 3, 4 or 6 bolts. The two keys are staggered at 90° to spread the weakening effect of the keyways. Usual proportions *(rule)*:
 
@@ -3243,9 +3441,16 @@ These are the key and bolt checks above in other symbols ($D_b = d_1$, $D_{bc} =
 > - A well-proportioned coupling is at least as strong as its shaft, as here; its weakest element, the key in crushing, is only 3 % above the shaft.
 > - At the safe torque each bolt carries $F = T/(nR) = 0.982\times10^6/(6\times75) = 2182$ N, a shear stress of 19.3 MPa.
 
+> [!tip] Quick fact
+> Flange proportions: $D = 2d$, $L = 1.5d$, $D_1 = 3d$, $D_2 = 4d$, $t_f = 0.5d$, protecting flange $t_p = 0.25d$; 3, 4 or 6 bolts.
+> The safe torque of a keyed flange coupling is the smallest capacity in its torque path.
+
 ### D8. Flexible couplings, the bushed-pin type
 
 Flexible couplings join shafts that are not exactly aligned, as in direct drives from a prime mover to a generator or from a motor to a machine tool, allowing some misalignment without absorbing much power. The three types in the chapter are the bushed-pin, Oldham and universal couplings.
+
+![[14.4-20-bushed-pin-flexible-coupling.png|480]]
+*Bushed-pin flexible coupling, exploded: flanges, pins with rubber and brass bushes, keys, driving and driven shafts. Mallare L04, slide 35.*
 
 The **bushed-pin flexible coupling** is a modified flange coupling. The bolts become **pins** carrying rubber or leather bushes, the two halves are dissimilar, and a clearance of about 5 mm is left between the faces. The drive passes through the compressible bushes. To keep the bearing pressure on the bushes low, **not more than about 0.5 N/mm²**, the bolt circle and pin size are increased.
 
@@ -3328,9 +3533,15 @@ The first estimate is then increased to allow for bending.
 
 The Oldham coupling joins two **parallel shafts with lateral misalignment**. Each shaft carries a flange with a diametral slot, and a central floating disc carries two tongues at right angles on its opposite faces, one engaging each slot. A pin through the flanges and the floating piece holds the assembly. One tongue permits sliding in one direction and the other in the perpendicular direction; together they take up the lateral offset as the shafts rotate. The chapter gives no design formula for it.
 
+![[14.4-18-oldham-coupling.png|380]]
+*Oldham coupling: the central disc slides in the slots of both halves and takes up parallel offset. Mallare L04, slide 34.*
+
 ### D10. Universal or Hooke's coupling
 
 A universal coupling joins two shafts whose axes **intersect at a small angle**, which may vary in service. Uses: the propeller shaft between gearbox and differential (with one joint at each end), the drives to the several spindles of a multiple drilling machine, and the knee joint of a milling machine. The shaft and pin sizes come from:
+
+![[14.4-19-universal-joint.png|370]]
+*Universal (Hooke's) joint: a cross-piece between two yokes takes up angular misalignment. Mallare L04, slide 34.*
 
 $$
 T = \frac{\pi}{16}\,\tau\,d^3 \;\;\text{(shaft)}, \qquad T = 2\times\frac{\pi}{4}\,d_p^2\,\tau_1\times d \;\;\text{(pin, in double shear)}
@@ -3413,6 +3624,9 @@ A **shaft** is a rotating element that transmits power. Power enters through a t
 - An **axle** looks like a shaft but is **stationary** and carries **bending only**; it supports a rotating body such as a hoisting drum, car wheel or rope sheave.
 - A **spindle** is a **short** shaft that drives a cutting tool (drill press spindle) or a workpiece (lathe spindle).
 
+![[14.3-03-types-of-shafts.png|480]]
+*Kinds of shaft: transmission, input, line, machine, spindle, crank, counter and output shafts. Mallare L03, slide 3.*
+
 **Materials.** A shaft material should have high strength, good machinability, low notch sensitivity, good response to heat treatment, and high wear resistance. Ordinary shafts are made of carbon steels 40C8, 45C8, 50C4 and 50C12; where higher strength is needed, alloy steels such as nickel, nickel-chromium or chrome-vanadium steels are used.
 
 **Table 14.1. Steels for shafts**
@@ -3468,6 +3682,9 @@ Typical services are line shafting in workshops, turbine and generator shafts in
 >
 > - "Carries bending only" is the distinguishing mark of an axle; the board tests this directly.
 > - Standard lengths of 5, 6 and 7 m are why line shafts need couplings (Part D).
+
+> [!tip] Quick fact
+> Standard shaft sizes: 25 to 60 mm in 5 mm steps, 60 to 110 mm in 10 mm steps, 110 to 140 mm in 15 mm steps, 140 to 500 mm in 20 mm steps. Standard lengths: 5, 6 and 7 m.
 
 ### E2. Permissible working stresses for transmission shafts
 
@@ -3563,7 +3780,14 @@ $$
 > - The three services differ only in the allowable stress (about 4000, 6000 and 8450 psi), so the diameters scale as the cube root of 80 : 53.5 : 38.
 > - The lecture's board problem gives the same 55 mm shaft at 480 rpm an allowable stress of 59 MPa: $T = 59\pi(55)^3/16 = 1.927\times10^6$ N·mm and $P = 96.9$ kW. The code's own constant, 58.2 MPa, gives 95.6 kW. Expect answer choices built on either value.
 
+> [!tip] Quick fact
+> ASME allowable stresses: 112 MPa in tension and 56 MPa in shear without a keyway; 84 and 42 MPa with one.
+> PSME Code: $P = D^3N/80$ main shaft, $D^3N/53.5$ line shaft, $D^3N/38$ short shaft (hp, in, rpm).
+
 ### E3. Shafts under twisting moment only
+
+![[14.3-11-torsion-stress-solid-hollow.png|350]]
+*Torsional shear stress grows linearly from the centre: solid shaft and hollow shaft. Mallare L03, slide 23.*
 
 From the torsion equation with $r = d/2$:
 
@@ -3685,7 +3909,13 @@ The constant $9.549\times10^6 = 60\times10^6/(2\pi)$ carries the factor $60/(2\p
 > - Check (a) with the kW form: $(1.9085\times10^6)(400)/(9.549\times10^6) = 79.9$ kW. The two forms must agree.
 > - The hollow shaft carries $1 - k^4 = 0.8704$ of the torque of a solid 100 mm shaft with $1 - k^2 = 0.64$ of its material.
 
+> [!tip] Quick fact
+> Hollow shaft of equal strength to a solid one: $d_o^3(1-k^4) = d^3$, with $k = d_i/d_o$.
+
 ### E4. Shafts under bending moment only
+
+![[14.3-12-sfd-bmd-simply-supported.png|380]]
+*Simply supported span with a central load P: shear force diagram (±P/2) and bending moment diagram (peak PL/4). Mallare L03, slide 29.*
 
 From the bending equation with $I = \pi d^4/64$ and $y = d/2$:
 
@@ -3733,6 +3963,12 @@ Axles are designed in this way, on bending alone.
 ### E5. Shafts under combined twisting and bending
 
 Two theories are used: the **maximum shear stress theory** (Guest) for ductile materials such as mild steel, and the **maximum normal stress theory** (Rankine) for brittle materials such as cast iron.
+
+![[14.3-06-belt-drive-tensions.png|400]]
+*Belt drive: the tight and slack side tensions T1 and T2 load the shaft sideways as well as turning it. Mallare L03, slide 8.*
+
+![[14.3-07-gear-tooth-force-components.png|320]]
+*Force between meshing gears: a tangential component (torque) and a radial component (bending). Mallare L03, slide 8.*
 
 With $\tau = 16T/(\pi d^3)$ and $\sigma_b = 32M/(\pi d^3)$, the maximum shear stress is
 
@@ -3923,6 +4159,9 @@ $$
 > - Never add the vertical and horizontal moments arithmetically; combine them as vectors at each section, then pick the largest.
 > - The torque acts only between C and D. Here both candidate sections lie at the ends of that span, so both see the full torque.
 
+> [!tip] Quick fact
+> $T_e = \sqrt{M^2 + T^2}$ and $M_e = \tfrac12(M + T_e)$. Compute the diameter from each and use the larger.
+
 ### E6. Shafts under fluctuating loads
 
 Line shafts and counter shafts carry fluctuating torque and bending, so the computed moments are multiplied by **combined shock and fatigue factors**:
@@ -3983,9 +4222,15 @@ Note that even a steady load on a **rotating** shaft takes $K_m = 1.5$: every fi
 > - Choose the factors from Table 14.2 by asking two questions: is the shaft rotating, and how is the load applied?
 > - The factors multiply the moments, not the stresses, and they go **inside** the square root.
 
+> [!tip] Quick fact
+> Fluctuating loads: $T_e = \sqrt{(K_mM)^2 + (K_tT)^2}$, $M_e = \tfrac12[K_mM + T_e]$, with $K_m$ and $K_t$ from Table 14.2.
+
 ### E7. Shafts under axial load with torsion and bending
 
 Propeller shafts of ships and worm-gear shafts carry an axial load $F$ as well. Its stress adds to the bending stress:
+
+![[14.3-17-axial-and-torsional-stress.png|420]]
+*Axial load gives σ = P/A; torque gives τ = Tρ/J, growing towards the surface. Mallare L03, slide 37.*
 
 $$
 \begin{aligned}
@@ -4120,9 +4365,15 @@ $$
 > - The shaft's own weight is a uniformly distributed load, so $M = WL/8$, not $WL/4$.
 > - The twist uses the actual torque $T$, not $T_e$ or $K_t T$: $T_e$ is a strength device, not a load.
 
+> [!tip] Quick fact
+> Axial load on a solid shaft: $M_1 = M + Fd/8$. The column factor $\alpha$ applies only to a compressive $F$.
+
 ### E8. Design of shafts on the basis of rigidity
 
 **Torsional rigidity** matters where timing or accuracy depends on the twist, as in the camshaft of an I.C. engine.
+
+![[14.3-39-angle-of-twist-on-shaft-length.png|520]]
+*Angle of twist: with one end fixed, the torque $T$ turns the line A-B drawn along the surface of a length $L$ to A-B', and the free end rotates through $\theta = TL/(JG)$, in radians. Mallare L03, slide 88.*
 
 $$
 \frac{T}{J} = \frac{G\,\theta}{L}, \qquad \theta = \frac{T\,L}{J\,G}, \qquad J = \frac{\pi}{32}d^4 \;\text{(solid)}, \qquad J = \frac{\pi}{32}\left(d_o^4 - d_i^4\right) \;\text{(hollow)}
@@ -4295,6 +4546,10 @@ $$
 > - Convert the limit before using it: 0.08° per foot is 0.262° per metre, or $4.58\times10^{-6}$ rad per mm. In inches the twist condition gives 3.49 in.
 > - With $G = 80$ GPa the twist condition gives 89.3 mm; the standard size is still 90 mm.
 
+> [!tip] Quick fact
+> Twist limits: 0.25° per metre for camshafts; 1° in a length of 20 diameters, the most widely used; 0.08° per foot for line shafting.
+> Use the shear modulus the problem gives: this chapter uses 80 to 84 GPa, Philippine reviewers often $12\times10^6$ psi.
+
 ### E9. A complete drive, the hoisting drum and its shaft
 
 The chapter's last worked example chains the basic drive relations together. For a load $W$ hoisted at speed $v$ by a drum of radius $R$, driven through a reduction ratio $i$ with drive efficiency $\eta$:
@@ -4353,6 +4608,9 @@ with $P$ in W, $v$ in m/s and $\omega$ in rad/s. The drum-shaft torque is then c
 4. **Solve** for $T$, $D$, $N$ or $\theta$, keeping the units consistent.
 5. **Check and round**: take the larger diameter from the strength and rigidity checks, round **up** to a standard size, and confirm that the chosen size satisfies both.
 
+![[14.3-40-shaft-design-procedure-flow-chart.png|380]]
+*The design procedure of the Lesson 03 slides as a flow chart, for shafts carrying pulleys or gears; step 4 (red) is where the shaft is sized. Mallare L03, slide 95.*
+
 The lecture's list of common errors, with the fix for each:
 
 | Error | Fix |
@@ -4369,6 +4627,9 @@ The lecture's list of common errors, with the fix for each:
 >
 > > [!success] Correct approach
 > > Work the item as printed if it is asked, but recognise that no ordinary 50 mm steel shaft can carry 30 kN·m. A torque of 3.0 kN·m, giving 122 MPa, would be a realistic item. Compare every computed stress with the strength of the material before accepting it.
+
+> [!tip] Quick fact
+> Take the larger diameter from the strength and rigidity checks and round up to a standard size. Multiply $\theta$ in radians by $180/\pi$ before comparing it with a limit in degrees.
 
 ---
 

@@ -63,3 +63,5 @@ Source: 03_Shaft Design with solution.pdf (survey in _work/figs/03).
 | 81 | Solution - Example 14.15 | img-p81-8.png 345x140 | extract | 14.3-37-loads-example-14.15.png |  |
 | 84 | Example 14.16 | img-p84-7.png 1552x411 | extract | 14.3-38-hoisting-winch-fbd-example-14.16.png |  |
 | 96 | End of presentation | img-p96-7.png | skip |  | decoration (film still) |
+| 88 | Torsional Rigidity | formula only, no drawing | redraw | 14.3-39-angle-of-twist-on-shaft-length.png | drawn 2026-11-15 from the twist formula (F2 content standard) |
+| 95 | Design Procedure | numbered list, no drawing | redraw | 14.3-40-shaft-design-procedure-flow-chart.png | drawn 2026-11-15 as a flow chart of the five steps |
