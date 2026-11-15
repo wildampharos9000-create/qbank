@@ -1612,6 +1612,12 @@ var QBViews = (function () {
     brow('By source', 'Reviewer files and their sheets', '#/browse?mode=source');
     if (St.edits.size) brow('Edited cards', 'Cards you changed in the app', '#/cardbrowser?filter=edited', String(St.edits.size));
     main.appendChild(bg);
+    // saved searches from the card browser, like Anki's sidebar
+    if (window.QBCards && QBCards.loadSaved) QBCards.loadSaved().then(function (saved) {
+      saved.map(function (sv, i) { return [sv, i]; }).sort(function (a, b) { return QBUI.cmpText(a[0].name, b[0].name); }).forEach(function (x) {
+        brow(x[0].name, 'Saved search', '#/cardbrowser?saved=' + x[1]);
+      });
+    });
 
     function row(opts) {
       var c = opts.counts;

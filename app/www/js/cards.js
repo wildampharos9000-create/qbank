@@ -200,10 +200,17 @@ var QBCards = (function () {
   // ---------- card type ----------
   // The Type field decides how a card is reviewed: a problem-solving card is worked out and
   // then checked, without its options, whatever the source printed under it.
-  var TYPES = [['Theory', 'Theory'], ['Problem solving', 'Problem solving'], ['Direct answer', 'Direct answer'], ['', 'Not set']];
+  // "Theory" is the workbook's name for a multiple-choice card; John calls it MCQ.
+  var TYPES = [['Theory', 'MCQ'], ['Problem solving', 'Problem solving'], ['Direct answer', 'Direct answer'], ['', 'Not set']];
+  function typeShort(q) {
+    var t = q.type || '';
+    if (QBStore.isProblemType(t)) return 'Problem solving';
+    if (/theory|mcq|multiple/i.test(t)) return 'MCQ';
+    return t;
+  }
   function typeName(q) {
     var how = q.kind === 'mcq' ? 'multiple choice' : (QBStore.hasChoices(q) ? 'options hidden' : 'open');
-    return (q.type || 'Not set') + ' · ' + how;
+    return (typeShort(q) || 'Not set') + ' · ' + how;
   }
   function typeSheet(q, done) {
     sheet({ title: 'Card type', message: 'Problem-solving cards are reviewed without their options. Other cards show options when they have them.',
@@ -230,6 +237,7 @@ var QBCards = (function () {
       title: (q.q || '').replace(/\s+/g, ' ').slice(0, 90) + ((q.q || '').length > 90 ? '…' : ''),
       message: filedPath(q),
       items: [
+        ctx.from === 'browser' ? { label: 'Preview card', onclick: function () { QBUI.go('#/q?id=' + encodeURIComponent(id)); } } : null,
         { label: 'Edit card', onclick: function () { QBUI.go('#/edit?id=' + encodeURIComponent(id) + '&from=' + (ctx.from || 'q')); } },
         { label: 'Card type', detail: typeName(q), onclick: function () { typeSheet(q, changed); } },
         { label: 'Flag card', detail: flagOf(id) ? FLAGS[flagOf(id)].name : '', onclick: function () { flagSheet([id], changed); } },
@@ -507,6 +515,10 @@ var QBCards = (function () {
     function paint() {
       row.innerHTML = '';
       var subs = QBStore.subtopicsOf(q);
+      // the card type, first: MCQ or problem solving decides how the card is reviewed
+      var tt = tag(typeShort(q), 'Card type', function () { typeSheet(q, edited); });
+      tt.classList.add('tag-type');
+      row.appendChild(tt);
       row.appendChild(tag(q.subjectArea, 'Subject area', function () {
         pickArea(q.subjectArea, function (a) {
           // a topic that the new area does not own would file the card nowhere useful
@@ -610,7 +622,7 @@ var QBCards = (function () {
     (St.questions || []).forEach(function (x) { if (x.type && types.indexOf(x.type) < 0) types.push(x.type); });
     if (types.indexOf(fieldValue(q, 'type')) < 0) types.push(fieldValue(q, 'type'));
     var ftype = h('select', { class: 'fu-select' });
-    types.forEach(function (t) { ftype.appendChild(h('option', { value: t, text: t || 'Not set' })); });
+    types.forEach(function (t) { ftype.appendChild(h('option', { value: t, text: t === 'Theory' ? 'MCQ (Theory)' : (t || 'Not set') })); });
     ftype.value = fieldValue(q, 'type');
     dg.appendChild(h('label', { class: 'group-row fu-row' }, h('span', { class: 'fu-label', text: 'Type' }), ftype));
     dg.appendChild(h('div', { class: 'group-row ed-hint', text: 'Problem solving: reviewed without the options, as a problem to work out.' }));
@@ -661,117 +673,320 @@ var QBCards = (function () {
   });
 
   // ---------- the card browser ----------
-  var B = { query: '', filter: 'all', area: '', topic: '', shown: 60, selected: null };
+  // Modelled on Anki's browser: a search line that understands field terms (area:, topic:,
+  // is:due, flag:2, prop:ivl>10, -word, "a phrase"), narrowing filters kept behind one
+  // Options button beside the search box, a chosen column on each row, sort in either
+  // direction, saved searches, duplicate finding, and bulk actions on a selection.
+  var B = { query: '', filter: 'all', area: '', topic: '', type: '', status: '', flag: '', source: '', dupes: false, shown: 60, selected: null };
   var CHIPS = [
     ['all', 'All'], ['rotation', 'In rotation'], ['due', 'Due'], ['new', 'New'], ['flagged', 'Flagged'], ['suspended', 'Suspended'],
     ['buried', 'Buried'], ['edited', 'Edited'], ['starred', 'Starred'], ['missed', 'Missed last time'],
     ['problem', 'Problem solving']
   ];
-  var CB_SORTS = [['auto', 'Default'], ['due', 'Due date'], ['az', 'Question A–Z'], ['area', 'Subject area'],
-                  ['edited', 'Recently edited'], ['lapses', 'Most forgotten']];
+  var CB_SORTS = [['auto', 'Default'], ['bank', 'Bank order'], ['due', 'Due date'], ['az', 'Question A–Z'], ['area', 'Subject area'],
+                  ['source', 'Source'], ['type', 'Card type'], ['ivl', 'Interval'], ['ease', 'Ease'], ['reps', 'Reviews'],
+                  ['lapses', 'Lapses'], ['edited', 'Recently edited']];
+  // what the right end of each row shows (Anki's columns, one at a time on a phone)
+  var CB_COLS = [['due', 'Due'], ['ivl', 'Interval'], ['ease', 'Ease'], ['reps', 'Reviews'], ['lapses', 'Lapses'],
+                 ['right', 'Answered right'], ['type', 'Card type'], ['status', 'Answer status']];
+  var CB_TYPES = [['', 'Any type'], ['mcq', 'MCQ'], ['problem', 'Problem solving'], ['direct', 'Direct answer'], ['none', 'Not set']];
+  var CB_STATUS = [['', 'Any status'], ['confirmed', 'Confirmed'], ['unchecked', 'Unchecked'], ['unknown', 'Unknown']];
   function lc(s) { return (s || '').toLowerCase(); }
+  var _cbPrefs = { col: 'due', desc: false };
+  var _saved = null;
+  function loadCbPrefs() {
+    return Promise.all([
+      QBDB.get('kv', 'cbPrefs').then(function (v) { if (v) _cbPrefs = Object.assign(_cbPrefs, v); }, function () {}),
+      loadSaved()
+    ]);
+  }
+  function saveCbPrefs() { return QBDB.set('kv', 'cbPrefs', _cbPrefs); }
+  function loadSaved() {
+    if (_saved) return Promise.resolve(_saved);
+    return QBDB.get('kv', 'cbSaved').then(function (v) { _saved = Array.isArray(v) ? v : []; return _saved; },
+      function () { _saved = []; return _saved; });
+  }
+  function storeSaved() { return QBDB.set('kv', 'cbSaved', _saved || []); }
+
+  // ---- search terms ----
+  function typeKey(q) {
+    if (QBStore.isProblemType(q.type)) return 'problem';
+    if (/direct/i.test(q.type || '')) return 'direct';
+    if (/theory|mcq|multiple/i.test(q.type || '')) return 'mcq';
+    return 'none';
+  }
+  var FLAG_NAMES = { red: 1, orange: 2, green: 3, blue: 4, pink: 5, turquoise: 6, purple: 7, none: 0 };
+  function isState(word, q, s, now) {
+    switch (word) {
+      case 'due': return !!s && !QBSR.isNew(s) && !QBSR.isHidden(s, now) && s.due <= now;
+      case 'review': case 'rotation': return !!s && !QBSR.isNew(s);
+      case 'new': return QBSR.isNew(s) && !QBSR.isHidden(s, now);
+      case 'flagged': return !!(s && s.cf);
+      case 'suspended': return !!(s && s.susp);
+      case 'buried': return !!(s && s.bury > now);
+      case 'edited': return St.edits.has(q.id);
+      case 'starred': case 'marked': return RT.bookmarks.has(q.id);
+      case 'missed': var a = RT.attempts.get(q.id); return !!(a && a.lastCorrect === false);
+      case 'problem': return QBStore.isProblemType(q.type);
+      case 'mcq': return q.kind === 'mcq';
+      default: return false;
+    }
+  }
+  function propOf(name, s, now) {
+    var fresh = QBSR.isNew(s);
+    switch (name) {
+      case 'ivl': return fresh ? 0 : (s.ivl || 0);
+      case 'reps': return (s && s.reps) || 0;
+      case 'lapses': return (s && s.lapses) || 0;
+      case 'ease': return fresh ? 0 : (s.ef || 2.5);
+      case 'due': return fresh ? Infinity : (s.due - now) / DAY;
+      default: return NaN;
+    }
+  }
+  function cmpNum(a, op, b) {
+    return op === '>' ? a > b : op === '<' ? a < b : op === '>=' ? a >= b : op === '<=' ? a <= b : op === '!=' ? a !== b : a === b;
+  }
+  function hayOf(q) {
+    return lc(q.q + ' ' + Object.keys(q.choices || {}).map(function (k) { return q.choices[k]; }).join(' ') + ' ' +
+      q.answerText + ' ' + q.subjectArea + ' ' + q.topic + ' ' + q.subtopic + ' ' + q.id);
+  }
+  /** Read a search line into a test. Returns { test(q, now), words, errors }. */
+  function parseQuery(str) {
+    var re = /(-)?(?:([a-z]+):)?(?:"([^"]*)"?|([^\s"]+))/gi, m, terms = [], errors = [];
+    str = str || '';
+    while ((m = re.exec(str))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      var neg = !!m[1], key = lc(m[2]), val = m[3] != null ? m[3] : (m[4] || ''), lv = lc(val).trim();
+      var t = null;
+      if (key === 'area' || key === 'subject') t = function (q) { return lv === 'none' ? !q.subjectArea : lc(q.subjectArea).indexOf(lv) >= 0; };
+      else if (key === 'topic') t = function (q) { return lv === 'none' ? !q.topic : lc(q.topic).indexOf(lv) >= 0; };
+      else if (key === 'sub' || key === 'subtopic') t = function (q) { return lv === 'none' ? !q.subtopic : lc(q.subtopic).indexOf(lv) >= 0; };
+      else if (key === 'source' || key === 'sheet' || key === 'deck') t = function (q) { return lc((q.group || '') + ' ' + (q.sheet || '') + ' ' + (q.source || '')).indexOf(lv) >= 0; };
+      else if (key === 'id') t = function (q) { return lc(q.id).indexOf(lv) >= 0; };
+      else if (key === 'type') {
+        var tk = /^(mcq|theory|multiple)/.test(lv) ? 'mcq' : /^(problem|solv|ps)/.test(lv) ? 'problem' : /^direct/.test(lv) ? 'direct' : /^(none|blank|notset)/.test(lv) ? 'none' : null;
+        if (!tk) errors.push(val);
+        else t = function (q) { return typeKey(q) === tk; };
+      } else if (key === 'status') t = function (q) { return lc(q.status || 'unknown').indexOf(lv) === 0; };
+      else if (key === 'is') {
+        if (['due', 'review', 'rotation', 'new', 'flagged', 'suspended', 'buried', 'edited', 'starred', 'marked', 'missed', 'problem', 'mcq'].indexOf(lv) < 0) errors.push(val);
+        else t = function (q, s, now) { return isState(lv, q, s, now); };
+      } else if (key === 'flag') {
+        var fn = /^\d$/.test(lv) ? +lv : FLAG_NAMES[lv];
+        if (fn == null || fn > 7) errors.push(val);
+        else t = function (q, s) { return ((s && s.cf) || 0) === fn; };
+      } else if (key === 'has') {
+        var hf = { notes: 'myNotes', note: 'myNotes', correction: 'correction', basis: 'basis', problem: 'flag', answer: 'answerText', source: 'source' }[lv];
+        if (!hf) errors.push(val);
+        else t = function (q) { return !!String(q[hf] || '').trim(); };
+      } else if (key === 'prop') {
+        var pm = /^(ivl|reps|lapses|ease|due)(>=|<=|!=|>|<|=)(-?\d+(?:\.\d+)?)$/.exec(lv);
+        if (!pm) errors.push(val);
+        else t = function (q, s, now) { return cmpNum(propOf(pm[1], s, now), pm[2], +pm[3]); };
+      } else {
+        var word = key ? key + ':' + lv : lv;
+        if (!word) continue;
+        t = function (q) { return hayOf(q).indexOf(word) >= 0; };
+        t.text = true;
+      }
+      if (!t) continue;
+      terms.push(neg ? (function (f) { return function (q, s, now) { return !f(q, s, now); }; })(t) : t);
+    }
+    return {
+      words: terms.length, errors: errors,
+      test: function (q, now) {
+        var s = RT.srs.get(q.id);
+        for (var i = 0; i < terms.length; i++) if (!terms[i](q, s, now)) return false;
+        return true;
+      }
+    };
+  }
+  // question text reduced to letters and digits, for finding the same card twice
+  function dupKey(q) { return lc(q.q).replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+  function activeFilters() {
+    var out = [];
+    if (B.area) out.push({ k: 'area', label: B.area });
+    if (B.topic) out.push({ k: 'topic', label: B.topic });
+    if (B.type) out.push({ k: 'type', label: optLabel(CB_TYPES, B.type) });
+    if (B.status) out.push({ k: 'status', label: optLabel(CB_STATUS, B.status) });
+    if (B.flag !== '') out.push({ k: 'flag', label: B.flag === 0 ? 'No flag' : FLAGS[B.flag].name + ' flag' });
+    if (B.source) out.push({ k: 'source', label: B.source });
+    if (B.dupes) out.push({ k: 'dupes', label: 'Duplicates' });
+    return out;
+  }
+  function clearFilter(k) {
+    if (k === 'area') { B.area = ''; B.topic = ''; }
+    else if (k === 'flag') B.flag = '';
+    else if (k === 'dupes') B.dupes = false;
+    else B[k] = '';
+  }
+  function describeSaved(sv) {
+    var f = sv.f || {}, bits = [];
+    if (sv.query) bits.push('"' + sv.query + '"');
+    if (f.filter && f.filter !== 'all') bits.push(optLabel(CHIPS, f.filter));
+    ['area', 'topic', 'source'].forEach(function (k) { if (f[k]) bits.push(f[k]); });
+    if (f.type) bits.push(optLabel(CB_TYPES, f.type));
+    if (f.status) bits.push(optLabel(CB_STATUS, f.status));
+    if (f.flag === 0 || f.flag) bits.push(f.flag ? FLAGS[f.flag].name + ' flag' : 'No flag');
+    if (f.dupes) bits.push('Duplicates');
+    return bits.join(' · ');
+  }
+  function optLabel(list, v) { var o = list.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : v; }
 
   function results() {
     var now = Date.now();
-    var terms = lc(B.query).split(/\s+/).filter(Boolean);
+    var pq = parseQuery(B.query);
     var out = [];
     var qs = St.questions || [];
+    var dupCount = null;
+    if (B.dupes) {
+      dupCount = {};
+      qs.forEach(function (q) { var k = dupKey(q); if (k) dupCount[k] = (dupCount[k] || 0) + 1; });
+    }
     for (var i = 0; i < qs.length; i++) {
       var q = qs[i];
       if (B.area && q.subjectArea !== B.area) continue;
       if (B.topic && q.topic !== B.topic) continue;
+      if (B.type && typeKey(q) !== B.type) continue;
+      if (B.status && lc(q.status || 'unknown') !== B.status) continue;
+      if (B.source && q.group + ' · ' + q.sheet !== B.source) continue;
       var s = RT.srs.get(q.id);
-      switch (B.filter) {
-        case 'due': if (!s || QBSR.isNew(s) || QBSR.isHidden(s, now) || s.due > now) continue; break;
-        case 'rotation': if (!s || QBSR.isNew(s)) continue; break;
-        case 'new': if (!QBSR.isNew(s) || QBSR.isHidden(s, now)) continue; break;
-        case 'flagged': if (!s || !s.cf) continue; break;
-        case 'suspended': if (!s || !s.susp) continue; break;
-        case 'buried': if (!s || !(s.bury > now)) continue; break;
-        case 'edited': if (!St.edits.has(q.id)) continue; break;
-        case 'starred': if (!RT.bookmarks.has(q.id)) continue; break;
-        case 'missed': var a = RT.attempts.get(q.id); if (!a || a.lastCorrect !== false) continue; break;
-        case 'problem': if (!QBStore.isProblemType(q.type)) continue; break;
-      }
-      if (terms.length) {
-        var hay = lc(q.q + ' ' + Object.keys(q.choices || {}).map(function (k) { return q.choices[k]; }).join(' ') + ' ' +
-          q.answerText + ' ' + q.subjectArea + ' ' + q.topic + ' ' + q.subtopic + ' ' + q.id);
-        var ok = true;
-        for (var t = 0; t < terms.length; t++) if (hay.indexOf(terms[t]) < 0) { ok = false; break; }
-        if (!ok) continue;
-      }
+      if (B.flag !== '' && ((s && s.cf) || 0) !== B.flag) continue;
+      if (B.filter !== 'all' && !isState(B.filter, q, s, now)) continue;
+      if (dupCount && !(dupCount[dupKey(q)] > 1)) continue;
+      if (pq.words && !pq.test(q, now)) continue;
       out.push(q);
     }
     var how = QBUI.sortValue('cardbrowser', 'auto');
-    if (how === 'auto') how = (B.filter === 'due' || B.filter === 'rotation') ? 'due' : 'bank';
-    function dueOf(q) { var st = RT.srs.get(q.id); return st && !QBSR.isNew(st) ? st.due : Infinity; }
+    if (how === 'auto') how = B.dupes ? 'dup' : (B.filter === 'due' || B.filter === 'rotation') ? 'due' : 'bank';
+    function st(q) { return RT.srs.get(q.id); }
     function editedAt(q) { var r = St.edits.get(q.id); return r && r.at ? Date.parse(r.at) : 0; }
-    var cmp = {
-      due: function (a, b) { return dueOf(a) - dueOf(b); },
+    var key = {
+      due: function (q) { return propOf('due', st(q), now); },
+      ivl: function (q) { return propOf('ivl', st(q), now); },
+      ease: function (q) { return propOf('ease', st(q), now); },
+      reps: function (q) { return propOf('reps', st(q), now); },
+      lapses: function (q) { return propOf('lapses', st(q), now); },
+      edited: function (q) { return -editedAt(q); }
+    }[how];
+    var cmp = key ? function (a, b) { var x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : 0; } : {
       az: function (a, b) { return QBUI.cmpText(a.q, b.q); },
       area: function (a, b) { return QBUI.cmpText(a.subjectArea, b.subjectArea) || QBUI.cmpText(a.topic, b.topic); },
-      edited: function (a, b) { return editedAt(b) - editedAt(a); },
-      lapses: function (a, b) { var x = RT.srs.get(a.id), y = RT.srs.get(b.id); return ((y && y.lapses) || 0) - ((x && x.lapses) || 0); }
+      source: function (a, b) { return QBUI.cmpText(a.group, b.group) || QBUI.cmpText(a.sheet, b.sheet) || ((+a.no || 0) - (+b.no || 0)); },
+      type: function (a, b) { return QBUI.cmpText(typeKey(a), typeKey(b)); },
+      dup: function (a, b) { var x = dupKey(a), y = dupKey(b); return x < y ? -1 : x > y ? 1 : 0; }
     }[how];
     if (cmp) out = out.map(function (q, i) { return [q, i]; }).sort(function (x, y) { return cmp(x[0], y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
+    if (_cbPrefs.desc) out.reverse();
     return out;
+  }
+
+  function colText(q, now) {
+    var s = stateOf(q.id), fresh = QBSR.isNew(s);
+    switch (_cbPrefs.col) {
+      case 'ivl': return { text: fresh ? '—' : rel((s.ivl || 0) * DAY || 60000), cls: '' };
+      case 'ease': return { text: fresh ? '—' : Math.round((s.ef || 2.5) * 100) + '%', cls: '' };
+      case 'reps': return { text: String((s && s.reps) || 0), cls: '' };
+      case 'lapses': return { text: String((s && s.lapses) || 0), cls: s && s.lapses ? 'due' : '' };
+      case 'right': var a = RT.attempts.get(q.id); return { text: a ? a.correct + '/' + a.n : '—', cls: '' };
+      case 'type': return { text: { mcq: 'MCQ', problem: 'Problem', direct: 'Direct', none: '—' }[typeKey(q)], cls: '' };
+      case 'status': return { text: q.status ? q.status.charAt(0).toUpperCase() + q.status.slice(1) : '—', cls: q.status === 'unchecked' ? 'susp' : '' };
+      default: return dueLabel(q.id, now);
+    }
+  }
+
+  // A list to choose one value from, with Find and Sort when it is long.
+  // opts: { title, items: [{ value, label, count, order }], current, onPick(value), sortKey }
+  function chooseSheet(opts) {
+    var list = h('div', { class: 'pk-list cb-pick' });
+    var rows = opts.items.map(function (it, i) {
+      var el = h('button', { class: 'pk-row' + (it.value === opts.current ? ' on' : ''), onclick: function () { closeSheet(); opts.onPick(it.value); } },
+        h('span', { class: 'pk-name', text: it.label }),
+        it.count != null ? h('span', { class: 'cb-pick-n', text: it.count.toLocaleString() }) : null,
+        h('span', { class: 'pk-check', text: '✓' }));
+      return { it: it, el: el, i: i };
+    });
+    var find = rows.length > 12 ? h('input', { type: 'search', class: 'pk-new cb-find', placeholder: 'Find' }) : null;
+    var sorter = rows.length > 6 && opts.sortKey ? QBUI.sortControl({ key: opts.sortKey, options: [['order', 'List order'], ['az', 'Name A–Z'], ['count', 'Most cards']], onChange: paint }) : null;
+    function paint() {
+      var how = sorter ? sorter.value() : 'order', f = find ? lc(find.value) : '';
+      list.innerHTML = '';
+      rows.slice().sort(function (x, y) {
+        if (x.it.fixed || y.it.fixed) return (y.it.fixed ? 1 : 0) - (x.it.fixed ? 1 : 0) || x.i - y.i;
+        if (how === 'az') return QBUI.cmpText(x.it.label, y.it.label);
+        if (how === 'count') return (y.it.count || 0) - (x.it.count || 0) || x.i - y.i;
+        return x.i - y.i;
+      }).forEach(function (r) { if (!f || r.it.fixed || lc(r.it.label).indexOf(f) >= 0) list.appendChild(r.el); });
+    }
+    if (find) find.addEventListener('input', paint);
+    paint();
+    var top = find || sorter ? h('div', { class: 'pk-top' }, find, sorter ? sorter.el : null) : null;
+    sheet({ title: opts.title, content: h('div', { class: 'pk' }, top, list) });
+    var cur = list.querySelector('.pk-row.on');
+    if (cur && cur.scrollIntoView) setTimeout(function () { cur.scrollIntoView({ block: 'center' }); }, 60);
+  }
+  function countBy(fn) {
+    var c = {};
+    (St.questions || []).forEach(function (q) { var k = fn(q); if (k) c[k] = (c[k] || 0) + 1; });
+    return c;
   }
 
   QBUI.route('cardbrowser', function (params, main) {
     QBUI.setTitle('Card browser');
-    if (params.get('filter')) { B.filter = params.get('filter'); B.selected = null; }
+    var startFilter = params.get('filter'), startSaved = params.get('saved');
+    loadCbPrefs().then(function () {
+      if (startFilter) { B.filter = startFilter; B.selected = null; }
+      if (startSaved != null && _saved[+startSaved]) applySaved(_saved[+startSaved]);
+      if (!CHIPS.some(function (c) { return c[0] === B.filter; })) B.filter = 'all';
+      browserScreen(main);
+    });
+  });
+  function applySaved(sv) {
+    B.query = sv.query || '';
+    var f = sv.f || {};
+    B.filter = f.filter || 'all'; B.area = f.area || ''; B.topic = f.topic || ''; B.type = f.type || ''; B.status = f.status || '';
+    B.flag = f.flag === 0 || f.flag ? f.flag : ''; B.source = f.source || ''; B.dupes = !!f.dupes;
+    B.shown = 60; B.selected = null;
+  }
+
+  function browserScreen(main) {
     var list = h('div', { class: 'group cb-list' });
     var countEl = h('span', { class: 'cb-count' });
     var selBtn = h('button', { class: 'link-btn cb-selbtn' });
     var bar = h('div', { class: 'cb-bar', hidden: 'hidden' });
     var current = [];
 
-    var search = h('input', { type: 'search', placeholder: 'Search cards', value: B.query, autocapitalize: 'off' });
+    // search line with the Options button beside it
+    var search = h('input', { type: 'search', placeholder: 'Search cards', value: B.query, autocapitalize: 'off', class: 'cb-search' });
     var timer = null;
     search.addEventListener('input', function () {
       clearTimeout(timer);
       timer = setTimeout(function () { B.query = search.value; B.shown = 60; paint(); }, 180);
     });
-    main.appendChild(search);
+    var badge = h('span', { class: 'cb-optn' });
+    var optBtn = h('button', { class: 'iconbtn cb-optbtn', 'aria-label': 'Browse options', html: QBUI.icon('sliders'), onclick: function () { optionsSheet(); } }, badge);
+    main.appendChild(h('div', { class: 'cb-searchrow' }, search, optBtn));
+    var hint = h('div', { class: 'cb-hint', hidden: 'hidden' });
+    main.appendChild(hint);
 
     var chips = h('div', { class: 'cb-chips' });
     CHIPS.forEach(function (c) {
-      chips.appendChild(h('button', { class: 'cb-chip' + (B.filter === c[0] ? ' on' : ''), text: c[1], onclick: function () {
-        B.filter = c[0]; B.shown = 60;
-        chips.querySelectorAll('.cb-chip').forEach(function (x) { x.classList.toggle('on', x.textContent === c[1]); });
-        paint();
+      chips.appendChild(h('button', { class: 'cb-chip' + (B.filter === c[0] ? ' on' : ''), 'data-f': c[0], text: c[1], onclick: function () {
+        B.filter = c[0]; B.shown = 60; paint();
       } }));
     });
     main.appendChild(chips);
-
-    // subject area and topic narrowing
-    var areaSel = h('select', { class: 'cb-select' });
-    var topicSel = h('select', { class: 'cb-select' });
-    var areasInBank = {};
-    (St.questions || []).forEach(function (q) { if (q.subjectArea) areasInBank[q.subjectArea] = (areasInBank[q.subjectArea] || 0) + 1; });
-    areaSel.appendChild(h('option', { value: '', text: 'All subject areas' }));
-    var ordered = QBStore.subjectAreas().filter(function (a) { return areasInBank[a]; });
-    Object.keys(areasInBank).sort().forEach(function (a) { if (ordered.indexOf(a) < 0) ordered.push(a); });
-    ordered.forEach(function (a) { areaSel.appendChild(h('option', { value: a, text: a + '  (' + areasInBank[a] + ')' })); });
-    areaSel.value = B.area;
-    function fillTopicSel() {
-      topicSel.innerHTML = '';
-      topicSel.appendChild(h('option', { value: '', text: 'All topics' }));
-      var seen = {};
-      (St.questions || []).forEach(function (q) { if (q.subjectArea === B.area && q.topic) seen[q.topic] = (seen[q.topic] || 0) + 1; });
-      Object.keys(seen).sort().forEach(function (t) { topicSel.appendChild(h('option', { value: t, text: t + '  (' + seen[t] + ')' })); });
-      topicSel.value = B.topic;
-      topicSel.hidden = !B.area;
-    }
-    areaSel.addEventListener('change', function () { B.area = areaSel.value; B.topic = ''; B.shown = 60; fillTopicSel(); paint(); });
-    topicSel.addEventListener('change', function () { B.topic = topicSel.value; B.shown = 60; paint(); });
-    fillTopicSel();
-    main.appendChild(h('div', { class: 'cb-filters' }, areaSel, topicSel));
+    var pills = h('div', { class: 'cb-pills' });
+    main.appendChild(pills);
 
     var overview = h('div', { class: 'cb-overview' });
     main.appendChild(overview);
     var cbSort = QBUI.sortControl({ key: 'cardbrowser', options: CB_SORTS, onChange: function () { B.shown = 60; paint(); } });
-    main.appendChild(h('div', { class: 'cb-tools' }, countEl, cbSort.el, selBtn));
+    var dirBtn = h('button', { class: 'cb-dir', 'aria-label': 'Sort direction', onclick: function () {
+      _cbPrefs.desc = !_cbPrefs.desc; saveCbPrefs(); B.shown = 60; paint();
+    } });
+    main.appendChild(h('div', { class: 'cb-tools' }, countEl, cbSort.el, dirBtn, selBtn));
     main.appendChild(list);
     var more = h('button', { class: 'link-btn', text: 'Show more', onclick: function () { B.shown += 120; paint(true); } });
     main.appendChild(more);
@@ -785,14 +1000,11 @@ var QBCards = (function () {
       B.selected = on ? new Set(firstId ? [firstId] : []) : null;
       paint(true);
     }
-    selBtn.onclick = function () {
-      if (!selecting()) setSelecting(true);
-      else setSelecting(false);
-    };
+    selBtn.onclick = function () { setSelecting(!selecting()); };
 
     function row(q, now) {
       var f = flagOf(q.id);
-      var d = dueLabel(q.id, now);
+      var d = colText(q, now);
       var on = selecting() && B.selected.has(q.id);
       var r = h('div', { class: 'cb-row' + (on ? ' sel' : '') + (isSusp(q.id) ? ' susp' : ''), 'data-id': q.id },
         selecting() ? h('span', { class: 'cb-tick' + (on ? ' on' : '') }) : null,
@@ -837,10 +1049,150 @@ var QBCards = (function () {
       var total = current.length.toLocaleString();
       countEl.textContent = selecting() ? B.selected.size + ' selected of ' + total : total + ' card' + (current.length === 1 ? '' : 's');
       selBtn.textContent = selecting() ? 'Done' : 'Select';
+      dirBtn.textContent = _cbPrefs.desc ? '↓' : '↑';
+      dirBtn.title = _cbPrefs.desc ? 'Descending' : 'Ascending';
+      chips.querySelectorAll('.cb-chip').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-f') === B.filter); });
+      var pq = parseQuery(B.query);
+      hint.hidden = !pq.errors.length;
+      hint.textContent = pq.errors.length ? 'Not understood: ' + pq.errors.join(', ') + '. Options › Search tips lists the terms.' : '';
+      paintPills();
       document.body.classList.toggle('cb-selecting', selecting());
       paintOverview(now);
       paintBar();
       if (keepScroll) window.scrollTo(0, y);
+    }
+    function paintPills() {
+      var act = activeFilters();
+      pills.innerHTML = '';
+      pills.hidden = !act.length;
+      badge.textContent = act.length ? String(act.length) : '';
+      badge.hidden = !act.length;
+      act.forEach(function (a) {
+        pills.appendChild(h('button', { class: 'cb-pill', 'data-k': a.k, 'aria-label': 'Remove ' + a.label, onclick: function () { clearFilter(a.k); B.shown = 60; paint(); } },
+          h('span', { class: 'cb-pill-t', text: a.label }), h('span', { class: 'cb-pill-x', text: '×' })));
+      });
+      if (act.length > 1) pills.appendChild(h('button', { class: 'link-btn cb-clear', text: 'Clear all', onclick: function () { act.forEach(function (a) { clearFilter(a.k); }); B.shown = 60; paint(); } }));
+    }
+
+    // ---- the Options menu ----
+    function optionsSheet() {
+      var nAct = activeFilters().length;
+      sheet({ title: 'Browse options', items: [
+        { label: 'Saved searches', detail: _saved.length ? String(_saved.length) : '', onclick: savedSheet },
+        { label: 'Subject area', detail: B.area || 'Any', onclick: function () {
+          var c = countBy(function (q) { return q.subjectArea; });
+          var order = QBStore.subjectAreas().filter(function (a) { return c[a]; });
+          Object.keys(c).sort().forEach(function (a) { if (order.indexOf(a) < 0) order.push(a); });
+          chooseSheet({ title: 'Subject area', current: B.area, sortKey: 'cbpick',
+            items: [{ value: '', label: 'Any subject area', fixed: true }].concat(order.map(function (a) { return { value: a, label: a, count: c[a] }; })),
+            onPick: function (v) { if (v !== B.area) { B.area = v; B.topic = ''; } B.shown = 60; paint(); } });
+        } },
+        B.area ? { label: 'Topic', detail: B.topic || 'Any', onclick: function () {
+          var c = {};
+          (St.questions || []).forEach(function (q) { if (q.subjectArea === B.area && q.topic) c[q.topic] = (c[q.topic] || 0) + 1; });
+          var order = QBStore.topicsFor(B.area).map(function (t) { return t.name; }).filter(function (t) { return c[t]; });
+          Object.keys(c).sort().forEach(function (t) { if (order.indexOf(t) < 0) order.push(t); });
+          chooseSheet({ title: 'Topic in ' + B.area, current: B.topic, sortKey: 'cbpick',
+            items: [{ value: '', label: 'Any topic', fixed: true }].concat(order.map(function (t) { return { value: t, label: t, count: c[t] }; })),
+            onPick: function (v) { B.topic = v; B.shown = 60; paint(); } });
+        } } : null,
+        { label: 'Card type', detail: optLabel(CB_TYPES, B.type), onclick: function () {
+          var c = countBy(typeKey);
+          chooseSheet({ title: 'Card type', current: B.type,
+            items: CB_TYPES.map(function (t) { return { value: t[0], label: t[1], count: t[0] ? c[t[0]] || 0 : null }; }),
+            onPick: function (v) { B.type = v; B.shown = 60; paint(); } });
+        } },
+        { label: 'Answer status', detail: optLabel(CB_STATUS, B.status), onclick: function () {
+          var c = countBy(function (q) { return lc(q.status || 'unknown'); });
+          chooseSheet({ title: 'Answer status', current: B.status,
+            items: CB_STATUS.map(function (t) { return { value: t[0], label: t[1], count: t[0] ? c[t[0]] || 0 : null }; }),
+            onPick: function (v) { B.status = v; B.shown = 60; paint(); } });
+        } },
+        { label: 'Flag colour', detail: B.flag === '' ? 'Any' : B.flag === 0 ? 'No flag' : FLAGS[B.flag].name, onclick: function () {
+          var its = [{ label: 'Any', on: B.flag === '', onclick: function () { B.flag = ''; paint(); } }];
+          FLAGS.forEach(function (f, i) { if (f) its.push({ label: f.name, swatch: f.color, on: B.flag === i, onclick: function () { B.flag = i; B.shown = 60; paint(); } }); });
+          its.push({ label: 'No flag', on: B.flag === 0, onclick: function () { B.flag = 0; B.shown = 60; paint(); } });
+          sheet({ title: 'Flag colour', items: its });
+        } },
+        { label: 'Source file', detail: B.source || 'Any', onclick: function () {
+          var c = countBy(function (q) { return q.group || q.sheet ? q.group + ' · ' + q.sheet : ''; });
+          var order = Object.keys(c).sort(QBUI.cmpText);
+          chooseSheet({ title: 'Source file', current: B.source, sortKey: 'cbpick',
+            items: [{ value: '', label: 'Any source', fixed: true }].concat(order.map(function (a) { return { value: a, label: a, count: c[a] }; })),
+            onPick: function (v) { B.source = v; B.shown = 60; paint(); } });
+        } },
+        { label: B.dupes ? 'Show all cards, not only duplicates' : 'Find duplicates', detail: B.dupes ? '' : 'same question text', onclick: function () {
+          B.dupes = !B.dupes; B.shown = 60; paint();
+        } },
+        { label: 'Row shows', detail: optLabel(CB_COLS, _cbPrefs.col), onclick: function () {
+          sheet({ title: 'Each row shows', items: CB_COLS.map(function (c) {
+            return { label: c[1], on: _cbPrefs.col === c[0], onclick: function () { _cbPrefs.col = c[0]; saveCbPrefs(); paint(true); } };
+          }) });
+        } },
+        { label: 'Search tips', onclick: tipsSheet },
+        nAct ? { label: 'Clear all filters', danger: true, onclick: function () { activeFilters().forEach(function (a) { clearFilter(a.k); }); B.shown = 60; paint(); } } : null
+      ] });
+    }
+    function tipsSheet() {
+      var rows = [
+        ['flywheel rim', 'both words, anywhere on the card'],
+        ['"belt drive"', 'the exact phrase'],
+        ['-spring', 'cards without the word'],
+        ['area:machine', 'subject area contains "machine"'],
+        ['topic:"gear trains"', 'topic (sub: for subtopic)'],
+        ['source:refresher', 'source file or sheet'],
+        ['type:mcq  type:problem', 'card type (direct, none)'],
+        ['status:unchecked', 'answer status'],
+        ['is:due  is:new  is:suspended', 'also buried, flagged, edited, starred, missed'],
+        ['flag:1  flag:red', 'flag colour; flag:0 has none'],
+        ['prop:ivl>10', 'interval in days; also reps, lapses, ease, due'],
+        ['has:notes', 'also correction, basis, problem'],
+        ['area:none', 'not filed under a subject area']
+      ];
+      var g = h('div', { class: 'sh-info cb-tips' });
+      rows.forEach(function (r) {
+        g.appendChild(h('button', { class: 'sh-info-row cb-tip', onclick: function () {
+          closeSheet();
+          var add = r[0].split('  ')[0];
+          search.value = (search.value ? search.value.trim() + ' ' : '') + add;
+          B.query = search.value; B.shown = 60; paint();
+        } }, h('span', { class: 'k', text: r[0] }), h('span', { class: 'v', text: r[1] })));
+      });
+      sheet({ title: 'Search tips', message: 'Terms can be combined. Tap one to add it to the search.', content: g, cancelText: 'Done' });
+    }
+    function savedSheet() {
+      var g = h('div', { class: 'pk-list' });
+      var sorter = _saved.length > 3 ? QBUI.sortControl({ key: 'cbsaved', options: [['new', 'Newest'], ['az', 'Name A–Z']], onChange: function () { fill(); } }) : null;
+      function fill() {
+        g.innerHTML = '';
+        var how = sorter ? sorter.value() : 'new';
+        var idx = _saved.map(function (_, i) { return i; }).sort(function (a, b) {
+          return how === 'az' ? QBUI.cmpText(_saved[a].name, _saved[b].name) : (_saved[b].at || 0) - (_saved[a].at || 0);
+        });
+        if (!idx.length) g.appendChild(h('div', { class: 'pk-empty', text: 'Nothing saved yet. A saved search keeps the search line and every filter.' }));
+        idx.forEach(function (i) {
+          var sv = _saved[i];
+          g.appendChild(h('div', { class: 'pk-row cb-saved' },
+            h('button', { class: 'grow cb-saved-open', onclick: function () { closeSheet(); applySaved(sv); search.value = B.query; paint(); } },
+              h('span', { class: 'pk-name', text: sv.name }), h('span', { class: 'cb-saved-q', text: describeSaved(sv) })),
+            h('button', { class: 'cb-saved-x', 'aria-label': 'Delete ' + sv.name, text: '×', onclick: function (e) {
+              e.stopPropagation(); _saved.splice(_saved.indexOf(sv), 1); storeSaved(); fill(); toast('Deleted');
+            } })));
+        });
+      }
+      fill();
+      var name = h('input', { type: 'text', class: 'pk-new', placeholder: 'Name this search' });
+      var add = h('button', { class: 'pk-add', text: 'Save', onclick: function () {
+        var n = name.value.trim();
+        if (!n) { toast('Type a name first'); return; }
+        if (!B.query.trim() && !activeFilters().length && B.filter === 'all') { toast('Search or filter first, then save it'); return; }
+        _saved = _saved.filter(function (x) { return lc(x.name) !== lc(n); });
+        _saved.push({ name: n, at: Date.now(), query: B.query, f: { filter: B.filter, area: B.area, topic: B.topic, type: B.type, status: B.status, flag: B.flag, source: B.source, dupes: B.dupes } });
+        storeSaved(); name.value = ''; fill(); toast('Saved: ' + n);
+      } });
+      name.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add.click(); } });
+      sheet({ title: 'Saved searches', content: h('div', { class: 'pk' }, sorter ? h('div', { class: 'pk-top' }, h('span'), sorter.el) : null, g,
+        h('div', { class: 'pk-newrow' }, name, add)), cancelText: 'Done' });
     }
 
     // the cards being studied, by when they come back
@@ -848,14 +1200,12 @@ var QBCards = (function () {
       overview.innerHTML = '';
       if (B.filter !== 'rotation' && B.filter !== 'due') { overview.hidden = true; return; }
       overview.hidden = false;
-      var end = QBSR.nextDayStart(now), buckets = [0, 0, 0, 0], held = 0, ease = 0, n = 0;
+      var end = QBSR.nextDayStart(now), buckets = [0, 0, 0, 0], held = 0;
       current.forEach(function (q) {
         var st = RT.srs.get(q.id);
         if (!st) return;
         if (QBSR.isHidden(st, now)) { held++; return; }
-        n++; ease += st.ef || 2.5;
-        if (st.due <= now) buckets[0]++;
-        else if (st.due < end) buckets[0]++;
+        if (st.due < end) buckets[0]++;
         else if (st.due < end + DAY) buckets[1]++;
         else if (st.due < end + 7 * DAY) buckets[2]++;
         else buckets[3]++;
@@ -867,6 +1217,7 @@ var QBCards = (function () {
     }
     function ids() { return Array.from(B.selected || []); }
     function afterBulk(msg) { toast(msg); paint(true); }
+    function plural(n) { return n + ' card' + (n === 1 ? '' : 's'); }
     function paintBar() {
       bar.hidden = !selecting();
       if (!selecting()) return;
@@ -874,7 +1225,7 @@ var QBCards = (function () {
       var none = !B.selected.size;
       var allSusp = !none && ids().every(isSusp);
       [
-        ['Move', function () { moveSheet(ids(), function (n) { afterBulk('Moved ' + n + ' card' + (n === 1 ? '' : 's')); }); }],
+        ['Move', function () { moveSheet(ids(), function (n) { afterBulk('Moved ' + plural(n)); }); }],
         ['Flag', function () { flagSheet(ids(), function () { paint(true); }); }],
         [allSusp ? 'Unsuspend' : 'Suspend', function () {
           var list2 = ids();
@@ -882,17 +1233,22 @@ var QBCards = (function () {
         }],
         ['More', function () {
           var list3 = ids();
-          sheet({ title: list3.length + ' card' + (list3.length === 1 ? '' : 's') + ' selected', items: [
+          sheet({ title: plural(list3.length) + ' selected', items: [
             { label: 'Select all ' + current.length.toLocaleString(), onclick: function () { B.selected = new Set(current.map(function (q) { return q.id; })); paint(true); } },
             { label: 'Clear selection', onclick: function () { B.selected = new Set(); paint(true); } },
+            list3.length ? { label: 'Card type…', onclick: function () { bulkTypeSheet(list3, function (n) { afterBulk(n ? 'Card type changed on ' + plural(n) : 'Nothing to change'); }); } } : null,
+            list3.length ? { label: 'Find and replace…', onclick: function () { replaceSheet(list3, function (n) { afterBulk(n ? 'Changed ' + plural(n) : 'Nothing matched'); }); } } : null,
             list3.length ? { label: 'Bury until tomorrow', onclick: function () { setBuried(list3, true).then(function () { afterBulk('Buried ' + list3.length); }); } } : null,
             list3.length ? { label: 'Unbury', onclick: function () { setBuried(list3, false).then(function () { afterBulk('Unburied ' + list3.length); }); } } : null,
             list3.length ? { label: 'Set due date…', onclick: function () { dueSheet(list3, function () { paint(true); }); } } : null,
             list3.length ? { label: 'Star', onclick: function () {
               Promise.all(list3.filter(function (id) { return !RT.bookmarks.has(id); }).map(QBUI.toggleBookmark)).then(function () { afterBulk('Starred ' + list3.length); });
             } } : null,
+            list3.length ? { label: 'Remove star', onclick: function () {
+              Promise.all(list3.filter(function (id) { return RT.bookmarks.has(id); }).map(QBUI.toggleBookmark)).then(function () { afterBulk('Star removed from ' + list3.length); });
+            } } : null,
             list3.length ? { label: 'Reset cards…', danger: true, onclick: function () {
-              sheet({ title: 'Reset ' + list3.length + ' cards?', message: 'They become new cards again and their review history is forgotten.',
+              sheet({ title: 'Reset ' + plural(list3.length) + '?', message: 'They become new cards again and their review history is forgotten.',
                 items: [{ label: 'Reset', danger: true, onclick: function () { forget(list3).then(function () { afterBulk('Reset ' + list3.length); }); } }] });
             } } : null
           ] });
@@ -905,7 +1261,68 @@ var QBCards = (function () {
     }
 
     paint();
-  });
+  }
+
+  // Set the card type on several cards; done(number changed).
+  function bulkTypeSheet(idList, done) {
+    sheet({ title: 'Card type for ' + idList.length + ' card' + (idList.length === 1 ? '' : 's'),
+      message: 'Problem-solving cards are reviewed without their options.',
+      items: TYPES.map(function (t) {
+        return { label: t[1], onclick: function () {
+          var edits = idList.map(function (id) { return St.byId[id]; }).filter(function (q) { return q && (q.type || '') !== t[0]; })
+            .map(function (q) { return { id: q.id, fields: { type: t[0] }, original: originalOf(q) }; });
+          if (!edits.length) { done(0); return; }
+          QBStore.saveEdits(edits).then(function (n) { if (window.QBSync) QBSync.changed(); done(n); });
+        } };
+      }) });
+  }
+
+  // Find and replace text on the selected cards, in the manner of Anki's.
+  var FR_FIELDS = [['all', 'All text'], ['q', 'Question'], ['opts', 'Options'], ['answerText', 'Answer text'], ['myNotes', 'My notes']];
+  function replacePlan(idList, find, repl, where, matchCase) {
+    if (!find) return [];
+    var rx = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi');
+    var fields = where === 'all' ? ['q', 'A', 'B', 'C', 'D', 'answerText', 'myNotes'] : where === 'opts' ? ['A', 'B', 'C', 'D'] : [where];
+    var out = [];
+    idList.forEach(function (id) {
+      var q = St.byId[id];
+      if (!q) return;
+      var ch = {};
+      fields.forEach(function (f) {
+        var v = fieldValue(q, f);
+        if (!v) return;
+        var nv = v.replace(rx, repl);
+        if (nv !== v) ch[f] = nv;
+      });
+      if (Object.keys(ch).length) out.push({ id: id, fields: ch, original: originalOf(q) });
+    });
+    return out;
+  }
+  function replaceSheet(idList, done) {
+    var fIn = h('input', { type: 'text', class: 'pk-new', placeholder: 'Find', autocapitalize: 'off' });
+    var rIn = h('input', { type: 'text', class: 'pk-new', placeholder: 'Replace with (empty removes it)', autocapitalize: 'off' });
+    var where = segmented(FR_FIELDS, 'all');
+    var mc = h('input', { type: 'checkbox' });
+    var note = h('div', { class: 'pk-count cb-fr-n' });
+    function count() {
+      var n = replacePlan(idList, fIn.value, rIn.value, where.value(), mc.checked).length;
+      note.textContent = fIn.value ? 'Changes ' + n + ' of ' + idList.length + ' selected card' + (idList.length === 1 ? '' : 's') : idList.length + ' card' + (idList.length === 1 ? '' : 's') + ' selected';
+    }
+    [fIn, rIn].forEach(function (x) { x.addEventListener('input', count); });
+    mc.addEventListener('change', count);
+    where.el.addEventListener('click', function () { setTimeout(count, 0); });
+    var content = h('div', { class: 'cb-fr' }, fIn, rIn, where.el,
+      h('label', { class: 'cb-fr-case' }, mc, h('span', { text: 'Match capitals' })), note);
+    sheet({ title: 'Find and replace', content: content, items: [{ label: 'Replace', keepOpen: true, onclick: function () {
+      if (!fIn.value) { toast('Type what to find'); return; }
+      var plan = replacePlan(idList, fIn.value, rIn.value, where.value(), mc.checked);
+      closeSheet();
+      if (!plan.length) { done(0); return; }
+      QBStore.saveEdits(plan).then(function (n) { if (window.QBSync) QBSync.changed(); done(n); });
+    } }] });
+    count();
+    setTimeout(function () { fIn.focus(); }, 300);
+  }
 
   // Move several cards to one place in the outline.
   function moveSheet(idList, done) {
@@ -931,6 +1348,7 @@ var QBCards = (function () {
   return {
     sheet: sheet, closeSheet: closeSheet, cardMenu: cardMenu, flagOf: flagOf, FLAGS: FLAGS,
     isSusp: isSusp, isBuried: isBuried, parseDays: parseDays, filedUnder: filedUnder,
-    tagRow: tagRow, pickSheet: pickSheet
+    tagRow: tagRow, pickSheet: pickSheet, parseQuery: parseQuery, replacePlan: replacePlan,
+    loadSaved: loadSaved, typeShort: typeShort
   };
 })();
