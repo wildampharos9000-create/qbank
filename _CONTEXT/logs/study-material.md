@@ -37,3 +37,26 @@ Checks: `pack_lint.py` on the 22 lesson packs, 0 errors before and after (warnin
 Published: 20261115-153023 by the background QBank Sync at 15:30 (the 5 changed packs uploaded; "Sync finished OK").
 Not done (needs John): adding the quick-fact boxes and the missing figures; John asked for a report first.
 Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-batchF` (`f1_edits.py`, `f2_survey.py`, `closers.py`, `lf_fix.py`, scan results in `lint\`, copies of the 23 packs before the change in `before\`).
+
+## 2026-11-15 - Machine Design 1 packs: quick-fact boxes and missing figures (F2 follow-up)
+Why: John approved adding what the F2 report found missing (content standard), for the 8 Machine Design 1 packs. The Power Plant packs are a separate batch.
+- Quick facts: 131 `> [!tip] Quick fact` boxes, one or two lines each, at the end of the section they belong to: 14.1 21, 14.2 14, 14.3 13, 14.4 10, 14.5 8, 14.6 9, 14.7 16, MD One Night 40. Each restates a bold rule, table row, Appendix B trap or formula-sheet line already in the same pack; no new facts.
+- New figures (matplotlib, same style as the earlier drawn ones), each with an italic caption: 14.3-39 angle of twist on a shaft length (section 7), 14.3-40 design procedure flow chart (section 8), 14.7-22 load against deflection (section 4), 14.7-23 springs in series and parallel (section 7.1). Rows added to `_work\figures-14.3.md` and `figures-14.7.md`.
+- MD One Night: 44 figures reused from the 14.1, 14.3 and 14.4 packs (and the two new 14.3 drawings), each captioned with its Mallare lesson and slide; a "Figures" line added under the opening paragraphs. Captions note where the slide's letters or symbols differ from the pack's (stress-strain points, G against C, the S_s label on the key slide).
+- Nothing else changed: a line-by-line comparison with the copies in `before\` shows only added lines in all 8 packs.
+- Declauding: lint run on the box text; one box reworded. The "X, not Y" boxes were kept (they are board traps).
+Checks: `pack_lint.py --vault --figures` 0 errors on 14.1 to 14.7 (warnings: 14.3 sections 2, 9, 12 and 14.7 section 9 have no figure). MD One Night: 5 errors, down from 7 (the "no figures" and "no citations" errors are gone); the 5 left come from its older layout (no `[!abstract]`, no folded self-checks, Part F instead of Appendices A to C) and are listed in OPEN.md for John. All four new figures were opened and checked; the load-deflection label was moved once.
+Not done: 16 One Night sections still have no figure (no matching lesson slide); not yet seen in Obsidian or the app (the background QBank Sync publishes it).
+Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-md1-quickfacts` (`qf_specs.py` + `add_quickfacts.py`, `figs.py`, `add_figs.py`, `survey.py`; copies of the 8 packs before the change in `before\`).
+
+## 2026-11-15 - Power Plant packs 9.1 to 9.15: quick-fact boxes, new figures, captions
+Why: follow-up to batch F (F2 report); John approved adding the missing content-standard pieces on 2026-11-15. Power Plant only; the Machine Design 1 packs were done in a separate batch.
+What was added:
+- 123 `> [!tip] Quick fact` boxes, 5 to 14 per pack, each at the end of the section or after the paragraph it belongs to. Every box restates a board trap (Appendix B), bold rule or table entry already in the same pack; no new facts. 9.1, 9.2, 9.12 and 9.14 (no Capote and Mandawe pages) were lifted from the pack only.
+- 9 figures drawn with matplotlib and captioned: 9.1-13 (input, plant, output), 9.6-09 (forced, induced, balanced draft fan arrangements, Section 5), 9.6-10 (gas loop path, Section 6), 9.7-10 (daily load curve with peak and average, Section 1), 9.8-15 (pressure against crank angle with the ignition delay, Section 5.2), 9.12-12 (gas turbine, HRSG and steam turbine, Section 1), 9.14-07 (cost per kWh against load factor, Section 5), 9.14-08 (P, U, F cash-flow diagram, Section 6), 9.15-05 (foundation block with L, a, b, h, Section 4). Curves are schematic, without numbers. Each PNG was opened and fixed before embedding.
+- Captions: the four figures whose caption ended in a footnote marker after the closing asterisk (9.5 feedwater loop, 9.8 four-stroke cycle and plant layout, 9.9 closed cycle) now carry the marker inside the italics; the footnotes are unchanged.
+- Nothing else changed: a line-by-line comparison with the copies in `before\` shows only added lines, apart from the 4 caption lines. Line endings kept (LF).
+- Declauding: lint run on the new box and caption text; 3 boxes reworded. The "X, not Y" boxes were kept (they are board traps).
+Checks: `pack_lint.py --vault` 0 errors on all 15 packs; no caption warnings left. Warnings left: sections with no figure that the report did not mark (lists of advantages, definitions), plus 9.14 Sections 3, 4, 7, 8 and 9.15 Sections 3, 5, 7.
+Not done: not yet seen in Obsidian or the app (the background QBank Sync publishes it).
+Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-ppe-quickfacts` (`apply_qf.py` with the box and figure list, `figs_ppe.py`, `extract.py`, `figs\`, copies of the 15 packs before the change in `before\`).
