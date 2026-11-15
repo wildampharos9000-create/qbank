@@ -16,10 +16,10 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - PIPE Bank 1-2399 #2559: options restored from clock times to scales (1:200, 1:500, 1:1000, 1:100); keyed 1:200 not checked against the Mechanical Code.
   - Lost degree signs (59° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
   - New AERC Day Exams 2 cards UNCHECKED (key rests on an assumption): ADE-52, 119, 128, 133, 191, 194, 233 (brake force direction not stated), 251 (clutch type not stated; uniform wear assumed). Photos 218 and 221 skipped (handbook table needed; no data printed).
+- Batch F (reading packs, 2026-11-15): report in `_CONTEXT\F2-pack-check-2026-11-15.md`. Should Claude now add `[!tip] Quick fact` boxes (lifted from the bold rules and traps already in the packs) and draw the figures marked "worth drawing"? One batch for Machine Design 1 (8 packs), one for Power Plant (15 packs). Default taken: nothing added until John says.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
-- Overnight chain (set up 2026-11-15 03:30): scheduled tasks overnight-batch-c (05:40), overnight-batch-d (10:00), overnight-batch-f (15:00) run batches C, D, F unattended; details in `_CONTEXT\overnight-chain-prompt.md`. Remove this item when F is done.
 - Batch B (Library screen) done 2026-11-15. Waiting for John's feedback from the phone (year groups, bar icons, Pin, Edit names).
 - Batch C (Drill screen) done 2026-11-15 (overnight run). Published 20261115-060023 by the 06:00 sync. Not yet seen in a browser or on the phone.
 - Batch C, choices made without John (say if any should change): Units and Dimensions topics are listed under Physics for Engineers 1 and Power Plant Engineering topics under Power Plant Design with Renewable Energy (taken from their bank entries); trig keys work in degrees; a round can have 1 to 500 problems; at most four scratch pads; topics with nothing at the chosen level are hidden, not greyed.
@@ -28,6 +28,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Batch A was not pushed to GitHub from the chat (attaching the repo was refused). Check after the next background sync that the phone shows the new bottom bar (Today, Library, Review, Drill, Cards) and that `sync\last-sync.log` shows "Reviewer notes: N (M from ...PIPE TUTOR)".
 - Batch E done 2026-11-15 (E1 writing skills, E2 bank skills). For John: on the Claude account, remove the July question-extraction, answer-verification and topic-tagging and upload the three new zips from `QBank App\skills` (steps in its README-INSTALL.md).
 - E2 skills tested on copies only; not yet used on a real batch. The first real extraction (for example REFRESHER SET 6: 51 new questions, 6 look like same-numbers duplicates) is the first full run; note there anything the scripts get wrong.
+- Batch F done 2026-11-15 (overnight run): 6 sentences reworded in 5 Machine Design 1 and Power Plant packs; F2 report written. Batch G (self-updating project) stays open; it is done a little in every batch.
 - Batch A, waiting for John's feedback from the phone: the Review tab lists every note in PIPE TUTOR (reading packs, formula sheets, drill sets written as notes, a problem set solution). If some kinds should not be there, say which.
 
 ## Extraction still to do (order suggested 2026-11-12)
@@ -79,3 +80,5 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Study material
 - Machine Design 1 packs: no independent second check of the arithmetic yet. Lesson diagrams added 2026-11-15 (see logs/study-material.md); not yet looked at in Obsidian or on the phone. 14.3 (5 sections) and 14.7 (2 sections) still have sections with no figure; a redrawn figure could be added there if wanted.
+- Three Power Plant figures have no italic caption (9.5 near line 483, 9.8 lines 122 and 188, 9.9 line 106); one-line fixes, listed in the F2 report.
+- MD One Night Reading Pack has no figures at all (older than the diagram rule); see the F2 report.
