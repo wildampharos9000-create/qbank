@@ -60,3 +60,6 @@ What was added:
 Checks: `pack_lint.py --vault` 0 errors on all 15 packs; no caption warnings left. Warnings left: sections with no figure that the report did not mark (lists of advantages, definitions), plus 9.14 Sections 3, 4, 7, 8 and 9.15 Sections 3, 5, 7.
 Not done: not yet seen in Obsidian or the app (the background QBank Sync publishes it).
 Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-ppe-quickfacts` (`apply_qf.py` with the box and figure list, `figs_ppe.py`, `extract.py`, `figs\`, copies of the 15 packs before the change in `before\`).
+
+## 2026-11-15 - One-night packs dropped
+John said he does not need the one-night pack files. The open item for the MD One Night Reading Pack (16 sections with no figure, 5 old-layout lint errors) was closed without doing it. The files stay in the vault; DECISIONS.md (Writing) now says to skip them.

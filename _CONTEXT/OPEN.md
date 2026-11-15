@@ -79,5 +79,4 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Study material
 - Machine Design 1 packs: no independent second check of the arithmetic yet. Lesson diagrams added 2026-11-15 (see logs/study-material.md); not yet looked at in Obsidian or on the phone. 14.3 (5 sections) and 14.7 (2 sections) still have sections with no figure; a redrawn figure could be added there if wanted.
-- MD One Night Reading Pack (2026-11-15): now has 44 figures reused from the 14.x packs and 40 quick-fact boxes. Still open: 16 sections with no matching lesson figure (A3, A7, A8, B4, B6, B7, B8, C3, C5 to C9, E2, E6, E9; would need redrawing from Khurmi Ch. 4 to 6 and 14), and 5 `pack_lint.py` errors from its older layout (no `[!abstract]` overview, no folded self-checks, formula sheet, errata and self-check in Part F instead of Appendices A to C). Fixing the layout means restructuring the pack: John's call.
 - 14.3 sections 2, 9 and 12 and 14.7 section 9 still have no figure (lint warnings only); 14.3 section 12 was marked worth drawing (solid and hollow cross-sections), but 14.3-02 already shows hollow against solid in section 3.
