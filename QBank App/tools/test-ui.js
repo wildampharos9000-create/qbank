@@ -890,6 +890,126 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   ok($$('#screen .cb-ov').length === 4, 'In rotation shows the due overview');
     ok(w.QBCards.parseDays('1-7').hi === 7 && w.QBCards.parseDays('x') === null, 'due-date input parses ranges');
 
+  // ---------- batch D: card browser like Anki's ----------
+  {
+    const Q = w.QBStore.state.questions, now = Date.now();
+    const cnt = s => { const p = w.QBCards.parseQuery(s); return Q.filter(q => p.test(q, now)).length; };
+    const meN = Q.filter(q => q.subjectArea === 'Machine Elements').length;
+    const meFw = Q.filter(q => q.subjectArea === 'Machine Elements' && /flywheel/i.test(q.q + ' ' + Object.values(q.choices || {}).join(' ') + ' ' + q.answerText + ' ' + q.topic + ' ' + q.subtopic)).length;
+    ok(cnt('area:"machine elements"') >= meN && cnt('area:"machine elements" -flywheel') < cnt('area:"machine elements"'), 'search terms: area:"…" and -word narrow the list');
+    ok(cnt('is:flagged') >= 1 && w.QBCards.parseQuery('flag:purple').test(w.QBStore.state.byId[FW.id], now) && w.QBCards.parseQuery('flag:7').test(w.QBStore.state.byId[FW.id], now), 'search terms: is:flagged, flag:purple and flag:7 find the flagged card');
+    ok(cnt('type:problem') === Q.filter(q => w.QBStore.isProblemType(q.type)).length && cnt('type:mcq') > 0, 'search terms: type:problem and type:mcq');
+    ok(cnt('prop:lapses>=0') === Q.length && cnt('prop:ivl>100000') === 0 && cnt('is:suspended') >= 2, 'search terms: prop: and is:suspended');
+    ok(w.QBCards.parseQuery('is:banana prop:x').errors.length === 2, 'search terms that are not understood are reported');
+    ok(cnt('"belt drive"') <= cnt('belt drive') && cnt('status:unchecked') === Q.filter(q => q.status === 'unchecked').length, 'quoted phrase and status: terms');
+    void meFw;
+
+    await go('#/cardbrowser?filter=all'); await sleep(60);
+    const sIn2 = $('#screen input[type=search]');
+    sIn2.value = ''; sIn2.dispatchEvent(new w.Event('input')); await sleep(260);
+    ok(!!$('#screen .cb-searchrow .cb-optbtn'), 'an Options button sits beside the search box');
+    ok(!$('#screen .cb-select'), 'the subject and topic boxes moved into Options (less on the screen)');
+    const openItem = async t => { const b = $$('.sh.open .sh-item').find(x => x.querySelector('.sh-label') && x.querySelector('.sh-label').textContent === t); if (b) b.click(); await sleep(40); return !!b; };
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    const optLabels = $$('.sh.open .sh-item .sh-label').map(e => e.textContent);
+    ok(['Saved searches', 'Subject area', 'Card type', 'Answer status', 'Flag colour', 'Source file', 'Find duplicates', 'Row shows', 'Search tips'].every(t => optLabels.includes(t)), 'Options lists the filters, columns, saved searches and tips (' + optLabels.length + ' items)');
+    await openItem('Card type');
+    $$('.sh.open .pk-row').find(r => r.querySelector('.pk-name').textContent === 'Problem solving').click(); await sleep(80);
+    const pillT = $$('#screen .cb-pill .cb-pill-t').map(e => e.textContent);
+    const rowsPS = $$('#screen .cb-row').map(r => w.QBStore.state.byId[r.getAttribute('data-id')]);
+    ok(pillT.includes('Problem solving') && rowsPS.length > 0 && rowsPS.every(q => w.QBStore.isProblemType(q.type)), 'Card type filter shows only problem-solving cards, with a pill');
+    ok($('#screen .cb-optn').textContent === '1', 'the Options button counts the filters in use');
+    $('#screen .cb-pill[data-k=type]').click(); await sleep(80);
+    ok(!$('#screen .cb-pill') && $('#screen .cb-optn').hidden, 'tapping a pill removes that filter');
+    // subject area through Options, with counts and Find
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    await openItem('Subject area');
+    ok(!!$('.sh.open .cb-find') && $$('.sh.open .cb-pick-n').length > 5, 'subject area list has Find and card counts');
+    const fi = $('.sh.open .cb-find'); fi.value = 'machine elem'; fi.dispatchEvent(new w.Event('input')); await sleep(10);
+    $$('.sh.open .pk-row').find(r => r.querySelector('.pk-name').textContent === 'Machine Elements').click(); await sleep(100);
+    ok($$('#screen .cb-row').length > 0 && $$('#screen .cb-row').every(r => w.QBStore.state.byId[r.getAttribute('data-id')].subjectArea === 'Machine Elements'), 'subject area filter from Options');
+    // sort with direction
+    const sortSel = $('#screen .cb-tools .sort-select');
+    sortSel.value = 'az'; sortSel.dispatchEvent(new w.Event('change')); await sleep(100);
+    const firstAsc = $$('#screen .cb-row .cb-q').slice(0, 2).map(e => e.textContent);
+    $('#screen .cb-dir').click(); await sleep(100);
+    const firstDesc = $$('#screen .cb-row .cb-q').slice(0, 2).map(e => e.textContent);
+    ok(w.QBUI.cmpText(firstAsc[0], firstAsc[1]) <= 0 && w.QBUI.cmpText(firstDesc[0], firstDesc[1]) >= 0 && firstAsc[0] !== firstDesc[0], 'sort runs either way with the direction button');
+    $('#screen .cb-dir').click(); await sleep(60);
+    ok(Array.from(sortSel.options).map(o => o.value).join() .includes('ivl,ease,reps,lapses'), 'sort offers interval, ease, reviews and lapses');
+    sortSel.value = 'auto'; sortSel.dispatchEvent(new w.Event('change')); await sleep(60);
+    // row column
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    await openItem('Row shows');
+    await openItem('Card type');
+    ok($$('#screen .cb-row .cb-due').every(e => ['MCQ', 'Problem', 'Direct', '—'].includes(e.textContent)), 'each row can show the card type instead of the due date');
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    await openItem('Row shows'); await openItem('Due');
+    // saved search
+    sIn2.value = 'flywheel'; sIn2.dispatchEvent(new w.Event('input')); await sleep(260);
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    await openItem('Saved searches');
+    const nm = $('.sh.open .pk-newrow input'); nm.value = 'Flywheels in ME';
+    $('.sh.open .pk-newrow .pk-add').click(); await sleep(60);
+    const savedKv = await w.QBDB.get('kv', 'cbSaved');
+    ok(Array.isArray(savedKv) && savedKv.some(s => s.name === 'Flywheels in ME' && s.query === 'flywheel' && s.f.area === 'Machine Elements'), 'a search is saved with its filters');
+    w.QBCards.closeSheet(); await sleep(30);
+    await go('#/cards'); await sleep(120);
+    const savedRow = $$('#screen .group-row.nav').find(r => r.textContent.includes('Flywheels in ME'));
+    ok(!!savedRow, 'saved searches are listed on the Cards screen');
+    $('#screen .cb-optbtn') ; // no-op
+    // reset the browser state, then open the saved search
+    await go('#/cardbrowser?filter=all'); await sleep(60);
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    if (!(await openItem('Clear all filters'))) w.QBCards.closeSheet();
+    await go('#/cards'); await sleep(120);
+    if (savedRow) { $$('#screen .group-row.nav').find(r => r.textContent.includes('Flywheels in ME')).click(); await sleep(150); }
+    ok($('#screen input[type=search]').value === 'flywheel' && $$('#screen .cb-pill-t').some(e => e.textContent === 'Machine Elements'), 'opening a saved search brings back its search line and filters');
+    // duplicates
+    $('#screen .cb-pill[data-k=area]').click(); await sleep(60);
+    const sIn3 = $('#screen input[type=search]'); sIn3.value = ''; sIn3.dispatchEvent(new w.Event('input')); await sleep(260);
+    $('#screen .cb-optbtn').click(); await sleep(40);
+    await openItem('Find duplicates'); await sleep(200);
+    const dk = id => (w.QBStore.state.byId[id].q || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const dRows = $$('#screen .cb-row').map(r => r.getAttribute('data-id'));
+    ok(dRows.length >= 2 && dk(dRows[0]) === dk(dRows[1]), 'Find duplicates lists cards with the same question side by side (' + $('#screen .cb-count').textContent + ')');
+    $('#screen .cb-pill[data-k=dupes]').click(); await sleep(200);
+    // bulk card type and find and replace
+    sIn3.value = 'flywheel'; sIn3.dispatchEvent(new w.Event('input')); await sleep(260);
+    $('#screen .cb-selbtn').click(); await sleep(20);
+    const tgt = $$('#screen .cb-row').map(r => r.getAttribute('data-id')).find(id => id !== FW.id && !picked.includes(id) && /flywheel/i.test(w.QBStore.state.byId[id].q) && !w.QBStore.isProblemType(w.QBStore.state.byId[id].type));
+    $$('#screen .cb-row').find(r => r.getAttribute('data-id') === tgt).click(); await sleep(20);
+    $$('.cb-bar .cb-bar-btn').find(b => b.textContent === 'More').click(); await sleep(40);
+    await openItem('Card type…'); await openItem('Problem solving'); await sleep(100);
+    ok(w.QBStore.state.byId[tgt].type === 'Problem solving' && w.QBStore.state.edits.get(tgt).fields.type === 'Problem solving', 'bulk Card type changes the selected card and records an edit for the workbook');
+    const plan = w.QBCards.replacePlan([tgt], 'flywheel', 'FLYWHEELX', 'q', false);
+    ok(plan.length === 1 && /FLYWHEELX/.test(plan[0].fields.q) && !/flywheel/i.test(plan[0].fields.q.replace(/FLYWHEELX/g, '')), 'find and replace plans the change, ignoring capitals');
+    $$('.cb-bar .cb-bar-btn').find(b => b.textContent === 'More').click(); await sleep(40);
+    await openItem('Find and replace…');
+    const frIns = $$('.sh.open .cb-fr input[type=text]');
+    frIns[0].value = 'flywheel'; frIns[0].dispatchEvent(new w.Event('input'));
+    frIns[1].value = 'FLYWHEELX'; frIns[1].dispatchEvent(new w.Event('input')); await sleep(10);
+    ok(/Changes 1 of 1/.test($('.sh.open .cb-fr-n').textContent), 'find and replace says how many cards it will change');
+    await openItem('Replace'); await sleep(120);
+    ok(/FLYWHEELX/.test(w.QBStore.state.byId[tgt].q) && 'q' in w.QBStore.state.edits.get(tgt).fields, 'find and replace edits the question and records it for the workbook');
+    $('#screen .cb-selbtn').click(); await sleep(20);
+    await w.QBStore.revertEdit(tgt);
+    // card menu from the browser offers Preview
+    $$('#screen .cb-row')[0].click(); await sleep(40);
+    ok($$('.sh.open .sh-item .sh-label').some(e => e.textContent === 'Preview card'), 'the card menu in the browser offers Preview card');
+    w.QBCards.closeSheet(); await sleep(30);
+    sIn3.value = ''; sIn3.dispatchEvent(new w.Event('input')); await sleep(260);
+    // card type dropdown on the front of the card
+    const tc = Q.find(q => q.type === 'Theory' && q.kind === 'mcq' && !w.QBStore.state.edits.has(q.id));
+    await go('#/q?id=' + encodeURIComponent(tc.id)); await sleep(80);
+    const tt = $('#screen .tagrow .tag-type');
+    ok(!!tt && tt.textContent.includes('MCQ'), 'the front of the card shows its type (MCQ) as a dropdown');
+    tt.click(); await sleep(40);
+    await openItem('Problem solving'); await sleep(150);
+    ok(w.QBStore.state.byId[tc.id].type === 'Problem solving' && $('#screen .tagrow .tag-type').textContent.includes('Problem solving'), 'choosing Problem solving on the card front changes the card type');
+    await w.QBStore.revertEdit(tc.id);
+  }
+
   // sync payload and upload (GitHub mocked)
   const pl = w.QBSync.payloads();
   const ed = pl.find(p => p.path === 'sync/phone-edits.json').body;
