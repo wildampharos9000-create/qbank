@@ -29,8 +29,6 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Batch E done 2026-11-15 (E1 writing skills, E2 bank skills). For John: on the Claude account, remove the July question-extraction, answer-verification and topic-tagging and upload the three new zips from `QBank App\skills` (steps in its README-INSTALL.md).
 - E2 skills tested on copies only; not yet used on a real batch. The first real extraction (for example REFRESHER SET 6: 51 new questions, 6 look like same-numbers duplicates) is the first full run; note there anything the scripts get wrong.
 - Batch A, waiting for John's feedback from the phone: the Review tab lists every note in PIPE TUTOR (reading packs, formula sheets, drill sets written as notes, a problem set solution). If some kinds should not be there, say which.
-- Machine Design 1 diagrams (rule of 2026-11-15): add the lesson diagrams to packs 14.1 to 14.7 and the 7 reviewers, using the new figure survey on the lessons in `Downloads\drive-download-20261115T020431Z-1-001` (01 Intro to 07 Springs). Lint today: 14.4 and 14.5 have no figures, every reviewer has none.
-- For John: upload the rebuilt `reading-pack-builder.zip` and `reviewer-builder.zip` (diagram rules) to the Claude account.
 
 ## Extraction still to do (order suggested 2026-11-12)
 1. Photo sets next (AERC DAY EXAMS done 2026-11-13: 226 new of 262; MD 500 ELEMENTS done 2026-11-13: 59 new of 502; MD Problems 3 done 2026-11-13; REFRESHER SET 1 done 2026-11-13: 47 new of 100; REFRESHER SET 2 done 2026-11-13: 38 new of 100).
@@ -80,4 +78,4 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - The PowerShell changes of 2026-11-12 (batch files, progress bars, sync step for the work record) have not been seen running in a chat; check `sync\last-sync.log` after the next background sync.
 
 ## Study material
-- Machine Design 1 packs: no independent second check of the arithmetic yet; figures are generated, none taken from the slides.
+- Machine Design 1 packs: no independent second check of the arithmetic yet. Lesson diagrams added 2026-11-15 (see logs/study-material.md); not yet looked at in Obsidian or on the phone. 14.3 (5 sections) and 14.7 (2 sections) still have sections with no figure; a redrawn figure could be added there if wanted.
