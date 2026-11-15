@@ -54,6 +54,15 @@ Full treatment, derivations and every worked step: [[14.2 Tolerances and Manufac
 | Worst-case stack-up | Sum of basic sizes ± sum of tolerances |
 | Change of fit with temperature | $(\alpha_{\text{hole part}} - \alpha_{\text{shaft part}})\,d\,\Delta T$ added to the clearance |
 
+![[14.2-03-limits-of-size.png|420]]
+*Upper and lower limits of hole and shaft, tolerance of each, and the allowance between them. Slide 4.*
+
+![[14.2-01-tolerance-zones-three-fits.png|420]]
+*Tolerance zones of hole and shaft for clearance, transition and interference fits. Slide 7.*
+
+![[14.2-19-tolerance-stack-up.png|420]]
+*Stack-up: the tolerances of plates A to D add in the total width X. Slide 22.*
+
 | Symbol in an ISO code | Meaning |
 |---|---|
 | Capital letter | Hole fundamental deviation (position of zone) |
@@ -61,6 +70,12 @@ Full treatment, derivations and every worked step: [[14.2 Tolerances and Manufac
 | Number | IT grade (size of zone); lower is tighter |
 | H | Hole with lower deviation zero (hole-basis) |
 | h | Shaft with upper deviation zero (shaft-basis) |
+
+![[14.2-12-hole-basis-and-shaft-basis.png|420]]
+*Hole-basis system (hole fixed) and shaft-basis system (shaft fixed). Slide 13.*
+
+![[14.2-14-fundamental-deviation-letters.png|420]]
+*Fundamental deviation letters: where each tolerance zone sits against the basic size. Slide 17.*
 
 ## 3. Worked answers
 

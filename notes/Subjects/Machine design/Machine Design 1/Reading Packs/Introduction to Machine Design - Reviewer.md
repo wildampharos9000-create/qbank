@@ -67,6 +67,9 @@ Full treatment, derivations and every worked step: [[14.1 Introduction to Machin
 | Punching force | $F = \tau_{ult}\,\pi d\,t$ | round hole |
 | Factor of safety | $N = \sigma_y/\sigma_w$ | ultimate strength for brittle materials |
 
+![[14.1-07-bearing-stress-lap-joint.png|420]]
+*Bearing stress: the projected area d × t of the hole carries the load. Slide 10.*
+
 **Strain and elastic constants**
 
 | Quantity | Formula |
@@ -78,6 +81,9 @@ Full treatment, derivations and every worked step: [[14.1 Introduction to Machin
 | Bulk modulus | $K = \sigma/\varepsilon_v$ |
 | Relations | $E = 2G(1+\nu) = 3K(1-2\nu) = 9KG/(3K+G)$ |
 
+![[14.1-11-poissons-ratio.png|420]]
+*Poisson's ratio: lateral strain over longitudinal strain. Slide 15.*
+
 **Thermal, impact, energy**
 
 | Quantity | Formula |
@@ -87,6 +93,12 @@ Full treatment, derivations and every worked step: [[14.1 Introduction to Machin
 | Thermal stress, with a gap | $\sigma = E(\alpha L\Delta T - \text{gap})/L$ |
 | Impact stress | $\sigma' = \sigma_{st}\left(1 + \sqrt{1 + 2h/\delta_{st}}\right)$ |
 | Modulus of resilience | $U_r = \sigma_y^2/(2E)$ |
+
+![[14.1-14-impact-on-collar.png|420]]
+*Impact: weight W falls through h onto the collar and stretches the bar by δl. Slide 19.*
+
+![[14.1-15-toughness-and-resilience.png|420]]
+*Toughness is the whole area under the curve; resilience the elastic part only. Slide 20.*
 
 **Torsion and bending**
 
@@ -99,12 +111,18 @@ Full treatment, derivations and every worked step: [[14.1 Introduction to Machin
 | Parallel shafts | $\theta$ equal, $T$ adds, $T_1/T_2 = J_1G_1/(J_2G_2)$ for equal lengths |
 | Bending stress | $\sigma_b = Mc/I$; solid round: $32M/(\pi d^3)$ |
 
+![[14.1-16-torsion-shear-element.png|420]]
+*Torsion: shear stress grows linearly to τ_max = Tr/J at the surface. Slide 21.*
+
 **Cyclic stress**
 
 | Quantity | Formula |
 |---|---|
 | Mean stress | $\sigma_m = (\sigma_{max} + \sigma_{min})/2$ |
 | Alternating stress | $\sigma_a = (\sigma_{max} - \sigma_{min})/2$ |
+
+![[14.1-21-fluctuating-stress-types.png|420]]
+*Reversed, repeated and fluctuating stress cycles, with mean and alternating parts. Slide 25.*
 
 ## 3. Worked answers
 

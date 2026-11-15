@@ -50,12 +50,27 @@ Full treatment, derivations and every worked step: [[14.6 Power Screws]].
 | Efficiency | $\eta = \dfrac{WL}{2\pi T_{total}} = \dfrac{T_0}{T_{total}}$, $T_0 = \dfrac{W d_m}{2}\tan\alpha$ |
 | Efficiency, square thread, no collar | $\eta = \tan\alpha/\tan(\alpha + \phi)$ |
 
+![[14.6-07-development-of-a-screw.png|420]]
+*One turn unwrapped: base πd_m, rise L, lead angle α. Slide 7.*
+
+![[14.6-08-forces-raising-load.png|420]]
+*Raising the load: effort P, load W, normal reaction, friction down the plane. Slide 8.*
+
+![[14.6-05-screw-jack-and-thrust-collar.png|420]]
+*Screw jack with lever, and the thrust collar that adds the collar torque. Slide 5.*
+
 | Thread | $\beta$ | $\sec\beta$ |
 |---|---|---|
 | Square | 0° | 1.000 |
 | Acme | 14.5° | 1.033 |
 | Metric trapezoidal | 15° | 1.035 |
 | V | 30° | 1.155 |
+
+![[14.6-10-flank-angle-normal-reaction.png|420]]
+*Sloping flank: the normal reaction tilts by β, so μ becomes μ sec β. Slide 12.*
+
+![[14.6-01-screw-efficiency-versus-lead-angle.png|420]]
+*Efficiency of a square thread against lead angle, redrawn from the formula (slide 18 chart).*
 
 ## 3. Worked answers
 

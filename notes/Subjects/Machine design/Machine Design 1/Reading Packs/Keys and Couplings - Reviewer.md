@@ -50,6 +50,15 @@ Full treatment, derivations and every worked step: [[14.4 Keys and Couplings]].
 | Shaft strength factor | $e = 1 - 0.2(w/d) - 1.1(h/d)$, $h$ = keyway depth $= t/2$ |
 | Torque of a keyed shaft | $T = e\,(\pi/16)\,S_s\,d^3$ |
 
+![[14.4-04-square-and-rectangular-sunk-key.png|420]]
+*Square sunk key (b = h) and rectangular sunk key (b > h). Slide 9.*
+
+![[14.4-12-key-shear-and-crushing-areas.png|420]]
+*Shearing area w × L and crushing area (h/2) × L of a key. The slide labels the crushing stress S_s; it is S_c. Slide 16.*
+
+![[14.4-14-keyway-in-shaft-proportions.png|420]]
+*Keyway proportions: width D/4, depth D/8. Slide 18.*
+
 **Muff coupling**
 
 | Quantity | Formula |
@@ -57,6 +66,9 @@ Full treatment, derivations and every worked step: [[14.4 Keys and Couplings]].
 | Sleeve | $D = 2d + 13\ \text{mm}$; $L = 3.5d$ |
 | Sleeve stress | $\tau_c = 16TD/[\pi(D^4 - d^4)]$ |
 | Key length per shaft | $l = L/2$ |
+
+![[14.4-16-sleeve-muff-coupling.png|420]]
+*Sleeve (muff) coupling. Slide 29.*
 
 **Flange coupling**
 
@@ -68,6 +80,12 @@ Full treatment, derivations and every worked step: [[14.4 Keys and Couplings]].
 | Bolts, shear | $T = n\,(\pi/4)\,d_1^2\,\tau_b\,(D_1/2)$ |
 | Bolts, crushing | $T = n\,d_1\,t_f\,\sigma_{cb}\,(D_1/2)$ |
 | Design torque | $T_{max} = T_{mean} \times SF$ |
+
+![[14.4-24-unprotected-flange-coupling-proportions.png|420]]
+*Flange coupling proportions: D = 2d, L = 1.5d, D1 = 3d, D2 = 4d, flange thickness tf. Slide 39.*
+
+![[14.4-25-bolt-shear-forces-on-pitch-circle.png|420]]
+*Bolt forces P on the pitch circle D, bolt diameter d1. Slide 40.*
 
 ## 3. Worked answers
 
