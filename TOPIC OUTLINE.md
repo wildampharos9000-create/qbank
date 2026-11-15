@@ -503,8 +503,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Vibration & isolation (6)
 
 - **Combined Cycle Power Plants** (11)
-    - Set up and operation (2)  <!-- added by outline_sync -->
-    - Types, components, and layout (1)  <!-- added by outline_sync -->
+    - Set up and operation (2)
+    - Types, components, and layout (1)
 - **Geothermal Power Plants** (40)
 ## 4th Year - 2nd Semester
 
