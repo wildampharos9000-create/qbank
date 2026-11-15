@@ -4197,7 +4197,7 @@ $$
 > **Notes**
 >
 > - In (a) the stress is tiny: rigidity, not strength, sizes a camshaft or spindle.
-> - Rule (b) is really a stress limit in disguise. Since $\theta/L = 2\tau/(G d)$, "1° in 20d" means $\tau = G(\pi/180)/40 = 34.9$ MPa for $G = 80$ GPa, whatever the diameter.
+> - Rule (b) is a stress limit. Since $\theta/L = 2\tau/(G d)$, "1° in 20d" means $\tau = G(\pi/180)/40 = 34.9$ MPa for $G = 80$ GPa, whatever the diameter.
 
 > [!example] Example 14.16. Hollow versus solid shafts
 > **Problem.** (a) Compare the weight, strength and torsional stiffness of a hollow shaft with those of a solid shaft of the **same outside diameter**, when $d_i = d_o/2$. (b) Compare the strength and stiffness when the two shafts have the **same weight** instead.
