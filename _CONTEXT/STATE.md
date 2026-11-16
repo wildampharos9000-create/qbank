@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-16 23:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-17 01:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20795 cards** in 93 sheets; workbook saved 2026-11-16 23:00
@@ -9,18 +9,20 @@
 - newest backup: `backups\master-pre-verify-ibong-pipe-p3-20261116-001730.xlsx` (30 backups kept)
 
 ## App
-- web/manifest.json version **20261116-230217** (built 2026-11-16T15:02:17.748Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261117-013043** (built 2026-11-16T17:30:43.562Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-16 23:02
-- phone-edits.json from 2026-11-16 23:00: 1 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-17 01:31
+- phone-edits.json from 2026-11-17 01:30: 1 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-16 22:35): 2374 questions found, 877 already in the bank, 1485 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-17 01:35): 2374 questions found, 873 already in the bank, 1489 new
 - card classifier last run 2026-11-16 23:02; nothing applied
-- study vault: 38 reading packs, 9 reviewers, 10 drills
+- study vault: 38 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261116-230217 (was 20261116-223042); note: Synced from the PC
+- app published as version 20261117-013043 (was 20261117-010034); note: Synced from the PC
+- vault reviewers: 9 -> 11
+- vault drills: 10 -> 12
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |

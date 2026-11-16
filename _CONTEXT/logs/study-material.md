@@ -63,3 +63,11 @@ Scripts: `Set aside (not for extraction)\Old work files\scripts-2026-11-15-ppe-q
 
 ## 2026-11-15 - One-night packs dropped
 John said he does not need the one-night pack files. The open item for the MD One Night Reading Pack (16 sections with no figure, 5 old-layout lint errors) was closed without doing it. The files stay in the vault; DECISIONS.md (Writing) now says to skip them.
+
+## 2026-11-17 - Gas turbine and hydroelectric reviewers and drills (PPE); MD1 and geothermal/combined cycle checked
+Asked for reviewers and drills on gas turbine, hydroelectric, geothermal, combined cycle (PPE) and screws and fasteners, power screws, springs (MD1), for exams on 2026-11-18.
+- Already existing, left as they are: MD1 reviewers and drills for fasteners, power screws and springs (lint 0 errors, drill_check all good); geothermal and combined cycle reviewers and drills (drills pass drill_check; the two reviewers use older section names and have no figures, so `reviewer_lint` reports 4 errors each, not reworked).
+- New, in `PROJECT\Subjects\Power and Industrial Plant Engineering\Power Plant Engineering\Reading Packs\`: `Gas Turbine Power Plants - Reviewer.md` + `ppe-gas-turbine.drill.json` (16 formulas, 7 fresh-number problems, 12 terms, 10 theory); `Hydroelectric Power Plants - Reviewer.md` + `ppe-hydroelectric.drill.json` (19 formulas, 9 problems, 15 terms, 12 theory). Built from lessons 9.9 and 9.10 and the PIPE TUTOR formula sheet; 3 to 4 figures each, reused from the lesson's Images.
+- Checks run: `reviewer_lint.py` 0 errors, 0 warnings on both; `drill_check.js` all good (300 draws per problem). Worked answers recomputed in Python; the ideal Brayton case matches the PIPE TUTOR drill MG1 answers.
+- Not run: declauding skill pass (prose is terse lists taken from the lesson); not seen in the app. SYNC.bat not run (needs John's yes); the background QBank Sync publishes it.
+- Script: `Set aside (not for extraction)\Old work files\scripts-2026-11-17-gt-hydro\drills.py`.
