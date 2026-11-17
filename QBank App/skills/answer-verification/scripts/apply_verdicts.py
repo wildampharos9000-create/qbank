@@ -18,10 +18,16 @@ verdicts.txt: one block per card, opened by "@ <CardID>":
     basis: one or two plain sentences: the rule or computation in short, and its source
     set Question: ...          replace a field (Question, A, B, C, D, Type, Correction)
     set D: 16.79 kW
+    set Answer text: 12.5 kW   Direct answer cards only (Type = "Direct answer", no options,
+                               Answer letter "-" or blank): fixes the printed answer. Needs
+                               "corrected" or "rewritten" in grade, e.g.
+                               grade: checked; printed answer corrected
+                               Such a card takes no "key:" line; Answer is left as it is.
     quarantine: <why>          move the card to the _QUARANTINE sheet instead (nothing else needed)
 Lines starting with # are ignored. "basis" and "set" values run to the end of the line.
 
-Written per card: the set fields, Answer, Answer text (rebuilt from the key's options),
+Written per card: the set fields, Answer, Answer text (rebuilt from the key's options;
+for a Direct answer card only what "set Answer text" says),
 Status, Basis = "[grade] basis", MY NOTES = basis without the bracket. Flag is left alone.
 
 Refusals (nothing is written while any remain):
@@ -29,6 +35,7 @@ Refusals (nothing is written while any remain):
     or a card that changed since pick.py read it
   * Status not one of the three words; basis missing or under 25 characters
   * a key letter whose option is empty; text changed with no "corrected"/"rewritten" in grade
+  * "set Answer text" on a card whose Type is not Direct answer; "key:" on a Direct answer card
   * UNCHECKED with a basis that says the key is wrong (that is UNKNOWN, or fix the key)
   * the workbook changed on disk while this ran, or Excel holds it open
 """
@@ -40,7 +47,7 @@ QBANK = os.path.dirname(APP)
 BANK = os.environ.get('QB_BANK') or os.path.join(QBANK, 'MASTER Question Bank.xlsx')
 BACKUPS = os.path.join(os.path.dirname(BANK), 'backups') if os.environ.get('QB_BANK') else os.path.join(APP, 'backups')
 SNAP = ['Question', 'A', 'B', 'C', 'D', 'Answer', 'Answer text', 'Status', 'Basis']
-SETTABLE = ('Question', 'A', 'B', 'C', 'D', 'Type', 'Correction')
+SETTABLE = ('Question', 'A', 'B', 'C', 'D', 'Type', 'Correction', 'Answer text')
 STATUSES = ('CONFIRMED', 'UNCHECKED', 'UNKNOWN')
 
 
@@ -126,7 +133,14 @@ def main():
         old_key = s(get('Answer')).upper()
         key = s(b.get('key') or old_key).upper().replace(' ', '')
         opts = {L: s(new.get(L, get(L))) for L in 'ABCD'}
-        if key:
+        direct = s(get('Type')).lower() == 'direct answer'
+        if 'Answer text' in new and not direct:
+            errs.append('%s: "set Answer text" only works on Direct answer cards' % tagc)
+        if direct and b.get('key'):
+            errs.append('%s: Direct answer card takes no "key:" line; use "set Answer text"' % tagc)
+        if direct:
+            key = old_key
+        elif key:
             if any(not opts.get(L) for L in key.split(',')):
                 errs.append('%s: key %s points at an empty option' % (tagc, key))
             else:
@@ -136,7 +150,8 @@ def main():
         grade = b.get('grade') or ('checked; key changed %s -> %s' % (old_key or '-', key) if key != old_key else 'checked')
         if key != old_key and 'key changed' not in grade and 'accepted' not in grade:
             errs.append('%s: key changes %s -> %s but grade does not say "key changed"' % (tagc, old_key, key))
-        if any(k in b['set'] for k in ('Question', 'A', 'B', 'C', 'D')) and not re.search(r'corrected|rewritten|restored|completed', grade):
+        at_changed = 'Answer text' in b['set'] and s(b['set']['Answer text']) != s(get('Answer text'))
+        if (at_changed or any(k in b['set'] for k in ('Question', 'A', 'B', 'C', 'D'))) and not re.search(r'corrected|rewritten|restored|completed', grade):
             errs.append('%s: text changed; say so in grade ("printed text corrected", "option C rewritten")' % tagc)
         if status == 'UNCHECKED' and re.search(r'\b(key|answer) is wrong\b|\bwrong key\b', basis, re.I):
             errs.append('%s: UNCHECKED but the basis says the key is wrong: fix the key, or use UNKNOWN' % tagc)

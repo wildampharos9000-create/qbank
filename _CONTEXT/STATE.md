@@ -1,28 +1,26 @@
-# STATE (written by tools\context.py at 2026-11-18 00:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-18 04:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **20828 cards** in 95 sheets; workbook saved 2026-11-18 00:33
+- **20828 cards** in 95 sheets; workbook saved 2026-11-18 01:03
 - by group: MD 5506, MESL 7190, PIPE 8132
 - by status: CONFIRMED 19932, UNCHECKED 884, UNKNOWN 12
-- by type: Theory 10162, Problem solving 9272, (blank) 927, Direct answer 467
+- by type: Theory 10163, Problem solving 9272, (blank) 926, Direct answer 467
 - _QUARANTINE sheet: 83 rows
-- newest backup: `backups\master-pre-verify-unchecked-p03-20261118-003250.xlsx` (40 backups kept)
+- newest backup: `backups\master-pre-classify-20261118-010147.xlsx` (41 backups kept)
 
 ## App
-- web/manifest.json version **20261118-000132** (built 2026-11-17T16:01:32.927Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261118-040026** (built 2026-11-17T20:00:26.141Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-18 00:31
-- phone-edits.json from 2026-11-18 00:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-18 04:00
+- phone-edits.json from 2026-11-18 04:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-17 23:35): 2374 questions found, 873 already in the bank, 1489 new
-- card classifier last run 2026-11-18 00:01; nothing applied
+- reading program (To extract\_READ\STATUS.md, 2026-11-18 04:05): 2276 questions found, 830 already in the bank, 1434 new
+- card classifier last run 2026-11-18 01:03; 1 cards changed, 0 left alone because they had changed.
 - study vault: 38 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- bank: 20828 cards (-2)
-  - MD: 5507 -> 5506
-  - PIPE: 8133 -> 8132
+- app published as version 20261118-040026 (was 20261118-033025); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
