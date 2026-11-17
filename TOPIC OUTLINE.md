@@ -110,10 +110,10 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Complex numbers (105)
     - Vectors (41)
 
-### Basic Electrical Engineering  (85)
-- **Electrical fundamentals & circuits** (85)
+### Basic Electrical Engineering  (84)
+- **Electrical fundamentals & circuits** (84)
     - Capacitance, inductance & AC basics (31)
-    - Electrical power & energy (30)
+    - Electrical power & energy (29)
     - Ohm's law & resistance (15)
     - Circuits & network laws (9)
 
@@ -250,7 +250,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Types & configuration (10)
     - LMTD & effectiveness (17)
 
-### Machine Shop Theory  (763)
+### Machine Shop Theory  (762)
 - **Measuring tools & metrology** (97)
     - Measuring tools & metrology (53)
     - Instruments & practice (22)
@@ -260,13 +260,13 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 - **Tolerances, fits & standards** (50)
     - Tolerances, fits & standards (48)
     - Tolerances — fundamentals (2)
-- **Machine tools & operations** (616)
+- **Machine tools & operations** (615)
     - Lathe & turning (161)
     - Drilling, boring & reaming (116)
     - Grinding & surface finishing (87)
     - Shaping, planing & broaching (65)
     - Milling & indexing (78)
-    - Cutting tools & tool geometry (50)
+    - Cutting tools & tool geometry (49)
     - Speeds, feeds & machining time (43)
     - Jigs, fixtures & gear cutting (16)
 

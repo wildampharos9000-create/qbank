@@ -1,18 +1,18 @@
-# STATE (written by tools\context.py at 2026-11-18 00:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-18 00:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **20830 cards** in 95 sheets; workbook saved 2026-11-17 23:49
-- by group: MD 5507, MESL 7190, PIPE 8133
-- by status: CONFIRMED 19771, UNCHECKED 1059
-- by type: Theory 10164, Problem solving 9272, (blank) 927, Direct answer 467
-- _QUARANTINE sheet: 81 rows
-- newest backup: `backups\master-pre-rs6-20261117.xlsx` (32 backups kept)
+- **20828 cards** in 95 sheets; workbook saved 2026-11-18 00:33
+- by group: MD 5506, MESL 7190, PIPE 8132
+- by status: CONFIRMED 19932, UNCHECKED 884, UNKNOWN 12
+- by type: Theory 10162, Problem solving 9272, (blank) 927, Direct answer 467
+- _QUARANTINE sheet: 83 rows
+- newest backup: `backups\master-pre-verify-unchecked-p03-20261118-003250.xlsx` (40 backups kept)
 
 ## App
 - web/manifest.json version **20261118-000132** (built 2026-11-17T16:01:32.927Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-18 00:02
-- phone-edits.json from 2026-11-18 00:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-18 00:31
+- phone-edits.json from 2026-11-18 00:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
 - reading program (To extract\_READ\STATUS.md, 2026-11-17 23:35): 2374 questions found, 873 already in the bank, 1489 new
@@ -20,10 +20,9 @@
 - study vault: 38 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- bank: 20830 cards (+35)
-  - MD: 5494 -> 5507
-  - MESL: 7168 -> 7190
-- app published as version 20261118-000132 (was 20261117-233032); note: Synced from the PC
+- bank: 20828 cards (-2)
+  - MD: 5507 -> 5506
+  - PIPE: 8133 -> 8132
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
