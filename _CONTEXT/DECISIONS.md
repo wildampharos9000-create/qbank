@@ -21,6 +21,7 @@ Changed only when a decision changes; the log entry that changed it is named in 
 
 ## Batch workflow
 - One batch per thread (one reviewer, or one app change).
+- Helpers (2026-11-17, John): long or repetitive work goes to the seven helpers in `QBank App\agents` (Haiku for sorting and running scripts; Sonnet for mapping, extracting, checking keys, writing notes and code; no Opus helper, Opus is the main session). Helpers only prepare and check; the main session does every write to the master workbook, one result at a time. Routing list in `Desktop\Claude\CLAUDE.md`.
 - Heavy work in files and scripts; only short summaries in chat.
 - Files sent to the PC are committed under a NEW name and their md5 checked (same-name commits can arrive stale).
 - Closing sequence after bank changes: `qbank_lint.py <QBANK>` -> `node tools/build-data.js` -> copy `web/data/bank.json` to `android/app/src/main/assets/www/data/bank.json` -> md5 both -> `node tools/test-logic.js`.

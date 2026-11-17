@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-17 10:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-17 23:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20795 cards** in 93 sheets; workbook saved 2026-11-16 23:00
@@ -9,19 +9,18 @@
 - newest backup: `backups\master-pre-verify-ibong-pipe-p3-20261116-001730.xlsx` (30 backups kept)
 
 ## App
-- web/manifest.json version **20261117-100006** (built 2026-11-17T02:00:06.824Z, minShell 2, 583 files); note: 
+- web/manifest.json version **20261117-233032** (built 2026-11-17T15:30:32.089Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-17 09:30
-- phone-edits.json from 2026-11-17 09:59: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-17 23:30
+- phone-edits.json from 2026-11-17 23:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-17 10:05): 2374 questions found, 873 already in the bank, 1489 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-17 23:35): 2374 questions found, 873 already in the bank, 1489 new
 - card classifier last run 2026-11-16 23:02; nothing applied
 - study vault: 38 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- changed `web/js/drill.js` (md5 b24c51416db020d4654e76ce724f7969, was e1889930; file time 2026-11-17 09:48)
-- app published as version 20261117-100006 (was 20261117-093019); note: 
+- app published as version 20261117-233032 (was 20261117-230027); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -84,7 +83,7 @@
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | ae9452bed043eba8e800d36f29ffb300 | 2026-11-15 10:07 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
-| web/js/drill.js | b24c51416db020d4654e76ce724f7969 | 2026-11-17 09:48 |
+| web/js/drill.js | b24c51416db020d4654e76ce724f7969 | 2026-11-17 10:15 |
 | web/js/parser.js | db51308540620816c3747b155465bb4d | 2026-11-12 15:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
 | web/js/store.js | 4cd9e599ddadc9ef02858ead7b98284c | 2026-11-12 15:32 |

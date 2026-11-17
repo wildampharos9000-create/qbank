@@ -516,3 +516,39 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-17 10:15
 - changed `web/js/drill.js` (md5 b24c51416db020d4654e76ce724f7969, was e1889930; file time 2026-11-17 09:48)
 - app published as version 20261117-100006 (was 20261117-093019); note: 
+
+## 2026-11-17 10:45
+- app published as version 20261117-103022 (was 20261117-100006); note: Synced from the PC
+
+## 2026-11-17 11:15
+- app published as version 20261117-110021 (was 20261117-103022); note: Synced from the PC
+
+## 2026-11-17 16:45
+- app published as version 20261117-163043 (was 20261117-110021); note: Synced from the PC
+
+## 2026-11-17 17:15
+- app published as version 20261117-170051 (was 20261117-163043); note: Synced from the PC
+
+## 2026-11-17 17:45
+- app published as version 20261117-173042 (was 20261117-170051); note: Synced from the PC
+
+## 2026-11-17 18:15
+- app published as version 20261117-180059 (was 20261117-173042); note: Synced from the PC
+
+## 2026-11-17 21:15
+- app published as version 20261117-210026 (was 20261117-180059); note: Synced from the PC
+
+## 2026-11-17 21:45
+- app published as version 20261117-213031 (was 20261117-210026); note: Synced from the PC
+
+## 2026-11-17 22:15
+- app published as version 20261117-220032 (was 20261117-213031); note: Synced from the PC
+
+## 2026-11-17 22:45
+- app published as version 20261117-223027 (was 20261117-220032); note: Synced from the PC
+
+## 2026-11-17 23:15
+- app published as version 20261117-230027 (was 20261117-223027); note: Synced from the PC
+
+## 2026-11-17 23:45
+- app published as version 20261117-233032 (was 20261117-230027); note: Synced from the PC

@@ -142,3 +142,16 @@ What (master copies in `QBank App\skills\`, copied to `C:\Users\mqrkd\.claude\sk
 - `reviewer-builder`: 3 to 6 key diagrams required, reused from the pack or pulled from the lesson with fig_extract; `reviewer_lint.py` errors on a reviewer with no figure (unless `figures: none`).
 Checks: survey run on `04_Keys & Coupling.pptx.pdf` (54 pages: 80 pictures kept on 44 slides). Lints run on the MD1 notes: 14.4 and 14.5 fail (no figures), the other packs warn per section, all 7 reviewers fail. `--figures` tested with a made-up list (missing embed and reasonless skip both caught).
 Not done: the MD1 packs and reviewers themselves have not had diagrams added yet. The two new zips are not uploaded to the Claude account (John).
+
+## 2026-11-17 - Helpers (subagents) for the pipeline
+Why: John wants long, thinking-heavy work handed to helpers so it runs faster and cheaper while he is away: Haiku for routine work, Sonnet for reasoning, coding and long writing.
+What: seven helper files, master copies in `QBank App\agents\` (with a README explaining each model choice), installed in `C:\Users\mqrkd\.claude\agents\`:
+- `qbank-sorter` (Haiku, low): sorts sources into review / lesson / mixed with intake.py, writes `To extract\_READ\SORT.md`.
+- `qbank-runner` (Haiku, low): lint, build, tests, audits, counts; short pass/fail report.
+- `qbank-mapper` (Sonnet, medium): subject-topic-subtopic map of sources; topic-tagging decisions (check only).
+- `qbank-extractor` (Sonnet, high): one source file -> checked cards.json (check only).
+- `qbank-checker` (Sonnet, high): one 40-card page of key checks -> verdicts.txt (check only).
+- `study-writer` (Sonnet, medium): reading packs, reviewers, formula sheets, drills.
+- `qbank-coder` (Sonnet, medium): app and tool code with the closing sequence.
+Helpers never write the master workbook; the main session applies each result in turn (keeps one writer and the backups). Routing rules added to `Desktop\Claude\CLAUDE.md`; standing decision in DECISIONS.md. Follows Anthropic's article on when to fold subagents into the main loop: helpers only for long work, side-by-side work, or keeping big outputs out of the main session; short reports back.
+Not done: no helper has been run on a real job yet.

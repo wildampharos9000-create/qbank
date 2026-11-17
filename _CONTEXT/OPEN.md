@@ -57,6 +57,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Drill: the `drillbank` folder is on the PC only (GitHub gets the built `app/www/data/drillbank.json`).
 
 ## PC programs
+- Helpers (subagents, 2026-11-17) not yet used on a real job. First runs: qbank-sorter on what waits in To extract, then qbank-extractor on REFRESHER SET 6 and qbank-checker on IBONG PIPE pages 4-5. Note anything a helper gets wrong in logs/tools.md and fix its file in `QBank Appgents` (then copy to `.claudegents`).
 - test-ui.js runs on the PC with `buildtools\node\node.exe --experimental-require-module tools\test-ui.js` (Node 22.11 needs the flag for jsdom). A newer Node (22.12 or later) would make the flag unnecessary.
 - Workflow split (2026-11-15): sync, save and reader tasks tested OK. Not yet seen: a hand-started SYNC.bat stopping a running sync; and `sync\last-read.log` moving past "MD Problems 2.pptx" (set aside after two cut-off runs).
 - Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
