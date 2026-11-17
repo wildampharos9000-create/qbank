@@ -71,3 +71,10 @@ Asked for reviewers and drills on gas turbine, hydroelectric, geothermal, combin
 - Checks run: `reviewer_lint.py` 0 errors, 0 warnings on both; `drill_check.js` all good (300 draws per problem). Worked answers recomputed in Python; the ideal Brayton case matches the PIPE TUTOR drill MG1 answers.
 - Not run: declauding skill pass (prose is terse lists taken from the lesson); not seen in the app. SYNC.bat not run (needs John's yes); the background QBank Sync publishes it.
 - Script: `Set aside (not for extraction)\Old work files\scripts-2026-11-17-gt-hydro\drills.py`.
+
+## 2026-11-17 (later) - Drill fixes after John's feedback (hydro, gas turbine)
+John: answers stopped being accepted at 2 decimals; Formula button showed only the last formula; Working showed only "x = number"; not all lesson problems were in the drill.
+- App (`QBank App\web\js\drill.js`): an answer's stored value is no longer cut to its `dp` when that leaves under 4 significant figures (0.0916 had shrunk to 0.09); typing the answer to 2 or 3 decimals is accepted as well as the 1 % tolerance.
+- `ppe-hydroelectric` and `ppe-gas-turbine` drills rebuilt: each part's Formula button lists every formula from part 1 to that part; Working lists every step (formula, substitution, result) from part 1 to that part. New section "Lesson worked problems (lesson numbers)": hydro HE1 to HE6 (lesson sample problems 1 to 6), gas turbine GE1 to GE4 (sample problems 1 to 4, air-table rows given in the stem). Item ids of the old problems are unchanged.
+- Checked: `drill_check.js` all good; every lesson problem's answers recomputed in Python and equal the lesson's printed answers. Not checked in a browser. Other drills (MD1, geothermal, combined cycle) still use one-line hint and work; the app fix applies to them too.
+- Scripts: `drills2.py`, `verify.py` in `scripts-2026-11-17-gt-hydro`.
