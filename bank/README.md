@@ -6,7 +6,7 @@ then run SYNC.bat on the PC.
 
 - Advanced Mathematics for ME: 239 cards
 - Air-conditioning and Ventilation Systems: 539 cards
-- Basic Electrical Engineering: 85 cards
+- Basic Electrical Engineering: 84 cards
 - Basic Electronics: 31 cards
 - Basic Occupational Safety and Health: 87 cards
 - Calculus 1: 797 cards
@@ -31,7 +31,7 @@ then run SYNC.bat on the PC.
 - Machine Design 1: 1112 cards
 - Machine Design 2: 1644 cards
 - Machine Elements: 198 cards
-- Machine Shop Theory: 763 cards
+- Machine Shop Theory: 762 cards
 - Manufacturing and Industrial Processes: 296 cards
 - Materials Science and Engineering for ME: 731 cards
 - Mechanics of Deformable Bodies: 513 cards
