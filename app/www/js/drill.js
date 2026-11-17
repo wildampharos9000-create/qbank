@@ -185,6 +185,7 @@ var QBDrill = (function () {
     var x = a.value;
     function near(y) {
       if (a.int) return Math.abs(y - x) < 1e-9;
+      if (Math.abs(y - Math.round(x * 100) / 100) < 1e-9 || Math.abs(y - Math.round(x * 1000) / 1000) < 1e-9) return true;  // typed to 2 or 3 decimals
       return Math.abs(y - x) <= (a.tol != null ? a.tol : 0.01) * Math.abs(x) + 1e-9;
     }
     if (near(v)) return 'ok';
@@ -329,7 +330,12 @@ var QBDrill = (function () {
           var b = {}, key;
           for (key in a) b[key] = a[key];
           if (typeof a.value === 'string') { b.value = calc(a.value, env); if (isNaN(b.value)) bad = true; }
-          if (a.dp != null && !a.int) b.value = +b.value.toFixed(a.dp);     // graded against the value as shown
+          if (a.dp != null && !a.int) {                                      // graded against the value as shown,
+            // but never to fewer than 4 significant figures (0.0916 must not shrink to 0.09)
+            var dpx = a.dp;
+            if (b.value) dpx = Math.min(8, Math.max(a.dp, 3 - Math.floor(Math.log(Math.abs(b.value)) / Math.LN10)));
+            b.value = +b.value.toFixed(dpx); b.dp = dpx;
+          }
           return b;
         })
       };
