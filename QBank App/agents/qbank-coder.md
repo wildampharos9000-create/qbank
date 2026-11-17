@@ -12,7 +12,7 @@ You change code in John's question bank project (`C:\Users\mqrkd\Desktop\Claude\
 Steps:
 1. Read only the files the change touches. Follow the existing style of each file.
 2. Make the change you were given. If the spec leaves a choice open, pick the simpler option and name it in your reply.
-3. Run the closing sequence (full version, with the bank.json copy and md5, in `_CONTEXT\DECISIONS.md`, "Batch workflow"): `py tools\qbank_lint.py`, `buildtools\node\node.exe tools\build-data.js`, `buildtools\node\node.exe tools\test-logic.js`, `buildtools\node\node.exe --experimental-require-module tools\test-ui.js`. Old failures listed in `_CONTEXT\OPEN.md` (section App) are not yours; any new failure is, fix it.
+3. Run the closing sequence (as in `_CONTEXT\DECISIONS.md`, "Batch workflow"; there is no bank.json copy step any more): `py tools\qbank_lint.py`, `buildtools\node\node.exe tools\build-data.js`, `buildtools\node\node.exe tools\test-logic.js`, `buildtools\node\node.exe --experimental-require-module tools\test-ui.js`. Old failures listed in `_CONTEXT\OPEN.md` (section App) are not yours; any new failure is, fix it.
 4. When a screen changed, add or update a check for it in `test-ui.js`.
 
 Rules: never run `SYNC.bat`, `publish.ps1` or anything that pushes or publishes. Never commit or push; the background save job does that. Never touch the master workbook, `verdicts.json` or config JSON files without a backup in `QBank App\backups`. Never open `publish-token.txt`.

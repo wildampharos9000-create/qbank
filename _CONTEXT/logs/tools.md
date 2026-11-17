@@ -155,3 +155,10 @@ What: seven helper files, master copies in `QBank App\agents\` (with a README ex
 - `qbank-coder` (Sonnet, medium): app and tool code with the closing sequence.
 Helpers never write the master workbook; the main session applies each result in turn (keeps one writer and the backups). Routing rules added to `Desktop\Claude\CLAUDE.md`; standing decision in DECISIONS.md. Follows Anthropic's article on when to fold subagents into the main loop: helpers only for long work, side-by-side work, or keeping big outputs out of the main session; short reports back.
 Not done: no helper has been run on a real job yet.
+
+## 2026-11-17 - Helpers, first real run (REFRESHER SET 6)
+How they did:
+- qbank-sorter (Haiku): sorted 1,446 waiting files into 40 rows in `To extract\_READ\SORT.md` (review 1,429, lesson 7, mixed 2, unread 6) in about 3 minutes; flagged reader misses to check by hand (3 MDSP screenshots counted 0, MD Elements 05 counted 0, MD Elements 01 shows 1,699 pages, MD Problems 2 hangs). Nothing wrong found.
+- qbank-extractor (Sonnet): 100 photos in about 10 minutes; caught that the reading program's new/duplicate split was wrong in both directions; report kept to the format. Two things the main session had to fix: it missed one same-numbers duplicate (RS6-37 = AERC Day Exams 2 #187, whose bank stem prints "%" for 3/4), and it left RS6-40 UNCHECKED when a bank twin with other numbers settled it. Fixed in `agents\qbank-extractor.md` (search the bank by phrase, not only numbers; look for a twin before leaving a card UNCHECKED); copied to `.claude\agents`.
+- qbank-runner (Haiku): ran lint, build, both tests in about 4 minutes and reported to the format. It found that the closing sequence written in DECISIONS.md was out of date (no `web/data/bank.json` since the build splits the bank per subject). Fixed in DECISIONS.md and `agents\qbank-runner.md`; copied to `.claude\agents`. Its one "new" screen-test failure was a timing flake (passed on a rerun).
+Not yet used: qbank-checker, qbank-mapper, study-writer, qbank-coder.

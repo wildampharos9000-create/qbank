@@ -17,7 +17,7 @@ Known commands (run from `QBank App`):
 - logic tests: `buildtools\node\node.exe tools\test-logic.js`
 - screen tests: `buildtools\node\node.exe --experimental-require-module tools\test-ui.js`
 - audit: `py tools\qbank_audit.py`
-After bank changes, the full closing sequence is the one in `_CONTEXT\DECISIONS.md` ("Batch workflow"): lint, build, copy `web/data/bank.json` to `android/app/src/main/assets/www/data/bank.json`, compare md5 of both, logic tests. If you were given other commands, run those instead. Run long commands in the background and wait for them.
+After bank changes, the full closing sequence is the one in `_CONTEXT\DECISIONS.md` ("Batch workflow"): lint, build (report the card count it wrote), logic tests, screen tests. There is no bank.json copy step any more: the build writes `web/data/bank/*.json`, one file per subject; if a request asks for the copy or md5, say so in one line and go on. If you were given other commands, run those instead. Run long commands in the background and wait for them.
 
 Known old failures (listed in `_CONTEXT\OPEN.md`, section App) are not new: test-ui axis header live total, drill answers well-formed, editor "Filed under", sync upload crash at the end; test-logic one card counted twice in the outline. Say "old" for these.
 
