@@ -176,3 +176,10 @@ Why: John asked, and asked which of Antigravity and AI Studio suits his setup. A
 Files: QBank-clone commit 99db957 on main (GitHub connector). Copy refreshed in `Set aside (not for extraction)\Old work files\scripts-20261119-gemini-handoff`. Standing preference added to DECISIONS.md (Writing).
 Checks: file sizes on GitHub match the local copies. Antigravity facts come from its own docs (antigravity.google/docs, read 2026-11-19); subagent header fields other than `model` were not checked.
 Left open: helpers and skills are not yet in Antigravity's own folders (`.agents/agents`, `.agents/skills`).
+
+## 2026-11-19 - Gemini handoff: helpers and skills set up for Google Antigravity
+What: added Antigravity's own folders to QBank-clone. `.agents/agents/`: the seven helpers as Antigravity subagents (same text as `GEMINI/helpers/`; header with `model: flash` for sorter and runner, `pro` for the rest, `mainAgent: false`, and the skills each helper uses). `.agents/skills/`: six pointer skills (each tells Gemini to read the full `QBank App/skills/<name>/SKILL.md` and apply the GEMINI translations) and a `plain-prose` skill that replaces declauding. `GEMINI.md`, `GEMINI/03-helpers.md` and `GEMINI/04-skills.md` point at them.
+Why: John asked after choosing Antigravity over AI Studio.
+Files: QBank-clone commit 035f690 on main. Generator `make_antigravity.py` and copies in `Set aside (not for extraction)\Old work files\scripts-20261119-gemini-handoff`.
+Checks: every header parses as YAML; file sizes on GitHub match the local copies. Format taken from antigravity.google/docs (subagents, skills pages).
+Left open: the `tools:` lists hold only the four tool names the docs confirm (view_file, replace_file_content, grep_search, run_command); names for creating files and web search were not guessed because a wrong name can hang a subagent. `GEMINI/03-helpers.md` tells Gemini to add its own names before first use. Not yet opened in Antigravity.
