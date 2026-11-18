@@ -5,7 +5,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Waiting on John
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
-  - Lost degree signs (59° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
+  - Lost degree signs (59Â° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
   - AERC Day Exams 2 cards still UNCHECKED (key rests on an assumption): ADE-119, 128, 133, 191. ADE-52, 194, 233 and 251 were settled on 2026-11-16 (logs/extraction.md). Photos 218 and 221 skipped (handbook table needed; no data printed).
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
@@ -61,6 +61,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Loose outline and log files in `QBANK` and `QBank App` still to be grouped into one folder; do it with the skills batch, because the skills read them by path.
 - The 7 (not 10) PIPE TUTOR notes listed on Review: not checked which three were left out.
 - GitHub connector in Claude Code cannot see `qbank` (404); Git with the token file works.
+- Gemini trial (2026-11-19): handoff written into the test repository `QBank-clone` (logs/tools.md). That repository is a frozen copy of 2026-11-18 and gets no syncs; if the trial goes on, decide whether to refresh it from `qbank` and how Gemini's work folders (`gemini-work/`) come back to the PC.
 - Classifier in the sync (2026-11-14): sure card types are now written by every sync. Not yet seen changing a card (none were due); check `sync\last-sync.log` after new cards are added. Topic and subtopic suggestions: all decided by Claude on 2026-11-15.
 - 13 cards have a subject area but no topic (Thermodynamics 1: 5, Thermodynamics 2: 6, Fluid Mechanics: 1, Machine Elements: 1; ids in logs/tools.md 2026-11-15). Were these left blank on purpose in the app? If not, Claude can tag them. Found 2026-11-15 (E2): 8 of them were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937), so the topic-tagging skill will not move them unless John says so; the other 5 (MD Elements & MCQ #1, PIPE Bank #3142, IBONG PIPE #609, ALCO Problem Sets #86, 87) can be tagged any time.
 - Outline: lines added by outline_sync carry a comment and sit at the end of their topic; reorder them by hand if wanted.
