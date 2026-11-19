@@ -19,7 +19,7 @@ the three bank skills run it on the Basis lines they write.
 
 Retired versions (anki-deck-builder, article-page-creator, primer-builder, and the July
 question-extraction, answer-verification and topic-tagging, with their old scripts) are
-in `QBANK\_Archive\skills-before-2026-11-15`.
+in `_Archive\skills-before-2026-11-15`.
 
 ## Where Claude finds them
 

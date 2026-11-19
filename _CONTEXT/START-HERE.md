@@ -24,10 +24,12 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Workflow update: W1 (records) and W2 (Gemini first) done 2026-11-19. Next: W3 folder move, then W4 vault tidy, W5 undergrad mode, W6 writing ladder.
+- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) and W4 (vault tidy: notes and their pictures only; one taxonomy pair) done 2026-11-19. Next: W5 undergrad mode, then W6 writing ladder.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
+- W4 left a few time-boxed packs in the vault (see OPEN.md, "Vault"): say if they should go to `_Archive` too. Obsidian may need a restart to drop its cached file list.
+- Link `Desktop\Claude\SOURCES` to Google Drive yourself (your choice); new phone files should land in `SOURCES\INBOX`.
 - One-time Gemini sign-in: in a NEW PowerShell window (one opened after 2026-11-19), type `gemini` and choose "Sign in with Google".
 - Optional: years 3 and 4 of the NEUST curriculum (course codes only; the outline already has those years).
 - Phone feedback on the Library, Drill and card browser screens.

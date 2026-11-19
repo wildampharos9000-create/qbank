@@ -8,8 +8,8 @@ description: Turn reviewer files (PDFs, decks, phone photos and screenshots) int
 Two passes, in this order:
 
 1. **The reading program** (`QBank App\tools\intake.py`, free, runs on the PC and in the
-   background sync) reads every file under `QBANK\To extract`, splits it into questions,
-   and compares each with the bank. What it leaves, per file, in `To extract\_READ`:
+   background sync) reads every file under `SOURCES\To extract`, splits it into questions,
+   and compares each with the bank. What it leaves, per file, in `SOURCES\To extract\_READ`:
    `text\<file>.txt` (all the text), `new\<file>.new.json` (only questions not in the
    bank, each with the printed key, and `like` / `near` pointing at the closest bank
    card) and `STATUS.md` (counts per file). It catches most duplicates at no cost.
@@ -45,7 +45,7 @@ open the source only for items flagged on it.
 
 ## Workflow
 
-Work folder: `QBANK\Set aside (not for extraction)\Old work files\scripts-<yyyymmdd>-<name>\`
+Work folder: `_Archive\Old work files\scripts-<yyyymmdd>-<name>\`
 (queue.py makes it). Scripts are in `QBank App\skills\question-extraction\scripts\`.
 Python is `py`; the workbook must be closed in Excel.
 
@@ -86,7 +86,7 @@ Python is `py`; the workbook must be closed in Excel.
 5. **Disagreements.** `disagree.txt` lists bank cards whose answer this source
    disagrees with. Do not change them in this pass: add them to `OPEN.md` for the
    `answer-verification` skill (or check them now with it if there are few).
-6. **Move the source** to `QBANK\DONE\` under the same sub-path (create folders; move,
+6. **Move the source** to `SOURCES\DONE\` under the same sub-path (create folders; move,
    never delete). John is not asked to do it.
 7. **Close.** Closing sequence: `py "QBank App\tools\qbank_lint.py" "<QBANK>"`, then in
    `QBank App`: `buildtools\node\node.exe tools\build-data.js` and

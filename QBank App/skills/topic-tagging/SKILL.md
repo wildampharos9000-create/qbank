@@ -48,7 +48,7 @@ Two passes, in this order:
 ## Workflow
 
 Scripts: `QBank App\skills\topic-tagging\scripts\` (they use `QBank App\tools\classify.py`).
-Python is `py`; Excel closed. Work folder: `Set aside (not for extraction)\Old work files\scripts-<date>-tags-<name>`.
+Python is `py`; Excel closed. Work folder: `_Archive\Old work files\scripts-<date>-tags-<name>`.
 
 1. Read `_CONTEXT\STATE.md` (top), `OPEN.md` and the last entries of `logs\tools.md`.
 2. **Classifier suggestions.** Run the classifier if its output is old

@@ -30,7 +30,7 @@ import classify as C  # noqa: E402  (read_outline, s)
 
 BANK = os.environ.get('QB_BANK') or os.path.join(QBANK, C.MASTER)
 OUTDIR = os.path.join(APP, 'classify')
-WORK_ROOT = os.path.join(QBANK, 'Set aside (not for extraction)', 'Old work files')
+WORK_ROOT = os.path.join(os.path.dirname(QBANK), '_Archive', 'Old work files')   # moved in W3
 CID_RE = re.compile(r'\b(?:PIPE|MD|MESL|MATH)\|[^|\n]{1,60}\|\d+')
 PAGE = 150
 

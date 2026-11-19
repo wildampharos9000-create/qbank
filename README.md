@@ -5,15 +5,12 @@
 | Item | What it is |
 |---|---|
 | `MASTER Question Bank.xlsx` | The question bank. This file is the master copy. |
-| `TOPIC OUTLINE.md`, `TAXONOMY*.md`, `TOPIC RULES.json`, `taxonomy.json` | The subject and topic outline the bank is filed under. |
-| `ANSWER CONFLICTS.md`, `UNEXTRACTABLE ITEMS.md` | Running logs kept by the extraction and verification work. |
-| `DONE\` | Source files already extracted into the bank. |
-| `To extract\` | Source files not yet extracted (MATH, MD and PIPE reviewers). |
-| `_References\` | Formula sheet and the worked-solutions PDFs. |
+| `TOPIC OUTLINE.md`, `TOPIC RULES.json` | The subject and topic outline the bank is filed under, and its keyword rules (the one taxonomy pair since W4, 2026-11-19; the older `TAXONOMY*.md` and `taxonomy.json` copies are in `..\_Archive\Taxonomy files 2026-11-19`). |
+| (outside this folder) `..\SOURCES\` | All source files: `INBOX\` (new), `To extract\` (waiting), `DONE\` (extracted), `Reference\` (kept for reading, with the old `_References` formula sheet and solutions PDFs). Since 2026-11-19. |
 | `TUTORS\` | Tutor notes and tutor context files. |
-| `Reports\` | Past reports: merges, repairs, fact-checks, topic list. |
+| `Reports\` | Past reports: merges, repairs, fact-checks, topic list, and the running logs `ANSWER CONFLICTS.md` and `UNEXTRACTABLE ITEMS.md` (moved here 2026-11-19). |
 | `QBank App\` | The phone app: its code, build scripts and backups. |
-| `_Archive\` | Old copies kept for safety: the three original workbooks, older merges, old exports. |
+| (outside this folder) `..\_Archive\` | Old copies kept for safety (moved here 2026-11-19): the original workbooks, older merges, old backups, LOOKSFAM, old work files. John clears it by hand. |
 
 The Obsidian vault is the separate `PROJECT` folder next to this one.
 
@@ -25,7 +22,7 @@ This folder is linked to the private GitHub repository `qbank` with Git (since 2
 |---|---|
 | `QBank App\` code: `web`, `tools`, `android-src`, `android` (without build output), `drillbank`, `skills`, `editor`, the `.bat` files | `QBank App\publish-token.txt` (the secret key) |
 | `_CONTEXT\` (the work record) | `MASTER Question Bank.xlsx` and `QBank App\backups` |
-| The outline files and logs listed above, `Reports\`, `TUTORS\` | `To extract\`, `DONE\`, `Set aside (not for extraction)\`, `_References\`, `_Archive\` |
+| The outline files and logs listed above, `Reports\`, `TUTORS\` | `..\SOURCES\` and `..\_Archive\` (outside the checkout) |
 | | Anything that can be rebuilt: `buildtools`, `node_modules`, `web\data`, `QBank.apk` |
 
 The list of what stays on the PC is the file `.gitignore` in this folder. GitHub also holds four folders that
@@ -49,12 +46,12 @@ If the workbook is open in Excel during a run, the edits wait for the next run.
 
 ## New reviewer files: the reading program
 
-Put a reviewer file (PDF, picture, .pptx or .docx) anywhere inside `To extract\`. Nothing else is needed.
-After its usual four steps, every QBank Sync run also reads the files in `To extract\` for up to 12 minutes,
+Put a reviewer file (PDF, picture, .pptx or .docx) anywhere inside `SOURCES\To extract\`. Nothing else is needed.
+After its usual four steps, every QBank Sync run also reads the files in `SOURCES\To extract\` for up to 12 minutes,
 on this PC, with free open-source software (the first run downloads it, about 150 MB). A long file is
 read over several runs.
 
-What it leaves in `To extract\_READ\`:
+What it leaves in `SOURCES\To extract\_READ\`:
 
 | Item | What it is |
 |---|---|

@@ -39,7 +39,8 @@ import argparse, base64, datetime, io, json, os, re, sys, time, urllib.error, ur
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 QBANK = os.path.dirname(APP)
-OUT_ROOT = os.path.join(QBANK, 'To extract', '_READ', 'gemini')
+SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')      # moved out of QBANK in W3
+OUT_ROOT = os.path.join(SOURCES, 'To extract', '_READ', 'gemini')
 KEY_FILE = os.path.join(APP, 'gemini-key.txt')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 DEFAULT_MODEL = 'gemini-flash-lite-latest'     # largest free daily allowance; use --model gemini-flash-latest for harder books

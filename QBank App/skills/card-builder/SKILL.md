@@ -15,7 +15,7 @@ carried over: one card format per kind of question, never contradicting the
 checked answer, stable IDs so progress survives, tags from the topic tree.
 What changed: no Anki models, GUIDs or `.apkg` files. The app reads the
 workbook; the CardID is the stable ID; Subject Area / Topic / Subtopic are the
-tags. The old export script is kept in `QBANK\_Archive\skills-before-2026-11-15`
+tags. The old export script is kept in `_Archive\skills-before-2026-11-15`
 and reads the July 15-column layout, so it would need rewriting before use.
 
 ## Which skill does what
@@ -90,7 +90,7 @@ Correction`
 2. Read the source (reading pack, reviewer, lesson, textbook section) and the
    bank's existing cards on that topic.
 3. Write the cards and a solving script in the work folder
-   `QBANK\Set aside (not for extraction)\Old work files\scripts-<date>-cards-<name>\`.
+   `_Archive\Old work files\scripts-<date>-cards-<name>\`.
    Output a `cards.json` (a list of objects with the bank's column names; see
    the script's header).
 4. **Declauding pass** on the Basis text (the `declauding` skill), then check

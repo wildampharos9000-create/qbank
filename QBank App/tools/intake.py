@@ -26,9 +26,10 @@ import argparse, hashlib, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 QBANK = os.path.dirname(APP)
+SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')      # Desktop\Claude\SOURCES (moved out of QBANK in W3)
 CONFIG = os.path.join(APP, 'intake-config.json')
 DEFAULT_CONFIG = {
-    "folders": [os.path.join(QBANK, 'To extract')],
+    "folders": [os.path.join(SOURCES, 'To extract')],
     "skip_folders": ["_READ", "DONE", "_DUPLICATES", "LOOKSFAM", "_work_tmp", "_SET ASIDE - TEXTBOOKS",
                      "Reference Books & Reviewers"],
     "max_pages_per_file": 3000,

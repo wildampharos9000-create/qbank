@@ -66,7 +66,7 @@ Scripts: `QBank App\skills\answer-verification\scripts\`. Python is `py`; Excel 
    - the disagreements question-extraction found: `py pick.py --ids-file <work>\disagree.txt`
    - a sheet's UNCHECKED cards: `py pick.py --status UNCHECKED --sheet "MD Problems 3"`
    - audit findings: `py pick.py --audit KEY_TEXT_MISMATCH,MCQ_NO_KEY`
-   It prints the work folder (`Set aside (not for extraction)\Old work files\scripts-<date>-verify-<name>`).
+   It prints the work folder (`_Archive\Old work files\scripts-<date>-verify-<name>`).
 3. **Verdicts.** For each page write `calc.py`, run it, then add the page's blocks to
    `verdicts.txt` (format in `apply_verdicts.py`'s header):
    ```

@@ -192,7 +192,7 @@ The `ask` is a short prompt; the `reveal` is the formula or a one-sentence answe
 2. List what the lesson can ask; that list becomes the `[!abstract]`. List
    the key diagrams too (from the pack's figures, or the survey of the lesson).
 3. Solve every worked answer and every numeric drill item in a Python script
-   (work folder `QBANK\Set aside (not for extraction)\Old work files\scripts-<date>-<name>`).
+   (work folder `_Archive\Old work files\scripts-<date>-<name>`).
 4. Write the reviewer note and the drill file.
 5. **Declauding pass** (required): run the `declauding` skill on the prose of
    the reviewer (terms, traps, notes). Leave math, tables, JSON and quoted

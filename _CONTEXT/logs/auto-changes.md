@@ -756,3 +756,12 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - added `tools/gemini_draft.py` (md5 760289ae8a4788959e57a6a92958455a)
 - changed `tools/gemini_parse.py` (md5 4222cfb03963b7c58afb73e237175a71, was 4a957d95; file time 2026-11-19 19:33)
 - app published as version 20261119-193030 (was 20261119-190032); note: Synced from the PC
+
+## 2026-11-19 20:15
+- changed `intake-config.json` (md5 39fef053d50e53b4dfba1f073be1c2a1, was 9d88b61d; file time 2026-11-19 19:51)
+- changed `tools/context.py` (md5 d9b737d5bb45d9aff84de4b5933fb1e4, was f05fe292; file time 2026-11-19 19:51)
+- changed `tools/gemini_parse.py` (md5 0470a4ed549a47254becb1219a88dbac, was 4222cfb0; file time 2026-11-19 19:51)
+- changed `tools/intake.py` (md5 fef7780d8e52b312bf64cae4808c96ec, was 8e570508; file time 2026-11-19 19:51)
+- changed `tools/qbank_sweep.py` (md5 854ad8c0e078134d0ed38be0d7180c76, was 0024bdec; file time 2026-11-19 19:51)
+- app published as version 20261119-200352 (was 20261119-193030); note: 
+- vault reading packs: 38 -> 31

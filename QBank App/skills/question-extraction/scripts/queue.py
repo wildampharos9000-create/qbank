@@ -28,8 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.normpath(os.path.join(HERE, '..', '..', '..'))      # QBank App
 QBANK = os.path.dirname(APP)
 BANK = os.environ.get('QB_BANK') or os.path.join(QBANK, 'MASTER Question Bank.xlsx')
-READ = os.path.join(QBANK, 'To extract', '_READ')
-WORK_ROOT = os.path.join(QBANK, 'Set aside (not for extraction)', 'Old work files')
+SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')          # moved out of QBANK in W3
+READ = os.path.join(SOURCES, 'To extract', '_READ')
+WORK_ROOT = os.path.join(os.path.dirname(QBANK), '_Archive', 'Old work files')
 IMG = ('.png', '.jpg', '.jpeg', '.webp', '.bmp')
 
 

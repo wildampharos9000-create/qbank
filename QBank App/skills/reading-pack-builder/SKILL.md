@@ -108,7 +108,7 @@ John, 2026-07: "very AI - too shallow. I need to read it like an actual professo
 
 1. The source decks and handouts; note slide and page counts.
 2. Reviewer chapters, often scanned (Capote and Mandawe, Mallare, Agulan,
-   reviewer PDFs under `QBANK\DONE\ALL REVIEWERS`); note the pages used.
+   reviewer PDFs under `SOURCES\DONE\ALL REVIEWERS`); note the pages used.
 3. The problem set, if one exists. It drives depth and order.
 4. Property tables the problems need. Parse them into Python once and compute
    from them.
@@ -128,8 +128,12 @@ Extract once into a work folder and read from the extracts afterwards.
 not installed; PyMuPDF is. Run the survey on every source PDF:
 
 ```bash
-python scripts/fig_extract.py survey "deck.pdf" _work/figs/deck
+python scripts/fig_extract.py survey "deck.pdf" <scratch folder outside the vault>/figs/deck
 ```
+
+Keep the survey pictures outside the vault (a scratch or temp folder, since W4,
+2026-11-19: the vault holds notes and the pictures they show, nothing else).
+Copy into `Images\` only the figures a note embeds.
 
 It renders each page (`pg-NN.png`), saves every embedded picture that is not
 a logo or background (`img-pNN-K.png`), and writes `figures-draft.md`, one row
@@ -175,7 +179,8 @@ Write the plan and confirm it with the user before writing prose:
   `Machine design`. Each subject folder holds `N. Course Overview.md`, numbered
   notes `N.x Title.md` at the subject root, `Images\`, `Reading Packs\`,
   `QBANK data\`. No colons in file names.
-- **Superseded packs** move to `_superseded\` (or the subject's `_Superseded\`)
+- **Superseded packs** move out of the vault to `Desktop\Claude\_Archive\` (same
+  sub-path; since W4, 2026-11-19 the vault keeps no `_Superseded` folders)
   with a manifest table mapping every old section to its new home. Nothing is
   deleted.
 
@@ -491,7 +496,7 @@ status log appended after every deliverable, ending with a `NEXT` line. Write
 long notes in parts and assemble. On resume, read `PLAN.md` first and continue
 at `NEXT`; do not re-extract what exists.
 
-Work folder: `QBANK\Set aside (not for extraction)\Old work files\scripts-<date>-<name>`
+Work folder: `_Archive\Old work files\scripts-<date>-<name>`
 (the project's rule for batch scripts), or a subject `_work\` folder for a
 multi-session pack.
 
@@ -520,7 +525,7 @@ multi-session pack.
 
 - Write Markdown and figures straight into the vault folder on the PC.
 - Do not write a file when a chat answer would do; do not create duplicate
-  variants of an existing pack; never delete (retire to `_superseded`).
+  variants of an existing pack; never delete (retire to `Desktop\Claude\_Archive`, outside the vault).
 - Close with the project routine: entry in `QBANK\_CONTEXT\logs\study-material.md`
   (what was filed where, corrections that matter, checks run and not run),
   open items in `OPEN.md`.
@@ -572,7 +577,7 @@ multi-session pack.
 - Exemplars: continuous `9.8 Diesel Power Plants`, `5.2 Combustion and Flue Gas
   Analysis`, `2.3 Vapor and Combined Power Cycles`, `14.1` to `14.7` (Machine
   Design 1); day mode, the Steam Power Plant 3-Day pack in
-  `Power Plant Engineering\Reading Packs\_Superseded\`; note tree, the
+  `_Archive\Vault tidy 2026-11-19\PROJECT\Subjects\...\Power Plant Engineering\Reading Packs\_Superseded\`; note tree, the
   10 Rules of Casting vault (Campbell's *Castings Practice*).
 - Binding preferences: every calculation step on its own line, inline math,
   boxed answers, lookups with bracketing rows and interpolation factor,

@@ -32,15 +32,15 @@ Do not paste the key into the chat with Claude.
 Tell Claude: "map this book with the textbook helper: <file>". Or run it yourself:
 - `py gemini_parse.py "<book.pdf>" --dry-run` shows how many calls the book needs
 - `py gemini_parse.py "<book.pdf>" --split` maps the book and writes two page files, REVIEW and LESSON
-The results are in `To extract\_READ\gemini\<book name>\`. Start with `MAP.md` (page ranges by kind and chapter). `PLAN.md` is written by the helper.
+The results are in `SOURCES\To extract\_READ\gemini\<book name>\`. Start with `MAP.md` (page ranges by kind and chapter). `PLAN.md` is written by the helper.
 
 Since 2026-11-19 (batch W2) the same program also reads:
 - a folder of phone photos, screenshots or small PDFs, as one set: `py gemini_parse.py "<folder>"` (pages are numbered in file-name order and `MAP.md` names the files; add `--each` to read every file on its own)
 - one picture: `py gemini_parse.py "<photo.jpg>"`
 
-First drafts of notes: `py gemini_draft.py "<lesson.pdf or folder>" --title "<lesson>" --subject "<subject>"` writes `To extract\_READ\gemini\_drafts\<lesson>.md` (page tags, formulas, a list of diagrams). The `study-writer` helper starts from it and checks it against the source.
+First drafts of notes: `py gemini_draft.py "<lesson.pdf or folder>" --title "<lesson>" --subject "<subject>"` writes `SOURCES\To extract\_READ\gemini\_drafts\<lesson>.md` (page tags, formulas, a list of diagrams). The `study-writer` helper starts from it and checks it against the source.
 
-Free limits: both programs count the day's calls (`To extract\_READ\gemini\_usage.json`) and stop at a careful safety number (200 a day for Flash-Lite, 20 for other models; `--daily-cap N` changes it). If Google's own limit hits first, the program stops and the same command carries on the next day.
+Free limits: both programs count the day's calls (`SOURCES\To extract\_READ\gemini\_usage.json`) and stop at a careful safety number (200 a day for Flash-Lite, 20 for other models; `--daily-cap N` changes it). If Google's own limit hits first, the program stops and the same command carries on the next day.
 
 The Gemini command-line tool (`gemini` in PowerShell) is separate: sign in with Google, no key. The programs above use the key file.
 

@@ -180,7 +180,7 @@ def first_lines(path, pattern=None, n=1):
 
 
 def reading_program():
-    p = os.path.join(BANK, 'To extract', '_READ', 'STATUS.md')
+    p = os.path.join(os.path.dirname(BANK), 'SOURCES', 'To extract', '_READ', 'STATUS.md')
     if not os.path.isfile(p):
         return None
     t = read_text(p, 4000) or ''

@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 QBANK = os.path.dirname(APP)
 BANK = os.environ.get('QB_BANK') or os.path.join(QBANK, 'MASTER Question Bank.xlsx')
-WORK_ROOT = os.path.join(QBANK, 'Set aside (not for extraction)', 'Old work files')
+WORK_ROOT = os.path.join(os.path.dirname(QBANK), '_Archive', 'Old work files')   # moved in W3
 SNAP = ['Question', 'A', 'B', 'C', 'D', 'Answer', 'Answer text', 'Status', 'Basis']
 CID_RE = re.compile(r'\b(?:PIPE|MD|MESL|MATH)\|[^|\n]{1,60}\|\d+(?![\d-])')
 

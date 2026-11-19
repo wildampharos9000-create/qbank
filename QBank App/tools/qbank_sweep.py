@@ -13,7 +13,7 @@ import openpyxl, re, collections, argparse, os, sys, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANK = os.path.join(ROOT, 'MASTER Question Bank.xlsx')
-DONE = os.path.join(ROOT, 'DONE')
+DONE = os.path.join(os.path.dirname(ROOT), 'SOURCES', 'DONE')   # moved out of QBANK in W3
 
 PAGE_SUFFIX = re.compile(r'\s+(?:p\.?\s?\d+|page\s*\d+|slide\s*\d+|#\d+|\d+)\s*$', re.I)
 

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-19 19:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-19 20:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20810 cards** in 95 sheets; workbook saved 2026-11-18 05:03
@@ -6,23 +6,27 @@
 - by status: CONFIRMED 20233, UNCHECKED 577
 - by type: Theory 10153, Problem solving 9273, (blank) 921, Direct answer 463
 - _QUARANTINE sheet: 101 rows
-- newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (67 backups kept)
+- newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261119-193030** (built 2026-11-19T11:30:30.524Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261119-200352** (built 2026-11-19T12:03:52.487Z, minShell 2, 583 files); note: 
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
 - last background sync: unfinished or running at 2026-11-19 19:30
-- phone-edits.json from 2026-11-19 19:30: 0 edits, 6 tag changes
+- phone-edits.json from 2026-11-19 20:03: 0 edits, 6 tag changes
 
 ## Tools on the PC
 - reading program (To extract\_READ\STATUS.md, 2026-11-19 19:35): 2276 questions found, 833 already in the bank, 1431 new
 - card classifier last run 2026-11-18 05:03; 4 cards changed, 0 left alone because they had changed.
-- study vault: 38 reading packs, 11 reviewers, 12 drills
+- study vault: 31 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `tools/gemini_draft.py` (md5 760289ae8a4788959e57a6a92958455a)
-- changed `tools/gemini_parse.py` (md5 4222cfb03963b7c58afb73e237175a71, was 4a957d95; file time 2026-11-19 19:33)
-- app published as version 20261119-193030 (was 20261119-190032); note: Synced from the PC
+- changed `intake-config.json` (md5 39fef053d50e53b4dfba1f073be1c2a1, was 9d88b61d; file time 2026-11-19 19:51)
+- changed `tools/context.py` (md5 d9b737d5bb45d9aff84de4b5933fb1e4, was f05fe292; file time 2026-11-19 19:51)
+- changed `tools/gemini_parse.py` (md5 0470a4ed549a47254becb1219a88dbac, was 4222cfb0; file time 2026-11-19 19:51)
+- changed `tools/intake.py` (md5 fef7780d8e52b312bf64cae4808c96ec, was 8e570508; file time 2026-11-19 19:51)
+- changed `tools/qbank_sweep.py` (md5 854ad8c0e078134d0ed38be0d7180c76, was 0024bdec; file time 2026-11-19 19:51)
+- app published as version 20261119-200352 (was 20261119-193030); note: 
+- vault reading packs: 38 -> 31
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -38,7 +42,7 @@
 | android-src/AndroidManifest.xml | 5cfa1d6e65cb1032fd4dfd0d7ad802b4 | 2026-11-06 23:44 |
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
-| intake-config.json | 9d88b61dde0b64a50e7d027c543e6f8d | 2026-11-11 13:34 |
+| intake-config.json | 39fef053d50e53b4dfba1f073be1c2a1 | 2026-11-19 19:51 |
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
@@ -48,12 +52,12 @@
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
 | tools/classify.py | 8dd610cd19854c66f61983e4281b13f6 | 2026-11-15 02:16 |
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
-| tools/context.py | f05fe292eeb448e65e9676c02dec07e1 | 2026-11-12 19:40 |
+| tools/context.py | d9b737d5bb45d9aff84de4b5933fb1e4 | 2026-11-19 19:51 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/gemini_draft.py | 760289ae8a4788959e57a6a92958455a | 2026-11-19 19:35 |
-| tools/gemini_parse.py | 4222cfb03963b7c58afb73e237175a71 | 2026-11-19 19:33 |
+| tools/gemini_parse.py | 0470a4ed549a47254becb1219a88dbac | 2026-11-19 19:51 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
-| tools/intake.py | 8e5705086b21fc500b91186146b02ccc | 2026-11-15 02:16 |
+| tools/intake.py | fef7780d8e52b312bf64cae4808c96ec | 2026-11-19 19:51 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
 | tools/outline_sync.py | 250ccce0211bb4d57c8e8ba755652069 | 2026-11-15 02:51 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
@@ -67,7 +71,7 @@
 | tools/qbank_commit.py | 08352699326a1a3b2cba284081ac652f | 2026-07-28 19:42 |
 | tools/qbank_lint.py | b2ddeef42b0f13724681c13460281fe9 | 2026-08-09 06:39 |
 | tools/qbank_reflag.py | fd358c2ba474d50705b71d58b99eddf5 | 2026-07-17 01:18 |
-| tools/qbank_sweep.py | 0024bdecadef7a3054ce89ef90357684 | 2026-07-28 23:30 |
+| tools/qbank_sweep.py | 854ad8c0e078134d0ed38be0d7180c76 | 2026-11-19 19:51 |
 | tools/qbank_sweep_pdf.py | c008a8bd7a05ecf9610b624178e062e9 | 2026-07-29 00:57 |
 | tools/qbank_sweep_xlsx.py | db34dbda287631c30b8cc8e73577b882 | 2026-07-29 00:17 |
 | tools/quarantine.py | cb5cc9019f14c8829e589e7051dcead2 | 2026-08-09 04:36 |
