@@ -202,3 +202,10 @@ Why: John asked for workflow updates per his canvas. His answers: old files go t
 Found: Google Drive for desktop is installed and running (drives G:, H:, I:). The vault's `Subjects` holds 1,342 pictures (397 MB) and 24 PDFs (76 MB); `QBank App\backups` holds 67 backups (369 MB).
 Checks: no program or data file changed, so lint, build and tests were not needed. Gemini tool answers `--version`; not signed in yet.
 Left open: John's Gemini sign-in, the curriculum list, what "Hydrogen" means (OPEN.md); batches W2 to W6.
+
+## 2026-11-19 - Workflow update: John's second round of answers
+What: recorded three new standing rules in DECISIONS.md ("Workflow"), CLAUDE.md, START-HERE.md and the WORKFLOW file: (1) every Gemini job is planned within the free limits, spread over days, never a paid model; (2) batching small files never lowers the per-item checks (own source, own number, counts per file, a failing file leaves the batch); (3) reading packs only until next semester, no reviewers (replaces "current lessons get reviewers"). Checked "Hydrogen": `gemini_parse.py --check` lists `gemini-4-hydrogen` on John's key (50 file-reading models). Read the curriculum PDF John gave (`Desktop\Education\PDF_BOOKS\NEUST-Revised-Mechanical-Engineering-Curriculum.pdf`, 5 pages, years 1 and 2 only): `TOPIC OUTLINE.md` is already arranged by year and semester (4 years) and matches it except for names (Calculus 1/2 and General Mathematics vs Differential / Integral Calculus and Mathematics for Engineers), the Physics split (outline 1 and 2 vs one NEUST course in 1st year 2nd semester), and ME Orientation and CAD having no outline entry. W5 shrinks to adding NEUST course codes as alternate labels.
+Why: John's replies to the first plan, and "gemini is not recognized" in his PowerShell.
+Found: the user PATH already holds `C:\Users\mqrkd\AppData\Roaming\npm`; a fresh PowerShell started with the saved PATH finds `gemini`. John's window was opened before the install. Nothing changed on the PC for this.
+Checks: no program or data file changed.
+Left open: John's Gemini sign-in in a new window; optional years 3 and 4 of the curriculum (OPEN.md).

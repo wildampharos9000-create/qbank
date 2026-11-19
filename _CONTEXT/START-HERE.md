@@ -12,7 +12,7 @@ Every thread reads this first (one screen). Open other files only when the work 
 3. Map topics first (board exam mode PIPE / MESL / MDSP, plus undergrad year-and-semester mode), then extract cards and write notes.
 4. Deliver: cards and drills in the app, notes in the vault, everything synced through GitHub.
 
-Free tools first: Gemini and the PC programs do the first pass, Sonnet helpers solve, check and finish, Haiku only runs and counts, the main session plans and writes the workbook.
+Free tools first: Gemini and the PC programs do the first pass (always within Gemini's free limits), Sonnet helpers solve, check and finish, Haiku only runs and counts, the main session plans and writes the workbook. Batched jobs keep per-item checks. Writing: reading packs only until next semester.
 
 ## Where to look
 | Need | File |
@@ -28,9 +28,8 @@ Free tools first: Gemini and the PC programs do the first pass, Sonnet helpers s
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
-- One-time Gemini sign-in: type `gemini` in a PowerShell window and choose "Sign in with Google".
-- The curriculum (courses by year and semester), if `PROJECT\Coursework` does not already list all of them.
-- Which Gemini model "Hydrogen" means.
+- One-time Gemini sign-in: in a NEW PowerShell window (one opened after 2026-11-19), type `gemini` and choose "Sign in with Google".
+- Optional: years 3 and 4 of the NEUST curriculum (course codes only; the outline already has those years).
 - Phone feedback on the Library, Drill and card browser screens.
 
 ## Keep this file current
