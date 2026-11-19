@@ -127,3 +127,9 @@ Files (PC, `QBank App`): web/js/cards.js ae9452bed043eba8e800d36f29ffb300, web/j
 Checks: test-ui.js on the full bank: 395 passes (28 new checks: search terms, Options items, type / area filters with pills and badge, Find in lists, sort direction, extra sorts, row column, saved search saved, listed on Cards and reopened, duplicates, bulk card type, find and replace plan and apply, Preview in the card menu, card-front type dropdown), the same 3 old failures. test-logic.js: the same 2 old failures. Not seen in a browser or on the phone (unattended run; the preview server needs an approval).
 Published: 20261115-103022 by the background QBank Sync at 10:30 (7 files: app.css, meta.json, cards.js, db.js, ui.js, views.js, manifest.json; "Sync finished OK").
 Scripts: `Set aside (not for extraction)\Old work files\scripts-20261115-batchD` (the new browser section and copies of the five files from before).
+
+
+## 2026-11-19 - History moved out of OPEN.md (workflow batch W1)
+What: OPEN.md now holds live to-dos only. These lines were finished work or judgement-call records; copied here word for word so nothing is lost.
+- E2 skills: question-extraction and card-builder (add_cards.py) used on a real batch on 2026-11-17 (REFRESHER SET 6, through the qbank-extractor helper); they worked. answer-verification and topic-tagging have been used on real cards since 2026-11-15/16.
+- Batch F done 2026-11-15 (overnight run): 6 sentences reworded in 5 Machine Design 1 and Power Plant packs; F2 report written. Batch G (self-updating project) stays open; it is done a little in every batch.

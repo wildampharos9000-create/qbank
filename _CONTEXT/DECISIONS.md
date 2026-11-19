@@ -64,3 +64,14 @@ Changed only when a decision changes; the log entry that changed it is named in 
 - Reviewers on the Review tab = reviewers in the vault plus every note in `PROJECT\PIPE TUTOR` (read by `tools\build-data.js`).
 - Anything worth returning to calls `QBUI.recent({kind, title, hash})` when it is opened; Today lists the newest five.
 - Long lists are grouped in blocks that fold, with a Sort control on each list.
+
+## Workflow (2026-11-19, John's canvas proposal)
+Full plan and batches W1 to W6: `_CONTEXT\WORKFLOW-2026-11-19.md` (canvas: `Desktop\Claude\QBANK.canvas`).
+- Pipeline: source -> 1 identify (big = 100+ pages vs small) -> 2 organize (review / mixed / lesson; big files cut into equal chunks, small files of one kind and subject grouped into one batch job) -> 3 pre-phase topic map, then extraction (cards) and synthesis (notes) -> 4 delivery (app + Obsidian vault + GitHub).
+- Free tools first: Gemini does the first pass on every source (page labels, question copies, first drafts of notes); the free PC programs (`intake.py`, `classify.py`) keep their jobs. Claude Sonnet: solving and checking keys, finishing Gemini's drafts, app code. Claude Haiku: only what Gemini and the programs cannot do (running scripts, counts, logs). Opus (main session): planning, disputes, workbook writes. Gemini output is a first pass only; every card is still checked on its own. Gemini command-line tool installed 2026-11-19; default model Flash-Lite, Flash for hard scans.
+- Repeated jobs become a skill or a small program instead of being redone by hand.
+- Pre-phase: new sources are mapped (subject / topic / subtopic) and missing topics added to `TOPIC OUTLINE.md` before cards or notes are made from them.
+- Two filing modes on one outline: board exam mode (PIPE, MESL, MDSP; as now) and undergrad mode (year and semester of the university curriculum, one extra label per topic; no card moves). `PROJECT\Coursework` is the curriculum part of the subject map and stays in the vault.
+- Writing: current lessons get reviewers; past and future lessons get reading packs; both feed lesson drills, practice problems (Markdown in the vault, interactive in the app's Drill tab) and formula sheets. Writing order follows the curriculum's course order.
+- Old files (John, 2026-11-19): moved to `Desktop\Claude\_Archive`, never deleted by Claude; John clears it by hand. To archive: LOOKSFAM, old duplicates, one-night / x-night reading packs, problem set solutions and similar one-off study files, workbook backups beyond the newest 10. Sources go to one Google Drive-synced folder (`Desktop\Claude\SOURCES`, batch W3).
+- Self-updating: every thread starts from `_CONTEXT\START-HERE.md` (one screen); `OPEN.md` keeps only live to-dos (history goes to the logs); each batch ends by updating START-HERE, OPEN.md and the skill or helper it changed.

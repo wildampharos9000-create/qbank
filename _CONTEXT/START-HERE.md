@@ -1,0 +1,37 @@
+# START HERE
+
+Every thread reads this first (one screen). Open other files only when the work needs them. Counts and versions are in `STATE.md`, which the sync rewrites; this file holds no numbers so it never goes stale.
+
+## The two projects
+- **Question Bank** (`QBANK`): the master workbook `MASTER Question Bank.xlsx`, the phone app (`QBank App`), the PC programs and the GitHub sync.
+- **Study vault** (`PROJECT`): Obsidian notes; reading packs, reviewers, drills and formula sheets; `PIPE TUTOR` for tutoring sessions.
+
+## How work flows (since 2026-11-19)
+1. Identify: big files (100+ pages) vs small ones.
+2. Organize: review / mixed / lesson. Big files are cut into equal chunks; small files of one kind and subject are batched together.
+3. Map topics first (board exam mode PIPE / MESL / MDSP, plus undergrad year-and-semester mode), then extract cards and write notes.
+4. Deliver: cards and drills in the app, notes in the vault, everything synced through GitHub.
+
+Free tools first: Gemini and the PC programs do the first pass, Sonnet helpers solve, check and finish, Haiku only runs and counts, the main session plans and writes the workbook.
+
+## Where to look
+| Need | File |
+|---|---|
+| Standing rules | `DECISIONS.md` |
+| Open to-dos (live items only) | `OPEN.md` |
+| Plan for the current batches | `WORKFLOW-2026-11-19.md` (W1 to W6), `EDITS-2026-11-14.md` (A to G) |
+| What was done and why | `logs\app.md`, `extraction.md`, `tools.md`, `study-material.md` |
+| Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
+
+## Current batches
+- Workflow update: W1 (records) done 2026-11-19. Next: W2 Gemini first, then W3 folder move, W4 vault tidy, W5 undergrad mode, W6 writing ladder.
+- Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
+
+## Waiting on John
+- One-time Gemini sign-in: type `gemini` in a PowerShell window and choose "Sign in with Google".
+- The curriculum (courses by year and semester), if `PROJECT\Coursework` does not already list all of them.
+- Which Gemini model "Hydrogen" means.
+- Phone feedback on the Library, Drill and card browser screens.
+
+## Keep this file current
+At the end of each batch: update "Current batches" and "Waiting on John" here, trim `OPEN.md`, write the log entry.

@@ -8,6 +8,8 @@ Everything done on this project is recorded here, so any new chat (or John) can 
 |---|---|---|
 | `STATE.md` | `QBank App\tools\context.py`, at the end of every sync | How things stand right now: bank count by group / status / type, app version, last sync, phone edits waiting, reading program and classifier status, vault counts, md5 of every app and tool file. Rewritten each time; never edit by hand. |
 | `logs\auto-changes.md` | `context.py` | One dated entry for each sync in which an app or tool file, the bank count, the app version or the vault changed. Catches changes made outside a chat too. |
+| `START-HERE.md` | Claude | One screen read at the start of every thread: what the projects are, how work flows, where to look, current batches, what waits on John. No counts (those are in STATE.md). Added 2026-11-19. |
+| `WORKFLOW-2026-11-19.md`, `EDITS-2026-11-14.md` | Claude | John's batch plans, one batch per thread, ticked when done. |
 | `OPEN.md` | Claude | Everything open: bugs, things waiting on John, possible bank errors, unfinished work. An item is deleted when it is closed (and the closing is written in a log). |
 | `DECISIONS.md` | Claude | Standing technical decisions and conventions (how the app, sync and data are meant to work). Changed only when a decision changes. |
 | `logs\app.md` | Claude | App development: each change, files and md5s, version published, tests run and their result. |
@@ -20,15 +22,15 @@ A copy of the summary is kept in the claude.ai project as `claude/START-HERE.md`
 
 ## The routine for Claude
 
-Start of a thread: read the project's `START-HERE.md`; if the PC is connected, read `STATE.md` (top part) and `OPEN.md`, and the log for the kind of work about to be done (only its last few entries).
+Start of a thread (changed 2026-11-19): read `_CONTEXT\START-HERE.md` (one screen). Open `STATE.md`, sections of `OPEN.md`, or the last few entries of a log only when the work needs them.
 
 End of every piece of work, before reporting back:
 1. Append one entry to the matching log (template below). Several kinds of work = one entry in each log.
-2. Update `OPEN.md` (add new items; delete closed ones).
+2. Update `OPEN.md` (add new items; delete closed ones). OPEN.md holds live to-dos only: history and judgement calls go in the log entry.
 3. Update `DECISIONS.md` if a standing decision was made or changed.
-4. Update the project copy `claude/START-HERE.md` (bank count, latest app version, what is next, waiting on John).
+4. Update `_CONTEXT\START-HERE.md` ("Current batches", "Waiting on John"). It holds no counts; those are in `STATE.md`. If the way of working changed, update the skill or helper concerned too.
 4a. After extracting a source file or folder, move it to `QBANK\DONE` yourself (same path as under `To extract`; create folders as needed; move, never delete). John asked for this on 2026-11-13; do not ask him to do it.
-5. Commit the edited files under `_CONTEXT` back to the PC and check their md5.
+5. (Since 2026-11-14 the scheduled task "QBank Save Work" saves `_CONTEXT` to GitHub every 30 minutes; run `git-save.ps1 -Message "..."` to save at once.)
 
 Log entry template:
 

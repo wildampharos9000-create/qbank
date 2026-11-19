@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-19 17:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-19 18:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20810 cards** in 95 sheets; workbook saved 2026-11-18 05:03
@@ -9,19 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261119-173023** (built 2026-11-19T09:30:23.154Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261119-183024** (built 2026-11-19T10:30:24.652Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-19 17:30
-- phone-edits.json from 2026-11-19 17:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-19 18:30
+- phone-edits.json from 2026-11-19 18:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-19 17:35): 2276 questions found, 833 already in the bank, 1431 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-19 18:35): 2276 questions found, 833 already in the bank, 1431 new
 - card classifier last run 2026-11-18 05:03; 4 cards changed, 0 left alone because they had changed.
 - study vault: 38 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `tools/gemini_parse.py` (md5 4a957d9532bdc1116d1881c6f2b6520e)
-- app published as version 20261119-173023 (was 20261119-170034); note: Synced from the PC
+- app published as version 20261119-183024 (was 20261119-180026); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
