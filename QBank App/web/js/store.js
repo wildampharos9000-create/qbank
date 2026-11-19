@@ -250,10 +250,17 @@
    * maps straight back to a set of questions (selectionQids). Counts match Browse
    * because both are built from the same outline/source trees.
    */
+  // A card filed under several subtopics ("A; B; C") sits in each of them, so a node's count
+  // is the number of DIFFERENT cards under it (same rule as Browse), not a sum of its children.
+  function selNodeQids(n, out) {
+    n.qids.forEach(function (id) { out.add(id); });
+    n.children.forEach(function (c) { selNodeQids(c, out); });
+    return out;
+  }
   function countSelNodes(nodes) {
     nodes.forEach(function (n) {
       countSelNodes(n.children);
-      n.count = n.qids.length + n.children.reduce(function (a, c) { return a + c.count; }, 0);
+      n.count = selNodeQids(n, new Set()).size;
     });
   }
   function selectionTrees() {
