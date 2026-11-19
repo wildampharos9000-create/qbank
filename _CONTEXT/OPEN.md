@@ -11,7 +11,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Workflow update of 2026-11-19 (John's canvas)
 - Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 to W6 all done 2026-11-19 (W6: writing ladder, `_CONTEXT\WRITING-LADDER.md`). Writing waits for pipeline run 1 (below).
-- Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 done; Phase 2 prepared (program `tools\phase2.py`, dry-run tested, nothing moved or sent). Next thread: run Phase 2 steps 1 to 5 in that file. John's answers are in it (content decides; calculator files moved out; guesses confirmed and rerouted in Phase 2).
+- Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 done; Phase 2 run 2026-11-19/20 (tidy, conversions, 42 of 49 Gemini maps, confirm: 112 confirmed, 27 pending). Next thread: finish Phase 2 ("Still to do for Phase 2" in that file: 7 Gemini jobs after 16:00 Philippine time, Machine Shop Practice at 10 pages a call, confirm again once the reading program finishes Weekly Exams 5-9 and REFRI), then Phase 3a (mapper). John's answers are in it (content decides; calculator files moved out; guesses confirmed and rerouted in Phase 2).
+- `phase2.py confirm`: the reader count for the MDSP screenshot folder (`ALL REVIEWERS\MDSP`, 115 photos) reads 1,322 questions, about 11 per photo (STATUS.md shows 1 per photo); probably the slide decks in the same folder are added in. Fix before sizing that extractor batch.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.

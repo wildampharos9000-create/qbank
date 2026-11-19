@@ -45,11 +45,28 @@ Evidence the confirm step accepts: Gemini page maps (full or 40-page sample) and
 
 State at the end of preparation: 140 sources to confirm (after duplicates and skips); 3 confirmed already (photo sets the reading program finished); 1 parked (Prime's pocket reference); the rest wait for Gemini (100), the reading program (24), the PDF copies (7) or the .ppt conversion (5). Gemini calls used today: 5 (3 for the 60-page test).
 
-- [ ] 2a. Tidy (step 1)
-- [ ] 2b. Conversions (step 2)
-- [ ] 2c. Gemini maps (step 3)
-- [ ] 2d. Reading program finishes the photo sets (step 4)
-- [ ] 2e. Confirm, review the Rerouted and Borderline lists, write the Phase 3 job list (step 5)
+- [x] 2a. Tidy (step 1), 2026-11-19: 45 moves, all checked against `_READ\phase2-moves.tsv` (every file arrived). Inventory rerun.
+- [x] 2b. Conversions (step 2), 2026-11-19: all 12 worked (5 old .ppt -> PDF, originals archived; PDF copies of 7 .pptx in `_READ\converted`). Inventory rerun.
+- [ ] 2c. Gemini maps (step 3): 42 of 49 jobs done in three passes on 2026-11-19/20; 125 of the 200 safety cap used (Google's day 2026-11-19, which ends 16:00 Philippine time on the 20th). Google's server answered "busy" (503) and cut connections all night; failed tries cost nothing and pieces already read are kept. 7 jobs left, see "Still to do" below.
+- [ ] 2d. Reading program: 990 of about 1,440 files read by 2026-11-20 02:30 (Refreshers 7-12 and Weekly Exams 2, 3, 4 and 10 done); Weekly Exams 5-9, the REFRI module photos and 5 slide decks still to read. It carries on by itself every 30 minutes.
+- [x] 2e. Confirm (step 5), first full round 2026-11-20: see "Phase 2 result" below. Rerun after 2c and 2d finish.
+
+### Phase 2 result (confirm of 2026-11-20 02:40; full table in `_READ\PHASE2.md`)
+- 140 sources: **112 CONFIRMED** (50 both, 27 lesson, 35 review), **0 borderline**, **27 pending**, 1 parked. **93 rerouted** (the Phase 1 guess was wrong or "unknown").
+- Notable reroutes: Faires' "Solution to Problems" is a problem book (numbered problems with worked solutions, no teaching text): REVIEW, cards only. The Cengel and Boles solution manual is REVIEW too (37 of 40 sample pages are solutions). The Cengel and Boles textbook, Cengel intro, Holman, Venkateshan, Schobeiri, Qiu, Kohler, Arora, Sta. Maria and Khurmi's Machine Design book are LESSON (end-of-chapter problems not carded). Machine Design Reviewer.pdf (guessed review) is all lecture notes: LESSON. MD Elements 01, 02, 05, 11 and MD Hard Terms 1-3 (guessed lesson) are one-question-per-slide decks: REVIEW; MD Elements 09 is BOTH. PIPE ALCO Book, the ALCO and AERC day handouts and PtPx 4-5 are BOTH (lesson pages plus a page of board problems).
+- Spot-checks (2 real pages each against Gemini's map): Machine Design Reviewer pp. 13 and 75 (lecture notes on keys and clutches: LESSON holds); MD Hard Terms 3 pp. 54 and 186 (one MCQ per slide: REVIEW holds); ALCO Handouts Day 4 pp. 2 and 7 (lesson and formulas, then two board problems: BOTH holds; Gemini's "mixed" for p. 2 is generous, it is lesson).
+- Borderline settled by a look (recorded in `QBank App\phase2-looks.json`, which `phase2.py confirm` now reads): AERC Days 32-35 (MDSP handouts) have 7 lesson pages and one full page of 7-9 board problems: BOTH. Faires (above) was BOTH by the share rule only because Gemini called 12 solution pages "mixed": REVIEW.
+- Pending, and what each waits for: reading program 13 (Weekly Exams 5-9, PtPx slide decks 1-3 and their folders, REFRI Module 22.1 and its solutions, the refrigeration lecture notes); Gemini 13 (PIPE Reviewer day 3-9 lesson PDFs, both Capote and Mandawe books, Machine Shop Practice References, MD Elements 06, MD Problems 2, Electrical Technology sample, and the 5 loose photos in REFRESHERS, which have no job yet).
+
+### Still to do for Phase 2 (next thread, after 16:00 Philippine time when Google's count resets)
+1. From `QBank App\tools`: `py phase2.py gemini --go` (7 jobs, at most 58 calls). If Google still cuts the connection, try again later; nothing is lost.
+2. Machine Shop Practice References is a heavy scan (about 16 MB per 20 pages, more than one call carries), so it runs on its own at 10 pages a call (2 pieces of 10 are already read): `py gemini_parse.py "<To extract>\For reading packs\MDSP\Machine Design with Machine Shop Practice References.pdf" --map-only --tag For-reading-packs-MDSP --pages-per-call 10`.
+3. When the reading program has finished the Weekly Exams and REFRI photos: `py phase2.py confirm` again, then settle any new borderline items the same way (two-page look, entry in `phase2-looks.json`).
+
+### Phase 3 job list (CONFIRMED sources only; per-folder counts in `_READ\PHASE2.md`, "Phase 3 jobs")
+- 3a mapper (first): chapter lists of the 10 LESSON textbooks (`_READ\toc`) and the Gemini maps of all BOTH and LESSON sources.
+- 3b extractor batches, one per folder: MDSP screenshots (`ALL REVIEWERS\MDSP` photos); MD Elements and Hard Terms decks (`ALL REVIEWERS\MDSP`); AERC Problem Sets 26-35; Refreshers 7-12; Weekly Exams 2, 3, 4 and 10; AERC handouts MDSP, MESL and PIPE (problem pages only); ALCO handouts; PIPE ALCO Book; PtPx 4-5; MD-ppt-for-review-1 and MD1MasteryPresentation; Bluebook Problems; Faires' solutions (962 pages: cut into equal chunks); Cengel and Boles solution manual (2,041 pages: cut into chunks; the textbook rule does not apply, it is a problem book).
+- 3c writer (after the mapper): lesson pages of the BOTH sources and the LESSON sources (Machine Design Reviewer, summaries and formula sheets in `Tips, formulas and summaries`, ME Laws and Ethics, PIPE Reviewer Summarized, the textbooks as theory sources), down `WRITING-LADDER.md`.
 
 ## Phase 3 (after Phase 2)
 - [ ] 3a. Pre-phase: one `qbank-mapper` job over the chapter lists and Gemini maps: which subject / topic / subtopic each source covers, and what `TOPIC OUTLINE.md` is missing. The main session adds the missing topics.
