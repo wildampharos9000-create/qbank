@@ -4,7 +4,7 @@ area: Power and Industrial Plant Engineering
 subject: Power Plant Engineering
 topic: "Geothermal and Combined Cycle Power Plants"
 drill: formula-sheet
-companion: "[[Geothermal and Combined Cycle - 2 Day Study Pack]]"
+companion: "Geothermal and Combined Cycle - 2 Day Study Pack"
 board-subject: PIPE
 tags:
   - ME414

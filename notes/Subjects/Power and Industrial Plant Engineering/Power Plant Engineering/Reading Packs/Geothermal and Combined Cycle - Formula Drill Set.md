@@ -3,7 +3,7 @@ type: drill-set
 area: Power and Industrial Plant Engineering
 subject: Power Plant Engineering
 topic: "Geothermal and Combined Cycle Power Plants"
-companion: "[[Geothermal and Combined Cycle - 2 Day Study Pack]]"
+companion: "Geothermal and Combined Cycle - 2 Day Study Pack"
 status: unread
 board-subject: PIPE
 tags:
@@ -19,7 +19,7 @@ tags:
 > - Write the **formula first**, then substitute, then the answer. Open the fold to check.
 > - Each question takes **1 to 2 min**. Part 0 takes 5 min; each part after it takes about 15 to 25 min.
 > - Mark a ✗ beside any you miss and redo only those tomorrow.
-> - Symbols are defined in the symbol keys of the [[Geothermal and Combined Cycle - 2 Day Study Pack|study pack]] (Day 1 §2.5, Day 2 §2.3).
+> - Symbols are defined in the symbol keys of the study pack (Day 1 §2.5, Day 2 §2.3).
 
 ---
 

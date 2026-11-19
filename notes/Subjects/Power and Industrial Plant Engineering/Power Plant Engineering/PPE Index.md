@@ -53,8 +53,8 @@ The same ME 414 lessons also feed notes in other subjects: cycle analysis in [[2
 
 Short, timed routes through the numbered notes, kept in `Reading Packs/`.
 
-- [[Hydroelectric Power Plant - 3 Hour Reading Pack]] and [[Hydroelectric Power Plant - 1 Hour Problem Pack]] (9.10)
-- [[Geothermal and Combined Cycle - 2 Day Study Pack]] (9.11 and 9.12): Lessons 7.0 and 8.0, class-basis solutions, two timed drills
+- Hydroelectric Power Plant - 3 Hour Reading Pack and Hydroelectric Power Plant - 1 Hour Problem Pack (9.10)
+- Geothermal and Combined Cycle - 2 Day Study Pack (9.11 and 9.12): Lessons 7.0 and 8.0, class-basis solutions, two timed drills
 
 ## Reference
 
