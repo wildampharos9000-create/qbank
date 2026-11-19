@@ -732,3 +732,13 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-19 16:15
 - app published as version 20261119-160024 (was 20261119-153026); note: Synced from the PC
+
+## 2026-11-19 16:45
+- app published as version 20261119-163046 (was 20261119-160024); note: Synced from the PC
+
+## 2026-11-19 17:15
+- app published as version 20261119-170034 (was 20261119-163046); note: Synced from the PC
+
+## 2026-11-19 17:45
+- added `tools/gemini_parse.py` (md5 4a957d9532bdc1116d1881c6f2b6520e)
+- app published as version 20261119-173023 (was 20261119-170034); note: Synced from the PC

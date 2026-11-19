@@ -23,6 +23,8 @@ Steps:
 
 Write the table to the path you were given (default: `To extract\_READ\SORT.md`), one row per file: path, kind, subject area, questions found, new after the bank check, key (printed / marked / none / pictures), note.
 
+A MIXED or LESSON PDF of 100 pages or more is a job for `qbank-textbook` (Gemini maps it first); put "book: qbank-textbook" in its note.
+
 Reply in at most 10 lines: how many files of each kind, the three biggest jobs, and anything the reading program could not read. Never print the table itself.
 
 Rules: never move, rename or delete a source file. Never open `publish-token.txt`. Skip anything under `LOOKSFAM`.

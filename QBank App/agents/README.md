@@ -7,6 +7,7 @@ The main session (Opus) plans, decides disputed points, applies changes to the m
 | Helper | Model, effort | Pipeline step | Writes |
 |---|---|---|---|
 | `qbank-sorter` | Haiku, low | 1. sort source files into review / lesson / mixed (runs `intake.py`) | `To extract\_READ\SORT.md` only |
+| `qbank-textbook` | Sonnet, medium | 1b. big mixed books (100-500+ pages): Gemini maps every page (`tools\gemini_parse.py`), helper spot-checks and plans extractor / writer jobs | `To extract\_READ\gemini\<book>\` only |
 | `qbank-mapper` | Sonnet, medium | 2. map subjects, topics, subtopics; topic-tagging decisions | map file, tag work folder (check only) |
 | `qbank-extractor` | Sonnet, high | 3a. cards from one source file, keys solved | `cards.json` in a work folder (check only) |
 | `qbank-checker` | Sonnet, high | key checks, one 40-card page | `verdicts.txt` in a work folder (check only) |
@@ -19,4 +20,5 @@ Why these choices:
 - Sonnet for anything that solves, judges or writes at length. "High" effort only where a wrong answer reaches the bank (extracting and checking keys).
 - No Opus helper. Opus is the main session; it reads every helper's short report, settles what helpers leave UNCHECKED, and does the writes. Giving helpers Opus would cost several times more for work Sonnet does well.
 - Helpers never write the master workbook. Several can work at once (one per source file, page or lesson); the main session applies their results one after another, so the workbook is never written twice at the same moment and every change still gets its backup.
+- Gemini for the first read of big books (`qbank-textbook`, added 2026-11-19): Gemini Flash-Lite reads 20 pages a call on a free Google key, so a 500-page book costs no Claude reading. Its page labels and question copies are a first pass only; the helper spot-checks them and `qbank-extractor` still checks every card. Setup: `QBank App\GEMINI-SETUP.md`.
 - Small, single jobs stay in the main session. A helper starts with an empty memory and has to read its files again, so it only pays off for long work or work that can run side by side.

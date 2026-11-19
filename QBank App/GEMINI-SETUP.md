@@ -1,0 +1,37 @@
+# Gemini setup for big books
+
+The program `tools\gemini_parse.py` sends a textbook to Google Gemini 20 pages at a time. Gemini says what each page is (lesson, questions, answer key, solutions, formulas), which chapter and topic it belongs to, and copies out the questions. The helper `qbank-textbook` runs it, checks a sample of pages, and plans the work for the extractor and the writer.
+
+## What it costs
+
+Nothing. It uses a free key from Google AI Studio. Your Google AI Plus plan is for the Gemini app on your phone and the web; it does not cover this kind of key and is not needed. Google AI Pro is not needed either.
+
+What the free key gives (Google changes these numbers often; the live numbers are on the AI Studio "Rate limit" page):
+- Gemini Flash-Lite, which this program uses by default: a few hundred calls a day. One call reads 20 pages, so a 500-page book takes 25 calls.
+- Gemini Flash (better on hard scans; add `--model gemini-flash-latest`): only about 20 calls a day lately, so about 400 pages a day.
+- Gemini Pro: not available on free keys.
+When the day's calls run out, the program stops and says so. The same command the next day carries on where it stopped.
+
+One thing to know: on free keys, Google may use what you send to improve its products. Your reviewer books are fine to send. Do not send anything private.
+
+## Make the key (one time, about 3 minutes)
+
+1. Open aistudio.google.com and sign in with your Google account.
+2. Click "Get API key", then "Create API key". Let it make a new project if it asks.
+3. Copy the key (a long line of letters and numbers).
+4. In Notepad, paste it as the only line and save the file as
+   `C:\Users\mqrkd\Desktop\Claude\QBANK\QBank App\gemini-key.txt`
+   (in the Save dialog, choose "All files" so Notepad does not add another .txt).
+   This file stays on the PC. It is listed in `.gitignore`, so the save job never uploads it.
+5. Test it: in PowerShell, in the `QBank App\tools` folder, run `py gemini_parse.py --check`. It should say "Key works" and list the models.
+
+Do not paste the key into the chat with Claude.
+
+## Using it
+
+Tell Claude: "map this book with the textbook helper: <file>". Or run it yourself:
+- `py gemini_parse.py "<book.pdf>" --dry-run` shows how many calls the book needs
+- `py gemini_parse.py "<book.pdf>" --split` maps the book and writes two page files, REVIEW and LESSON
+The results are in `To extract\_READ\gemini\<book name>\`. Start with `MAP.md` (page ranges by kind and chapter). `PLAN.md` is written by the helper.
+
+Gemini only reads and sorts. Its copied questions and printed answers are not checked. Claude's extractor still checks every card against the page and solves the key before anything goes into the bank.
