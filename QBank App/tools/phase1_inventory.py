@@ -97,6 +97,10 @@ def text_stats(texts):
 
 def pdf_info(path):
     import fitz
+    try:
+        fitz.TOOLS.mupdf_display_errors(False)
+    except Exception:
+        pass
     doc = fitz.open(path)
     n = doc.page_count
     idx = sorted(set([0, 1, 2] + [int(i * (n - 1) / 9) for i in range(10)])) if n else []
@@ -340,6 +344,7 @@ def main():
     by = lambda k: Counter(r[k] for r in live)
     L = ['# Phase 1: what is waiting in To extract', '',
          'Written by `QBank App\\tools\\phase1_inventory.py` on %s (%.0f s). Free and local: no Gemini, no Claude reading. Rewritten on every run.' % (time.strftime('%Y-%m-%d %H:%M'), time.time() - t0), '',
+         '**Book kind, content kind and route here are GUESSES** from file names and a few sample pages. They are never used to send work to an extractor or writer: `phase2.py confirm` checks every source against its real content (Gemini page maps, the reading program\'s counts) and lists what it rerouted (`PHASE2.md`).', '',
          '## Summary', '',
          '- Units: %d (documents, and photo folders counted as one set each); %d skipped (already in DONE or duplicates).' % (len(recs), len(recs) - len(live)),
          '- Pages to handle: %d (photos count one page each).' % pages,
