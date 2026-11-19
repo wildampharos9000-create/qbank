@@ -1,0 +1,295 @@
+---
+type: drill-set
+generated: drill_to_md
+drill: md1-fasteners
+area: Machine design
+subject: Machine Design 1
+topic: "Lesson 05 Screws and Fasteners"
+companion: "[[Screws and Fasteners - Reviewer]]"
+board-subject: MD
+tags:
+  - drill
+---
+# Screws and Fasteners - Drill
+
+> [!abstract] How to use this
+> - Open the question folds only after you have written your own answer.
+> - Recall items: write the formula or the sentence first, then check.
+> - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
+> - Read first: [[Screws and Fasteners - Reviewer]].
+
+## Formulas from memory
+
+> [!question]- FAF1. Lead
+> $l = \text{starts} \times p$
+
+> [!question]- FAF2. Stress area
+> $A_s = \dfrac{\pi}{4}\left(\dfrac{d_p + d_c}{2}\right)^2$; take from the table
+
+> [!question]- FAF3. Tensile stress
+> $\sigma_t = P/A_s$
+
+> [!question]- FAF4. Initial tension, tight joint
+> $P_i = 2840\,d$ N, $d$ in mm
+
+> [!question]- FAF5. Tightening torque
+> $T = 0.20\,F_i D$ dry; $0.15\,F_i D$ lubricated
+
+> [!question]- FAF6. Thread shear, screw
+> $\tau_s = P/(\pi d_c b n)$
+
+> [!question]- FAF7. Thread shear, nut
+> $\tau_n = P/(\pi d b n)$
+
+> [!question]- FAF8. Thread crushing
+> $\sigma_c = P/[\pi(d^2 - d_c^2)n]$ as printed
+
+> [!question]- FAF9. Bending from misalignment
+> $\sigma_b = xE/(2l)$
+
+> [!question]- FAF10. Combined, shear
+> $\tau_{max} = \tfrac{1}{2}\sqrt{\sigma_t^2 + 4\tau^2}$
+
+> [!question]- FAF11. Combined, tensile
+> $\sigma_{t(max)} = \sigma_t/2 + \tfrac{1}{2}\sqrt{\sigma_t^2 + 4\tau^2}$
+
+> [!question]- FAF12. Resultant bolt load
+> $P = P_1 + KP_2$
+
+> [!question]- FAF13. Joint constant
+> $K = a/(1 + a) = k_b/(k_b + k_m)$
+
+> [!question]- FAF14. Coupling bolts
+> $T = F \times R \times n$
+
+> [!question]- FAF15. BSW
+> 55°
+
+> [!question]- FAF16. BA
+> 47.5°
+
+> [!question]- FAF17. American National, Unified, Metric
+> 60°
+
+
+## Problems with fresh numbers
+
+### FA1
+
+A bolt has a stress area of 561 mm². The safe tensile stress is 60 MPa.
+
+> [!question]- Part 1. Find the safe tensile load.
+> **Hint**
+>
+> $P = \sigma_t A_s$
+>
+> **Work**
+>
+> $P = 60 \times 561 = 33.66$ kN
+>
+> **Answer:** $P = 33.66$ kN
+
+### FA2
+
+A 16 mm bolt is tightened to make a fluid-tight joint.
+
+> [!question]- Part 1. Find the initial tension by the empirical rule.
+> **Hint**
+>
+> $P_i = 2840\,d$ newtons
+>
+> **Work**
+>
+> $P_i = 2840 \times 16 = 45,440$ N
+>
+> **Answer:** $P_i = 45,440$ N
+
+> [!question]- Part 2. Find the tightening torque for that tension, dry and lubricated.
+> **Hint**
+>
+> $T = 0.20F_iD$ dry; $0.15F_iD$ lubricated
+>
+> **Work**
+>
+> Dry: $145.4$ N·m; lubricated: $109.1$ N·m
+>
+> **Answer:** $T_{dry} = 145.4$ N·m; $T_{lub} = 109.1$ N·m
+
+### FA3
+
+An eye bolt lifts 30 kN. The tensile stress is not to exceed 80 MPa.
+
+> [!question]- Part 1. Find the required stress area.
+> **Hint**
+>
+> $A_s = P/\sigma_t$; then choose the next bolt above it from the table.
+>
+> **Work**
+>
+> $A_s = 30 \times 10^3/80 = 375.0$ mm²
+>
+> **Answer:** $A_s = 375.0$ mm²
+
+### FA4
+
+A flange coupling transmits 25 N·m through 6 bolts at a radius of 30 mm. The allowable shear stress is 40 MPa.
+
+> [!question]- Part 1. Find the shear force on each bolt.
+> **Hint**
+>
+> $T = F \times R \times n$
+>
+> **Work**
+>
+> $F = 25 \times 10^3/(30 \times 6) = 138.89$ N
+>
+> **Answer:** $F = 138.89$ N
+
+> [!question]- Part 2. Find the required bolt diameter.
+> **Hint**
+>
+> $\tau = F/(\pi d^2/4)$
+>
+> **Work**
+>
+> $d = \sqrt{4 \times 138.89/(\pi \times 40)} = 2.10$ mm
+>
+> **Answer:** $d = 2.103$ mm
+
+### FA5
+
+A bolt has a preload of 40 kN. The clamped members are 3 times as stiff as the bolt. An external load of 20 kN is applied.
+
+> [!question]- Part 1. Find the joint constant.
+> **Hint**
+>
+> $K = k_b/(k_b + k_m)$
+>
+> **Work**
+>
+> $K = 1/(1 + 3) = 0.25$
+>
+> **Answer:** $K = 0.2500$
+
+> [!question]- Part 2. Find the resultant load on the bolt.
+> **Hint**
+>
+> $P = P_1 + KP_2$
+>
+> **Work**
+>
+> $P = 40 + 0.25 \times 20 = 45.00$ kN
+>
+> **Answer:** $P = 45.00$ kN
+
+### FA6
+
+At one section a bolt carries a tensile stress of 120 MPa and a shear stress of 50 MPa.
+
+> [!question]- Part 1. Find the maximum shear stress.
+> **Hint**
+>
+> $\tau_{max} = \tfrac{1}{2}\sqrt{\sigma_t^2 + 4\tau^2}$
+>
+> **Work**
+>
+> $\tau_{max} = 78.1$ MPa
+>
+> **Answer:** $\tau_{max} = 78.10$ MPa
+
+> [!question]- Part 2. Find the maximum tensile stress.
+> **Hint**
+>
+> $\sigma_{t(max)} = \sigma_t/2 + \tau_{max}$
+>
+> **Work**
+>
+> $\sigma_{t(max)} = 120/2 + 78.1 = 138.1$ MPa
+>
+> **Answer:** $\sigma_{t(max)} = 138.1$ MPa
+
+### FA7
+
+A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The leverage ratio is 10. The permissible tensile stress of the fulcrum stud is 50 MPa.
+
+> [!question]- Part 1. Find the force on the valve and the weight needed on the lever.
+> **Hint**
+>
+> $F = pA$; moments about the fulcrum: $W = F/\text{ratio}$
+>
+> **Work**
+>
+> $F = 19,635$ N; $W = 1,963$ N
+>
+> **Answer:** $F = 19,635$ N; $W = 1,963$ N
+
+> [!question]- Part 2. Find the load on the fulcrum and the stress area it needs.
+> **Hint**
+>
+> Equilibrium of the lever: $P = F - W$
+>
+> **Work**
+>
+> $P = 19,635 - 1,963 = 17,671$ N
+>
+> $A_s = 17,671/50 = 353.4$ mm²
+>
+> **Answer:** $P = 17,671$ N; $A_s = 353.4$ mm²
+
+
+## Terms
+
+> [!question]- FAT1. Define or state: Screw.
+> A **screw** is a simple machine that converts rotational motion into linear motion.
+
+> [!question]- FAT2. Define or state: Screwed joint.
+> A **screwed joint** is a **temporary** fastening: the parts are held together by the clamping force, and the friction it produces, generated by the threads, and can be taken apart without damage.
+
+> [!question]- FAT3. Define or state: Stress area.
+> The **stress area** $A_s$ is the area used to compute the tensile stress in a threaded part. It is based on the mean of the pitch and core diameters.
+>
+> Formula: $A_s = \dfrac{\pi}{4}\left(\dfrac{d_p + d_c}{2}\right)^2$
+>
+> Units: mm².
+
+> [!question]- FAT4. Define or state: Preload.
+> **Preload** (initial tension) is the tension created in a bolt when it is tightened.
+>
+> Purpose: it prevents the joint from separating under load and protects the bolt against fatigue failure.
+
+> [!question]- FAT5. Define or state: Resultant load on a bolt.
+> $P = P_1 + K\,P_2$
+>
+>
+
+> [!question]- FAT6. Define or state: Joint constant.
+> $K = \dfrac{a}{1 + a} = \dfrac{k_b}{k_b + k_m}$
+>
+>
+
+
+## Theory check
+
+> [!question]- FAC1. What is the difference between a bolt, a screw and a stud?
+> A bolt passes through clearance holes in both parts and takes a nut. A screw passes through one part and threads into a tapped hole in the other, with no nut. A stud is headless and threaded at both ends: one end goes into a tapped hole and the other takes a nut.
+
+> [!question]- FAC2. Read the designation 3/4-10 UNC 2B.
+> Nominal diameter 3/4 inch, 10 threads per inch, Unified National Coarse series, class 2 fit, internal thread (B).
+
+> [!question]- FAC3. A double-start thread has a pitch of 3 mm. How far does the nut move in one turn?
+> Lead = number of starts × pitch = 2 × 3 = 6 mm.
+
+> [!question]- FAC4. An M20 bolt is to be tightened to an initial tension of 40 kN. Find the tightening torque, dry and lubricated.
+> Dry: $T = 0.20\,F_i D = 0.20(40\,000)(20) = 160\,000\ \text{N·mm} = 160\ \text{N·m}$. Lubricated: $T = 0.15(40\,000)(20) = 120\ \text{N·m}$. Applying the dry torque to a lubricated bolt would overload it by a third.
+
+> [!question]- FAC5. A bolt has a preload of 30 kN. The bolt stiffness is one third of the member stiffness. An external load of 20 kN is applied. Find the resultant bolt load.
+> $K = k_b/(k_b + k_m) = 1/(1 + 3) = 0.25$. $P = P_1 + KP_2 = 30 + 0.25(20) = 35\ \text{kN}$. The bolt takes 5 kN of the 20 kN; the other 15 kN relieves the compression of the members.
+
+> [!question]- FAC6. Why is a metal-to-metal joint better than a gasketed joint for a bolt under fluctuating load?
+> The members are much stiffer than the bolt, so $K$ is near 0.1 and the bolt feels under 10 % of the fluctuation. With a soft gasket $K$ approaches 1 and the bolt carries nearly the whole fluctuating load, which leads to fatigue.
+
+> [!question]- FAC7. A bolt carries a tensile stress of 80 MPa and a shear stress of 60 MPa at the same section. Find the maximum shear and maximum tensile stresses.
+> $\tau_{max} = \tfrac{1}{2}\sqrt{80^2 + 4(60)^2} = \tfrac{1}{2}(144.2) = 72.1\ \text{MPa}$. $\sigma_{t(max)} = 80/2 + 72.1 = 112.1\ \text{MPa}$.
+
+> [!question]- FAC8. A calculation gives a required stress area of 561 mm² exactly, and another gives 562 mm². Which bolt is chosen in each case?
+> 561 mm²: M30, whose stress area is 561 mm². 562 mm²: M33 (694 mm²), because the chosen bolt must have at least the required area.
