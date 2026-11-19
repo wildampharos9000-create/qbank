@@ -42,6 +42,6 @@ First drafts of notes: `py gemini_draft.py "<lesson.pdf or folder>" --title "<le
 
 Free limits: both programs count the day's calls (`SOURCES\To extract\_READ\gemini\_usage.json`) and stop at a careful safety number (200 a day for Flash-Lite, 20 for other models; `--daily-cap N` changes it). If Google's own limit hits first, the program stops and the same command carries on the next day.
 
-The Gemini command-line tool (`gemini` in PowerShell) is separate: sign in with Google, no key. The programs above use the key file.
+The Gemini command-line tool (`gemini` in PowerShell, installed 2026-11-19) is separate and not used by any program, helper or skill. Its "Sign in with Google" no longer works for personal accounts: on 2026-11-19 it answered that this client is no longer supported for Gemini Code Assist for individuals and pointed to Google's Antigravity products. Nothing depends on it. If it is ever wanted, choose "Use Gemini API Key" in it and paste the key yourself.
 
 Gemini only reads and sorts. Its copied questions and printed answers are not checked. Claude's extractor still checks every card against the page and solves the key before anything goes into the bank.

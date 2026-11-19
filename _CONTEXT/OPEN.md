@@ -3,7 +3,6 @@
 Delete an item when it is closed, and say in the matching log how it was closed. Newest items at the bottom of each section.
 
 ## Waiting on John
-- Gemini command-line tool (installed 2026-11-19): John signs in once. Steps: close every PowerShell window, open a new one, type `gemini`, press Enter, choose "Sign in with Google", finish in the browser, then type `/quit`. (An old window says "not recognized" because it was opened before the install.)
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
   - Lost degree signs (59Â° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)

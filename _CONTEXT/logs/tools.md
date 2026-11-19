@@ -259,3 +259,9 @@ W5 follow-up (same day): John sent years 3 and 4 of the NEUST curriculum as scre
 - New `tools\writing_ladder.py`: reads the course order and NEUST names from `TOPIC OUTLINE.md`, counts packs, drills and Markdown copies per course in the vault, and writes `_CONTEXT\WRITING-LADDER.md`. Today: 40 courses, 6 with packs (Thermodynamics 2 2, Combustion Engineering 2, Fluid Machineries 1, Machine Design 1 7, Power Plant 15, Industrial Plant Engineering 1; 28 packs, 12 drills). Next course by the order: General Mathematics (1st Year 1st Semester); Thermodynamics 1 has 8 concept notes but no reading pack. Old subject names are matched through a small alias list inside the program (e.g. Power Plant Engineering = Power Plant Design with Renewable Energy).
 - Not done: no pack written (the ladder's first course has no lesson sources in `SOURCES` checked yet); the ladder does not know how many lessons a course has, so "has packs" does not mean "complete"; no sync.
 - Checked (qbank-runner): build pass (20,810 cards, 81 notes; "Reviewer notes: 12; drills: 12 (646 items)"; 28 packs; no warnings), test-logic 77 pass / 1 old fail. test-ui and lint not re-run (no app code or bank change).
+
+## 2026-11-19 - Gemini command-line sign-in refused; item closed
+What: John's sign-in to the Gemini command-line tool failed. Google's message: "This client is no longer supported for Gemini Code Assist for individuals", with a pointer to the Antigravity products. Checked that no program, helper or skill calls the command-line tool (searched QBANK and `.claude\agents`): `gemini_parse.py` and `gemini_draft.py` use the key file, so nothing is blocked. Closed the sign-in item in OPEN.md, START-HERE.md and the WORKFLOW file; GEMINI-SETUP.md now says the tool is unused and how to give it the key if ever wanted. The tool stays installed.
+Why: John's screenshot and question "what's left to do".
+Checks: no program changed.
+Left open: nothing new.

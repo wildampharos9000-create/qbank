@@ -31,7 +31,6 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 ## Waiting on John
 - `PROJECT\PIPE TUTOR` now holds only the tutor project's context file; its outputs are in `_Archive`. Obsidian may need a restart to drop its cached file list.
 - Link `Desktop\Claude\SOURCES` to Google Drive yourself (your choice); new phone files should land in `SOURCES\INBOX`.
-- One-time Gemini sign-in: in a NEW PowerShell window (one opened after 2026-11-19), type `gemini` and choose "Sign in with Google".
 - Phone feedback on the Library, Drill and card browser screens.
 
 ## Keep this file current
