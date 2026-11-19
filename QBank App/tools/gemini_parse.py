@@ -22,13 +22,19 @@ Nothing here writes the master workbook or moves the source file.
   py gemini_parse.py "<book.pdf>" --map-only       map only (faster, fewer words back)
   py gemini_parse.py "<book.pdf>" --split          also write the REVIEW and LESSON page files
   py gemini_parse.py "<book.pdf>" --pages 120-260  only part of the book
+  py gemini_parse.py "<folder>"                    a folder of photos / screenshots / small PDFs, read together as
+                                                   one set (pages numbered in file-name order; MAP.md names the files)
+  py gemini_parse.py "<folder>" --each             the same folder, every file as its own source
+  py gemini_parse.py "<photo.jpg>"                 one picture
+  --daily-cap N                                    stop after N calls today on the model (careful default; the
+                                                   day's count is kept in To extract\\_READ\\gemini\\_usage.json)
 
 The key: put it in the environment variable GEMINI_API_KEY, or in the file
 QBank App\\gemini-key.txt (one line). That file is kept off GitHub. This program never prints it.
 Free keys have small daily limits; when the day's limit is used up the program stops and says so.
 Run the same command the next day and it carries on where it stopped.
 """
-import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, base64, datetime, io, json, os, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
@@ -41,8 +47,9 @@ KINDS = ['LESSON', 'REVIEW', 'ANSWER_KEY', 'SOLUTIONS', 'MIXED', 'FORMULAS', 'FR
 REVIEW_KINDS = {'REVIEW', 'ANSWER_KEY', 'SOLUTIONS', 'MIXED'}
 LESSON_KINDS = {'LESSON', 'FORMULAS', 'MIXED'}
 
-PROMPT = """You are reading pages {first}-{last} of a {total}-page Mechanical Engineering board-exam book
-("{book}"). The attached PDF holds only these pages; its page 1 is book page {first}.
+PROMPT = """You are reading pages {first}-{last} of a {total}-page Mechanical Engineering board-exam {what}
+("{book}"). The attached PDF holds only these pages; its page 1 is page {first} of the whole. A page may be
+a phone photo or a screenshot of a printed page; read what is on it.
 
 For EVERY page in the attachment, in order, give:
 - page: the page number inside the attachment (1, 2, 3 ...), not the printed page number
@@ -150,6 +157,57 @@ def check(key):
         print('  ' + n)
 
 
+IMG_EXT = {'.png', '.jpg', '.jpeg', '.webp', '.bmp', '.tif', '.tiff'}
+
+
+def natural(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
+
+
+def list_sources(path):
+    """A PDF, one picture, or a folder -> the list of PDF and picture files to read, in name order
+    (top level of the folder only)."""
+    if os.path.isdir(path):
+        names = sorted((n for n in os.listdir(path)
+                        if os.path.splitext(n)[1].lower() in IMG_EXT | {'.pdf'}), key=natural)
+        return [os.path.join(path, n) for n in names]
+    return [path]
+
+
+def picture_bytes(path):
+    """Upright JPEG bytes of a photo or screenshot (phone rotation applied, size limited) and its pixel size."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        sys.exit('Pillow is missing. Run:  py -m pip install --user pillow')
+    im = ImageOps.exif_transpose(Image.open(path))
+    im.thumbnail((2400, 2400))
+    if im.mode != 'RGB':
+        im = im.convert('RGB')
+    buf = io.BytesIO()
+    im.save(buf, 'JPEG', quality=88)
+    return buf.getvalue(), im.size
+
+
+def build_doc(fitz, files):
+    """Put the files into one PDF, a page per PDF page or per picture. Returns it and the file name of every page."""
+    doc, names = fitz.open(), []
+    for f in files:
+        base = os.path.basename(f)
+        if f.lower().endswith('.pdf'):
+            src = fitz.open(f)
+            doc.insert_pdf(src)
+            names += [base] * src.page_count
+            src.close()
+        else:
+            data, (w, h) = picture_bytes(f)
+            s = 842.0 / max(w, h)
+            pg = doc.new_page(width=w * s, height=h * s)
+            pg.insert_image(pg.rect, stream=data)
+            names.append(base)
+    return doc, names
+
+
 def parse_range(s, total):
     if not s:
         return 1, total
@@ -183,14 +241,44 @@ def piece_pdf(fitz, doc, first, last, dpi=150):
         dpi -= 30
 
 
-def ask_gemini(key, model, pdf_bytes, prompt, map_only, rpm_wait):
-    body = {
-        'contents': [{'role': 'user', 'parts': [
-            {'inline_data': {'mime_type': 'application/pdf', 'data': base64.b64encode(pdf_bytes).decode()}},
-            {'text': prompt}]}],
-        'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': schema(map_only),
-                             'temperature': 0, 'maxOutputTokens': 65536},
-    }
+LEDGER = os.path.join(OUT_ROOT, '_usage.json')
+
+
+def today():
+    # Google's free-limit day turns over at midnight Pacific time (about UTC-8)
+    return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+
+
+def default_cap(model):
+    """Careful stop-before-the-limit numbers for free keys (the live numbers are on the AI Studio rate-limit page).
+    Flash-Lite models have the biggest free allowance; every other model is held to a small number."""
+    return 200 if 'lite' in model.lower() else 20
+
+
+def calls_today(model):
+    try:
+        with open(LEDGER, encoding='utf-8') as f:
+            return json.load(f).get(today(), {}).get(model, 0)
+    except (OSError, ValueError):
+        return 0
+
+
+def ledger_add(model):
+    try:
+        with open(LEDGER, encoding='utf-8') as f:
+            led = json.load(f)
+    except (OSError, ValueError):
+        led = {}
+    day = today()
+    led = {day: led.get(day, {})}          # keep only today
+    led[day][model] = led[day].get(model, 0) + 1
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER, 'w', encoding='utf-8') as f:
+        json.dump(led, f, indent=1)
+
+
+def generate(key, model, body, rpm_wait):
+    """One call to Gemini with the waiting and retrying rules. Returns the raw answer."""
     tries = 0
     while True:
         tries += 1
@@ -218,11 +306,39 @@ def ask_gemini(key, model, pdf_bytes, prompt, map_only, rpm_wait):
                 time.sleep(30)
                 continue
             raise
+    ledger_add(model)
+    return data
+
+
+def pdf_part(pdf_bytes):
+    return {'inline_data': {'mime_type': 'application/pdf', 'data': base64.b64encode(pdf_bytes).decode()}}
+
+
+def answer_text(data):
     cands = data.get('candidates') or []
     if not cands:
         raise RuntimeError('Gemini gave no answer: %s' % json.dumps(data.get('promptFeedback', data))[:400])
-    finish = cands[0].get('finishReason', '')
-    text = ''.join(p.get('text', '') for p in cands[0].get('content', {}).get('parts', []))
+    return (cands[0].get('finishReason', ''),
+            ''.join(p.get('text', '') for p in cands[0].get('content', {}).get('parts', [])))
+
+
+def ask_text(key, model, pdf_bytes, prompt, rpm_wait, temperature=0.3):
+    """Plain-text answer (used for note drafts)."""
+    body = {'contents': [{'role': 'user', 'parts': [pdf_part(pdf_bytes), {'text': prompt}]}],
+            'generationConfig': {'temperature': temperature, 'maxOutputTokens': 65536}}
+    data = generate(key, model, body, rpm_wait)
+    finish, text = answer_text(data)
+    return {'text': text, '_usage': data.get('usageMetadata', {}), '_finish': finish}
+
+
+def ask_gemini(key, model, pdf_bytes, prompt, map_only, rpm_wait):
+    body = {
+        'contents': [{'role': 'user', 'parts': [pdf_part(pdf_bytes), {'text': prompt}]}],
+        'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': schema(map_only),
+                             'temperature': 0, 'maxOutputTokens': 65536},
+    }
+    data = generate(key, model, body, rpm_wait)
+    finish, text = answer_text(data)
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
@@ -241,7 +357,8 @@ def slug(s):
     return re.sub(r'[<>:"/\\|?*]+', '_', s).strip()[:80]
 
 
-def merge(outdir, book, total, first, last, pieces, fitz, doc, split):
+def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None):
+    """names: the file each page came from when the source is several files (else None)."""
     pages, questions, missing = {}, [], []
     for (a, b) in pieces:
         fn = os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (a, b))
@@ -254,11 +371,16 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split):
             n = a + int(p.get('page', 0)) - 1
             if a <= n <= b:
                 p = dict(p, page=n)
+                if names:
+                    p['file'] = names[n - 1]
                 pages[n] = p
         for q in res.get('questions', []):
             q = dict(q, page=a + int(q.get('page', 0)) - 1)
+            if names and 1 <= q['page'] <= len(names):
+                q['file'] = names[q['page'] - 1]
             questions.append(q)
-    rows = [pages.get(n, {'page': n, 'kind': 'NOT_READ', 'chapter': '', 'topic': ''}) for n in range(first, last + 1)]
+    rows = [pages.get(n, {'page': n, 'kind': 'NOT_READ', 'chapter': '', 'topic': '',
+                          **({'file': names[n - 1]} if names else {})}) for n in range(first, last + 1)]
     with open(os.path.join(outdir, 'map.json'), 'w', encoding='utf-8') as f:
         json.dump({'book': book, 'total_pages': total, 'pages': rows}, f, ensure_ascii=False, indent=1)
     with open(os.path.join(outdir, 'questions.json'), 'w', encoding='utf-8') as f:
@@ -271,11 +393,13 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split):
         key = (r.get('kind'), (r.get('chapter') or '').strip())
         if ranges and ranges[-1]['key'] == key and ranges[-1]['last'] == r['page'] - 1:
             ranges[-1]['last'] = r['page']
+            ranges[-1]['file_last'] = r.get('file', '')
             t = (r.get('topic') or '').strip()
             if t and t not in ranges[-1]['topics']:
                 ranges[-1]['topics'].append(t)
         else:
             ranges.append({'key': key, 'first': r['page'], 'last': r['page'],
+                           'file_first': r.get('file', ''), 'file_last': r.get('file', ''),
                            'topics': [t for t in [(r.get('topic') or '').strip()] if t]})
     counts = {}
     for r in rows:
@@ -287,12 +411,19 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split):
          'Page kinds: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(counts.items(), key=lambda x: -x[1])),
          'Questions copied out: %d (with a printed or marked answer: %d, needing a figure: %d).'
          % (len(questions), keyed, figs),
-         '', 'This is a first pass by Gemini. Kinds and questions still get checked by Claude helpers.', '',
-         '| Pages | Kind | Chapter | Topics |', '|---|---|---|---|']
+         '', 'This is a first pass by Gemini. Kinds and questions still get checked by Claude helpers.', '']
+    if names:
+        L += ['Pages are numbered across all the files in name order (a photo is one page).', '',
+              '| Pages | File | Kind | Chapter | Topics |', '|---|---|---|---|---|']
+    else:
+        L += ['| Pages | Kind | Chapter | Topics |', '|---|---|---|---|']
     for g in ranges:
         tp = '; '.join(g['topics'][:6]) + (' ...' if len(g['topics']) > 6 else '')
-        L.append('| %d-%d | %s | %s | %s |' % (g['first'], g['last'], g['key'][0], g['key'][1].replace('|', '/'),
-                                               tp.replace('|', '/')))
+        lead = '| %d-%d | ' % (g['first'], g['last'])
+        if names:
+            ff, fl = g['file_first'], g['file_last']
+            lead += '%s | ' % ((ff if ff == fl else '%s ... %s' % (ff, fl)).replace('|', '/'))
+        L.append(lead + '%s | %s | %s |' % (g['key'][0], g['key'][1].replace('|', '/'), tp.replace('|', '/')))
     if missing:
         L += ['', 'Not read yet (run the same command again): ' + ', '.join('%d-%d' % m for m in missing)]
     with open(os.path.join(outdir, 'MAP.md'), 'w', encoding='utf-8') as f:
@@ -325,25 +456,50 @@ def main():
     ap.add_argument('--rpm', type=float, default=4, help='calls per minute at most (free keys: keep 4 or less)')
     ap.add_argument('--max-calls', type=int, default=0, help='stop after this many calls (0 = no limit)')
     ap.add_argument('--redo', action='store_true', help='read pieces again even if already done')
+    ap.add_argument('--tag', default='', help='add a word to the output folder name (to keep a trial run apart)')
+    ap.add_argument('--each', action='store_true', help='a folder: read every file as its own source (default: all together as one set)')
+    ap.add_argument('--daily-cap', type=int, default=0, help='stop after this many calls today on this model (0 = careful default)')
     a = ap.parse_args()
 
     if a.check:
         check(get_key())
         return
     if not a.pdf:
-        ap.error('give a PDF file, or --check')
+        ap.error('give a PDF file, a picture, a folder, or --check')
     src = os.path.abspath(a.pdf)
     if not os.path.exists(src):
         sys.exit('File not found: ' + src)
-    if not src.lower().endswith('.pdf'):
-        sys.exit('This program reads PDF files. For photos or slides use intake.py.')
+    files = list_sources(src)
+    if not files:
+        sys.exit('No PDF or picture files (png, jpg, jpeg, webp, bmp, tif) in that folder.')
+    if a.each and os.path.isdir(src):
+        for f in files:                      # every file as its own source
+            print('=== ' + os.path.basename(f))
+            run(a, [f], os.path.basename(f))
+        return
+    run(a, files, os.path.basename(src.rstrip('\\/')))
+
+
+def run(a, files, book):
     fitz = need_fitz()
-    doc = fitz.open(src)
+    if len(files) == 1 and files[0].lower().endswith('.pdf'):
+        doc, names = fitz.open(files[0]), None
+    else:                                    # photos, or several files read together as one set
+        doc, names = build_doc(fitz, files)
     total = doc.page_count
     first, last = parse_range(a.pages, total)
-    book = os.path.basename(src)
-    outdir = os.path.join(OUT_ROOT, slug(os.path.splitext(book)[0]))
+    outdir = os.path.join(OUT_ROOT, slug(os.path.splitext(book)[0]) + (('-' + slug(a.tag)) if a.tag else ''))
     os.makedirs(os.path.join(outdir, 'chunks'), exist_ok=True)
+    if names:
+        sfile = os.path.join(outdir, 'source.json')
+        listing = {'files': [os.path.basename(f) for f in files], 'pages': total}
+        if os.path.exists(sfile):
+            with open(sfile, encoding='utf-8') as f:
+                if json.load(f) != listing and not a.redo:
+                    sys.exit('The files in this folder changed since the earlier run, so the saved pieces no longer '
+                             'match. Add --redo to read everything again (or move the old output folder away).')
+        with open(sfile, 'w', encoding='utf-8') as f:
+            json.dump(listing, f, indent=1)
     step = max(1, a.pages_per_call)
     pieces = [(p, min(p + step - 1, last)) for p in range(first, last + 1, step)]
     todo = [pc for pc in pieces if a.redo or not os.path.exists(
@@ -362,11 +518,17 @@ def main():
         return
 
     key = get_key()
+    cap = a.daily_cap or default_cap(a.model)
     wait = 60.0 / a.rpm if a.rpm > 0 else 0
     used, tok_in, tok_out, stopped = 0, 0, 0, ''
     for (x, y) in todo:
         if a.max_calls and used >= a.max_calls:
             stopped = 'stopped at --max-calls %d' % a.max_calls
+            break
+        if calls_today(a.model) >= cap:
+            print('  %d calls already used today on %s (own safety limit %d, set with --daily-cap).'
+                  % (calls_today(a.model), a.model, cap))
+            stopped = 'own daily safety limit reached - run the same command tomorrow and it carries on'
             break
         t0 = time.time()
         data = piece_pdf(fitz, doc, x, y)
@@ -375,6 +537,7 @@ def main():
             stopped = 'piece too big'
             break
         prompt = PROMPT.format(first=x, last=y, total=total, book=book,
+                               what='set of files' if names else 'book',
                                qtext='' if a.map_only else QTEXT)
         print('  pages %d-%d ...' % (x, y), end=' ', flush=True)
         try:
@@ -398,7 +561,7 @@ def main():
         if rest > 0 and (x, y) != todo[-1]:
             time.sleep(rest)
 
-    counts, nq, missing = merge(outdir, book, total, first, last, pieces, fitz, doc, a.split)
+    counts, nq, missing = merge(outdir, book, total, first, last, pieces, fitz, doc, a.split, names)
     print('Calls this run: %d (words sent about %dk, received about %dk tokens).' % (used, tok_in // 1000, tok_out // 1000))
     print('Pieces still to read: %d.%s' % (len(missing), (' ' + stopped) if stopped else ''))
     print('Map written: ' + os.path.join(outdir, 'MAP.md'))

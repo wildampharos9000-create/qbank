@@ -12,7 +12,7 @@ Every thread reads this first (one screen). Open other files only when the work 
 3. Map topics first (board exam mode PIPE / MESL / MDSP, plus undergrad year-and-semester mode), then extract cards and write notes.
 4. Deliver: cards and drills in the app, notes in the vault, everything synced through GitHub.
 
-Free tools first: Gemini and the PC programs do the first pass (always within Gemini's free limits), Sonnet helpers solve, check and finish, Haiku only runs and counts, the main session plans and writes the workbook. Batched jobs keep per-item checks. Writing: reading packs only until next semester.
+Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies of books, photo folders and small PDFs; `tools\gemini_draft.py` for first drafts of notes) and the PC programs do the first pass (always within Gemini's free limits; the programs count the day's calls themselves), Sonnet helpers solve, check and finish, Haiku only runs and counts, the main session plans and writes the workbook. Batched jobs keep per-item checks. Writing: reading packs only until next semester.
 
 ## Where to look
 | Need | File |
@@ -24,7 +24,7 @@ Free tools first: Gemini and the PC programs do the first pass (always within Ge
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Workflow update: W1 (records) done 2026-11-19. Next: W2 Gemini first, then W3 folder move, W4 vault tidy, W5 undergrad mode, W6 writing ladder.
+- Workflow update: W1 (records) and W2 (Gemini first) done 2026-11-19. Next: W3 folder move, then W4 vault tidy, W5 undergrad mode, W6 writing ladder.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John

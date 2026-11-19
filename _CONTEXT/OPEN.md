@@ -11,7 +11,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - AERC Day Exams 2 cards still UNCHECKED (key rests on an assumption): ADE-119, 128, 133, 191. ADE-52, 194, 233 and 251 were settled on 2026-11-16 (logs/extraction.md). Photos 218 and 221 skipped (handbook table needed; no data printed).
 
 ## Workflow update of 2026-11-19 (John's canvas)
-- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 (records) done 2026-11-19. Left: W2 Gemini first, W3 folder move (SOURCES with Google Drive, `_Archive`), W4 vault tidy, W5 undergrad mode, W6 writing ladder. One per thread.
+- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 (records) and W2 (Gemini first) done 2026-11-19. Left: W3 folder move (SOURCES with Google Drive, `_Archive`), W4 vault tidy, W5 undergrad mode, W6 writing ladder. One per thread.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.

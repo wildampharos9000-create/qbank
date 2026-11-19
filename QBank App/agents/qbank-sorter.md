@@ -19,6 +19,7 @@ Steps:
    - LESSON: lectures, textbook pages, discussions, slides that teach
    - MIXED: both
    Judge from the reading program's counts and a quick look at the first pages, not a full read.
+   Gemini first pass (since W2, 2026-11-19): for PDFs and photo folders under 100 pages, run `py gemini_parse.py "<file or folder>" --map-only --dry-run` from `QBank App\tools` to see the calls, then without `--dry-run`. A folder is read together as one set; small files of the same kind and subject are one batch (pass their folder). Its `MAP.md` (in `To extract\_READ\gemini\<name>\`) gives the page kinds, chapters and topics; use them for the label and the subject. If the planned calls for the whole job are more than 20, stop and report instead of running. "No Gemini key found" or a limit message: label from the reading program's counts as before, and say so.
 4. Note the likely subject area (MD, MESL, PIPE) and whether an answer key is printed, marked, missing or only in pictures.
 
 Write the table to the path you were given (default: `To extract\_READ\SORT.md`), one row per file: path, kind, subject area, questions found, new after the bank check, key (printed / marked / none / pictures), note.
@@ -27,4 +28,4 @@ A MIXED or LESSON PDF of 100 pages or more is a job for `qbank-textbook` (Gemini
 
 Reply in at most 10 lines: how many files of each kind, the three biggest jobs, and anything the reading program could not read. Never print the table itself.
 
-Rules: never move, rename or delete a source file. Never open `publish-token.txt`. Skip anything under `LOOKSFAM`.
+Rules: never move, rename or delete a source file. Never open `publish-token.txt` or `gemini-key.txt`. Skip anything under `LOOKSFAM`.
