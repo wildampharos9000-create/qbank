@@ -7,8 +7,8 @@ the rest of `QBANK`). Updated 2026-11-15, edit list batches E1 and E2.
 
 | Skill | Job | State |
 |---|---|---|
-| `reading-pack-builder` | Long teaching notes: lesson packs (continuous or by days), subject pages, note trees for a book | Rewritten 2026-11-15 (E1). Merges the old reading-pack-builder, article-page-creator and primer-builder. |
-| `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15 (E1). Replaces study-material-builder. |
+| `reading-pack-builder` | Long teaching notes: lesson packs (continuous or by days), subject pages, note trees for a book | W6 (2026-11-19): the one writing skill in use; also makes each pack's lesson drill and Markdown copy (`scripts\drill_to_md.py`), in curriculum order. Rewritten 2026-11-15 (E1). Merges the old reading-pack-builder, article-page-creator and primer-builder. |
+| `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15 (E1). Replaces study-material-builder. **On hold until next semester** (W6, 2026-11-19): only reading packs are written now; its drill format is still the reference. |
 | `card-builder` | New cards written into the master workbook | New 2026-11-15 (E1). Replaces anki-deck-builder (the app replaced Anki). |
 | `question-extraction` | Cards read out of source files | Rewritten 2026-11-15 (E2): second filter after the reading program (`tools\intake.py`); writes through card-builder's `add_cards.py`. |
 | `answer-verification` | Checking the keys of cards in the bank | Rewritten 2026-11-15 (E2): picks only the cards to check, 40 per page, short Basis; replaces the July receipts, solutions PDF and `qbank_batch.py` / `qbank_commit.py`. |

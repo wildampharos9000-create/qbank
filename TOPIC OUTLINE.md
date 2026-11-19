@@ -2,7 +2,7 @@
 
 Subject area > topic > subtopic, with question counts. Same ordering as the vault notes (basic -> applied).
 
-> NEUST labels (undergrad mode): lines starting with `> NEUST:` give the full course name in the NEUST BSME curriculum (names only, never course codes) (effective AY 2018-2019, CHED CMO 97 s. 2017). Years 1 and 2 only; years 3 and 4 wait for John's curriculum pages (course names). NEUST courses with no outline entry (no cards): Mechanical Engineering Orientation (1st Year 1st sem), Computer-Aided Drafting (2nd Year 1st sem). Programs read only the headings and topic lines, so these lines are ignored by them.
+> NEUST labels (undergrad mode): lines starting with `> NEUST:` give the full course name in the NEUST BSME curriculum (effective AY 2018-2019, CHED CMO 97 s. 2017), names only, never course codes. All four years are labelled. NEUST courses with no outline entry (no cards): Mechanical Engineering Orientation (1st Year 1st sem), Computer-Aided Drafting (2nd Year 1st sem), Computer Application for ME (3rd Year 1st sem), Method of Research for ME, Mechanical Engineering Lab 1, Technopreneurship 101, Comprehensive Exam in Mathematics, Mechanical Engineering Elective 1 (3rd Year 2nd sem), ME Project Study 1, Mechanical Engineering Lab 2, Mechanical Engineering Elective 2 (4th Year 1st sem), ME Project Study 2, Mechanical Engineering Lab 3, Comprehensive Exam in Power Plant and Machine Design (4th Year 2nd sem). General education, Filipino, PE and NSTP courses are not listed. Programs read only the headings and topic lines, so these lines are ignored by them.
 
 ## 1st Year - 1st Semester
 
@@ -190,12 +190,14 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 3rd Year - 1st Semester
 
 ### Basic Electronics  (31)
+> NEUST: Basic Electronics
 - **Electronics & instrumentation devices** (31)
     - Electronics & instrumentation devices (7)
     - Measuring instruments (22)
     - Sensors & transmitters (2)
 
 ### DC and AC Machinery  (67)
+> NEUST: DC & AC Machinery
 - **DC & AC machinery** (48)
     - DC machines (23)
     - Motor application & performance (13)
@@ -206,6 +208,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Power transmission — fundamentals (2)
 
 ### Dynamics of Rigid Bodies  (673)
+> NEUST: Dynamics of Rigid Bodies
 - **Kinematics of particles** (196)
     - Rectilinear & projectile motion (86)
     - Rectilinear motion & free fall (110)
@@ -218,6 +221,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Rotation & rigid-body dynamics (66)
 
 ### Engineering Economics  (881)
+> NEUST: Engineering Economics
 - **Interest & time value of money** (262)
     - Simple & compound interest (174)
     - Present & future worth (88)
@@ -232,6 +236,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 - **Terminologies** (1)
 ### Fluid Mechanics  (692)
+> NEUST: Fluid Mechanics
 - **Fluid properties** (121)
     - Density & specific gravity (66)
     - Surface tension & other properties (26)
@@ -257,6 +262,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Velocity & open-channel measurement (13)
 
 ### Heat Transfer  (354)
+> NEUST: Heat Transfer
 - **Conduction** (137)
     - Conductivity concepts (45)
     - Plane & composite walls (64)
@@ -270,6 +276,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - LMTD & effectiveness (17)
 
 ### Machine Shop Theory  (762)
+> NEUST: Machine Shop Theory
 - **Measuring tools & metrology** (97)
     - Measuring tools & metrology (53)
     - Instruments & practice (22)
@@ -290,6 +297,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Jigs, fixtures & gear cutting (16)
 
 ### Mechanics of Deformable Bodies  (513)
+> NEUST: Mechanics of Deformable Bodies
 - **Simple stress & strain** (251)
     - Elastic constants & material response (113)
     - Axial stress & deformation (108)
@@ -305,12 +313,14 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Columns & combined loading (41)
 
 ### Vibration Engineering  (35)
+> NEUST: Vibration Engineering
 - **Vibrations** (35)
     - Vibrations (35)
 
 ## 3rd Year - 2nd Semester
 
 ### Combustion Engineering  (459)
+> NEUST: Combustion Engineering
 - **Fuels & their properties** (272)
     - Coal & solid fuels (95)
     - Heating value (51)
@@ -327,6 +337,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Excess air & losses (14)
 
 ### Fluid Machineries  (522)
+> NEUST: Fluid Machineries
 - **Pumps** (312)
     - Head, power & efficiency (114)
     - Pump types & selection (51)
@@ -344,6 +355,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Pelton wheels (16)
 
 ### Machine Elements  (198)
+> NEUST: Machine Elements
 - **Machine element fundamentals** (52)
     - Machine element fundamentals (35)
     - Machine element fundamentals — fundamentals (17)
@@ -356,6 +368,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Cams & followers (8)
 
 ### Materials Science and Engineering for ME  (730)
+> NEUST: Materials Science & Engineering for ME
 - **Material properties & testing** (146)
     - Mechanical properties (126)
     - Hardness & destructive testing (20)
@@ -378,6 +391,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Ceramics, glass & composites (6)
 
 ### Refrigeration Systems  (1252)
+> NEUST: Refrigeration System
 - **Refrigeration fundamentals & refrigerants** (491)
     - Refrigerant properties & numbering (170)
     - Systems & applications (88)
@@ -413,6 +427,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 4th Year - 1st Semester
 
 ### Air-conditioning and Ventilation Systems  (535)
+> NEUST: Airconditioning and Ventilation System
 - **Psychrometrics** (283)
     - Psychrometric properties (192)
     - Psychrometric processes (72)
@@ -429,10 +444,12 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Ventilation requirements (24)
 
 ### Control Engineering  (7)
+> NEUST: Control Engineering
 - **Control systems** (7)
     - Control systems (7)
 
 ### Machine Design 1  (1112)
+> NEUST: Machine Design 1
 - **Design stress, factor of safety & fatigue** (112)
     - Factor of safety & design stress (35)
     - Fatigue & endurance (40)
@@ -459,6 +476,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Spring types & applications (44)
 
 ### Power Plant Design with Renewable Energy  (1725)
+> NEUST: Power Plant Design with Renewable Energy
 - **Plant load, capacity & economics** (79)
     - Load curves & operation (16)
     - Load & capacity factors (49)
@@ -528,12 +546,14 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 4th Year - 2nd Semester
 
 ### Basic Occupational Safety and Health  (87)
+> NEUST: Basic Occupational Safety and Health
 - **Fire protection & industrial safety** (87)
     - Fire protection & industrial safety (20)
     - Fire protection (58)
     - Industrial safety (9)
 
 ### Industrial Plant Engineering  (427)
+> NEUST: Industrial Plant Engineering
 - **Steam distribution, piping & steam traps** (174)
     - Valves (96)
     - Steam traps (26)
@@ -560,11 +580,13 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Conveyors & elevators (15)
 
 ### ME Laws, Ethics, Codes and Standards  (175)
+> NEUST: ME Laws, Ethics, Contract, Codes and Standards
 - **ME laws, codes & professional practice** (175)
     - Codes & standards (22)
     - ME laws, codes & professional practice (153)
 
 ### Machine Design 2  (1643)
+> NEUST: Machine Design 2
 - **Belts, chains & wire ropes** (329)
     - Flat & V-belts (177)
     - Chains & sprockets (83)
@@ -599,6 +621,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Welded & riveted joints (83)
 
 ### Manufacturing and Industrial Processes  (295)
+> NEUST: Manufacturing and Industrial Process with Plant Visits
 - **Casting & foundry** (86)
     - Sand casting & molds (34)
     - Patterns, cores & molds (17)

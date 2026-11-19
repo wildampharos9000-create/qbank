@@ -1,6 +1,6 @@
 ---
 name: reading-pack-builder
-description: Write reading packs for John's ME board vault - long teaching notes that let a reader skip the lecture and still answer the problem set. Three shapes - a lesson pack built from named decks, lesson PDFs or reviewer chapters (continuous, or split into days when a day count is given); a subject-area page in the manner of an encyclopedia article; and a numbered note tree that digests a book or standard. Use when the user asks for a reading pack, lecture material, a primer, study notes on a named source, an article page for a subject, or to make a book or chapter digestible. Replaces the old article-page-creator and primer-builder skills. Short exam-focused reviewers and drills belong to reviewer-builder; bank cards belong to card-builder.
+description: Write reading packs for John's ME board vault - long teaching notes that let a reader skip the lecture and still answer the problem set. Three shapes - a lesson pack built from named decks, lesson PDFs or reviewer chapters (continuous, or split into days when a day count is given); a subject-area page in the manner of an encyclopedia article; and a numbered note tree that digests a book or standard. Use when the user asks for a reading pack, lecture material, a primer, study notes on a named source, an article page for a subject, or to make a book or chapter digestible. Replaces the old article-page-creator and primer-builder skills. Short exam-focused reviewers belong to reviewer-builder (on hold until next semester); bank cards belong to card-builder. Since 2026-11-19 this is the one writing skill in use: every pack also gets a lesson drill (the app's Drill tab) and a Markdown copy of it, and packs are written in curriculum order (QBANK\_CONTEXT\WRITING-LADDER.md).
 ---
 
 # Reading Pack Builder
@@ -29,9 +29,24 @@ This skill merges three older ones (2026-11-15, edit list batch E1):
 | Deliverable | Skill |
 |---|---|
 | Long teaching note (pack, subject page, note tree) | **this skill** |
-| Short exam-focused reviewer (terms, formulas, worked answers, traps) plus its `.drill.json` | `reviewer-builder` |
+| Lesson drill for a pack (`.drill.json`, app Drill tab) and its Markdown copy | **this skill** ("The drill that goes with a pack" below); the file format is in `reviewer-builder` |
+| Short exam-focused reviewer (terms, formulas, worked answers, traps) | `reviewer-builder`, **on hold until next semester** |
 | New cards in the master workbook, review sets, Anki export | `card-builder` |
 | Cards read out of a source file | `question-extraction` |
+
+## Writing rule until next semester (John, 2026-11-19)
+
+- **Reading packs only**, for every lesson. Do not write reviewers or new formula
+  sheets now; they start again next semester, for that semester's current
+  lessons. A request for a reviewer in this period: say it is on hold, offer the
+  pack instead, and write the reviewer only if John says so in that same message.
+- **Order**: the curriculum's course order. `QBANK\_CONTEXT\WRITING-LADDER.md`
+  lists the courses (1st Year 1st Semester first) with their pack counts and
+  names the next course; `py QBank App\tools\writing_ladder.py` rebuilds it
+  after packs are added. Take lessons from the next course in that list unless
+  John names a lesson. Lesson sources come from `SOURCES\` and the topic map.
+- **Each pack feeds** a lesson drill, a Markdown copy of that drill and, later,
+  formula sheets and practice problems (below).
 
 ## Pick the shape first
 
@@ -500,6 +515,40 @@ Work folder: `_Archive\Old work files\scripts-<date>-<name>`
 (the project's rule for batch scripts), or a subject `_work\` folder for a
 multi-session pack.
 
+## The drill that goes with a pack
+
+A pack with worked examples or a problem set gets a lesson drill, written in the
+same sitting (a pack with no numbers in it, such as a pure description lesson,
+gets recall items only).
+
+1. File: `<id>.drill.json` in the pack's own folder; ids use the course prefix
+   (`thermo2-gas-cycles`). The format (recall items, numeric items with fresh
+   numbers, `vars` / `calc` / `ensure`, sizes) is the one in
+   `reviewer-builder\SKILL.md`, "The lesson drill". Differences while reviewers
+   are on hold: `"reviewer"` holds the **pack's file name** (it is the "Read more"
+   link; the app finds any note by its title), and there is no `drill:` key to add
+   to a reviewer. Never change an existing item id.
+2. Content from the pack: formulas from memory (its formula appendix), problems
+   with fresh numbers (its worked examples and the problem set), terms (its
+   definition blocks), theory check (its self-checks). Every numeric item must
+   reproduce the pack's own example with the example's numbers; solve every
+   item in Python first.
+3. Check with the app's own engine:
+   `"QBank App\buildtools\node\node.exe" "QBank App\skills\reviewer-builder\scripts\drill_check.js" "<id>.drill.json"`.
+4. **Markdown copy for Obsidian**:
+   `py "QBank App\skills\reading-pack-builder\scripts\drill_to_md.py" "<id>.drill.json"`
+   writes `<Title> - Drill.md` beside it (`type: drill-set`; recall items and
+   problem parts in folded callouts, one fixed draw of the numbers). Run it
+   again whenever the drill changes (`--all --check` lists copies that are
+   missing or out of date). Never edit the copy by hand: it carries
+   `generated: drill_to_md` and is rewritten from the JSON. The app does not
+   list this note on the Review tab; the interactive drill is already there.
+5. The declauding pass covers the drill's prose (asks, reveals, hints); math,
+   JSON keys and numbers stay as they are.
+
+Practice problems beyond the drill (more problems with fresh numbers for one
+topic) go into the same drill as another section, not into a new file.
+
 ## Verification and the declauding pass
 
 1. **Declauding pass** (required, John's rule 2026-11-14): run the `declauding`
@@ -543,6 +592,11 @@ multi-session pack.
 - `scripts/article_lint.py`: subject-page checks (coverage against a topic
   slice JSON and `map.json`, word floor, self-awareness phrases, example
   fumbles). Run with `-h` for usage.
+- `scripts/drill_to_md.py DRILL.json | --all [--check]`: the Markdown copy of a
+  lesson drill (see "The drill that goes with a pack"). Uses the app's formula
+  rules; exit code 1 when a problem cannot draw numbers.
+- `QBank App\tools\writing_ladder.py`: rebuilds `_CONTEXT\WRITING-LADDER.md`
+  (courses in curriculum order, packs and drills per course, the next course).
 
 ---
 

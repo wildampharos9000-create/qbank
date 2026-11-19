@@ -5,6 +5,14 @@ description: Write a reviewer for one lesson or topic of John's ME board study -
 
 # Reviewer Builder
 
+> **On hold until next semester (John, 2026-11-19).** The semester has ended, so
+> only reading packs are written now (`reading-pack-builder`, in the order of
+> `QBANK\_CONTEXT\WRITING-LADDER.md`). Do not write a reviewer or a new formula
+> sheet unless John asks for one in that same message. Reviewers start again
+> next semester, for that semester's current lessons. The lesson drill format
+> below is still the reference for pack drills; `reading-pack-builder` says how a
+> pack's drill and its Markdown copy are made.
+
 A reviewer is what John reads the night before a quiz or exam: the lesson
 boiled down to what gets asked, with every formula and the traps. It sits
 beside a full reading pack and links to it. The drill that comes with it lets

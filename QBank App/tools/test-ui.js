@@ -718,7 +718,7 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   geoRow.querySelector('.rev-open').click(); await sleep(80);
   ok(w.location.hash.includes('#/article') && $('#screen .drill-banner'), 'a reviewer opens in the reader with a drill banner');
   ok($$('#screen .katex-error').length === 0, 'reviewer maths renders cleanly');
-  for (const t of ['Combined Cycle Power Plant - Reviewer', 'Geothermal and Combined Cycle - 2 Day Study Pack']) {
+  for (const t of ['Combined Cycle Power Plant - Reviewer', 'Geothermal and Combined Cycle - Formula Sheet']) {
     const n = w.QBStore.state.primers.find(x => x.title === t);
     await go(w.QBUI.noteHref(n)); await sleep(80);
     ok(!!n && $$('#screen .katex-error').length === 0 && $$('#screen span[style*="#cc0000"]').length === 0, t + ' renders without maths errors');

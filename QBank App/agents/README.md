@@ -11,7 +11,7 @@ The main session (Opus) plans, decides disputed points, applies changes to the m
 | `qbank-mapper` | Sonnet, medium | 2. map subjects, topics, subtopics; topic-tagging decisions | map file, tag work folder (check only) |
 | `qbank-extractor` | Sonnet, high | 3a. cards from one source file, keys solved | `cards.json` in a work folder (check only) |
 | `qbank-checker` | Sonnet, high | key checks, one 40-card page | `verdicts.txt` in a work folder (check only) |
-| `study-writer` | Sonnet, medium | 3b. reading packs, reviewers, formula sheets, drills (starts from a Gemini draft, `gemini_draft.py`) | vault notes |
+| `study-writer` | Sonnet, medium | 3b. reading packs with their lesson drill and Markdown drill copy, in curriculum order (reviewers and formula sheets on hold until next semester; starts from a Gemini draft, `gemini_draft.py`) | vault notes |
 | `qbank-coder` | Sonnet, medium | app and tool changes | app code, tests |
 | `qbank-runner` | Haiku, low | lint, build, tests, audits, counts, log reading | nothing |
 

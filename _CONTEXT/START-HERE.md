@@ -19,19 +19,19 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 |---|---|
 | Standing rules | `DECISIONS.md` |
 | Open to-dos (live items only) | `OPEN.md` |
+| Which course gets packs next | `WRITING-LADDER.md` (rebuilt by `tools\writing_ladder.py`) |
 | Plan for the current batches | `WORKFLOW-2026-11-19.md` (W1 to W6), `EDITS-2026-11-14.md` (A to G) |
 | What was done and why | `logs\app.md`, `extraction.md`, `tools.md`, `study-material.md` |
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) and W5 (NEUST course labels in the outline, years 1 and 2) done 2026-11-19. Next: W6 writing ladder.
+- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) W5 (NEUST course names as labels in the outline, all four years) and W6 (writing ladder: reading packs only, in curriculum order, `WRITING-LADDER.md`; Markdown copy of each lesson drill) done 2026-11-19. Next: write packs down the ladder, one lesson per `study-writer`.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
 - `PROJECT\PIPE TUTOR` now holds only the tutor project's context file; its outputs are in `_Archive`. Obsidian may need a restart to drop its cached file list.
 - Link `Desktop\Claude\SOURCES` to Google Drive yourself (your choice); new phone files should land in `SOURCES\INBOX`.
 - One-time Gemini sign-in: in a NEW PowerShell window (one opened after 2026-11-19), type `gemini` and choose "Sign in with Google".
-- Optional: years 3 and 4 of the NEUST curriculum (course names, not codes; the outline already has those years and now carries labels for years 1 and 2).
 - Phone feedback on the Library, Drill and card browser screens.
 
 ## Keep this file current
