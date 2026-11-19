@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-19 20:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-19 20:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20810 cards** in 95 sheets; workbook saved 2026-11-18 05:03
@@ -9,24 +9,20 @@
 - newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261119-200352** (built 2026-11-19T12:03:52.487Z, minShell 2, 583 files); note: 
+- web/manifest.json version **20261119-202940** (built 2026-11-19T12:29:40.265Z, minShell 2, 583 files); note: 
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
 - last background sync: unfinished or running at 2026-11-19 19:30
-- phone-edits.json from 2026-11-19 20:03: 0 edits, 6 tag changes
+- phone-edits.json from 2026-11-19 20:29: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-19 19:35): 2276 questions found, 833 already in the bank, 1431 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-19 20:31): 50 questions found, 34 already in the bank, 16 new
 - card classifier last run 2026-11-18 05:03; 4 cards changed, 0 left alone because they had changed.
-- study vault: 31 reading packs, 11 reviewers, 12 drills
+- study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- changed `intake-config.json` (md5 39fef053d50e53b4dfba1f073be1c2a1, was 9d88b61d; file time 2026-11-19 19:51)
-- changed `tools/context.py` (md5 d9b737d5bb45d9aff84de4b5933fb1e4, was f05fe292; file time 2026-11-19 19:51)
-- changed `tools/gemini_parse.py` (md5 0470a4ed549a47254becb1219a88dbac, was 4222cfb0; file time 2026-11-19 19:51)
-- changed `tools/intake.py` (md5 fef7780d8e52b312bf64cae4808c96ec, was 8e570508; file time 2026-11-19 19:51)
-- changed `tools/qbank_sweep.py` (md5 854ad8c0e078134d0ed38be0d7180c76, was 0024bdec; file time 2026-11-19 19:51)
-- app published as version 20261119-200352 (was 20261119-193030); note: 
-- vault reading packs: 38 -> 31
+- changed `web/js/store.js` (md5 7b1752a770e350741f1cc1c44b9a423c, was 4cd9e599; file time 2026-11-19 20:16)
+- app published as version 20261119-202940 (was 20261119-200352); note: 
+- vault reading packs: 31 -> 28
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -94,7 +90,7 @@
 | web/js/drill.js | b24c51416db020d4654e76ce724f7969 | 2026-11-17 10:15 |
 | web/js/parser.js | db51308540620816c3747b155465bb4d | 2026-11-12 15:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
-| web/js/store.js | 4cd9e599ddadc9ef02858ead7b98284c | 2026-11-12 15:32 |
+| web/js/store.js | 7b1752a770e350741f1cc1c44b9a423c | 2026-11-19 20:16 |
 | web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-11-14 19:41 |
 | web/js/ui.js | 849d9b5026a1724e8bb6b7371c568ff2 | 2026-11-15 10:07 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |

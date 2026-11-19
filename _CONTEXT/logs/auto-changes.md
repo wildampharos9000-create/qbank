@@ -765,3 +765,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - changed `tools/qbank_sweep.py` (md5 854ad8c0e078134d0ed38be0d7180c76, was 0024bdec; file time 2026-11-19 19:51)
 - app published as version 20261119-200352 (was 20261119-193030); note: 
 - vault reading packs: 38 -> 31
+
+## 2026-11-19 20:45
+- changed `web/js/store.js` (md5 7b1752a770e350741f1cc1c44b9a423c, was 4cd9e599; file time 2026-11-19 20:16)
+- app published as version 20261119-202940 (was 20261119-200352); note: 
+- vault reading packs: 31 -> 28
