@@ -2,9 +2,12 @@
 
 Subject area > topic > subtopic, with question counts. Same ordering as the vault notes (basic -> applied).
 
+> NEUST labels (undergrad mode): lines starting with `> NEUST:` give the full course name in the NEUST BSME curriculum (names only, never course codes) (effective AY 2018-2019, CHED CMO 97 s. 2017). Years 1 and 2 only; years 3 and 4 wait for John's curriculum pages (course names). NEUST courses with no outline entry (no cards): Mechanical Engineering Orientation (1st Year 1st sem), Computer-Aided Drafting (2nd Year 1st sem). Programs read only the headings and topic lines, so these lines are ignored by them.
+
 ## 1st Year - 1st Semester
 
 ### General Mathematics  (2734)
+> NEUST: Mathematics for Engineers (closest NEUST course; the bank's algebra, trigonometry and geometry cards are board-style mathematics)
 - **Algebra & equations** (1159)
     - Ratio, proportion & variation (118)
     - Equations, roots & polynomials (240)
@@ -32,12 +35,14 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
     - Polar & special curves (88)
 ### Calculus 1  (795)
+> NEUST: Differential Calculus
 - **Differential calculus** (795)
     - Maxima, minima & applications (319)
     - Derivatives & rules (421)
     - Limits (55)
 
 ### Chemistry for Engineers  (182)
+> NEUST: Chemistry for Engineers
 - **Chemistry** (182)
     - Atomic structure & elements (88)
     - Solutions, acids & bases (33)
@@ -46,6 +51,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Organic & applied chemistry (13)
 
 ### Physics for Engineers 1  (119)
+> NEUST: Physics for Engineers (Calculus Based); NEUST has one physics course, taken in the 2nd semester
 - **Units, dimensions & conversions** (119)
     - SI & English units (47)
     - Conversions (44)
@@ -54,17 +60,20 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 1st Year - 2nd Semester
 
 ### Calculus 2  (296)
+> NEUST: Integral Calculus
 - **Integral calculus** (296)
     - Integral calculus — fundamentals (2)
 
     - Applications of integration (183)
     - Integration methods & theorems (111)
 ### Engineering Drawing  (10)
+> NEUST: Engineering Drawing
 - **Engineering drawing & standards** (10)
     - Engineering drawing & standards (8)
     - Engineering drawing — fundamentals (2)
 
 ### Physics for Engineers 2  (32)
+> NEUST: Physics for Engineers (Calculus Based)
 - **Physics: waves, light, sound & modern physics** (32)
     - Physics: waves, light, sound & modern physics (31)
     - Physics: waves — fundamentals (1)
@@ -72,10 +81,12 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 2nd Year - 1st Semester
 
 ### Differential Equations  (263)
+> NEUST: Differential Equations
 - **Differential equations** (263)
 
     - Types, order & solution methods (263)
 ### Thermodynamics 1  (1490)
+> NEUST: Thermodynamics 1
 - **Thermodynamic fundamentals & properties** (406)
     - Properties, state & systems (106)
     - Heat, work & energy forms (124)
@@ -105,12 +116,14 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 2nd Year - 2nd Semester
 
 ### Advanced Mathematics for ME  (239)
+> NEUST: Advanced Mathematics for ME
 - **Advanced math: matrices, vectors & complex numbers** (239)
     - Matrices & determinants (93)
     - Complex numbers (105)
     - Vectors (41)
 
 ### Basic Electrical Engineering  (84)
+> NEUST: Basic Electrical Engineering
 - **Electrical fundamentals & circuits** (84)
     - Capacitance, inductance & AC basics (31)
     - Electrical power & energy (29)
@@ -118,11 +131,13 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Circuits & network laws (9)
 
 ### Computer Fundamentals and Programming  (5)
+> NEUST: Computer Fundamentals and Programming
 - **Computer fundamentals** (5)
     - Computer fundamentals — fundamentals (3)
     - Computer fundamentals (2)
 
 ### Engineering Data Analysis  (452)
+> NEUST: Engineering Data Analysis
 - **Probability & statistics** (452)
     - Probability & statistics (27)
     - Probability (212)
@@ -130,6 +145,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Permutations & combinations (143)
 
 ### Engineering Management  (232)
+> NEUST: Engineering Management
 - **Management & organization** (232)
     - Management & organization (19)
     - Economics & goods (82)
@@ -139,6 +155,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
     - Contracts & business law (20)
 ### Statics of Rigid Bodies  (258)
+> NEUST: Statics of Rigid Bodies
 - **Statics: force systems & equilibrium** (162)
     - Equilibrium & supports (103)
     - Resultants & components (36)
@@ -151,6 +168,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Centroids & moments of inertia (35)
 
 ### Thermodynamics 2  (330)
+> NEUST: Thermodynamics 2
 - **Gas power cycles** (245)
     - Brayton & other cycles (92)
     - Otto cycle (80)
@@ -160,6 +178,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Vapor power cycles (79)
 
 ### Workshop Theory and Practice  (139)
+> NEUST: Workshop Theory and Practice
 - **Hand tools & bench work** (139)
     - Files, saws & cutting tools (84)
     - Wrenches, hammers & holding (29)

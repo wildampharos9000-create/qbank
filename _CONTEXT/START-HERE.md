@@ -24,14 +24,14 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) and W4 (vault tidy: notes and their pictures only; one taxonomy pair) done 2026-11-19. Next: W5 undergrad mode, then W6 writing ladder.
+- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) and W5 (NEUST course labels in the outline, years 1 and 2) done 2026-11-19. Next: W6 writing ladder.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
 - `PROJECT\PIPE TUTOR` now holds only the tutor project's context file; its outputs are in `_Archive`. Obsidian may need a restart to drop its cached file list.
 - Link `Desktop\Claude\SOURCES` to Google Drive yourself (your choice); new phone files should land in `SOURCES\INBOX`.
 - One-time Gemini sign-in: in a NEW PowerShell window (one opened after 2026-11-19), type `gemini` and choose "Sign in with Google".
-- Optional: years 3 and 4 of the NEUST curriculum (course codes only; the outline already has those years).
+- Optional: years 3 and 4 of the NEUST curriculum (course names, not codes; the outline already has those years and now carries labels for years 1 and 2).
 - Phone feedback on the Library, Drill and card browser screens.
 
 ## Keep this file current

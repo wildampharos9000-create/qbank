@@ -4,14 +4,14 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Waiting on John
 - Gemini command-line tool (installed 2026-11-19): John signs in once. Steps: close every PowerShell window, open a new one, type `gemini`, press Enter, choose "Sign in with Google", finish in the browser, then type `/quit`. (An old window says "not recognized" because it was opened before the install.)
-- Optional: years 3 and 4 of the NEUST curriculum, for course codes (W5). The PDF given covers years 1 and 2.
+- Optional: years 3 and 4 of the NEUST curriculum, for course names (labels for years 1 and 2 are in the outline since W5). Then add the `> NEUST:` lines for those courses.
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
   - Lost degree signs (59Â° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
   - AERC Day Exams 2 cards still UNCHECKED (key rests on an assumption): ADE-119, 128, 133, 191. ADE-52, 194, 233 and 251 were settled on 2026-11-16 (logs/extraction.md). Photos 218 and 221 skipped (handbook table needed; no data printed).
 
 ## Workflow update of 2026-11-19 (John's canvas)
-- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1, W2, W3 (folder move) and W4 (vault tidy) done 2026-11-19. Left: W5 undergrad mode, W6 writing ladder. One per thread.
+- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1, W2, W3 (folder move), W4 (vault tidy) and W5 (undergrad labels) done 2026-11-19. Left: W6 writing ladder. One per thread.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
