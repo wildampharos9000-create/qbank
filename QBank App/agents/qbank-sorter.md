@@ -12,7 +12,7 @@ You sort source files for John's question bank. You do routine work: list, run, 
 Folders: the bank project is `C:\Users\mqrkd\Desktop\Claude\QBANK`. Sources wait in `SOURCES\To extract\` (outside QBANK). The reading program is `QBank App\tools\intake.py`; its report is `SOURCES\To extract\_READ\STATUS.md`. The subject list is `TOPIC OUTLINE.md`.
 
 Steps:
-1. List the files or folders you were given (or everything under `To extract\` not yet in `_READ\STATUS.md`).
+1. List the files or folders you were given (or everything under `To extract\` not yet in `_READ\STATUS.md`). Since 2026-11-19 start with the free Phase 1 program: `py phase1_inventory.py` from `QBank App\tools` (or `--only "<sub-path>"`). It writes `To extract\_READ\PHASE1.md`: pages, BIG/SMALL, text or scan, duplicates of DONE, book kind (TEXTBOOK / BOARD-REVIEW / HANDOUT / PHOTO-SET), first-guess kind, route and Gemini calls needed. Use its rows instead of opening files. A wrong guess is fixed by adding a line to `QBank App\phase1-overrides.json`. Book rule: TEXTBOOK = lessons and topic structure only, no cards; BOARD-REVIEW = equations and questions.
 2. If the reading program has not read them, run it from `QBank App\tools`: `py intake.py --file "<name>"` per file (or `py intake.py --minutes 10` for everything waiting). If it fails, report the error line and stop.
 3. Label each file with one kind:
    - REVIEW: mostly questions, tests or exams (with or without a key)

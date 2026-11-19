@@ -773,3 +773,12 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-19 21:15
 - app published as version 20261119-210945 (was 20261119-202940); note: 
+
+## 2026-11-19 21:45
+- added `tools/writing_ladder.py` (md5 bb57c9ee23f2ddd5bae3d95cd3f140d2)
+- changed `tools/test-ui.js` (md5 e44da26b21707bc27627b02f674c8660, was 0c83d58d; file time 2026-11-19 21:38)
+- app published as version 20261119-213102 (was 20261119-210945); note: Synced from the PC
+
+## 2026-11-19 22:15
+- added `tools/phase1_inventory.py` (md5 704bffddc02554b8c863932e215a9574)
+- app published as version 20261119-220120 (was 20261119-213102); note: Synced from the PC

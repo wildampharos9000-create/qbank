@@ -25,7 +25,8 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) W5 (NEUST course names as labels in the outline, all four years) and W6 (writing ladder: reading packs only, in curriculum order, `WRITING-LADDER.md`; Markdown copy of each lesson drill) done 2026-11-19. Next: write packs down the ladder, one lesson per `study-writer`.
+- Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\Claude\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) W5 (NEUST course names as labels in the outline, all four years) and W6 (writing ladder: reading packs only, in curriculum order, `WRITING-LADDER.md`; Markdown copy of each lesson drill) done 2026-11-19.
+- Pipeline run 1 on everything in `SOURCES\To extract` (John, 2026-11-19: start again at Phase 1): `PIPELINE-RUN-2026-11-19.md`. Phase 1 done (`To extract\_READ\PHASE1.md`, free program `tools\phase1_inventory.py`). Next: Phase 2 (tidy, Gemini map of 61 scans in 78 calls, reading program, final job list). Writing packs waits until Phase 3 so textbook chapters can feed them.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John

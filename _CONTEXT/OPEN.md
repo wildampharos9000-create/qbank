@@ -10,7 +10,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Card `PIPE|PIPE Bank 1-2399|778` (UNCHECKED, gas turbine size): an option reads "100 to 200 mv" where the key says "mw"; found by the audit on 2026-11-19 (the lint does not catch it). Fix the option text and check the key.
 
 ## Workflow update of 2026-11-19 (John's canvas)
-- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 to W6 all done 2026-11-19 (W6: writing ladder, `_CONTEXT\WRITING-LADDER.md`). Next writing job: reading packs for the course the ladder names (General Mathematics, 1st Year 1st Semester), once its lesson sources are in `SOURCES`.
+- Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 to W6 all done 2026-11-19 (W6: writing ladder, `_CONTEXT\WRITING-LADDER.md`). Writing waits for pipeline run 1 (below).
+- Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 done. Next: Phase 2 steps 2a to 2d. Questions for John in that file: Faires' problem-solutions book as cards or lessons only; calculator techniques pack or leave out.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.

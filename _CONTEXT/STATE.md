@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-19 21:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-19 22:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20810 cards** in 95 sheets; workbook saved 2026-11-18 05:03
@@ -9,10 +9,10 @@
 - newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261119-210945** (built 2026-11-19T13:09:45.540Z, minShell 2, 583 files); note: 
+- web/manifest.json version **20261119-220120** (built 2026-11-19T14:01:20.076Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-19 21:02
-- phone-edits.json from 2026-11-19 21:09: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-19 22:01
+- phone-edits.json from 2026-11-19 22:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
 - reading program (To extract\_READ\STATUS.md, 2026-11-19 20:31): 50 questions found, 34 already in the bank, 16 new
@@ -20,7 +20,8 @@
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261119-210945 (was 20261119-202940); note: 
+- added `tools/phase1_inventory.py` (md5 704bffddc02554b8c863932e215a9574)
+- app published as version 20261119-220120 (was 20261119-213102); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -56,6 +57,7 @@
 | tools/outline_sync.py | 250ccce0211bb4d57c8e8ba755652069 | 2026-11-15 02:51 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
+| tools/phase1_inventory.py | 704bffddc02554b8c863932e215a9574 | 2026-11-19 22:12 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
 | tools/progress.js | 494431f921af8067044dbc825cf1a359 | 2026-11-12 08:17 |
 | tools/publish.js | b39db43db8cd395e3e727bb33b5edbad | 2026-11-12 19:26 |
@@ -77,8 +79,9 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
-| tools/test-ui.js | 0c83d58d74692b3d26053c63b13d2b21 | 2026-11-15 10:10 |
+| tools/test-ui.js | e44da26b21707bc27627b02f674c8660 | 2026-11-19 21:38 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
+| tools/writing_ladder.py | bb57c9ee23f2ddd5bae3d95cd3f140d2 | 2026-11-19 21:38 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 4858d9a779a37c52359940233052626d | 2026-11-15 10:07 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |
