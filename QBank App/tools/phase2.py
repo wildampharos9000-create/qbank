@@ -33,6 +33,8 @@ DONE = os.path.join(SRC, 'DONE')
 READ = os.path.join(TODO, '_READ')
 ARCH = os.path.join(CLAUDE, '_Archive', 'Phase 2 tidy ' + time.strftime('%Y-%m-%d'))
 JOBS = os.path.join(READ, 'phase2_gemini_jobs.json')
+# Borderline sources settled by looking at real pages: {path: {"kind": REVIEW|LESSON|BOTH, "note": "..."}}
+LOOKS = os.path.join(HERE, '..', 'phase2-looks.json')
 PAGES_PER_CALL = 20
 
 # shares of pages that decide a kind
@@ -436,6 +438,10 @@ def cmd_confirm(a):
         state = json.load(open(os.path.join(READ, 'state.json'), encoding='utf-8'))
     except (OSError, ValueError):
         state = {}
+    try:
+        looks = {k: v for k, v in json.load(open(LOOKS, encoding='utf-8')).items() if not k.startswith('_')}
+    except (OSError, ValueError):
+        looks = {}
     out = []
     for r in recs:
         if is_skip(r):
@@ -500,6 +506,10 @@ def cmd_confirm(a):
             else:
                 w = 'Gemini %s' % ('sample (40 pages)' if r['size_class'] == 'BIG' and not r.get('gemini_calls') else 'map')
             c['route'] = 'waiting for ' + w
+        lk = looks.get(r['path'])
+        if lk and lk.get('kind') in ROUTES:            # settled by a look at real pages (phase2-looks.json)
+            c.update(kind=lk['kind'], status='CONFIRMED', route=ROUTES[lk['kind']],
+                     evidence=(c['evidence'] + '; ' if c['evidence'] else '') + 'settled by a look: ' + lk.get('note', ''))
         g = {'REVIEW': 'REVIEW', 'LESSON': 'LESSON', 'MIXED': 'BOTH'}.get(r['kind'], 'UNKNOWN')
         c['rerouted'] = c['status'] == 'CONFIRMED' and g != c['kind']
         out.append(c)
