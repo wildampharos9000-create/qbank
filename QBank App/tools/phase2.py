@@ -35,6 +35,7 @@ ARCH = os.path.join(CLAUDE, '_Archive', 'Phase 2 tidy ' + time.strftime('%Y-%m-%
 JOBS = os.path.join(READ, 'phase2_gemini_jobs.json')
 # Borderline sources settled by looking at real pages: {path: {"kind": REVIEW|LESSON|BOTH, "note": "..."}}
 LOOKS = os.path.join(HERE, '..', 'phase2-looks.json')
+PHOTO_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.bmp', '.gif', '.tif', '.tiff'}
 PAGES_PER_CALL = 20
 
 # shares of pages that decide a kind
@@ -258,6 +259,17 @@ def plan_gemini(recs):
             else:
                 jobs.append(dict(target=r['path'], src=cp, mode='file', units=[r['path']], pages=max(r['pages'], 1),
                                  calls=math.ceil(max(r['pages'], 1) / PAGES_PER_CALL)))
+    try:                                      # photo sets the reading program finished but found few questions in
+        state = json.load(open(os.path.join(READ, 'state.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        state = {}
+    for r in recs:
+        if r['type'] != 'photos' or is_skip(r) or is_parked(r) or r['path'] == '(top)':
+            continue
+        rc = reader_counts(r, state)
+        if rc and rc['read'] >= int(0.9 * r['pages']) and rc['found'] / max(1, rc['read']) < 0.5:
+            jobs.append(dict(target=r['path'], mode='file', units=[r['path']], pages=max(r['pages'], 1),
+                             calls=math.ceil(max(r['pages'], 1) / PAGES_PER_CALL)))
     for r in big_text:
         sp = sample_pages(r['pages'])
         jobs.append(dict(target=r['path'], mode='sample', units=[r['path']], pages=len(sp), sample=sp,
@@ -306,6 +318,9 @@ def cmd_gemini(a):
             cmd += ['--tag', j['tag']]
         print('== %s (%d calls)' % (j['target'], j['calls']), flush=True)
         res = subprocess.run(cmd, capture_output=True, text=True)
+        if 'piece too big' in (res.stdout or ''):   # heavy scans: smaller pieces (pieces already read are kept)
+            print('   pieces too big for one call; reading 10 pages a call', flush=True)
+            res = subprocess.run(cmd + ['--pages-per-call', '10'], capture_output=True, text=True)
         tail = (res.stdout or '').strip().splitlines()[-3:]
         print('   ' + ' | '.join(tail) + ((' ERR ' + res.stderr.strip()[-200:]) if res.returncode else ''), flush=True)
         if 'daily limit' in (res.stdout or '') or 'safety limit' in (res.stdout or ''):
@@ -401,7 +416,9 @@ def gemini_rows(rec, jobs):
 def reader_counts(rec, state):
     if rec['type'] == 'photos':
         folder = os.path.join(TODO, rec['path']) if rec['path'] != '(top)' else TODO
-        keys = [k for k in state if os.path.dirname(k).lower() == folder.lower()]
+        # pictures only: slide decks and PDFs in the same folder are sources of their own
+        keys = [k for k in state if os.path.dirname(k).lower() == folder.lower()
+                and os.path.splitext(k)[1].lower() in PHOTO_EXT]
     else:
         keys = [k for k in state if k.lower() == os.path.join(TODO, rec['path']).lower()]
     done = [state[k] for k in keys if state[k].get('done')]
@@ -634,14 +651,37 @@ def cmd_calibrate(a):
           % (agree, disagree, unclear, rate * 100, os.path.join(CAL, 'RESULT.md')))
 
 
+DONE_FLAG = os.path.join(READ, 'PHASE2-DONE.txt')
+
+
+def cmd_status(a):
+    """One line on where Phase 2 stands (after a confirm). Writes _READ\\PHASE2-DONE.txt when nothing is
+    pending any more; borderline sources then still need a two-page look (phase2-looks.json)."""
+    out = json.load(open(os.path.join(READ, 'phase2.json'), encoding='utf-8'))
+    st = Counter(c['status'] for c in out)
+    left = [j for j in plan_gemini(load_phase1()) if not j['done']]     # fresh: maps written since the last plan
+    waits = Counter(c['route'].replace('waiting for ', '').split(' (')[0] for c in out if c['status'] == 'PENDING')
+    line = '%s  confirmed %d, borderline %d, pending %d (%s); Gemini jobs left %d; Gemini calls today %d' % (
+        time.strftime('%Y-%m-%d %H:%M'), st['CONFIRMED'], st['BORDERLINE'], st['PENDING'],
+        ', '.join('%s %d' % kv for kv in waits.most_common()) or 'none', len(left), gp().calls_today(gp().DEFAULT_MODEL))
+    print(line)
+    if st['PENDING'] == 0 and not left:
+        with open(DONE_FLAG, 'w', encoding='utf-8') as f:
+            f.write('Phase 2 evidence complete.\n' + line + '\n'
+                    + ('Borderline sources still need a two-page look (phase2-looks.json), then confirm again.\n'
+                       if st['BORDERLINE'] else 'No borderline sources.\n'))
+        print('Phase 2 evidence complete: ' + DONE_FLAG)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('step', choices=['tidy', 'ppt', 'gemini', 'confirm', 'calibrate'])
+    ap.add_argument('step', choices=['tidy', 'ppt', 'gemini', 'confirm', 'calibrate', 'status'])
     ap.add_argument('--go', action='store_true')
     ap.add_argument('--n', type=int, default=60, help='calibrate: pages in the sample')
     ap.add_argument('--hints', action='store_true', help='confirm: also show the program\'s own page-sorter hint (slow)')
     a = ap.parse_args()
-    {'tidy': cmd_tidy, 'ppt': cmd_ppt, 'gemini': cmd_gemini, 'confirm': cmd_confirm, 'calibrate': cmd_calibrate}[a.step](a)
+    {'tidy': cmd_tidy, 'ppt': cmd_ppt, 'gemini': cmd_gemini, 'confirm': cmd_confirm, 'calibrate': cmd_calibrate,
+     'status': cmd_status}[a.step](a)
 
 
 if __name__ == '__main__':

@@ -72,6 +72,10 @@ The phone app downloads new content from the private GitHub repository `qbank`
     25 minutes; a file the reader hangs on twice is set aside (`last-read.log`).
   - "QBank Save Work", at :15 and :45: updates `_CONTEXT\STATE.md` and saves the project
     files to GitHub with Git (`last-save.log`).
+  - Temporary, added 2026-11-20: "QBank Phase 2 Finish", at :20 and :50 for up to 3 days
+    (`tools\phase2-finish.ps1`): finishes Phase 2 of pipeline run 1 (Gemini maps, confirm;
+    `last-phase2.log`, `phase2-rounds.log`). Idle once Phase 2 is complete; the closing
+    check-up disables it.
 - **On the phone:** QBank checks when it opens (Settings > Updates shows the state). When a
   download finishes, a banner offers Restart. Progress, bookmarks and notes are untouched.
   The phone needs its own token (read-only is enough), entered once under Settings > Updates.
