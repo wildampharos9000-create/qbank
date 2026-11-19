@@ -39,7 +39,7 @@ The subject is studied from the numbered notes listed in [[9. Course Overview]],
 The same ME 414 lessons also feed notes in other subjects: cycle analysis in [[2.2 Gas Power Cycles]] and [[2.3 Vapor and Combined Power Cycles]], fuels and flue gas in [[5.1 Fuels and Their Properties]] and [[5.2 Combustion and Flue Gas Analysis]], fans in [[6.2 Fans and Blowers]], and the thermodynamics review of Lesson 1.0 in [[1.3 Properties of Pure Compressible Substances]]. The piping chapter of Capote & Mandawe (Ch. 18) is in [[10.1 Piping Systems]], under Industrial Plant Engineering.
 
 > [!note] Superseded reading packs
-> The earlier day-partitioned packs (Steam Power Plant 5-Day, Steam Power Plant Components 3-Day, Chimney and Draft 1-Night, Variable Load and Diesel 1-Day) are kept in `Reading Packs/_Superseded/`. Their content, worked examples included, was carried into the numbered notes; `_Superseded/RESTRUCTURE_MANIFEST.md` maps each old section to its new home.
+> The earlier day-partitioned packs (Steam Power Plant 5-Day, Steam Power Plant Components 3-Day, Chimney and Draft 1-Night, Variable Load and Diesel 1-Day) were moved out of the vault on 2026-11-19 to `Desktop\Claude\_Archive\Vault tidy 2026-11-19\PROJECT\...\Reading Packs\_Superseded\`. Their content, worked examples included, was carried into the numbered notes; `RESTRUCTURE_MANIFEST.md` (same archive, `_Superseded\`) maps each old section to its new home.
 
 ## Plant elements
 
@@ -70,10 +70,9 @@ Short, timed routes through the numbered notes, kept in `Reading Packs/`.
 
 The ME 414 course material lives here rather than under `Coursework/`, since it is the same subject.
 
-- [[ME414_PS1_Solving_Guide|Problem Set 1]] — six Rankine cases with schematics and T-s diagrams
 - `Project/` — Case 4 and 8 manual calculations and state computation
-- `Midterm Drills/` — [[ME414_Lessons_1-4_Briefing|Lessons 1–4 briefing]], easy/medium/challenge drills, printable question sets
-- `Printables/` — cut-and-fold formula cards. `4x6_SAFE-MARGIN` prints correctly on most home printers; `PLAIN` assumes borderless.
+- `Midterm Drills/` — [[ME414_Lessons_1-4_Briefing|Lessons 1–4 briefing]], easy/medium/challenge drills
+- Moved to `_Archive\Vault tidy 2026-11-19` on 2026-11-19: Problem Set 1 (six Rankine cases), the printed question-set PDFs and the cut-and-fold formula cards (`Printables/`).
 
 ## Where things live
 
@@ -84,9 +83,8 @@ The ME 414 course material lives here rather than under `Coursework/`, since it 
 | `QBANK data/` | Question-bank cross-reference notes, one per board topic. |
 | `Elements/` | One folder per plant component: the note plus its figures. |
 | `Reference/` | Lookup material, not lessons. |
-| `Problem Set 1/`, `Project/`, `Midterm Drills/`, `Printables/` | ME 414 coursework. |
-| `Reading Packs/_Superseded/` | The older day-partitioned packs, each with its own figures. |
-| `_Superseded/` | The old topic list and the restructure manifest. |
+| `Project/`, `Midterm Drills/` | ME 414 coursework. |
+| (moved out) | The older day-partitioned packs and the old topic list and restructure manifest (`_Superseded/` folders) are in `_Archive\Vault tidy 2026-11-19`. |
 | `_source/` | Extracted deck text the older packs were built from. |
 
 ## Open items

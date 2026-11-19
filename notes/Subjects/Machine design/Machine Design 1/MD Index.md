@@ -23,13 +23,13 @@ board-subject: MD
 | [[14.6 Power Screws]] | 06 Torque, self-locking, collar friction, efficiency | Bolts, screws & power screws |
 | [[14.7 Mechanical Springs]] | 07 Helical springs, Wahl factor, leaf springs | Springs |
 
-The lesson decks are in `Lesson/`. Figures are in `Images/`.
+The lesson decks (PDFs) are in `Desktop\Claude\SOURCES\Reference\From vault 2026-11-19\Machine design\Machine Design 1\Lesson\`. Figures are in `Images/`.
 
 ## Reading packs
 
 | Pack | Days | Status | Source |
 |---|---|---|---|
-| [[MD One Night Reading Pack]] | 1 | unread | Khurmi and Gupta Ch. 4, 5, 6, 13, 14 + Group 3 decks |
+| MD One Night Reading Pack (moved to `_Archive`, 2026-11-19) | 1 | archived | Khurmi and Gupta Ch. 4, 5, 6, 13, 14 + Group 3 decks |
 
 The pack covers simple stresses (Ch. 4), torsional and bending stresses (Ch. 5), variable stresses and fatigue (Ch. 6), keys and couplings (Ch. 13), and shafts (Ch. 14). The *Mechanical Shafts* and *Keys and Coupling* lecture decks are folded into Parts B, D and E, labelled with their source.
 
@@ -39,7 +39,7 @@ The pack covers simple stresses (Ch. 4), torsional and bending stresses (Ch. 5),
 
 ## Related material elsewhere
 
-- [[Problem Set - Stresses]] — 20-item stresses set, filed under Mechanics of Deformable Bodies
+- Problem Set - Stresses (20-item stresses set) — moved to `_Archive\Vault tidy 2026-11-19` on 2026-11-19
 - `MACHINE DESIGN MAP.canvas` — in `Subjects/MD/`
 - MD primers — `Subjects/MD/Primers/`
 
@@ -47,8 +47,7 @@ The pack covers simple stresses (Ch. 4), torsional and bending stresses (Ch. 5),
 
 | Folder | Holds |
 |---|---|
-| `Source Chapters/` | The five Khurmi and Gupta chapter PDFs the pack was built from |
 | `Topics/` | Question-bank cross-reference notes |
-| `Lesson/` | The seven Mallare lesson decks, one folder per lesson |
+| (moved out) | `Source Chapters/` (the five Khurmi and Gupta chapter PDFs) and `Lesson/` (the seven Mallare lesson decks) are in `SOURCES\Reference\From vault 2026-11-19\Machine design\Machine Design 1\` |
 | `Images/` | Figures used by the 14.x notes |
 | `School Activities/` | Empty |

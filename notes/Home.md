@@ -29,7 +29,7 @@ Inside a subject: `Course Overview`, `<Subject> - Topic List`, and a `Topics/` f
 ## Coursework
 
 - `Coursework/` — graded deliverables and the non-board courses: labs, OJT, electives, Project Study, Methods of Research
-- ME 414 is the exception and lives inside `Subjects/Power and Industrial Plant Engineering/Power Plant Engineering/` as [[ME414_PS1_Solving_Guide|Problem Set 1]], the Case 4/8 project, midterm drills, and printable formula cards
+- ME 414 is the exception and lives inside `Subjects/Power and Industrial Plant Engineering/Power Plant Engineering/` as the Case 4/8 project and midterm drills (Problem Set 1 and the printed PDFs moved to `_Archive` on 2026-11-19)
 
 ## How this vault is organised
 
@@ -46,7 +46,7 @@ Inside a subject: `Course Overview`, `<Subject> - Topic List`, and a `Topics/` f
 | Folder | Purpose |
 |---|---|
 | `_templates/` | Reading Pack, Plant Element and Subject skeletons |
-| `_superseded/` | Old versions kept for reference, not for studying |
+| (none) | Old versions and source PDFs are kept outside the vault: `Desktop\Claude\_Archive` and `Desktop\Claude\SOURCES\Reference` |
 | `PIPE TUTOR/` | Delivery inbox for the tutor project; file things out of it, don't let it accumulate |
 | `TaskNotes/` | Plugin-managed; task and calendar views |
 | `Personal/` | Non-engineering notes |

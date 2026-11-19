@@ -48,7 +48,7 @@ Restart Obsidian. You should land on Home + Scratchpad every time.
 
 ```
 Home.md                  ← the map. Start here.
-TAXONOMY.md              ← the 338-topic board ladder; folder names follow it
+(topic ladder: QBANK\TOPIC OUTLINE.md, outside the vault; folder names follow it. The old TAXONOMY.md copies are in Desktop\Claude\_Archive.)
 Study Tracker.base       ← the filterable database view
 Scratchpad.md            ← working space, disposable
 
@@ -79,7 +79,7 @@ Coursework/              ← graded deliverables and non-board courses
 PIPE TUTOR/              ← delivery inbox for the tutor project, not a home
 Personal/                ← non-engineering notes
 _templates/              ← skeletons for new notes
-_superseded/             ← old versions, kept but not studied from
+(old versions now go to Desktop\Claude\_Archive, not into the vault)
 TaskNotes/               ← plugin-managed, leave alone
 ```
 
@@ -98,7 +98,7 @@ Every note carries:
 | Field | What it holds |
 |---|---|
 | `type` | `reading-pack`, `element`, `reference`, `index`, `formula-sheet`, `concept-notes` |
-| `area` | Subject area, named exactly as in `TAXONOMY.md`, e.g. `Power Plant Engineering` |
+| `area` | Board group, as the notes already write it (`Mathematics, Engineering Economics & Basic Engineering Sciences`, `Machine Design, Materials and Shop Practice`, `Power and Industrial Plant Engineering`). The course name goes in `subject`, named exactly as a heading in `QBANK\TOPIC OUTLINE.md`. |
 | `topic` | The chapter-level subject |
 | `subtopic` | A list. What's actually inside. |
 | `source` | Which deck, book, or reviewer it came from |
@@ -162,5 +162,5 @@ On images: attachments now land beside the note that uses them. Embeds are wikil
 
 - **`Steam Power Plant Components - 3 Day/` uses relative `images/` links**, unlike every other note, which uses wikilink embeds. That note and its folder must move together or the figures break. Its `README_DELIVERY_NOTE.md` is also stale: it instructs you to extract a zip you already extracted, and the 49 images are present.
 - **A source-deck contradiction is flagged in the 3-Day pack, section 2.5.2.** The deck's condenser vacuum-efficiency formula doesn't match how its own worked example computes the same quantity two slides later. The pack gives both and argues for one. Worth settling before the exam rather than during it.
-- **`_superseded/` still has contents.** Nothing has been deleted. Clear it yourself once you've confirmed you don't want anything back.
+- **Old versions live in `Desktop\Claude\_Archive`** (since 2026-11-19), not in the vault. Nothing has been deleted. Clear `_Archive` yourself once you've confirmed you don't want anything back.
 - **The Week 1 primer notes are outdated and carry no frontmatter.** All nineteen are therefore invisible to the tracker. Left as-is deliberately; they are not a current entry point.

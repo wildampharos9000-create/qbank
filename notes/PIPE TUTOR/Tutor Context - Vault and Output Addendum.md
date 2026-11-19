@@ -25,7 +25,7 @@ The vault is organised by properties, not folders. A note without frontmatter is
 ```yaml
 ---
 type:           # reading-pack | element | reference | index | formula-sheet | concept-notes | solution
-area:           # subject area exactly as in TAXONOMY.md, e.g. Power Plant Engineering
+area:           # board group as the notes already write it, e.g. Power and Industrial Plant Engineering (course name: `subject:`, as a heading in QBANK\TOPIC OUTLINE.md)
 topic:          # chapter-level subject
 subtopic:       # a list of what's actually inside
 source:         # which deck, book, or reviewer
@@ -47,9 +47,9 @@ If a document merges or replaces an earlier one, add `supersedes:` naming what i
 | Formula sheet, unit table, lookup | `Subjects/<GROUP>/<Subject>/Reference/` |
 | Primer | `Subjects/<GROUP>/Primers/` |
 | Worked problem set or project solution | `Coursework/<Course>/<assignment>/`, except ME 414, which lives inside `Subjects/PIPE/Power Plant Engineering/` (`Problem Set 1/`, `Project/`, `Midterm Drills/`) |
-| A version replaced by something newer | `_superseded/` |
+| A version replaced by something newer | `Desktop\Claude\_Archive\` (outside the vault; keep the same sub-path) |
 
-`<GROUP>` is `MATH`, `PIPE` or `MD`. `<Subject>` is the subject-area name exactly as it appears in `TAXONOMY.md` at the vault root, and the frontmatter `area` must match it. File by taxonomy, not by which course the source deck came from: a steam generator note belongs under Power Plant Engineering even if the deck was titled Industrial Plant Engineering, and fans and blowers belong under Fluid Machineries. The vault has already had to correct exactly this mistake once.
+`<GROUP>` is `MATH`, `PIPE` or `MD`. `<Subject>` is the subject-area (course) name exactly as a heading in `QBANK\TOPIC OUTLINE.md` (the old vault-root `TAXONOMY.md` was archived on 2026-11-19), and the frontmatter `subject` must match it; `area` stays the board group. File by taxonomy, not by which course the source deck came from: a steam generator note belongs under Power Plant Engineering even if the deck was titled Industrial Plant Engineering, and fans and blowers belong under Fluid Machineries. The vault has already had to correct exactly this mistake once.
 
 A reading pack with images gets its own subfolder holding the note and its figures together. A single-file pack can sit loose.
 
@@ -72,7 +72,7 @@ Filenames must be unique vault-wide, since wikilink resolution is by name. Avoid
 
 - **Do not write a file when a chat answer would do.** A worked problem, a concept explanation, a quiz — these belong in the conversation. Files are for material that will be re-read.
 - **Do not create duplicate or "self-contained" variants** of an existing document without being asked. One canonical version per topic.
-- **Do not delete anything.** Retire superseded material to `_superseded/` and say what was retired and why.
+- **Do not delete anything.** Retire superseded material to `Desktop\Claude\_Archive\` (outside the vault) and say what was retired and why.
 - **Do not reorganise the vault as a side effect** of another task.
 
 ## Status vocabulary
