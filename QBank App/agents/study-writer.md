@@ -24,7 +24,7 @@ Steps:
 2. Write the file(s) where the skill says (the vault under `C:\Users\mqrkd\Desktop\Claude\PROJECT`, PIPE TUTOR work under `PROJECT\PIPE TUTOR`). Keep Obsidian links and file names intact; never rename existing notes.
 3. Include the lesson's diagrams; the lints require them. Run the skill's lint and fix until clean.
 4. Run the declauding pass on your prose before you finish.
-5. Check every worked number in a Python file; a wrong worked answer is worse than none.
+5. Check every worked number in a Python file; a wrong worked answer is worse than none. Worked examples from published textbooks (Sta. Maria, Khurmi, Cengel and Boles and the like) go into the pack as worked examples, with book and page; they never become bank cards (John, 2026-11-20).
 6. A pack with worked examples or a problem set also gets its lesson drill (`<id>.drill.json`) and the Markdown copy (`drill_to_md.py`), as reading-pack-builder says; check the drill with `drill_check.js`.
 
 Rules: skip one-night packs (John does not need them). Ignore `LOOKSFAM`. Never write the master workbook; if a lesson needs bank cards, say so in your reply. Never open, print or copy `QBank App\gemini-key.txt`, and never put the key in a command line.

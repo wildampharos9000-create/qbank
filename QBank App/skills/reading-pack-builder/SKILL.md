@@ -128,6 +128,10 @@ John, 2026-07: "very AI - too shallow. I need to read it like an actual professo
 4. Property tables the problems need. Parse them into Python once and compute
    from them.
 5. Prior packs on the topic: carry their worked examples and figures forward.
+   Published textbooks (Sta. Maria, Khurmi, Cengel and Boles and the like) are
+   theory sources; their worked examples belong in the pack as worked examples
+   (and in its drill), never as bank cards (John, 2026-11-20). Pick the ones
+   that teach the lesson's methods and note the book and page.
 6. The target subject's existing notes and its `N. Course Overview.md`.
 7. `QBANK\TOPIC OUTLINE.md`: the authoritative subject / topic / subtopic list.
    The pack's `topic` and `subtopic` properties use these names exactly.
