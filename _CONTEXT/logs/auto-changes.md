@@ -812,3 +812,38 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-20 02:45
 - app published as version 20261120-023027 (was 20261120-020032); note: Synced from the PC
+
+## 2026-11-20 03:15
+- added `tools/phase2-finish.ps1` (md5 a1d22b553ad540e32f62f313152a1db4)
+- changed `tools/phase2.py` (md5 e8f13f1cb0756af8630d3726a6329e1e, was 6e147851; file time 2026-11-20 02:51)
+- app published as version 20261120-030039 (was 20261120-023027); note: Synced from the PC
+
+## 2026-11-20 03:45
+- app published as version 20261120-033036 (was 20261120-030039); note: Synced from the PC
+
+## 2026-11-20 04:15
+- app published as version 20261120-040031 (was 20261120-033036); note: Synced from the PC
+
+## 2026-11-20 04:45
+- app published as version 20261120-043056 (was 20261120-040031); note: Synced from the PC
+
+## 2026-11-20 05:15
+- app published as version 20261120-050053 (was 20261120-043056); note: Synced from the PC
+
+## 2026-11-20 05:45
+- app published as version 20261120-053027 (was 20261120-050053); note: Synced from the PC
+
+## 2026-11-20 06:15
+- app published as version 20261120-060034 (was 20261120-053027); note: Synced from the PC
+
+## 2026-11-20 06:45
+- app published as version 20261120-063030 (was 20261120-060034); note: Synced from the PC
+
+## 2026-11-20 07:15
+- app published as version 20261120-070054 (was 20261120-063030); note: Synced from the PC
+
+## 2026-11-20 07:45
+- app published as version 20261120-073048 (was 20261120-070054); note: Synced from the PC
+
+## 2026-11-20 08:15
+- app published as version 20261120-080040 (was 20261120-073048); note: Synced from the PC

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-20 02:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-20 08:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **20810 cards** in 95 sheets; workbook saved 2026-11-18 05:03
@@ -9,18 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261118-050204.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261120-023027** (built 2026-11-19T18:30:27.700Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261120-080040** (built 2026-11-20T00:00:40.952Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-20 02:30
-- phone-edits.json from 2026-11-20 02:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-20 08:00
+- phone-edits.json from 2026-11-20 08:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-20 02:30): 2440 questions found, 791 already in the bank, 1612 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-20 08:00): 3202 questions found, 917 already in the bank, 2248 new
 - card classifier last run 2026-11-18 05:03; 4 cards changed, 0 left alone because they had changed.
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261120-023027 (was 20261120-020032); note: Synced from the PC
+- app published as version 20261120-080040 (was 20261120-073048); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -57,7 +57,8 @@
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/phase1_inventory.py | 73e204b3e09f37c6e3c139007a388374 | 2026-11-19 22:39 |
-| tools/phase2.py | 6e147851db772b6f293da0a1cdb83b00 | 2026-11-20 02:12 |
+| tools/phase2-finish.ps1 | a1d22b553ad540e32f62f313152a1db4 | 2026-11-20 02:52 |
+| tools/phase2.py | e8f13f1cb0756af8630d3726a6329e1e | 2026-11-20 02:51 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
 | tools/progress.js | 494431f921af8067044dbc825cf1a359 | 2026-11-12 08:17 |
 | tools/publish.js | b39db43db8cd395e3e727bb33b5edbad | 2026-11-12 19:26 |
