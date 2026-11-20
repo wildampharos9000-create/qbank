@@ -1,0 +1,49 @@
+# Phase 3b: card extraction batches (pipeline run 1)
+
+One `qbank-extractor` per line. A line is one source, or one folder of small files of the same kind (counts and checks stay per file). No file is in two lines. The main session adds each result with `add_cards.py --apply` (it makes its own backup), one at a time, then moves the source to `SOURCES\DONE` (same sub-path). "New" = the reading program's count of questions not yet in the bank.
+
+Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` added and moved to DONE.
+
+## Wave 1: photo sets and small problem sets (reading program output ready)
+- [ ] 1. Weekly Exam 2 (77 new)
+- [ ] 2. Weekly Exam 3 (65)
+- [ ] 3. Weekly Exam 4 (60)
+- [ ] 4. Weekly Exam 5 (79)
+- [ ] 5. Weekly Exam 6 (71)
+- [ ] 6. Weekly Exam 7 (48)
+- [ ] 7. Weekly Exam 8 (59)
+- [ ] 8. Weekly Exam 9 (60)
+- [ ] 9. Weekly Exam 10 (30)
+- [ ] 10. Refresher Set 7 (79)
+- [ ] 11. Refresher Set 8 (87)
+- [ ] 12. Refresher Set 9 (77)
+- [ ] 13. Refresher Set 10 (81)
+- [ ] 14. Refresher Set 11 (70)
+- [ ] 15. Refresher Set 12 (92); the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15
+- [ ] 16. Refrigeration problem set Module 22.1 and its solutions (105)
+- [ ] 17. MDSP screenshots, `ALL REVIEWERS\MDSP` photos (24)
+- [ ] 18. AERC Problem Sets 26 to 35 (7 files, 156)
+
+## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
+- [ ] 19. AERC handouts, MESL (17 files, about 160)
+- [ ] 20. AERC handouts, PIPE (11 files, about 54)
+- [ ] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF
+- [ ] 22. ALCO handouts, PIPE (8 files, about 45)
+- [ ] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
+- [ ] 24. PtPx 1 to 5 and the loose PtPx pages
+- [ ] 25. MD-ppt-for-review-1 and MD1MasteryPresentation
+- [ ] 26. MD Exam 1 and MD Problems 2
+- [ ] 27. MD Elements 06 (303)
+- [ ] 28. MD Elements 08 (195)
+- [ ] 29. MD Hard Terms 1 (128)
+- [ ] 30. MD Hard Terms 2 and 3
+- [ ] 31. MD Foundation 1 (65) and MD Elements 14 (23)
+- [ ] 32. MD Elements 01, 02, 05, 07, 09, 11 (one question per slide; the reading program could not split them, so the helper reads the slide text by program and matches it against the bank first)
+- [ ] 33. Bluebook Problems (reading program: 492 found, all already in the bank; check and move)
+- [ ] 34. PIPE ALCO Book (225 pages)
+
+## Wave 3: books (two book pages per scan for Capote and Mandawe; equal chunks for the solution books)
+- [ ] 35. Capote and Mandawe, Industrial Plant Engineering (problem and solution scans)
+- [ ] 36. Capote and Mandawe, Engineering Mathematics (worked examples)
+- [ ] 37. Faires, Solution to Problems on Design of Machine Elements (962 pages, 8 chunks of about 120 pages)
+- [ ] 38. Cengel and Boles solution manual (2,041 pages, 10 chunks of about 205 pages)

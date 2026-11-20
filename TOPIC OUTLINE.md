@@ -34,6 +34,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Coordinates & distance (100)
 
     - Polar & special curves (88)
+    - Solid analytic geometry (0)
 ### Calculus 1  (795)
 > NEUST: Differential Calculus
 - **Differential calculus** (795)
@@ -85,6 +86,9 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 - **Differential equations** (263)
 
     - Types, order & solution methods (263)
+    - First-order equations (0)
+    - Higher-order linear equations (0)
+    - Laplace transforms & systems (0)
 ### Thermodynamics 1  (1490)
 > NEUST: Thermodynamics 1
 - **Thermodynamic fundamentals & properties** (406)
@@ -121,6 +125,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Matrices & determinants (93)
     - Complex numbers (105)
     - Vectors (41)
+    - Hyperbolic & special functions (0)
 
 ### Basic Electrical Engineering  (84)
 > NEUST: Basic Electrical Engineering
@@ -129,6 +134,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Electrical power & energy (29)
     - Ohm's law & resistance (15)
     - Circuits & network laws (9)
+    - Electrostatics & magnetism (0)
+    - Three-phase circuits (0)
 
 ### Computer Fundamentals and Programming  (5)
 > NEUST: Computer Fundamentals and Programming
@@ -195,6 +202,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Electronics & instrumentation devices (7)
     - Measuring instruments (22)
     - Sensors & transmitters (2)
+    - Semiconductors & transistors (0)
+    - Digital electronics (0)
 
 ### DC and AC Machinery  (67)
 > NEUST: DC & AC Machinery
@@ -203,6 +212,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Motor application & performance (13)
     - AC machines (9)
     - Motor operation & control (3)
+    - Transformers (0)
 - **Power transmission & distribution** (19)
     - Power transmission & distribution (17)
     - Power transmission — fundamentals (2)
@@ -267,9 +277,12 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Conductivity concepts (45)
     - Plane & composite walls (64)
     - Cylinders & insulation (28)
+    - Transient conduction (0)
+    - Fins & extended surfaces (0)
 - **Convection, radiation & combined heat transfer** (145)
     - Radiation (99)
     - Convection & film coefficients (46)
+    - Boiling & condensation (0)
 - **Heat exchangers** (72)
     - Sizing & performance (46)
     - Types & configuration (9)
@@ -471,6 +484,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Fastener types & hardware (66)
     - Bolted joints & preload (52)
     - Power screws & jacks (51)
+    - Cotter & knuckle joints (0)
 - **Springs** (184)
     - Helical spring design (140)
     - Spring types & applications (44)
@@ -584,6 +598,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 - **ME laws, codes & professional practice** (175)
     - Codes & standards (22)
     - ME laws, codes & professional practice (153)
+    - Code of ethics (0)
+    - Environmental laws (Clean Air Act, RA 8749) (0)
 
 ### Machine Design 2  (1643)
 > NEUST: Machine Design 2
@@ -619,6 +635,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Vessel supports & design (2)
 - **Welded & riveted joints** (83)
     - Welded & riveted joints (83)
+- **Levers, crankshafts & engine parts** (0)
+    - Levers, crankshafts & engine parts (0)
 
 ### Manufacturing and Industrial Processes  (295)
 > NEUST: Manufacturing and Industrial Process with Plant Visits
