@@ -5,19 +5,19 @@ One `qbank-extractor` per line. A line is one source, or one folder of small fil
 Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` added and moved to DONE.
 
 ## Wave 1: photo sets and small problem sets (reading program output ready)
-- [~] 1. Weekly Exam 2 (77 new)
-- [~] 2. Weekly Exam 3 (65)
-- [~] 3. Weekly Exam 4 (60)
+- [x] 1. Weekly Exam 2 (77 new): 81 cards added (1 UNCHECKED), 7 duplicates
+- [x] 2. Weekly Exam 3 (65): 52 cards, 29 duplicates
+- [x] 3. Weekly Exam 4 (60): 42 cards, 16 duplicates; item 13 cut off in the photo
 - [~] 4. Weekly Exam 5 (79)
-- [~] 5. Weekly Exam 6 (71)
-- [~] 6. Weekly Exam 7 (48)
-- [ ] 7. Weekly Exam 8 (59)
-- [ ] 8. Weekly Exam 9 (60)
-- [ ] 9. Weekly Exam 10 (30)
-- [ ] 10. Refresher Set 7 (79)
-- [ ] 11. Refresher Set 8 (87)
-- [ ] 12. Refresher Set 9 (77)
-- [ ] 13. Refresher Set 10 (81)
+- [x] 5. Weekly Exam 6 (71): 67 cards (2 UNCHECKED), 13 duplicates
+- [x] 6. Weekly Exam 7 (48): 20 cards, 29 duplicates; Q41-42 not in the photos
+- [~] 7. Weekly Exam 8 (59)
+- [~] 8. Weekly Exam 9 (60)
+- [~] 9. Weekly Exam 10 (30)
+- [~] 10. Refresher Set 7 (79)
+- [~] 11. Refresher Set 8 (87)
+- [~] 12. Refresher Set 9 (77)
+- [~] 13. Refresher Set 10 (81)
 - [ ] 14. Refresher Set 11 (70)
 - [ ] 15. Refresher Set 12 (92); the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15
 - [ ] 16. Refrigeration problem set Module 22.1 and its solutions (105)
