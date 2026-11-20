@@ -12,6 +12,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Workflow update of 2026-11-19 (John's canvas)
 - Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 to W6 all done 2026-11-19 (W6: writing ladder, `_CONTEXT\WRITING-LADDER.md`). Writing waits for pipeline run 1 (below).
 - Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 and Phase 2 done (Phase 2 closed 2026-11-20 12:00: 139 of 140 sources confirmed, 1 parked). Next step: Phase 3a, the mapper (chapter lists of the LESSON textbooks and the Gemini maps), then extractor batches by folder, then writers; job list in that file. John's answers are in it (content decides; calculator files moved out).
+- Question for John (2026-11-20 scanner audit): Sta. Maria's Thermodynamics and Khurmi's Machine Design carry many worked examples. The book rule keeps textbooks to lessons only; card them too? Decide before the Phase 3 extractor batches.
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
