@@ -5,12 +5,12 @@ One `qbank-extractor` per line. A line is one source, or one folder of small fil
 Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` added and moved to DONE.
 
 ## Wave 1: photo sets and small problem sets (reading program output ready)
-- [ ] 1. Weekly Exam 2 (77 new)
-- [ ] 2. Weekly Exam 3 (65)
-- [ ] 3. Weekly Exam 4 (60)
-- [ ] 4. Weekly Exam 5 (79)
-- [ ] 5. Weekly Exam 6 (71)
-- [ ] 6. Weekly Exam 7 (48)
+- [~] 1. Weekly Exam 2 (77 new)
+- [~] 2. Weekly Exam 3 (65)
+- [~] 3. Weekly Exam 4 (60)
+- [~] 4. Weekly Exam 5 (79)
+- [~] 5. Weekly Exam 6 (71)
+- [~] 6. Weekly Exam 7 (48)
 - [ ] 7. Weekly Exam 8 (59)
 - [ ] 8. Weekly Exam 9 (60)
 - [ ] 9. Weekly Exam 10 (30)

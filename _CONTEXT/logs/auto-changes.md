@@ -874,3 +874,6 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-20 12:45
 - app published as version 20261120-123037 (was 20261120-120030); note: Synced from the PC
+
+## 2026-11-20 13:15
+- app published as version 20261120-130105 (was 20261120-123037); note: Synced from the PC
