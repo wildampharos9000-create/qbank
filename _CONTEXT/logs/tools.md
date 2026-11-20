@@ -291,3 +291,9 @@ What: John asked to line up all remaining Phase 2 work to run overnight ("we're 
 Changed in `phase2.py`: new `status` step (one line; writes `_READ\PHASE2-DONE.txt` when nothing is pending); `gemini` retries a job at 10 pages a call when a piece is too big for one call; photo folders the reading program finished but found few questions in now get a Gemini map job (the 5 loose photos in REFRESHERS); the reader count for a photo folder counts pictures only. That fixes the OPEN item from last night: the MDSP screenshot folder now reads 97 questions on 100 photos (24 new), not 1,322 (774 new); the slide decks in the same folder had been added in.
 Checks: `status` and a dry `gemini` plan run (8 jobs, 59 calls; 127 of 200 used today); confirm unchanged at 112 confirmed / 27 pending; the finisher script parses cleanly and its first round ran confirm and the PowerPoint step, then started the Gemini maps.
 Left open: the run itself; the 08:00 check-up reports.
+
+
+## 2026-11-20 - Pipeline run 1: Phase 2 closed
+Done by the 12:00 check-up. The free programs had finished at 11:20 (PHASE2-DONE.txt; reading program and Gemini maps all done, 170 of 200 Gemini calls used). One borderline source left: PIPE Reviewer day 6 - Industrial Plant (21 pages, Gemini: formulas 13, lesson 5, review 3). Opened pages 3, 9 and 12: lesson list, a page of 5 numbered pump problems with answers, a formula page; settled BOTH in `phase2-looks.json` (backup in `QBank Appackups`). Final confirm: 139 CONFIRMED (61 both, 32 lesson, 46 review), 0 borderline, 0 pending, 1 parked (Prime's pocket reference), 117 rerouted.
+Spot-checks (real pages against the maps): day 7 lesson p. 32, Capote and Mandawe plant book p. 150, Weekly Exam 5 counts. All held. Pipeline file updated (2c, 2d ticked, result, "done" line); Windows task "QBank Phase 2 Finish" disabled; master workbook untouched; Phase 3 not started.
+Left open: Phase 3a (mapper), then extractor batches and writers.

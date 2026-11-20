@@ -11,7 +11,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Workflow update of 2026-11-19 (John's canvas)
 - Plan and batches in `_CONTEXT\WORKFLOW-2026-11-19.md`. W1 to W6 all done 2026-11-19 (W6: writing ladder, `_CONTEXT\WRITING-LADDER.md`). Writing waits for pipeline run 1 (below).
-- Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 done; Phase 2 run 2026-11-19/20 (tidy, conversions, 42 of 49 Gemini maps, confirm: 112 confirmed, 27 pending). The rest of Phase 2 runs by itself (task "QBank Phase 2 Finish") with Claude check-ups at 08:00, 12:00 and 17:00 on 2026-11-20 that close it ("Still to do for Phase 2" in that file); then Phase 3a (mapper). John's answers are in it (content decides; calculator files moved out; guesses confirmed and rerouted in Phase 2).
+- Pipeline run 1 (started 2026-11-19, `_CONTEXT\PIPELINE-RUN-2026-11-19.md`): Phase 1 and Phase 2 done (Phase 2 closed 2026-11-20 12:00: 139 of 140 sources confirmed, 1 parked). Next step: Phase 3a, the mapper (chapter lists of the LESSON textbooks and the Gemini maps), then extractor batches by folder, then writers; job list in that file. John's answers are in it (content decides; calculator files moved out).
 
 ## Edit list of 2026-11-14 (app screens, skills, reading packs)
 - John's list and its split into batches A to G are in `_CONTEXT\EDITS-2026-11-14.md`. One batch per thread; tick the batch there when done. Batch A done 2026-11-14.
