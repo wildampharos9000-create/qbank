@@ -16,18 +16,18 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 9. Weekly Exam 10 (30): 16 cards, 38 duplicates
 - [x] 10. Refresher Set 7 (79): 76 cards (2 UNCHECKED), 24 duplicates
 - [x] 11. Refresher Set 8 (87): 74 cards (1 UNCHECKED), 26 duplicates
-- [~] 12. Refresher Set 9 (77)
+- [x] 12. Refresher Set 9 (77): 64 cards (3 UNCHECKED), 36 duplicates
 - [x] 13. Refresher Set 10 (81): 78 cards (2 UNCHECKED), 23 duplicates or repeats
-- [~] 14. Refresher Set 11 (70)
-- [~] 15. Refresher Set 12 (92); the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15 (they key Refresher Sets 1 to 5, already in DONE; move them to DONE with the last set)
+- [x] 14. Refresher Set 11 (70): 50 cards, 50 duplicates; the 5 loose answer-key photos (Refresher Sets 1-5) moved to DONE
+- [x] 15. Refresher Set 12 (92): 0 cards; all 100 photos repeat Weekly Exams 8-10 and older cards; the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15 (they key Refresher Sets 1 to 5, already in DONE; move them to DONE with the last set)
 - [~] 16. Refrigeration problem set Module 22.1 and its solutions (105)
 - [~] 17. MDSP screenshots, `ALL REVIEWERS\MDSP` photos (24)
 - [~] 18. AERC Problem Sets 26 to 35 (7 files, 156)
 
 ## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
-- [ ] 19. AERC handouts, MESL (17 files, about 160)
-- [ ] 20. AERC handouts, PIPE (11 files, about 54)
-- [ ] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF
+- [~] 19. AERC handouts, MESL (17 files, about 160)
+- [~] 20. AERC handouts, PIPE (11 files, about 54)
+- [~] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF
 - [ ] 22. ALCO handouts, PIPE (8 files, about 45)
 - [ ] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
 - [ ] 24. PtPx 1 to 5 and the loose PtPx pages
@@ -47,3 +47,8 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [ ] 36. Capote and Mandawe, Engineering Mathematics (worked examples)
 - [ ] 37. Faires, Solution to Problems on Design of Machine Elements (962 pages, 8 chunks of about 120 pages)
 - [ ] 38. Cengel and Boles solution manual (2,041 pages, 10 chunks of about 205 pages)
+
+## Checkpoint 2026-11-21 18:36 (usage limit reached)
+- Done and in the bank: batches 1-15 (all Weekly Exams 2-10, all Refresher Sets 7-12). Bank 20,810 -> 21,615 cards. Their folders and the 5 loose answer-key photos are in `SOURCES\DONE\ALL REVIEWERS\MIXED`.
+- Marked `[~]` (16 Refrigeration Module 22.1, 17 MDSP screenshots, 18 AERC Problem Sets, 19 AERC handouts MESL, 20 AERC handouts PIPE, 21 AERC handouts MDSP + MD-INHOUSE): helpers were started; their work folders are `_Archive\Old work files\scripts-2026-11-21-<refri221 | mdsp-shots | aerc-ps26-35 | aerc-mesl | aerc-pipe | aerc-mdsp>`. Next thread: if a folder has a clean `cards.json` (run `add_cards.py` check-only), check its warnings against today's sheets, apply it with `--apply --tag <name>`, move its sources to DONE; if not, run that batch again.
+- Batch 22 (ALCO handouts) waits for batch 20 (they repeat AERC Day 09-16). Then batches 23 onward.
