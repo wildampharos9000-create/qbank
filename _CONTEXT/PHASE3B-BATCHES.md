@@ -8,7 +8,7 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 1. Weekly Exam 2 (77 new): 81 cards added (1 UNCHECKED), 7 duplicates
 - [x] 2. Weekly Exam 3 (65): 52 cards, 29 duplicates
 - [x] 3. Weekly Exam 4 (60): 42 cards, 16 duplicates; item 13 cut off in the photo
-- [~] 4. Weekly Exam 5 (79)
+- [x] 4. Weekly Exam 5 (79): 68 cards (2 UNCHECKED), 23 duplicates or repeats
 - [x] 5. Weekly Exam 6 (71): 67 cards (2 UNCHECKED), 13 duplicates
 - [x] 6. Weekly Exam 7 (48): 20 cards, 29 duplicates; Q41-42 not in the photos
 - [~] 7. Weekly Exam 8 (59)

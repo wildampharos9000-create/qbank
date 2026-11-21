@@ -31,7 +31,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Note: the reading program's "new" count includes many reworded bank cards; real new is probably 2,000-2,500.
 
 ## Cards still UNCHECKED
-- Phase 3b (2026-11-20), cards UNCHECKED with the letter filled: Weekly Exam 2 #42 (figure missing from the photo), Weekly Exam 6 #61 and #67 (stems leave out a force and constant speed). Bank card found wrong: IBONG PIPE 464 (stem lost the minus sign of -20.5 C; key should be B, 50 kPa, not C), from the Weekly Exam 3 helper (`_Archive\Old work files\scripts-2026-11-20-we3\disagree.txt`); check with `answer-verification`.
+- Phase 3b (2026-11-20), cards UNCHECKED with the letter filled: Weekly Exam 2 #42 (figure missing from the photo), Weekly Exam 6 #61 and #67 (stems leave out a force and constant speed), Weekly Exam 5 #37 (tangent point not on the curve) and #76 (inflation with interest). Bank card found wrong: IBONG PIPE 464 (stem lost the minus sign of -20.5 C; key should be B, 50 kPa, not C), from the Weekly Exam 3 helper (`_Archive\Old work files\scripts-2026-11-20-we3\disagree.txt`); check with `answer-verification`.
 - MD 500 Elements: 10 cards still UNCHECKED (workshop MCQ keys; #11 rubber elongation: sources disagree).
 - MD Problems 3: 13 cards still UNCHECKED (spring and bolt design-chart answers, garbled #168). 8 settled on 2026-11-16 (key changed on #75, option rewritten on #323).
 - Refresher Set 2 RS2-21 and Refresher Set 1 RS1-83 still UNCHECKED (turbine head convention; sprocket centre-distance rule). RS1-54 settled 2026-11-16.
