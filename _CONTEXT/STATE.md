@@ -1,22 +1,26 @@
-# STATE (written by tools\context.py at 2026-11-22 19:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-22 19:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- could not read the workbook: File is not a zip file
-- newest backup: `backups\master-pre-aerc-ps26-35-20261122-191441.xlsx` (32 backups kept)
+- **21745 cards** in 129 sheets; workbook saved 2026-11-22 19:33
+- by group: MD 5712, MESL 7668, PIPE 8365
+- by status: CONFIRMED 21135, UNCHECKED 610
+- by type: Problem solving 10187, Theory 10174, (blank) 921, Direct answer 463
+- _QUARANTINE sheet: 101 rows
+- newest backup: `backups\master-pre-classify-20261122-193150.xlsx` (34 backups kept)
 
 ## App
-- web/manifest.json version **20261122-190022** (built 2026-11-22T11:00:22.043Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261122-193354** (built 2026-11-22T11:33:54.366Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-22 19:01
-- phone-edits.json from 2026-11-22 19:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-22 19:35
+- phone-edits.json from 2026-11-22 19:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
 - reading program (To extract\_READ\STATUS.md, 2026-11-22 18:35): 9150 questions found, 1439 already in the bank, 7666 new
-- card classifier last run 2026-11-21 19:04; 2 cards changed, 0 left alone because they had changed.
+- card classifier last run 2026-11-22 19:33; 1 cards changed, 0 left alone because they had changed.
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261122-190022 (was 20261122-183035); note: Synced from the PC
+- app published as version 20261122-193354 (was 20261122-190022); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
