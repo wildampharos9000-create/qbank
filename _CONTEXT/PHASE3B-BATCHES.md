@@ -27,19 +27,19 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 18. AERC Problem Sets 26 to 35 (7 files, 156): 39 cards (11 UNCHECKED), 117 duplicates; PS26-6 key changed B to D; files moved to DONE
 
 ## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
-- [~] 19. AERC handouts, MESL (17 files, about 160)
+- [x] 19. AERC handouts, MESL (17 files, 296 items): 152 cards (4 UNCHECKED), 144 duplicates; 13 near-duplicate warnings checked, all differ; files stay for the writers; bank 22,091. Bank hole: MESL Day Problems 486 has no options or key (helper's note)
 - [x] 20. AERC handouts, PIPE (11 files, about 54): 11 cards, 78 duplicates; files stay for the writers
 - [x] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF: 13 cards, 41 duplicates; files stay in To extract for the writers (BOTH sources)
-- [~] 22. ALCO handouts, PIPE (8 files, about 45)
-- [~] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
-- [~] 24. PtPx 1 to 5 and the loose PtPx pages
+- [x] 22. ALCO handouts, PIPE (8 files, 62 problems): 0 cards, 62 duplicates (keys re-solved, all twins agree); files stay for the writers
+- [x] 23. PIPE Reviewer day lessons 1 to 9 and the Refrigeration lecture notes: 55 cards (5 UNCHECKED, 3 of them need steam tables), 101 duplicates; day 5 p23 key changed D to C; day 4 p18-19, p22 not extracted (steam tables, no printed answers); files stay for the writers; bank 21,914
+- [x] 24. PtPx 1 to 5 and the loose PtPx pages: 114 cards (1 UNCHECKED, open problem cards, no options), 85 duplicates; files stay for the writers; bank 21,859
 - [x] 25. MD-ppt-for-review-1 and MD1MasteryPresentation: 25 cards (2 UNCHECKED), 47 duplicates; moved to DONE
 - [~] 26. MD Exam 1 and MD Problems 2
-- [ ] 27. MD Elements 06 (303)
+- [x] 27. MD Elements 06 (384 slides; reading program's 303 "new" was wrong): 2 cards (1 UNCHECKED), 382 duplicates; moved to DONE; bank 21,916
 - [ ] 28. MD Elements 08 (195)
 - [ ] 29. MD Hard Terms 1 (128)
 - [ ] 30. MD Hard Terms 2 and 3
-- [~] 31. MD Foundation 1 (65) and MD Elements 14 (23)
+- [x] 31. MD Foundation 1 (352 slides) and MD Elements 14 (99): 23 cards (9 UNCHECKED), 425 duplicates, 3 slides skipped; moved to DONE; bank 21,939. Check MD Problems 3 #322 (helper solved B, bank key A); more in the helper's disagree.txt in scripts-2026-11-22-mdfound1-el14
 - [ ] 32. MD Elements 01, 02, 05, 07, 09, 11 (one question per slide; the reading program could not split them, so the helper reads the slide text by program and matches it against the bank first)
 - [ ] 33. Bluebook Problems (reading program: 492 found, all already in the bank; check and move)
 - [ ] 34. PIPE ALCO Book (225 pages)
