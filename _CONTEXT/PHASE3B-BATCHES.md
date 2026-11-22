@@ -24,7 +24,7 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 15. Refresher Set 12 (92): 0 cards; all 100 photos repeat Weekly Exams 8-10 and older cards; the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15 (they key Refresher Sets 1 to 5, already in DONE; move them to DONE with the last set)
 - [x] 16. Refrigeration problem set Module 22.1 and its solutions (105): 32 cards (2 UNCHECKED), 66 duplicates; problem 59 left out (no option fits, solution photo missing)
 - [x] 17. MDSP screenshots, `ALL REVIEWERS\MDSP` photos (24): 10 cards (1 UNCHECKED), 90 duplicates; the 100 photos moved to DONE
-- [~] 18. AERC Problem Sets 26 to 35 (7 files, 156)
+- [x] 18. AERC Problem Sets 26 to 35 (7 files, 156): 39 cards (11 UNCHECKED), 117 duplicates; PS26-6 key changed B to D; files moved to DONE
 
 ## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
 - [~] 19. AERC handouts, MESL (17 files, about 160)
