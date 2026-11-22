@@ -2,6 +2,8 @@
 
 One `qbank-extractor` per line. A line is one source, or one folder of small files of the same kind (counts and checks stay per file). No file is in two lines. The main session adds each result with `add_cards.py --apply` (it makes its own backup), one at a time, then moves the source to `SOURCES\DONE` (same sub-path). "New" = the reading program's count of questions not yet in the bank.
 
+BOTH sources (handouts, day lessons, PtPx, Capote and Mandawe) stay in `To extract` after their cards are added, because the writers (3c) still need their lesson pages; they move to DONE when their pack is written. REVIEW sources move to DONE right after their cards are added.
+
 Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` added and moved to DONE.
 
 ## Wave 1: photo sets and small problem sets (reading program output ready)
@@ -26,11 +28,11 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 
 ## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
 - [~] 19. AERC handouts, MESL (17 files, about 160)
-- [~] 20. AERC handouts, PIPE (11 files, about 54)
-- [~] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF
-- [ ] 22. ALCO handouts, PIPE (8 files, about 45)
+- [x] 20. AERC handouts, PIPE (11 files, about 54): 11 cards, 78 duplicates; files stay for the writers
+- [x] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF: 13 cards, 41 duplicates; files stay in To extract for the writers (BOTH sources)
+- [~] 22. ALCO handouts, PIPE (8 files, about 45)
 - [~] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
-- [ ] 24. PtPx 1 to 5 and the loose PtPx pages
+- [~] 24. PtPx 1 to 5 and the loose PtPx pages
 - [~] 25. MD-ppt-for-review-1 and MD1MasteryPresentation
 - [ ] 26. MD Exam 1 and MD Problems 2
 - [ ] 27. MD Elements 06 (303)
