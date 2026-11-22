@@ -20,8 +20,8 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 13. Refresher Set 10 (81): 78 cards (2 UNCHECKED), 23 duplicates or repeats
 - [x] 14. Refresher Set 11 (70): 50 cards, 50 duplicates; the 5 loose answer-key photos (Refresher Sets 1-5) moved to DONE
 - [x] 15. Refresher Set 12 (92): 0 cards; all 100 photos repeat Weekly Exams 8-10 and older cards; the 5 loose answer-key photos in `MIXED\REFRESHERS` are read-only references for 10 to 15 (they key Refresher Sets 1 to 5, already in DONE; move them to DONE with the last set)
-- [~] 16. Refrigeration problem set Module 22.1 and its solutions (105)
-- [~] 17. MDSP screenshots, `ALL REVIEWERS\MDSP` photos (24)
+- [x] 16. Refrigeration problem set Module 22.1 and its solutions (105): 32 cards (2 UNCHECKED), 66 duplicates; problem 59 left out (no option fits, solution photo missing)
+- [x] 17. MDSP screenshots, `ALL REVIEWERS\MDSP` photos (24): 10 cards (1 UNCHECKED), 90 duplicates; the 100 photos moved to DONE
 - [~] 18. AERC Problem Sets 26 to 35 (7 files, 156)
 
 ## Wave 2: handouts, day lessons, decks (problem and example pages only for BOTH sources)
@@ -29,9 +29,9 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [~] 20. AERC handouts, PIPE (11 files, about 54)
 - [~] 21. AERC handouts, MDSP (7 files, about 31) and MD-INHOUSE REF
 - [ ] 22. ALCO handouts, PIPE (8 files, about 45)
-- [ ] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
+- [~] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
 - [ ] 24. PtPx 1 to 5 and the loose PtPx pages
-- [ ] 25. MD-ppt-for-review-1 and MD1MasteryPresentation
+- [~] 25. MD-ppt-for-review-1 and MD1MasteryPresentation
 - [ ] 26. MD Exam 1 and MD Problems 2
 - [ ] 27. MD Elements 06 (303)
 - [ ] 28. MD Elements 08 (195)
