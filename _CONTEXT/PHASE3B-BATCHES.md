@@ -33,13 +33,13 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [~] 22. ALCO handouts, PIPE (8 files, about 45)
 - [~] 23. PIPE Reviewer day lessons 1 to 9 (example and problem pages) and the Refrigeration lecture notes
 - [~] 24. PtPx 1 to 5 and the loose PtPx pages
-- [~] 25. MD-ppt-for-review-1 and MD1MasteryPresentation
-- [ ] 26. MD Exam 1 and MD Problems 2
+- [x] 25. MD-ppt-for-review-1 and MD1MasteryPresentation: 25 cards (2 UNCHECKED), 47 duplicates; moved to DONE
+- [~] 26. MD Exam 1 and MD Problems 2
 - [ ] 27. MD Elements 06 (303)
 - [ ] 28. MD Elements 08 (195)
 - [ ] 29. MD Hard Terms 1 (128)
 - [ ] 30. MD Hard Terms 2 and 3
-- [ ] 31. MD Foundation 1 (65) and MD Elements 14 (23)
+- [~] 31. MD Foundation 1 (65) and MD Elements 14 (23)
 - [ ] 32. MD Elements 01, 02, 05, 07, 09, 11 (one question per slide; the reading program could not split them, so the helper reads the slide text by program and matches it against the bank first)
 - [ ] 33. Bluebook Problems (reading program: 492 found, all already in the bank; check and move)
 - [ ] 34. PIPE ALCO Book (225 pages)
