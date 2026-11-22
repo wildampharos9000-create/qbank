@@ -76,7 +76,7 @@ State at the end of preparation: 140 sources to confirm (after duplicates and sk
 - [x] 3a. Pre-phase: one `qbank-mapper` job over the chapter lists and Gemini maps: which subject / topic / subtopic each source covers, and what `TOPIC OUTLINE.md` is missing. The main session adds the missing topics.
     Done 2026-11-20: all 93 BOTH and LESSON sources mapped (`_READ\MAP.md`, `MAP-new-topics.json`); 1 topic and 17 subtopics added to the outline (log: extraction.md). Still to map in full before writers use them: MD Elements 09, Machine Design Reviewer, Khurmi's Machine Design book, PIPE ALCO Book (sampled only).
 - [ ] 3b. Extraction: extractor batches by folder, review sources only.
-    Batch list and progress: `_CONTEXT\PHASE3B-BATCHES.md` (38 batches in three waves).
+    Batch list and progress: `_CONTEXT\PHASE3B-BATCHES.md` (38 batches in three waves). Progress 2026-11-22: 21 batches done (all Weekly Exams 2-10, Refresher Sets 7-12, Refrigeration 22.1, MDSP screenshots, AERC Problem Sets 26-35, AERC handouts PIPE and MDSP, MD review decks), bank 20,810 -> 21,745; resume list in that file.
 - [ ] 3c. Writing: reading packs down `WRITING-LADDER.md`, now with textbook chapters as the theory source for each lesson.
 
 ## Answered by John (2026-11-19)

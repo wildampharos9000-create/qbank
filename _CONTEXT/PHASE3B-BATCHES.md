@@ -50,7 +50,16 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [ ] 37. Faires, Solution to Problems on Design of Machine Elements (962 pages, 8 chunks of about 120 pages)
 - [ ] 38. Cengel and Boles solution manual (2,041 pages, 10 chunks of about 205 pages)
 
-## Checkpoint 2026-11-21 18:36 (usage limit reached)
-- Done and in the bank: batches 1-15 (all Weekly Exams 2-10, all Refresher Sets 7-12). Bank 20,810 -> 21,615 cards. Their folders and the 5 loose answer-key photos are in `SOURCES\DONE\ALL REVIEWERS\MIXED`.
-- Marked `[~]` (16 Refrigeration Module 22.1, 17 MDSP screenshots, 18 AERC Problem Sets, 19 AERC handouts MESL, 20 AERC handouts PIPE, 21 AERC handouts MDSP + MD-INHOUSE): helpers were started; their work folders are `_Archive\Old work files\scripts-2026-11-21-<refri221 | mdsp-shots | aerc-ps26-35 | aerc-mesl | aerc-pipe | aerc-mdsp>`. Next thread: if a folder has a clean `cards.json` (run `add_cards.py` check-only), check its warnings against today's sheets, apply it with `--apply --tag <name>`, move its sources to DONE; if not, run that batch again.
-- Batch 22 (ALCO handouts) waits for batch 20 (they repeat AERC Day 09-16). Then batches 23 onward.
+## Checkpoint 2026-11-22 21:40 (session paused by John; helpers stopped at the 5-hour limit)
+- Done and in the bank: 21 of 38 batches (1-18, 20, 21, 25). Bank 20,810 -> 21,745 cards (935 new). REVIEW sources of those batches are in `SOURCES\DONE`; the BOTH handouts stay in `To extract` for the writers.
+- Stopped mid-way, `[~]` above. Their helpers no longer exist; the next thread starts a NEW `qbank-extractor` per batch and points it at the old work folder to reuse what is there (transcriptions, calc files):
+  - 19 AERC handouts MESL: `_Archive\Old work files\scripts-2026-11-21-aerc-mesl` (no cards.json yet)
+  - 22 ALCO handouts: `scripts-2026-11-22-alco` (a cards.json exists, but the helper stopped before its report: have a helper finish and check it before adding)
+  - 23 PIPE Reviewer day lessons: `scripts-2026-11-22-pipe-days` (no cards.json)
+  - 24 PtPx: `scripts-2026-11-22-ptpx` (no cards.json)
+  - 26 MD Exam 1 and MD Problems 2: `scripts-2026-11-22-mdexam1-prob2` (just started)
+  - 31 MD Foundation 1 and MD Elements 14: `scripts-2026-11-22-mdfound1-el14` (just started)
+- How each result is added (main session only, one at a time): `bash "_Archive\Old work files\scripts-2026-11-21-phase3b-main\am.sh" <work-folder suffix> <tag> [source paths to move]`. It runs the check, stops if a near-duplicate names a sheet from this run (compare with `cmp.py` there; `FORCE=1` after checking), applies with a backup, and moves the given sources to DONE. Give no source paths for BOTH sources.
+- Gemini question copies (free first pass for the books), 2026-11-22: PIPE ALCO Book 723 questions (`_READ\gemini\PIPE ALCO BOOK\questions.json`); Capote and Mandawe Industrial Plant: first run stopped on a Gemini refusal after 2 of 11 pieces (100 questions so far), rerun with `--pages-per-call 10` at 21:40 got pages 1-40 then Gemini refused pages 41-50 again (18 ten-page pieces left; try `--pages-per-call 5`, or let the extractor read those scans itself) (`_READ\gemini\Capote & Mandawe - Industrial Plant Engineering (Industrial-Power-Plant)`; if pieces are still missing, run the same command again); Capote and Mandawe Engineering Mathematics: 0 questions (its worked examples sit inside lesson pages, so its helper reads them from the scans). Older Gemini folders for handouts and decks were map-only (empty questions.json).
+- Order for the next thread: finish 19, 22, 23, 24, 26, 31; then 27-30, 32-34; then wave 3 (35-38). Keep about 5 helpers at a time: 7 at once used up the 5-hour limit twice.
+- Things learned: the reading program's "new" counts run 2 to 5 times too high (stale bank check, OCR misses), so every helper views every page and searches the whole current bank; helpers that started before another batch was added can miss a twin from it, so the add step's near-duplicate warnings are checked against this run's sheets (one true repeat caught: MD1 Mastery p22-9 = AERC Problem Sets MD 20, dropped).
