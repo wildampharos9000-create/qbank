@@ -34,10 +34,10 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 23. PIPE Reviewer day lessons 1 to 9 and the Refrigeration lecture notes: 55 cards (5 UNCHECKED, 3 of them need steam tables), 101 duplicates; day 5 p23 key changed D to C; day 4 p18-19, p22 not extracted (steam tables, no printed answers); files stay for the writers; bank 21,914
 - [x] 24. PtPx 1 to 5 and the loose PtPx pages: 114 cards (1 UNCHECKED, open problem cards, no options), 85 duplicates; files stay for the writers; bank 21,859
 - [x] 25. MD-ppt-for-review-1 and MD1MasteryPresentation: 25 cards (2 UNCHECKED), 47 duplicates; moved to DONE
-- [~] 26. MD Exam 1 and MD Problems 2
+- [x] 26. MD Exam 1 and MD Problems 2: 52 cards (10 UNCHECKED), 348 duplicates, 8 skipped; moved to DONE; bank 22,425. Bank cards that may be wrong (IBONG 1030, 1073, 1219, 1330, 1139, 1394, 1072, 1218, 1329 and about 15 more) are in scripts-2026-11-22-mdexam1-prob2\disagree.txt for answer-verification
 - [x] 27. MD Elements 06 (384 slides; reading program's 303 "new" was wrong): 2 cards (1 UNCHECKED), 382 duplicates; moved to DONE; bank 21,916
-- [ ] 28. MD Elements 08 (195)
-- [ ] 29. MD Hard Terms 1 (128)
+- [x] 28. MD Elements 08 (204 slides): 188 cards (16 UNCHECKED), 16 duplicates; moved to DONE
+- [x] 29. MD Hard Terms 1 (135 items): 94 cards (9 UNCHECKED), 12 duplicates plus 29 repeats of MD Elements 08 dropped at the add step; moved to DONE; bank 22,373 before batch 26
 - [ ] 30. MD Hard Terms 2 and 3
 - [x] 31. MD Foundation 1 (352 slides) and MD Elements 14 (99): 23 cards (9 UNCHECKED), 425 duplicates, 3 slides skipped; moved to DONE; bank 21,939. Check MD Problems 3 #322 (helper solved B, bank key A); more in the helper's disagree.txt in scripts-2026-11-22-mdfound1-el14
 - [ ] 32. MD Elements 01, 02, 05, 07, 09, 11 (one question per slide; the reading program could not split them, so the helper reads the slide text by program and matches it against the bank first)

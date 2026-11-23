@@ -1,30 +1,28 @@
-# STATE (written by tools\context.py at 2026-11-23 01:05; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-23 18:04; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **22091 cards** in 138 sheets; workbook saved 2026-11-22 23:43
-- by group: MD 5737, MESL 7820, PIPE 8534
-- by status: CONFIRMED 21461, UNCHECKED 630
-- by type: Problem solving 10501, Theory 10206, (blank) 921, Direct answer 463
+- **22765 cards** in 144 sheets; workbook saved 2026-11-23 17:57
+- by group: MD 6411, MESL 7820, PIPE 8534
+- by status: CONFIRMED 22082, UNCHECKED 683
+- by type: Theory 10812, Problem solving 10567, (blank) 921, Direct answer 465
 - _QUARANTINE sheet: 101 rows
-- newest backup: `backups\master-pre-aerc-mesl-batch19-20261122-234052.xlsx` (39 backups kept)
+- newest backup: `backups\master-pre-mdhard23-batch30-20261123-175548.xlsx` (47 backups kept)
 
 ## App
-- web/manifest.json version **20261122-233118** (built 2026-11-22T15:31:18.552Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261123-170026** (built 2026-11-23T09:00:26.415Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-23 01:05
-- phone-edits.json from 2026-11-23 00:57: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-23 18:03
+- phone-edits.json from 2026-11-23 17:41: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-22 23:05): 8568 questions found, 1161 already in the bank, 7362 new
-- card classifier last run 2026-11-22 23:31; nothing applied
+- reading program (To extract\_READ\STATUS.md, 2026-11-23 17:05): 7753 questions found, 897 already in the bank, 6832 new
+- card classifier last run 2026-11-23 01:09; 1 cards changed, 0 left alone because they had changed.
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- bank: 22091 cards (+346)
-  - MD: 5712 -> 5737
-  - MESL: 7668 -> 7820
-  - PIPE: 8365 -> 8534
-- app published as version 20261122-233118 (was 20261122-230023); note: Synced from the PC
+- bank: 22765 cards (+674)
+  - MD: 5737 -> 6411
+- app published as version 20261123-170026 (was 20261123-163025); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
