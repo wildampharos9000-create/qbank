@@ -6,49 +6,49 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 ## 1st Year - 1st Semester
 
-### General Mathematics  (3003)
+### General Mathematics  (3042)
 > NEUST: Mathematics for Engineers (closest NEUST course; the bank's algebra, trigonometry and geometry cards are board-style mathematics)
-- **Algebra & equations** (1242)
+- **Algebra & equations** (1251)
     - Ratio, proportion & variation (119)
-    - Equations, roots & polynomials (258)
+    - Equations, roots & polynomials (261)
     - Word problems (417)
     - Logarithms & exponents (117)
     - Approximation, errors & significant figures (28)
     - Axioms, laws & mathematical terms (65)
-    - Binomial expansion (79)
-    - Numbers & number theory (128)
-    - Sets, intervals & inequalities (31)
-- **Sequences, series & progressions** (162)
-    - Progressions & series (155)
-    - Sequences, series & progressions (7)
-- **Trigonometry** (308)
-    - Angles & measure (53)
-    - Functions & identities (107)
+    - Binomial expansion (81)
+    - Numbers & number theory (131)
+    - Sets, intervals & inequalities (32)
+- **Sequences, series & progressions** (169)
+    - Progressions & series (159)
+    - Sequences, series & progressions (10)
+- **Trigonometry** (311)
+    - Angles & measure (55)
+    - Functions & identities (108)
     - Triangle solution & spherical trigonometry (148)
 - **Plane & solid geometry (mensuration)** (536)
     - Solids & volumes (225)
     - Plane figures (311)
-- **Analytic geometry** (755)
-    - Conic sections (364)
-    - Lines & slopes (187)
-    - Coordinates & distance (109)
+- **Analytic geometry** (775)
+    - Conic sections (379)
+    - Lines & slopes (188)
+    - Coordinates & distance (110)
 
-    - Polar & special curves (93)
+    - Polar & special curves (96)
     - Solid analytic geometry (2)
-### Calculus 1  (855)
+### Calculus 1  (860)
 > NEUST: Differential Calculus
-- **Differential calculus** (855)
-    - Maxima, minima & applications (344)
-    - Derivatives & rules (453)
+- **Differential calculus** (860)
+    - Maxima, minima & applications (346)
+    - Derivatives & rules (456)
     - Limits (58)
 
-### Chemistry for Engineers  (184)
+### Chemistry for Engineers  (198)
 > NEUST: Chemistry for Engineers
-- **Chemistry** (184)
-    - Atomic structure & elements (90)
-    - Solutions, acids & bases (33)
-    - Gases & formulas (27)
-    - Reactions & stoichiometry (21)
+- **Chemistry** (198)
+    - Atomic structure & elements (91)
+    - Solutions, acids & bases (35)
+    - Gases & formulas (29)
+    - Reactions & stoichiometry (30)
     - Organic & applied chemistry (13)
 
 ### Physics for Engineers 1  (122)
@@ -60,12 +60,12 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 ## 1st Year - 2nd Semester
 
-### Calculus 2  (316)
+### Calculus 2  (318)
 > NEUST: Integral Calculus
-- **Integral calculus** (316)
+- **Integral calculus** (318)
     - Integral calculus — fundamentals (2)
 
-    - Applications of integration (197)
+    - Applications of integration (199)
     - Integration methods & theorems (117)
 ### Engineering Drawing  (10)
 > NEUST: Engineering Drawing
@@ -81,15 +81,15 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 ## 2nd Year - 1st Semester
 
-### Differential Equations  (281)
+### Differential Equations  (301)
 > NEUST: Differential Equations
-- **Differential equations** (281)
+- **Differential equations** (301)
 
-    - Types, order & solution methods (265)
-    - First-order equations (10)
-    - Higher-order linear equations (6)
-    - Laplace transforms & systems (0)
-### Thermodynamics 1  (1694)
+    - Types, order & solution methods (266)
+    - First-order equations (15)
+    - Higher-order linear equations (12)
+    - Laplace transforms & systems (8)
+### Thermodynamics 1  (1701)
 > NEUST: Thermodynamics 1
 - **Thermodynamic fundamentals & properties** (475)
     - Properties, state & systems (125)
@@ -97,8 +97,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Pressure concepts (76)
     - Temperature & temperature scales (59)
     - Specific heat & calorimetry (80)
-- **Pure substances & steam properties** (297)
-    - Saturation & phase change (162)
+- **Pure substances & steam properties** (304)
+    - Saturation & phase change (169)
     - Steam quality & properties (115)
     - Critical & triple point (20)
 - **Ideal gases & processes** (499)
@@ -119,13 +119,13 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 ## 2nd Year - 2nd Semester
 
-### Advanced Mathematics for ME  (261)
+### Advanced Mathematics for ME  (279)
 > NEUST: Advanced Mathematics for ME
-- **Advanced math: matrices, vectors & complex numbers** (261)
-    - Matrices & determinants (100)
-    - Complex numbers (110)
+- **Advanced math: matrices, vectors & complex numbers** (279)
+    - Matrices & determinants (108)
+    - Complex numbers (115)
     - Vectors (49)
-    - Hyperbolic & special functions (2)
+    - Hyperbolic & special functions (7)
 
 ### Basic Electrical Engineering  (86)
 > NEUST: Basic Electrical Engineering
@@ -143,13 +143,13 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Computer fundamentals — fundamentals (3)
     - Computer fundamentals (2)
 
-### Engineering Data Analysis  (494)
+### Engineering Data Analysis  (503)
 > NEUST: Engineering Data Analysis
-- **Probability & statistics** (494)
+- **Probability & statistics** (503)
     - Probability & statistics (27)
-    - Probability (234)
-    - Descriptive statistics (80)
-    - Permutations & combinations (153)
+    - Probability (236)
+    - Descriptive statistics (85)
+    - Permutations & combinations (155)
 
 ### Engineering Management  (232)
 > NEUST: Engineering Management
@@ -230,19 +230,19 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 - **Rotation & rigid-body dynamics** (74)
     - Rotation & rigid-body dynamics (74)
 
-### Engineering Economics  (1009)
+### Engineering Economics  (1014)
 > NEUST: Engineering Economics
-- **Interest & time value of money** (331)
-    - Simple & compound interest (215)
+- **Interest & time value of money** (332)
+    - Simple & compound interest (216)
     - Present & future worth (116)
-- **Annuities, depreciation & valuation** (436)
+- **Annuities, depreciation & valuation** (437)
     - Annuities (197)
     - Valuation & bonds (75)
-    - Depreciation (164)
-- **Engineering economy: costs & decisions** (241)
+    - Depreciation (165)
+- **Engineering economy: costs & decisions** (244)
     - Cost concepts (124)
     - Inventory & EOQ (12)
-    - Alternatives & rate of return (105)
+    - Alternatives & rate of return (108)
 
 - **Terminologies** (1)
 ### Fluid Mechanics  (739)
