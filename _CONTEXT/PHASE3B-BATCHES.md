@@ -40,7 +40,7 @@ Status marks: `[ ]` waiting, `[~]` helper running, `[c]` cards ready, `[x]` adde
 - [x] 29. MD Hard Terms 1 (135 items): 94 cards (9 UNCHECKED), 12 duplicates plus 29 repeats of MD Elements 08 dropped at the add step; moved to DONE; bank 22,373 before batch 26
 - [x] 30. MD Hard Terms 2 (194 cards) and 3 (146 cards): 340 cards (26 UNCHECKED), 23 keys changed from the slides; moved to DONE; bank 22,765
 - [x] 31. MD Foundation 1 (352 slides) and MD Elements 14 (99): 23 cards (9 UNCHECKED), 425 duplicates, 3 slides skipped; moved to DONE; bank 21,939. Check MD Problems 3 #322 (helper solved B, bank key A); more in the helper's disagree.txt in scripts-2026-11-22-mdfound1-el14
-- [ ] 32. MD Elements 01, 02, 05, 07, 09, 11 (one question per slide; the reading program could not split them, so the helper reads the slide text by program and matches it against the bank first)
+- [x] 32. MD Elements 01, 02, 05, 07, 09, 11: 300 cards (31 UNCHECKED; 190 of them are open glossary cards from Elements 09), about 2,520 duplicates; moved to DONE; bank 23,205. Bank key conflicts (nut height 0.8d vs 0.7d, short-column limit 80 vs 32) in scripts-2026-11-22-mdel-multi\disagree.txt
 - [x] 33. Bluebook Problems (496 items): 3 cards, 493 duplicates; moved to DONE; bank 22,821. Bank cards that may be wrong: IBONG PIPE 464, 349, 66, 76, 73, 101, 8 (disagree.txt in scripts-2026-11-23-bluebook)
 - [~] 34. PIPE ALCO Book (225 pages): first 53 cards added (Gemini pages 1-30, bank 22,818); a helper is working the rest (cards2.json in scripts-2026-11-23-alco-book; about 250 candidates; PDF pages 101-120 and 161-174 unread). Bank cards that may be wrong: PIPE Bank 2058, 842, ALCO Problem Sets 68 (disagree.txt in that folder)
 
