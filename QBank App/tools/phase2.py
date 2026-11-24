@@ -5,7 +5,7 @@ Run phase1_inventory.py first; this reads To extract\\_READ\\phase1.json.
 
   py phase2.py tidy            list the moves (nothing moves)
   py phase2.py tidy --go       move duplicates, copies of DONE files, project records, own June
-                               files and LOOKSFAM to Desktop\\Claude\\_Archive\\Phase 2 tidy <date>,
+                               files and LOOKSFAM to Desktop\\ME REVIEW\\_Archive\\Phase 2 tidy <date>,
                                and the used Machine Design 1 files to DONE (log: _READ\\phase2-moves.tsv)
   py phase2.py ppt [--go]      old .ppt decks -> PDF with PowerPoint (originals to the archive)
   py phase2.py gemini [--go]   Gemini map-only jobs for scans and picture-only files (free key,
