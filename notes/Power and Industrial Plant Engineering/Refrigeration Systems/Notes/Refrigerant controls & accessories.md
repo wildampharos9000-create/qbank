@@ -21,7 +21,7 @@ semester: 3rd Year - 2nd Semester
 
 # Refrigerant controls & accessories
 
-Subject area: [[Refrigeration Systems - Topic List|Refrigeration Systems]]
+Subject area: [[Power and Industrial Plant Engineering/Refrigeration Systems/Course Overview|Refrigeration Systems]]
 Questions: **156**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

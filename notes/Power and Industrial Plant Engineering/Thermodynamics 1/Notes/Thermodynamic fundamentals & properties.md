@@ -23,7 +23,7 @@ semester: 2nd Year - 1st Semester
 
 # Thermodynamic fundamentals & properties
 
-Subject area: [[1. Course Overview|Thermodynamics 1]]
+Subject area: [[1.0 Course Overview|Thermodynamics 1]]
 Questions: **286**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

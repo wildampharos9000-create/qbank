@@ -21,7 +21,7 @@ semester: 2nd Year - 1st Semester
 
 # Second law, entropy & availability
 
-Subject area: [[1. Course Overview|Thermodynamics 1]]
+Subject area: [[1.0 Course Overview|Thermodynamics 1]]
 Questions: **127**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

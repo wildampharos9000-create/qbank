@@ -18,3 +18,18 @@ Thermodynamics 2
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Refrigeration fundamentals & refrigerants]] | 400 |
+| 2 | [[Vapor-compression cycle]] | 128 |
+| 3 | [[Compressors & components (refrigeration)]] | 61 |
+| 4 | [[Refrigerant controls & accessories]] | 156 |
+| 5 | [[Absorption & special systems]] | 27 |
+| 6 | [[Cold storage & ice plants]] | 33 |
+
+Total questions: 805

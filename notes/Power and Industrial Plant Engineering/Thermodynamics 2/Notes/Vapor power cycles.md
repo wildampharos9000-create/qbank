@@ -14,7 +14,7 @@ semester: 2nd Year - 2nd Semester
 
 # Vapor power cycles
 
-Subject area: [[2. Course overview|Thermodynamics 2]]
+Subject area: [[2.0 Course Overview|Thermodynamics 2]]
 Questions: **43**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
