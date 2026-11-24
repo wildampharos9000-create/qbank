@@ -1314,3 +1314,6 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-24 16:45
 - changed `intake-config.json` (md5 3bb0c2f537ae3bce6d086fb31d837fce, was 39fef053; file time 2026-11-24 16:37)
 - changed `tools/phase2.py` (md5 58e01528e7857352aaf2f9bee71cb976, was e8f13f1c; file time 2026-11-24 16:37)
+
+## 2026-11-24 17:15
+- app published as version 20261124-170101 (was 20261124-160026); note: Synced from the PC
