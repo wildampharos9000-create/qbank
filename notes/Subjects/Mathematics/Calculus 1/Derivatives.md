@@ -1,1 +1,0 @@
-![[Geometric Interpretation of Differentiation]]

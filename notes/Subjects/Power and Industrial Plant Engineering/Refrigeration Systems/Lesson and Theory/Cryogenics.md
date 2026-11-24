@@ -1,1 +1,0 @@
-covers temperatures lower than industrial refrigeration, includes industrial-gas industry (separation of air into nitrogen and oxygen), liquefied natural gas, and the pursuit of temperatures approaching absolute zero
