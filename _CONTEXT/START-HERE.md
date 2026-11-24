@@ -4,7 +4,7 @@ Every thread reads this first (one screen). Open other files only when the work 
 
 ## The two projects
 - **Question Bank** (`QBANK`): the master workbook `MASTER Question Bank.xlsx`, the phone app (`QBank App`), the PC programs and the GitHub sync.
-- **Study vault** (`READINGS`, reorganized 2026-11-24): Obsidian notes, later Notion; four group folders, each course with Reading Packs, Notes, Images, Reference. Tutor projects in `TUTORS`.
+- **Study vault** (`READINGS`, reorganized 2026-11-24): Obsidian notes, later Notion; four group folders; each course folder opens with `N.0 Course Overview` and the packs `N.1`, `N.2` ... (no Reading Packs folder, flattened 2026-11-24). Reviewers and drills: `QBank App\study`. Tutor projects in `TUTORS`.
 
 ## How work flows (since 2026-11-19)
 1. Identify: big files (100+ pages) vs small ones.

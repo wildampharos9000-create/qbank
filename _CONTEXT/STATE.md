@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 21:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 22:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,19 +9,21 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261124-210129** (built 2026-11-24T13:01:29.942Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261124-220038** (built 2026-11-24T14:00:38.049Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-24 21:02
-- phone-edits.json from 2026-11-24 21:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-24 22:00
+- phone-edits.json from 2026-11-24 22:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-24 21:00): 864 questions found, 282 already in the bank, 582 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-24 22:00): 870 questions found, 282 already in the bank, 588 new
 - card classifier last run 2026-11-24 21:01; nothing applied
-- study vault: 29 reading packs, 11 reviewers, 12 drills
+- study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `tools/sync-claude-config.ps1` (md5 a76aecb8e1985972e6d823c73fbe2590)
-- app published as version 20261124-210129 (was 20261124-203039); note: Synced from the PC
+- changed `tools/build-data.js` (md5 1142f5e1e15b3b36319a4d037311d374, was 9ea509f9; file time 2026-11-24 22:07)
+- changed `tools/context.py` (md5 1beb9afa4c8a059576091be80f07ec95, was dcc9c187; file time 2026-11-24 22:08)
+- changed `tools/writing_ladder.py` (md5 2f89ac4f7f1ccc8244864cd044360267, was 36994b6e; file time 2026-11-24 22:08)
+- app published as version 20261124-220038 (was 20261124-213034); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -43,12 +45,12 @@
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
 | tools/bank_search.py | 861b36c91091379430c769a2c69aacca | 2026-11-24 17:45 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
-| tools/build-data.js | 9ea509f948c7769599455243c53f7155 | 2026-11-24 16:15 |
+| tools/build-data.js | 1142f5e1e15b3b36319a4d037311d374 | 2026-11-24 22:07 |
 | tools/build-master.py | 99611c36a838adf12cacd439cec79ad1 | 2026-07-23 22:40 |
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
 | tools/classify.py | 8dd610cd19854c66f61983e4281b13f6 | 2026-11-15 02:16 |
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
-| tools/context.py | dcc9c187d39173772329a703910cb8f2 | 2026-11-24 16:15 |
+| tools/context.py | 1beb9afa4c8a059576091be80f07ec95 | 2026-11-24 22:08 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
 | tools/gemini_draft.py | 0a30ea40b26b6889e4074724002cefef | 2026-11-24 20:13 |
@@ -81,14 +83,14 @@
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
-| tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:00 |
+| tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
 | tools/test-ui.js | 191d58c99bc3ff63910d0830ae36516d | 2026-11-24 20:13 |
 | tools/topic_brief.py | e6786815422f16f336dc7787d02ad08c | 2026-11-24 20:11 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
-| tools/writing_ladder.py | 36994b6ed0cf4978094db95427c2214c | 2026-11-24 16:15 |
+| tools/writing_ladder.py | 2f89ac4f7f1ccc8244864cd044360267 | 2026-11-24 22:08 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | c3043ac45bf3e81535793898294c4fa7 | 2026-11-24 20:13 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |

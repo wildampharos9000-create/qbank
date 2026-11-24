@@ -1,0 +1,667 @@
+{
+ "id": "md1-shafts",
+ "title": "Shaft Design",
+ "lesson": "Lesson 03 Shaft Design",
+ "subject": "Machine Design 1",
+ "reviewer": "Shaft Design - Reviewer",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "SHF1",
+     "type": "recall",
+     "ask": "Power and torque: Power",
+     "reveal": "$P = 2\\pi NT/60$ (W, N·m, rpm)"
+    },
+    {
+     "id": "SHF2",
+     "type": "recall",
+     "ask": "Power and torque: SI shortcut",
+     "reveal": "$P_{\\text{kW}} = NT/9550$"
+    },
+    {
+     "id": "SHF3",
+     "type": "recall",
+     "ask": "Power and torque: English",
+     "reveal": "$P_{\\text{hp}} = TN/63\\,025$ (lb·in, rpm)"
+    },
+    {
+     "id": "SHF4",
+     "type": "recall",
+     "ask": "Power and torque: Belt pulley",
+     "reveal": "bending force $T_1 + T_2$; torque $(T_1 - T_2)R$"
+    },
+    {
+     "id": "SHF5",
+     "type": "recall",
+     "ask": "Power and torque: Gear",
+     "reveal": "$F_t = T/R$; $F_r = F_t \\tan\\phi$"
+    },
+    {
+     "id": "SHF6",
+     "type": "recall",
+     "ask": "Power and torque: Empirical, hp, in, rpm",
+     "reveal": "main $D^3N/80$; line $D^3N/53.5$; short $D^3N/38$"
+    },
+    {
+     "id": "SHF7",
+     "type": "recall",
+     "ask": "Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Torsion",
+     "reveal": "$S_s = 16T/(\\pi D^3)$ ; $D = \\sqrt[3]{16T/(\\pi S_s)}$"
+    },
+    {
+     "id": "SHF8",
+     "type": "recall",
+     "ask": "Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Bending",
+     "reveal": "$S_t = 32M/(\\pi D^3)$ ; $D = \\sqrt[3]{32M/(\\pi S_t)}$"
+    },
+    {
+     "id": "SHF9",
+     "type": "recall",
+     "ask": "Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, shear theory",
+     "reveal": "$S_s = 16T_e/(\\pi D^3)$ ; $T_e = \\sqrt{(k_mM)^2 + (k_tT)^2}$"
+    },
+    {
+     "id": "SHF10",
+     "type": "recall",
+     "ask": "Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, normal stress theory",
+     "reveal": "$S_t = 32M_e/(\\pi D^3)$ ; $M_e = \\tfrac{1}{2}(k_mM + T_e)$"
+    },
+    {
+     "id": "SHF11",
+     "type": "recall",
+     "ask": "Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Transverse shear",
+     "reveal": "$S_s = 4V/(3A)$"
+    },
+    {
+     "id": "SHF12",
+     "type": "recall",
+     "ask": "Bending moments: Central load",
+     "reveal": "$FL/4$"
+    },
+    {
+     "id": "SHF13",
+     "type": "recall",
+     "ask": "Bending moments: Off-centre load",
+     "reveal": "$Fab/L$"
+    },
+    {
+     "id": "SHF14",
+     "type": "recall",
+     "ask": "Bending moments: Overhung load",
+     "reveal": "$Fa$"
+    },
+    {
+     "id": "SHF15",
+     "type": "recall",
+     "ask": "Bending moments: Two planes",
+     "reveal": "$M = \\sqrt{M_v^2 + M_h^2}$ at each station"
+    },
+    {
+     "id": "SHF16",
+     "type": "recall",
+     "ask": "Rigidity and hollow shafts: Angle of twist",
+     "reveal": "$\\theta = TL/(JG)$ rad"
+    },
+    {
+     "id": "SHF17",
+     "type": "recall",
+     "ask": "Rigidity and hollow shafts: Diameter for a twist limit",
+     "reveal": "$D = \\sqrt[4]{32TL/(\\pi G\\theta)}$"
+    },
+    {
+     "id": "SHF18",
+     "type": "recall",
+     "ask": "Rigidity and hollow shafts: Hollow to solid, same $D_o$",
+     "reveal": "weight $1 - k^2$; strength and stiffness $1 - k^4$"
+    },
+    {
+     "id": "SHF19",
+     "type": "recall",
+     "ask": "Rigidity and hollow shafts: Stress concentration",
+     "reveal": "$\\sigma_{max} = K_t\\sigma_{nom}$; $\\tau_{max} = K_{ts}\\tau_{nom}$"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "SH1",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "min": 10,
+       "max": 50,
+       "step": 5
+      },
+      "N": {
+       "pick": [
+        150,
+        200,
+        300,
+        400
+       ]
+      },
+      "tau": {
+       "pick": [
+        40,
+        42,
+        45,
+        50,
+        60
+       ]
+      }
+     },
+     "calc": {
+      "T": "60*P*1000/(2*pi*N)",
+      "D": "(16*T*1000/(pi*tau))^(1/3)"
+     },
+     "stem": "A line shaft rotating at {{N}} rpm transmits {{P}} kW. The allowable shear stress is {{tau}} MPa. Neglect bending.",
+     "parts": [
+      {
+       "ask": "Find the torque.",
+       "hint": "$T = 60P/(2\\pi N)$, with $P$ in watts",
+       "work": "$T = 60({{P}} \\times 10^3)/(2\\pi \\times {{N}}) = {{T:1}}$ N·m",
+       "answers": [
+        {
+         "label": "T",
+         "value": "T",
+         "unit": "N·m",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the shaft diameter.",
+       "hint": "$D = \\sqrt[3]{16T/(\\pi S_s)}$, torque in N·mm",
+       "work": "$D = \\sqrt[3]{16({{T:1}} \\times 10^3)/(\\pi \\times {{tau}})} = {{D:1}}$ mm",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH2",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "min": 10,
+       "max": 50,
+       "step": 5
+      },
+      "N": {
+       "pick": [
+        150,
+        200,
+        300
+       ]
+      },
+      "tau": {
+       "pick": [
+        40,
+        45,
+        50
+       ]
+      },
+      "k": {
+       "pick": [
+        0.5,
+        0.6,
+        0.7
+       ]
+      }
+     },
+     "calc": {
+      "T": "60*P*1000/(2*pi*N)",
+      "Do": "(16*T*1000/(pi*tau*(1-k^4)))^(1/3)",
+      "Di": "k*Do"
+     },
+     "stem": "A hollow shaft with $k = D_i/D_o = {{k}}$ transmits {{P}} kW at {{N}} rpm. The allowable shear stress is {{tau}} MPa.",
+     "parts": [
+      {
+       "ask": "Find the outside diameter.",
+       "hint": "$D_o = \\sqrt[3]{16T/[\\pi S_s(1 - k^4)]}$",
+       "work": "$T = {{T:1}}$ N·m\n\n$D_o = \\sqrt[3]{16({{T:1}} \\times 10^3)/[\\pi \\times {{tau}}(1 - {{k}}^4)]} = {{Do:2}}$ mm",
+       "answers": [
+        {
+         "label": "D_o",
+         "value": "Do",
+         "unit": "mm",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the inside diameter.",
+       "hint": "$D_i = kD_o$",
+       "work": "$D_i = {{k}} \\times {{Do:2}} = {{Di:2}}$ mm",
+       "answers": [
+        {
+         "label": "D_i",
+         "value": "Di",
+         "unit": "mm",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH3",
+     "type": "numeric",
+     "vars": {
+      "M": {
+       "min": 1000,
+       "max": 5000,
+       "step": 500
+      },
+      "T": {
+       "pick": [
+        4000,
+        6000,
+        8000,
+        10000
+       ]
+      },
+      "Ss": {
+       "pick": [
+        60,
+        70,
+        83.3
+       ]
+      },
+      "St": {
+       "pick": [
+        100,
+        116.7,
+        120
+       ]
+      }
+     },
+     "calc": {
+      "Te": "sqrt(M^2+T^2)",
+      "D1": "(16*Te*1000/(pi*Ss))^(1/3)",
+      "Me": "(M+Te)/2",
+      "D2": "(32*Me*1000/(pi*St))^(1/3)",
+      "D": "max(D1,D2)"
+     },
+     "stem": "A solid shaft carries a bending moment of {{M}} N·m and a torque of {{T}} N·m. Allowable stresses: {{Ss}} MPa in shear, {{St}} MPa in tension.",
+     "parts": [
+      {
+       "ask": "Find the equivalent twisting moment and the diameter by the shear theory.",
+       "hint": "$T_e = \\sqrt{M^2 + T^2}$; $D = \\sqrt[3]{16T_e/(\\pi S_s)}$",
+       "work": "$T_e = {{Te:1}}$ N·m\n\n$D = {{D1:1}}$ mm",
+       "answers": [
+        {
+         "label": "T_e",
+         "value": "Te",
+         "unit": "N·m",
+         "dp": 1
+        },
+        {
+         "label": "D",
+         "value": "D1",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the equivalent bending moment and the diameter by the normal stress theory.",
+       "hint": "$M_e = \\tfrac{1}{2}(M + T_e)$; $D = \\sqrt[3]{32M_e/(\\pi S_t)}$",
+       "work": "$M_e = {{Me:1}}$ N·m\n\n$D = {{D2:1}}$ mm",
+       "answers": [
+        {
+         "label": "M_e",
+         "value": "Me",
+         "unit": "N·m",
+         "dp": 1
+        },
+        {
+         "label": "D",
+         "value": "D2",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Which diameter governs?",
+       "hint": "The larger.",
+       "work": "$D = {{D:1}}$ mm",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH4",
+     "type": "numeric",
+     "vars": {
+      "T1": {
+       "pick": [
+        4000,
+        5400,
+        6000
+       ]
+      },
+      "T2": {
+       "pick": [
+        1500,
+        1800,
+        2000
+       ]
+      },
+      "Dp": {
+       "pick": [
+        1.0,
+        1.2,
+        1.5
+       ]
+      },
+      "a": {
+       "pick": [
+        300,
+        400,
+        500
+       ]
+      },
+      "tau": {
+       "pick": [
+        42,
+        50
+       ]
+      }
+     },
+     "calc": {
+      "M": "(T1+T2)*a/1000",
+      "T": "(T1-T2)*Dp/2",
+      "Te": "sqrt(M^2+T^2)",
+      "D": "(16*Te*1000/(pi*tau))^(1/3)"
+     },
+     "stem": "A pulley is overhung {{a}} mm from the bearing. The belt tensions are {{T1}} N and {{T2}} N, both vertically downward. The pulley diameter is {{Dp}} m. The allowable shear stress is {{tau}} MPa.",
+     "parts": [
+      {
+       "ask": "Find the bending moment at the bearing and the torque.",
+       "hint": "Sum of tensions bends; difference twists.",
+       "work": "$M = ({{T1}} + {{T2}})({{a}}/1000) = {{M:1}}$ N·m\n\n$T = ({{T1}} - {{T2}})({{Dp}}/2) = {{T:1}}$ N·m",
+       "answers": [
+        {
+         "label": "M",
+         "value": "M",
+         "unit": "N·m",
+         "dp": 1
+        },
+        {
+         "label": "T",
+         "value": "T",
+         "unit": "N·m",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the shaft diameter.",
+       "hint": "$T_e = \\sqrt{M^2 + T^2}$",
+       "work": "$T_e = {{Te:1}}$ N·m\n\n$D = {{D:1}}$ mm",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH5",
+     "type": "numeric",
+     "vars": {
+      "W": {
+       "pick": [
+        900,
+        1200,
+        1500
+       ]
+      },
+      "L": {
+       "pick": [
+        2,
+        2.5,
+        3
+       ]
+      },
+      "T": {
+       "pick": [
+        800,
+        955,
+        1200
+       ]
+      }
+     },
+     "calc": {
+      "M": "W*L/4",
+      "Te": "sqrt((1.5*M)^2+T^2)",
+      "D1": "(16*Te*1000/(pi*42))^(1/3)",
+      "Me": "(1.5*M+Te)/2",
+      "D2": "(32*Me*1000/(pi*56))^(1/3)"
+     },
+     "stem": "A rotating shaft carries a central load of {{W}} N between bearings {{L}} m apart and a torque of {{T}} N·m. The load is gradually applied: $k_m = 1.5$, $k_t = 1.0$. Allowable stresses: 42 MPa in shear, 56 MPa in tension.",
+     "parts": [
+      {
+       "ask": "Find the bending moment and the factored equivalent twisting moment.",
+       "hint": "$M = WL/4$; $T_e = \\sqrt{(k_mM)^2 + (k_tT)^2}$",
+       "work": "$M = {{M:1}}$ N·m\n\n$T_e = \\sqrt{(1.5 \\times {{M:1}})^2 + {{T}}^2} = {{Te:1}}$ N·m",
+       "answers": [
+        {
+         "label": "M",
+         "value": "M",
+         "unit": "N·m",
+         "dp": 1
+        },
+        {
+         "label": "T_e",
+         "value": "Te",
+         "unit": "N·m",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the diameter by each theory.",
+       "hint": "$M_e = \\tfrac{1}{2}(k_mM + T_e)$",
+       "work": "Shear: $D = {{D1:1}}$ mm\n\n$M_e = {{Me:1}}$ N·m; normal stress: $D = {{D2:1}}$ mm",
+       "answers": [
+        {
+         "label": "D_{shear}",
+         "value": "D1",
+         "unit": "mm",
+         "dp": 1
+        },
+        {
+         "label": "D_{normal}",
+         "value": "D2",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH6",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        3,
+        4,
+        5,
+        7.5
+       ]
+      },
+      "N": {
+       "pick": [
+        600,
+        800,
+        1000
+       ]
+      },
+      "th": {
+       "pick": [
+        0.25,
+        0.3,
+        0.5
+       ]
+      }
+     },
+     "calc": {
+      "T": "60*P*1000/(2*pi*N)",
+      "rad": "th*pi/180",
+      "D": "(32*T*1000*1000/(pi*84000*rad))^(1/4)",
+      "tau": "16*T*1000/(pi*D^3)"
+     },
+     "stem": "A steel spindle transmits {{P}} kW at {{N}} rpm. The twist must not exceed {{th}}° per metre. $G = 84$ GPa.",
+     "parts": [
+      {
+       "ask": "Find the diameter for rigidity.",
+       "hint": "$D^4 = 32TL/(\\pi G\\theta)$, $\\theta$ in radians, $L = 1000$ mm",
+       "work": "$T = {{T:2}}$ N·m; $\\theta = {{rad:6}}$ rad\n\n$D = {{D:2}}$ mm",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "mm",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the shear stress at that diameter.",
+       "hint": "$\\tau = 16T/(\\pi D^3)$",
+       "work": "$\\tau = {{tau:2}}$ MPa",
+       "answers": [
+        {
+         "label": "\\tau",
+         "value": "tau",
+         "unit": "MPa",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "SHT1",
+     "type": "recall",
+     "ask": "Define or state: Shaft.",
+     "reveal": "A **shaft** is a rotating machine element, usually circular in cross-section, used to transmit power from one part to another, or from a machine that produces power to a machine that absorbs it."
+    },
+    {
+     "id": "SHT2",
+     "type": "recall",
+     "ask": "Define or state: Polar moment of inertia.",
+     "reveal": "**Polar moment of inertia** $J$ is the geometric measure of a section's resistance to twisting. It governs the angle of twist.\n\nFormula, solid shaft: $J = \\dfrac{\\pi D^4}{32}$\n\nUnits: mm⁴."
+    },
+    {
+     "id": "SHT3",
+     "type": "recall",
+     "ask": "Define or state: Polar section modulus.",
+     "reveal": "**Polar section modulus** $Z_p$ is the geometric measure of a section's strength in torsion. It links torque directly to the peak shear stress at the surface: $T = S_s Z_p$.\n\nFormula, solid shaft: $Z_p = \\dfrac{J}{r_{max}} = \\dfrac{\\pi D^3}{16}$"
+    },
+    {
+     "id": "SHT4",
+     "type": "recall",
+     "ask": "Define or state: Equivalent twisting moment.",
+     "reveal": "The **equivalent twisting moment** $T_e$ is the single torque that, acting alone, would produce the same maximum shear stress as $M$ and $T$ acting together.\n\nFormula: $T_e = \\sqrt{M^2 + T^2}$"
+    },
+    {
+     "id": "SHT5",
+     "type": "recall",
+     "ask": "Define or state: Equivalent bending moment.",
+     "reveal": "The **equivalent bending moment** $M_e$ is the single bending moment that, acting alone, would produce the same maximum normal stress as $M$ and $T$ acting together.\n\nFormula: $M_e = \\tfrac{1}{2}\\left(M + \\sqrt{M^2 + T^2}\\right) = \\tfrac{1}{2}(M + T_e)$"
+    },
+    {
+     "id": "SHT6",
+     "type": "recall",
+     "ask": "Define or state: Stress concentration factor.",
+     "reveal": "The **theoretical stress concentration factor** is the ratio of the peak local stress at a change of section to the nominal stress computed from the simple formula.\n\nFormulas: $\\sigma_{max} = K_t\\,\\sigma_{nom}$ for normal stress; $\\tau_{max} = K_{ts}\\,\\tau_{nom}$ for shear stress."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "SHC1",
+     "type": "recall",
+     "ask": "A shaft transmits 30 kW at 500 rpm in pure torsion with an allowable shear stress of 40 MPa. Find the diameter.",
+     "reveal": "$T = 60(30\\,000)/(2\\pi \\times 500) = 573.0\\ \\text{N·m} = 572\\,960\\ \\text{N·mm}$. $D = \\sqrt[3]{16(572\\,960)/(\\pi \\times 40)} = 41.8\\ \\text{mm}$; use 42 mm."
+    },
+    {
+     "id": "SHC2",
+     "type": "recall",
+     "ask": "A problem gives $M$, $T$ and only an allowable shear stress. Which equivalent moment is used, and with which constant?",
+     "reveal": "The equivalent twisting moment $T_e = \\sqrt{M^2 + T^2}$, with $D = \\sqrt[3]{16T_e/(\\pi S_s)}$. The constant 32 belongs to $M_e$ and the tensile stress."
+    },
+    {
+     "id": "SHC3",
+     "type": "recall",
+     "ask": "A rotating shaft carries a perfectly steady belt pull. Why is $k_m = 1.5$ and not 1.0?",
+     "reveal": "Rotation under a load of fixed direction makes the bending stress in every fibre completely reversed, once per revolution. The load is steady but the stress is cyclic, so a fatigue allowance is needed even with no shock. The torque does not reverse, so $k_t = 1.0$."
+    },
+    {
+     "id": "SHC4",
+     "type": "recall",
+     "ask": "In a two-plane problem the vertical moment is largest at station 1 and the horizontal moment is largest at station 2. A student combines those two maxima. What is wrong?",
+     "reveal": "The resultant must be formed at one station from the two moments acting there. Combining maxima from different stations gives a moment that exists nowhere on the shaft and oversizes it. Compute $M = \\sqrt{M_v^2 + M_h^2}$ at each station and take the largest."
+    },
+    {
+     "id": "SHC5",
+     "type": "recall",
+     "ask": "A belt pulley has tensions of 3000 N and 1000 N on a 400 mm diameter pulley. What force bends the shaft and what torque twists it?",
+     "reveal": "Bending force: the sum, 4000 N (when both tensions act in the same direction). Torque: the difference times the radius, $(3000 - 1000)(0.2) = 400\\ \\text{N·m}$."
+    },
+    {
+     "id": "SHC6",
+     "type": "recall",
+     "ask": "A hollow shaft has $k = 0.6$. For the same outside diameter as a solid shaft, what fractions of the weight and of the torsional strength does it have?",
+     "reveal": "Weight: $1 - 0.6^2 = 0.64$. Strength: $1 - 0.6^4 = 0.870$. It keeps 87 % of the strength with 64 % of the weight."
+    },
+    {
+     "id": "SHC7",
+     "type": "recall",
+     "ask": "A general transmission shaft is 50 mm in diameter. Over what length may it twist 1°, and what torque produces that twist if $G = 80\\ \\text{GPa}$?",
+     "reveal": "Length: 20 diameters, 1000 mm. $J = \\pi(50)^4/32 = 613\\,592\\ \\text{mm}^4$. $T = \\theta JG/L = (0.017\\,453)(613\\,592)(80\\,000)/1000 = 856\\,700\\ \\text{N·mm} = 857\\ \\text{N·m}$."
+    },
+    {
+     "id": "SHC8",
+     "type": "recall",
+     "ask": "Rank the three empirical formulas by the power they allow for the same shaft and speed.",
+     "reveal": "Short shafts and countershafts ($D^3N/38$) allow the most, line shafts carrying pulleys ($D^3N/53.5$) less, main power-transmitting shafts ($D^3N/80$) the least."
+    }
+   ]
+  }
+ ]
+}

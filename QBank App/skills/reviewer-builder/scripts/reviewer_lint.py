@@ -95,7 +95,7 @@ def lint(path, notes, files):
                 errs.append(f'missing image {m.group(1).strip()}')
         d = fm.get('drill')
         if d and (d + '.drill.json').lower() not in files:
-            errs.append(f'drill "{d}" named in frontmatter but {d}.drill.json not found in the vault')
+            errs.append(f'drill "{d}" named in frontmatter but {d}.drill.json not found in the vault or QBank App\\study')
     if t == 'reviewer' and not fm.get('drill'):
         warns.append('no drill: in frontmatter (the Review tab shows a Drill button only when one is named)')
     # figures (John, 2026-11-15): the key diagrams of the lesson belong in the reviewer
@@ -127,6 +127,11 @@ if __name__ == '__main__':
         print(__doc__)
         sys.exit(2)
     notes, files = index(vault) if vault else (set(), set())
+    study = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'study')
+    if vault and os.path.isdir(study):   # reviewers and drills live in QBank App\study since 2026-11-24
+        n2, f2 = index(study)
+        notes |= n2
+        files |= f2
     bad = 0
     for p in paths:
         e, w, n = lint(p, notes, files)

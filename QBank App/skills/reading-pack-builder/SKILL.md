@@ -131,7 +131,7 @@ John, 2026-07: "very AI - too shallow. I need to read it like an actual professo
    theory sources; their worked examples belong in the pack as worked examples
    (and in its drill), never as bank cards (John, 2026-11-20). Pick the ones
    that teach the lesson's methods and note the book and page.
-6. The target subject's existing notes and its `N. Course Overview.md`.
+6. The target subject's existing notes and its `N.0 Course Overview.md`.
 7. `QBANK\TOPIC OUTLINE.md`: the authoritative subject / topic / subtopic list.
    The pack's `topic` and `subtopic` properties use these names exactly.
 8. Bank cards on the topic (read their stems, never cite them): they show which
@@ -214,10 +214,15 @@ Write the plan and confirm it with the user before writing prose:
   `C:\Users\mqrkd\Desktop\ME REVIEW\READINGS\`, four group folders:
   `Power and Industrial Plant Engineering`, `Machine Design, Materials and Shop Practice`,
   `Mathematics, Engineering Economics and Basic Engineering Sciences`, `Other Subjects`
-  (curriculum courses outside the board groups). Each course folder holds
-  `Course Overview.md` and its topic list at the root, then `Reading Packs\` (packs
-  `N.x Title.md`, reviewers, their drills), `Notes\` (topic and concept notes),
-  `Images\` (every picture) and `Reference\` (book notes, corrections registers).
+  (curriculum courses outside the board groups). Each course folder (flattened
+  2026-11-24, John's request) holds `N.0 Course Overview.md` first (description,
+  reading-pack list, topic list; courses with no number yet keep `Course Overview.md`),
+  then the packs **straight in the course folder** as `N.1 Title.md`, `N.2 ...` in
+  study order, with any formula sheets beside them. No `Reading Packs\` subfolder.
+  `Notes\` (topic and concept notes), `Images\` (every picture) and `Reference\`
+  (book notes, corrections registers) only where a course still has them.
+  **Reviewers, lesson drills (`.drill.json`) and their Markdown copies are app
+  material and never go in the vault**: they live in `QBANK\QBank App\study\<course folder name>\`.
   Every note carries `area`, `subject`, `semester` and `type` properties (for
   Obsidian views and a later Notion import). No colons in file names.
 - **Primers are retired** (John, 2026-11-24): the old weekly primers are in
@@ -236,9 +241,10 @@ Write the plan and confirm it with the user before writing prose:
   leading number in the file name (`9.8`, `14.4`) orders it.
 - File names containing `Day` or `Night` are **left out of the Library**.
   Day-mode packs are for Obsidian reading.
-- A `formula-sheet` inside a `Reading Packs` folder, and any `type: reviewer`
-  note, is listed as a **reviewer** on the Review tab. So is every note in
-  `TUTORS\PIPE TUTOR`.
+- Any `type: formula-sheet` or `type: reviewer` note (vault or `QBank App\study`)
+  is listed as a **reviewer** on the Review tab. So is every note in
+  `TUTORS\PIPE TUTOR`. Drill copies (`type: drill-set`) are skipped.
+- Drills (`.drill.json`) are read from `QBank App\study` (and anywhere in the vault).
 - Figures are found by file name anywhere in the vault (`![[name.png]]`) and
   shrunk to WebP. A name that does not resolve is reported as "pack image not
   found" in the sync log.
@@ -490,8 +496,8 @@ diagram:
 ## Index maintenance
 
 After filing, update every map that points at the notes: the subject's
-`N. Course Overview.md`, any subject index note (`PPE Index.md`,
-`MD Index.md`), `ME BOARDS - Master Topic Index.md`, and source-index
+`N.0 Course Overview.md` (it replaced the old topic lists and the `PPE Index` /
+`MD Index` notes on 2026-11-24), `ME BOARDS - Master Topic Index.md`, and source-index
 rows in sibling notes. Fix broken links met on the way.
 
 ## Savepoints and resume
@@ -518,7 +524,8 @@ For those four priority subjects, a pack with worked examples or a problem set
 gets a lesson drill written in the same sitting (a pack with no numbers in it,
 such as a pure description lesson, gets recall items only).
 
-1. File: `<id>.drill.json` in the pack's own folder; ids use the course prefix
+1. File: `<id>.drill.json` in `QBANK\QBank App\study\<course folder name>\` (never
+   in the vault); ids use the course prefix
    (`thermo2-gas-cycles`). The format (recall items, numeric items with fresh
    numbers, `vars` / `calc` / `ensure`, sizes) is the one in
    `references\drill-format.md`. Differences while reviewers
@@ -604,7 +611,8 @@ topic) go into the same drill as another section, not into a new file.
   (PIPE), III Machine Design (MD).
 - Subject prefixes: Thermodynamics 1 = 1.x, Thermodynamics 2 = 2.x, Combustion
   Engineering = 5.x, Fluid Machineries = 6.x, Power Plant Engineering = 9.x,
-  Machine Design 1 = 14.x. Check a subject's `N. Course Overview.md` for others.
+  Machine Design 1 = 14.x, Industrial Plant Engineering = 10.x. Check a subject's
+  `N.0 Course Overview.md` for others.
 - Sources: Agulan ME 414 Lesson decks and Problem Solving handouts; Mallare
   decks; Capote and Mandawe *Power Plant Engineering Reviewer*; Cengel 7e SI
   appendix; Khurmi and Gupta *Machine Design*. Philippine sources use older

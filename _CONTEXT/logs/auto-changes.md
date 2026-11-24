@@ -1357,3 +1357,13 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-24 21:15
 - added `tools/sync-claude-config.ps1` (md5 a76aecb8e1985972e6d823c73fbe2590)
 - app published as version 20261124-210129 (was 20261124-203039); note: Synced from the PC
+
+## 2026-11-24 21:45
+- app published as version 20261124-213034 (was 20261124-210129); note: Synced from the PC
+- vault reading packs: 29 -> 28
+
+## 2026-11-24 22:15
+- changed `tools/build-data.js` (md5 1142f5e1e15b3b36319a4d037311d374, was 9ea509f9; file time 2026-11-24 22:07)
+- changed `tools/context.py` (md5 1beb9afa4c8a059576091be80f07ec95, was dcc9c187; file time 2026-11-24 22:08)
+- changed `tools/writing_ladder.py` (md5 2f89ac4f7f1ccc8244864cd044360267, was 36994b6e; file time 2026-11-24 22:08)
+- app published as version 20261124-220038 (was 20261124-213034); note: Synced from the PC

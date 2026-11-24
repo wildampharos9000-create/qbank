@@ -25,6 +25,7 @@ QBANK = HERE.parent.parent                      # ...\QBANK
 ROOT = QBANK.parent                             # ...\Desktop\ME REVIEW
 OUTLINE = QBANK / "TOPIC OUTLINE.md"
 VAULT = ROOT / "READINGS"
+STUDY = QBANK / "QBank App" / "study"     # reviewers and drills, outside the vault since 2026-11-24
 LADDER = QBANK / "_CONTEXT" / "WRITING-LADDER.md"
 
 # Old or alternate names a note's `subject:` may carry -> the outline's course name.
@@ -83,17 +84,17 @@ def scan_vault(courses):
     tally = {c: {"packs": 0, "reviewers": 0, "drills": 0, "drillmd": 0} for c in courses}
     unplaced = []
 
-    def course_of(subject, path):
+    def course_of(subject, path, top=VAULT):
         c = by_norm.get(norm(subject))
         if c:
             return c
-        for part in reversed(path.relative_to(VAULT).parts[:-1]):
+        for part in reversed(path.relative_to(top).parts[:-1]):
             c = by_norm.get(norm(part))
             if c:
                 return c
         return None
 
-    for p in VAULT.rglob("*"):
+    for top, p in [(t, q) for t in (VAULT, STUDY) if t.exists() for q in t.rglob("*")]:
         if p.suffix == ".md":
             fm = frontmatter(p.read_text(encoding="utf-8", errors="ignore"))
             kind = {"reading-pack": "packs", "reviewer": "reviewers", "drill-set": "drillmd"}.get(fm.get("type"))
@@ -101,14 +102,14 @@ def scan_vault(courses):
                 kind = "drillmd"
             if not kind or re.search(r"\b(Day|Night)\b", p.stem, re.I):
                 continue
-            c = course_of(fm.get("subject", ""), p)
+            c = course_of(fm.get("subject", ""), p, top)
             (tally[c].__setitem__(kind, tally[c][kind] + 1) if c else unplaced.append(p.name))
         elif p.name.endswith(".drill.json"):
             try:
                 subj = json.loads(p.read_text(encoding="utf-8")).get("subject", "")
             except Exception:
                 subj = ""
-            c = course_of(subj, p)
+            c = course_of(subj, p, top)
             (tally[c].__setitem__("drills", tally[c]["drills"] + 1) if c else unplaced.append(p.name))
     return tally, unplaced
 

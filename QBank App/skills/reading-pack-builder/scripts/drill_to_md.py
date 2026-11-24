@@ -8,7 +8,7 @@ numbers (the same engine rules as `QBank App\\web\\js\\drill.js`), its hint, its
 worked steps and its answers in folded callouts.
 
   py drill_to_md.py "<id>.drill.json" [more.drill.json ...]
-  py drill_to_md.py --all [--vault "<READINGS folder>"]     every drill in the vault
+  py drill_to_md.py --all [--vault "<READINGS folder>"]     every drill (QBank App/study, and any left in the vault)
   py drill_to_md.py --all --check                          list copies missing or out of date
 
 The draw is fixed by the item id, so running again gives the same numbers and an
@@ -28,6 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_VAULT = HERE.parents[3].parent / "READINGS"      # ...\Desktop\ME REVIEW\READINGS
+STUDY = HERE.parents[2] / "study"                         # ...\QBank App\study: drills and their copies (2026-11-24)
 
 FUNCS = {
     "sqrt": math.sqrt, "ln": math.log, "log": math.log10, "exp": math.exp, "abs": abs,
@@ -209,15 +210,24 @@ def target_of(json_path, d):
     return json_path.with_name(name)
 
 
-def semester_of(json_path, vault):
-    """Year and semester of the drill's course, from the course folder's notes (READINGS layout, 2026-11-24)."""
+def vault_course(json_path, vault):
+    """(group name, course folder) in the vault for a drill file. Drills kept in
+    QBank App/study/<course> (since 2026-11-24) are matched to the vault course of the same name."""
     try:
         parts = json_path.relative_to(vault).parts
+        return (parts[0], vault / parts[0] / parts[1]) if len(parts) >= 3 else ("", None)
     except ValueError:
+        pass
+    hits = sorted(vault.glob("*/" + json_path.parent.name))
+    return (hits[0].parent.name, hits[0]) if hits else ("", None)
+
+
+def semester_of(json_path, vault):
+    """Year and semester of the drill's course, from the course folder's notes (READINGS layout, 2026-11-24)."""
+    course = vault_course(json_path, vault)[1]
+    if course is None:
         return ""
-    if len(parts) < 3:
-        return ""
-    for note in sorted((vault / parts[0] / parts[1]).glob("*.md")):
+    for note in sorted(course.glob("*.md")):
         m = re.search(r'^semester:[ \t]*"?([^"\r\n]+)', note.read_text(encoding="utf-8", errors="ignore")[:1500], re.M)
         if m:
             return m.group(1).strip()
@@ -225,11 +235,7 @@ def semester_of(json_path, vault):
 
 
 def area_of(json_path, vault):
-    try:
-        parts = json_path.relative_to(vault).parts
-        return parts[0] if len(parts) > 1 else ""
-    except ValueError:
-        return ""
+    return vault_course(json_path, vault)[0]
 
 
 def main():
@@ -242,7 +248,7 @@ def main():
     vault = Path(a.vault)
     files = [Path(f) for f in a.files]
     if a.all:
-        files += sorted(vault.rglob("*.drill.json"))
+        files += sorted(STUDY.rglob("*.drill.json")) + sorted(vault.rglob("*.drill.json"))
     if not files:
         ap.error("give a .drill.json file or --all")
     bad = 0

@@ -149,6 +149,9 @@ const PACK_ROOT = process.env.QB_PACKS || path.join(SRC, '..', 'READINGS');
 // Reviewers written in the PIPE TUTOR project land in this folder (its delivery inbox).
 // Every note in it is listed on the app's Review screen, next to the reviewers in the vault.
 const TUTOR_ROOT = process.env.QB_TUTOR || path.join(SRC, '..', 'TUTORS', 'PIPE TUTOR');
+// Reviewers, lesson drills (.drill.json) and their Markdown copies live outside the vault since
+// 2026-11-24, in QBank App\study\<course>\, so the vault holds only reading material.
+const STUDY_ROOT = process.env.QB_STUDY || path.join(__dirname, '..', 'study');
 const IMG_RE = /\.(png|jpe?g|gif|webp|svg)$/i;
 function parseFrontmatter(text) {
   if (!text.startsWith('---')) return { fm: {}, body: text };
@@ -176,6 +179,7 @@ const drillFiles = [], drills = [];
 if (fs.existsSync(PACK_ROOT)) {
   const mds = [], vaultImgs = {}, wantImgs = {};
   walkVault(PACK_ROOT, mds, vaultImgs);
+  if (fs.existsSync(STUDY_ROOT)) walkVault(STUDY_ROOT, mds, vaultImgs);
   const tutorSet = new Set();
   if (fs.existsSync(TUTOR_ROOT)) {
     const tmds = [];
@@ -192,13 +196,14 @@ if (fs.existsSync(PACK_ROOT)) {
     // tutor notes carry `area:`; instructions for the tutor itself are not study material
     if (fromTutor && (/Tutor Context/i.test(base) || fm.type === 'index')) continue;
     const subject = fm.subject || (fromTutor ? (fm.area || 'PIPE Tutor') : path.basename(path.dirname(p)));
+    // Markdown copies of drills are for reading on the PC only
+    if (!fromTutor && fm.type === 'drill-set') continue;
     const safeSubject = subject.replace(/[\/:*?"<>|]/g, '-');
-    // REVIEWER: the short exam-focused notes. Anything typed "reviewer", plus the formula sheets
-    // kept in a "Reading Packs" folder. Since the READINGS layout (2026-11-24) every reading pack lives
-    // in its course's "Reading Packs" folder and is always a Library pack, never a reviewer.
-    // Reviewers are listed at the top of the Library, and may name a drill to go with them.
-    const inPackFolder = /(^|[\\/])Reading Packs([\\/]|$)/i.test(path.dirname(p));
-    if (fromTutor || fm.type === 'reviewer' || (inPackFolder && fm.type === 'formula-sheet')) {
+    // REVIEWER: the short exam-focused notes. Anything typed "reviewer" or "formula-sheet".
+    // Since 2026-11-24 reading packs sit straight in their course folder (no "Reading Packs"
+    // subfolder) and reviewers in QBank App\study. Reviewers are listed at the top of the Library,
+    // and may name a drill to go with them.
+    if (fromTutor || fm.type === 'reviewer' || fm.type === 'formula-sheet') {
       // a tutor note already filed in the vault under the same name is listed once (the vault copy)
       if (reviewerTitles.has(base.toLowerCase())) continue;
       reviewerTitles.add(base.toLowerCase());

@@ -42,18 +42,19 @@ the source and note that the full treatment is missing.
 
 ## What the app does with it (`QBank App\tools\build-data.js`)
 
-- A note with `type: reviewer` anywhere under `READINGS`, or a
-  `reading-pack` / `formula-sheet` inside a `Reading Packs` folder, or any note
-  in `TUTORS\PIPE TUTOR` is listed on the **Review tab** under its `subject`.
+- A note with `type: reviewer` or `type: formula-sheet` (in `QBank App\study` or
+  the vault), or any note in `TUTORS\PIPE TUTOR`, is listed on the **Review tab**
+  under its `subject`.
 - `drill: <id>` in the frontmatter links the reviewer to `<id>.drill.json`;
   the drill shows under **Lesson drills** on the Review tab and as a Drill
   button on the reviewer.
-- A drill file is found anywhere in the vault by its `.drill.json` ending.
+- A drill file is found in `QBank App\study` (or anywhere in the vault) by its `.drill.json` ending.
 - The app picks both up at the next background sync.
 
 ## The reviewer note
 
-File: `<Group>\<Subject>\Reading Packs\<Lesson title> - Reviewer.md`.
+File: `QBANK\QBank App\study\<course folder name>\<Lesson title> - Reviewer.md`.
+Reviewers and drills are app material and stay out of the vault (John, 2026-11-24).
 
 ```markdown
 ---
@@ -134,15 +135,17 @@ printed one).
 
 ## Formula sheets
 
-`type: formula-sheet`, file `<Topic> - Formula Sheet.md`, in the subject's
-`Reading Packs\` (or in `PIPE TUTOR` when the tutor project writes it).
+`type: formula-sheet`, file `<Topic> - Formula Sheet.md`, straight in the course
+folder of the vault, beside the reading packs (or in `PIPE TUTOR` when the tutor
+project writes it). Formula sheets are the one reviewer-type note John keeps in the vault.
 Same frontmatter keys as a reviewer, plus `companion: "[[<reading pack>]]"`.
 Body: an `[!abstract]` saying how to read the sheet, then formulas grouped by
 topic with symbols and units, then a short traps list.
 
 ## The lesson drill (`<id>.drill.json`)
 
-The format now lives in `reading-pack-buildereferences\drill-format.md` (one copy, moved 2026-11-24). Read it there. The checker `scripts\drill_check.js` stays in this skill.
+The format now lives in `reading-pack-builder
+eferences\drill-format.md` (one copy, moved 2026-11-24). Read it there. The checker `scripts\drill_check.js` stays in this skill.
 
 ## Workflow
 
@@ -172,7 +175,7 @@ The format now lives in `reading-pack-buildereferences\drill-format.md` (one co
 The tutor project writes into `TUTORS\PIPE TUTOR` (its delivery inbox; its
 own instructions are `Tutor Context - Vault and Output Addendum.md`). Notes
 there appear on the Review tab as they are. When a tutor note is worth
-keeping, file it into the subject's `Reading Packs\` with the frontmatter
+keeping, file it into `QBank App\study\<course>\` (a formula sheet: the vault course folder) with the frontmatter
 above, and leave the inbox copy for John to clear (the app lists the vault copy
 once). Do not move or delete tutor files without asking.
 
@@ -182,9 +185,9 @@ once). Do not move or delete tutor files without asking.
   (READINGS, 2026-11-24): `Power and Industrial Plant Engineering`,
   `Machine Design, Materials and Shop Practice`,
   `Mathematics, Engineering Economics and Basic Engineering Sciences`, `Other Subjects`.
-  Reviewers go in the course's `Reading Packs\` folder with `type: reviewer`.
+  Reviewers go in `QBANK\QBank App\study\<course folder name>\` with `type: reviewer`.
 - Exemplars: the seven Machine Design 1 reviewers and `md1-*.drill.json` in
-  `Machine Design, Materials and Shop Practice\Machine Design 1\Reading Packs\`; for formula
+  `QBank App\study\Machine Design 1\`; for formula
   sheets, `PIPE TUTOR\Geothermal and Combined Cycle - Formula Sheet.md`.
 - John's preferences that bind here: every calculation step on its own line,
   units carried, boxed answers, minimal prose, plain headings, corrections in

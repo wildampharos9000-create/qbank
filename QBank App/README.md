@@ -88,10 +88,13 @@ The phone app downloads new content from the private GitHub repository `qbank`
 
 ## Reviewer section and drills (added 2026-11-06)
 
-- Notes with frontmatter `type: reviewer`, and reading packs kept in a `Reading Packs`
-  folder, appear at the top of the Library under **Reviewer**, grouped by subject.
-- A reviewer can name a drill with `drill: <id>`. Drills are `<name>.drill.json` files next to
-  the notes (any folder under READINGS). Format: see the header of `web/js/drill.js`.
+- Notes with frontmatter `type: reviewer` or `type: formula-sheet` appear at the top of the
+  Library under **Reviewer**, grouped by subject. Since 2026-11-24 reviewers live in
+  `QBank App\study\<course>\`, outside the vault (formula sheets stay in the vault, next to
+  the reading packs).
+- A reviewer can name a drill with `drill: <id>`. Drills are `<name>.drill.json` files in
+  `QBank App\study\<course>\`, with their Markdown copies (`<Title> - Drill.md`, `type: drill-set`,
+  for reading on the PC; the app skips them). Format: see the header of `web/js/drill.js`.
   Every numeric answer is checked within 1 % by default (`tol` changes it, `int: true` for
   counts such as wells).
 - **Fresh numbers (added 2026-11-11).** A numeric drill item can draw new numbers every time it is

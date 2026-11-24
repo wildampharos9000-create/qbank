@@ -4,7 +4,8 @@ Moved here from `reviewer-builder\SKILL.md` on 2026-11-24 (Wave B, S4) so the wr
 
 ## The lesson drill (`<id>.drill.json`)
 
-File beside the reviewer, named `<id>.drill.json`; ids use a subject prefix
+File in `QBANK\QBank App\study\<course folder name>\` (outside the vault, since
+2026-11-24), named `<id>.drill.json`; ids use a subject prefix
 (`md1-keys`, `ppe-geothermal`). Never change an existing item id: John's
 progress is stored by id.
 

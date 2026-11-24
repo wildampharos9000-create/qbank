@@ -20,6 +20,7 @@ CTX = os.path.join(BANK, '_CONTEXT')
 STATE_DIR = os.path.join(CTX, '.state')
 LOGS = os.path.join(CTX, 'logs')
 VAULT = os.path.join(os.path.dirname(BANK), 'READINGS')
+STUDY = os.path.join(ROOT, 'study')   # reviewers and drills, outside the vault since 2026-11-24
 WORKBOOK = os.path.join(BANK, 'MASTER Question Bank.xlsx')
 
 # files whose fingerprints are tracked (relative to QBank App)
@@ -217,7 +218,7 @@ def vault_counts():
     if not os.path.isdir(VAULT):
         return None
     packs = reviewers = drills = 0
-    for dp, dns, fns in os.walk(VAULT):
+    for dp, dns, fns in [w for top in (VAULT, STUDY) for w in os.walk(top)]:
         dns[:] = [x for x in dns if not x.startswith('.')]
         for fn in fns:
             if fn.endswith('.drill.json'):
