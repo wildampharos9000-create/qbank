@@ -18,5 +18,6 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 3. Then Phase 3c, the writers.
 
 ## Notes for the other tool
+- 2026-11-24: the vault is now `READINGS` (was `PROJECT`), tutors are in `TUTORS`, and the workspace folder is being renamed to `Desktop\ME REVIEW` by John. Layout in `CLAUDE.md` (Folders). Primers are retired: never write new ones.
 - (New standing rules from John, files the other tool should know about, things Claude should save to its memory.)
 - 2026-11-24: Antigravity was set up to share the work. Its biology and medical plugins were moved out of its plugins folder to `C:\Users\mqrkd\.gemini\plugins-removed-2026-11-24`.

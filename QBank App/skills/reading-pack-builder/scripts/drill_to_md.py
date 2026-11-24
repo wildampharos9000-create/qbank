@@ -36,7 +36,9 @@ FUNCS = {
     "cosd": lambda x: math.cos(math.radians(x)), "tand": lambda x: math.tan(math.radians(x)),
     "min": min, "max": max, "round": lambda x, dp=0: math.floor(x * 10 ** dp + 0.5) / 10 ** dp,
 }
-GROUP_BOARD = {"Machine design": "MD", "Mathematics": "MESL", "Power and Industrial Plant Engineering": "PIPE"}
+GROUP_BOARD = {"Machine design": "MD", "Mathematics": "MESL", "Power and Industrial Plant Engineering": "PIPE",
+               "Machine Design, Materials and Shop Practice": "MD",
+               "Mathematics, Engineering Economics and Basic Engineering Sciences": "MESL"}
 
 
 def calc(src, env):
@@ -143,12 +145,13 @@ def quote(text):
     return "\n".join(("> " + ln) if ln.strip() else ">" for ln in str(text).split("\n"))
 
 
-def render(d, area):
+def render(d, area, semester=""):
     problems = []
     out = []
     board = GROUP_BOARD.get(area, "")
     fm = ["---", "type: drill-set", "generated: drill_to_md", f"drill: {d['id']}",
           f"area: {area}" if area else None, f"subject: {d.get('subject', '')}",
+          f"semester: {semester}" if semester else None,
           f"topic: \"{d.get('lesson', d.get('title', ''))}\"",
           f"companion: \"[[{d['reviewer']}]]\"" if d.get("reviewer") else None,
           f"board-subject: {board}" if board else None,
@@ -206,6 +209,21 @@ def target_of(json_path, d):
     return json_path.with_name(name)
 
 
+def semester_of(json_path, vault):
+    """Year and semester of the drill's course, from the course folder's notes (READINGS layout, 2026-11-24)."""
+    try:
+        parts = json_path.relative_to(vault).parts
+    except ValueError:
+        return ""
+    if len(parts) < 3:
+        return ""
+    for note in sorted((vault / parts[0] / parts[1]).glob("*.md")):
+        m = re.search(r'^semester:[ \t]*"?([^"\r\n]+)', note.read_text(encoding="utf-8", errors="ignore")[:1500], re.M)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+
 def area_of(json_path, vault):
     try:
         parts = json_path.relative_to(vault).parts
@@ -231,7 +249,7 @@ def main():
     stats = {"written": 0, "same": 0, "skipped": 0, "stale": 0, "missing": 0}
     for jp in files:
         d = json.loads(jp.read_text(encoding="utf-8"))
-        text, problems = render(d, area_of(jp.resolve(), vault.resolve()))
+        text, problems = render(d, area_of(jp.resolve(), vault.resolve()), semester_of(jp.resolve(), vault.resolve()))
         tp = target_of(jp, d)
         for p in problems:
             print(f"  PROBLEM {jp.name}: {p}")

@@ -3,6 +3,7 @@
 Delete an item when it is closed, and say in the matching log how it was closed. Newest items at the bottom of each section.
 
 ## Waiting on John
+- Rename the workspace: close Claude, Antigravity and Obsidian, run `Desktop\RENAME TO ME REVIEW.bat`, then reopen Claude in `Desktop\ME REVIEW\QBANK`, point Antigravity's project at `Desktop\ME REVIEW` and open `READINGS` as the Obsidian vault (Obsidian's open vault is still the whole `Desktop\Claude` folder). Until then the files already say ME REVIEW while the folder is still `Desktop\Claude`; the programs find their folders relative to QBANK, so they work either way.
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
   - Lost degree signs (59Â° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)
@@ -65,5 +66,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - The PowerShell changes of 2026-11-12 (batch files, progress bars, sync step for the work record) have not been seen running in a chat; check `sync\last-sync.log` after the next background sync.
 
 ## Study material
+- Primers retired (2026-11-24): the PIPE Week 1 primers (1.1 to 1.6: systems and properties, pressure and temperature, energy, ideal gas, ideal-gas processes, pure substances and steam) are in `_Archive\Vault reorganization 2026-11-24\Primers`. Salvage their content into the Thermodynamics 1 reading packs when those are written (writing ladder order). The removed Master Topic Index primer sections are saved beside them.
+- `OJT` in `READINGS\Other Subjects` has no `semester` property (not in the curriculum outline); add one if John says which term it belongs to.
 - Machine Design 1 packs: no independent second check of the arithmetic yet. Lesson diagrams added 2026-11-15 (see logs/study-material.md); not yet looked at in Obsidian or on the phone. 14.3 (5 sections) and 14.7 (2 sections) still have sections with no figure; a redrawn figure could be added there if wanted.
 - 14.3 sections 2, 9 and 12 and 14.7 section 9 still have no figure (lint warnings only); 14.3 section 12 was marked worth drawing (solid and hollow cross-sections), but 14.3-02 already shows hollow against solid in section 3.
