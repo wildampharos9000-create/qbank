@@ -28,13 +28,13 @@ then run SYNC.bat on the PC.
 - Heat Transfer: 421 cards
 - Industrial Plant Engineering: 511 cards
 - ME Laws, Ethics, Codes and Standards: 175 cards
-- Machine Design 1: 1509 cards
-- Machine Design 2: 1950 cards
-- Machine Elements: 203 cards
+- Machine Design 1: 1558 cards
+- Machine Design 2: 2276 cards
+- Machine Elements: 207 cards
 - Machine Shop Theory: 829 cards
 - Manufacturing and Industrial Processes: 321 cards
 - Materials Science and Engineering for ME: 1103 cards
-- Mechanics of Deformable Bodies: 879 cards
+- Mechanics of Deformable Bodies: 881 cards
 - Physics for Engineers 1: 122 cards
 - Physics for Engineers 2: 32 cards
 - Power Plant Design with Renewable Energy: 1860 cards
