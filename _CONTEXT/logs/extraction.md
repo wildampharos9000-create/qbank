@@ -304,3 +304,17 @@ Stopped at the 5-hour limit (~02:10): batch 34 part 3, batch 35 (Capote Plant, p
 - faires-batch37-c2: 80 cards added (77 CONFIRMED, 3 UNCHECKED; 2 duplicates skipped: MDSP IBONG 857, 859) on sheet Faires Machine Design Solutions (104 to 183); BOTH source, stays in To extract; backup `master-pre-faires-batch37-c2-20261124-182649.xlsx`; work `scripts-2026-11-24-faires-c2`; bank 23,507.
 - Pages 120-240, problems 105-272. Book answers corrected: 148 and 149 (book used 134 ksi instead of its own 76 ksi), 251 (6.2 printed for 2.6), 150/151 (h = 1.5b as the stem says). UNCHECKED: 152, 153 (book checks one section only), 238 (book ignores tube shortening). Not carded: chart problems 160-188, 192, 202, 204; 196, 197, 246, 249, 254 where the book looks wrong (notes.txt).
 - Bank cards to re-check: MDSP IBONG 860 and 861 (stem 300 psi, source 200 psi; key fits 200).
+
+## 2026-11-24: Phase 3b batch 34 part 3, PIPE ALCO Book (Antigravity)
+- alco-book-batch34c: 223 cards added (211 CONFIRMED, 12 UNCHECKED; 156 bank duplicates + 6 unsound skipped) on sheet PIPE ALCO Book (`PIPE|PIPE ALCO Book|138` to `360`; total 360 cards for batch 34); BOTH source, stays in To extract; backup `master-pre-alco-book-batch34c-20261124-185355.xlsx`; work `scripts-2026-11-23-alco-book`; bank 23,730.
+- Covered remaining 55 uncovered Gemini `rest.json` items plus 165 items across all 35 rotated two-page spreads p101-120 & p161-175 missed by Gemini (`spec3.py`..`spec3_i.py`, `calc16.py`, `calc17.py`). Keys changed: Gemini id 516 (`B -> D`), Fluid-9 (`D -> B`); options rewritten: Hydro-13 (opt D `34.72 -> 46.07 m`), Fluid-21 (opt B `0.756 -> 0.207 m2`). UNCHECKED: 10 earlier Gemini items + `BK-p109-22`, `BK-p110-27`.
+- Bank cards to re-check appended to `disagree.txt`: PIPE Bank 592, 1158, 1980, 399, 391, 1370; ALCO Problem Sets 22.
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 3 (Antigravity)
+- faires-batch37-c3: 105 cards added (105 CONFIRMED, 0 UNCHECKED; 4 duplicates skipped: 276a/b, 280a/b = `MD|MD Problems 3|371-374`) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|184` to `288`); source stays in To extract until chunk 8 finishes; backup `master-pre-faires-batch37-c3-20261124-185515.xlsx`; work `scripts-2026-11-24-faires-c3`; bank 23,835.
+- Pages 241-360, problems 273-387 (finishing p362). Book errors corrected: 298a (1 3/4 -> 1 3/8 in.), 300b (220.6 vs 110.3 lb/in), 308b (9.83 vs 12.29 coils), 376b (11.80 vs 6.74 kips), 378a (58.50 vs 68.88 kips). Not carded: 13 problems + 3 subparts (figures, tables, broken formulas; listed in `notes.txt`).
+- Bank cards to re-check (`disagree.txt`): `MD|MD Problems 3|371-374` (`G = 11.5e6` vs Faires hot-wound `10.5e6 psi`).
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 4 (Antigravity)
+- faires-batch37-c4: 71 cards added (71 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 disagreements) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|289` to `359`); source stays in To extract until chunk 8 finishes; backup `master-pre-faires-batch37-c4-20261124-185937.xlsx`; work `scripts-2026-11-24-faires-c4`; bank 23,906.
+- Pages 361-480 (spillover p484), problems 388-453 and 471-483 (67 problems read; 28 skipped for figures, open design, or broken formulas). Book errors corrected: 396a/b, 402a/403a, 427c, 432b, 437, 441b, 446b, 449a/d, 475.
