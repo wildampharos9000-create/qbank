@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 16:33; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 16:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **23324 cards** in 152 sheets; workbook saved 2026-11-24 02:01
@@ -20,7 +20,8 @@
 - study vault: 29 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `tools/rename-to-me-review.ps1` (md5 5e069b1073c7abe3fe34880c3f7822b7)
+- changed `intake-config.json` (md5 3bb0c2f537ae3bce6d086fb31d837fce, was 39fef053; file time 2026-11-24 16:37)
+- changed `tools/phase2.py` (md5 58e01528e7857352aaf2f9bee71cb976, was e8f13f1c; file time 2026-11-24 16:37)
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -36,7 +37,7 @@
 | android-src/AndroidManifest.xml | 5cfa1d6e65cb1032fd4dfd0d7ad802b4 | 2026-11-06 23:44 |
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
-| intake-config.json | 39fef053d50e53b4dfba1f073be1c2a1 | 2026-11-19 19:51 |
+| intake-config.json | 3bb0c2f537ae3bce6d086fb31d837fce | 2026-11-24 16:37 |
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
@@ -58,7 +59,7 @@
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/phase1_inventory.py | 73e204b3e09f37c6e3c139007a388374 | 2026-11-19 22:39 |
 | tools/phase2-finish.ps1 | a1d22b553ad540e32f62f313152a1db4 | 2026-11-20 02:52 |
-| tools/phase2.py | e8f13f1cb0756af8630d3726a6329e1e | 2026-11-24 16:09 |
+| tools/phase2.py | 58e01528e7857352aaf2f9bee71cb976 | 2026-11-24 16:37 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
 | tools/progress.js | 494431f921af8067044dbc825cf1a359 | 2026-11-12 08:17 |
 | tools/publish.js | 6dd6af790c240294c80dbbb2d5beb433 | 2026-11-24 16:15 |
