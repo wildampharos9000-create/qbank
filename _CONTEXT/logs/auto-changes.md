@@ -1307,3 +1307,6 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - changed `tools/writing_ladder.py` (md5 36994b6ed0cf4978094db95427c2214c, was bb57c9ee; file time 2026-11-24 16:10)
 - app published as version 20261124-160026 (was 20261124-153037); note: Synced from the PC
 - vault reading packs: 28 -> 29
+
+## 2026-11-24 16:33
+- added `tools/rename-to-me-review.ps1` (md5 5e069b1073c7abe3fe34880c3f7822b7)
