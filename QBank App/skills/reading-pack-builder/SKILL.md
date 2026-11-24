@@ -218,7 +218,8 @@ Write the plan and confirm it with the user before writing prose:
   2026-11-24, John's request) holds `N.0 Course Overview.md` first (description,
   reading-pack list, topic list; courses with no number yet keep `Course Overview.md`),
   then the packs **straight in the course folder** as `N.1 Title.md`, `N.2 ...` in
-  study order, with any formula sheets beside them. No `Reading Packs\` subfolder.
+  study order; each pack's formulas sit in its own `Appendix A`, never in a separate
+  formula-sheet note. No `Reading Packs\` subfolder.
   `Notes\` (topic and concept notes), `Images\` (every picture) and `Reference\`
   (book notes, corrections registers) only where a course still has them.
   **Reviewers, lesson drills (`.drill.json`) and their Markdown copies are app

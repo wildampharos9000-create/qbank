@@ -135,9 +135,10 @@ printed one).
 
 ## Formula sheets
 
-`type: formula-sheet`, file `<Topic> - Formula Sheet.md`, straight in the course
-folder of the vault, beside the reading packs (or in `PIPE TUTOR` when the tutor
-project writes it). Formula sheets are the one reviewer-type note John keeps in the vault.
+`type: formula-sheet`, file `<Topic> - Formula Sheet.md`, only when John asks for one
+in that message; it goes in `QBank App\study\<course>\` (or `PIPE TUTOR` when the tutor
+project writes it), never in the vault. The vault keeps formulas only in each reading
+pack's `Appendix A` (John, 2026-11-25).
 Same frontmatter keys as a reviewer, plus `companion: "[[<reading pack>]]"`.
 Body: an `[!abstract]` saying how to read the sheet, then formulas grouped by
 topic with symbols and units, then a short traps list.
@@ -175,7 +176,7 @@ eferences\drill-format.md` (one copy, moved 2026-11-24). Read it there. The chec
 The tutor project writes into `TUTORS\PIPE TUTOR` (its delivery inbox; its
 own instructions are `Tutor Context - Vault and Output Addendum.md`). Notes
 there appear on the Review tab as they are. When a tutor note is worth
-keeping, file it into `QBank App\study\<course>\` (a formula sheet: the vault course folder) with the frontmatter
+keeping, file it into `QBank App\study\<course>\` with the frontmatter
 above, and leave the inbox copy for John to clear (the app lists the vault copy
 once). Do not move or delete tutor files without asking.
 

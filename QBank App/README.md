@@ -90,8 +90,7 @@ The phone app downloads new content from the private GitHub repository `qbank`
 
 - Notes with frontmatter `type: reviewer` or `type: formula-sheet` appear at the top of the
   Library under **Reviewer**, grouped by subject. Since 2026-11-24 reviewers live in
-  `QBank App\study\<course>\`, outside the vault (formula sheets stay in the vault, next to
-  the reading packs).
+  `QBank App\study\<course>\`, outside the vault. Formulas live in each reading pack's Appendix A.
 - A reviewer can name a drill with `drill: <id>`. Drills are `<name>.drill.json` files in
   `QBank App\study\<course>\`, with their Markdown copies (`<Title> - Drill.md`, `type: drill-set`,
   for reading on the PC; the app skips them). Format: see the header of `web/js/drill.js`.

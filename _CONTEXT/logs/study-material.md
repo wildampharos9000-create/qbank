@@ -96,3 +96,11 @@ Checks: app data built from old and new vault compared note by note: 81 notes, s
 - Links rewritten vault-wide (100 notes); links to archived notes became plain text. Home and How To Use This Vault describe the new layout.
 - Archive: `_Archive\Vault flatten 2026-11-24` (with `moves.json`), full copy of the vault before the change in `_Archive\READINGS backup before flatten 2026-11-24`. Scripts in `_Archive\Old work files\scripts-2026-11-24-vault-flatten`.
 Checks: build-data 28 packs, 13 reviewers (the whole-course Formula Sheet is new on the Review tab), 12 drills (646 items); `drill_to_md --check` 12 current; test-logic 1 and test-ui 3 failures, the known ones in OPEN.md. Reviewer lint: Combined Cycle and Geothermal reviewers miss the Terms section (old, not from this change).
+
+## 2026-11-25 (Claude Code): Power Plant formula sheets folded into the packs
+- John's standing rule (formulas live in each pack's Appendix A, no standalone sheets) had been broken by the flatten of 2026-11-24, which left two sheets loose in the course folder. Fixed:
+  - `Geothermal and Combined Cycle - Formula Sheet`: sections 1-5 (steam tables, device efficiencies, single-flash, condensers and wells, double-flash and binary) added to Appendix A of `9.11 Geothermal Power Plants` as A.1-A.6; sections 6-10 (Brayton, Rankine, combined-cycle link, mercury-steam, cogeneration) to Appendix A of `9.12 Combined Cycle Power Plants` as A.1-A.6; the plant-numbers table split between them.
+  - `Formula Sheet` (course sheet): only the rows the packs lacked were added (9.4: general displacement with k and cylinders, BHP/IHP = BMEP/IMEP, combined thermal efficiency; 9.5: clean U, fouling, tube ID and tubes per pass). The rest was already in 9.4, 9.5 and 9.6.
+  - Both sheets moved to `_Archive\Vault flatten 2026-11-24\READINGS\...\Power Plant Engineering`; pre-edit copies of the four packs in `_Archive\Vault flatten 2026-11-24\pack backups 2026-11-25`.
+- `formula-sheet.drill.json` "Read more" now opens 9.11; 9.0 Course Overview, Home, How To Use, CLAUDE.md, DECISIONS, memory, QBank App README and both writing skills corrected; `test-ui.js` checks 9.11 instead of the old sheet.
+Checks: build 28 packs, 11 reviewers, 12 drills; drill copies 12 current; test-logic 1 and test-ui 3 failures (the known ones in OPEN.md).
