@@ -950,6 +950,7 @@ var QBDrill = (function () {
   //   topic: { id, subject, title, lesson?, order?,
   //            bank: [ { area, topic?, match?, not? } ]   bank cards used at the Difficult level
   //            formulas: [ { id, name, tex | md, note? } ]  the topic's formula list
+  //            solvingGuide?: [ { title, spot?, steps: [...], traps?, check? } ] | string
   //            items: [ item ] }
   //   item: a numeric item as above, plus tier: 'easy' | 'average' | 'difficult' | 'exam' and
   //         f: [formula ids]. A one-answer item may give ask / ans / work / hint instead of parts.
@@ -1153,6 +1154,42 @@ var QBDrill = (function () {
     var hash = '#/driller/run?set=' + encodeURIComponent(set.id);
     if (location.hash === hash) QBUI.navigate(); else QBUI.go(hash);
   }
+  function hasGuide(t) {
+    return !!(t && ((Array.isArray(t.solvingGuide) && t.solvingGuide.length) ||
+      (typeof t.solvingGuide === 'string' && t.solvingGuide.trim())));
+  }
+  function guideBody(t) {
+    if (typeof t.solvingGuide === 'string') return md(t.solvingGuide);
+    var list = h('div', { class: 'sg-list' });
+    (t.solvingGuide || []).forEach(function (g) {
+      var card = h('div', { class: 'sg-card' });
+      if (g.title) card.appendChild(h('div', { class: 'sg-title', text: g.title }));
+      if (g.spot) card.appendChild(h('div', { class: 'sg-block' }, h('div', { class: 'sg-lbl', text: 'Spot it' }), md(g.spot)));
+      if (Array.isArray(g.steps) && g.steps.length) {
+        var ol = h('ol', { class: 'sg-steps' });
+        g.steps.forEach(function (st) { ol.appendChild(h('li', {}, md(st))); });
+        card.appendChild(h('div', { class: 'sg-block' }, h('div', { class: 'sg-lbl', text: '3-Minute Steps' }), ol));
+      }
+      if (g.traps) card.appendChild(h('div', { class: 'sg-block sg-trap' }, h('div', { class: 'sg-lbl', text: 'Traps & conventions' }), md(g.traps)));
+      if (g.check) card.appendChild(h('div', { class: 'sg-block sg-check' }, h('div', { class: 'sg-lbl', text: 'Sanity check' }), md(g.check)));
+      list.appendChild(card);
+    });
+    return list;
+  }
+  function openGuide(t) {
+    if (!hasGuide(t)) return;
+    QBCards.sheet({
+      title: 'Solving Guide · ' + t.title,
+      message: 'Board-exam patterns (under 3 min)',
+      content: guideBody(t),
+      cancelText: 'Close'
+    });
+  }
+  function guideBtn(t) {
+    if (!hasGuide(t)) return null;
+    return h('button', { class: 'guide-btn', 'aria-label': 'Open solving guide', text: 'Guide',
+      onclick: function () { openGuide(t); } });
+  }
   function makeCustom(set) {
     var memor = set.tier === 'easy' || set.tier === 'average';
     var itemStart = 0, shownIdx = -1;
@@ -1165,7 +1202,7 @@ var QBDrill = (function () {
         main.appendChild(h('div', { class: 'drill-top' },
           h('div', { class: 'drill-count' },
             h('span', { class: 'grow', text: ref.topic.title + ' · ' + (r.idx + 1) + ' of ' + r.items.length + (ref.rep ? ' · again' : '') }),
-            clock, readMoreBtn(readMoreFor(aboutRef(ref)))),
+            clock, guideBtn(ref.topic), readMoreBtn(readMoreFor(aboutRef(ref)))),
           h('div', { class: 'meter thin' }, h('div', { style: 'width:' + Math.round(100 * r.idx / r.items.length) + '%' }))));
         if (!memor) {
           var tick = function () {
@@ -1344,6 +1381,10 @@ var QBDrill = (function () {
       var more = readMoreFor(aboutRef({ topic: t }));
       if (more) main.appendChild(h('div', { class: 'group' }, h('button', { class: 'group-row nav topic-read', onclick: function () { QBUI.go(more); } },
         h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Read more on this topic' }), h('span', { class: 'sub', text: 'The reviewer, or the reading pack when there is no reviewer' })),
+        h('span', { class: 'chev' }))));
+      if (hasGuide(t)) main.appendChild(h('div', { class: 'group' }, h('button', { class: 'group-row nav topic-guide', onclick: function () { openGuide(t); } },
+        h('div', { class: 'grow' }, h('span', { class: 'title', text: 'Solving Guide (Under 3 min)' }),
+          h('span', { class: 'sub', text: (Array.isArray(t.solvingGuide) ? t.solvingGuide.length + ' problem patterns · ' : '') + 'step-by-step board methodology' })),
         h('span', { class: 'chev' }))));
       if ((t.formulas || []).length) {
         main.appendChild(h('div', { class: 'section-label', text: 'Formulas (' + t.formulas.length + ')' }));
