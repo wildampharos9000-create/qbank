@@ -34,7 +34,7 @@ QBank App\\gemini-key.txt (one line). That file is kept off GitHub. This program
 Free keys have small daily limits; when the day's limit is used up the program stops and says so.
 Run the same command the next day and it carries on where it stopped.
 """
-import argparse, base64, datetime, io, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, base64, collections, datetime, glob, io, json, os, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
@@ -315,12 +315,23 @@ def pdf_part(pdf_bytes):
     return {'inline_data': {'mime_type': 'application/pdf', 'data': base64.b64encode(pdf_bytes).decode()}}
 
 
+REFUSAL_REASONS = {'SAFETY', 'RECITATION', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'OTHER'}
+
+
+class RefusedOrTruncatedError(RuntimeError):
+    """Raised when Gemini refuses a chunk or returns truncated/non-JSON output (triggers bisect)."""
+    pass
+
+
 def answer_text(data):
     cands = data.get('candidates') or []
     if not cands:
-        raise RuntimeError('Gemini gave no answer: %s' % json.dumps(data.get('promptFeedback', data))[:400])
-    return (cands[0].get('finishReason', ''),
-            ''.join(p.get('text', '') for p in cands[0].get('content', {}).get('parts', [])))
+        raise RefusedOrTruncatedError('Gemini gave no answer: %s' % json.dumps(data.get('promptFeedback', data))[:400])
+    finish = cands[0].get('finishReason', '')
+    text = ''.join(p.get('text', '') for p in cands[0].get('content', {}).get('parts', []))
+    if not text.strip() and finish in REFUSAL_REASONS:
+        raise RefusedOrTruncatedError('Gemini refused chunk (finish: %s)' % finish)
+    return finish, text
 
 
 def ask_text(key, model, pdf_bytes, prompt, rpm_wait, temperature=0.3):
@@ -343,8 +354,10 @@ def ask_gemini(key, model, pdf_bytes, prompt, map_only, rpm_wait):
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
-        raise RuntimeError('answer was cut off or not JSON (finish: %s). Try --pages-per-call 10 or --map-only.'
-                           % finish)
+        raise RefusedOrTruncatedError('answer was cut off or not JSON (finish: %s)' % finish)
+    if not isinstance(out, dict) or not out.get('pages'):
+        if finish in REFUSAL_REASONS or finish == 'MAX_TOKENS':
+            raise RefusedOrTruncatedError('empty pages returned (finish: %s)' % finish)
     out['_usage'] = data.get('usageMetadata', {})
     out['_finish'] = finish
     return out
@@ -358,30 +371,96 @@ def slug(s):
     return re.sub(r'[<>:"/\\|?*]+', '_', s).strip()[:80]
 
 
+def list_chunk_files(outdir):
+    """Return existing chunk files as [(a, b, mtime, path)] sorted oldest-first so newer/refined chunks win."""
+    cdir = os.path.join(outdir, 'chunks')
+    found = []
+    for fn in glob.glob(os.path.join(cdir, 'p*-*.json')):
+        m = re.fullmatch(r'p(\d+)-(\d+)\.json', os.path.basename(fn))
+        if m:
+            a, b = int(m.group(1)), int(m.group(2))
+            if a <= b:
+                found.append((a, b, os.path.getmtime(fn), fn))
+    # Wider chunks first, then newer chunks override older ones
+    found.sort(key=lambda x: (-(x[1] - x[0]), x[2], x[0]))
+    return found
+
+
+def contiguous_ranges(nums):
+    """Turn a sorted iterable of ints into [(start, end), ...]."""
+    nums = sorted(set(nums))
+    if not nums:
+        return []
+    out = [[nums[0], nums[0]]]
+    for n in nums[1:]:
+        if n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return [(a, b) for a, b in out]
+
+
+def build_todo_pieces(outdir, first, last, step, redo=False):
+    """Find uncovered pages in [first, last] (respecting bisected sub-chunks) and pack into step-sized pieces."""
+    if redo:
+        return [(p, min(p + step - 1, last)) for p in range(first, last + 1, step)]
+    covered = set()
+    for a, b, _, _ in list_chunk_files(outdir):
+        lo, hi = max(a, first), min(b, last)
+        if lo <= hi:
+            covered.update(range(lo, hi + 1))
+    uncovered = [p for p in range(first, last + 1) if p not in covered]
+    pieces = []
+    for ra, rb in contiguous_ranges(uncovered):
+        for p in range(ra, rb + 1, step):
+            pieces.append((p, min(p + step - 1, rb)))
+    return pieces
+
+
 def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None):
-    """names: the file each page came from when the source is several files (else None)."""
-    pages, questions, missing = {}, [], []
-    for (a, b) in pieces:
-        fn = os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (a, b))
-        if not os.path.exists(fn):
-            missing.append((a, b))
+    """Merge all chunk files overlapping [first, last], supporting bisected sub-chunks and refused pages."""
+    pages, q_by_page = {}, {}
+    chunks = list_chunk_files(outdir)
+    used_chunks = 0
+    for (a, b, _, fn) in chunks:
+        if b < first or a > last:
             continue
-        with open(fn, encoding='utf-8') as f:
-            res = json.load(f)
+        try:
+            with open(fn, encoding='utf-8') as f:
+                res = json.load(f)
+        except (OSError, ValueError):
+            continue
+        used_chunks += 1
+        chunk_qs = collections.defaultdict(list)
+        for q in res.get('questions', []):
+            pg = a + int(q.get('page', 0)) - 1
+            if a <= pg <= b and first <= pg <= last:
+                q = dict(q, page=pg)
+                if names and 1 <= pg <= len(names):
+                    q['file'] = names[pg - 1]
+                chunk_qs[pg].append(q)
         for p in res.get('pages', []):
             n = a + int(p.get('page', 0)) - 1
-            if a <= n <= b:
+            if a <= n <= b and first <= n <= last:
                 p = dict(p, page=n)
                 if names:
                     p['file'] = names[n - 1]
                 pages[n] = p
-        for q in res.get('questions', []):
-            q = dict(q, page=a + int(q.get('page', 0)) - 1)
-            if names and 1 <= q['page'] <= len(names):
-                q['file'] = names[q['page'] - 1]
-            questions.append(q)
+                q_by_page[n] = chunk_qs.get(n, [])
+        # Also keep questions on pages in [a, b] even if Gemini omitted that page from res['pages']
+        for pg, qs in chunk_qs.items():
+            if pg not in q_by_page:
+                q_by_page[pg] = qs
+
+    questions = []
+    for n in range(first, last + 1):
+        questions.extend(q_by_page.get(n, []))
+
     rows = [pages.get(n, {'page': n, 'kind': 'NOT_READ', 'chapter': '', 'topic': '',
                           **({'file': names[n - 1]} if names else {})}) for n in range(first, last + 1)]
+    missing = contiguous_ranges([r['page'] for r in rows if r.get('kind') == 'NOT_READ'])
+    refused = contiguous_ranges([r['page'] for r in rows if r.get('kind') == 'REFUSED_BY_GEMINI'])
+
     with open(os.path.join(outdir, 'map.json'), 'w', encoding='utf-8') as f:
         json.dump({'book': book, 'total_pages': total, 'pages': rows}, f, ensure_ascii=False, indent=1)
     with open(os.path.join(outdir, 'questions.json'), 'w', encoding='utf-8') as f:
@@ -407,8 +486,9 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None
         counts[r.get('kind')] = counts.get(r.get('kind'), 0) + 1
     keyed = sum(1 for q in questions if (q.get('answer') or '').strip())
     figs = sum(1 for q in questions if q.get('figure'))
+    read_pages = sum(1 for r in rows if r.get('kind') != 'NOT_READ')
     L = ['# Gemini map: %s' % book, '',
-         'Pages %d-%d of %d. Pieces read: %d of %d.' % (first, last, total, len(pieces) - len(missing), len(pieces)),
+         'Pages %d-%d of %d. Pages read: %d of %d (%d chunk files).' % (first, last, total, read_pages, len(rows), used_chunks),
          'Page kinds: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(counts.items(), key=lambda x: -x[1])),
          'Questions copied out: %d (with a printed or marked answer: %d, needing a figure: %d).'
          % (len(questions), keyed, figs),
@@ -425,8 +505,12 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None
             ff, fl = g['file_first'], g['file_last']
             lead += '%s | ' % ((ff if ff == fl else '%s ... %s' % (ff, fl)).replace('|', '/'))
         L.append(lead + '%s | %s | %s |' % (g['key'][0], g['key'][1].replace('|', '/'), tp.replace('|', '/')))
+    if refused:
+        fmt_ref = ', '.join(('%d' % a if a == b else '%d-%d' % (a, b)) for a, b in refused)
+        L += ['', 'Refused by Gemini (read from page pictures): ' + fmt_ref]
     if missing:
-        L += ['', 'Not read yet (run the same command again): ' + ', '.join('%d-%d' % m for m in missing)]
+        fmt_mis = ', '.join(('%d' % a if a == b else '%d-%d' % (a, b)) for a, b in missing)
+        L += ['', 'Not read yet (run the same command again): ' + fmt_mis]
     with open(os.path.join(outdir, 'MAP.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
 
@@ -503,11 +587,10 @@ def run(a, files, book):
             json.dump(listing, f, indent=1)
     step = max(1, a.pages_per_call)
     pieces = [(p, min(p + step - 1, last)) for p in range(first, last + 1, step)]
-    todo = [pc for pc in pieces if a.redo or not os.path.exists(
-        os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % pc))]
+    todo = build_todo_pieces(outdir, first, last, step, redo=a.redo)
 
-    print('%s: %d pages, reading %d-%d in %d pieces of up to %d pages; %d still to read.'
-          % (book, total, first, last, len(pieces), step, len(todo)))
+    print('%s: %d pages, reading %d-%d in pieces of up to %d pages; %d piece(s) still to read.'
+          % (book, total, first, last, step, len(todo)))
     if a.dry_run:
         sizes = [len(piece_pdf(fitz, doc, x, y)) for (x, y) in todo[:3]]
         if sizes:
@@ -521,8 +604,9 @@ def run(a, files, book):
     key = get_key()
     cap = a.daily_cap or default_cap(a.model)
     wait = 60.0 / a.rpm if a.rpm > 0 else 0
-    used, tok_in, tok_out, stopped = 0, 0, 0, ''
-    for (x, y) in todo:
+    used, tok_in, tok_out, refused_pages, stopped = 0, 0, 0, [], ''
+    queue = collections.deque(todo)
+    while queue:
         if a.max_calls and used >= a.max_calls:
             stopped = 'stopped at --max-calls %d' % a.max_calls
             break
@@ -531,12 +615,27 @@ def run(a, files, book):
                   % (calls_today(a.model), a.model, cap))
             stopped = 'own daily safety limit reached - run the same command tomorrow and it carries on'
             break
+        x, y = queue.popleft()
         t0 = time.time()
         data = piece_pdf(fitz, doc, x, y)
         if len(data) > 19e6:
-            print('  pages %d-%d are %.0f MB, too big for one call; use --pages-per-call 10' % (x, y, len(data) / 1e6))
-            stopped = 'piece too big'
-            break
+            if y > x:
+                mid = (x + y) // 2
+                print('  pages %d-%d are %.0f MB (too big); bisecting -> %d-%d, %d-%d'
+                      % (x, y, len(data) / 1e6, x, mid, mid + 1, y), flush=True)
+                queue.appendleft((mid + 1, y))
+                queue.appendleft((x, mid))
+                continue
+            print('  page %d is %.0f MB (still too big for one call); marking REFUSED_BY_GEMINI' % (x, len(data) / 1e6), flush=True)
+            res = {
+                'pages': [{'page': 1, 'printed_page': '', 'kind': 'REFUSED_BY_GEMINI', 'chapter': '', 'topic': '',
+                           'figure': False, 'note': 'single page too large (%.1f MB)' % (len(data) / 1e6)}],
+                'questions': [], '_refused': True, '_error': 'single page too large',
+            }
+            with open(os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (x, y)), 'w', encoding='utf-8') as f:
+                json.dump(res, f, ensure_ascii=False, indent=1)
+            refused_pages.append(x)
+            continue
         prompt = PROMPT.format(first=x, last=y, total=total, book=book,
                                what='set of files' if names else 'book',
                                qtext='' if a.map_only else QTEXT)
@@ -547,6 +646,27 @@ def run(a, files, book):
             print('the free daily limit is used up.')
             stopped = 'daily limit used up - run the same command tomorrow and it carries on'
             break
+        except RefusedOrTruncatedError as e:
+            used += 1
+            if y > x:
+                mid = (x + y) // 2
+                print('refused/cut off (%s); bisecting -> %d-%d, %d-%d' % (e, x, mid, mid + 1, y), flush=True)
+                queue.appendleft((mid + 1, y))
+                queue.appendleft((x, mid))
+            else:
+                print('refused on single page (%s); marked REFUSED_BY_GEMINI, continuing.' % e, flush=True)
+                res = {
+                    'pages': [{'page': 1, 'printed_page': '', 'kind': 'REFUSED_BY_GEMINI', 'chapter': '', 'topic': '',
+                               'figure': False, 'note': str(e)[:180]}],
+                    'questions': [], '_refused': True, '_error': str(e)[:300],
+                }
+                with open(os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (x, y)), 'w', encoding='utf-8') as f:
+                    json.dump(res, f, ensure_ascii=False, indent=1)
+                refused_pages.append(x)
+            rest = wait - (time.time() - t0)
+            if rest > 0 and queue:
+                time.sleep(rest)
+            continue
         except RuntimeError as e:
             print('failed: %s' % e)
             stopped = 'error on pages %d-%d' % (x, y)
@@ -559,12 +679,14 @@ def run(a, files, book):
             json.dump(res, f, ensure_ascii=False, indent=1)
         print('%d pages, %d questions' % (len(res.get('pages', [])), len(res.get('questions', []))), flush=True)
         rest = wait - (time.time() - t0)
-        if rest > 0 and (x, y) != todo[-1]:
+        if rest > 0 and queue:
             time.sleep(rest)
 
     counts, nq, missing = merge(outdir, book, total, first, last, pieces, fitz, doc, a.split, names)
     print('Calls this run: %d (words sent about %dk, received about %dk tokens).' % (used, tok_in // 1000, tok_out // 1000))
-    print('Pieces still to read: %d.%s' % (len(missing), (' ' + stopped) if stopped else ''))
+    if refused_pages:
+        print('Refused pages marked REFUSED_BY_GEMINI (read from pictures): %s' % ', '.join(map(str, refused_pages)))
+    print('Uncovered ranges still to read: %d.%s' % (len(missing), (' ' + stopped) if stopped else ''))
     print('Map written: ' + os.path.join(outdir, 'MAP.md'))
     if a.split and missing:
         print('The REVIEW and LESSON page files are written once every piece is read.')

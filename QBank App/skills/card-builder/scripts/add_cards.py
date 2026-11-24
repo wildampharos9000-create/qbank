@@ -64,6 +64,22 @@ def words(s):
     return set(re.findall(r'[a-z0-9.]+', str(s or '').lower()))
 
 
+def nums(text):
+    t = re.sub(r'(?<=\d)[oO]|[oO](?=\d)', '0', str(text or ''))
+    out = set()
+    for m in re.finditer(r'(?<![A-Za-z0-9.])(-\s*)?(\d[\d,]*\.?\d*)', t):
+        sign = '-' if m.group(1) else ''
+        raw = m.group(2).replace(',', '').rstrip('.')
+        if not raw:
+            continue
+        try:
+            v = float(sign + raw)
+            out.add('%.6g' % (0.0 if v == 0 else v))
+        except ValueError:
+            pass
+    return frozenset(out)
+
+
 def s(v):
     return '' if v is None else str(v).strip()
 
@@ -95,7 +111,7 @@ def main():
             maxno[key] = max(maxno.get(key, 0), int(float(s(d['No.']) or 0)))
         except ValueError:
             pass
-        bank.append((cid, words(d['Question'])))
+        bank.append((cid, words(d['Question']), nums(d['Question'])))
     wb.close()
 
     errs, warns, out = [], [], []
@@ -144,10 +160,20 @@ def main():
         ids.add(cid)
         w = words(c.get('Question'))
         if len(w) >= 4:
-            for bid, bw in bank:
-                if bw and len(w & bw) / len(w | bw) >= 0.9:
-                    warns.append(f'{tag}: near-duplicate of {bid}; drop it if the numbers are the same')
-                    break
+            cn = nums(c.get('Question'))
+            hits = []
+            for bid, bw, bn in bank:
+                if bw:
+                    sim = len(w & bw) / len(w | bw)
+                    if sim >= 0.9:
+                        hits.append((sim, bid, cn == bn))
+            if hits:
+                hits.sort(key=lambda x: (-x[0], x[1]))
+                top3 = ', '.join(
+                    f'{bid} ({sim:.0%}, {"same nums" if same_n else "diff nums"})'
+                    for sim, bid, same_n in hits[:3]
+                )
+                warns.append(f'{tag}: near-duplicate of {top3}; drop it if the numbers are the same')
         row = {h: c.get(h) for h in hdr}
         row.update({'CardID': cid, 'No.': str(no), 'Flag': None,
                     'MY NOTES': re.sub(r'^\[[^\]]+\]\s*', '', basis) or None})
