@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 20:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 21:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,20 +9,19 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261124-203039** (built 2026-11-24T12:30:39.470Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261124-210129** (built 2026-11-24T13:01:29.942Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-24 20:30
-- phone-edits.json from 2026-11-24 20:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-24 21:02
+- phone-edits.json from 2026-11-24 21:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-24 20:30): 570 questions found, 267 already in the bank, 303 new
-- card classifier last run 2026-11-24 19:32; 14 cards changed, 0 left alone because they had changed.
+- reading program (To extract\_READ\STATUS.md, 2026-11-24 21:00): 864 questions found, 282 already in the bank, 582 new
+- card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 29 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- bank: 24539 cards (+381)
-  - MD: 7070 -> 7451
-- app published as version 20261124-203039 (was 20261124-200032); note: Synced from the PC
+- added `tools/sync-claude-config.ps1` (md5 a76aecb8e1985972e6d823c73fbe2590)
+- app published as version 20261124-210129 (was 20261124-203039); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -82,6 +81,7 @@
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
+| tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:00 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |

@@ -10,19 +10,10 @@ not attended the lecture reads it front to back and can then answer the problem
 set without opening the slides. It is not a summary, an outline, or a formula
 sheet with commentary.
 
-This skill merges three older ones (2026-11-15, edit list batch E1):
-- `reading-pack-builder` gave the lesson-pack shape, citations, worked-example
-  rules, footnoted corrections, appendices, figures and the pack linter. All
-  of it is kept.
-- `article-page-creator` gave the subject-area page shape, the coverage
-  contract against the topic outline, the word floor and the TeX hazard list.
-  Kept as Shape 2.
-- `primer-builder` gave the numbered note tree for a book or standard. Kept as
-  Shape 3. Its "Jargon decoder" and "Theory check" callouts now serve every
-  shape.
-- Dropped: the old Wikipedia lead with exam-weight facts, "Further study"
-  reading lists, the July paths (`ME FILES V2`, `Obsidian/Mechanical
-  Engineering`), the device-bridge delivery steps and the Cowork mtime guard.
+This skill merges three older ones (2026-11-15). Shape 1 (lesson pack) is the active core below.
+Shape 2 (subject page), Shape 3 (note tree) and day mode now live in `references\` and are read only
+when asked for. The old primer, article-page and Wikipedia-lead prose is retired (see `DECISIONS.md`).
+
 
 ## Which skill does what
 
@@ -169,15 +160,7 @@ that matter into the figure list (see Figures). `fig_extract.py crop` cuts a
 box out of a page at 200 dpi (for vector drawings, or a picture together with
 its labels); `fig_extract.py image` saves one embedded picture.
 
-Text and scans (poppler and tesseract, where installed):
-
-```bash
-for p in $(seq 1 $N); do pdftotext -f $p -l $p -layout deck.pdf extract/deck/p$(printf %02d $p).txt; done
-pdftoppm -r 110 -png deck.pdf extract/deck/pg
-pdftoppm -r 200 -gray -png -f A -l B chapter.pdf scan/ch4
-for p in scan/ch4*.png; do tesseract "$p" "ocr/$(basename "$p" .png)" --psm 4; done
-pdfimages -list deck.pdf ; pdfimages -png -p deck.pdf imgs/deck/i
-```
+The poppler and tesseract commands (not installed on this PC) are in `references\source-extraction-commands.md`.
 
 - If a PDF command times out, do not guess its output: rerun it page by page or
   in chunks of at most 5 pages.
@@ -312,28 +295,9 @@ from `topic_brief.py` and the worked examples:
   whenever a drillbank file exists for that topic, so the phone app shows them
   on the Drill screen.
 
-### Day mode (only when the user gives a day count)
+### Day mode
 
-```
-# <Topic> - <N> Day Reading Pack
-Header block: coverage, source decks + slide counts, how to use it, assumed background
-
-# Day 1 - <plain descriptive title>
-> [!abstract] What this day is for
-## <Section>
-> [!quote] Slides 12-14
-> [!example] Worked example
-> [!note] Teaching note
-> [!question]- Self-check         3 to 6 per day; answers in a nested fold
-# Day 2 ... Day N
-# Appendix A - Consolidated formula sheet
-# Appendix B - Error register / traps
-# Appendix C - Source index
-# Appendix D - Problem set readiness map   [only when a PS exists]
-```
-
-Sizing: a 60-slide deck is 3 to 4 days; 75 slides of equation-heavy material
-is 2 to 3 days; a day past about 2,500 words of prose plus examples is split.
+Only when the user gives a day count: read `references\day-mode.md` (layout and sizing).
 
 ### Sequencing (both modes)
 
@@ -344,47 +308,11 @@ problem set, work backwards from what each question needs.
 
 ## Shape 2. Subject page
 
-One long page for a subject area or an outline branch.
+Only when asked for one page per subject area: read `references\subject-page.md`.
 
-```
-# <Subject area>          exactly one H1
-Lead: 3 to 6 paragraphs, no heading: what the subject is, where it is used,
-      how it connects to its neighbours (with [[links]] to sibling pages when
-      the course title is wider than the page)
-## <Section>              one per outline topic, plus textbook-skeleton extras
-### <Subsection>          one per outline subtopic, or a declared merge
-#### <Sub-subsection>     clusters too specific for H3
-## Self-checks
-## Appendix A. Formula sheet / B. Board traps / C. Sources
-```
+## Shape 3. Note tree
 
-- **Coverage contract**: every outline topic under the area maps to an H2,
-  every subtopic to a heading or a declared merge in `map.json`
-  (subtopic -> heading). Write the merges at skeleton time.
-- Use a standard textbook table of contents as the skeleton and graft the
-  outline's topics onto it.
-- **Word floor 1,500**; plan first drafts at 1,600 or more (math-heavy pages
-  count fewer words than they look). Heavy areas run 2,500 to 3,500.
-- At least one `[!example]` per major section.
-- Lint with `scripts/article_lint.py` (coverage, word floor, self-awareness)
-  and then with `scripts/pack_lint.py`.
-
-## Shape 3. Note tree (a book, standard or long reviewer)
-
-- **Home note** at the root: what the source is, the one central idea, how to
-  read the notes, a start-here pointer, a fully linked table of contents.
-- **Central-concept note** when one idea underpins everything, linked from
-  every mention.
-- Numbered hierarchy `Unit N - Title\N.M Title.md`; every folder gets a
-  `<FOLDER> - Index.md` that narrates how its children fit together.
-- One core idea per leaf, stated first in a `[!summary]`, about 400 to 900 words.
-- Every leaf ends with `## Links`: previous / next / parent index.
-- Index notes carry frontmatter too (`type: index`).
-- Confirm the numbered outline with the user before drafting; draft leaves
-  bottom-up; write index notes and Home last.
-- Sizing: a chapter is one unit of 4 to 8 leaves; a full book is built unit by
-  unit, with Home marking what is covered in full.
-- Check: no orphans, every wikilink resolves, prev/next chains complete.
+Only for a book, standard or long reviewer with no lesson deck: read `references\note-tree.md`.
 
 ## Definition blocks
 
@@ -593,7 +521,7 @@ such as a pure description lesson, gets recall items only).
 1. File: `<id>.drill.json` in the pack's own folder; ids use the course prefix
    (`thermo2-gas-cycles`). The format (recall items, numeric items with fresh
    numbers, `vars` / `calc` / `ensure`, sizes) is the one in
-   `reviewer-builder\SKILL.md`, "The lesson drill". Differences while reviewers
+   `references\drill-format.md`. Differences while reviewers
    are on hold: `"reviewer"` holds the **pack's file name** (it is the "Read more"
    link; the app finds any note by its title), and there is no `drill:` key to add
    to a reviewer. Never change an existing item id.

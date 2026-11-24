@@ -22,8 +22,9 @@ Steps:
 2. Spot-check the map. Pick 6 pages: 2 marked LESSON, 2 REVIEW, and 2 where the kind or chapter changes. Draw each page as a picture with PyMuPDF (`page.get_pixmap(dpi=100)`, save to a temp folder) and look at it. Also compare 5 copied-out questions in `questions.json` with their page pictures (stem, choices, printed answer). Note every mismatch. If more than 1 page in 6 is labelled wrong, or questions are badly garbled, say so plainly; the map then needs a second run with `--model gemini-flash-latest`.
 3. Match each chapter in `MAP.md` to a Subject Area / Topic in `TOPIC OUTLINE.md` (name only; do not edit the outline).
 4. Write `PLAN.md` next to `MAP.md`:
-   - For qbank-extractor: page ranges with questions (REVIEW, MIXED, ANSWER_KEY, SOLUTIONS), grouped into jobs of about 40-80 pages that keep a question set together with its answer key and solutions pages. For each job: pages, chapter, about how many questions, where the key is, figures needed.
+   - For qbank-extractor: page ranges with questions (REVIEW, MIXED, ANSWER_KEY, SOLUTIONS), grouped into jobs of about 30-50 pages (S6, 2026-11-24; 40-50 questions for review sets) that keep a question set together with its answer key and solutions pages. Run 2 or 3 extractors at a time. For each job: pages, chapter, about how many questions, where the key is, figures needed.
    - For study-writer: LESSON and FORMULAS ranges, grouped one job per chapter or lesson, with the outline topic each fits.
+     Also say per job which writing mode fits (`QBANK\_CONTEXT\CONTENT-TYPES.md`): **Mode A, textbook-anchored** when the book chapter has a full teaching spine, or **Mode B, fragment-assembled** when the pages are scattered handouts or formula pages; and flag whether the course is one of the 4 drill subjects (Machine Design 1, Machine Design 2, Power Plant Engineering, Industrial Plant Engineering). Note any place where this book and a Philippine board source likely disagree (a convention split), for the writer's conflict flag.
    - Skipped: FRONT_MATTER, blank pages, and anything you were told to skip.
    - Spot-check result: pages checked, mismatches found.
 

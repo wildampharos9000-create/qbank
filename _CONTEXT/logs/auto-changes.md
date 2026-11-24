@@ -1353,3 +1353,7 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - bank: 24539 cards (+381)
   - MD: 7070 -> 7451
 - app published as version 20261124-203039 (was 20261124-200032); note: Synced from the PC
+
+## 2026-11-24 21:15
+- added `tools/sync-claude-config.ps1` (md5 a76aecb8e1985972e6d823c73fbe2590)
+- app published as version 20261124-210129 (was 20261124-203039); note: Synced from the PC

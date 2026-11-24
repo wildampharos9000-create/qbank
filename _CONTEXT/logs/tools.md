@@ -367,3 +367,11 @@ Checks:
 - `test-logic.js`: 77 passed, 1 pre-existing fail (`no question appears twice in outline tree`).
 - `test-ui.js`: 397 passed (including both new Solving Guide assertions on `md1-keys`), 3 pre-existing fails (`axis header shows the live total`, `all 548 drill answers are well-formed`, `editor shows Filed under pickers with the current subject area`).
 Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Solving Guide button to the phone); Wave B S4/S10 and extractor S1/S6 prompt updates remain before Phase 3c starts.
+
+## 2026-11-24: Wave B (Claude Code)
+- S4: `reading-pack-builder\SKILL.md` 713 -> 641 lines; day mode, subject page, note tree, poppler commands and the drill format moved to `references\` (`day-mode.md`, `subject-page.md`, `note-tree.md`, `source-extraction-commands.md`, `drill-format.md`). The drill format came from `reviewer-builder\SKILL.md` (now a pointer; one copy). `study-writer` no longer preloads `reviewer-builder`. `qbank-extractor` keeps `card-builder`. `CLAUDE.md` trimmed (2 Cowork lines moved to `DECISIONS.md`).
+- S6 and S1 (narrow rule): added to `question-extraction\SKILL.md` and `qbank-extractor.md` (job size 30-50 pages or 40-50 items, 2-3 helpers; picture skip only for number problems with a printed key that Python matches to 3 significant figures). `qbank-textbook.md` plans now give job sizes, the writing mode (A or B) and the drill-subject flag.
+- S10: new `tools\sync-claude-config.ps1` (`-DryRun`, `-Zip`); first run copied 11 files, rebuilt the six skill zips; second run reported nothing to copy.
+- S7 stays declined for effort; the classifier hint is not built.
+- Phase 3c rules (`CONTENT-TYPES.md`, authority flagging, Solving Guide, drills for 4 courses) were already in `reading-pack-builder`, `study-writer` and `DECISIONS.md` from Antigravity; now also in `qbank-textbook` and `agents\README.md`.
+

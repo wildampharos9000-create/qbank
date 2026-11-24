@@ -49,6 +49,12 @@ Work folder: `_Archive\Old work files\scripts-<yyyymmdd>-<name>\`
 (queue.py makes it). Scripts are in `QBank App\skills\question-extraction\scripts\`.
 Python is `py`; the workbook must be closed in Excel.
 
+**Job size (S6, John 2026-11-24).** Cap one extractor job at about 40 to 50 new items,
+or 30 to 50 pages of a dense solution book (Faires, Cengel); cut bigger sources into
+equal chunks. Run 2 or 3 helpers at a time, not 5 to 7: the 5-hour limit is a budget,
+and big chunks still running when it hit lost the most work. Add each finished chunk
+at once (`finish_batch.py`) so the next chunk checks against a current bank.
+
 1. **Start.** Read `_CONTEXT\STATE.md` (top), `OPEN.md` and the last entries of
    `_CONTEXT\logs\extraction.md`. Check the source has been read:
    `py queue.py --list`. If it is not there, run the reading program on it
@@ -65,6 +71,11 @@ Python is `py`; the workbook must be closed in Excel.
    - Items with a warning ("read from a picture", "words run together", "two options
      the same", "stem may be cut") get the picture read: photos directly, PDF pages
      with `py look.py <file> <page> --work <folder>`. Fix the text with `set`.
+   - **Picture rule (S1, John 2026-11-24, narrow):** the picture may be skipped only
+     for a number problem that has a printed key, no queue warning and no figure,
+     when your Python answer matches the printed key to 3 significant figures. Theory
+     items, items with no printed key, and everything flagged still get the picture.
+     On a solution book of mostly number problems this saves most of the image cost.
    - **Solve every problem in one Python file per batch** (`calc.py` in the work
      folder), printing one line per item: the value and the option it matches. Never
      solve in prose. A computed value must match an option within rounding; if none

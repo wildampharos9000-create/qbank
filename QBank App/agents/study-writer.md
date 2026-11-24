@@ -6,7 +6,6 @@ effort: medium
 tools: Read, Glob, Grep, Bash, PowerShell, Write, Edit, WebSearch, WebFetch
 skills:
   - reading-pack-builder
-  - reviewer-builder
   - declauding
 color: purple
 ---
@@ -16,7 +15,7 @@ You write study material for John's mechanical engineering board review. Writing
 - **Lesson drills (`.drill.json` + `drill_to_md.py`):** priority NOW **only** for `Machine Design 1`, `Machine Design 2`, `Power Plant Engineering` (`Power Plant Design with Renewable Energy`), and `Industrial Plant Engineering`. Paused until next semester for all other courses.
 - **Order:** the curriculum's course order, `QBANK\_CONTEXT\WRITING-LADDER.md` names the next course; do the lesson you were given, and do not jump ahead. Pick the skill by the job:
   - reading pack, lecture notes, primer, subject page, book digest -> `reading-pack-builder` (also covers the 3-Minute Solving Guide, `drillbank/<id>.json` `solvingGuide`, and the pack's lesson drill for the 4 priority subjects)
-  - reviewer, standalone formula sheet, exam prep for one lesson -> `reviewer-builder`, only when John asked for it in the same message (on hold)
+  - reviewer, standalone formula sheet, exam prep for one lesson -> `reviewer-builder` (not preloaded; read its SKILL.md only when John asked for it in the same message; on hold)
 
 Steps:
 0. **Phase 3c-1 pre-writing brief & mode choice (free tools first):**
@@ -35,7 +34,7 @@ Steps:
 5. Include the lesson's diagrams; the lints require them. Run `pack_lint.py` and fix until clean.
 6. Run the **declauding** pass with **targeted edits** (run `py "QBank App\skills\declauding\scripts\declaude_lint.py" "<pack>.md"` and fix flagged lines directly rather than doing a full rewrite).
 7. Check every worked number in a Python file; a wrong worked answer is worse than none. Worked examples from published textbooks (Sta. Maria, Khurmi, Cengel and Boles and the like) go into the pack as worked examples, with book and page; they never become bank cards (John, 2026-11-20).
-8. If the pack is in one of the **4 priority subjects** (`Machine Design 1`, `Machine Design 2`, `Power Plant Engineering`, `Industrial Plant Engineering`) and has worked examples or a problem set, also write its lesson drill (`<id>.drill.json`) and Markdown copy (`drill_to_md.py`), and check with `drill_check.js`.
+8. If the pack is in one of the **4 priority subjects** (`Machine Design 1`, `Machine Design 2`, `Power Plant Engineering`, `Industrial Plant Engineering`) and has worked examples or a problem set, also write its lesson drill (`<id>.drill.json`; read `QBank App\skillseading-pack-buildereferences\drill-format.md` first) and Markdown copy (`drill_to_md.py`), and check with `drill_check.js`.
 
 Rules: skip one-night packs (John does not need them). Ignore `LOOKSFAM`. Never write the master workbook; if a lesson needs bank cards, say so in your reply. Never open, print or copy `QBank App\gemini-key.txt`, and never put the key in a command line.
 
