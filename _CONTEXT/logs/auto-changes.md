@@ -1295,3 +1295,15 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-24 15:15
 - app published as version 20261124-150029 (was 20261124-143032); note: Synced from the PC
+
+## 2026-11-24 15:45
+- app published as version 20261124-153037 (was 20261124-150029); note: Synced from the PC
+
+## 2026-11-24 16:15
+- changed `tools/build-data.js` (md5 9ea509f948c7769599455243c53f7155, was cd3691c9; file time 2026-11-24 16:12)
+- changed `tools/context.py` (md5 dcc9c187d39173772329a703910cb8f2, was d9b737d5; file time 2026-11-24 16:09)
+- changed `tools/intake.py` (md5 9b3a482ffc0f8aef84ff75af086850b9, was fef7780d; file time 2026-11-24 16:10)
+- changed `tools/publish.js` (md5 6dd6af790c240294c80dbbb2d5beb433, was b39db43d; file time 2026-11-24 16:09)
+- changed `tools/writing_ladder.py` (md5 36994b6ed0cf4978094db95427c2214c, was bb57c9ee; file time 2026-11-24 16:10)
+- app published as version 20261124-160026 (was 20261124-153037); note: Synced from the PC
+- vault reading packs: 28 -> 29

@@ -42,7 +42,7 @@ Question browser with answer reveal, worked solutions and flag/verification note
 ## Primers are reading packs (from 2026-10-07)
 
 The Primers tab lists the continuous reading packs from the Obsidian subject
-folders (`Desktop\Claude\PROJECT\Subjects`). `tools/build-data.js` picks up every
+folders (`Desktop\ME REVIEW\READINGS`). `tools/build-data.js` picks up every
 note whose frontmatter has `type: reading-pack`, skipping day-split packs
 (file names containing "Day" or "Night") and anything in a folder whose name
 starts with `_` (such as `_Superseded`). Each pack is listed under the subject
@@ -91,7 +91,7 @@ The phone app downloads new content from the private GitHub repository `qbank`
 - Notes with frontmatter `type: reviewer`, and reading packs kept in a `Reading Packs`
   folder, appear at the top of the Library under **Reviewer**, grouped by subject.
 - A reviewer can name a drill with `drill: <id>`. Drills are `<name>.drill.json` files next to
-  the notes (any folder under PROJECT/Subjects). Format: see the header of `web/js/drill.js`.
+  the notes (any folder under READINGS). Format: see the header of `web/js/drill.js`.
   Every numeric answer is checked within 1 % by default (`tol` changes it, `int: true` for
   counts such as wells).
 - **Fresh numbers (added 2026-11-11).** A numeric drill item can draw new numbers every time it is

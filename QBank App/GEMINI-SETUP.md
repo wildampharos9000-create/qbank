@@ -20,7 +20,7 @@ One thing to know: on free keys, Google may use what you send to improve its pro
 2. Click "Get API key", then "Create API key". Let it make a new project if it asks.
 3. Copy the key (a long line of letters and numbers).
 4. In Notepad, paste it as the only line and save the file as
-   `C:\Users\mqrkd\Desktop\Claude\QBANK\QBank App\gemini-key.txt`
+   `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK\QBank App\gemini-key.txt`
    (in the Save dialog, choose "All files" so Notepad does not add another .txt).
    This file stays on the PC. It is listed in `.gitignore`, so the save job never uploads it.
 5. Test it: in PowerShell, in the `QBank App\tools` folder, run `py gemini_parse.py --check`. It should say "Key works" and list the models.

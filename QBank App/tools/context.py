@@ -19,7 +19,7 @@ BANK = os.path.dirname(ROOT)                                           # QBANK
 CTX = os.path.join(BANK, '_CONTEXT')
 STATE_DIR = os.path.join(CTX, '.state')
 LOGS = os.path.join(CTX, 'logs')
-VAULT = os.path.join(os.path.dirname(BANK), 'PROJECT', 'Subjects')
+VAULT = os.path.join(os.path.dirname(BANK), 'READINGS')
 WORKBOOK = os.path.join(BANK, 'MASTER Question Bank.xlsx')
 
 # files whose fingerprints are tracked (relative to QBank App)

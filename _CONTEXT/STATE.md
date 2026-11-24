@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 15:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 16:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **23324 cards** in 152 sheets; workbook saved 2026-11-24 02:01
@@ -9,18 +9,24 @@
 - newest backup: `backups\master-pre-classify-20261124-020102.xlsx` (55 backups kept)
 
 ## App
-- web/manifest.json version **20261124-150029** (built 2026-11-24T07:00:29.006Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261124-160026** (built 2026-11-24T08:00:26.913Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-24 15:00
-- phone-edits.json from 2026-11-24 15:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-24 16:00
+- phone-edits.json from 2026-11-24 16:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-24 15:05): 6851 questions found, 643 already in the bank, 6200 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-24 16:05): 6851 questions found, 643 already in the bank, 6200 new
 - card classifier last run 2026-11-24 02:01; 3 cards changed, 0 left alone because they had changed.
-- study vault: 28 reading packs, 11 reviewers, 12 drills
+- study vault: 29 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261124-150029 (was 20261124-143032); note: Synced from the PC
+- changed `tools/build-data.js` (md5 9ea509f948c7769599455243c53f7155, was cd3691c9; file time 2026-11-24 16:12)
+- changed `tools/context.py` (md5 dcc9c187d39173772329a703910cb8f2, was d9b737d5; file time 2026-11-24 16:09)
+- changed `tools/intake.py` (md5 9b3a482ffc0f8aef84ff75af086850b9, was fef7780d; file time 2026-11-24 16:10)
+- changed `tools/publish.js` (md5 6dd6af790c240294c80dbbb2d5beb433, was b39db43d; file time 2026-11-24 16:09)
+- changed `tools/writing_ladder.py` (md5 36994b6ed0cf4978094db95427c2214c, was bb57c9ee; file time 2026-11-24 16:10)
+- app published as version 20261124-160026 (was 20261124-153037); note: Synced from the PC
+- vault reading packs: 28 -> 29
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -41,27 +47,27 @@
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
-| tools/build-data.js | cd3691c9b0f88386e301e8cc1183cee4 | 2026-11-14 19:41 |
+| tools/build-data.js | 9ea509f948c7769599455243c53f7155 | 2026-11-24 16:12 |
 | tools/build-master.py | 99611c36a838adf12cacd439cec79ad1 | 2026-07-23 22:40 |
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
 | tools/classify.py | 8dd610cd19854c66f61983e4281b13f6 | 2026-11-15 02:16 |
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
-| tools/context.py | d9b737d5bb45d9aff84de4b5933fb1e4 | 2026-11-19 19:51 |
+| tools/context.py | dcc9c187d39173772329a703910cb8f2 | 2026-11-24 16:09 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/gemini_draft.py | 760289ae8a4788959e57a6a92958455a | 2026-11-19 19:35 |
 | tools/gemini_parse.py | 0470a4ed549a47254becb1219a88dbac | 2026-11-19 19:51 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
-| tools/intake.py | fef7780d8e52b312bf64cae4808c96ec | 2026-11-19 19:51 |
+| tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:10 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
 | tools/outline_sync.py | 250ccce0211bb4d57c8e8ba755652069 | 2026-11-15 02:51 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/phase1_inventory.py | 73e204b3e09f37c6e3c139007a388374 | 2026-11-19 22:39 |
 | tools/phase2-finish.ps1 | a1d22b553ad540e32f62f313152a1db4 | 2026-11-20 02:52 |
-| tools/phase2.py | e8f13f1cb0756af8630d3726a6329e1e | 2026-11-20 02:51 |
+| tools/phase2.py | e8f13f1cb0756af8630d3726a6329e1e | 2026-11-24 16:09 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
 | tools/progress.js | 494431f921af8067044dbc825cf1a359 | 2026-11-12 08:17 |
-| tools/publish.js | b39db43db8cd395e3e727bb33b5edbad | 2026-11-12 19:26 |
+| tools/publish.js | 6dd6af790c240294c80dbbb2d5beb433 | 2026-11-24 16:09 |
 | tools/publish.ps1 | 31d64a574e16e97d25e685210508e658 | 2026-11-07 00:03 |
 | tools/qbank_audit.py | 315f08b650de3b11ae9360118af453ea | 2026-08-11 08:18 |
 | tools/qbank_batch.py | 14a400a31cfd51c1b46fe551c93f6c3d | 2026-07-28 18:43 |
@@ -82,7 +88,7 @@
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
 | tools/test-ui.js | e44da26b21707bc27627b02f674c8660 | 2026-11-19 21:38 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
-| tools/writing_ladder.py | bb57c9ee23f2ddd5bae3d95cd3f140d2 | 2026-11-19 21:38 |
+| tools/writing_ladder.py | 36994b6ed0cf4978094db95427c2214c | 2026-11-24 16:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 4858d9a779a37c52359940233052626d | 2026-11-15 10:07 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |

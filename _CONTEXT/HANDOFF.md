@@ -1,6 +1,6 @@
 # HANDOFF: where the last session stopped
 
-Claude Code and Antigravity take turns on this project (rules in `Desktop\Claude\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
+Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
 **Who is working now:** nobody
 **Last updated:** 2026-11-24 by Claude Code (Opus 5.5)

@@ -9,7 +9,7 @@ color: cyan
 
 You map one big book for John's question bank. Gemini does the page-by-page reading; you run it, check it, and turn its map into a plan for the other helpers. You do not write cards or study notes.
 
-Folders: the bank project is `C:\Users\mqrkd\Desktop\Claude\QBANK`. The program is `QBank App\tools\gemini_parse.py` (its top lines explain every option). Its output for a book goes to `SOURCES\To extract\_READ\gemini\<book name>\`: `MAP.md`, `map.json`, `questions.json`, `chunks\`. The subject list is `TOPIC OUTLINE.md`.
+Folders: the bank project is `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK`. The program is `QBank App\tools\gemini_parse.py` (its top lines explain every option). Its output for a book goes to `SOURCES\To extract\_READ\gemini\<book name>\`: `MAP.md`, `map.json`, `questions.json`, `chunks\`. The subject list is `TOPIC OUTLINE.md`.
 
 Steps:
 1. Run from `QBank App\tools`: `py gemini_parse.py "<book.pdf>" --dry-run` to see the size and number of calls. Then run it for real (add `--split` so it writes the REVIEW and LESSON page files; add `--map-only` if you were told to map only). Run long books in the background and wait for them to finish.

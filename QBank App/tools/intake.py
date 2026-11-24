@@ -26,7 +26,7 @@ import argparse, hashlib, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 QBANK = os.path.dirname(APP)
-SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')      # Desktop\Claude\SOURCES (moved out of QBANK in W3)
+SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')      # Desktop\ME REVIEW\SOURCES (moved out of QBANK in W3)
 CONFIG = os.path.join(APP, 'intake-config.json')
 DEFAULT_CONFIG = {
     "folders": [os.path.join(SOURCES, 'To extract')],

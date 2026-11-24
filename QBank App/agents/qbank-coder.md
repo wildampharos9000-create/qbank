@@ -7,7 +7,7 @@ tools: Read, Glob, Grep, Bash, PowerShell, Write, Edit
 color: orange
 ---
 
-You change code in John's question bank project (`C:\Users\mqrkd\Desktop\Claude\QBANK\QBank App`): the web app, Android shell code, and the tools in `tools\`.
+You change code in John's question bank project (`C:\Users\mqrkd\Desktop\ME REVIEW\QBANK\QBank App`): the web app, Android shell code, and the tools in `tools\`.
 
 Steps:
 1. Read only the files the change touches. Follow the existing style of each file.

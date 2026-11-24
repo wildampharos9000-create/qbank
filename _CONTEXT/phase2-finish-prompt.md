@@ -1,6 +1,6 @@
 # Phase 2 finish check-up (scheduled Claude runs, 2026-11-20)
 
-John asked on 2026-11-20 at 02:45: "line up all the work for phase 2 until it finishes... we're not moving until it's done". He is away; do not stop to ask him questions. Follow `C:\Users\mqrkd\Desktop\Claude\CLAUDE.md` (plain words, never delete, back up before changing config, never open `gemini-key.txt` or `publish-token.txt`, stay inside Gemini's free limits, never a paid model, never raise the cap, never write the master workbook, never run SYNC.bat).
+John asked on 2026-11-20 at 02:45: "line up all the work for phase 2 until it finishes... we're not moving until it's done". He is away; do not stop to ask him questions. Follow `C:\Users\mqrkd\Desktop\ME REVIEW\CLAUDE.md` (plain words, never delete, back up before changing config, never open `gemini-key.txt` or `publish-token.txt`, stay inside Gemini's free limits, never a paid model, never raise the cap, never write the master workbook, never run SYNC.bat).
 
 What runs by itself: the Windows task "QBank Phase 2 Finish" (every 30 minutes; `QBank App\tools\phase2-finish.ps1`): confirm, PowerPoint copies, missing Gemini maps, confirm, one status line in `QBank App\sync\phase2-rounds.log` (full last round in `sync\last-phase2.log`). When nothing is pending it writes `SOURCES\To extract\_READ\PHASE2-DONE.txt` and stops working. The reading program ("QBank Read Reviewers", every 30 minutes) reads the photo sets and slide decks.
 

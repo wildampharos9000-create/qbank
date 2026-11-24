@@ -8,7 +8,7 @@ numbers (the same engine rules as `QBank App\\web\\js\\drill.js`), its hint, its
 worked steps and its answers in folded callouts.
 
   py drill_to_md.py "<id>.drill.json" [more.drill.json ...]
-  py drill_to_md.py --all [--vault "<PROJECT folder>"]     every drill in the vault
+  py drill_to_md.py --all [--vault "<READINGS folder>"]     every drill in the vault
   py drill_to_md.py --all --check                          list copies missing or out of date
 
 The draw is fixed by the item id, so running again gives the same numbers and an
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_VAULT = HERE.parents[3].parent / "PROJECT"       # ...\Desktop\Claude\PROJECT
+DEFAULT_VAULT = HERE.parents[3].parent / "READINGS"      # ...\Desktop\ME REVIEW\READINGS
 
 FUNCS = {
     "sqrt": math.sqrt, "ln": math.log, "log": math.log10, "exp": math.exp, "abs": abs,
@@ -208,7 +208,7 @@ def target_of(json_path, d):
 
 def area_of(json_path, vault):
     try:
-        parts = json_path.relative_to(vault / "Subjects").parts
+        parts = json_path.relative_to(vault).parts
         return parts[0] if len(parts) > 1 else ""
     except ValueError:
         return ""
@@ -224,7 +224,7 @@ def main():
     vault = Path(a.vault)
     files = [Path(f) for f in a.files]
     if a.all:
-        files += sorted((vault / "Subjects").rglob("*.drill.json"))
+        files += sorted(vault.rglob("*.drill.json"))
     if not files:
         ap.error("give a .drill.json file or --all")
     bad = 0

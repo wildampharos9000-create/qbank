@@ -193,27 +193,35 @@ Write the plan and confirm it with the user before writing prose:
   subject; fuels and combustion to combustion; fans and pumps to fluid
   machinery. Cross-link both ways. **File by topic outline, not by which course
   the deck came from.**
-- **Vault convention**: vault root `C:\Users\mqrkd\Desktop\Claude\PROJECT\Subjects\`,
-  groups `Mathematics`, `Power and Industrial Plant Engineering`,
-  `Machine design`. Each subject folder holds `N. Course Overview.md`, numbered
-  notes `N.x Title.md` at the subject root, `Images\`, `Reading Packs\`,
-  `QBANK data\`. No colons in file names.
-- **Superseded packs** move out of the vault to `Desktop\Claude\_Archive\` (same
+- **Vault convention** (READINGS layout, 2026-11-24): vault root
+  `C:\Users\mqrkd\Desktop\ME REVIEW\READINGS\`, four group folders:
+  `Power and Industrial Plant Engineering`, `Machine Design, Materials and Shop Practice`,
+  `Mathematics, Engineering Economics and Basic Engineering Sciences`, `Other Subjects`
+  (curriculum courses outside the board groups). Each course folder holds
+  `Course Overview.md` and its topic list at the root, then `Reading Packs\` (packs
+  `N.x Title.md`, reviewers, their drills), `Notes\` (topic and concept notes),
+  `Images\` (every picture) and `Reference\` (book notes, corrections registers).
+  Every note carries `area`, `subject`, `semester` and `type` properties (for
+  Obsidian views and a later Notion import). No colons in file names.
+- **Primers are retired** (John, 2026-11-24): the old weekly primers are in
+  `_Archive\Vault reorganization 2026-11-24\Primers`; their useful content is
+  folded into the reading pack of the same lesson when that pack is written.
+- **Superseded packs** move out of the vault to `Desktop\ME REVIEW\_Archive\` (same
   sub-path; since W4, 2026-11-19 the vault keeps no `_Superseded` folders)
   with a manifest table mapping every old section to its new home. Nothing is
   deleted.
 
 ### How the app picks packs up (`QBank App\tools\build-data.js`)
 
-- A note with `type: reading-pack` anywhere under `PROJECT\Subjects` (outside
-  `_` folders and outside a `Reading Packs` folder) becomes a **Library pack**,
+- A note with `type: reading-pack` anywhere under `READINGS` (outside
+  `_` folders) becomes a **Library pack**,
   listed under its frontmatter `subject`, which must match a course name. The
   leading number in the file name (`9.8`, `14.4`) orders it.
 - File names containing `Day` or `Night` are **left out of the Library**.
   Day-mode packs are for Obsidian reading.
-- A `reading-pack` or `formula-sheet` inside a `Reading Packs` folder is listed
-  as a **reviewer** on the Review tab instead. So is every note in
-  `PROJECT\PIPE TUTOR`.
+- A `formula-sheet` inside a `Reading Packs` folder, and any `type: reviewer`
+  note, is listed as a **reviewer** on the Review tab. So is every note in
+  `TUTORS\PIPE TUTOR`.
 - Figures are found by file name anywhere in the vault (`![[name.png]]`) and
   shrunk to WebP. A name that does not resolve is reported as "pack image not
   found" in the sync log.
@@ -505,7 +513,7 @@ diagram:
 
 After filing, update every map that points at the notes: the subject's
 `N. Course Overview.md`, any subject index note (`PPE Index.md`,
-`MD Index.md`), `Subjects\ME BOARDS - Master Topic Index.md`, and source-index
+`MD Index.md`), `ME BOARDS - Master Topic Index.md`, and source-index
 rows in sibling notes. Fix broken links met on the way.
 
 ## Savepoints and resume
@@ -578,7 +586,7 @@ topic) go into the same drill as another section, not into a new file.
 
 - Write Markdown and figures straight into the vault folder on the PC.
 - Do not write a file when a chat answer would do; do not create duplicate
-  variants of an existing pack; never delete (retire to `Desktop\Claude\_Archive`, outside the vault).
+  variants of an existing pack; never delete (retire to `Desktop\ME REVIEW\_Archive`, outside the vault).
 - Close with the project routine: entry in `QBANK\_CONTEXT\logs\study-material.md`
   (what was filed where, corrections that matter, checks run and not run),
   open items in `OPEN.md`.

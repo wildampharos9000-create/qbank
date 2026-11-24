@@ -22,9 +22,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 QBANK = HERE.parent.parent                      # ...\QBANK
-ROOT = QBANK.parent                             # ...\Desktop\Claude
+ROOT = QBANK.parent                             # ...\Desktop\ME REVIEW
 OUTLINE = QBANK / "TOPIC OUTLINE.md"
-VAULT = ROOT / "PROJECT" / "Subjects"
+VAULT = ROOT / "READINGS"
 LADDER = QBANK / "_CONTEXT" / "WRITING-LADDER.md"
 
 # Old or alternate names a note's `subject:` may carry -> the outline's course name.

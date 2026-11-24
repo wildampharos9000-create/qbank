@@ -37,9 +37,9 @@ the source and note that the full treatment is missing.
 
 ## What the app does with it (`QBank App\tools\build-data.js`)
 
-- A note with `type: reviewer` anywhere under `PROJECT\Subjects`, or a
+- A note with `type: reviewer` anywhere under `READINGS`, or a
   `reading-pack` / `formula-sheet` inside a `Reading Packs` folder, or any note
-  in `PROJECT\PIPE TUTOR` is listed on the **Review tab** under its `subject`.
+  in `TUTORS\PIPE TUTOR` is listed on the **Review tab** under its `subject`.
 - `drill: <id>` in the frontmatter links the reviewer to `<id>.drill.json`;
   the drill shows under **Lesson drills** on the Review tab and as a Drill
   button on the reviewer.
@@ -48,7 +48,7 @@ the source and note that the full treatment is missing.
 
 ## The reviewer note
 
-File: `Subjects\<Group>\<Subject>\Reading Packs\<Lesson title> - Reviewer.md`.
+File: `<Group>\<Subject>\Reading Packs\<Lesson title> - Reviewer.md`.
 
 ```markdown
 ---
@@ -207,7 +207,7 @@ The `ask` is a short prompt; the `reveal` is the formula or a one-sentence answe
    source text alone. Check afterwards that every number and formula is
    unchanged.
 6. Check:
-   - `python "QBank App\skills\reviewer-builder\scripts\reviewer_lint.py" "<note>.md" --vault "C:\Users\mqrkd\Desktop\Claude\PROJECT"`
+   - `python "QBank App\skills\reviewer-builder\scripts\reviewer_lint.py" "<note>.md" --vault "C:\Users\mqrkd\Desktop\ME REVIEW\PROJECT"`
    - `"QBank App\buildtools\node\node.exe" "QBank App\skills\reviewer-builder\scripts\drill_check.js" "<id>.drill.json"`
      (draws fresh numbers 300 times per problem with the app's own engine;
      fails on a missing value, an impossible `ensure` or a leftover `{{...}}`).
@@ -218,7 +218,7 @@ The `ask` is a short prompt; the `reveal` is the formula or a one-sentence answe
 
 ## PIPE TUTOR output
 
-The tutor project writes into `PROJECT\PIPE TUTOR` (its delivery inbox; its
+The tutor project writes into `TUTORS\PIPE TUTOR` (its delivery inbox; its
 own instructions are `Tutor Context - Vault and Output Addendum.md`). Notes
 there appear on the Review tab as they are. When a tutor note is worth
 keeping, file it into the subject's `Reading Packs\` with the frontmatter
@@ -227,10 +227,13 @@ once). Do not move or delete tutor files without asking.
 
 ## Project profile
 
-- Group names in the bank: MESL (Mathematics), PIPE, MD. Vault group folders:
-  `Mathematics`, `Power and Industrial Plant Engineering`, `Machine design`.
+- Group names in the bank: MESL (Mathematics), PIPE, MD. Vault group folders
+  (READINGS, 2026-11-24): `Power and Industrial Plant Engineering`,
+  `Machine Design, Materials and Shop Practice`,
+  `Mathematics, Engineering Economics and Basic Engineering Sciences`, `Other Subjects`.
+  Reviewers go in the course's `Reading Packs\` folder with `type: reviewer`.
 - Exemplars: the seven Machine Design 1 reviewers and `md1-*.drill.json` in
-  `Subjects\Machine design\Machine Design 1\Reading Packs\`; for formula
+  `Machine Design, Materials and Shop Practice\Machine Design 1\Reading Packs\`; for formula
   sheets, `PIPE TUTOR\Geothermal and Combined Cycle - Formula Sheet.md`.
 - John's preferences that bind here: every calculation step on its own line,
   units carried, boxed answers, minimal prose, plain headings, corrections in

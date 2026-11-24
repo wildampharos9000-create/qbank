@@ -145,10 +145,10 @@ if (fs.existsSync(wikiDir)) {
 // folder whose name starts with "_" (e.g. _Superseded) are left out.
 // Packs are filed under _packs/<subject>/ and listed under their subject area,
 // which is the frontmatter "subject" field and must match a course name.
-const PACK_ROOT = process.env.QB_PACKS || path.join(SRC, '..', 'PROJECT', 'Subjects');
+const PACK_ROOT = process.env.QB_PACKS || path.join(SRC, '..', 'READINGS');
 // Reviewers written in the PIPE TUTOR project land in this folder (its delivery inbox).
 // Every note in it is listed on the app's Review screen, next to the reviewers in the vault.
-const TUTOR_ROOT = process.env.QB_TUTOR || path.join(SRC, '..', 'PROJECT', 'PIPE TUTOR');
+const TUTOR_ROOT = process.env.QB_TUTOR || path.join(SRC, '..', 'TUTORS', 'PIPE TUTOR');
 const IMG_RE = /\.(png|jpe?g|gif|webp|svg)$/i;
 function parseFrontmatter(text) {
   if (!text.startsWith('---')) return { fm: {}, body: text };
@@ -190,14 +190,15 @@ if (fs.existsSync(PACK_ROOT)) {
     const { fm, body } = parseFrontmatter(raw);
     const fromTutor = tutorSet.has(p);
     // tutor notes carry `area:`; instructions for the tutor itself are not study material
-    if (fromTutor && (/^Tutor Context/i.test(base) || fm.type === 'index')) continue;
+    if (fromTutor && (/Tutor Context/i.test(base) || fm.type === 'index')) continue;
     const subject = fm.subject || (fromTutor ? (fm.area || 'PIPE Tutor') : path.basename(path.dirname(p)));
     const safeSubject = subject.replace(/[\/:*?"<>|]/g, '-');
-    // REVIEWER: the short exam-focused notes. Anything typed "reviewer", plus the reading
-    // packs and formula sheets kept in a "Reading Packs" folder (the summarized versions of the lessons).
-    // These are listed at the top of the Library, and may name a drill to go with them.
+    // REVIEWER: the short exam-focused notes. Anything typed "reviewer", plus the formula sheets
+    // kept in a "Reading Packs" folder. Since the READINGS layout (2026-11-24) every reading pack lives
+    // in its course's "Reading Packs" folder and is always a Library pack, never a reviewer.
+    // Reviewers are listed at the top of the Library, and may name a drill to go with them.
     const inPackFolder = /(^|[\\/])Reading Packs([\\/]|$)/i.test(path.dirname(p));
-    if (fromTutor || fm.type === 'reviewer' || (inPackFolder && (fm.type === 'reading-pack' || fm.type === 'formula-sheet'))) {
+    if (fromTutor || fm.type === 'reviewer' || (inPackFolder && fm.type === 'formula-sheet')) {
       // a tutor note already filed in the vault under the same name is listed once (the vault copy)
       if (reviewerTitles.has(base.toLowerCase())) continue;
       reviewerTitles.add(base.toLowerCase());

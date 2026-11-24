@@ -15,7 +15,7 @@
  *   app/manifest.json, app/www/...   the app the phone downloads
  *   bank/<Subject Area>.json         a readable copy of MASTER Question Bank.xlsx, one file per
  *                                    subject area (written here; the workbook stays the master)
- *   notes/...                        the Obsidian vault (PROJECT folder): every .md note and
+ *   notes/...                        the Obsidian vault (READINGS folder): every .md note and
  *                                    the images the notes use; PDFs and other files stay on the PC
  *   sync/...                         written by the phone (edits, card marks, progress); never
  *                                    touched by this script
@@ -97,7 +97,7 @@ function collectBank() {
 }
 const IMG = /\.(png|jpe?g|gif|webp|svg)$/i;
 function collectNotes() {
-  const vault = process.env.QB_VAULT || path.join(APP, '..', '..', 'PROJECT');
+  const vault = process.env.QB_VAULT || path.join(APP, '..', '..', 'READINGS');
   if (!fs.existsSync(vault)) { console.log('No vault at ' + vault + '; notes/ is left as it is.'); return false; }
   const mds = [], imgs = {};
   (function walkV(dir, rel) {

@@ -12,7 +12,7 @@
 | `QBank App\` | The phone app: its code, build scripts and backups. |
 | (outside this folder) `..\_Archive\` | Old copies kept for safety (moved here 2026-11-19): the original workbooks, older merges, old backups, LOOKSFAM, old work files. John clears it by hand. |
 
-The Obsidian vault is the separate `PROJECT` folder next to this one.
+The Obsidian vault is the separate `READINGS` folder next to this one.
 
 ## What is on GitHub and what stays on this PC
 
