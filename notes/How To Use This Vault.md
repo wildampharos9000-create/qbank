@@ -47,45 +47,29 @@ Restart Obsidian. You should land on Home + Scratchpad every time.
 ## 2. The layout, and why it's shaped this way
 
 ```
-Home.md                  ← the map. Start here.
-(topic ladder: QBANK\TOPIC OUTLINE.md, outside the vault; folder names follow it. The old TAXONOMY.md copies are in Desktop\Claude\_Archive.)
-Study Tracker.base       ← the filterable database view
-Scratchpad.md            ← working space, disposable
+Home.md                  <- the map. Start here.
+Study Tracker.base       <- the filterable database view
+Scratchpad.md            <- working space, disposable
+ME BOARDS - Master Topic Index.md
+(topic ladder: QBANK\TOPIC OUTLINE.md, outside the vault; course folder names follow it)
 
-Subjects/                ← study material, built for the board exam
-  Primers - Home.md
-  ME BOARDS - Master Topic Index.md
-  Mathematics/                            ← Group I  (board-subject: MATH)
-  Power and Industrial Plant Engineering/ ← Group II (board-subject: PIPE)
-    Power Plant Engineering/
-      PPE Index.md
-      Reading Packs/     ← day-partitioned study documents
-      Elements/          ← one folder per plant component
-      Reference/         ← lookup material, not lessons
-      Topics/            ← question-bank cross-reference notes
-      Problem Set 1/, Project/, Midterm Drills/, Printables/  ← ME 414 coursework
-    Thermodynamics 1/, Thermodynamics 2/   ← these two use QBANK data/ instead of Topics/
-    Refrigeration Systems/, Fluid Machineries/, …
-  Machine design/                         ← Group III (board-subject: MD)
-    Machine Design 1/
-      MD Index.md
-    …
-  <each group>/Primers/<GROUP> - Week N/  ← weekly primer notes
-  (each subject: Course Overview, <Subject> - Topic List, Topics/)
+Power and Industrial Plant Engineering/                             <- board group (board-subject: PIPE)
+Machine Design, Materials and Shop Practice/                        <- board group (board-subject: MD)
+Mathematics, Engineering Economics and Basic Engineering Sciences/  <- board group (board-subject: MATH)
+Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, electives, Project Study
+  <Course>/              <- the same five parts in every course
+    Course Overview.md, <Course> - Topic List.md
+    Reading Packs/       <- reading packs, reviewers, drills
+    Notes/               <- topic, concept and cross-reference notes; project folders keep their subfolders
+    Images/              <- every picture
+    Reference/           <- book notes, formula lists, corrections registers
 
-Coursework/              ← graded deliverables and non-board courses
-  ME Laboratory 1–3/, OJT/, Electives, Project Study, …
-
-PIPE TUTOR/              ← delivery inbox for the tutor project, not a home
-Personal/                ← non-engineering notes
-_templates/              ← skeletons for new notes
-(old versions now go to Desktop\Claude\_Archive, not into the vault)
-TaskNotes/               ← plugin-managed, leave alone
+_templates/              <- skeletons for new notes
+(old versions and the retired primers go to Desktop\ME REVIEW\_Archive, not into the vault;
+ the tutor projects are in Desktop\ME REVIEW\TUTORS)
 ```
 
-The three group folders are named in full. `MATH`, `PIPE` and `MD` survive only as the `board-subject` property and inside primer week folder names.
-
-**Subjects vs Coursework** is the one distinction worth internalising. Subjects holds material that stays useful until the board exam. Coursework holds things with a due date. The same topic legitimately appears in both — the ME 414 lectures produced most of the IPE reading packs — but a problem set is coursework even when its content is board-relevant.
+The group folders are named in full. Year and semester are not folders: every note has a `semester` property, so the Study Tracker (and Notion later) can sort by either.
 
 ---
 
@@ -98,7 +82,8 @@ Every note carries:
 | Field | What it holds |
 |---|---|
 | `type` | `reading-pack`, `element`, `reference`, `index`, `formula-sheet`, `concept-notes` |
-| `area` | Board group, as the notes already write it (`Mathematics, Engineering Economics & Basic Engineering Sciences`, `Machine Design, Materials and Shop Practice`, `Power and Industrial Plant Engineering`). The course name goes in `subject`, named exactly as a heading in `QBANK\TOPIC OUTLINE.md`. |
+| `area` | Group folder name, in full (`Power and Industrial Plant Engineering`, `Machine Design, Materials and Shop Practice`, `Mathematics, Engineering Economics and Basic Engineering Sciences`, `Other Subjects`). The course name goes in `subject`. |
+| `semester` | Year and semester in the curriculum, e.g. `3rd Year - 2nd Semester` |
 | `topic` | The chapter-level subject |
 | `subtopic` | A list. What's actually inside. |
 | `source` | Which deck, book, or reviewer it came from |
@@ -149,8 +134,8 @@ Bookmark `Home.md`, `Study Tracker.base`, and the two subject indexes (Ctrl+P �
 
 ## 6. Adding new material
 
-1. **Decide Subjects or Coursework.** Does it expire with a class, or does it stay useful until the board?
-2. **Put it in the right subject folder.** Reading packs get their own subfolder *if they have images*; a single-file pack can sit loose.
+1. **Pick the group and course.** Board courses go in their group; other curriculum courses in `Other Subjects`.
+2. **Put it in the right part of the course folder:** `Reading Packs/`, `Notes/`, `Images/` or `Reference/`.
 3. **Insert the template** and fill the frontmatter. Don't skip this.
 4. **Link it from the subject index** so it's reachable by hand, not just by search.
 
@@ -162,5 +147,5 @@ On images: attachments now land beside the note that uses them. Embeds are wikil
 
 - **`Steam Power Plant Components - 3 Day/` uses relative `images/` links**, unlike every other note, which uses wikilink embeds. That note and its folder must move together or the figures break. Its `README_DELIVERY_NOTE.md` is also stale: it instructs you to extract a zip you already extracted, and the 49 images are present.
 - **A source-deck contradiction is flagged in the 3-Day pack, section 2.5.2.** The deck's condenser vacuum-efficiency formula doesn't match how its own worked example computes the same quantity two slides later. The pack gives both and argues for one. Worth settling before the exam rather than during it.
-- **Old versions live in `Desktop\Claude\_Archive`** (since 2026-11-19), not in the vault. Nothing has been deleted. Clear `_Archive` yourself once you've confirmed you don't want anything back.
+- **Old versions live in `Desktop\ME REVIEW\_Archive`** (since 2026-11-19), not in the vault. Nothing has been deleted. Clear `_Archive` yourself once you've confirmed you don't want anything back.
 - **The Week 1 primer notes are outdated and carry no frontmatter.** All nineteen are therefore invisible to the tracker. Left as-is deliberately; they are not a current entry point.
