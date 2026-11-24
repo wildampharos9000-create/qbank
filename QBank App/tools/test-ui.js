@@ -839,6 +839,18 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
     w.history.back(); await sleep(250);
     ok(w.location.hash.includes('driller/run') && $('#screen .drill-stem') && $('#screen .drill-stem').textContent === stemBefore, 'Back returns to the same problem with the same numbers');
   }
+  // solving guide on Drill topic screen
+  await go('#/driller/topic?id=md1-keys'); await sleep(150);
+  const gBtn = $('#screen .topic-guide');
+  ok(!!gBtn, 'topic screen shows Solving Guide button for md1-keys');
+  if (gBtn) {
+    gBtn.click(); await sleep(100);
+    const sh = $('.sh.open');
+    const sgCards = $$('.sh.open .sg-card');
+    ok(!!sh && sgCards.length === 3 && $$('.sh.open .katex').length > 0, 'Solving Guide sheet opens with 3 pattern cards and KaTeX math');
+    const cancelBtn = $('.sh.open .sh-cancel');
+    if (cancelBtn) { cancelBtn.click(); await sleep(100); }
+  }
   await go('#/driller'); await sleep(150);
 
   // ---------- card management ----------

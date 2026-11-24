@@ -13,7 +13,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`, "Checkpoint 2026-11-24"): batches 1-33 and 36 done (bank 23,324). Still open: batch 34 part 3 (`PIPE ALCO Book`), batch 35 (`Capote Plant`), batch 37 (`Faires` chunks 1-8), and batch 38 (`Cengel` chunks 1-10) in smaller 30-50 page chunks.
 - Before Phase 3c (writing packs):
   - Full map for four sampled books: `MD Elements 09`, `Machine Design Reviewer`, `Khurmi's Machine Design`, `PIPE ALCO Book`.
-  - Wave B of `SUGGESTIONS-2026-11-24.md` (approved by John 2026-11-24, Claude's version + targeted declauding edits in S5): S4 (slim skill/agent files, keep drill format & card-builder rules), S5 (Gemini draft template + targeted declauding edits), S10 (`sync-claude-config.ps1` with `-Zip`), plus S1 (narrowed conditional image rule) & S6 chunk guidance in skill/agent prompts.
+  - Wave B of `SUGGESTIONS-2026-11-24.md` (approved by John 2026-11-24): `gemini_draft.py` `--mode textbook|fragments` (S5), `study-writer` S1/S5/Phase 3c-1 updates, `_CONTEXT\CONTENT-TYPES.md`, `tools\topic_brief.py`, and the Drill Solving Guide UI (`md1-keys` seeded) are done. Still to finish before Phase 3c: S4 (slim skill/agent files, keep drill format & card-builder rules), S10 (`sync-claude-config.ps1` with `-Zip`), plus extraction S1/S6 prompt updates.
 
 ## Cards still UNCHECKED & bank repairs
 - Bank text/display repairs still open:

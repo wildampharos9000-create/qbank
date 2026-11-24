@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 19:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 20:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24158 cards** in 154 sheets; workbook saved 2026-11-24 19:32
@@ -9,18 +9,23 @@
 - newest backup: `backups\master-pre-classify-20261124-193125.xlsx` (63 backups kept)
 
 ## App
-- web/manifest.json version **20261124-193245** (built 2026-11-24T11:32:45.606Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261124-200032** (built 2026-11-24T12:00:32.650Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-24 19:33
-- phone-edits.json from 2026-11-24 19:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-24 20:00
+- phone-edits.json from 2026-11-24 20:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-24 19:30): 346 questions found, 188 already in the bank, 158 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-24 20:00): 432 questions found, 205 already in the bank, 227 new
 - card classifier last run 2026-11-24 19:32; 14 cards changed, 0 left alone because they had changed.
 - study vault: 29 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261124-193245 (was 20261124-190230); note: Synced from the PC
+- added `tools/topic_brief.py` (md5 e6786815422f16f336dc7787d02ad08c)
+- changed `tools/gemini_draft.py` (md5 0a30ea40b26b6889e4074724002cefef, was 760289ae; file time 2026-11-24 20:13)
+- changed `tools/test-ui.js` (md5 191d58c99bc3ff63910d0830ae36516d, was e44da26b; file time 2026-11-24 20:13)
+- changed `web/css/app.css` (md5 c3043ac45bf3e81535793898294c4fa7, was 4858d9a7; file time 2026-11-24 20:13)
+- changed `web/js/drill.js` (md5 a6671ddf43cf5fbd19c50c85e1a0574a, was b24c5141; file time 2026-11-24 20:13)
+- app published as version 20261124-200032 (was 20261124-193245); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -50,7 +55,7 @@
 | tools/context.py | dcc9c187d39173772329a703910cb8f2 | 2026-11-24 16:15 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
-| tools/gemini_draft.py | 760289ae8a4788959e57a6a92958455a | 2026-11-19 19:35 |
+| tools/gemini_draft.py | 0a30ea40b26b6889e4074724002cefef | 2026-11-24 20:13 |
 | tools/gemini_parse.py | 6fbdffecd58892e8ab0e94ca24f55f82 | 2026-11-24 17:47 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
 | tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:15 |
@@ -83,16 +88,17 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
-| tools/test-ui.js | e44da26b21707bc27627b02f674c8660 | 2026-11-19 21:38 |
+| tools/test-ui.js | 191d58c99bc3ff63910d0830ae36516d | 2026-11-24 20:13 |
+| tools/topic_brief.py | e6786815422f16f336dc7787d02ad08c | 2026-11-24 20:11 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | 36994b6ed0cf4978094db95427c2214c | 2026-11-24 16:15 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
-| web/css/app.css | 4858d9a779a37c52359940233052626d | 2026-11-15 10:07 |
+| web/css/app.css | c3043ac45bf3e81535793898294c4fa7 | 2026-11-24 20:13 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | ae9452bed043eba8e800d36f29ffb300 | 2026-11-15 10:07 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
-| web/js/drill.js | b24c51416db020d4654e76ce724f7969 | 2026-11-17 10:15 |
+| web/js/drill.js | a6671ddf43cf5fbd19c50c85e1a0574a | 2026-11-24 20:13 |
 | web/js/parser.js | db51308540620816c3747b155465bb4d | 2026-11-12 15:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
 | web/js/store.js | 7b1752a770e350741f1cc1c44b9a423c | 2026-11-19 20:16 |

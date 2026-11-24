@@ -5,11 +5,16 @@ description: Write a reviewer for one lesson or topic of John's ME board study -
 
 # Reviewer Builder
 
-> **On hold until next semester (John, 2026-11-19).** The semester has ended, so
+> **On hold until next semester (John, 2026-11-19; updated 2026-11-24).** The semester has ended, so
 > only reading packs are written now (`reading-pack-builder`, in the order of
-> `QBANK\_CONTEXT\WRITING-LADDER.md`). Do not write a reviewer or a new formula
-> sheet unless John asks for one in that same message. Reviewers start again
-> next semester, for that semester's current lessons. The lesson drill format
+> `QBANK\_CONTEXT\WRITING-LADDER.md`). Do not write a reviewer or a standalone
+> formula sheet unless John asks for one in that same message; formula sheets stay
+> inside each reading pack (`Appendix A`). Lesson drills (`.drill.json` + Markdown
+> copy) are active now **only** for the four priority subjects: `Machine Design 1`,
+> `Machine Design 2`, `Power Plant Engineering` (`Power Plant Design with Renewable Energy`),
+> and `Industrial Plant Engineering` (paused until next semester for all other subjects).
+> When reviewers resume next semester, they will draw directly from each reading pack
+> and its `Board-Exam Solving Guide (Under 3 Minutes)`. The lesson drill format
 > below is still the reference for pack drills; `reading-pack-builder` says how a
 > pack's drill and its Markdown copy are made.
 

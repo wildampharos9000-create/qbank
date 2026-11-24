@@ -12,6 +12,7 @@ Usage (from QBank App\\tools):
   py gemini_draft.py "<lesson.pdf>" --title "..." --pages 10-60                  only some pages
   py gemini_draft.py "<folder of photos or PDFs>" --title "..."                  photos / several small files as one lesson
   --subject "Machine Design"  gives Gemini the subject (default: Mechanical Engineering)
+  --mode textbook|fragments   textbook = keep chapter flow in pack skeleton (default); fragments = tag scattered materials
   --model, --rpm, --pages-per-call, --daily-cap, --redo  work as in gemini_parse.py
 
 The draft is written to  To extract\\_READ\\gemini\\_drafts\\<title>.md  (finished parts are kept in a .parts folder,
@@ -24,19 +25,44 @@ import gemini_parse as gp
 
 DRAFT_ROOT = os.path.join(gp.OUT_ROOT, '_drafts')
 
-PROMPT = """You are helping a Mechanical Engineering student who is preparing for the board exam.
+PROMPT_TEXTBOOK = """You are helping a Mechanical Engineering student who is preparing for the Philippine ME board exam.
 Read the attached pages ({what} "{source}", pages {first}-{last} of {total}; the attachment's page 1 is page {first}).
-Subject: {subject}. Lesson: "{title}". This is part {part} of {parts} of the lesson.
+Subject: {subject}. Lesson: "{title}". This is part {part} of {parts} of the lesson. Mode: Textbook-Anchored (preserve chapter flow).
 
-Write first-draft TEACHING NOTES for these pages, so a reader can skip the lecture and still solve the problems:
-- Markdown. Use "###" headings for the sections you find. Do not add an introduction or a conclusion for the whole lesson.
-- Explain in plain full sentences. Define every term the first time it appears. Keep the lesson's own order.
-- Formulas in LaTeX: inline $...$, display $$...$$. Define every symbol and give its unit right after the formula.
-- Keep every worked example, with the numbers exactly as printed and the steps in order. Do not solve new problems.
-- End each section's first line with its page tag, written like [p.{first}] (use the attachment page numbering above).
-- Where a page has a diagram, chart, table or figure that the lesson needs, put a line "FIGURE p.NN: <what it shows, labels and values>" at the right place in the text.
-- Where something is unreadable, cut off or you are not sure of a number, write "[UNCLEAR p.NN: <what>]". Never guess a number.
-- Use only what is on these pages. Do not add facts from memory. Do not praise, apologise or comment on the task."""
+Write a first-draft READING PACK SKELETON in Markdown, keeping the source's exact section hierarchy and teaching order:
+- Use "##" / "###" headings matching the source sections. End each heading line with its page tag [p.NN] (use the attachment page numbering above). Do not add an introduction or conclusion for the whole lesson.
+- Explain mechanisms plainly in full sentences (no fluff or AI-style openers). Define every symbol and unit right after a formula.
+- Format definitions as callouts:
+  > [!info] <Term>
+  > <Definition and one-line physical meaning.>
+  > Formula: $<...>$ | Units: <...> [p.NN]
+- Format exam-ready rules, empirical ranges, or board-ready facts as:
+  > [!tip] Quick fact
+  > <Fact> [p.NN]
+- Keep every worked example in full, with exact printed numbers and step-by-step substitution:
+  > [!example] Worked Example (<label>) [p.NN]
+  > <Problem statement and Basis>
+  > **Step 1.** ...
+  > > [!success] Answer: $<...>$
+- Formulas in LaTeX: inline $...$, display $$...$$.
+- Where a page has a diagram, chart, table, or figure, insert "FIGURE p.NN: <what it shows, labels, and values>".
+- Where a source states a local convention, empirical constant, or property-table basis (e.g., Keenan-Keyes vs. IAPWS, English vs. SI constants), mark "[CONVENTION/FLAG p.NN: <detail>]".
+- Where something is unreadable or cut off, write "[UNCLEAR p.NN: <what>]". Never guess a number.
+- Use only what is on these pages. Do not invent facts or comment on the task."""
+
+PROMPT_FRAGMENTS = """You are helping a Mechanical Engineering student who is preparing for the Philippine ME board exam.
+Read the attached pages ({what} "{source}", pages {first}-{last} of {total}; the attachment's page 1 is page {first}).
+Subject: {subject}. Lesson: "{title}". This is part {part} of {parts} of the lesson. Mode: Fragment-Assembled (scattered/review sources).
+
+Extract and tag the material cleanly in Markdown so a writer can assemble a cohesive reading pack without losing anything:
+- Group items under the topic/slide headings you see, tagging each heading or item with its page [p.NN] (attachment page numbering above).
+- Tag each piece naturally with its content type—for example [Concept], [Definition], [Quick Fact], [Standard/Convention], [Formula], [Worked Example], [Table/Figure], or a plain descriptive tag (such as [Troubleshooting] or [Design Loop]) if a new kind of material appears. Do not force items into an ill-fitting tag.
+- Formulas in LaTeX ($...$ / $$...$$), with every symbol and unit defined.
+- Keep every worked example and sample problem with exact printed numbers, steps, and printed answer.
+- Insert "FIGURE p.NN: <what it shows, labels, and values>" for every diagram, chart, or figure.
+- Mark any empirical rule, code reference, or convention that could differ between sources with "[CONVENTION/FLAG p.NN: <detail>]".
+- Mark unreadable parts with "[UNCLEAR p.NN: <what>]". Never guess a number.
+- Use only what is on these pages. Do not praise, apologise, or comment on the task."""
 
 
 def main():
@@ -44,6 +70,8 @@ def main():
     ap.add_argument('source', nargs='?')
     ap.add_argument('--title', help='lesson title (also the draft file name)')
     ap.add_argument('--subject', default='Mechanical Engineering')
+    ap.add_argument('--mode', choices=['textbook', 'fragments'], default='textbook',
+                    help='textbook = keep chapter flow in pack skeleton; fragments = tag scattered sources')
     ap.add_argument('--pages')
     ap.add_argument('--pages-per-call', type=int, default=20)
     ap.add_argument('--model', default=gp.DEFAULT_MODEL)
@@ -97,9 +125,10 @@ def main():
         if len(data) > 19e6:
             stopped = 'pages %d-%d are too big for one call; use --pages-per-call 10' % (x, y)
             break
-        prompt = PROMPT.format(what='set of files' if names else 'file', source=os.path.basename(src), first=x, last=y,
-                               total=total, subject=a.subject, title=a.title,
-                               part=pieces.index(pc) + 1, parts=len(pieces))
+        prompt_tpl = PROMPT_TEXTBOOK if a.mode == 'textbook' else PROMPT_FRAGMENTS
+        prompt = prompt_tpl.format(what='set of files' if names else 'file', source=os.path.basename(src), first=x, last=y,
+                                   total=total, subject=a.subject, title=a.title,
+                                   part=pieces.index(pc) + 1, parts=len(pieces))
         print('  pages %d-%d ...' % (x, y), end=' ', flush=True)
         try:
             res = gp.ask_text(key, a.model, data, prompt, wait)
@@ -124,9 +153,9 @@ def main():
     missing = [pc for pc in pieces if not os.path.exists(part_file(pc))]
     out = os.path.join(DRAFT_ROOT, stem + '.md')
     body = ['# %s - Gemini first draft' % a.title, '',
-            '> FIRST PASS by Gemini from "%s", pages %d-%d. Not checked: verify every number and formula against the '
+            '> FIRST PASS by Gemini (mode: %s) from "%s", pages %d-%d. Not checked: verify every number and formula against the '
             'page pictures, then write the real note. FIGURE lines are the diagrams to carry over; UNCLEAR lines need a '
-            'look at the page.' % (os.path.basename(src), first, last), '']
+            'look at the page.' % (a.mode, os.path.basename(src), first, last), '']
     if names:
         body += ['Pages are numbered across the files in name order: ' + ', '.join(
             '%d = %s' % (n + 1, names[n]) for n in range(first - 1, min(last, first + 29))) +

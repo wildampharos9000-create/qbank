@@ -204,11 +204,11 @@ Written by Claude Code (Opus 5.5) after checking each claim against the files. T
 | Q2 | Agree | Done |
 | Q3 | Agree with the problem, different fix | Done (copied the real skill) |
 | Q4 | Agree | Done 2026-11-24 (Antigravity, Wave A) |
-| S1 | Partly: a narrower rule | Not changed |
+| S1 | Partly: a narrower rule | study-writer S1 done; extractor prompt pending |
 | S2 | Agree | Built and tested 2026-11-24 (Antigravity, Wave A) |
 | S3 | Agree, thresholds as written plus a first-run check | Built and tested 2026-11-24 (Antigravity, Wave A), with John's opposite-word guard |
 | S4 | Agree, with two limits | Before Phase 3c |
-| S5 | Agree on the template; the writing pass stays | Before Phase 3c (John: targeted edits, not full rewrites) |
+| S5 | Agree on the template; the writing pass stays | `gemini_draft.py` modes & `study-writer` targeted-edits rule done 2026-11-24; pack-lint filler check optional |
 | S6 | Smaller chunks yes; keep about 5 helpers | Not changed |
 | S7 | Effort stays high; the classifier hint yes | Not changed |
 | S8 | Agree | Built and tested 2026-11-24 (Antigravity, Wave A) |

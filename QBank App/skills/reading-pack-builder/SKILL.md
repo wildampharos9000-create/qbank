@@ -28,25 +28,33 @@ This skill merges three older ones (2026-11-15, edit list batch E1):
 
 | Deliverable | Skill |
 |---|---|
-| Long teaching note (pack, subject page, note tree) | **this skill** |
-| Lesson drill for a pack (`.drill.json`, app Drill tab) and its Markdown copy | **this skill** ("The drill that goes with a pack" below); the file format is in `reviewer-builder` |
+| Long teaching note (pack, subject page, note tree) + 3-Minute Solving Guide | **this skill** |
+| Lesson drill for a pack (`.drill.json`, app Drill tab) and its Markdown copy | **this skill** ("The drill that goes with a pack" below); active now for the 4 priority subjects |
 | Short exam-focused reviewer (terms, formulas, worked answers, traps) | `reviewer-builder`, **on hold until next semester** |
 | New cards in the master workbook, review sets, Anki export | `card-builder` |
 | Cards read out of a source file | `question-extraction` |
 
-## Writing rule until next semester (John, 2026-11-19)
+## Writing rule until next semester (John, 2026-11-19; updated 2026-11-24)
 
-- **Reading packs only**, for every lesson. Do not write reviewers or new formula
-  sheets now; they start again next semester, for that semester's current
-  lessons. A request for a reviewer in this period: say it is on hold, offer the
-  pack instead, and write the reviewer only if John says so in that same message.
+- **Reading packs only**, for every lesson. Do not write reviewers or standalone
+  formula sheets now; formula sheets stay inside each reading pack (`Appendix A`),
+  and reviewers start again next semester for that semester's current lessons
+  (pulling from each pack and its Solving Guide). A request for a reviewer in
+  this period: say it is on hold, offer the pack instead, and write the reviewer
+  only if John says so in that same message.
+- **Lesson drills (`.drill.json` + Markdown copy):** priority NOW **only** for
+  the four priority subjects: `Machine Design 1`, `Machine Design 2`,
+  `Power Plant Engineering` (`Power Plant Design with Renewable Energy`), and
+  `Industrial Plant Engineering`. Paused until next semester for all other
+  subjects.
 - **Order**: the curriculum's course order. `QBANK\_CONTEXT\WRITING-LADDER.md`
   lists the courses (1st Year 1st Semester first) with their pack counts and
   names the next course; `py QBank App\tools\writing_ladder.py` rebuilds it
   after packs are added. Take lessons from the next course in that list unless
   John names a lesson. Lesson sources come from `SOURCES\` and the topic map.
-- **Each pack feeds** a lesson drill, a Markdown copy of that drill and, later,
-  formula sheets and practice problems (below).
+- **Each pack feeds** its `Board-Exam Solving Guide (Under 3 Minutes)`, Appendix A
+  formula sheet, and—for the 4 priority subjects—its lesson drill and Markdown
+  copy (`drill_to_md.py`).
 
 ## Pick the shape first
 
@@ -179,6 +187,32 @@ pdfimages -list deck.pdf ; pdfimages -png -p deck.pdf imgs/deck/i
   images, figure labels). OCR of formulas is unreliable: check every formula
   against the scan.
 
+## Phase 3c-1: Source-Aware Planning & Board Pattern Scan
+
+Before drafting any reading pack:
+
+1. **Read `QBANK\_CONTEXT\CONTENT-TYPES.md`** (the living content-type guide). If
+   the lesson introduces a type of material not yet listed there, decide the
+   cleanest presentation, use it, and append that type to `CONTENT-TYPES.md`.
+2. **Pick the writing mode from the sources:**
+   - **Mode A — Textbook-Anchored (`--mode textbook`):** When a published
+     textbook chapter or complete lecture deck already gives a coherent teaching
+     spine, keep its order intact; clean prose, preserve/redraw diagrams, and
+     layer board-review quick facts, local conventions, and traps on top.
+   - **Mode B — Fragment-Assembled (`--mode fragments`):** When working from
+     scattered handouts, compressed slides, or codes, group and sequence the
+     pieces using `CONTENT-TYPES.md`.
+3. **Run the free bank-pattern scan** before outlining:
+   `py "QBank App\tools\topic_brief.py" --subject "<Course>" --topic "<Topic>" --out "<work-folder>\topic-brief.md"`
+   Use it to see real MCQ/problem patterns, common unit traps, and flagged card
+   conflicts.
+4. **Apply the Authority & Conflict-Flagging Rule** (`CONTENT-TYPES.md`):
+   textbooks/modern standards prevail for physics, math, and modern property
+   tables (footnote slide/reviewer errors); Philippine statutes and PRC
+   board-fixed definitions prevail for local codes; genuine convention splits
+   stay clearly flagged beside the physics, in the 3-Minute Solving Guide, and
+   in Appendix B.
+
 ## Planning and filing
 
 Write the plan and confirm it with the user before writing prose:
@@ -251,6 +285,7 @@ frontmatter (see project profile)
 > [!note]                 where an assumption lives, what the board tests
 
 ## N. Self-checks         5 to 8 folded questions
+## Board-Exam Solving Guide (Under 3 Minutes)   [required for quantitative packs]
 ## Appendix A. Formula sheet
 ## Appendix B. Board traps
 ## Appendix C. Source index
@@ -261,6 +296,21 @@ frontmatter (see project profile)
 
 Worked examples sit inside the section that teaches their method, labelled with
 their problem-set number.
+
+### Board-Exam Solving Guide (Under 3 Minutes)
+
+For any quantitative or calculation topic, place this section right before
+`Appendix A. Formula sheet` (keep it brief for purely descriptive topics).
+Synthesize the topic's governing formulas with the real board problem patterns
+from `topic_brief.py` and the worked examples:
+- Group by recurring board problem type (e.g., *Pattern 1: Key sizing in shear vs. crushing*).
+- Under each pattern give four tight parts: **Spot it** (10-second trigger: givens/keywords),
+  **3-Minute Steps** (numbered calculator-ready sequence), **Traps & conventions**
+  (unit slips, gauge vs. absolute, local vs. textbook convention flags), and
+  **Sanity check** (quick magnitude or ratio check).
+- Mirror those patterns into `QBank App\drillbank\<id>.json` under `"solvingGuide"`
+  whenever a drillbank file exists for that topic, so the phone app shows them
+  on the Drill screen.
 
 ### Day mode (only when the user gives a day count)
 
@@ -529,9 +579,16 @@ multi-session pack.
 
 ## The drill that goes with a pack
 
-A pack with worked examples or a problem set gets a lesson drill, written in the
-same sitting (a pack with no numbers in it, such as a pure description lesson,
-gets recall items only).
+**Priority scope (John, 2026-11-24):** Build lesson drills (`.drill.json` and
+their Markdown copies) NOW **only** for the four priority subjects:
+`Machine Design 1`, `Machine Design 2`, `Power Plant Engineering` (`Power Plant
+Design with Renewable Energy`), and `Industrial Plant Engineering`. For all other
+subjects, skip the lesson drill until next semester (still populate
+`solvingGuide` in `QBank App\drillbank\<id>.json` if a Drill topic exists).
+
+For those four priority subjects, a pack with worked examples or a problem set
+gets a lesson drill written in the same sitting (a pack with no numbers in it,
+such as a pure description lesson, gets recall items only).
 
 1. File: `<id>.drill.json` in the pack's own folder; ids use the course prefix
    (`thermo2-gas-cycles`). The format (recall items, numeric items with fresh
@@ -563,11 +620,11 @@ topic) go into the same drill as another section, not into a new file.
 
 ## Verification and the declauding pass
 
-1. **Declauding pass** (required, John's rule 2026-11-14): run the `declauding`
-   skill on every new or rewritten prose section before delivery. It rewrites
-   model-sounding constructions; check afterwards that every number, formula,
-   citation and footnote survived unchanged. It does not touch math, tables,
-   code or quoted source text.
+1. **Declauding pass** (required, John's rule 2026-11-14; targeted edits 2026-11-24):
+   run `py "QBank App\skills\declauding\scripts\declaude_lint.py" "<pack>.md"`
+   and make targeted edits to flagged model-sounding phrases rather than full
+   rewrites; check afterwards that every number, formula, citation and footnote
+   survived unchanged. It does not touch math, tables, code or quoted source text.
 2. **Lint** every note with `scripts/pack_lint.py` (add `--days` for day mode,
    `--slides` for source coverage, `--vault` for link checks, `--figures
    _work/figures.md` for the figure list; the figure check is required). Errors block

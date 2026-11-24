@@ -1340,3 +1340,11 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-24 19:45
 - app published as version 20261124-193245 (was 20261124-190230); note: Synced from the PC
+
+## 2026-11-24 20:15
+- added `tools/topic_brief.py` (md5 e6786815422f16f336dc7787d02ad08c)
+- changed `tools/gemini_draft.py` (md5 0a30ea40b26b6889e4074724002cefef, was 760289ae; file time 2026-11-24 20:13)
+- changed `tools/test-ui.js` (md5 191d58c99bc3ff63910d0830ae36516d, was e44da26b; file time 2026-11-24 20:13)
+- changed `web/css/app.css` (md5 c3043ac45bf3e81535793898294c4fa7, was 4858d9a7; file time 2026-11-24 20:13)
+- changed `web/js/drill.js` (md5 a6671ddf43cf5fbd19c50c85e1a0574a, was b24c5141; file time 2026-11-24 20:13)
+- app published as version 20261124-200032 (was 20261124-193245); note: Synced from the PC

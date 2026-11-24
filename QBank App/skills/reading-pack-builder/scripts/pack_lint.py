@@ -138,7 +138,7 @@ def lint(path, notes, imgs, days=False, slides=None):
     if not embeds and not no_figs:
         errs.append('no figures at all (embed the lesson diagrams; "figures: none" in the frontmatter only if the source truly has none)')
     sec_starts = [i for i, l in enumerate(lines) if re.match(r'^#{1,2} (\d+\.|Day \d+)', l)
-                  and not re.search(r'Self-checks|Appendix', l)]
+                  and not re.search(r'Self-checks|Appendix|Solving Guide', l)]
     for k, i in enumerate(sec_starts):
         end = sec_starts[k + 1] if k + 1 < len(sec_starts) else len(lines)
         block = '\n'.join(lines[i:end])
