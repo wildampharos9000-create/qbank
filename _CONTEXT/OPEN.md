@@ -3,7 +3,7 @@
 Delete an item when it is closed, and say in the matching log how it was closed. Newest items at the bottom of each section.
 
 ## Waiting on John
-- Rename the workspace: close Claude, Antigravity and Obsidian, run `Desktop\RENAME TO ME REVIEW.bat`, then reopen Claude in `Desktop\ME REVIEW\QBANK`, point Antigravity's project at `Desktop\ME REVIEW` and open `READINGS` as the Obsidian vault (Obsidian's open vault is still the whole `Desktop\Claude` folder). Until then the files already say ME REVIEW while the folder is still `Desktop\Claude`; the programs find their folders relative to QBANK, so they work either way.
+- After the rename to `Desktop\ME REVIEW` (done 2026-11-24): point Antigravity's project at `Desktop\ME REVIEW`, open `READINGS` as the Obsidian vault (and remove the old `Desktop\Claude` vault from Obsidian's list), and relink `SOURCES` in Google Drive if it was linked.
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:
   - Lost degree signs (59Â° shown as 590): only the 6 listed cards were fixed; the whole bank has not been searched for more. (Ratios shown as clock times: whole bank searched, all 5 fixed.)

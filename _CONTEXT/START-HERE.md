@@ -31,7 +31,7 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
-- Run `Desktop\RENAME TO ME REVIEW.bat` with Claude, Antigravity and Obsidian closed (renames `Desktop\Claude` to `Desktop\ME REVIEW`); then open `READINGS` as the Obsidian vault.
+- Workspace renamed to `Desktop\ME REVIEW` (2026-11-24): repoint Antigravity's project and open `READINGS` as the Obsidian vault.
 - `TUTORS\PIPE TUTOR` now holds only the tutor project's context file; its outputs are in `_Archive`. Obsidian may need a restart to drop its cached file list.
 - Link `Desktop\ME REVIEW\SOURCES` to Google Drive yourself (your choice); new phone files should land in `SOURCES\INBOX`.
 - Phone feedback on the Library, Drill and card browser screens.
