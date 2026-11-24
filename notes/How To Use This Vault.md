@@ -59,7 +59,7 @@ Mathematics, Engineering Economics and Basic Engineering Sciences/  <- board gro
 Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, electives, Project Study
   <Course>/              <- the same layout in every course
     N.0 Course Overview.md   <- first file: description, reading-pack list, topic list
-    N.1 ..., N.2 ...         <- the reading packs, in study order, plus formula sheets
+    N.1 ..., N.2 ...         <- the reading packs, in study order (formulas in each pack's Appendix A)
     Notes/               <- topic, concept and cross-reference notes, where a course still has them
     Images/              <- every picture
     Reference/           <- book notes, corrections registers

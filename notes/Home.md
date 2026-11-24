@@ -29,7 +29,7 @@ Every course folder is laid out the same way (since 2026-11-24):
 | Part | What is in it |
 |---|---|
 | `N.0 Course Overview` | first file in the folder: description, units, prerequisites, the reading-pack list and the topic list (courses with no number yet just have `Course Overview`) |
-| `N.1`, `N.2`, ... | the reading packs (or numbered topic notes), straight in the course folder, in study order; formula sheets sit with them |
+| `N.1`, `N.2`, ... | the reading packs (or numbered topic notes), straight in the course folder, in study order; each pack carries its own formula sheet as Appendix A (no standalone formula sheets) |
 | `Notes/` | topic notes, concept notes and question-bank cross-reference notes, where a course still has them |
 | `Images/` | every picture the course's notes show |
 | `Reference/` | book notes and corrections registers, where a course has them |
