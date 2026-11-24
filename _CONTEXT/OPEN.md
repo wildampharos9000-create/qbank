@@ -10,7 +10,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Card browser (batch D): Options button + filter pills, single row column (due by default), Theory labelled MCQ in the app, Find and replace on selected cards only, no bulk Status edit.
 
 ## Pipeline run 1 (2026-11-19) & Workflow improvements
-- Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): batches 1-37 done (bank 24,539). Still open: batch 38 (`Cengel` solution manual, 2,041 pages, ~10 chunks) in smaller 30-50 page chunks.
+- Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): **complete** (batches 1–37 done, bank 24,539). Ready for Wave B and Phase 3c.
 - Before Phase 3c (writing packs):
   - Full map for four sampled books: `MD Elements 09`, `Machine Design Reviewer`, `Khurmi's Machine Design`, `PIPE ALCO Book`.
   - Wave B of `SUGGESTIONS-2026-11-24.md` (approved by John 2026-11-24): `gemini_draft.py` `--mode textbook|fragments` (S5), `study-writer` S1/S5/Phase 3c-1 updates, `_CONTEXT\CONTENT-TYPES.md`, `tools\topic_brief.py`, and the Drill Solving Guide UI (`md1-keys` seeded) are done. Still to finish before Phase 3c: S4 (slim skill/agent files, keep drill format & card-builder rules), S10 (`sync-claude-config.ps1` with `-Zip`), plus extraction S1/S6 prompt updates.
@@ -31,7 +31,6 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - UNCHECKED cards in the bank (723 total per `STATE.md`):
   - 577 older UNCHECKED after 2026-11-18 (mostly book/table values not online: PIPE Bank 1-2399 121, MD Terms Refresher 72, Machine Elements Past Board 47, MDSP IBONG 44, MESL Elements 35, PIPE 2HVAC 1 32, PIPE Elements 5/12/101 80, IBONG PIPE 25; includes AERC Day Exams 2 ADE-119/128/133/191, MD 500 Elements 10, MD Problems 3 13, RS1-83, RS2-21). Twin pairs still keyed differently: PIPE Bank 1611 vs 3194; MD Terms Refresher 79 vs Machine Elements Past Board 145; MDSL ATM Bank 202/210 vs 191.
   - Phase 3b UNCHECKED cards (letters filled): Weekly Exams 2/5/6/8/9, Refresher Sets 7/8/9/10, PSE 22.1 #18/#63, MDSP Screenshots #80, AERC Problem Sets (11), MD1 Mastery (2), plus Wave 2-3 UNCHECKED cards listed in `PHASE3B-BATCHES.md`.
-- Big book remaining without a full Gemini question copy (Cengel solution manual): run `gemini_parse.py` (with S9 auto-bisect on refusals) within free daily limits, or read directly from PDF text.
 
 ## App & tests
 - Old test failures (none from Phase 3b; give to `qbank-coder` / `topic-tagging` in its own thread):

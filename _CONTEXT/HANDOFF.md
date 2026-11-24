@@ -19,8 +19,9 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 - Bank cards flagged as possibly wrong during Phase 3b, to settle with `answer-verification`: listed in `OPEN.md` (including Batch 34c, Batch 35, Batch 36, and Faires c1–c3 disagreements).
 
 ## Next step
-1. **Batch 38** (Cengel and Boles solution manual, 2,041 pages, ~10 chunks of ~205 pages — split into smaller 30–50 page pieces per helper; last remaining batch of Phase 3b).
-2. **Wave B** before Phase 3c (`S4`, `S5`, `S10`, study-writer `S1`, plus extraction `S1`/`S6` prompt updates) and full maps for the 4 sampled books (`OPEN.md`), then **Phase 3c writers** (incorporating John's 2026-11-24 Phase 3c rules below).
+1. **Wave B** before Phase 3c (`S4`, `S5`, `S10`, study-writer `S1`, plus extraction `S1`/`S6` prompt updates, and wiring John's 2026-11-24 Phase 3c rules below into the writer skills/helpers).
+2. **Full map for the 4 sampled books** (`MD Elements 09`, `Machine Design Reviewer`, `Khurmi's Machine Design`, `PIPE ALCO Book` — in `OPEN.md`).
+3. **Phase 3c writers** (reading packs in curriculum order) + remaining app/bank work (`answer-verification` on flagged disagreements, app fixes).
 
 ## Notes for the other tool
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
@@ -29,3 +30,4 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 - 2026-11-24: Antigravity's biology and medical plugins were moved out to `C:\Users\mqrkd\.gemini\plugins-removed-2026-11-24`.
 - 2026-11-24 (John's Phase 3c rules, save to Claude memory): (1) self-updating `_CONTEXT\CONTENT-TYPES.md` + two writing modes (Mode A textbook-anchored: preserve chapter spine & layer board review on top; Mode B fragment-assembled via `CONTENT-TYPES.md`); (2) Authority & Conflict-Flagging Rule (textbook/modern standard prevails on physics/math/tables, local laws/PRC definitions prevail on codes, genuine convention splits always flagged explicitly in prose + Solving Guide + Appendix B); (3) free `tools\topic_brief.py` scan + `## Board-Exam Solving Guide (Under 3 Minutes)` inside every quantitative pack & `drillbank/*.json` `solvingGuide` (Drill screen `Guide` button); (4) formula sheets stay inside packs (`Appendix A`, no standalone course sheets); (5) lesson drills (`.drill.json` + `.md`) active now ONLY for Machine Design 1, Machine Design 2, Power Plant Engineering, and Industrial Plant Engineering (paused elsewhere until next semester).
 - 2026-11-24 (John's progress-update rule, save to Claude memory): during long jobs in one session, report overall session progress concisely in 10% increments (just the percentage done).
+- 2026-11-24 (John's non-priority rule, save to Claude memory): deferred non-priority jobs are filed in `QBANK\_CONTEXT\Non-Priority\NON-PRIORITY-JOBS.md` (Phase 3b is closed at batches 1–37). Do NOT mention or suggest anything in `Non-Priority\` in any conversation until the app is finished.
