@@ -3,6 +3,7 @@
 Delete an item when it is closed, and say in the matching log how it was closed. Newest items at the bottom of each section.
 
 ## Waiting on John
+- Antigravity's suggestion list (`_CONTEXT\SUGGESTIONS-2026-11-24.md`, Claude's answers at the end): John to approve. Next bank thread: trim OPEN.md (Q4) and write the extraction log for batches 32-36; then S2, S3, S8, S9 as one `qbank-coder` job. Before Phase 3c: S4, S5, S10, study-writer part of S1.
 - After the rename to `Desktop\ME REVIEW` (done 2026-11-24): point Antigravity's project at `Desktop\ME REVIEW`, open `READINGS` as the Obsidian vault (and remove the old `Desktop\Claude` vault from Obsidian's list), and relink `SOURCES` in Google Drive if it was linked.
 - Drill screen (batch C, overnight): defaults taken without asking are listed under "Edit list of 2026-11-14" below (where the three old subjects now sit, degrees for trig, 1 to 500 problems, four scratch pads, hidden empty topics).
 - Bank key repair: the 9 disputed cards were settled by web lookup on 2026-11-15 (logs/extraction.md). Still open:

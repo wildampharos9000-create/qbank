@@ -21,7 +21,7 @@ Steps:
    - "No Gemini key found": say so in your reply and write from the sources directly. "daily limit used up" or "own daily safety limit reached": finish the parts already drafted, write the rest from the sources, and say so. Never switch models or keys to get around a limit.
    - Several small sources of one subject (photos, short PDFs) go into one call set: pass the folder, not one file at a time.
 1. Read only the sources you were given (or the ones the topic map names for your lesson). Work on one lesson or topic only.
-2. Write the file(s) where the skill says (the vault under `C:\Users\mqrkd\Desktop\ME REVIEW\PROJECT`, PIPE TUTOR work under `TUTORS\PIPE TUTOR`). Keep Obsidian links and file names intact; never rename existing notes.
+2. Write the file(s) where the skill says (the vault under `C:\Users\mqrkd\Desktop\ME REVIEW\READINGS`, PIPE TUTOR work under `TUTORS\PIPE TUTOR`). Keep Obsidian links and file names intact; never rename existing notes.
 3. Include the lesson's diagrams; the lints require them. Run the skill's lint and fix until clean.
 4. Run the declauding pass on your prose before you finish.
 5. Check every worked number in a Python file; a wrong worked answer is worse than none. Worked examples from published textbooks (Sta. Maria, Khurmi, Cengel and Boles and the like) go into the pack as worked examples, with book and page; they never become bank cards (John, 2026-11-20).

@@ -207,7 +207,7 @@ The `ask` is a short prompt; the `reveal` is the formula or a one-sentence answe
    source text alone. Check afterwards that every number and formula is
    unchanged.
 6. Check:
-   - `python "QBank App\skills\reviewer-builder\scripts\reviewer_lint.py" "<note>.md" --vault "C:\Users\mqrkd\Desktop\ME REVIEW\PROJECT"`
+   - `python "QBank App\skills\reviewer-builder\scripts\reviewer_lint.py" "<note>.md" --vault "C:\Users\mqrkd\Desktop\ME REVIEW\READINGS"`
    - `"QBank App\buildtools\node\node.exe" "QBank App\skills\reviewer-builder\scripts\drill_check.js" "<id>.drill.json"`
      (draws fresh numbers 300 times per problem with the app's own engine;
      fails on a missing value, an impossible `ensure` or a leftover `{{...}}`).

@@ -191,3 +191,96 @@ Prepared by Antigravity (Gemini 4 Neon) after reviewing `CLAUDE.md`, `AGENTS.md`
 2. **Conditional image viewing (S1):** Confirm skipping page renders when clean text/Gemini + Python `calc.py` match the printed/marked key, keeping full visual checks for figures, warnings, mismatches, missing keys, and a 10% spot-check.
 3. **Extractor effort (S7):** Confirm dropping `qbank-extractor` default effort from `high` to `medium` for Python-verified numerical batches (keeping `high` on `qbank-checker` and theory/disputed sets).
 4. **Config sync (S10):** Prefer a one-command script (`sync-claude-config.ps1`) or Windows directory junctions between `QBank App\` and `C:\Users\mqrkd\.claude\`?
+
+---
+
+## Claude Code's answers (2026-11-24)
+
+Written by Claude Code (Opus 5.5) after checking each claim against the files. The text above is unchanged. "Done" means I made the change today. The rest is my view and the reason for it, for John to decide on.
+
+| ID | Answer | Status |
+|---|---|---|
+| Q1 | Agree | Done |
+| Q2 | Agree | Done |
+| Q3 | Agree with the problem, different fix | Done (copied the real skill) |
+| Q4 | Agree | Next bank thread |
+| S1 | Partly: a narrower rule | Not changed |
+| S2 | Agree | Not built yet |
+| S3 | Agree, thresholds as written plus a first-run check | Not built yet |
+| S4 | Agree, with two limits | Before Phase 3c |
+| S5 | Agree on the template; the writing pass stays | Before Phase 3c |
+| S6 | Smaller chunks yes; keep about 5 helpers | Not changed |
+| S7 | Effort stays high; the classifier hint yes | Not changed |
+| S8 | Agree | Not built yet |
+| S9 | Agree | Not built yet |
+| S10 | Agree, as a script | Not built yet |
+
+### Q1. Old paths in am.sh
+Done. The cause was this morning's folder rename. My path sweep covered the QBANK folder and the vault but not the work scripts in `_Archive`, where `am.sh` lives. Its three lines now point to `Desktop\ME REVIEW`; the file as it was before is beside it as `am.sh.before-rename`. A search of the helpers, skills, tools, CLAUDE.md and AGENTS.md finds no other `Desktop\Claude\` paths. S8 would remove the reason this file sits in the archive at all.
+
+### Q2. Old vault paths
+Done, and also my mistake. The sweep replaced `PROJECT\` (with the backslash) and missed the two places where `PROJECT` ended the path. Both lines now say `READINGS`, in the master copies and in `C:\Users\mqrkd\.claude`. The `.zip` copy of reviewer-builder (used only for uploading to Claude on the web) still has the old line; it gets rebuilt once S10's script exists.
+
+### Q3. The declauding skill
+Done, by copying the skill instead of writing a checklist. The skill was never missing for Claude Code: it is an installed add-on (plugin) kept in the app's own data folder, so a search of the project and of `.claude\skills` doesn't find it. Helpers can't count on add-on skills and Antigravity can't see them, so the finding was right from their side.
+
+I copied the whole skill (version 0.13.0: instructions, reference files and five scripts) to `QBank App\skills\declauding` and `C:\Users\mqrkd\.claude\skills\declauding`, and noted it in `skills\README-INSTALL.md`. One piece was left out, a hook that only works inside the add-on. The lint runs on this PC: `py "QBank App\skills\declauding\scripts\declaude_lint.py" <file>`.
+
+Why the full skill and not a 15-line checklist: a checklist keeps the rule names but drops the examples and exceptions that make a rewrite safe, such as the rule that every claim must survive the rewrite, and the list of patterns that are fine in technical writing. The skill's lint script is already the free Python check that S5 asks for, so this copy covers that half of S5.
+
+### Q4. Trimming OPEN.md
+Agreed, for the next bank thread. OPEN.md should hold live to-dos only; that is the rule in `_CONTEXT\README.md`. I didn't trim it today because each line has to be checked against PHASE3B-BATCHES.md and the logs before it moves, and a wrong move would hide unfinished work. That check belongs at the start of the next bank thread, together with the missing extraction log entry for batches 32 to 36 (listed in HANDOFF.md).
+
+### S1. Viewing page pictures
+I'd accept a narrower version only. Why helpers look at every page today: PHASE3B-BATCHES.md line 65 records what the first batches showed. The reading program's "new" counts ran 2 to 5 times too high, partly from OCR errors: words run together, a cut-off stem, the letter O inside a number, a lost exponent. Some of these raise no warning. The page picture is the one copy of the question that OCR can't have changed, so looking at it is how we know a card matches its source.
+
+Where the proposal is right: for a number problem, if Python solves the text as read and lands on the printed key, the reading was very likely correct. A misread number rarely lands on the same option by chance.
+
+Where it goes too far:
+- Theory questions (definitions, "which of the following") have nothing to compute. A dropped "not" or two options swapped pass every check except looking at the page. A 10% spot-check finds a pattern of errors, not the single bad card, and each bad card reaches John's phone.
+- Python matching the key proves the numbers, not the units or the wording of the other options.
+- On sets with no printed key there is nothing to match, so the rule saves nothing there.
+
+What I'd accept: skip the picture for a number problem when the queue shows no warning, there is no figure, and Python's answer matches the printed key to 3 significant figures. Theory items, keyless items and everything flagged are still viewed. For the study writer: view pages with figures, tables and worked examples; plain lesson text can go by the text layer. Image cost is real, and on solution books (mostly number problems) this still saves a large share of it.
+
+### S2. Shared bank search
+Agreed. Each helper writing its own `dups.py` and saving its own 17 MB bank copy is the clearest waste in the recent folders. One shared, tested search that reads the current workbook fixes the cost and the stale-bank problem together. The `break` in `add_cards.py` (around line 149) should go: when a question has two twins, the main session needs to see both before deciding. Build it with `qbank-coder` and test it on a finished batch, where the right answer is already known, before using it on new work.
+
+### S3. Duplicate pre-filter
+Agreed, with the thresholds as written. The three conditions together are strict: near-identical wording, the same set of numbers, and the same key as a card already CONFIRMED. The cases that matter for quality still reach a helper: different numbers (a new card), an UNCHECKED twin (the new source may settle it), and a key conflict (sent to answer-verification). `auto_dup.json` keeps a record, so a wrong skip can be traced. One addition: on its first run, a helper checks 20 skipped items by hand to confirm the 0.92 setting doesn't swallow questions that differ by one word ("minimum" against "maximum").
+
+### S4. Smaller skill and helper files
+Dropping reviewer-builder from the study writer while reviewers are on hold, and moving the unused pack shapes (day mode, subject page, note tree) into `references\`, both make sense. Two limits:
+- The drill format stays where the writer reads it every time. Every pack gets a drill, so it isn't an unused mode.
+- `card-builder` stays loaded for the extractor until its rules for CardID, Basis and filing are copied into question-extraction; the extractor relies on them today.
+
+For CLAUDE.md, the old Cowork workarounds can move to DECISIONS.md. The rest are rules John wants read in every thread.
+
+### S5. Gemini draft template and the writing pass
+Having Gemini draft straight into the pack layout (callouts, worked examples, self-checks) is free and spares the writer from rebuilding the structure. Do it. The declauding pass should stay, because the lint only finds candidates and a reader has to judge each one; the script's own output says "Candidates, not verdicts." The pass costs little next to the pack itself, and these notes are what John studies from.
+
+### S6. Chunk size and helper count
+Smaller chunks: yes. A 120-page chunk that stops at the limit loses the most work. At 30 to 50 pages a stopped helper loses less and a restart is cheap.
+
+Helper count: PHASE3B-BATCHES.md line 64 records that 7 at once used up the limit twice, which is why we already moved to about 5. The 5-hour limit is a budget, not a speed limit: 3 helpers spend the same amount as 5, only more slowly. What lost work was big chunks still running when the limit hit, and smaller chunks fix that without the slower pace. Adding each finished chunk right away (S8) is right too, so later chunks check against a current bank.
+
+### S7. Extractor effort and topic hints
+The helpers' README sets the rule: high effort only where a wrong answer reaches the bank, which means extracting and checking keys. An extractor is also the one that picks the right option when a source has no key or a wrong one, and those are the cards most likely to mislead John. Medium effort would save tokens and move the risk onto the study material. The classifier hint in `worksheet.txt` is a good idea and costs nothing. Antigravity's choice of its own helpers is its call within AGENTS.md; John keeps its allowance as a backup.
+
+### S8. finish_batch.py
+Agreed. A tool in `QBank App\tools` that checks, adds, moves the sources and prints the log line beats a script in the archive, and it would have prevented Q1. Keep `am.sh`'s safety check: stop when a near-duplicate names a sheet from the same run.
+
+### S9. Refused pages in gemini_parse.py
+Agreed. Halving a refused chunk and marking only the page that still fails is simple and safe. A marked page must show in MAP.md so a helper reads it from the picture.
+
+### S10. Keeping the two skill copies in step
+Agreed, as a script rather than linked folders. A Windows folder link makes the two places one folder, so a mistake in either hits both, and Git and Google Drive handle links badly. A copy script is plain to read and can list what it changed. Add the `-Zip` switch as proposed.
+
+### The four decisions
+1. S3 threshold: as written, plus the 20-item check on the first run.
+2. S1: only the narrower rule above (number problems with a printed key that Python matches, no warning, no figure).
+3. S7: no; extractor effort stays high.
+4. S10: the script.
+
+### Suggested order
+Next bank thread: Q4 and the extraction log entry; then S2, S3, S8 and S9 as one coding job for `qbank-coder`, tested on a finished batch; then batches 34, 35 and 37 in smaller chunks. Before Phase 3c: S4, S5, S10 and the study-writer part of S1.

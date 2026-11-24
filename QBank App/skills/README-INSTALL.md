@@ -16,6 +16,8 @@ the rest of `QBANK`). Updated 2026-11-15, edit list batches E1 and E2.
 
 The document-writing skills run the `declauding` skill on their prose before delivery;
 the three bank skills run it on the Basis lines they write.
+A copy of `declauding` (from the Claude Code add-on, version 0.13.0) sits in `skills\declauding` since
+2026-11-24, so helpers and Antigravity can read it; its plugin-only hook was left out. Its scripts run with `py`.
 
 Retired versions (anki-deck-builder, article-page-creator, primer-builder, and the July
 question-extraction, answer-verification and topic-tagging, with their old scripts) are
