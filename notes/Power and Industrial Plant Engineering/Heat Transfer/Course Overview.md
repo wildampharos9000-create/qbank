@@ -18,3 +18,15 @@ Fluid Mechanics | Thermodynamics 1
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Conduction]] | 72 |
+| 2 | [[Convection, radiation & combined heat transfer]] | 93 |
+| 3 | [[Heat exchangers]] | 55 |
+
+Total questions: 220

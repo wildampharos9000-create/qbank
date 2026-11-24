@@ -16,7 +16,7 @@ semester: 4th Year - 2nd Semester
 
 # ME laws, codes & professional practice
 
-Subject area: [[ME Laws, Ethics, Codes and Standards - Topic List|ME Laws, Ethics, Codes and Standards]]
+Subject area: [[Power and Industrial Plant Engineering/ME Laws, Ethics, Codes and Standards/Course Overview|ME Laws, Ethics, Codes and Standards]]
 Questions: **12**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

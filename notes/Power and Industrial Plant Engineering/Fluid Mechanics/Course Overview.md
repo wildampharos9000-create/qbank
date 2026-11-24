@@ -18,3 +18,17 @@ Thermodynamics 1 | Physics for Engineers 1
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Fluid properties]] | 85 |
+| 2 | [[Fluid statics & pressure]] | 124 |
+| 3 | [[Fluid flow & energy equations]] | 121 |
+| 4 | [[Pipe flow & losses]] | 59 |
+| 5 | [[Flow measurement]] | 44 |
+
+Total questions: 433

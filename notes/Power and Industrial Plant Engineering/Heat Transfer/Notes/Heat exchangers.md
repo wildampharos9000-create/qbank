@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Heat exchangers
 
-Subject area: [[Heat Transfer - Topic List|Heat Transfer]]
+Subject area: [[Power and Industrial Plant Engineering/Heat Transfer/Course Overview|Heat Transfer]]
 Questions: **55**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

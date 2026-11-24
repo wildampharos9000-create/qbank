@@ -14,7 +14,7 @@ semester: 4th Year - 1st Semester
 
 # Control systems
 
-Subject area: [[Control Engineering - Topic List|Control Engineering]]
+Subject area: [[Power and Industrial Plant Engineering/Instrumentation and Control/Course Overview|Control Engineering]]
 Questions: **7**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

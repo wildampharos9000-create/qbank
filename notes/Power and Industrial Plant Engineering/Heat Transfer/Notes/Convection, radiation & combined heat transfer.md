@@ -17,7 +17,7 @@ semester: 3rd Year - 1st Semester
 
 # Convection, radiation & combined heat transfer
 
-Subject area: [[Heat Transfer - Topic List|Heat Transfer]]
+Subject area: [[Power and Industrial Plant Engineering/Heat Transfer/Course Overview|Heat Transfer]]
 Questions: **93**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

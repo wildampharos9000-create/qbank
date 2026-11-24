@@ -16,7 +16,7 @@ semester: 1st Year - 2nd Semester
 
 # Physics: waves, light, sound & modern physics
 
-Subject area: [[Physics for Engineers 2 - Topic List|Physics for Engineers 2]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Physics 2/Course Overview|Physics for Engineers 2]]
 Questions: **38**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

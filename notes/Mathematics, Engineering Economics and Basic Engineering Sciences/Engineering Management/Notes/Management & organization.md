@@ -22,7 +22,7 @@ semester: 2nd Year - 2nd Semester
 
 # Management & organization
 
-Subject area: [[Engineering Management - Topic List|Engineering Management]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Management/Course Overview|Engineering Management]]
 Questions: **53**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

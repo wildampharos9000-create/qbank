@@ -21,7 +21,7 @@ semester: 3rd Year - 2nd Semester
 
 # Hydraulic turbines
 
-Subject area: [[6. Course Overview|Fluid Machineries]]
+Subject area: [[6.0 Course Overview|Fluid Machineries]]
 Questions: **85**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -20,7 +20,7 @@ semester: 4th Year - 2nd Semester
 
 # Materials handling & industrial equipment
 
-Subject area: [[Industrial Plant Engineering - Topic List|Industrial Plant Engineering]]
+Subject area: [[10.0 Course Overview|Industrial Plant Engineering]]
 Questions: **30**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

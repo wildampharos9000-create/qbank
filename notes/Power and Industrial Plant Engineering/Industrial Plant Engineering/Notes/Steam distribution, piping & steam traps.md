@@ -25,7 +25,7 @@ semester: 4th Year - 2nd Semester
 
 # Steam distribution, piping & steam traps
 
-Subject area: [[Industrial Plant Engineering - Topic List|Industrial Plant Engineering]]
+Subject area: [[10.0 Course Overview|Industrial Plant Engineering]]
 Questions: **143**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

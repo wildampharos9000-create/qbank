@@ -18,7 +18,7 @@ semester: 4th Year - 2nd Semester
 
 # Fire protection & industrial safety
 
-Subject area: [[Basic Occupational Safety and Health - Topic List|Basic Occupational Safety and Health]]
+Subject area: [[Power and Industrial Plant Engineering/Basic Occupational Safety and Health/Course Overview|Basic Occupational Safety and Health]]
 Questions: **37**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -25,7 +25,7 @@ semester: 3rd Year - 1st Semester
 
 # Fluid statics & pressure
 
-Subject area: [[Fluid Mechanics - Topic List|Fluid Mechanics]]
+Subject area: [[Power and Industrial Plant Engineering/Fluid Mechanics/Course Overview|Fluid Mechanics]]
 Questions: **124**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

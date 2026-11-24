@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Engineering economy: costs & decisions
 
-Subject area: [[Engineering Economics - Topic List|Engineering Economics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Economics/Course Overview|Engineering Economics]]
 Questions: **19**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

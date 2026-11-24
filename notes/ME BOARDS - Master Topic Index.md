@@ -4,67 +4,67 @@ All question-bank topics by subject, in curriculum order.
 
 ## 1st Year - 1st Semester
 
-- [[General Mathematics - Topic List|General Mathematics]] - 5 topics, 371 questions
-- [[Calculus 1 - Topic List|Calculus 1]] - 1 topic, 55 questions
-- [[Chemistry for Engineers - Topic List|Chemistry for Engineers]] - 1 topics, 201 questions
-- [[Physics for Engineers 1 - Topic List|Physics for Engineers 1]] - 1 topics, 65 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/General Mathematics/Course Overview|General Mathematics]] - 5 topics, 371 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Calculus 1/Course Overview|Calculus 1]] - 1 topic, 55 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Chemistry for Engineers/Course Overview|Chemistry for Engineers]] - 1 topics, 201 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Physics 1/Course Overview|Physics for Engineers 1]] - 1 topics, 65 questions
 
 ## 1st Year - 2nd Semester
 
-- [[Calculus 2 - Topic List|Calculus 2]] - 1 topics, 10 questions
-- [[Engineering Drawing - Topic List|Engineering Drawing]] - 1 topics, 11 questions
-- [[Physics for Engineers 2 - Topic List|Physics for Engineers 2]] - 1 topics, 38 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Calculus 2/Course Overview|Calculus 2]] - 1 topics, 10 questions
+- [[Machine Design, Materials and Shop Practice/Engineering Drawing/Course Overview|Engineering Drawing]] - 1 topics, 11 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Physics 2/Course Overview|Physics for Engineers 2]] - 1 topics, 38 questions
 
 ## 2nd Year - 1st Semester
 
-- [[Differential Equations - Topic List|Differential Equations]] - 1 topics, 2 questions
-- [[1. Course Overview|Thermodynamics 1]] - 5 topics, 892 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Differential Equations/Course Overview|Differential Equations]] - 1 topics, 2 questions
+- [[1.0 Course Overview|Thermodynamics 1]] - 5 topics, 892 questions
 
 ## 2nd Year - 2nd Semester
 
-- [[Advanced Mathematics for ME - Topic List|Advanced Mathematics for ME]] - 1 topics, 12 questions
-- [[Basic Electrical Engineering - Topic List|Basic Electrical Engineering]] - 1 topics, 87 questions
-- [[Computer Fundamentals and Programming - Topic List|Computer Fundamentals and Programming]] - 1 topics, 4 questions
-- [[Engineering Data Analysis - Topic List|Engineering Data Analysis]] - 1 topics, 45 questions
-- [[Engineering Management - Topic List|Engineering Management]] - 1 topics, 53 questions
-- [[Statics of Rigid Bodies - Topic List|Statics of Rigid Bodies]] - 3 topics, 105 questions
-- [[2. Course overview|Thermodynamics 2]] - 2 topics, 173 questions
-- [[Workshop Theory and Practice - Topic List|Workshop Theory and Practice]] - 1 topics, 105 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Advanced Engineering Mathematics/Course Overview|Advanced Mathematics for ME]] - 1 topics, 12 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Basic Electrical Engineering/Course Overview|Basic Electrical Engineering]] - 1 topics, 87 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Computer Fundamentals and Programming/Course Overview|Computer Fundamentals and Programming]] - 1 topics, 4 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Data Analysis/Course Overview|Engineering Data Analysis]] - 1 topics, 45 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Management/Course Overview|Engineering Management]] - 1 topics, 53 questions
+- [[Machine Design, Materials and Shop Practice/Statics of Rigid Bodies/Course Overview|Statics of Rigid Bodies]] - 3 topics, 105 questions
+- [[2.0 Course Overview|Thermodynamics 2]] - 2 topics, 173 questions
+- [[Machine Design, Materials and Shop Practice/Workshop Theory and Practice/Course Overview|Workshop Theory and Practice]] - 1 topics, 105 questions
 
 ## 3rd Year - 1st Semester
 
-- [[Basic Electronics - Topic List|Basic Electronics]] - 1 topics, 10 questions
-- [[DC and AC Machinery - Topic List|DC and AC Machinery]] - 2 topics, 90 questions
-- [[Dynamics of Rigid Bodies - Topic List|Dynamics of Rigid Bodies]] - 3 topics, 64 questions
-- [[Engineering Economics - Topic List|Engineering Economics]] - 3 topics, 42 questions
-- [[Fluid Mechanics - Topic List|Fluid Mechanics]] - 5 topics, 433 questions
-- [[Heat Transfer - Topic List|Heat Transfer]] - 3 topics, 220 questions
-- [[Machine Shop Theory - Topic List|Machine Shop Theory]] - 3 topics, 509 questions
-- [[Mechanics of Deformable Bodies - Topic List|Mechanics of Deformable Bodies]] - 4 topics, 130 questions
-- [[Vibration Engineering - Topic List|Vibration Engineering]] - 1 topics, 6 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Basic Electronics/Course Overview|Basic Electronics]] - 1 topics, 10 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/DC and AC Machinery/Course Overview|DC and AC Machinery]] - 2 topics, 90 questions
+- [[Machine Design, Materials and Shop Practice/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]] - 3 topics, 64 questions
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Economics/Course Overview|Engineering Economics]] - 3 topics, 42 questions
+- [[Power and Industrial Plant Engineering/Fluid Mechanics/Course Overview|Fluid Mechanics]] - 5 topics, 433 questions
+- [[Power and Industrial Plant Engineering/Heat Transfer/Course Overview|Heat Transfer]] - 3 topics, 220 questions
+- [[Machine Design, Materials and Shop Practice/Machine Shop Theory/Course Overview|Machine Shop Theory]] - 3 topics, 509 questions
+- [[Machine Design, Materials and Shop Practice/Mechanics of Deformable Bodies/Course Overview|Mechanics of Deformable Bodies]] - 4 topics, 130 questions
+- [[Machine Design, Materials and Shop Practice/Vibration Engineering/Course Overview|Vibration Engineering]] - 1 topics, 6 questions
 
 ## 3rd Year - 2nd Semester
 
-- [[5. Course Overview|Combustion Engineering]] - 2 topics, 409 questions
-- [[6. Course Overview|Fluid Machineries]] - 3 topics, 335 questions
-- [[Machine Elements - Topic List|Machine Elements]] - 2 topics, 99 questions
-- [[Materials Science and Engineering for ME - Topic List|Materials Science and Engineering for ME]] - 4 topics, 449 questions
-- [[Refrigeration Systems - Topic List|Refrigeration Systems]] - 6 topics, 805 questions
+- [[5.0 Course Overview|Combustion Engineering]] - 2 topics, 409 questions
+- [[6.0 Course Overview|Fluid Machineries]] - 3 topics, 335 questions
+- [[Machine Design, Materials and Shop Practice/Machine Elements/Course Overview|Machine Elements]] - 2 topics, 99 questions
+- [[Machine Design, Materials and Shop Practice/Materials Science and Engineering/Course Overview|Materials Science and Engineering for ME]] - 4 topics, 449 questions
+- [[Power and Industrial Plant Engineering/Refrigeration Systems/Course Overview|Refrigeration Systems]] - 6 topics, 805 questions
 
 ## 4th Year - 1st Semester
 
-- [[Air-conditioning and Ventilation Systems - Topic List|Air-conditioning and Ventilation Systems]] - 3 topics, 308 questions
-- [[Control Engineering - Topic List|Control Engineering]] - 1 topics, 7 questions
-- [[Machine Design 1 - Topic List|Machine Design 1]] - 5 topics, 500 questions
-- [[9. Course Overview|Power Plant Design with Renewable Energy]] - 9 topics, 986 questions
+- [[Power and Industrial Plant Engineering/Air Conditioning and Ventilation/Course Overview|Air-conditioning and Ventilation Systems]] - 3 topics, 308 questions
+- [[Power and Industrial Plant Engineering/Instrumentation and Control/Course Overview|Control Engineering]] - 1 topics, 7 questions
+- [[14.0 Course Overview|Machine Design 1]] - 5 topics, 500 questions
+- [[9.0 Course Overview|Power Plant Design with Renewable Energy]] - 9 topics, 986 questions
 
 ## 4th Year - 2nd Semester
 
-- [[Basic Occupational Safety and Health - Topic List|Basic Occupational Safety and Health]] - 1 topics, 37 questions
-- [[Industrial Plant Engineering - Topic List|Industrial Plant Engineering]] - 4 topics, 294 questions
-- [[ME Laws, Ethics, Codes and Standards - Topic List|ME Laws, Ethics, Codes and Standards]] - 1 topics, 12 questions
-- [[Machine Design 2 - Topic List|Machine Design 2]] - 7 topics, 452 questions
-- [[Manufacturing and Industrial Processes - Topic List|Manufacturing and Industrial Processes]] - 3 topics, 140 questions
+- [[Power and Industrial Plant Engineering/Basic Occupational Safety and Health/Course Overview|Basic Occupational Safety and Health]] - 1 topics, 37 questions
+- [[10.0 Course Overview|Industrial Plant Engineering]] - 4 topics, 294 questions
+- [[Power and Industrial Plant Engineering/ME Laws, Ethics, Codes and Standards/Course Overview|ME Laws, Ethics, Codes and Standards]] - 1 topics, 12 questions
+- [[Machine Design, Materials and Shop Practice/Machine Design 2/Course Overview|Machine Design 2]] - 7 topics, 452 questions
+- [[Machine Design, Materials and Shop Practice/Manufacturing and Industrial Processes/Course Overview|Manufacturing and Industrial Processes]] - 3 topics, 140 questions
 
 **Total: 104 topics / 280 subtopics, 8566 questions across 3 workbooks.**
 
@@ -1098,7 +1098,7 @@ Additional topics you could add or improve upon:
         
           
         
-    - PPE Index
+    - (overview: 9.0 Course Overview)
         
           
         

@@ -18,3 +18,15 @@ None
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Interest & time value of money]] | 18 |
+| 2 | [[Annuities, depreciation & valuation]] | 5 |
+| 3 | [[Engineering economy- costs & decisions]] | 19 |
+
+Total questions: 42

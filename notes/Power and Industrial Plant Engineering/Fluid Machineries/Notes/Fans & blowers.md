@@ -19,7 +19,7 @@ semester: 3rd Year - 2nd Semester
 
 # Fans & blowers
 
-Subject area: [[6. Course Overview|Fluid Machineries]]
+Subject area: [[6.0 Course Overview|Fluid Machineries]]
 Questions: **36**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
