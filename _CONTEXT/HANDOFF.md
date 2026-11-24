@@ -2,22 +2,25 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Neon) — batch 37 chunks 5-8 (resumed 2026-11-24 20:20)
-**Last updated:** 2026-11-24 20:20 by Antigravity
+**Who is working now:** nobody
+**Last updated:** 2026-11-24 20:46 by Antigravity (Gemini 4 Neon)
 
 ## Where things stopped
 - Wave A of `SUGGESTIONS-2026-11-24.md` is complete and tested (`logs\tools.md`).
-- Phase 3b card extraction (`PHASE3B-BATCHES.md`): batches **1–36** and **37 chunks 1–4** (Faires p1–480) are all added; bank is **24,158 cards**.
-  - Added by Antigravity today: Batch 34 part 3 (`PIPE ALCO Book`, +223 cards, bank 23,730), Batch 37 chunk 3 (`Faires`, +105 cards, bank 23,835), Batch 37 chunk 4 (`Faires`, +71 cards, bank 23,906), Batch 35 (`Capote Mandawe Plant`, +252 cards, bank 24,158).
+- Phase 3b card extraction (`PHASE3B-BATCHES.md`): **batches 1–37 are complete**; bank is **24,539 cards** (23,789 CONFIRMED, 750 UNCHECKED).
+  - Finished by Antigravity on 2026-11-24 (+1,032 cards total):
+    - Batch 34 part 3 (`PIPE ALCO Book`, +223 cards -> 360 total; BOTH source stays in `To extract`).
+    - Batch 35 (`Capote Mandawe Plant`, +252 cards; BOTH source stays in `To extract`).
+    - Batch 37 Chunks 3–8 (`Faires Machine Design Solutions`, +557 cards -> 740 total across all 8 chunks; REVIEW source moved to `SOURCES\DONE\Textbooks\Textbooks\MDSP`).
+  - Closing sequence ran clean: `qbank_lint.py` PASS (0 hard violations, 24,539 rows), `build-data.js` wrote 24,539 questions, `test-logic.js` and `test-ui.js` passed with only the known pre-existing failures in `OPEN.md`.
 
 ## Half-done (finish or undo this before starting anything else)
-- Running now (Antigravity, resumed after quota reset): Batch 37 chunks 5–8 (`scripts-2026-11-24-faires-c5`, `-c6`, `-c7`, `-c8`, PDF p481–962). Each already saved 2–3 pieces before the earlier quota hit and is finishing its remaining pages.
-- Bank cards that may be wrong, to settle with `answer-verification`: listed in `OPEN.md` (includes Batch 34c, Batch 35, Batch 36, and Faires c1–c3 disagreements).
+- None (no running helpers or unadded card files).
+- Bank cards flagged as possibly wrong during Phase 3b, to settle with `answer-verification`: listed in `OPEN.md` (including Batch 34c, Batch 35, Batch 36, and Faires c1–c3 disagreements).
 
 ## Next step
-1. Apply finished Batch 37 chunks 5–8 one at a time via `py "QBank App\tools\finish_batch.py"` (move Faires PDF to `SOURCES\DONE` on Chunk 8 since Faires is REVIEW).
-2. Batch 38 (Cengel and Boles solution manual, 2,041 pages) in chunks.
-3. Wave B before Phase 3c (`S4`, `S5`, `S10`, study-writer `S1`, plus extraction `S1`/`S6` prompt updates), then Phase 3c writers.
+1. **Batch 38** (Cengel and Boles solution manual, 2,041 pages, ~10 chunks of ~205 pages — split into smaller 30–50 page pieces per helper; last remaining batch of Phase 3b).
+2. **Wave B** before Phase 3c (`S4`, `S5`, `S10`, study-writer `S1`, plus extraction `S1`/`S6` prompt updates) and full maps for the 4 sampled books (`OPEN.md`), then **Phase 3c writers** (incorporating John's 2026-11-24 Phase 3c rules below).
 
 ## Notes for the other tool
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
