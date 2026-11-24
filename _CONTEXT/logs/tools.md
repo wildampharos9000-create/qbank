@@ -375,3 +375,8 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - S7 stays declined for effort; the classifier hint is not built.
 - Phase 3c rules (`CONTENT-TYPES.md`, authority flagging, Solving Guide, drills for 4 courses) were already in `reading-pack-builder`, `study-writer` and `DECISIONS.md` from Antigravity; now also in `qbank-textbook` and `agents\README.md`.
 
+## 2026-11-25: Gemini maps of the sampled books (Claude Code)
+- `gemini_parse.py --map-only` finished on Machine Design Reviewer (104 pages), MD Elements 09 (329) and MACHINE DESIGN BOOK / Khurmi (1,251); PIPE ALCO BOOK was already complete (225). Gemini answered busy (503) often on 2026-11-24 evening, so the runs were repeated in rounds.
+- Found a gap in the tool: when Gemini returns fewer pages than asked (finish reason STOP), the piece file is still counted as read, so a rerun says "0 pieces still to read" while `MAP.md` shows NOT_READ pages. Worked around by moving those piece files to `chunks\_partial-2026-11-25\` and rerunning with `--pages-per-call 10 --pages A-B`. Also: a run with `--pages` rewrites `MAP.md` for that range only; rerun once without `--pages` (no calls needed) to rebuild it.
+- Not fixed in the tool: `gemini_parse.py` should count a piece as read only if every page of it comes back (candidate for `qbank-coder`).
+

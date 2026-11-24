@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Claude Code (book maps looping in the background, 2026-11-25)
+**Who is working now:** nobody
 **Last updated:** 2026-11-25 by Claude Code
 
 ## Where things stopped
@@ -15,11 +15,11 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
   - Closing sequence ran clean: `qbank_lint.py` PASS (0 hard violations, 24,539 rows), `build-data.js` wrote 24,539 questions, `test-logic.js` and `test-ui.js` passed with only the known pre-existing failures in `OPEN.md`.
 
 ## Half-done (finish or undo this before starting anything else)
-- Book maps (Gemini `--map-only`, rerun in rounds because Gemini answers "busy" 503 often; finished pieces are kept): Machine Design Reviewer DONE (104/104). MD Elements 09: 220 of 329 pages read. MACHINE DESIGN BOOK (Khurmi): 463 of 1,251. If stopped, rerun `py gemini_parse.py "<pdf>" --map-only` from `QBank App	ools` for `SOURCES\To extract\_READ\converted\ALL REVIEWERS\MDSP\MD Elements 09.pptx.pdf` and `SOURCES\To extract\Reference books (from MD Reviewer)\MACHINE DESIGN BOOK.pdf`. `PIPE ALCO BOOK` is already fully mapped.
+- None running. The Gemini first-read maps of all four sampled books are complete (2026-11-25): Machine Design Reviewer 104/104, MD Elements 09 329/329, MACHINE DESIGN BOOK (Khurmi) 1,251/1,251, PIPE ALCO BOOK 225/225. Each is in `SOURCES\To extract\_READ\gemini\<book>\` (`MAP.md`, `map.json`). They are a first pass: `qbank-textbook` still has to spot-check each one and write its `PLAN.md`. Khurmi note: Gemini gave short answers on some 20-page pieces and the program counted them as done; those piece files are kept in `chunks\_partial-2026-11-25\` and the gaps were re-read in 10-page pieces. If a map ever shows NOT_READ pages again, move the piece file that covers them aside and rerun with `--pages-per-call 10 --pages A-B`, then rerun once without `--pages` to rebuild `MAP.md`.
 - Bank cards flagged as possibly wrong during Phase 3b, to settle with `answer-verification`: listed in `OPEN.md`.
 
 ## Next step
-1. When the three maps finish: one `qbank-textbook` helper per book to spot-check and write `PLAN.md` (the helper now also names writing mode A or B and the drill-subject flag). Then `gemini_draft.py` first drafts and the Phase 3c writers, in curriculum order (`WRITING-LADDER.md`).
+1. One `qbank-textbook` helper per book (Machine Design Reviewer, MD Elements 09, Khurmi, PIPE ALCO): spot-check the map and write `PLAN.md` (the helper now also names writing mode A or B and the drill-subject flag). Then `gemini_draft.py` first drafts and the Phase 3c writers, in curriculum order (`WRITING-LADDER.md`).
 2. Wave B is done (see `DECISIONS.md` "Wave B", `logs\tools.md`). Optional leftovers are in `OPEN.md`.
 3. `answer-verification` on the flagged disagreements; app fixes.
 

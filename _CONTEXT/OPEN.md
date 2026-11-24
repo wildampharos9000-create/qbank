@@ -12,7 +12,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Pipeline run 1 (2026-11-19) & Workflow improvements
 - Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): **complete** (batches 1–37 done, bank 24,539). Ready for Wave B and Phase 3c.
 - Before Phase 3c (writing packs):
-  - Full map for the sampled books: `PIPE ALCO Book` already has its full map (225 pages). `Machine Design Reviewer` (104 pages), `MD Elements 09` (329 pages) and `MACHINE DESIGN BOOK` (Khurmi, 1,251 pages) were started with `gemini_parse.py --map-only` but Gemini returned 503 (busy) on 2026-11-24 evening: about 20, 0 and 47 pages read. Run the same commands again later; they carry on where they stopped. Then a `qbank-textbook` spot-check and `PLAN.md` per book.
+  - Full maps of the four sampled books are done (2026-11-25, Gemini first pass). Still to do: a `qbank-textbook` spot-check and `PLAN.md` for each of `Machine Design Reviewer`, `MD Elements 09`, `Khurmi (MACHINE DESIGN BOOK)` and `PIPE ALCO BOOK`.
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs
