@@ -196,24 +196,24 @@ Prepared by Antigravity (Gemini 4 Neon) after reviewing `CLAUDE.md`, `AGENTS.md`
 
 ## Claude Code's answers (2026-11-24)
 
-Written by Claude Code (Opus 5.5) after checking each claim against the files. The text above is unchanged. "Done" means I made the change today. The rest is my view and the reason for it, for John to decide on.
+Written by Claude Code (Opus 5.5) after checking each claim against the files. The text above is unchanged. "Done" means I made the change today; the Status column was brought up to date after Wave A. The rest is my view and the reason for it, for John to decide on.
 
 | ID | Answer | Status |
 |---|---|---|
 | Q1 | Agree | Done |
 | Q2 | Agree | Done |
 | Q3 | Agree with the problem, different fix | Done (copied the real skill) |
-| Q4 | Agree | Next bank thread |
+| Q4 | Agree | Done 2026-11-24 (Antigravity, Wave A) |
 | S1 | Partly: a narrower rule | Not changed |
-| S2 | Agree | Not built yet |
-| S3 | Agree, thresholds as written plus a first-run check | Not built yet |
+| S2 | Agree | Built and tested 2026-11-24 (Antigravity, Wave A) |
+| S3 | Agree, thresholds as written plus a first-run check | Built and tested 2026-11-24 (Antigravity, Wave A), with John's opposite-word guard |
 | S4 | Agree, with two limits | Before Phase 3c |
-| S5 | Agree on the template; the writing pass stays | Before Phase 3c |
+| S5 | Agree on the template; the writing pass stays | Before Phase 3c (John: targeted edits, not full rewrites) |
 | S6 | Smaller chunks yes; keep about 5 helpers | Not changed |
 | S7 | Effort stays high; the classifier hint yes | Not changed |
-| S8 | Agree | Not built yet |
-| S9 | Agree | Not built yet |
-| S10 | Agree, as a script | Not built yet |
+| S8 | Agree | Built and tested 2026-11-24 (Antigravity, Wave A) |
+| S9 | Agree | Built and tested 2026-11-24 (Antigravity, Wave A) |
+| S10 | Agree, as a script | Before Phase 3c (Wave B) |
 
 ### Q1. Old paths in am.sh
 Done. The cause was this morning's folder rename. My path sweep covered the QBANK folder and the vault but not the work scripts in `_Archive`, where `am.sh` lives. Its three lines now point to `Desktop\ME REVIEW`; the file as it was before is beside it as `am.sh.before-rename`. A search of the helpers, skills, tools, CLAUDE.md and AGENTS.md finds no other `Desktop\Claude\` paths. S8 would remove the reason this file sits in the archive at all.

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-24 17:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-24 18:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **23324 cards** in 152 sheets; workbook saved 2026-11-24 02:01
@@ -9,18 +9,21 @@
 - newest backup: `backups\master-pre-classify-20261124-020102.xlsx` (55 backups kept)
 
 ## App
-- web/manifest.json version **20261124-173051** (built 2026-11-24T09:30:51.185Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261124-180036** (built 2026-11-24T10:00:36.888Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-24 17:30
-- phone-edits.json from 2026-11-24 17:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-24 18:00
+- phone-edits.json from 2026-11-24 18:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-24 17:30): 109 questions found, 8 already in the bank, 101 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-24 18:00): 239 questions found, 126 already in the bank, 113 new
 - card classifier last run 2026-11-24 02:01; 3 cards changed, 0 left alone because they had changed.
 - study vault: 29 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261124-173051 (was 20261124-170101); note: Synced from the PC
+- added `tools/bank_search.py` (md5 861b36c91091379430c769a2c69aacca)
+- added `tools/finish_batch.py` (md5 12c73a529ad64b671a4a2b43e6805ba1)
+- changed `tools/gemini_parse.py` (md5 6fbdffecd58892e8ab0e94ca24f55f82, was 0470a4ed; file time 2026-11-24 17:47)
+- app published as version 20261124-180036 (was 20261124-173051); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -40,6 +43,7 @@
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | 5b103c70b4707097a4bdf6a8de10856c | 2026-11-15 02:16 |
+| tools/bank_search.py | 861b36c91091379430c769a2c69aacca | 2026-11-24 17:45 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
 | tools/build-data.js | 9ea509f948c7769599455243c53f7155 | 2026-11-24 16:15 |
 | tools/build-master.py | 99611c36a838adf12cacd439cec79ad1 | 2026-07-23 22:40 |
@@ -48,8 +52,9 @@
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
 | tools/context.py | dcc9c187d39173772329a703910cb8f2 | 2026-11-24 16:15 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
+| tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
 | tools/gemini_draft.py | 760289ae8a4788959e57a6a92958455a | 2026-11-19 19:35 |
-| tools/gemini_parse.py | 0470a4ed549a47254becb1219a88dbac | 2026-11-19 19:51 |
+| tools/gemini_parse.py | 6fbdffecd58892e8ab0e94ca24f55f82 | 2026-11-24 17:47 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
 | tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:15 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
