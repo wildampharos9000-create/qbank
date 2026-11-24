@@ -2,8 +2,8 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
-**Last updated:** 2026-11-24 21:30 by Claude Code
+**Who is working now:** Claude Code (book maps looping in the background, 2026-11-25)
+**Last updated:** 2026-11-25 by Claude Code
 
 ## Where things stopped
 - Wave A of `SUGGESTIONS-2026-11-24.md` is complete and tested (`logs\tools.md`).
@@ -15,7 +15,7 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
   - Closing sequence ran clean: `qbank_lint.py` PASS (0 hard violations, 24,539 rows), `build-data.js` wrote 24,539 questions, `test-logic.js` and `test-ui.js` passed with only the known pre-existing failures in `OPEN.md`.
 
 ## Half-done (finish or undo this before starting anything else)
-- Book maps are only partly done: Gemini answered "busy" (HTTP 503, its servers, not our limit) on 2026-11-24 evening. Read so far: Machine Design Reviewer 20 of 104 pages (more may have landed on the last retry), MACHINE DESIGN BOOK (Khurmi) 47 of 1,251, MD Elements 09 0 of 329. Run again later from `QBank App	ools` (the pieces already read are kept): `py gemini_parse.py "<pdf>" --map-only` for `SOURCES\To extract\For reading packs\MDSP\Machine Design Reviewer.pdf`, `SOURCES\To extract\_READ\converted\ALL REVIEWERS\MDSP\MD Elements 09.pptx.pdf`, `SOURCES\To extract\Reference books (from MD Reviewer)\MACHINE DESIGN BOOK.pdf`. `PIPE ALCO BOOK` is already fully mapped.
+- Book maps (Gemini `--map-only`, rerun in rounds because Gemini answers "busy" 503 often; finished pieces are kept): Machine Design Reviewer DONE (104/104). MD Elements 09: 220 of 329 pages read. MACHINE DESIGN BOOK (Khurmi): 463 of 1,251. If stopped, rerun `py gemini_parse.py "<pdf>" --map-only` from `QBank App	ools` for `SOURCES\To extract\_READ\converted\ALL REVIEWERS\MDSP\MD Elements 09.pptx.pdf` and `SOURCES\To extract\Reference books (from MD Reviewer)\MACHINE DESIGN BOOK.pdf`. `PIPE ALCO BOOK` is already fully mapped.
 - Bank cards flagged as possibly wrong during Phase 3b, to settle with `answer-verification`: listed in `OPEN.md`.
 
 ## Next step

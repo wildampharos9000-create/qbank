@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-25 02:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-25 05:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,19 +9,18 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261125-023039** (built 2026-11-24T18:30:39.003Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261125-053041** (built 2026-11-24T21:30:41.013Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-25 02:31
-- phone-edits.json from 2026-11-25 02:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-25 05:30
+- phone-edits.json from 2026-11-25 05:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-25 02:30): 875 questions found, 287 already in the bank, 588 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-25 05:30): 877 questions found, 287 already in the bank, 590 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- changed `tools/test-ui.js` (md5 10e46d6328a706000be4ed9bdbd01196, was 191d58c9; file time 2026-11-25 02:20)
-- app published as version 20261125-023039 (was 20261125-020049); note: Synced from the PC
+- app published as version 20261125-053041 (was 20261125-050101); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -85,7 +84,7 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
-| tools/test-ui.js | 10e46d6328a706000be4ed9bdbd01196 | 2026-11-25 02:20 |
+| tools/test-ui.js | 10e46d6328a706000be4ed9bdbd01196 | 2026-11-25 02:45 |
 | tools/topic_brief.py | e6786815422f16f336dc7787d02ad08c | 2026-11-24 20:11 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | 2f89ac4f7f1ccc8244864cd044360267 | 2026-11-24 22:15 |
