@@ -19,7 +19,7 @@ semester: 2nd Year - 2nd Semester
 
 # Statics: force systems & equilibrium
 
-Subject area: [[Statics of Rigid Bodies - Topic List|Statics of Rigid Bodies]]
+Subject area: [[Machine Design, Materials and Shop Practice/Statics of Rigid Bodies/Course Overview|Statics of Rigid Bodies]]
 Questions: **65**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

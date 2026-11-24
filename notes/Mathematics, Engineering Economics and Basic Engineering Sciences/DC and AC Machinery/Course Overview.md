@@ -18,3 +18,14 @@ Basic Electrical Engineering
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[DC & AC machinery]] | 65 |
+| 2 | [[Power transmission & distribution]] | 25 |
+
+Total questions: 90

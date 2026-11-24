@@ -18,7 +18,7 @@ semester: 4th Year - 1st Semester
 
 # Couplings
 
-Subject area: [[Machine Design 1 - Topic List|Machine Design 1]]
+Subject area: [[14.0 Course Overview|Machine Design 1]]
 Questions: **8**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

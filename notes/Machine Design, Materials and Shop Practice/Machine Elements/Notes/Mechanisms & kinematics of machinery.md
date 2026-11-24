@@ -25,7 +25,7 @@ semester: 3rd Year - 2nd Semester
 
 # Mechanisms & kinematics of machinery
 
-Subject area: [[Machine Elements - Topic List|Machine Elements]]
+Subject area: [[Machine Design, Materials and Shop Practice/Machine Elements/Course Overview|Machine Elements]]
 Questions: **70**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

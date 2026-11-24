@@ -21,7 +21,7 @@ semester: 2nd Year - 2nd Semester
 
 # Electrical fundamentals & circuits
 
-Subject area: [[Basic Electrical Engineering - Topic List|Basic Electrical Engineering]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Basic Electrical Engineering/Course Overview|Basic Electrical Engineering]]
 Questions: **87**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

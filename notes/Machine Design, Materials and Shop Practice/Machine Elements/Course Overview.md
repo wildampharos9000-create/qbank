@@ -18,3 +18,14 @@ Mechanics of Deformable Bodies
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Machine element fundamentals]] | 29 |
+| 2 | [[Mechanisms & kinematics of machinery]] | 70 |
+
+Total questions: 99

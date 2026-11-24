@@ -14,7 +14,7 @@ semester: 3rd Year - 1st Semester
 
 # Rotation & rigid-body dynamics
 
-Subject area: [[Dynamics of Rigid Bodies - Topic List|Dynamics of Rigid Bodies]]
+Subject area: [[Machine Design, Materials and Shop Practice/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]]
 Questions: **10**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -13,7 +13,7 @@ semester: 2nd Year - 1st Semester
 
 # Differential equations
 
-Subject area: [[Differential Equations - Topic List|Differential Equations]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Differential Equations/Course Overview|Differential Equations]]
 Questions: **2**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -18,7 +18,7 @@ semester: 3rd Year - 1st Semester
 
 # Electronics & instrumentation devices
 
-Subject area: [[Basic Electronics - Topic List|Basic Electronics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Basic Electronics/Course Overview|Basic Electronics]]
 Questions: **10**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

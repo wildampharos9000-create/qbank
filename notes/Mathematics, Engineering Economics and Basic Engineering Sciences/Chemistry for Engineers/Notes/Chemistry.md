@@ -23,7 +23,7 @@ semester: 1st Year - 1st Semester
 
 # Chemistry
 
-Subject area: [[Chemistry for Engineers - Topic List|Chemistry for Engineers]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Chemistry for Engineers/Course Overview|Chemistry for Engineers]]
 Questions: **201**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -16,7 +16,7 @@ semester: 3rd Year - 1st Semester
 
 # Beams & bending
 
-Subject area: [[Mechanics of Deformable Bodies - Topic List|Mechanics of Deformable Bodies]]
+Subject area: [[Machine Design, Materials and Shop Practice/Mechanics of Deformable Bodies/Course Overview|Mechanics of Deformable Bodies]]
 Questions: **22**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

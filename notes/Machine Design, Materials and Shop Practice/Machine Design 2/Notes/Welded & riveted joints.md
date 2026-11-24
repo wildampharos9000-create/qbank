@@ -14,7 +14,7 @@ semester: 4th Year - 2nd Semester
 
 # Welded & riveted joints
 
-Subject area: [[Machine Design 2 - Topic List|Machine Design 2]]
+Subject area: [[Machine Design, Materials and Shop Practice/Machine Design 2/Course Overview|Machine Design 2]]
 Questions: **6**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

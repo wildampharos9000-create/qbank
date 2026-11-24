@@ -20,7 +20,7 @@ semester: 2nd Year - 2nd Semester
 
 # Probability & statistics
 
-Subject area: [[Engineering Data Analysis - Topic List|Engineering Data Analysis]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Data Analysis/Course Overview|Engineering Data Analysis]]
 Questions: **45**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

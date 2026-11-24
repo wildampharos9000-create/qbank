@@ -16,7 +16,7 @@ semester: 2nd Year - 2nd Semester
 
 # Computer fundamentals
 
-Subject area: [[Computer Fundamentals and Programming - Topic List|Computer Fundamentals and Programming]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Computer Fundamentals and Programming/Course Overview|Computer Fundamentals and Programming]]
 Questions: **4**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

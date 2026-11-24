@@ -18,3 +18,15 @@ Materials Science and Engineering for ME
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Casting & foundry]] | 70 |
+| 2 | [[Forming, forging & other processes]] | 31 |
+| 3 | [[Welding & joining processes]] | 39 |
+
+Total questions: 140

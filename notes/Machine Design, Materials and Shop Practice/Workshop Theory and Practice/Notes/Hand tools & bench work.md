@@ -25,7 +25,7 @@ semester: 2nd Year - 2nd Semester
 
 # Hand tools & bench work
 
-Subject area: [[Workshop Theory and Practice - Topic List|Workshop Theory and Practice]]
+Subject area: [[Machine Design, Materials and Shop Practice/Workshop Theory and Practice/Course Overview|Workshop Theory and Practice]]
 Questions: **105**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

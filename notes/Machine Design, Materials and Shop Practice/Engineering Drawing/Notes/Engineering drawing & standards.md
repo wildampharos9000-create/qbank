@@ -16,7 +16,7 @@ semester: 1st Year - 2nd Semester
 
 # Engineering drawing & standards
 
-Subject area: [[Engineering Drawing - Topic List|Engineering Drawing]]
+Subject area: [[Machine Design, Materials and Shop Practice/Engineering Drawing/Course Overview|Engineering Drawing]]
 Questions: **11**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

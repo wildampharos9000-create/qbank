@@ -18,3 +18,16 @@ Statics of Rigid Bodies
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Simple stress & strain]] | 70 |
+| 2 | [[Torsion]] | 16 |
+| 3 | [[Beams & bending]] | 22 |
+| 4 | [[Columns & combined loading]] | 22 |
+
+Total questions: 130

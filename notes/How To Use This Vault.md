@@ -57,12 +57,15 @@ Power and Industrial Plant Engineering/                             <- board gro
 Machine Design, Materials and Shop Practice/                        <- board group (board-subject: MD)
 Mathematics, Engineering Economics and Basic Engineering Sciences/  <- board group (board-subject: MATH)
 Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, electives, Project Study
-  <Course>/              <- the same five parts in every course
-    Course Overview.md, <Course> - Topic List.md
-    Reading Packs/       <- reading packs, reviewers, drills
-    Notes/               <- topic, concept and cross-reference notes; project folders keep their subfolders
+  <Course>/              <- the same layout in every course
+    N.0 Course Overview.md   <- first file: description, reading-pack list, topic list
+    N.1 ..., N.2 ...         <- the reading packs, in study order, plus formula sheets
+    Notes/               <- topic, concept and cross-reference notes, where a course still has them
     Images/              <- every picture
-    Reference/           <- book notes, formula lists, corrections registers
+    Reference/           <- book notes, corrections registers
+
+(reviewers and lesson drills for the phone app are not in the vault:
+ they live in QBANK\QBank App\study\<course>\)
 
 _templates/              <- skeletons for new notes
 (old versions and the retired primers go to Desktop\ME REVIEW\_Archive, not into the vault;
@@ -128,16 +131,16 @@ The tracker is only as honest as the `status` fields. **Update `status` as you g
 | Write a formula fast | Latex Suite snippets — `ffr` → fraction, `->` → arrow, `sr` → square root |
 | Make a new note in the right place | Right-click the target folder → New note, then insert a template |
 
-Bookmark `Home.md`, `Study Tracker.base`, and the two subject indexes (Ctrl+P → `Bookmark current file`). Those four cover most navigation.
+Bookmark `Home.md`, `Study Tracker.base`, and the course overviews you use most (Ctrl+P → `Bookmark current file`). Those four cover most navigation.
 
 ---
 
 ## 6. Adding new material
 
 1. **Pick the group and course.** Board courses go in their group; other curriculum courses in `Other Subjects`.
-2. **Put it in the right part of the course folder:** `Reading Packs/`, `Notes/`, `Images/` or `Reference/`.
+2. **Put it in the right part of the course folder:** reading packs straight in the course folder (numbered `N.x Title`), other notes in `Notes/`, pictures in `Images/`, book notes in `Reference/`.
 3. **Insert the template** and fill the frontmatter. Don't skip this.
-4. **Link it from the subject index** so it's reachable by hand, not just by search.
+4. **Link it from the course's `N.0 Course Overview`** so it's reachable by hand, not just by search.
 
 On images: attachments now land beside the note that uses them. Embeds are wikilinks (`![[name.png]]`), which Obsidian resolves by filename across the whole vault, so moving a note doesn't break its pictures. **The exception is the 3-Day Steam pack**, which uses relative `images/` links — that note and its folder must move together or the figures break.
 

@@ -16,7 +16,7 @@ semester: 2nd Year - 2nd Semester
 
 # Centroids & moments of inertia
 
-Subject area: [[Statics of Rigid Bodies - Topic List|Statics of Rigid Bodies]]
+Subject area: [[Machine Design, Materials and Shop Practice/Statics of Rigid Bodies/Course Overview|Statics of Rigid Bodies]]
 Questions: **3**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

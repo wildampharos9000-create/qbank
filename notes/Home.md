@@ -18,21 +18,23 @@ Four group folders at the top of the vault: the three board groups, named in ful
 | Group | Folder | Entry points |
 |---|---|---|
 | Mathematics, Engineering Economics and Basic Engineering Sciences | `Mathematics, Engineering Economics and Basic Engineering Sciences/` | course folders; no index note yet |
-| Power and Industrial Plant Engineering | `Power and Industrial Plant Engineering/` | [[PPE Index\|Power Plant Engineering]] |
-| Machine Design, Materials and Shop Practice | `Machine Design, Materials and Shop Practice/` | [[MD Index\|Machine Design]] |
+| Power and Industrial Plant Engineering | `Power and Industrial Plant Engineering/` | [[9.0 Course Overview\|Power Plant Engineering]] |
+| Machine Design, Materials and Shop Practice | `Machine Design, Materials and Shop Practice/` | [[14.0 Course Overview\|Machine Design 1]] |
 | Other Subjects | `Other Subjects/` | course folders |
 
 - [[ME BOARDS - Master Topic Index]]: the ladder every folder name follows
 
-Every course folder has the same five parts:
+Every course folder is laid out the same way (since 2026-11-24):
 
 | Part | What is in it |
 |---|---|
-| `Course Overview` and `<Course> - Topic List` | the course's entry points, at the top of the folder |
-| `Reading Packs/` | the reading packs (`N.x Title`), reviewers and drills |
-| `Notes/` | topic notes, concept notes and question-bank cross-reference notes; project and coursework folders keep their own subfolders here |
+| `N.0 Course Overview` | first file in the folder: description, units, prerequisites, the reading-pack list and the topic list (courses with no number yet just have `Course Overview`) |
+| `N.1`, `N.2`, ... | the reading packs (or numbered topic notes), straight in the course folder, in study order; formula sheets sit with them |
+| `Notes/` | topic notes, concept notes and question-bank cross-reference notes, where a course still has them |
 | `Images/` | every picture the course's notes show |
-| `Reference/` | book notes, formula lists, corrections registers |
+| `Reference/` | book notes and corrections registers, where a course has them |
+
+Reviewers and lesson drills belong to the phone app and are kept outside the vault, in `QBANK\QBank App\study\<course>\`.
 
 The old weekly primers are retired (kept outside the vault in `_Archive`); what was useful in them goes into the reading pack of the same lesson.
 

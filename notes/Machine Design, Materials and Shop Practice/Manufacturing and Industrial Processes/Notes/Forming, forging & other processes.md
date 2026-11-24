@@ -25,7 +25,7 @@ semester: 4th Year - 2nd Semester
 
 # Forming, forging & other processes
 
-Subject area: [[Manufacturing and Industrial Processes - Topic List|Manufacturing and Industrial Processes]]
+Subject area: [[Machine Design, Materials and Shop Practice/Manufacturing and Industrial Processes/Course Overview|Manufacturing and Industrial Processes]]
 Questions: **31**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

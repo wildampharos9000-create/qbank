@@ -14,7 +14,7 @@ semester: 3rd Year - 1st Semester
 
 # Vibrations
 
-Subject area: [[Vibration Engineering - Topic List|Vibration Engineering]]
+Subject area: [[Machine Design, Materials and Shop Practice/Vibration Engineering/Course Overview|Vibration Engineering]]
 Questions: **6**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -18,3 +18,15 @@ Workshop Theory and Practice
 
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+
+## Topic list
+
+Question-bank topics for this subject, ordered basic -> applied.
+
+| # | Topic | Questions |
+|---|-------|-----------|
+| 1 | [[Measuring tools & metrology]] | 44 |
+| 2 | [[Tolerances, fits & standards]] | 45 |
+| 3 | [[Machine tools & operations]] | 420 |
+
+Total questions: 509

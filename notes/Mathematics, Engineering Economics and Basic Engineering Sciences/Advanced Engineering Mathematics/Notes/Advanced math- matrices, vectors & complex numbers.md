@@ -19,7 +19,7 @@ semester: 2nd Year - 2nd Semester
 
 # Advanced math: matrices, vectors & complex numbers
 
-Subject area: [[Advanced Mathematics for ME - Topic List|Advanced Mathematics for ME]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences/Advanced Engineering Mathematics/Course Overview|Advanced Mathematics for ME]]
 Questions: **12**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

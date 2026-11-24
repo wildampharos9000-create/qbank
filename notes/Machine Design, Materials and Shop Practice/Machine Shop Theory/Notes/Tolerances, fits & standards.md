@@ -16,7 +16,7 @@ semester: 3rd Year - 1st Semester
 
 # Tolerances, fits & standards
 
-Subject area: [[Machine Shop Theory - Topic List|Machine Shop Theory]]
+Subject area: [[Machine Design, Materials and Shop Practice/Machine Shop Theory/Course Overview|Machine Shop Theory]]
 Questions: **45**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
