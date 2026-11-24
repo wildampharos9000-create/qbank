@@ -2,8 +2,8 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
-**Last updated:** 2026-11-24 by Claude Code (Opus 5.5)
+**Who is working now:** Antigravity (Gemini 4 Neon) — 2026-11-24 17:38
+**Last updated:** 2026-11-24 17:38 by Antigravity (Gemini 4 Neon)
 
 ## Where things stopped
 - Phase 3b card extraction (`PHASE3B-BATCHES.md`, read its "Checkpoint 2026-11-24" section): batches 1-33 and 36 added; bank 23,324. Batch 34 part-done, 35 and 37 started; 38 waiting.
