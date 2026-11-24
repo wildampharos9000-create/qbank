@@ -318,3 +318,25 @@ Stopped at the 5-hour limit (~02:10): batch 34 part 3, batch 35 (Capote Plant, p
 ## 2026-11-24: Phase 3b batch 37, Faires chunk 4 (Antigravity)
 - faires-batch37-c4: 71 cards added (71 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 disagreements) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|289` to `359`); source stays in To extract until chunk 8 finishes; backup `master-pre-faires-batch37-c4-20261124-185937.xlsx`; work `scripts-2026-11-24-faires-c4`; bank 23,906.
 - Pages 361-480 (spillover p484), problems 388-453 and 471-483 (67 problems read; 28 skipped for figures, open design, or broken formulas). Book errors corrected: 396a/b, 402a/403a, 427c, 432b, 437, 441b, 446b, 449a/d, 475.
+
+## 2026-11-24: Phase 3b batch 35, Capote and Mandawe Industrial Plant Engineering (Antigravity)
+- capote-plant-batch35: 252 cards added (241 CONFIRMED, 11 UNCHECKED; 159 bank duplicates + 1 internal duplicate skipped; 32 book-letter keys changed, 13 options rewritten) on sheet Capote Mandawe Plant (`PIPE|Capote Mandawe Plant|1` to `252`); BOTH source, stays in To extract; backup `master-pre-capote-plant-batch35-20261124-190834.xlsx`; work `scripts-2026-11-24-capote-plant`; bank 24,158.
+- 412 book problems read across scan pages 12-172 (non-problem pages skipped: p149-154 Ch6 charts/lessons, p172-203 Ch7 Dictionary, p203-219 Ch8 RA 8749). UNCHECKED (11): `p23-34`, `p23-35`, `p26-45`, `p34-73`, `p69-17`, `p73-32`, `p75-37`, `p77-44`, `p87-21`, `p118-16`, `p139-68`.
+- Bank-vs-book notes (`disagree.txt`): `PIPE Bank 1-2399|1429`, `Ref Prob|130`, `IBONG PIPE|406`, `Feb 2022 Board Exam|51` (stem incomplete; Capote supplies givens), `AERC Handouts PIPE|10`, `PIPE ALCO Book|258`.
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 6 (Antigravity)
+- faires-batch37-c6: 86 cards added (86 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 disagreements) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|360` to `445`); source stays in To extract until all chunks finish; backup `master-pre-faires-batch37-c6-20261124-203256.xlsx`; work `scripts-2026-11-24-faires-c6`; bank 24,244.
+- Pages 601-720 (spillover p722), problems 580-758 (67 problems read; 17 open-design/table problems skipped). Book errors corrected: `FA-592a/b`, `FA-637a/b/c`, `FA-646`, `FA-658`, `FA-708a/b`.
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 5 (Antigravity)
+- faires-batch37-c5: 101 cards added (101 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 bank conflicts) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|446` to `546`); source stays in To extract until chunks 7-8 finish; backup `master-pre-faires-batch37-c5-20261124-203823.xlsx`; work `scripts-2026-11-24-faires-c5`; bank 24,345.
+- Pages 484-602, problems 484-578 (63 problems read; 8 full problems + chart subparts skipped). Book errors corrected: 485a, 495a, 499a, 533a, 534a, 551a/b/c, 564c, 576b.
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 8 (Antigravity)
+- faires-batch37-c8: 90 cards added (90 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 bank conflicts) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|547` to `636`); backup `master-pre-faires-batch37-c8-20261124-204055.xlsx`; work `scripts-2026-11-24-faires-c8`; bank 24,435.
+- Pages 841-962 (end of book), problems 901-1002 (73 problems read; 23 whole problems skipped for figures/derivations/book errors). Book errors corrected: `FA-911a/b`, `FA-913a`, `FA-920a`, `FA-959a`, `FA-962a`, `FA-982a`, `FA-994c`.
+
+## 2026-11-24: Phase 3b batch 37, Faires chunk 7 & completion (Antigravity)
+- faires-batch37-c7: 104 cards added (104 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 bank conflicts) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|637` to `740`); moved `Textbooks\Textbooks\MDSP\Solution to Problems on Design of Machine Elements (Faires)-4th-edition.pdf` to `SOURCES\DONE`; backup `master-pre-faires-batch37-c7-20261124-204230.xlsx`; work `scripts-2026-11-24-faires-c7`; bank 24,539.
+- Pages 721-840, problems 791-804, 841-874, 881-900 (60 problems read; 9 skipped for figures/catalog/derivations). Book errors corrected: 795d/f, 871a, 884b, 885a, 887a, 892a, 898b.
+- Batch 37 complete: 740 cards total across all 8 chunks (736 CONFIRMED, 4 UNCHECKED). Session total added by Antigravity (batches 34c, 35, 37c3-c8): +1,032 cards (bank 23,507 -> 24,539).

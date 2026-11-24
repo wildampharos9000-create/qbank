@@ -10,7 +10,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Card browser (batch D): Options button + filter pills, single row column (due by default), Theory labelled MCQ in the app, Find and replace on selected cards only, no bulk Status edit.
 
 ## Pipeline run 1 (2026-11-19) & Workflow improvements
-- Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`, "Checkpoint 2026-11-24"): batches 1-33 and 36 done (bank 23,324). Still open: batch 34 part 3 (`PIPE ALCO Book`), batch 35 (`Capote Plant`), batch 37 (`Faires` chunks 1-8), and batch 38 (`Cengel` chunks 1-10) in smaller 30-50 page chunks.
+- Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): batches 1-37 done (bank 24,539). Still open: batch 38 (`Cengel` solution manual, 2,041 pages, ~10 chunks) in smaller 30-50 page chunks.
 - Before Phase 3c (writing packs):
   - Full map for four sampled books: `MD Elements 09`, `Machine Design Reviewer`, `Khurmi's Machine Design`, `PIPE ALCO Book`.
   - Wave B of `SUGGESTIONS-2026-11-24.md` (approved by John 2026-11-24): `gemini_draft.py` `--mode textbook|fragments` (S5), `study-writer` S1/S5/Phase 3c-1 updates, `_CONTEXT\CONTENT-TYPES.md`, `tools\topic_brief.py`, and the Drill Solving Guide UI (`md1-keys` seeded) are done. Still to finish before Phase 3c: S4 (slim skill/agent files, keep drill format & card-builder rules), S10 (`sync-claude-config.ps1` with `-Zip`), plus extraction S1/S6 prompt updates.
@@ -26,12 +26,12 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Bank cards flagged as possibly wrong during Phase 3b (to settle with `answer-verification`, full details in each batch's `disagree.txt` under `_Archive\Old work files\`):
   - Wave 1-2 (`scripts-2026-11-20-we3`, `scripts-2026-11-21-refri221`, `scripts-2026-11-21-aerc-pipe`): IBONG PIPE 464 (lost minus sign on -20.5 C, key B not C), IBONG PIPE 24, 264, 932; MDSP IBONG 308; MDSL ATM Bank 207; PIPE 2HVAC 1 #16-18, card 1656, 150-ton condenser-water family; MESL Day Problems 486 (bank hole: no options or key).
   - Batches 26, 31, 32, 33 (`mdexam1-prob2`, `mdfound1-el14`, `mdel-multi`, `bluebook`): IBONG 1030, 1073, 1219, 1330, 1139, 1394, 1072, 1218, 1329 (+~15 more); MD Problems 3 #322; nut height (0.8d vs 0.7d) & short-column limit (80 vs 32); IBONG PIPE 464, 349, 66, 76, 73, 101, 8.
-  - Batches 34 & 36 (`alco-book`, `capote-math`): PIPE Bank 2058, 842, 592, 1158, 1980, 399, 391, 1370, ALCO Problem Sets 22 & 68; MESL Day Problems 834, AERC Problem Sets 305, and 8 hole cards (MESL Day Problems 462, 463, 474, 485, 489, 115, 68, 69).
+  - Batches 34, 35 & 36 (`alco-book`, `capote-plant`, `capote-math`): PIPE Bank 2058, 842, 592, 1158, 1980, 399, 391, 1370, 1429, ALCO Problem Sets 22 & 68, Feb 2022 Board Exam 51 (incomplete stem; Capote supplies givens), AERC Handouts PIPE 10, PIPE ALCO Book 258; MESL Day Problems 834, AERC Problem Sets 305, and 8 hole cards (MESL Day Problems 462, 463, 474, 485, 489, 115, 68, 69).
   - Batch 37 (`faires-c1`, `-c2`, `-c3`): MDSL ATM Bank 14; MDSP IBONG 860, 861; MD Problems 3 #371-374.
 - UNCHECKED cards in the bank (723 total per `STATE.md`):
   - 577 older UNCHECKED after 2026-11-18 (mostly book/table values not online: PIPE Bank 1-2399 121, MD Terms Refresher 72, Machine Elements Past Board 47, MDSP IBONG 44, MESL Elements 35, PIPE 2HVAC 1 32, PIPE Elements 5/12/101 80, IBONG PIPE 25; includes AERC Day Exams 2 ADE-119/128/133/191, MD 500 Elements 10, MD Problems 3 13, RS1-83, RS2-21). Twin pairs still keyed differently: PIPE Bank 1611 vs 3194; MD Terms Refresher 79 vs Machine Elements Past Board 145; MDSL ATM Bank 202/210 vs 191.
   - Phase 3b UNCHECKED cards (letters filled): Weekly Exams 2/5/6/8/9, Refresher Sets 7/8/9/10, PSE 22.1 #18/#63, MDSP Screenshots #80, AERC Problem Sets (11), MD1 Mastery (2), plus Wave 2-3 UNCHECKED cards listed in `PHASE3B-BATCHES.md`.
-- Big books remaining without full Gemini question copies (Capote Industrial Plant pages 41+, Faires, Cengel): run `gemini_parse.py` (now with S9 auto-bisect on refusals) within free daily limits, or read directly from PDF text/scans.
+- Big book remaining without a full Gemini question copy (Cengel solution manual): run `gemini_parse.py` (with S9 auto-bisect on refusals) within free daily limits, or read directly from PDF text.
 
 ## App & tests
 - Old test failures (none from Phase 3b; give to `qbank-coder` / `topic-tagging` in its own thread):
