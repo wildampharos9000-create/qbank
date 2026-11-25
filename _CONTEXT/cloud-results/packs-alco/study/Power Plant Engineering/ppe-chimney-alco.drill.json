@@ -1,0 +1,665 @@
+{
+ "id": "ppe-chimney-alco",
+ "title": "Chimney and Draft (ALCO board items)",
+ "lesson": "ALCO Chimney 3 to 9",
+ "subject": "Power Plant Engineering",
+ "reviewer": "9.6 Draft Systems and Chimneys",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "CHF1",
+     "type": "recall",
+     "ask": "Air and gas density",
+     "reveal": "$\\rho = P/(RT)$, $P$ in kPa, $T$ in K, $R_{air} = 0.287$"
+    },
+    {
+     "id": "CHF2",
+     "type": "recall",
+     "ask": "Draft head in kg/m² (mm of water)",
+     "reveal": "$h_w = H(\\rho_a - \\rho_g)$"
+    },
+    {
+     "id": "CHF3",
+     "type": "recall",
+     "ask": "Draft head in kPa",
+     "reveal": "$\\Delta P = 0.00981\\,H(\\rho_a - \\rho_g)$"
+    },
+    {
+     "id": "CHF4",
+     "type": "recall",
+     "ask": "Height for a given draft",
+     "reveal": "$H = h_w/(\\rho_a - \\rho_g)$ with $h_w$ in kg/m²"
+    },
+    {
+     "id": "CHF5",
+     "type": "recall",
+     "ask": "Draft as a column of gas, theoretical velocity",
+     "reveal": "$h_g = h_w/\\rho_g$; $V_t = \\sqrt{2g\\,h_g}$"
+    },
+    {
+     "id": "CHF6",
+     "type": "recall",
+     "ask": "Chimney diameter",
+     "reveal": "$D = \\sqrt{4\\dot V/(\\pi V)}$, $\\dot V = \\dot m_g R T/P$"
+    },
+    {
+     "id": "CHF7",
+     "type": "recall",
+     "ask": "Gas mass with ash",
+     "reveal": "$\\dot m_g = \\dot m_a + \\dot m_f - \\dot m_{ash}$"
+    },
+    {
+     "id": "CHF8",
+     "type": "recall",
+     "ask": "Units of draft",
+     "reveal": "1 cm of water = 10 kg/m² = 0.0981 kPa"
+    },
+    {
+     "id": "CHF9",
+     "type": "recall",
+     "ask": "Mean molecular weight, by mass and by volume",
+     "reveal": "by mass $1/M = \\sum w_i/M_i$; by volume $M = \\sum y_i M_i$"
+    },
+    {
+     "id": "CHF10",
+     "type": "recall",
+     "ask": "Required and theoretical draft with friction fraction f",
+     "reveal": "theoretical = required$/(1 - f)$"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "CHA1",
+     "type": "numeric",
+     "vars": {
+      "m": {
+       "pick": [
+        50000,
+        60000,
+        40000
+       ]
+      },
+      "T": {
+       "pick": [
+        25,
+        200,
+        285
+       ]
+      },
+      "P": {
+       "pick": [
+        98,
+        101.325
+       ]
+      },
+      "v": {
+       "pick": [
+        8,
+        7.5,
+        9
+       ]
+      }
+     },
+     "calc": {
+      "V": "m/3600*0.287*(T+273)/P",
+      "D": "sqrt(4*V/(pi*v))"
+     },
+     "ensure": [
+      "D > 0.5"
+     ],
+     "stem": "The gas entering a chimney has a mass flow of {{m}} kg/h at {{T}} °C and {{P}} kPa ($R$ = 0.287 kJ/kg·K). The actual gas velocity is {{v}} m/s.",
+     "parts": [
+      {
+       "ask": "Find the volume flow of gas.",
+       "hint": "$PV = mRT$",
+       "work": "$\\dot V = {{V:2}}$ m³/s",
+       "answers": [
+        {
+         "label": "V",
+         "value": "V",
+         "unit": "m³/s",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the chimney diameter.",
+       "hint": "$D = \\sqrt{4\\dot V/(\\pi v)}$",
+       "work": "$D = {{D:3}}$ m",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "m",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CHA2",
+     "type": "numeric",
+     "vars": {
+      "c": {
+       "pick": [
+        3000,
+        3500,
+        2500
+       ]
+      },
+      "af": {
+       "pick": [
+        15.5,
+        14,
+        17
+       ]
+      },
+      "ash": {
+       "pick": [
+        0.11,
+        0.08,
+        0.15
+       ]
+      },
+      "M": {
+       "pick": [
+        30,
+        29
+       ]
+      },
+      "T": {
+       "pick": [
+        285,
+        260,
+        300
+       ]
+      },
+      "P": {
+       "pick": [
+        98.2,
+        101.325
+       ]
+      },
+      "v": {
+       "pick": [
+        7.5,
+        8,
+        9
+       ]
+      }
+     },
+     "calc": {
+      "mg": "c*af+c-ash*c",
+      "R": "8.314/M",
+      "V": "mg/3600*R*(T+273)/P",
+      "D": "sqrt(4*V/(pi*v))"
+     },
+     "ensure": [
+      "D > 0.8"
+     ],
+     "stem": "A boiler burns {{c}} kg/h of coal with {{af}} kg of air per kg of coal at {{P}} kPa. {{ash}} of the coal leaves as ash. The flue gas has $M$ = {{M}} and temperature {{T}} °C; the allowable velocity is {{v}} m/s.",
+     "parts": [
+      {
+       "ask": "Find the mass flow of flue gas.",
+       "hint": "air + fuel − ash",
+       "work": "$\\dot m_g = {{mg:0}}$ kg/h",
+       "answers": [
+        {
+         "label": "m_g",
+         "value": "mg",
+         "unit": "kg/h",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the chimney diameter.",
+       "hint": "$R = 8.314/M$; $\\dot V = \\dot m_g RT/P$",
+       "work": "$\\dot V = {{V:2}}$ m³/s; $D = {{D:3}}$ m",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "m",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CHA3",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        96.53,
+        101.325,
+        95
+       ]
+      },
+      "Ta": {
+       "pick": [
+        23.88,
+        30,
+        25
+       ]
+      },
+      "Tg": {
+       "pick": [
+        180,
+        200,
+        160
+       ]
+      },
+      "Rg": {
+       "pick": [
+        0.275,
+        0.287
+       ]
+      },
+      "dP": {
+       "pick": [
+        0.2,
+        0.25,
+        0.15
+       ]
+      },
+      "ms": {
+       "pick": [
+        5.0,
+        6,
+        4
+       ]
+      },
+      "f": {
+       "pick": [
+        0.4,
+        0.35,
+        0.5
+       ]
+      }
+     },
+     "calc": {
+      "da": "P/(0.287*(Ta+273))",
+      "dg": "P/(Rg*(Tg+273))",
+      "H": "dP/((da-dg)*0.00981)",
+      "hg": "dP/(dg*0.00981)",
+      "Vt": "sqrt(2*9.81*hg)",
+      "Va": "f*Vt",
+      "Q": "ms/dg",
+      "D": "sqrt(4*Q/(pi*Va))"
+     },
+     "ensure": [
+      "da > dg",
+      "D > 0.3"
+     ],
+     "stem": "Ambient air is at {{P}} kPa and {{Ta}} °C. Flue gas of $R_g$ = {{Rg}} kJ/kg·K at a mean {{Tg}} °C flows at {{ms}} kg/s. The driving pressure is {{dP}} kPa; the actual velocity is {{f}} of the theoretical.",
+     "parts": [
+      {
+       "ask": "Find the stack height.",
+       "hint": "$H = \\Delta P/[0.00981(\\rho_a - \\rho_g)]$",
+       "work": "$\\rho_a = {{da:3}}$; $\\rho_g = {{dg:3}}$; $H = {{H:1}}$ m",
+       "answers": [
+        {
+         "label": "H",
+         "value": "H",
+         "unit": "m",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the theoretical and actual velocities.",
+       "hint": "$V_t = \\sqrt{2g\\,h_g}$, $h_g = \\Delta P/(0.00981\\rho_g)$",
+       "work": "$h_g = {{hg:2}}$ m of gas; $V_t = {{Vt:2}}$; $V_a = {{Va:2}}$ m/s",
+       "answers": [
+        {
+         "label": "V_t",
+         "value": "Vt",
+         "unit": "m/s",
+         "dp": 2
+        },
+        {
+         "label": "V_a",
+         "value": "Va",
+         "unit": "m/s",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the stack diameter.",
+       "hint": "$\\dot V = \\dot m/\\rho_g$",
+       "work": "$\\dot V = {{Q:3}}$ m³/s; $D = {{D:3}}$ m",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "m",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CHA4",
+     "type": "numeric",
+     "vars": {
+      "dw": {
+       "pick": [
+        21.78,
+        20,
+        25
+       ]
+      },
+      "Ta": {
+       "pick": [
+        26,
+        30,
+        20
+       ]
+      },
+      "Tg": {
+       "pick": [
+        177,
+        200,
+        250
+       ]
+      },
+      "P": {
+       "pick": [
+        101.325,
+        101.3
+       ]
+      }
+     },
+     "calc": {
+      "hw": "dw*10",
+      "da": "P/(0.287*(Ta+273))",
+      "dg": "P/(0.287*(Tg+273))",
+      "H": "hw/(da-dg)"
+     },
+     "ensure": [
+      "da > dg"
+     ],
+     "stem": "The draft loss through an economizer and air heater is {{dw}} cm of water. The stack gases are at {{Tg}} °C, the air at {{Ta}} °C and {{P}} kPa; the gas constant is that of air.",
+     "parts": [
+      {
+       "ask": "Find the draft in kg/m².",
+       "hint": "1 cm of water = 10 kg/m²",
+       "work": "$h_w = {{hw:1}}$ kg/m²",
+       "answers": [
+        {
+         "label": "h_w",
+         "value": "hw",
+         "unit": "kg/m²",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the stack height needed with no fan.",
+       "hint": "$H = h_w/(\\rho_a - \\rho_g)$",
+       "work": "$\\rho_a = {{da:3}}$; $\\rho_g = {{dg:3}}$; $H = {{H:1}}$ m",
+       "answers": [
+        {
+         "label": "H",
+         "value": "H",
+         "unit": "m",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CHA5",
+     "type": "numeric",
+     "vars": {
+      "req": {
+       "pick": [
+        6.239,
+        5,
+        7
+       ]
+      },
+      "f": {
+       "pick": [
+        0.15,
+        0.1,
+        0.2
+       ]
+      },
+      "Ta": {
+       "pick": [
+        21,
+        25,
+        30
+       ]
+      },
+      "Tg": {
+       "pick": [
+        149,
+        170,
+        200
+       ]
+      },
+      "M": {
+       "pick": [
+        30,
+        29
+       ]
+      }
+     },
+     "calc": {
+      "th": "req/(1-f)",
+      "hw": "th*10",
+      "da": "101.325/(0.287*(Ta+273))",
+      "dg": "101.325/((8.314/M)*(Tg+273))",
+      "H": "hw/(da-dg)"
+     },
+     "ensure": [
+      "da > dg"
+     ],
+     "stem": "The actual draft required for a furnace is {{req}} cm of water. Friction in the stack takes {{f}} of the theoretical draft. Flue gas averages {{Tg}} °C with $M$ = {{M}}; the air is at {{Ta}} °C and 101.325 kPa.",
+     "parts": [
+      {
+       "ask": "Find the theoretical draft in cm of water.",
+       "hint": "required = theoretical × (1 − f)",
+       "work": "$h_w = {{th:3}}$ cm",
+       "answers": [
+        {
+         "label": "h_w",
+         "value": "th",
+         "unit": "cm",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the required stack height.",
+       "hint": "$H = 10h_w/(\\rho_a - \\rho_g)$",
+       "work": "$\\rho_a = {{da:3}}$; $\\rho_g = {{dg:3}}$; $H = {{H:1}}$ m",
+       "answers": [
+        {
+         "label": "H",
+         "value": "H",
+         "unit": "m",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CHA6",
+     "type": "numeric",
+     "vars": {
+      "h": {
+       "pick": [
+        2.286,
+        2.0,
+        2.5
+       ]
+      },
+      "rho": {
+       "pick": [
+        994.78,
+        1000
+       ]
+      },
+      "Ta": {
+       "pick": [
+        32,
+        28,
+        35
+       ]
+      },
+      "Tg": {
+       "pick": [
+        260,
+        300,
+        220
+       ]
+      }
+     },
+     "calc": {
+      "hw": "h/100*rho",
+      "da": "101.325/(0.287*(Ta+273))",
+      "dg": "101.325/(0.287*(Tg+273))",
+      "H": "hw/(da-dg)"
+     },
+     "ensure": [
+      "da > dg",
+      "H > 20"
+     ],
+     "stem": "A theoretical draft of {{h}} cm of gauge fluid of density {{rho}} kg/m³ is needed at the base of a chimney. The outside air is at {{Ta}} °C and the flue gas in the chimney at {{Tg}} °C (flue gas taken as air, 101.325 kPa).",
+     "parts": [
+      {
+       "ask": "Find the draft in kg/m².",
+       "hint": "column height × fluid density",
+       "work": "$h_w = {{hw:2}}$ kg/m²",
+       "answers": [
+        {
+         "label": "h_w",
+         "value": "hw",
+         "unit": "kg/m²",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the chimney height.",
+       "hint": "$H = h_w/(\\rho_a - \\rho_g)$",
+       "work": "$\\rho_a = {{da:3}}$; $\\rho_g = {{dg:3}}$; $H = {{H:1}}$ m",
+       "answers": [
+        {
+         "label": "H",
+         "value": "H",
+         "unit": "m",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "CHT1",
+     "type": "recall",
+     "ask": "Draft",
+     "reveal": "The pressure difference that moves air and flue gas through the boiler."
+    },
+    {
+     "id": "CHT2",
+     "type": "recall",
+     "ask": "Theoretical draft",
+     "reveal": "The draft of the full chimney height, before friction."
+    },
+    {
+     "id": "CHT3",
+     "type": "recall",
+     "ask": "Actual velocity",
+     "reveal": "30 to 50 % of the theoretical; ALCO No. 6 takes 40 %."
+    },
+    {
+     "id": "CHT4",
+     "type": "recall",
+     "ask": "Gravimetric analysis",
+     "reveal": "Analysis by mass."
+    },
+    {
+     "id": "CHT5",
+     "type": "recall",
+     "ask": "Gauge fluid",
+     "reveal": "The liquid of a draft gauge; the draft is height times its density."
+    },
+    {
+     "id": "CHT6",
+     "type": "recall",
+     "ask": "Chimney and stack",
+     "reveal": "Chimney: brick or concrete. Stack: steel."
+    },
+    {
+     "id": "CHT7",
+     "type": "recall",
+     "ask": "Forced, induced, balanced draft",
+     "reveal": "Furnace above, below, slightly below atmospheric."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "CHQ1",
+     "type": "recall",
+     "ask": "Why does a plant with an economizer need a fan?",
+     "reveal": "The cooler gas gives less buoyancy and the equipment adds resistance (ALCO No. 7 needs about 550 m without one)."
+    },
+    {
+     "id": "CHQ2",
+     "type": "recall",
+     "ask": "Which barometric pressure for an altitude plant?",
+     "reveal": "The one given in the stem, for both densities."
+    },
+    {
+     "id": "CHQ3",
+     "type": "recall",
+     "ask": "What happens to the ash in the gas mass?",
+     "reveal": "It is left behind; subtract it from the fuel."
+    },
+    {
+     "id": "CHQ4",
+     "type": "recall",
+     "ask": "What temperature for the gas density when entering and leaving values are given?",
+     "reveal": "The mean."
+    },
+    {
+     "id": "CHQ5",
+     "type": "recall",
+     "ask": "A draft in cm of water meets a density difference in kg/m³. What first?",
+     "reveal": "Multiply by 10 to get kg/m²."
+    },
+    {
+     "id": "CHQ6",
+     "type": "recall",
+     "ask": "Why use the actual velocity for the diameter?",
+     "reveal": "The draft left after the resistances is what pushes the gas; the theoretical velocity is never reached."
+    }
+   ]
+  }
+ ]
+}
