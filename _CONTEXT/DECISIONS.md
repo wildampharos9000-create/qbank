@@ -117,3 +117,4 @@ Full plan and batches W1 to W6: `_CONTEXT\WORKFLOW-2026-11-19.md` (canvas: `Desk
 - Gemini from the cloud (2026-11-25): John may store his Gemini key as a Claude Project secret; `gemini_parse.py` with `GEMINI_KEY_VIA_PROXY=1` then calls Gemini without holding the key. PC and cloud share the free daily limit.
 - Phone sync is automatic (the "QBank Sync" task every 30 minutes) whenever the PC is on; nothing to do by hand after the workbook changes.
 - Save right away (John, 2026-11-25): after any edit to instructions, rules or files the cloud or Antigravity reads, run `git-save.ps1 -Message "..."` at once; never leave it for the 30-minute auto-save.
+- Helpers and skills for cloud threads (2026-11-25): `QBANK\.claude\agents` and `.claude\skills` hold copies in Git. After changing a skill or helper, run `sync-claude-config.ps1` twice: once as usual, once with `-ClaudeHome "<QBANK>\.claude"`, then git-save.

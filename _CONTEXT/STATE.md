@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-25 22:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-25 23:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,22 +9,18 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261125-223032** (built 2026-11-25T14:30:32.353Z, minShell 2, 591 files); note: Synced from the PC
+- web/manifest.json version **20261125-230030** (built 2026-11-25T15:00:30.510Z, minShell 2, 591 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-25 22:30
-- phone-edits.json from 2026-11-25 22:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-25 23:00
+- phone-edits.json from 2026-11-25 23:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-25 22:35): 1220 questions found, 437 already in the bank, 783 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-25 23:05): 1220 questions found, 437 already in the bank, 783 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- changed `tools/gemini_parse.py` (md5 06bb70fcc971417b42455ddbb04e4ce1, was 6fbdffec; file time 2026-11-25 22:39)
-- changed `tools/test-logic.js` (md5 2c5884d7efa719daaf600f8614950a7f, was 1829405d; file time 2026-11-25 22:19)
-- changed `tools/test-ui.js` (md5 419777e5166220bef5c40cef1a74c06f, was 10e46d63; file time 2026-11-25 22:19)
-- changed `web/js/store.js` (md5 c03c97bd144fb887d3d55e82a57107c8, was 7b1752a7; file time 2026-11-25 22:19)
-- app published as version 20261125-223032 (was 20261125-220033); note: Synced from the PC
+- app published as version 20261125-230030 (was 20261125-223032); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
