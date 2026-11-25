@@ -55,3 +55,9 @@ Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, then `unchecked-pas
 Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-2/`. 147 UNCHECKED cards examined (Power Plant, Refrigeration, Air-conditioning pool, first 147 of 227). One block: PIPE Bank 2081, key D to B (a console air conditioner has no cooling tower). The other 146 stay UNCHECKED: stems cut off, figures missing, reviewer-only values, code provisions and rules of thumb with no source online. Details in `unchecked-pass/batch-2/summary.md`.
 
 Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, then `unchecked-pass/batch-2/verdicts.txt` (ids do not overlap).
+
+## Job 7: error-rate sample of CONFIRMED cards (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/sample-check/`. Seed 20261125, 200 cards. This is a sample, not a full check. 182 right, 0 key wrong, 3 text wrong, 15 cannot verify. Error rate 3 of 185 checkable, about 1.6%, likely between 0.6% and 4.7%. The three text defects (a garbled option, a stem and option with a lost letter, a missing option B) have verdict blocks in `sample-check/verdicts.txt`. Details in `sample-check/summary.md`.
+
+Final suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, `unchecked-pass/batch-2/verdicts.txt`, and last `sample-check/verdicts.txt`. Each folder has its own `ids.txt` for `pick.py --ids-file`. No id appears in two files.
