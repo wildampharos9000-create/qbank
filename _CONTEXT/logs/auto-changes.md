@@ -1515,3 +1515,7 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - added `web/lib/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
 - added `web/lib/katex/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
 - app published as version 20261125-213029 (was 20261125-210026); note: Synced from the PC
+
+## 2026-11-25 22:15
+- added `web/lib/katex/fonts/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- app published as version 20261125-220033 (was 20261125-213029); note: Synced from the PC

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-25 21:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-25 22:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,23 +9,19 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261125-213029** (built 2026-11-25T13:30:29.618Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261125-220033** (built 2026-11-25T14:00:33.777Z, minShell 2, 591 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-25 21:30
-- phone-edits.json from 2026-11-25 21:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-25 22:00
+- phone-edits.json from 2026-11-25 22:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-25 21:35): 1220 questions found, 437 already in the bank, 783 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-25 22:05): 1220 questions found, 437 already in the bank, 783 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `android-src/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- added `web/css/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- added `web/js/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- added `web/lib/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- added `web/lib/katex/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- app published as version 20261125-213029 (was 20261125-210026); note: Synced from the PC
+- added `web/lib/katex/fonts/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- app published as version 20261125-220033 (was 20261125-213029); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -132,6 +128,7 @@
 | web/lib/katex/fonts/KaTeX_Size3-Regular.woff2 | 9108a400f4787cffdcc3a3b813401e6a | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Size4-Regular.woff2 | 61522cd3d9043622e235ab57762754f2 | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2 | b8b8393d2e65fcebda5fa99fa3264f41 | 2026-07-19 01:35 |
+| web/lib/katex/fonts/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:54 |
 | web/lib/katex/katex.min.css | d0d6077daa8d0c3b3aa3a5dca49e8031 | 2026-07-19 01:35 |
 | web/lib/katex/katex.min.js | f4e1ebdc2d32cfb3d40663302c96c4ff | 2026-07-19 01:35 |
 | web/lib/marked.min.js | c69e14e81a788e7ad92a8a1dc817db8a | 2026-07-16 22:27 |
