@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Conduction
 
-Subject area: [[Power and Industrial Plant Engineering/Heat Transfer/Course Overview|Heat Transfer]]
+Subject area: [[Power and Industrial Plant Engineering/Heat Transfer/4.0 Course Overview|Heat Transfer]]
 Questions: **72**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

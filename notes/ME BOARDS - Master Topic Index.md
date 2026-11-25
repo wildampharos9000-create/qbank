@@ -37,8 +37,8 @@ All question-bank topics by subject, in curriculum order.
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences/DC and AC Machinery/Course Overview|DC and AC Machinery]] - 2 topics, 90 questions
 - [[Machine Design, Materials and Shop Practice/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]] - 3 topics, 64 questions
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences/Engineering Economics/Course Overview|Engineering Economics]] - 3 topics, 42 questions
-- [[Power and Industrial Plant Engineering/Fluid Mechanics/Course Overview|Fluid Mechanics]] - 5 topics, 433 questions
-- [[Power and Industrial Plant Engineering/Heat Transfer/Course Overview|Heat Transfer]] - 3 topics, 220 questions
+- [[Power and Industrial Plant Engineering/Fluid Mechanics/3.0 Course Overview|Fluid Mechanics]] - 5 topics, 433 questions
+- [[Power and Industrial Plant Engineering/Heat Transfer/4.0 Course Overview|Heat Transfer]] - 3 topics, 220 questions
 - [[Machine Design, Materials and Shop Practice/Machine Shop Theory/Course Overview|Machine Shop Theory]] - 3 topics, 509 questions
 - [[Machine Design, Materials and Shop Practice/Mechanics of Deformable Bodies/Course Overview|Mechanics of Deformable Bodies]] - 4 topics, 130 questions
 - [[Machine Design, Materials and Shop Practice/Vibration Engineering/Course Overview|Vibration Engineering]] - 1 topics, 6 questions
@@ -49,11 +49,11 @@ All question-bank topics by subject, in curriculum order.
 - [[6.0 Course Overview|Fluid Machineries]] - 3 topics, 335 questions
 - [[Machine Design, Materials and Shop Practice/Machine Elements/Course Overview|Machine Elements]] - 2 topics, 99 questions
 - [[Machine Design, Materials and Shop Practice/Materials Science and Engineering/Course Overview|Materials Science and Engineering for ME]] - 4 topics, 449 questions
-- [[Power and Industrial Plant Engineering/Refrigeration Systems/Course Overview|Refrigeration Systems]] - 6 topics, 805 questions
+- [[Power and Industrial Plant Engineering/Refrigeration Systems/7.0 Course Overview|Refrigeration Systems]] - 6 topics, 805 questions
 
 ## 4th Year - 1st Semester
 
-- [[Power and Industrial Plant Engineering/Air Conditioning and Ventilation/Course Overview|Air-conditioning and Ventilation Systems]] - 3 topics, 308 questions
+- [[Power and Industrial Plant Engineering/Air Conditioning and Ventilation/8.0 Course Overview|Air-conditioning and Ventilation Systems]] - 3 topics, 308 questions
 - [[Power and Industrial Plant Engineering/Instrumentation and Control/Course Overview|Control Engineering]] - 1 topics, 7 questions
 - [[14.0 Course Overview|Machine Design 1]] - 5 topics, 500 questions
 - [[9.0 Course Overview|Power Plant Design with Renewable Energy]] - 9 topics, 986 questions

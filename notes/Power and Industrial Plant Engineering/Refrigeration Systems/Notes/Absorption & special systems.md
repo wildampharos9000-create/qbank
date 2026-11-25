@@ -16,7 +16,7 @@ semester: 3rd Year - 2nd Semester
 
 # Absorption & special systems
 
-Subject area: [[Power and Industrial Plant Engineering/Refrigeration Systems/Course Overview|Refrigeration Systems]]
+Subject area: [[Power and Industrial Plant Engineering/Refrigeration Systems/7.0 Course Overview|Refrigeration Systems]]
 Questions: **27**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

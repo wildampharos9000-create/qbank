@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Fluid flow & energy equations
 
-Subject area: [[Power and Industrial Plant Engineering/Fluid Mechanics/Course Overview|Fluid Mechanics]]
+Subject area: [[Power and Industrial Plant Engineering/Fluid Mechanics/3.0 Course Overview|Fluid Mechanics]]
 Questions: **121**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
