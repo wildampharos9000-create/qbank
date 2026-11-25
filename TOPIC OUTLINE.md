@@ -89,7 +89,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - First-order equations (15)
     - Higher-order linear equations (12)
     - Laplace transforms & systems (8)
-### Thermodynamics 1  (1717)
+### Thermodynamics 1  (1718)
 > NEUST: Thermodynamics 1
 - **Thermodynamic fundamentals & properties** (488)
     - Properties, state & systems (125)
@@ -111,10 +111,10 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Open systems & steady flow (66)
     - Energy balance & first law (29)
     - Closed systems (29)
-- **Second law, entropy & availability** (245)
+- **Second law, entropy & availability** (249)
     - Entropy & availability (96)
-    - Second-law statements & PMM (44)
-    - Carnot cycles (88)
+    - Second-law statements & PMM (45)
+    - Carnot cycles (91)
     - Heat engines & thermal efficiency (17)
 
 ## 2nd Year - 2nd Semester
@@ -174,7 +174,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Centroids — fundamentals (3)
     - Centroids & moments of inertia (37)
 
-### Thermodynamics 2  (405)
+### Thermodynamics 2  (404)
 > NEUST: Thermodynamics 2
 - **Gas power cycles** (298)
     - Brayton & other cycles (109)
@@ -369,8 +369,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 ### Machine Elements  (207)
 > NEUST: Machine Elements
-- **Machine element fundamentals** (52)
-    - Machine element fundamentals (35)
+- **Machine element fundamentals** (53)
+    - Machine element fundamentals (36)
     - Machine element fundamentals — fundamentals (17)
 - **Mechanisms & kinematics of machinery** (154)
     - Linkages (58)

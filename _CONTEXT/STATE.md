@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-26 04:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 04:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24538 cards** in 154 sheets; workbook saved 2026-11-26 04:10
@@ -9,19 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261126-040955.xlsx` (83 backups kept)
 
 ## App
-- web/manifest.json version **20261126-040051** (built 2026-11-25T20:00:51.083Z, minShell 2, 819 files); note: Synced from the PC
+- web/manifest.json version **20261126-043140** (built 2026-11-25T20:31:40.344Z, minShell 2, 828 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 04:01
-- phone-edits.json from 2026-11-26 04:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 04:32
+- phone-edits.json from 2026-11-26 04:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 04:05): 2912 questions found, 651 already in the bank, 2258 new
-- card classifier last run 2026-11-26 02:01; nothing applied
-- study vault: 51 reading packs, 11 reviewers, 39 drills
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 04:42): 2956 questions found, 651 already in the bank, 2302 new
+- card classifier last run 2026-11-26 04:31; nothing applied
+- study vault: 52 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- added `tools/sync-antigravity-config.ps1` (md5 6a4147c931799656e51b7756a8b7802e)
-- app published as version 20261126-040051 (was 20261126-034417); note: Synced from the PC
+- app published as version 20261126-043140 (was 20261126-040051); note: Synced from the PC
+- vault reading packs: 51 -> 52
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
