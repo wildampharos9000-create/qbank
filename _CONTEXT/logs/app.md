@@ -149,3 +149,9 @@ What:
 - Checked all 219 items across `page-1` through `page-4` (`208` generated, `11` fixed) with independent first-principles Python scripts (`page-*/calc.py`) and per-problem audits (`page-*/findings.md`).
 - Compiled `QBANK\_CONTEXT\cloud-results\drill-recheck\summary.md` and updated `cloud-results\REPORT.md` and `OPEN.md`.
 - Result: **0 arithmetic mismatches** (all 219 items match within tolerance, and worked lines match). **16 range/variety fixes** proposed (8 range/physics/geometry guards in `units-gc|d4`, `units-machine-design|e4, x1`, `md1-fasteners|e4, FA5`, `md1-power-screws|x1`, `md1-springs|e6`, `md1-tolerances|d2`; 8 low-variety `distinct300 < 10` items). `drillbank\*.json` left untouched pending John's go-ahead.
+
+## 2026-11-26 - Applied drillbank range/variety fixes & ran tests
+Why: John approved applying the fixes from `drill-recheck/summary.md` and running the test suite.
+What:
+- Updated 7 `QBank App\drillbank\*.json` files covering 12 items (`md1-fasteners` e4/FA2/FA5, `md1-keys` KE6, `md1-shafts` e6, `units-dimensions` d2, `units-machine-design` e4/x1, `units-temperature` e4/e5, `units-thermal` e2/e5); the other 4 flagged items (`units-gc|d4`, `md1-power-screws|x1`, `md1-springs|e6`, `md1-tolerances|d2`) already had `ensure` guards in place.
+- Checks: `node QBANK\_CONTEXT\cloud-results\drill-recheck\render.js` (`219 problems; 0 failed draws`, 0 items with `distinct300 < 10`), `node QBANK\QBank App\tools\test-logic.js` (`ALL TESTS PASSED`), and `node QBANK\QBank App\tools\test-ui.js` (`ALL TESTS PASSED`).

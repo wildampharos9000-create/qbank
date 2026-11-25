@@ -1,833 +1,836 @@
 {
- "id": "units-machine-design",
- "subject": "Units and Dimensions",
- "title": "Machine design in English units",
- "order": 7,
- "formulas": [
-  {
-   "id": "hp",
-   "name": "Horsepower and torque",
-   "tex": "\\text{hp} = \\dfrac{TN}{63\\,025}\\ (T \\text{ in lbf·in}) = \\dfrac{TN}{5252}\\ (T \\text{ in lbf·ft})"
-  },
-  {
-   "id": "fv",
-   "name": "Horsepower and belt or gear force",
-   "tex": "\\text{hp} = \\dfrac{FV}{33\\,000},\\qquad V = \\dfrac{\\pi DN}{12}\\ \\text{ft/min}\\ (D \\text{ in inches})"
-  },
-  {
-   "id": "ksi",
-   "name": "Stress",
-   "tex": "1\\ \\text{ksi} = 1000\\ \\text{psi} = 6.895\\ \\text{MPa},\\qquad 1\\ \\text{MPa} = 145.04\\ \\text{psi},\\qquad 1\\ \\text{kip} = 1000\\ \\text{lbf}"
-  },
-  {
-   "id": "tq",
-   "name": "Torque",
-   "tex": "1\\ \\text{lbf·ft} = 1.3558\\ \\text{N·m},\\qquad 1\\ \\text{lbf·in} = 0.11298\\ \\text{N·m}"
-  },
-  {
-   "id": "E",
-   "name": "Steel",
-   "tex": "E = 30 \\times 10^6\\ \\text{psi},\\qquad G = 11.5 \\times 10^6\\ \\text{psi},\\qquad \\gamma = 0.284\\ \\text{lbf/in}^3"
-  },
-  {
-   "id": "k",
-   "name": "Spring rate",
-   "tex": "1\\ \\text{lbf/in} = 0.17513\\ \\text{N/mm}"
-  },
-  {
-   "id": "ss",
-   "name": "Torsion of a round shaft",
-   "tex": "S_s = \\dfrac{16T}{\\pi D^3},\\qquad \\text{hollow: } S_s = \\dfrac{16TD_o}{\\pi(D_o^4 - D_i^4)}"
-  },
-  {
-   "id": "def",
-   "name": "Axial deformation",
-   "tex": "\\delta = \\dfrac{PL}{AE}"
-  },
-  {
-   "id": "key",
-   "name": "Key in shear",
-   "tex": "S_s = \\dfrac{2T}{wLD}"
-  },
-  {
-   "id": "spr",
-   "name": "Helical spring",
-   "tex": "\\delta = \\dfrac{8FD^3n}{Gd^4},\\qquad k = \\dfrac{Gd^4}{8D^3n}"
-  },
-  {
-   "id": "bolt",
-   "name": "Tightening torque",
-   "tex": "T = 0.20\\,F_iD\\ \\text{(dry)}"
-  }
- ],
- "items": [
-  {
-   "id": "e1",
-   "tier": "easy",
-   "f": [
-    "hp"
-   ],
-   "type": "numeric",
-   "stem": "A shaft transmits {{hp}} hp at {{N}} rpm.",
-   "vars": {
-    "hp": {
-     "min": 5,
-     "max": 200,
-     "step": 5
-    },
-    "N": {
-     "pick": [
-      300,
-      450,
-      600,
-      900,
-      1200,
-      1750
-     ]
-    }
-   },
-   "calc": {
-    "T": "63025*hp/N"
-   },
-   "ask": "Find the torque in lbf·in.",
-   "ans": {
-    "label": "T",
-    "value": "T",
-    "unit": "lbf·in",
-    "dp": 0
-   },
-   "work": "$T = 63\\,025\\,\\text{hp}/N = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in"
-  },
-  {
-   "id": "e2",
-   "tier": "easy",
-   "f": [
-    "fv"
-   ],
-   "type": "numeric",
-   "stem": "A belt has an effective pull of {{F}} lbf on a {{D}} in pulley turning at {{N}} rpm.",
-   "vars": {
-    "F": {
-     "min": 40,
-     "max": 400,
-     "step": 10
-    },
-    "D": {
-     "min": 6,
-     "max": 30,
-     "step": 2
-    },
-    "N": {
-     "min": 200,
-     "max": 1200,
-     "step": 50
-    }
-   },
-   "calc": {
-    "h": "F*pi*D*N/12/33000"
-   },
-   "ask": "Find the power transmitted.",
-   "ans": {
-    "label": "P",
-    "value": "h",
-    "unit": "hp",
-    "dp": 2
-   },
-   "work": "$V = \\pi({{D}})({{N}})/12$ ft/min; hp $= FV/33\\,000 = {{h:2}}$"
-  },
-  {
-   "id": "e3",
-   "tier": "easy",
-   "f": [
-    "hp"
-   ],
-   "type": "numeric",
-   "stem": "An agitator needs a torque of {{T}} lbf·ft from a {{hp}} hp gearmotor.",
-   "vars": {
-    "T": {
-     "min": 100,
-     "max": 2000,
-     "step": 50
-    },
-    "hp": {
-     "min": 3,
-     "max": 40,
-     "step": 1
-    }
-   },
-   "calc": {
-    "N": "5252*hp/T"
-   },
-   "ask": "Find the output speed at which the gearmotor is fully loaded.",
-   "ans": {
-    "label": "N",
-    "value": "N",
-    "unit": "rpm",
-    "dp": 1
-   },
-   "work": "$N = 5252\\,\\text{hp}/T = 5252({{hp}})/{{T}} = {{N:1}}$ rpm"
-  },
-  {
-   "id": "e4",
-   "tier": "easy",
-   "f": [
-    "bolt"
-   ],
-   "type": "numeric",
-   "stem": "A {{d}} in bolt is to be preloaded to {{F}} lbf with dry threads.",
-   "vars": {
-    "d": {
-     "pick": [
-      0.5,
-      0.625,
-      0.75,
-      0.875,
-      1.0,
-      1.25
-     ]
-    },
-    "F": {
-     "min": 4000,
-     "max": 30000,
-     "step": 1000
-    }
-   },
-   "calc": {
-    "T": "0.2*F*d/12"
-   },
-   "ask": "Find the wrench torque in lbf·ft.",
-   "ans": {
-    "label": "T",
-    "value": "T",
-    "unit": "lbf·ft",
-    "dp": 1
-   },
-   "work": "$T = 0.20F_iD = 0.20({{F}})({{d}})$ lbf·in $\\div 12 = {{T:1}}$ lbf·ft"
-  },
-  {
-   "id": "e5",
-   "tier": "easy",
-   "f": [
-    "ksi"
-   ],
-   "type": "numeric",
-   "stem": "A steel has a yield strength of {{s}} MPa. A factor of safety of {{n}} is applied.",
-   "vars": {
-    "s": {
-     "min": 240,
-     "max": 700,
-     "step": 20
-    },
-    "n": {
-     "pick": [
-      1.5,
-      2,
-      2.5,
-      3,
-      4
-     ]
-    }
-   },
-   "calc": {
-    "k": "s*0.145038/n"
-   },
-   "ask": "Find the working stress in ksi.",
-   "ans": {
-    "label": "S_w",
-    "value": "k",
-    "unit": "ksi",
-    "dp": 2
-   },
-   "work": "$S_w = ({{s}}/{{n}})(0.14504) = {{k:2}}$ ksi"
-  },
-  {
-   "id": "e6",
-   "tier": "easy",
-   "f": [
-    "k"
-   ],
-   "type": "numeric",
-   "stem": "A spring deflects {{x}} in under a load of {{F}} lbf.",
-   "vars": {
-    "x": {
-     "min": 0.5,
-     "max": 4,
-     "step": 0.25
-    },
-    "F": {
-     "min": 40,
-     "max": 600,
-     "step": 20
-    }
-   },
-   "calc": {
-    "k": "F/x*0.175127"
-   },
-   "ask": "Find its rate in N/mm.",
-   "ans": {
-    "label": "k",
-    "value": "k",
-    "unit": "N/mm",
-    "dp": 2
-   },
-   "work": "$k = {{F}}/{{x}}$ lbf/in $\\times 0.17513 = {{k:2}}$ N/mm"
-  },
-  {
-   "id": "a1",
-   "tier": "average",
-   "f": [
-    "hp",
-    "ss"
-   ],
-   "type": "numeric",
-   "stem": "A solid shaft transmits {{hp}} hp at {{N}} rpm. The allowable shear stress is {{ss}} ksi.",
-   "vars": {
-    "hp": {
-     "min": 10,
-     "max": 300,
-     "step": 10
-    },
-    "N": {
-     "pick": [
-      200,
-      300,
-      450,
-      600,
-      900
-     ]
-    },
-    "ss": {
-     "pick": [
-      6,
-      8,
-      10,
-      12
-     ]
-    }
-   },
-   "calc": {
-    "T": "63025*hp/N",
-    "D": "(16*63025*hp/N/(pi*ss*1000))^(1/3)"
-   },
-   "ask": "Find the shaft diameter.",
-   "ans": {
-    "label": "D",
-    "value": "D",
-    "unit": "in",
-    "dp": 3
-   },
-   "work": "$T = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in; $D = \\sqrt[3]{16T/(\\pi S_s)} = {{D:3}}$ in"
-  },
-  {
-   "id": "a2",
-   "tier": "average",
-   "f": [
-    "def",
-    "E",
-    "ksi"
-   ],
-   "type": "numeric",
-   "stem": "A steel tie rod {{d}} in in diameter and {{L}} ft long carries a tension of {{P}} kips.",
-   "vars": {
-    "d": {
-     "pick": [
-      0.75,
-      1,
-      1.25,
-      1.5,
-      2
-     ]
-    },
-    "L": {
-     "min": 6,
-     "max": 30,
-     "step": 2
-    },
-    "P": {
-     "min": 8,
-     "max": 60,
-     "step": 2
-    }
-   },
-   "calc": {
-    "s": "P/(pi/4*d^2)",
-    "e": "P*1000*L*12/(pi/4*d^2*30000000)"
-   },
-   "ensure": [
-    "P/(pi/4*d^2) < 36"
-   ],
-   "parts": [
+  "id": "units-machine-design",
+  "subject": "Units and Dimensions",
+  "title": "Machine design in English units",
+  "order": 7,
+  "formulas": [
     {
-     "ask": "Find the stress in ksi and the elongation in inches.",
-     "answers": [
-      {
-       "label": "\\sigma",
-       "value": "s",
-       "unit": "ksi",
-       "dp": 2
+      "id": "hp",
+      "name": "Horsepower and torque",
+      "tex": "\\text{hp} = \\dfrac{TN}{63\\,025}\\ (T \\text{ in lbf·in}) = \\dfrac{TN}{5252}\\ (T \\text{ in lbf·ft})"
+    },
+    {
+      "id": "fv",
+      "name": "Horsepower and belt or gear force",
+      "tex": "\\text{hp} = \\dfrac{FV}{33\\,000},\\qquad V = \\dfrac{\\pi DN}{12}\\ \\text{ft/min}\\ (D \\text{ in inches})"
+    },
+    {
+      "id": "ksi",
+      "name": "Stress",
+      "tex": "1\\ \\text{ksi} = 1000\\ \\text{psi} = 6.895\\ \\text{MPa},\\qquad 1\\ \\text{MPa} = 145.04\\ \\text{psi},\\qquad 1\\ \\text{kip} = 1000\\ \\text{lbf}"
+    },
+    {
+      "id": "tq",
+      "name": "Torque",
+      "tex": "1\\ \\text{lbf·ft} = 1.3558\\ \\text{N·m},\\qquad 1\\ \\text{lbf·in} = 0.11298\\ \\text{N·m}"
+    },
+    {
+      "id": "E",
+      "name": "Steel",
+      "tex": "E = 30 \\times 10^6\\ \\text{psi},\\qquad G = 11.5 \\times 10^6\\ \\text{psi},\\qquad \\gamma = 0.284\\ \\text{lbf/in}^3"
+    },
+    {
+      "id": "k",
+      "name": "Spring rate",
+      "tex": "1\\ \\text{lbf/in} = 0.17513\\ \\text{N/mm}"
+    },
+    {
+      "id": "ss",
+      "name": "Torsion of a round shaft",
+      "tex": "S_s = \\dfrac{16T}{\\pi D^3},\\qquad \\text{hollow: } S_s = \\dfrac{16TD_o}{\\pi(D_o^4 - D_i^4)}"
+    },
+    {
+      "id": "def",
+      "name": "Axial deformation",
+      "tex": "\\delta = \\dfrac{PL}{AE}"
+    },
+    {
+      "id": "key",
+      "name": "Key in shear",
+      "tex": "S_s = \\dfrac{2T}{wLD}"
+    },
+    {
+      "id": "spr",
+      "name": "Helical spring",
+      "tex": "\\delta = \\dfrac{8FD^3n}{Gd^4},\\qquad k = \\dfrac{Gd^4}{8D^3n}"
+    },
+    {
+      "id": "bolt",
+      "name": "Tightening torque",
+      "tex": "T = 0.20\\,F_iD\\ \\text{(dry)}"
+    }
+  ],
+  "items": [
+    {
+      "id": "e1",
+      "tier": "easy",
+      "f": [
+        "hp"
+      ],
+      "type": "numeric",
+      "stem": "A shaft transmits {{hp}} hp at {{N}} rpm.",
+      "vars": {
+        "hp": {
+          "min": 5,
+          "max": 200,
+          "step": 5
+        },
+        "N": {
+          "pick": [
+            300,
+            450,
+            600,
+            900,
+            1200,
+            1750
+          ]
+        }
       },
-      {
-       "label": "\\delta",
-       "value": "e",
-       "unit": "in",
-       "dp": 4
-      }
-     ],
-     "work": "$\\sigma = P/A = {{P}}/[(\\pi/4)({{d}})^2] = {{s:2}}$ ksi; $\\delta = \\sigma L/E = ({{s:2}} \\times 1000)({{L}} \\times 12)/(30 \\times 10^6) = {{e:4}}$ in"
-    }
-   ]
-  },
-  {
-   "id": "a3",
-   "tier": "average",
-   "f": [
-    "hp",
-    "fv"
-   ],
-   "type": "numeric",
-   "stem": "A {{kw}} kW motor turning at {{N}} rpm drives a pinion of {{D}} in pitch diameter.",
-   "vars": {
-    "kw": {
-     "min": 5,
-     "max": 110,
-     "step": 5
-    },
-    "N": {
-     "pick": [
-      870,
-      1160,
-      1750
-     ]
-    },
-    "D": {
-     "min": 3,
-     "max": 10,
-     "step": 0.5
-    }
-   },
-   "calc": {
-    "T": "63025*kw/0.7457/N",
-    "F": "2*63025*kw/0.7457/N/D"
-   },
-   "ask": "Find the tangential force on the pinion teeth.",
-   "ans": {
-    "label": "F_t",
-    "value": "F",
-    "unit": "lbf",
-    "dp": 0
-   },
-   "work": "hp $= {{kw}}/0.7457$; $T = 63\\,025\\,\\text{hp}/N = {{T:0}}$ lbf·in; $F_t = 2T/D = {{F:0}}$ lbf"
-  },
-  {
-   "id": "a4",
-   "tier": "average",
-   "f": [
-    "ksi"
-   ],
-   "type": "numeric",
-   "stem": "A {{d}} in hole is punched in a plate {{t}} in thick. The ultimate shear strength of the plate is {{su}} ksi.",
-   "vars": {
-    "d": {
-     "pick": [
-      0.5,
-      0.75,
-      1,
-      1.25,
-      1.5,
-      2
-     ]
-    },
-    "t": {
-     "pick": [
-      0.25,
-      0.375,
-      0.5,
-      0.625
-     ]
-    },
-    "su": {
-     "pick": [
-      40,
-      45,
-      50,
-      60
-     ]
-    }
-   },
-   "calc": {
-    "F": "pi*d*t*su*1000/2000"
-   },
-   "ask": "Find the punching force in short tons.",
-   "ans": {
-    "label": "F",
-    "value": "F",
-    "unit": "tons",
-    "dp": 2
-   },
-   "work": "$F = \\pi dt\\,S_{us} = \\pi({{d}})({{t}})({{su}})$ kips $\\div 2 = {{F:2}}$ tons"
-  },
-  {
-   "id": "a5",
-   "tier": "average",
-   "f": [
-    "tq",
-    "hp"
-   ],
-   "type": "numeric",
-   "stem": "A dynamometer shows a torque of {{T}} N·m at {{N}} rpm.",
-   "vars": {
-    "T": {
-     "min": 80,
-     "max": 900,
-     "step": 20
-    },
-    "N": {
-     "min": 1000,
-     "max": 4000,
-     "step": 250
-    }
-   },
-   "calc": {
-    "h": "T/1.35582*N/5252"
-   },
-   "ask": "Find the power in horsepower.",
-   "ans": {
-    "label": "P",
-    "value": "h",
-    "unit": "hp",
-    "dp": 1
-   },
-   "work": "$T = {{T}}/1.3558$ lbf·ft; hp $= TN/5252 = {{h:1}}$"
-  },
-  {
-   "id": "d1",
-   "tier": "difficult",
-   "f": [
-    "hp",
-    "ss"
-   ],
-   "type": "numeric",
-   "stem": "A hollow shaft of {{Do}} in outside diameter has a bore equal to {{k}} of the outside diameter. It transmits {{hp}} hp at {{N}} rpm.",
-   "vars": {
-    "Do": {
-     "min": 2,
-     "max": 6,
-     "step": 0.5
-    },
-    "k": {
-     "pick": [
-      0.5,
-      0.6,
-      0.7,
-      0.75
-     ]
-    },
-    "hp": {
-     "min": 50,
-     "max": 600,
-     "step": 25
-    },
-    "N": {
-     "pick": [
-      150,
-      200,
-      300,
-      450
-     ]
-    }
-   },
-   "calc": {
-    "s": "16*63025*hp/N/(pi*Do^3*(1-k^4))"
-   },
-   "ensure": [
-    "16*63025*hp/N/(pi*Do^3*(1-k^4)) < 15000",
-    "16*63025*hp/N/(pi*Do^3*(1-k^4)) > 1500"
-   ],
-   "ask": "Find the maximum shear stress.",
-   "ans": {
-    "label": "S_s",
-    "value": "s",
-    "unit": "psi",
-    "dp": 0
-   },
-   "work": "$T = 63\\,025({{hp}})/{{N}}$; $S_s = 16T/[\\pi D_o^3(1 - k^4)] = {{s:0}}$ psi"
-  },
-  {
-   "id": "d2",
-   "tier": "difficult",
-   "f": [
-    "hp",
-    "key"
-   ],
-   "type": "numeric",
-   "stem": "A {{D}} in shaft transmits {{hp}} hp at {{N}} rpm through a key {{w}} in wide. The allowable shear stress of the key is {{ss}} psi.",
-   "vars": {
-    "D": {
-     "pick": [
-      1.5,
-      2,
-      2.5,
-      3,
-      3.5
-     ]
-    },
-    "hp": {
-     "min": 20,
-     "max": 150,
-     "step": 10
-    },
-    "N": {
-     "pick": [
-      200,
-      300,
-      450,
-      600
-     ]
-    },
-    "w": {
-     "pick": [
-      0.375,
-      0.5,
-      0.625,
-      0.75
-     ]
-    },
-    "ss": {
-     "pick": [
-      7500,
-      8000,
-      9000,
-      10000
-     ]
-    }
-   },
-   "calc": {
-    "L": "2*63025*hp/N/(D*w*ss)"
-   },
-   "ensure": [
-    "2*63025*hp/N/(D*w*ss) > 0.8",
-    "2*63025*hp/N/(D*w*ss) < 8"
-   ],
-   "ask": "Find the length of key required.",
-   "ans": {
-    "label": "L",
-    "value": "L",
-    "unit": "in",
-    "dp": 2
-   },
-   "work": "$T = 63\\,025({{hp}})/{{N}}$; $L = 2T/(wDS_s) = {{L:2}}$ in"
-  },
-  {
-   "id": "d3",
-   "tier": "difficult",
-   "f": [
-    "spr",
-    "E"
-   ],
-   "type": "numeric",
-   "stem": "A helical spring is wound from {{d}} in steel wire on a mean coil diameter of {{D}} in with {{n}} active coils. It carries {{F}} lbf. $G = 11.5 \\times 10^6$ psi.",
-   "vars": {
-    "d": {
-     "pick": [
-      0.192,
-      0.25,
-      0.3125,
-      0.375
-     ]
-    },
-    "D": {
-     "min": 1.5,
-     "max": 4,
-     "step": 0.25
-    },
-    "n": {
-     "min": 6,
-     "max": 14,
-     "step": 1
-    },
-    "F": {
-     "min": 40,
-     "max": 300,
-     "step": 10
-    }
-   },
-   "calc": {
-    "y": "8*F*D^3*n/(11500000*d^4)",
-    "k": "11500000*d^4/(8*D^3*n)"
-   },
-   "ensure": [
-    "8*F*D^3*n/(11500000*d^4) < 6"
-   ],
-   "parts": [
-    {
-     "ask": "Find the deflection and the spring rate.",
-     "answers": [
-      {
-       "label": "\\delta",
-       "value": "y",
-       "unit": "in",
-       "dp": 3
+      "calc": {
+        "T": "63025*hp/N"
       },
-      {
-       "label": "k",
-       "value": "k",
-       "unit": "lbf/in",
-       "dp": 1
-      }
-     ],
-     "work": "$\\delta = 8FD^3n/(Gd^4) = {{y:3}}$ in; $k = F/\\delta = {{k:1}}$ lbf/in"
-    }
-   ]
-  },
-  {
-   "id": "x1",
-   "tier": "exam",
-   "f": [
-    "hp",
-    "fv",
-    "ss",
-    "key",
-    "tq"
-   ],
-   "type": "numeric",
-   "stem": "A {{hp}} hp motor at {{N}} rpm drives a line shaft through a flat belt on a {{D}} in pulley keyed to the motor shaft. The tight-side tension is {{r}} times the slack-side tension. The motor shaft has an allowable shear stress of {{ss}} psi (torsion only), and the key is {{w}} in wide with an allowable shear stress of {{sk}} psi.",
-   "vars": {
-    "hp": {
-     "min": 10,
-     "max": 75,
-     "step": 5
-    },
-    "N": {
-     "pick": [
-      870,
-      1160,
-      1750
-     ]
-    },
-    "D": {
-     "min": 8,
-     "max": 20,
-     "step": 2
-    },
-    "r": {
-     "pick": [
-      2,
-      2.5,
-      3
-     ]
-    },
-    "ss": {
-     "pick": [
-      6000,
-      7000,
-      8000
-     ]
-    },
-    "w": {
-     "pick": [
-      0.25,
-      0.375,
-      0.5
-     ]
-    },
-    "sk": {
-     "pick": [
-      7500,
-      9000,
-      10000
-     ]
-    }
-   },
-   "calc": {
-    "T": "63025*hp/N",
-    "Tn": "63025*hp/N*0.112985",
-    "V": "pi*D*N/12",
-    "Fe": "hp*33000/(pi*D*N/12)",
-    "F1": "hp*33000/(pi*D*N/12)*r/(r-1)",
-    "F2": "hp*33000/(pi*D*N/12)/(r-1)",
-    "d": "(16*63025*hp/N/(pi*ss))^(1/3)",
-    "L": "2*63025*hp/N/(w*sk*(16*63025*hp/N/(pi*ss))^(1/3))"
-   },
-   "parts": [
-    {
-     "ask": "Find the torque in lbf·in and in N·m.",
-     "answers": [
-      {
-       "label": "T",
-       "value": "T",
-       "unit": "lbf·in",
-       "dp": 0
+      "ask": "Find the torque in lbf·in.",
+      "ans": {
+        "label": "T",
+        "value": "T",
+        "unit": "lbf·in",
+        "dp": 0
       },
-      {
-       "label": "T",
-       "value": "Tn",
-       "unit": "N·m",
-       "dp": 1
-      }
-     ],
-     "work": "$T = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in $\\times 0.11298 = {{Tn:1}}$ N·m"
+      "work": "$T = 63\\,025\\,\\text{hp}/N = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in"
     },
     {
-     "ask": "Find the belt speed and the effective belt pull.",
-     "answers": [
-      {
-       "label": "V",
-       "value": "V",
-       "unit": "ft/min",
-       "dp": 0
+      "id": "e2",
+      "tier": "easy",
+      "f": [
+        "fv"
+      ],
+      "type": "numeric",
+      "stem": "A belt has an effective pull of {{F}} lbf on a {{D}} in pulley turning at {{N}} rpm.",
+      "vars": {
+        "F": {
+          "min": 40,
+          "max": 400,
+          "step": 10
+        },
+        "D": {
+          "min": 6,
+          "max": 30,
+          "step": 2
+        },
+        "N": {
+          "min": 200,
+          "max": 1200,
+          "step": 50
+        }
       },
-      {
-       "label": "F_e",
-       "value": "Fe",
-       "unit": "lbf",
-       "dp": 1
-      }
-     ],
-     "work": "$V = \\pi({{D}})({{N}})/12 = {{V:0}}$ ft/min; $F_e = 33\\,000\\,\\text{hp}/V = {{Fe:1}}$ lbf"
-    },
-    {
-     "ask": "Find the tight-side and slack-side tensions.",
-     "answers": [
-      {
-       "label": "F_1",
-       "value": "F1",
-       "unit": "lbf",
-       "dp": 1
+      "calc": {
+        "h": "F*pi*D*N/12/33000"
       },
-      {
-       "label": "F_2",
-       "value": "F2",
-       "unit": "lbf",
-       "dp": 1
-      }
-     ],
-     "work": "$F_1 - F_2 = {{Fe:1}}$ and $F_1 = {{r}}F_2$: $F_2 = {{F2:1}}$ lbf, $F_1 = {{F1:1}}$ lbf"
+      "ask": "Find the power transmitted.",
+      "ans": {
+        "label": "P",
+        "value": "h",
+        "unit": "hp",
+        "dp": 2
+      },
+      "work": "$V = \\pi({{D}})({{N}})/12$ ft/min; hp $= FV/33\\,000 = {{h:2}}$"
     },
     {
-     "ask": "Find the motor shaft diameter for torsion alone.",
-     "answers": [
-      {
-       "label": "d",
-       "value": "d",
-       "unit": "in",
-       "dp": 3
-      }
-     ],
-     "work": "$d = \\sqrt[3]{16T/(\\pi S_s)} = {{d:3}}$ in"
+      "id": "e3",
+      "tier": "easy",
+      "f": [
+        "hp"
+      ],
+      "type": "numeric",
+      "stem": "An agitator needs a torque of {{T}} lbf·ft from a {{hp}} hp gearmotor.",
+      "vars": {
+        "T": {
+          "min": 100,
+          "max": 2000,
+          "step": 50
+        },
+        "hp": {
+          "min": 3,
+          "max": 40,
+          "step": 1
+        }
+      },
+      "calc": {
+        "N": "5252*hp/T"
+      },
+      "ask": "Find the output speed at which the gearmotor is fully loaded.",
+      "ans": {
+        "label": "N",
+        "value": "N",
+        "unit": "rpm",
+        "dp": 1
+      },
+      "work": "$N = 5252\\,\\text{hp}/T = 5252({{hp}})/{{T}} = {{N:1}}$ rpm"
     },
     {
-     "ask": "Find the key length for that diameter.",
-     "answers": [
-      {
-       "label": "L",
-       "value": "L",
-       "unit": "in",
-       "dp": 2
-      }
-     ],
-     "work": "$L = 2T/(w\\,d\\,S_s) = 2({{T:0}})/[({{w}})({{d:3}})({{sk}})] = {{L:2}}$ in"
+      "id": "e4",
+      "tier": "easy",
+      "f": [
+        "bolt"
+      ],
+      "type": "numeric",
+      "stem": "A {{d}} in bolt is to be preloaded to {{F}} lbf with dry threads.",
+      "vars": {
+        "d": {
+          "pick": [
+            0.75,
+            0.875,
+            1.0,
+            1.125,
+            1.25,
+            1.5
+          ]
+        },
+        "F": {
+          "min": 4000,
+          "max": 25000,
+          "step": 1000
+        }
+      },
+      "calc": {
+        "T": "0.2*F*d/12"
+      },
+      "ask": "Find the wrench torque in lbf·ft.",
+      "ans": {
+        "label": "T",
+        "value": "T",
+        "unit": "lbf·ft",
+        "dp": 1
+      },
+      "work": "$T = 0.20F_iD = 0.20({{F}})({{d}})$ lbf·in $\\div 12 = {{T:1}}$ lbf·ft"
+    },
+    {
+      "id": "e5",
+      "tier": "easy",
+      "f": [
+        "ksi"
+      ],
+      "type": "numeric",
+      "stem": "A steel has a yield strength of {{s}} MPa. A factor of safety of {{n}} is applied.",
+      "vars": {
+        "s": {
+          "min": 240,
+          "max": 700,
+          "step": 20
+        },
+        "n": {
+          "pick": [
+            1.5,
+            2,
+            2.5,
+            3,
+            4
+          ]
+        }
+      },
+      "calc": {
+        "k": "s*0.145038/n"
+      },
+      "ask": "Find the working stress in ksi.",
+      "ans": {
+        "label": "S_w",
+        "value": "k",
+        "unit": "ksi",
+        "dp": 2
+      },
+      "work": "$S_w = ({{s}}/{{n}})(0.14504) = {{k:2}}$ ksi"
+    },
+    {
+      "id": "e6",
+      "tier": "easy",
+      "f": [
+        "k"
+      ],
+      "type": "numeric",
+      "stem": "A spring deflects {{x}} in under a load of {{F}} lbf.",
+      "vars": {
+        "x": {
+          "min": 0.5,
+          "max": 4,
+          "step": 0.25
+        },
+        "F": {
+          "min": 40,
+          "max": 600,
+          "step": 20
+        }
+      },
+      "calc": {
+        "k": "F/x*0.175127"
+      },
+      "ask": "Find its rate in N/mm.",
+      "ans": {
+        "label": "k",
+        "value": "k",
+        "unit": "N/mm",
+        "dp": 2
+      },
+      "work": "$k = {{F}}/{{x}}$ lbf/in $\\times 0.17513 = {{k:2}}$ N/mm"
+    },
+    {
+      "id": "a1",
+      "tier": "average",
+      "f": [
+        "hp",
+        "ss"
+      ],
+      "type": "numeric",
+      "stem": "A solid shaft transmits {{hp}} hp at {{N}} rpm. The allowable shear stress is {{ss}} ksi.",
+      "vars": {
+        "hp": {
+          "min": 10,
+          "max": 300,
+          "step": 10
+        },
+        "N": {
+          "pick": [
+            200,
+            300,
+            450,
+            600,
+            900
+          ]
+        },
+        "ss": {
+          "pick": [
+            6,
+            8,
+            10,
+            12
+          ]
+        }
+      },
+      "calc": {
+        "T": "63025*hp/N",
+        "D": "(16*63025*hp/N/(pi*ss*1000))^(1/3)"
+      },
+      "ask": "Find the shaft diameter.",
+      "ans": {
+        "label": "D",
+        "value": "D",
+        "unit": "in",
+        "dp": 3
+      },
+      "work": "$T = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in; $D = \\sqrt[3]{16T/(\\pi S_s)} = {{D:3}}$ in"
+    },
+    {
+      "id": "a2",
+      "tier": "average",
+      "f": [
+        "def",
+        "E",
+        "ksi"
+      ],
+      "type": "numeric",
+      "stem": "A steel tie rod {{d}} in in diameter and {{L}} ft long carries a tension of {{P}} kips.",
+      "vars": {
+        "d": {
+          "pick": [
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2
+          ]
+        },
+        "L": {
+          "min": 6,
+          "max": 30,
+          "step": 2
+        },
+        "P": {
+          "min": 8,
+          "max": 60,
+          "step": 2
+        }
+      },
+      "calc": {
+        "s": "P/(pi/4*d^2)",
+        "e": "P*1000*L*12/(pi/4*d^2*30000000)"
+      },
+      "ensure": [
+        "P/(pi/4*d^2) < 36"
+      ],
+      "parts": [
+        {
+          "ask": "Find the stress in ksi and the elongation in inches.",
+          "answers": [
+            {
+              "label": "\\sigma",
+              "value": "s",
+              "unit": "ksi",
+              "dp": 2
+            },
+            {
+              "label": "\\delta",
+              "value": "e",
+              "unit": "in",
+              "dp": 4
+            }
+          ],
+          "work": "$\\sigma = P/A = {{P}}/[(\\pi/4)({{d}})^2] = {{s:2}}$ ksi; $\\delta = \\sigma L/E = ({{s:2}} \\times 1000)({{L}} \\times 12)/(30 \\times 10^6) = {{e:4}}$ in"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "tier": "average",
+      "f": [
+        "hp",
+        "fv"
+      ],
+      "type": "numeric",
+      "stem": "A {{kw}} kW motor turning at {{N}} rpm drives a pinion of {{D}} in pitch diameter.",
+      "vars": {
+        "kw": {
+          "min": 5,
+          "max": 110,
+          "step": 5
+        },
+        "N": {
+          "pick": [
+            870,
+            1160,
+            1750
+          ]
+        },
+        "D": {
+          "min": 3,
+          "max": 10,
+          "step": 0.5
+        }
+      },
+      "calc": {
+        "T": "63025*kw/0.7457/N",
+        "F": "2*63025*kw/0.7457/N/D"
+      },
+      "ask": "Find the tangential force on the pinion teeth.",
+      "ans": {
+        "label": "F_t",
+        "value": "F",
+        "unit": "lbf",
+        "dp": 0
+      },
+      "work": "hp $= {{kw}}/0.7457$; $T = 63\\,025\\,\\text{hp}/N = {{T:0}}$ lbf·in; $F_t = 2T/D = {{F:0}}$ lbf"
+    },
+    {
+      "id": "a4",
+      "tier": "average",
+      "f": [
+        "ksi"
+      ],
+      "type": "numeric",
+      "stem": "A {{d}} in hole is punched in a plate {{t}} in thick. The ultimate shear strength of the plate is {{su}} ksi.",
+      "vars": {
+        "d": {
+          "pick": [
+            0.5,
+            0.75,
+            1,
+            1.25,
+            1.5,
+            2
+          ]
+        },
+        "t": {
+          "pick": [
+            0.25,
+            0.375,
+            0.5,
+            0.625
+          ]
+        },
+        "su": {
+          "pick": [
+            40,
+            45,
+            50,
+            60
+          ]
+        }
+      },
+      "calc": {
+        "F": "pi*d*t*su*1000/2000"
+      },
+      "ask": "Find the punching force in short tons.",
+      "ans": {
+        "label": "F",
+        "value": "F",
+        "unit": "tons",
+        "dp": 2
+      },
+      "work": "$F = \\pi dt\\,S_{us} = \\pi({{d}})({{t}})({{su}})$ kips $\\div 2 = {{F:2}}$ tons"
+    },
+    {
+      "id": "a5",
+      "tier": "average",
+      "f": [
+        "tq",
+        "hp"
+      ],
+      "type": "numeric",
+      "stem": "A dynamometer shows a torque of {{T}} N·m at {{N}} rpm.",
+      "vars": {
+        "T": {
+          "min": 80,
+          "max": 900,
+          "step": 20
+        },
+        "N": {
+          "min": 1000,
+          "max": 4000,
+          "step": 250
+        }
+      },
+      "calc": {
+        "h": "T/1.35582*N/5252"
+      },
+      "ask": "Find the power in horsepower.",
+      "ans": {
+        "label": "P",
+        "value": "h",
+        "unit": "hp",
+        "dp": 1
+      },
+      "work": "$T = {{T}}/1.3558$ lbf·ft; hp $= TN/5252 = {{h:1}}$"
+    },
+    {
+      "id": "d1",
+      "tier": "difficult",
+      "f": [
+        "hp",
+        "ss"
+      ],
+      "type": "numeric",
+      "stem": "A hollow shaft of {{Do}} in outside diameter has a bore equal to {{k}} of the outside diameter. It transmits {{hp}} hp at {{N}} rpm.",
+      "vars": {
+        "Do": {
+          "min": 2,
+          "max": 6,
+          "step": 0.5
+        },
+        "k": {
+          "pick": [
+            0.5,
+            0.6,
+            0.7,
+            0.75
+          ]
+        },
+        "hp": {
+          "min": 50,
+          "max": 600,
+          "step": 25
+        },
+        "N": {
+          "pick": [
+            150,
+            200,
+            300,
+            450
+          ]
+        }
+      },
+      "calc": {
+        "s": "16*63025*hp/N/(pi*Do^3*(1-k^4))"
+      },
+      "ensure": [
+        "16*63025*hp/N/(pi*Do^3*(1-k^4)) < 15000",
+        "16*63025*hp/N/(pi*Do^3*(1-k^4)) > 1500"
+      ],
+      "ask": "Find the maximum shear stress.",
+      "ans": {
+        "label": "S_s",
+        "value": "s",
+        "unit": "psi",
+        "dp": 0
+      },
+      "work": "$T = 63\\,025({{hp}})/{{N}}$; $S_s = 16T/[\\pi D_o^3(1 - k^4)] = {{s:0}}$ psi"
+    },
+    {
+      "id": "d2",
+      "tier": "difficult",
+      "f": [
+        "hp",
+        "key"
+      ],
+      "type": "numeric",
+      "stem": "A {{D}} in shaft transmits {{hp}} hp at {{N}} rpm through a key {{w}} in wide. The allowable shear stress of the key is {{ss}} psi.",
+      "vars": {
+        "D": {
+          "pick": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5
+          ]
+        },
+        "hp": {
+          "min": 20,
+          "max": 150,
+          "step": 10
+        },
+        "N": {
+          "pick": [
+            200,
+            300,
+            450,
+            600
+          ]
+        },
+        "w": {
+          "pick": [
+            0.375,
+            0.5,
+            0.625,
+            0.75
+          ]
+        },
+        "ss": {
+          "pick": [
+            7500,
+            8000,
+            9000,
+            10000
+          ]
+        }
+      },
+      "calc": {
+        "L": "2*63025*hp/N/(D*w*ss)"
+      },
+      "ensure": [
+        "2*63025*hp/N/(D*w*ss) > 0.8",
+        "2*63025*hp/N/(D*w*ss) < 8"
+      ],
+      "ask": "Find the length of key required.",
+      "ans": {
+        "label": "L",
+        "value": "L",
+        "unit": "in",
+        "dp": 2
+      },
+      "work": "$T = 63\\,025({{hp}})/{{N}}$; $L = 2T/(wDS_s) = {{L:2}}$ in"
+    },
+    {
+      "id": "d3",
+      "tier": "difficult",
+      "f": [
+        "spr",
+        "E"
+      ],
+      "type": "numeric",
+      "stem": "A helical spring is wound from {{d}} in steel wire on a mean coil diameter of {{D}} in with {{n}} active coils. It carries {{F}} lbf. $G = 11.5 \\times 10^6$ psi.",
+      "vars": {
+        "d": {
+          "pick": [
+            0.192,
+            0.25,
+            0.3125,
+            0.375
+          ]
+        },
+        "D": {
+          "min": 1.5,
+          "max": 4,
+          "step": 0.25
+        },
+        "n": {
+          "min": 6,
+          "max": 14,
+          "step": 1
+        },
+        "F": {
+          "min": 40,
+          "max": 300,
+          "step": 10
+        }
+      },
+      "calc": {
+        "y": "8*F*D^3*n/(11500000*d^4)",
+        "k": "11500000*d^4/(8*D^3*n)"
+      },
+      "ensure": [
+        "8*F*D^3*n/(11500000*d^4) < 6"
+      ],
+      "parts": [
+        {
+          "ask": "Find the deflection and the spring rate.",
+          "answers": [
+            {
+              "label": "\\delta",
+              "value": "y",
+              "unit": "in",
+              "dp": 3
+            },
+            {
+              "label": "k",
+              "value": "k",
+              "unit": "lbf/in",
+              "dp": 1
+            }
+          ],
+          "work": "$\\delta = 8FD^3n/(Gd^4) = {{y:3}}$ in; $k = F/\\delta = {{k:1}}$ lbf/in"
+        }
+      ]
+    },
+    {
+      "id": "x1",
+      "tier": "exam",
+      "f": [
+        "hp",
+        "fv",
+        "ss",
+        "key",
+        "tq"
+      ],
+      "type": "numeric",
+      "stem": "A {{hp}} hp motor at {{N}} rpm drives a line shaft through a flat belt on a {{D}} in pulley keyed to the motor shaft. The tight-side tension is {{r}} times the slack-side tension. The motor shaft has an allowable shear stress of {{ss}} psi (torsion only), and the key is {{w}} in wide with an allowable shear stress of {{sk}} psi.",
+      "vars": {
+        "hp": {
+          "min": 10,
+          "max": 75,
+          "step": 5
+        },
+        "N": {
+          "pick": [
+            870,
+            1160,
+            1750
+          ]
+        },
+        "D": {
+          "min": 8,
+          "max": 20,
+          "step": 2
+        },
+        "r": {
+          "pick": [
+            2,
+            2.5,
+            3
+          ]
+        },
+        "ss": {
+          "pick": [
+            6000,
+            7000,
+            8000
+          ]
+        },
+        "w": {
+          "pick": [
+            0.25,
+            0.375,
+            0.5
+          ]
+        },
+        "sk": {
+          "pick": [
+            7500,
+            9000,
+            10000
+          ]
+        }
+      },
+      "calc": {
+        "T": "63025*hp/N",
+        "Tn": "63025*hp/N*0.112985",
+        "V": "pi*D*N/12",
+        "Fe": "hp*33000/(pi*D*N/12)",
+        "F1": "hp*33000/(pi*D*N/12)*r/(r-1)",
+        "F2": "hp*33000/(pi*D*N/12)/(r-1)",
+        "d": "(16*63025*hp/N/(pi*ss))^(1/3)",
+        "L": "2*63025*hp/N/(w*sk*(16*63025*hp/N/(pi*ss))^(1/3))"
+      },
+      "parts": [
+        {
+          "ask": "Find the torque in lbf·in and in N·m.",
+          "answers": [
+            {
+              "label": "T",
+              "value": "T",
+              "unit": "lbf·in",
+              "dp": 0
+            },
+            {
+              "label": "T",
+              "value": "Tn",
+              "unit": "N·m",
+              "dp": 1
+            }
+          ],
+          "work": "$T = 63\\,025({{hp}})/{{N}} = {{T:0}}$ lbf·in $\\times 0.11298 = {{Tn:1}}$ N·m"
+        },
+        {
+          "ask": "Find the belt speed and the effective belt pull.",
+          "answers": [
+            {
+              "label": "V",
+              "value": "V",
+              "unit": "ft/min",
+              "dp": 0
+            },
+            {
+              "label": "F_e",
+              "value": "Fe",
+              "unit": "lbf",
+              "dp": 1
+            }
+          ],
+          "work": "$V = \\pi({{D}})({{N}})/12 = {{V:0}}$ ft/min; $F_e = 33\\,000\\,\\text{hp}/V = {{Fe:1}}$ lbf"
+        },
+        {
+          "ask": "Find the tight-side and slack-side tensions.",
+          "answers": [
+            {
+              "label": "F_1",
+              "value": "F1",
+              "unit": "lbf",
+              "dp": 1
+            },
+            {
+              "label": "F_2",
+              "value": "F2",
+              "unit": "lbf",
+              "dp": 1
+            }
+          ],
+          "work": "$F_1 - F_2 = {{Fe:1}}$ and $F_1 = {{r}}F_2$: $F_2 = {{F2:1}}$ lbf, $F_1 = {{F1:1}}$ lbf"
+        },
+        {
+          "ask": "Find the motor shaft diameter for torsion alone.",
+          "answers": [
+            {
+              "label": "d",
+              "value": "d",
+              "unit": "in",
+              "dp": 3
+            }
+          ],
+          "work": "$d = \\sqrt[3]{16T/(\\pi S_s)} = {{d:3}}$ in"
+        },
+        {
+          "ask": "Find the key length for that diameter.",
+          "answers": [
+            {
+              "label": "L",
+              "value": "L",
+              "unit": "in",
+              "dp": 2
+            }
+          ],
+          "work": "$L = 2T/(w\\,d\\,S_s) = 2({{T:0}})/[({{w}})({{d:3}})({{sk}})] = {{L:2}}$ in"
+        }
+      ],
+      "ensure": [
+        "w <= d/3"
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -29,7 +29,6 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - `test-logic.js` and `test-ui.js` all pass (2026-11-26).
 - Drill:
   - 13 remaining power plant lessons (9.1-9.10, 9.13-9.15) and other subjects still need formula lists + Easy/Average/Exam problems.
-  - Second check of the 219 drill problems (`units-*`, `md1-*`; 208 generated + 11 fixed) finished 2026-11-26 (`cloud-results\drill-recheck\summary.md`): 0 arithmetic mismatches; 16 range/variety fixes ready to apply to `drillbank\*.json` (8 range/guard fixes, 8 low-variety `< 10` items).
 
 ## PC programs & housekeeping
 - 13 cards have a subject area but no topic (`logs\tools.md` 2026-11-15): 8 were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937 — leave unless John says so); 5 can be tagged any time (`MD Elements & MCQ #1`, `PIPE Bank #3142`, `IBONG PIPE #609`, `ALCO Problem Sets #86, 87`).

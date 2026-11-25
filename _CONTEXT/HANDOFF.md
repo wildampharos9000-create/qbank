@@ -4,12 +4,12 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 03:00 by Antigravity (completed `drill-recheck` of 219 drill problems; 0 arithmetic mismatches, 16 range/variety fixes proposed)
+**Last updated:** 2026-11-26 03:08 by Antigravity (applied 12 drillbank fixes; render.js, test-logic.js, test-ui.js all pass)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
 
-**2026-11-26 (drill-recheck):** Antigravity completed the second check of all 219 drill problems (`units-*` and `md1-*`, 208 generated + 11 fixed) in `QBANK\_CONTEXT\cloud-results\drill-recheck\` (`page-1`..`page-4` `calc.py` + `findings.md`, compiled in `summary.md`). **0 arithmetic mismatches**; 16 range/variety fixes proposed (8 range/physics/geometry guards, 8 `distinct300 < 10`). `drillbank\*.json` left untouched pending John's go-ahead.
+**2026-11-26 (drill-recheck):** Antigravity completed the second check of all 219 drill problems (`units-*` and `md1-*`, 208 generated + 11 fixed) in `QBANK\_CONTEXT\cloud-results\drill-recheck\` (`page-1`..`page-4` `calc.py` + `findings.md`, compiled in `summary.md`). **0 arithmetic mismatches**; applied 12 range/variety fixes across 7 `drillbank\*.json` files (the other 4 already had `ensure` guards). `render.js` (`219 problems; 0 failed draws`, 0 with `distinct300 < 10`), `test-logic.js`, and `test-ui.js` all pass. Not synced to the phone yet.
 
 **2026-11-26 (UI preview):** Built an isolated 2027 Material 3 Expressive + Pinterest fluid reskin sandbox in `QBank App\reskin-preview\` (served on `http://localhost:8082/` via `QBank App\PREVIEW-RESKIN.bat` / `tools\preview-reskin.ps1`). `QBank App\web\` is completely untouched so `SYNC.bat` / `QBank Sync` will not push it to the phone until John asks to promote it.
 
