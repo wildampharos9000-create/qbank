@@ -1507,3 +1507,11 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-25 21:15
 - changed `tools/qbank_commit.py` (md5 9724cef09e0e796b736dd7ff1cee3222, was 08352699; file time 2026-11-25 21:03)
 - app published as version 20261125-210026 (was 20261125-203027); note: Synced from the PC
+
+## 2026-11-25 21:45
+- added `android-src/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- added `web/css/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- added `web/js/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- added `web/lib/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- added `web/lib/katex/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
+- app published as version 20261125-213029 (was 20261125-210026); note: Synced from the PC
