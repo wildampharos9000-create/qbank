@@ -16,7 +16,7 @@ semester: 4th Year - 2nd Semester
 
 # Flywheels & governors
 
-Subject area: [[Machine Design, Materials and Shop Practice/Machine Design 2/Course Overview|Machine Design 2]]
+Subject area: [[Machine Design, Materials and Shop Practice/Machine Design 2/15.0 Course Overview|Machine Design 2]]
 Questions: **26**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

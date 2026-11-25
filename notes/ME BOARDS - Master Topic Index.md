@@ -40,7 +40,7 @@ All question-bank topics by subject, in curriculum order.
 - [[Power and Industrial Plant Engineering/Fluid Mechanics/3.0 Course Overview|Fluid Mechanics]] - 5 topics, 433 questions
 - [[Power and Industrial Plant Engineering/Heat Transfer/4.0 Course Overview|Heat Transfer]] - 3 topics, 220 questions
 - [[Machine Design, Materials and Shop Practice/Machine Shop Theory/Course Overview|Machine Shop Theory]] - 3 topics, 509 questions
-- [[Machine Design, Materials and Shop Practice/Mechanics of Deformable Bodies/Course Overview|Mechanics of Deformable Bodies]] - 4 topics, 130 questions
+- [[Machine Design, Materials and Shop Practice/Mechanics of Deformable Bodies/13.0 Course Overview|Mechanics of Deformable Bodies]] - 4 topics, 130 questions
 - [[Machine Design, Materials and Shop Practice/Vibration Engineering/Course Overview|Vibration Engineering]] - 1 topics, 6 questions
 
 ## 3rd Year - 2nd Semester
@@ -63,7 +63,7 @@ All question-bank topics by subject, in curriculum order.
 - [[Power and Industrial Plant Engineering/Basic Occupational Safety and Health/Course Overview|Basic Occupational Safety and Health]] - 1 topics, 37 questions
 - [[10.0 Course Overview|Industrial Plant Engineering]] - 4 topics, 294 questions
 - [[Power and Industrial Plant Engineering/ME Laws, Ethics, Codes and Standards/Course Overview|ME Laws, Ethics, Codes and Standards]] - 1 topics, 12 questions
-- [[Machine Design, Materials and Shop Practice/Machine Design 2/Course Overview|Machine Design 2]] - 7 topics, 452 questions
+- [[Machine Design, Materials and Shop Practice/Machine Design 2/15.0 Course Overview|Machine Design 2]] - 7 topics, 452 questions
 - [[Machine Design, Materials and Shop Practice/Manufacturing and Industrial Processes/Course Overview|Manufacturing and Industrial Processes]] - 3 topics, 140 questions
 
 **Total: 104 topics / 280 subtopics, 8566 questions across 3 workbooks.**
