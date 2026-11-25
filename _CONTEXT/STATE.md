@@ -1,28 +1,27 @@
-# STATE (written by tools\context.py at 2026-11-26 03:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 04:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:58
+- **24538 cards** in 154 sheets; workbook saved 2026-11-26 04:10
 - by group: MD 7451, MESL 7939, PIPE 9148
 - by status: CONFIRMED 23868, UNCHECKED 642, UNKNOWN 28
 - by type: Problem solving 11965, Theory 10996, (blank) 921, Direct answer 656
 - _QUARANTINE sheet: 102 rows
-- newest backup: `backups\master-pre-revert-3-weak-20261126-015832.xlsx` (82 backups kept)
+- newest backup: `backups\master-pre-classify-20261126-040955.xlsx` (83 backups kept)
 
 ## App
-- web/manifest.json version **20261126-034417** (built 2026-11-25T19:44:17.169Z, minShell 2, 819 files); note: 
+- web/manifest.json version **20261126-040051** (built 2026-11-25T20:00:51.083Z, minShell 2, 819 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 03:32
-- phone-edits.json from 2026-11-26 03:43: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 04:01
+- phone-edits.json from 2026-11-26 04:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 03:35): 2912 questions found, 651 already in the bank, 2258 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 04:05): 2912 questions found, 651 already in the bank, 2258 new
 - card classifier last run 2026-11-26 02:01; nothing applied
 - study vault: 51 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261126-034417 (was 20261126-030031); note: 
-- vault reading packs: 44 -> 51
-- vault drills: 28 -> 39
+- added `tools/sync-antigravity-config.ps1` (md5 6a4147c931799656e51b7756a8b7802e)
+- app published as version 20261126-040051 (was 20261126-034417); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -85,6 +84,7 @@
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
+| tools/sync-antigravity-config.ps1 | 6a4147c931799656e51b7756a8b7802e | 2026-11-26 04:02 |
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
