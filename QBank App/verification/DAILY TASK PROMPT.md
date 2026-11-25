@@ -8,7 +8,7 @@ Nothing here depends on the schedule, so it also works as a one-off "do today's 
 Run one daily verification batch on John's ME board-exam question bank.
 
 ## Read first, every run - do not skip, do not improvise a procedure
-1. The **answer-verification skill**: its `SKILL.md` (Iron Rule, flag vocabulary, the five
+1. The **verification skill**: its `SKILL.md` (Iron Rule, flag vocabulary, the five
    gates) and `MANIFEST.md` (the literal numbered checklist). **These govern.** Also
    `PROJECT-PROFILE.md` for ME-board specifics.
 2. `ME FILES V2\QBank App\verification\VERIFICATION SOP.md` - what the daily batching adds.
@@ -96,7 +96,7 @@ the gate**; if it complains, the verdict was not good enough. Then `--apply`.
    existing** `ME FILES V2\ME_Board_Computational_Solutions.pdf`. Append only, never rebuild.
 2. Decision queue: the commit script writes it. Lay out the competing evidence so John can
    settle each in seconds.
-3. **Mandatory:** `python3 skills/answer-verification/scripts/qbank_lint.py "<ME FILES V2>"`
+3. **Mandatory:** `python3 tools/qbank_lint.py "<ME FILES V2>"`
    must print `HARD violations ... 0`. If it fails, fix the listed rows and re-run.
 4. If any key changed: `node tools/build-data.js && node tools/test-logic.js &&
    node tools/test-ui.js`, then `cp -r web/data/* android/app/src/main/assets/data/`.

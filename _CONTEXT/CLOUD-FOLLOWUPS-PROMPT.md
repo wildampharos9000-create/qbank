@@ -47,7 +47,7 @@ Batches of 100 cards (pages of 40 inside). After each batch: commit, write the b
 
 Folder: `_CONTEXT/cloud-results/sample-check/`. Purpose: find out how many CONFIRMED cards are actually wrong, so John knows how far to trust the bank.
 - In `sample.py`, use `random.seed(20261125)` and draw 200 cards at random from all cards with `status` = `confirmed` in `bank/*.json`, excluding ids used by Jobs 1 to 6. Save the 200 ids in `sample-ids.txt` so the draw can be repeated.
-- Check each card on its own as in Job 1, without looking at the card's existing `basis` first (solve it fresh; look at the basis only afterwards). Theory cards: decide from the definition or governing rule, with a web source if needed.
+- Check each card on its own as in Job 1 (question first, then the key), without looking at the card's existing `basis` first (solve it fresh; look at the basis only afterwards). Theory cards: decide from the definition or governing rule, with a web source if needed.
 - Classify each card: `right`, `key wrong`, `option or stem text wrong`, `cannot verify` (needs a book table or assumption). Write verdict blocks only for the wrong ones (same format and rules as Job 5, same ids list). Do not touch `right` cards.
 - `summary.md`: the counts per class, the error rate with a plain-language range (for example "3 wrong out of 190 checkable, about 1.6%, likely between 0.5% and 4.5%"), the sheets where the wrong ones sit, and what you would do next. State clearly that this is a sample, not a full check.
 

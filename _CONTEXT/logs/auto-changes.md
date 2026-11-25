@@ -1503,3 +1503,7 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-25 20:45
 - app published as version 20261125-203027 (was 20261125-200027); note: Synced from the PC
+
+## 2026-11-25 21:15
+- changed `tools/qbank_commit.py` (md5 9724cef09e0e796b736dd7ff1cee3222, was 08352699; file time 2026-11-25 21:03)
+- app published as version 20261125-210026 (was 20261125-203027); note: Synced from the PC

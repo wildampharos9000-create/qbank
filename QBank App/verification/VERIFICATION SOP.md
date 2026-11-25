@@ -1,6 +1,6 @@
 # Q-Bank daily verification - run sheet
 
-**The governing document is the `answer-verification` skill: its SKILL.md (Iron Rule,
+**The governing document is the `verification` skill: its SKILL.md (Iron Rule,
 flag vocabulary, the five gates) and MANIFEST.md (the literal numbered checklist).
 Read both every run.** This file only covers what the daily batching adds on top.
 
@@ -103,7 +103,7 @@ Any non-empty `MY NOTES` cell is an instruction from John. Resolve it, write
 
 ## Close the run - mandatory
 
-    python3 skills/answer-verification/scripts/qbank_lint.py "<ME FILES V2 folder>"
+    python3 tools/qbank_lint.py "<ME FILES V2 folder>"
 
 Must print `HARD violations ... 0`. It reads MASTER (patched 2026-07-28 - it used to scan
 the frozen per-group workbooks and was guarding nothing). Warnings are tracked debt.

@@ -95,7 +95,7 @@ Prepared by Antigravity (Gemini 4 Neon) after reviewing `CLAUDE.md`, `AGENTS.md`
 - **Proposed change:**
   - Inside `queue.py` (for both `intake` and `--from-gemini` inputs), run a live check against `bank_index.pkl` and split items into 3 buckets:
     1. **`auto_dup.json` (excluded from `worksheet.txt`):** High normalized word overlap (e.g. `>= 0.92` Jaccard on normalized tokens) **AND** identical extracted number set **AND** matching key (or no key printed) against an already-`CONFIRMED` bank card. `queue.py` prints a short count + sample summary.
-    2. **`disagree.txt`:** Same wording and same numbers, but the printed/marked key conflicts with the bank card -> routed to `answer-verification`.
+    2. **`disagree.txt`:** Same wording and same numbers, but the printed/marked key conflicts with the bank card -> routed to `verification`.
     3. **`worksheet.txt` (sent to `qbank-extractor`):** Genuinely new items, same-wording/different-number twins (`like`), unconfirmed twins, or lower-similarity `near` matches.
 - **Why quality stays 100% intact:**
   - Different numbers **never** auto-skip (they go to `worksheet.txt` as `like` twins).

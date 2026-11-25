@@ -387,3 +387,6 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - References updated in qbank-checker, card-builder, question-extraction, queue.py, README-INSTALL, agents\README, CLAUDE.md, AGENTS.md, DECISIONS.md, OPEN.md, HANDOFF.md, cloud prompts. Old logs and July files left as history.
 - Claude Code copy replaced (old folder in `_Archive\skills-before-2026-11-25`), `verification.zip` built, old zip archived. Notion Skills page renamed and rewritten.
 - Checks: `py_compile` of apply_verdicts.py OK; no workbook change.
+
+## 2026-11-25: old skill name removed from live files (Claude Code)
+- Replaced `answer-verification` with `verification` in the July-method docs (`DAILY TASK PROMPT.md`, `VERIFICATION SOP.md`; lint path now `tools\qbank_lint.py`), the `qbank_commit.py` comment and the 2026-11-24 suggestions note. Cloud prompts: Job 1 rules now start with the question check; Job 7 says question first. Left as history: the old-name mentions in logs, Reports, `_work`, EDITS files and the rename notes.

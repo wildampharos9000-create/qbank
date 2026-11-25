@@ -159,7 +159,7 @@ def main():
         # Rewrite the marker (the explanatory text is kept) so the receipt below governs.
         old = re.sub(r"CONFLICTING KEY", "PRIOR-DISAGREEMENT(settled)", old, flags=re.I)
         vd = v["verdict"]
-        # Canonical vocabulary from answer-verification/SKILL.md - do not invent tags.
+        # Canonical vocabulary from verification/SKILL.md - do not invent tags.
         if vd == "confirmed":
             tag = f"FACT-CHECKED ({stamp}): "
         elif vd == "key-changed":

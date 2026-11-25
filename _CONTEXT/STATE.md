@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-25 20:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-25 21:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,18 +9,19 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261125-203027** (built 2026-11-25T12:30:27.973Z, minShell 2, 583 files); note: Synced from the PC
+- web/manifest.json version **20261125-210026** (built 2026-11-25T13:00:26.555Z, minShell 2, 583 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-25 20:30
-- phone-edits.json from 2026-11-25 20:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-25 21:00
+- phone-edits.json from 2026-11-25 21:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-25 20:35): 1220 questions found, 437 already in the bank, 783 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-25 21:05): 1220 questions found, 437 already in the bank, 783 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- app published as version 20261125-203027 (was 20261125-200027); note: Synced from the PC
+- changed `tools/qbank_commit.py` (md5 9724cef09e0e796b736dd7ff1cee3222, was 08352699; file time 2026-11-25 21:03)
+- app published as version 20261125-210026 (was 20261125-203027); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -67,7 +68,7 @@
 | tools/publish.ps1 | 31d64a574e16e97d25e685210508e658 | 2026-11-07 00:03 |
 | tools/qbank_audit.py | 315f08b650de3b11ae9360118af453ea | 2026-08-11 08:18 |
 | tools/qbank_batch.py | 14a400a31cfd51c1b46fe551c93f6c3d | 2026-07-28 18:43 |
-| tools/qbank_commit.py | 08352699326a1a3b2cba284081ac652f | 2026-07-28 19:42 |
+| tools/qbank_commit.py | 9724cef09e0e796b736dd7ff1cee3222 | 2026-11-25 21:03 |
 | tools/qbank_lint.py | b2ddeef42b0f13724681c13460281fe9 | 2026-08-09 06:39 |
 | tools/qbank_reflag.py | fd358c2ba474d50705b71d58b99eddf5 | 2026-07-17 01:18 |
 | tools/qbank_sweep.py | 854ad8c0e078134d0ed38be0d7180c76 | 2026-11-19 19:51 |
