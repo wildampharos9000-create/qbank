@@ -125,6 +125,8 @@ def get_key():
     if not k and os.path.exists(KEY_FILE):
         with open(KEY_FILE, encoding='utf-8-sig') as f:
             k = f.read().strip()
+    if not k and os.environ.get('GEMINI_KEY_VIA_PROXY'):
+        return ''  # cloud session: Claude's project secret adds the key header itself
     if not k:
         sys.exit('No Gemini key found. Make a free key at aistudio.google.com (Get API key), then save it\n'
                  'as one line in:  ' + KEY_FILE)
@@ -132,8 +134,11 @@ def get_key():
 
 
 def call(path, key, body=None, timeout=600):
+    hdr = {'Content-Type': 'application/json'}
+    if key:
+        hdr['x-goog-api-key'] = key
     req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={'x-goog-api-key': key, 'Content-Type': 'application/json'},
+                                 headers=hdr,
                                  method='POST' if body is not None else 'GET')
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
