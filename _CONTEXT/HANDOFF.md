@@ -3,7 +3,7 @@
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
 **Who is working now:** nobody
-**Last updated:** 2026-11-25 20:55 by Antigravity (verification skill revamp)
+**Last updated:** 2026-11-25 21:20 by Antigravity (Claude Projects Beta setup files)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
@@ -42,6 +42,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 - Chat memory does not carry over. The standing rules are in `DECISIONS.md`; John's progress rule is: during long jobs report overall progress as a bare percentage in 10% steps. John is not a developer: explain in plain words.
 - Master workbook rules: one tool at a time, always from the `main` checkout, back it up first (`QBank App\backups`), and only the main session writes it.
 - Tell John when a thread's work is done so he starts a new thread. Never open `publish-token.txt` or `gemini-key.txt`.
+- Claude Projects (Beta) setup files live in `QBANK\_CONTEXT\claude-project-setup\`: `SETUP-GUIDE.md` (step-by-step), `PROJECT-INSTRUCTIONS.md` (paste into Project Instructions), and `PROJECT-REFERENCE.md` (optional static upload).
 
 
 ## Notes for the other tool

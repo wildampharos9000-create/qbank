@@ -390,3 +390,9 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 
 ## 2026-11-25: old skill name removed from live files (Claude Code)
 - Replaced `answer-verification` with `verification` in the July-method docs (`DAILY TASK PROMPT.md`, `VERIFICATION SOP.md`; lint path now `tools\qbank_lint.py`), the `qbank_commit.py` comment and the 2026-11-24 suggestions note. Cloud prompts: Job 1 rules now start with the question check; Job 7 says question first. Left as history: the old-name mentions in logs, Reports, `_work`, EDITS files and the rename notes.
+
+## 2026-11-25 - Claude Projects (Beta) setup files (Antigravity)
+- Why: John is setting up the `Qbank` Project in Claude Desktop's Projects (Beta) feature and needed ready-to-paste instructions, folder-linking guidance, and a static reference sheet.
+- What: Created `QBANK\_CONTEXT\claude-project-setup\` with `PROJECT-INSTRUCTIONS.md` (paste-ready Project Instructions), `PROJECT-REFERENCE.md` (optional static map for cloud/mobile threads), and `SETUP-GUIDE.md` (plain-language step-by-step matching the app buttons). Updated `HANDOFF.md`.
+- Files: `QBANK\_CONTEXT\claude-project-setup\PROJECT-INSTRUCTIONS.md`, `PROJECT-REFERENCE.md`, `SETUP-GUIDE.md`, `QBANK\_CONTEXT\HANDOFF.md`.
+
