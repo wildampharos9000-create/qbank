@@ -128,3 +128,11 @@ What: filed the cloud ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` 
 - **Checks:** `pack_lint.py --vault READINGS` on all 20 packs: 0 errors. `build-data.js`: 51 reading packs, 710 figures (37 converted, 673 up to date, 0 failed), 11 reviewers, 39 drills (1521 items), 24538 questions. `test-logic.js`: ALL TESTS PASSED. `test-ui.js`: 423 pass, 0 fail (ALL UI TESTS PASSED; an earlier chained run hit two transient async timing failures on `history.back()`, which passed standalone without code edits).
 
 
+
+
+## 2026-11-26 (Antigravity): Khurmi follow-ups (MD2 numbering, Ch 8 flanged pipe joints, Ch 16 Columns)
+- **Final MD2 numbering:** Renamed `Machine Design 2\Course Overview.md` to `15.0 Course Overview.md`, added the 14-pack `Reading packs` table (`15.1`–`15.14`), updated `ME BOARDS - Master Topic Index.md`, and updated the 7 `Notes\*.md` backlinks in `Machine Design 2`.
+- **Ch 8 flanged pipe joints (`15.1 Pressure Vessels.md`):** Added Section 8.4 covering circular, IBR steam classes I–V, and hydraulic oval & square flanged pipe joints, Khurmi Examples 8.3–8.6 (verified in Python; flagged Khurmi's $\sqrt{d_1}$ print typo in Example 8.3), 4 cropped figures (`15.1-12` to `15.1-15`), Appendix A/C updates, and `sources:` pp. 261-280.
+- **Ch 16 Columns pack (`Mechanics of Deformable Bodies\13.1 Columns and Struts.md`):** Renamed `Course Overview.md` to `13.0 Course Overview.md` (updated `ME BOARDS - Master Topic Index.md`), wrote Mode A pack from Khurmi Ch. 16 (pp. 600-620) + `topic_brief.py` board conventions (Euler, Rankine, J.B. Johnson, secant formula, piston/push/connecting rods, 5 cropped figures `13.1-01` to `13.1-05`, 5 verified worked examples, Solving Guide, Appendix A/B/C). Rebuilt `WRITING-LADDER.md` (52 packs across 13/40 courses).
+- **MD1 `14.3`–`14.7`:** Checked all 5 packs; fixed 1 filler warning (`in order to` -> `to`) in `14.7 Mechanical Springs.md`; left larger Khurmi additions / Solving Guides for John's go-ahead.
+- **Checks:** `pack_lint.py` 0 errors on `15.1`, `13.1`, `14.7`; `qbank_lint.py` 0 HARD violations (24,538 cards); `build-data.js` (52 packs, 719 WebP figures, 39 drills / 1521 items) and `test-logic.js` pass.

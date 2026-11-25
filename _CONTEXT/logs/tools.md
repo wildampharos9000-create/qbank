@@ -408,3 +408,10 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - What: Created 8 native Antigravity custom subagents in `QBANK\QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via new `QBank App\tools\sync-antigravity-config.ps1`) plus `.agents\skills.json` so all 7 QBank skills load directly from `QBANK\QBank App\skills\`. Claude Code's `QBank App\agents\` files were left untouched.
 - Model tiers & nesting: `qbank-runner` (`flash_lite`, leaf) and `qbank-sorter` (`flash_lite`); `qbank-textbook`, `qbank-mapper`, `qbank-coder`, `study-writer` (`flash`); `qbank-extractor`, `qbank-checker` (`pro`). Non-leaf agents include `invoke_subagent`, `send_message`, and `manage_subagents` with `Workspace="inherit"` and no-workbook-write guardrails.
 - Checks: `agy plugin validate --json` (scratch check) parsed all 8 agents with 0 errors/warnings; JSON/YAML validation passed; live smoke tests passed for both direct `qbank-runner` (`git status -s` in ~9s) and nested `qbank-coder` -> `qbank-runner` (`git status -s` in ~22s). Updated `AGENTS.md`, `HANDOFF.md`, and Notion roadmap.
+
+
+## 2026-11-26 (Antigravity) - Tagged 5 blank-topic cards; checked 25 two-subtopic cards
+- Hand-filed the 5 untagged cards that were not phone-locked (`MD|MD Elements & MCQ|1`, `PIPE|PIPE Bank 1-2399|3142`, `PIPE|IBONG PIPE|609`, `PIPE|ALCO Problem Sets|86`, `PIPE|ALCO Problem Sets|87`) via `apply_tags.py --go`.
+- Decisions: 0 Y, 0 K, 0 C, 5 filed by hand; 5 written, 0 skipped. Backup: `QBank App\backups\master-pre-classify-20261126-040955.xlsx`; work folder: `_Archive\Old work files\scripts-20261126-tags-blank`.
+- Off-outline count: 13 before -> 8 after (all 8 remaining are the 2026-11-12 phone edits).
+- Checked the 25 cards with two subtopics (`A; B`): 19 under `Gas turbine plants`, 6 under `Hydroelectric power plants`. 24 of 25 are locked phone edits in `classify\locked.json` (authoritative per `DECISIONS.md`; app and tests support `A; B`), so they were left untouched.

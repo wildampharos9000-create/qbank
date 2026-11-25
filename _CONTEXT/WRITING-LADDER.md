@@ -30,7 +30,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 22 | Year 3, semester 1 | Fluid Mechanics | 764 | 1 | 0 | 0 | 1 pack(s) written |
 | 23 | Year 3, semester 1 | Heat Transfer | 421 | 1 | 0 | 0 | 1 pack(s) written |
 | 24 | Year 3, semester 1 | Machine Shop Theory | 829 | 0 | 0 | 0 | no pack yet |
-| 25 | Year 3, semester 1 | Mechanics of Deformable Bodies | 881 | 0 | 0 | 0 | no pack yet |
+| 25 | Year 3, semester 1 | Mechanics of Deformable Bodies | 881 | 1 | 0 | 0 | 1 pack(s) written |
 | 26 | Year 3, semester 1 | Vibration Engineering | 35 | 0 | 0 | 0 | no pack yet |
 | 27 | Year 3, semester 2 | Combustion Engineering | 488 | 2 | 0 | 0 | 2 pack(s) written |
 | 28 | Year 3, semester 2 | Fluid Machineries | 664 | 2 | 0 | 0 | 2 pack(s) written |
@@ -47,7 +47,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 39 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 40 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
 
-Written packs: 51; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 52; lesson drills: 39; reviewers (on hold): 11.
 
 ## Next course: General Mathematics (Year 1, semester 1)
 

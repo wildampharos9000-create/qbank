@@ -31,7 +31,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - 13 remaining power plant lessons (9.1-9.10, 9.13-9.15) and other subjects still need formula lists + Easy/Average/Exam problems (ALCO board-problem drills are now filed for 9.2-9.4, 9.6-9.11, 9.15 and 10.2, while lesson-text drills and formula lists are still open).
 
 ## PC programs & housekeeping
-- 13 cards have a subject area but no topic (`logs\tools.md` 2026-11-15): 8 were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937 — leave unless John says so); 5 can be tagged any time (`MD Elements & MCQ #1`, `PIPE Bank #3142`, `IBONG PIPE #609`, `ALCO Problem Sets #86, 87`).
+- 8 cards have a subject area but no topic (`logs\tools.md` 2026-11-15): all 8 were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937 — leave unless John says so). The other 5 were tagged 2026-11-26 (`logs\tools.md`).
 - `study-writer` helper has not yet run on a real pack (verify on first Phase 3c pack).
 - Loose notes in `QBank App` (`CURRICULUM CROSS-REFERENCE.md`, `PHASE-2-DATA-MODEL-PLAN.md`, `GEMINI-SETUP.md`, `topic-check.json`) not grouped yet; `TOPIC RULES.json` is unused (archive when John agrees).
 - Archived unique PIPE TUTOR study notes live in `_Archive\Vault tidy 2026-11-19\PROJECT\PIPE TUTOR` (restore any John wants back on the phone).
@@ -39,7 +39,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Hand-started `SYNC.bat` stopping an already-running background sync has not been exercised live yet.
 
 ## Study material
-- Khurmi packs filed 2026-11-26 (MD1 14.8, 14.9; MD2 15.1-15.14 with Images and drills in `QBank App\study\Machine Design 2`). MD2 numbering 15.x is the cloud's choice; MD2 has no `15.0 Course Overview` list of these packs yet. Not covered: Khurmi Ch 8 flanged pipe joints, Ch 16 columns.
+- Khurmi packs filed 2026-11-26 (MD1 14.8, 14.9; MD2 15.1-15.14 with Images and drills in `QBank App\study\Machine Design 2`). Follow-ups done 2026-11-26: MD2 `15.0 Course Overview.md` numbered and linked (`ME BOARDS - Master Topic Index.md` + 7 `Notes\*.md`), Ch 8 flanged pipe joints added to `15.1 Pressure Vessels.md` (with 4 figures), and Ch 16 Columns pack (`13.1 Columns and Struts.md` + `13.0 Course Overview.md`, 5 figures) added to `Mechanics of Deformable Bodies`. Remaining optional decision for John: whether to add Khurmi sections and `Board-Exam Solving Guide (Under 3 Minutes)` to MD1 `14.3`–`14.7`.
 - ALCO packs filed 2026-11-26 (`cloud-results\packs-alco\` kept intact): 7 new packs (`1.9`, `3.1`, `4.1`, `6.1`, `7.1`, `8.1`, `10.2` with 37 PNGs; `3.0`/`4.0`/`7.0`/`8.0` Course Overviews numbered), 13 additions hand-merged (`5.1`-`5.2`, `6.2`, `9.2`-`9.4`, `9.6`-`9.11`, `9.15`), and 11 drills in `study\` (`Power Plant Engineering`, `Industrial Plant Engineering`). Remaining ALCO follow-ups: write two-stage, cascade and absorption refrigeration pack; check vault `6.2` Capote page cites; check the coil bypass card (0.8 per row, 8 rows).
 - Retired PIPE Week 1 primers (1.1-1.6) are in `_Archive\Vault reorganization 2026-11-24\Primers`; salvage their content into Thermodynamics 1 reading packs when written.
 - `OJT` in `READINGS\Other Subjects` has no `semester` property; add one if John specifies the term.
