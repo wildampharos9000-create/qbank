@@ -27,3 +27,9 @@ John to decide: whether the clear text defects go to `answer-verification` as on
 **3b. `QBank App/skills/reading-pack-builder/scripts/pack_lint.py`.** New warning for filler and self-aware wording, using the compiled rules of `declaude_lint.py` (categories filler, chatbot, self-grading, throat-clearing, humility). It skips frontmatter and code blocks, never adds an error, and does nothing if the declauding script is missing. I left out the "slop" category on purpose: it flags "leverage", which is a real mechanics word (14 of 19 hits in the first try were that). Test: `code-fixes/test_pack_lint.py`. Over all 324 notes: errors identical to the old script on every note; 5 warnings in 5 notes (4 "in order to", 1 "let me know if you'd" in `Untitled 1.md`).
 
 **John decides:** whether `--split` should still wait for the whole book when `--pages` is used (current behaviour), and whether "slop" words should be added back for non-engineering notes.
+
+## Job 4: why the app tests fail (diagnosis only)
+
+File: `_CONTEXT/cloud-results/test-failures.md`. I could reproduce all four failures here by running the tests on the app code plus `app/www/data`. Three are stale tests (the 25 double-subtopic cards; 224 drill answers that are formulas, not numbers; the Subtopics picker that is now a button). One is a real app bug: `countSelection` in `store.js` counts a card filed under two subtopics twice, so the Topics axis header shows 24564 instead of 24539. Proposed fixes are in the file; no code changed.
+
+**John decides:** whether the test fixes and the four-line `countSelection` fix go in on the PC.
