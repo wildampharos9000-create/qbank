@@ -61,3 +61,9 @@ Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/bat
 Folder: `_CONTEXT/cloud-results/sample-check/`. Seed 20261125, 200 cards. This is a sample, not a full check. 182 right, 0 key wrong, 3 text wrong, 15 cannot verify. Error rate 3 of 185 checkable, about 1.6%, likely between 0.6% and 4.7%. The three text defects (a garbled option, a stem and option with a lost letter, a missing option B) have verdict blocks in `sample-check/verdicts.txt`. Details in `sample-check/summary.md`.
 
 Final suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, `unchecked-pass/batch-2/verdicts.txt`, and last `sample-check/verdicts.txt`. Each folder has its own `ids.txt` for `pick.py --ids-file`. No id appears in two files.
+
+## Job 8: question-first recheck of Job 1 (cloud, 2026-11-25)
+
+Folder `key-check-v2/`. Branch `claude/project-thread-wpo9ji` (contains fpp47y and xsbmlg). 41 verdict blocks, 11 keys changed, 8 stems reworded, 11 UNCHECKED, 1 quarantined. Details in `key-check-v2/summary.md`.
+
+Order for John's PC: (1) `pick.py --ids-file key-check-v2/ids.txt`, then `apply_verdicts.py` with `key-check-v2/verdicts.txt` (it replaces `key-check/`; apply nothing from `key-check/`). The three "problem solving" cards (Ref Prob 99, MDSP IBONG 860, 861) become direct-answer cards in that pass; a second pick and apply with `verdicts-step2.txt` finishes them. (2) Then the Job 9 code change, then build and tests.
