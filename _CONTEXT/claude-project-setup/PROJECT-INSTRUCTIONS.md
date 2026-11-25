@@ -49,3 +49,5 @@ You are working for John on his Philippine Mechanical Engineering board-exam Que
 - When a task is done, tick it on the page (if Notion is connected here), and in any case write it in `_CONTEXT/cloud-results/REPORT.md` so the PC session can tick it.
 - Do not ask John to decide card conflicts, code fixes or number formats: settle them with the `verification` skill and your own judgment, and write the reason in `basis`. Ask John only about things only he can do.
 - Open a pull request when a job is finished; the PC session merges it after the tests pass.
+- Any AI may add, split, reword or reorder tasks on the roadmap when new steps turn up.
+- Google Drive (connector) holds a synced copy of the whole `ME REVIEW` folder. Read source books, Gemini maps (`SOURCES/To extract/_READ/gemini/<book>/MAP.md`, `PLAN.md`) and the workbook copy from there. You cannot write to Drive: put packs, cards.json and verdict files under `_CONTEXT/cloud-results/<job>/` on your branch, and the PC applies them.
