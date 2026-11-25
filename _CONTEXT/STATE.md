@@ -1,28 +1,27 @@
-# STATE (written by tools\context.py at 2026-11-26 01:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 01:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:15
+- **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:38
 - by group: MD 7451, MESL 7939, PIPE 9148
-- by status: CONFIRMED 23786, UNCHECKED 749, UNKNOWN 3
-- by type: Problem solving 11963, Theory 10996, (blank) 921, Direct answer 658
+- by status: CONFIRMED 23871, UNCHECKED 639, UNKNOWN 28
+- by type: Problem solving 11962, Theory 10996, (blank) 921, Direct answer 659
 - _QUARANTINE sheet: 102 rows
-- newest backup: `backups\master-pre-cloud-key-check-v2-20261126-011448.xlsx` (68 backups kept)
+- newest backup: `backups\master-pre-clear-refprob99-corr-20261126-013838.xlsx` (80 backups kept)
 
 ## App
 - web/manifest.json version **20261126-010030** (built 2026-11-25T17:00:30.374Z, minShell 2, 591 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 01:00
-- phone-edits.json from 2026-11-26 01:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 01:30
+- phone-edits.json from 2026-11-26 01:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 01:05): 1220 questions found, 437 already in the bank, 783 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 01:41): 1396 questions found, 440 already in the bank, 956 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- bank: 24538 cards (-1)
-  - PIPE: 9149 -> 9148
-- app published as version 20261126-010030 (was 20261126-003034); note: Synced from the PC
+- changed `tools/test-logic.js` (md5 24be2c011daa10ed2d7ccaf2858b68bb, was 2c5884d7; file time 2026-11-26 01:37)
+- changed `tools/test-ui.js` (md5 38f9dc282afa1a50e1e28448bab99058, was 419777e5; file time 2026-11-26 01:37)
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -86,8 +85,8 @@
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
-| tools/test-logic.js | 2c5884d7efa719daaf600f8614950a7f | 2026-11-25 22:19 |
-| tools/test-ui.js | 419777e5166220bef5c40cef1a74c06f | 2026-11-25 22:19 |
+| tools/test-logic.js | 24be2c011daa10ed2d7ccaf2858b68bb | 2026-11-26 01:37 |
+| tools/test-ui.js | 38f9dc282afa1a50e1e28448bab99058 | 2026-11-26 01:37 |
 | tools/topic_brief.py | e6786815422f16f336dc7787d02ad08c | 2026-11-24 20:11 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | 2f89ac4f7f1ccc8244864cd044360267 | 2026-11-24 22:15 |

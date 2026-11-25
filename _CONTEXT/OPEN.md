@@ -17,11 +17,12 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs
-- Remaining open bank items (after 2026-11-26 cloud-verdicts pass; bank is 24,538 cards: 23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN):
+- Remaining open bank items (after 2026-11-26 cloud-verdicts pass and the 3-card revert; bank is 24,538 cards: about 23,868 CONFIRMED, 642 UNCHECKED, 28 UNKNOWN):
   - Misfiled: `AERC Day Exams 2 #107` is under Thread forms, belongs under Sheet-metal & press work.
   - Needs source: `Feb 2022 Board Exam 51` (Capote page), `"card 1656"` (likely `PIPE Bank 1656`), `"+~15 more IBONG cards"`, `PIPE Problems 4 #26` (needs same pump-efficiency fix as `PIPE ALCO Book 165`).
   - Bulk style (optional, deferred): 205 cards write `oC` for `°C`.
-  - 639 UNCHECKED cards remain (every UNCHECKED card was examined once across `unchecked-pass` batches 1–7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not online).
+  - Held back for John (weak source, put back to UNCHECKED 2026-11-26): `PIPE Bank 1-2399 #2081` (key D to B, console AC has no cooling tower), `Refresher Set 7 #6` and `Refresher Set 9 #45` (answers rest on assumed standard steel constants). Confirm or leave.
+  - 642 UNCHECKED cards remain (every UNCHECKED card was examined once across `unchecked-pass` batches 1–7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not online).
   - 28 UNKNOWN cards (`[stem incomplete]` / `[question defect]`, not dealt by default).
 
 ## App & tests
@@ -39,6 +40,8 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 - Hand-started `SYNC.bat` stopping an already-running background sync has not been exercised live yet.
 
 ## Study material
+- Khurmi packs filed 2026-11-26 (MD1 14.8, 14.9; MD2 15.1-15.14 with Images and drills in `QBank App\study\Machine Design 2`). MD2 numbering 15.x is the cloud's choice; MD2 has no `15.0 Course Overview` list of these packs yet. Not covered: Khurmi Ch 8 flanged pipe joints, Ch 16 columns.
+- ALCO packs (`cloud-results\packs-alco\`) not filed: 7 new packs need numbers and the additions to 5.1-5.2, 9.x and 6.2 need merging by hand.
 - Retired PIPE Week 1 primers (1.1-1.6) are in `_Archive\Vault reorganization 2026-11-24\Primers`; salvage their content into Thermodynamics 1 reading packs when written.
 - `OJT` in `READINGS\Other Subjects` has no `semester` property; add one if John specifies the term.
 - Machine Design 1 packs: arithmetic not independently second-checked yet; 2026-11-15 lesson diagrams not yet viewed in Obsidian or on the phone; 4 sections still lack a figure (14.3 sections 2, 9, 12; 14.7 section 9 — lint warnings only).

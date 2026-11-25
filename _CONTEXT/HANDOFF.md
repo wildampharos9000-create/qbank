@@ -4,10 +4,12 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 01:42 by Antigravity (Gemini 4 Hydrogen Medium)
+**Last updated:** 2026-11-26 02:20 by Claude Code (cloud results check, 3-card revert, Khurmi packs filed)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
+
+**2026-11-26 (latest):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills. ALCO packs are not filed yet (`cloud-results\packs-alco\`, needs numbering and hand merges). Closing checks pass. Not synced to the phone yet: ask John before running the sync.
 
 **Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
 - **2026-11-26 cloud-verdicts pass finished:** Merged PR #7 (`1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`). Applied `key-check-v2` (steps 1 & 2; 1 quarantined), `text-fix` (174), `unchecked-pass` batches 1–7 (9, 1, 1, 56+1, 16, 10, 26), `sample-check` (3), and cleared redundant `Correction` on `PIPE|Ref Prob|99`. Bank is now **24,538 cards** (23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN). Updated `test-logic.js` and `test-ui.js` for the 28 `UNKNOWN` cards; `qbank_lint.py` (0 hard violations), `build-data.js`, `test-logic.js`, and `test-ui.js` all pass.
@@ -48,13 +50,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 
 ## Notes for the other tool
-- 2026-11-25: (Antigravity) **`answer-verification` is now `verification`** (John's request). Claude: please save this to your memory as a standing rule and update memory notes that name `answer-verification` (e.g. `settle-conflicts-by-web-lookup.md`). What changed:
-  - The skill does two jobs per card: (1) verify the question (complete, one reading, consistent, still current; name the reading or convention that decides the answer; repair or minimally reword a loose stem), then (2) verify the key against the question as settled.
-  - The check method is open-ended: no fixed card types. Each card's check is built from what governs its answer; `skills\verification\references\check-kinds.md` is a starting list that grows when a new kind turns up.
-  - **End goal (John):** a question item presents a question with a factual answer. When results conflict, that goal decides; a printed key is evidence, never the authority. The usual rules stay (own check per card, Python arithmetic, web lookup to settle conflicts, authority rule, UNCHECKED only when no source settles it).
-  - New grades: `[checked; stem restored]`, `[checked; stem reworded to one reading]`, `[question defect]`; `apply_verdicts.py` now also accepts "reworded" / "clarified" for text changes. Scripts are unchanged otherwise.
-  - Updated: `qbank-checker` helper, `card-builder`, `question-extraction` (+ `queue.py` comment), `README-INSTALL.md`, `agents\README.md`, `CLAUDE.md`, `AGENTS.md`, `DECISIONS.md`, `OPEN.md`, the two cloud prompts. Claude Code's copy: old `C:\Users\mqrkd\.claude\skills\answer-verification` moved to `_Archive\skills-before-2026-11-25\`, new copy installed with `sync-claude-config.ps1`. New `skills\verification.zip`; old zip archived. The Notion Skills page was renamed and rewritten (same page).
-  - John still has to remove `answer-verification` from the Claude account (web/app) and upload `verification.zip` (steps in `README-INSTALL.md`).
+- 2026-11-26: (Claude Code) the `verification` rename is saved to Claude memory and `DECISIONS.md`; installed, nothing left for John to do. Note cleared.
 - 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
 - 2026-11-24: (Claude Code) the two standing rules from the approved suggestions (opposite-word guard, targeted declauding edits) were saved to Claude memory and DECISIONS.md already has them; note cleared.

@@ -351,3 +351,9 @@ Stopped at the 5-hour limit (~02:10): batch 34 part 3, batch 35 (Capote Plant, p
   - Cleared redundant `Correction` on `PIPE|Ref Prob|99` (1 written; `CONFIRMED` with `Answer text` already updated).
 - Updated `QBank App\tools\test-logic.js` and `test-ui.js` to partition `studyable` (`confirmed` + `unchecked`, 24,510) from `unknown` (28) and check quarantine via sheet prefix `_`.
 - Closing checks: `qbank_lint.py` 0 hard violations (24,538 rows: 23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN); `build-data.js` wrote 24,538 questions; `test-logic.js` (`ALL TESTS PASSED`) and `test-ui.js` (`ALL UI TESTS PASSED`) passed.
+
+## 2026-11-26: Cloud results check, 3-card revert, Khurmi packs filed (Claude Code)
+- Found every cloud verdict file already applied by Antigravity (entry above), so nothing was applied twice.
+- Put 3 weakly sourced cards back to their pre-cloud state (Answer, Answer text, MY NOTES, Status, Basis from the batch-1/batch-2 backups): `PIPE|PIPE Bank 1-2399|2081`, `MD|Refresher Set 7|6`, `MESL|Refresher Set 9|45`. Backup `master-pre-revert-3-weak-*.xlsx`; script in `_Archive\Old work files\scripts-20261126-apply-cloudevert3.py`. Listed for John in OPEN.md.
+- Filed the 16 Khurmi packs as REPORT.md says: packs and Images into `READINGS\Machine Design, Materials and Shop Practice\Machine Design 1` and `2`, drills and drill copies into `QBank App\study\Machine Design 1` and `2` (no file overwritten). ALCO packs not filed (no filing steps).
+- Closing checks: lint PASS, build 24,538 questions and 44 reading packs, test-logic and test-ui all passed.
