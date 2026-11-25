@@ -1,0 +1,468 @@
+{
+  "id": "ppe-variable-load-alco",
+  "title": "Variable Load Problems (ALCO board items)",
+  "lesson": "ALCO Variable Load Problems 1 to 4",
+  "subject": "Power Plant Engineering",
+  "reviewer": "9.7 Variable Load Problems",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VLF1",
+          "type": "recall",
+          "ask": "Load factor",
+          "reveal": "$\\text{LF} = \\dfrac{\\text{Average load}}{\\text{Peak load}} = \\dfrac{\\text{kWh}}{\\text{MD}\\times\\text{hours}}$"
+        },
+        {
+          "id": "VLF2",
+          "type": "recall",
+          "ask": "Annual capacity factor",
+          "reveal": "$\\text{CF} = \\dfrac{\\text{Annual kWh}}{\\text{Capacity (kW)}\\times 8760}$"
+        },
+        {
+          "id": "VLF3",
+          "type": "recall",
+          "ask": "Use factor",
+          "reveal": "$\\dfrac{\\text{kWh}}{\\text{Capacity}\\times\\text{hours of operation}}$"
+        },
+        {
+          "id": "VLF4",
+          "type": "recall",
+          "ask": "Hours of operation from the two factors",
+          "reveal": "$t = 8760\\,\\dfrac{\\text{CF}}{\\text{Use factor}}$"
+        },
+        {
+          "id": "VLF5",
+          "type": "recall",
+          "ask": "Reserve over peak",
+          "reveal": "$\\text{Plant capacity} - \\text{Peak load}$"
+        },
+        {
+          "id": "VLF6",
+          "type": "recall",
+          "ask": "Average load from daily energy",
+          "reveal": "$\\text{kWh per day}/24$"
+        },
+        {
+          "id": "VLF7",
+          "type": "recall",
+          "ask": "Capacity factor from load factor",
+          "reveal": "$\\text{CF} = \\text{LF}\\times\\text{UF}$, UF = maximum demand / capacity"
+        },
+        {
+          "id": "VLF8",
+          "type": "recall",
+          "ask": "Hours in a day, month (30 days), year, leap year",
+          "reveal": "24; 720; 8760; 8784"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VLA1",
+          "type": "numeric",
+          "vars": {
+            "avg": {
+              "pick": [
+                31500,
+                28000,
+                36000
+              ]
+            },
+            "LF": {
+              "pick": [
+                0.7,
+                0.65,
+                0.75
+              ]
+            },
+            "cap": {
+              "pick": [
+                50,
+                60
+              ]
+            }
+          },
+          "calc": {
+            "peak": "avg/LF/1000",
+            "res": "cap-peak"
+          },
+          "ensure": [
+            "res > 0"
+          ],
+          "stem": "A {{cap}} MW power plant has an average load of {{avg}} kW and a load factor of {{LF}}.",
+          "parts": [
+            {
+              "ask": "Find the peak load.",
+              "hint": "$\\text{LF} = \\text{average}/\\text{peak}$",
+              "work": "$\\text{Peak} = {{avg}}/{{LF}}$ kW $= {{peak:2}}$ MW",
+              "answers": [
+                {
+                  "label": "Peak",
+                  "value": "peak",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the reserve over peak.",
+              "hint": "plant capacity less peak load",
+              "work": "$\\text{Reserve} = {{cap}} - {{peak:2}} = {{res:2}}$ MW",
+              "answers": [
+                {
+                  "label": "Reserve",
+                  "value": "res",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VLA2",
+          "type": "numeric",
+          "vars": {
+            "E": {
+              "pick": [
+                480000,
+                360000,
+                600000
+              ]
+            },
+            "cap": {
+              "pick": [
+                25,
+                30,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "avg": "E/24/1000",
+            "fac": "avg/cap"
+          },
+          "ensure": [
+            "fac < 1"
+          ],
+          "stem": "The daily energy produced in a certain power plant is {{E}} kWh. The plant capacity is {{cap}} MW.",
+          "parts": [
+            {
+              "ask": "Find the daily average load.",
+              "hint": "energy divided by 24 h",
+              "work": "$\\text{Average} = {{E}}/24 = {{avg:2}}$ MW",
+              "answers": [
+                {
+                  "label": "Average load",
+                  "value": "avg",
+                  "unit": "MW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the daily plant factor (average load over capacity).",
+              "hint": "average load / capacity",
+              "work": "$\\text{Plant factor} = {{avg:2}}/{{cap}} = {{fac:3}}$",
+              "answers": [
+                {
+                  "label": "Plant factor",
+                  "value": "fac",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VLA3",
+          "type": "numeric",
+          "vars": {
+            "E": {
+              "pick": [
+                438,
+                350,
+                300
+              ]
+            },
+            "cap": {
+              "pick": [
+                100,
+                80,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "CF": "E*1000/(cap*8760)",
+            "h": "CF*8760"
+          },
+          "ensure": [
+            "CF < 1",
+            "CF > 0.25"
+          ],
+          "stem": "The annual energy produced in a {{cap}} MW power plant is {{E}} GWh ({{E}} million kWh).",
+          "parts": [
+            {
+              "ask": "Find the annual capacity factor.",
+              "hint": "$\\text{CF} = E/(C\\times 8760)$ with $E$ in MWh and $C$ in MW",
+              "work": "$\\text{CF} = {{E}}\\times 1000/({{cap}}\\times 8760) = {{CF:3}}$",
+              "answers": [
+                {
+                  "label": "CF",
+                  "value": "CF",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the equivalent full-load hours.",
+              "hint": "$\\text{CF}\\times 8760$",
+              "work": "$h = {{CF:3}}\\times 8760 = {{h:0}}$ h",
+              "answers": [
+                {
+                  "label": "h",
+                  "value": "h",
+                  "unit": "h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VLA4",
+          "type": "numeric",
+          "vars": {
+            "CF": {
+              "pick": [
+                0.44,
+                0.5,
+                0.4,
+                0.55
+              ]
+            },
+            "UF": {
+              "pick": [
+                0.5,
+                0.6,
+                0.7,
+                0.62
+              ]
+            }
+          },
+          "calc": {
+            "t": "8760*CF/UF",
+            "days": "t/24"
+          },
+          "ensure": [
+            "CF < UF"
+          ],
+          "stem": "A power plant has a use factor of {{UF}} and a capacity factor of {{CF}}.",
+          "parts": [
+            {
+              "ask": "How many hours did it operate during the year?",
+              "hint": "$t = 8760\\,\\text{CF}/\\text{UF}$",
+              "work": "$t = 8760({{CF}}/{{UF}}) = {{t:1}}$ h",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "How many days is that?",
+              "hint": "divide by 24",
+              "work": "$t/24 = {{days:1}}$ days",
+              "answers": [
+                {
+                  "label": "days",
+                  "value": "days",
+                  "unit": "days",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VLA5",
+          "type": "numeric",
+          "vars": {
+            "MD": {
+              "pick": [
+                100,
+                80,
+                50,
+                60
+              ]
+            },
+            "LF": {
+              "pick": [
+                0.4,
+                0.5,
+                0.6,
+                0.45
+              ]
+            },
+            "cap": {
+              "pick": [
+                120,
+                100,
+                75,
+                90
+              ]
+            }
+          },
+          "calc": {
+            "E": "LF*MD*8760",
+            "CF": "E/(cap*8760)",
+            "res": "cap-MD"
+          },
+          "ensure": [
+            "MD < cap"
+          ],
+          "stem": "A station of {{cap}} MW capacity has a maximum demand of {{MD}} MW and an annual load factor of {{LF}}.",
+          "parts": [
+            {
+              "ask": "Find the annual energy.",
+              "hint": "$E = \\text{LF}\\times\\text{MD}\\times 8760$",
+              "work": "$E = {{LF}}\\times{{MD}}\\times 8760 = {{E:0}}$ MWh",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "E",
+                  "unit": "MWh",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the capacity factor.",
+              "hint": "$\\text{CF} = \\text{LF}\\times\\text{MD}/\\text{capacity}$",
+              "work": "$\\text{CF} = {{CF:3}}$",
+              "answers": [
+                {
+                  "label": "CF",
+                  "value": "CF",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the reserve over peak.",
+              "hint": "capacity less maximum demand",
+              "work": "${{cap}} - {{MD}} = {{res:0}}$ MW",
+              "answers": [
+                {
+                  "label": "Reserve",
+                  "value": "res",
+                  "unit": "MW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VLT1",
+          "type": "recall",
+          "ask": "Load factor, at most what?",
+          "reveal": "1; equal to 1 only for a constant load."
+        },
+        {
+          "id": "VLT2",
+          "type": "recall",
+          "ask": "Diversity factor, at least what?",
+          "reveal": "1; equal to 1 when all the maxima occur together."
+        },
+        {
+          "id": "VLT3",
+          "type": "recall",
+          "ask": "Use factor against capacity factor",
+          "reveal": "Use factor divides by hours of operation, so it is at least the capacity factor."
+        },
+        {
+          "id": "VLT4",
+          "type": "recall",
+          "ask": "Reserve over peak",
+          "reveal": "Plant capacity less the peak load."
+        },
+        {
+          "id": "VLT5",
+          "type": "recall",
+          "ask": "Utilization factor",
+          "reveal": "Maximum demand over rated capacity."
+        },
+        {
+          "id": "VLT6",
+          "type": "recall",
+          "ask": "Operation factor",
+          "reveal": "Hours of service over hours in the period."
+        },
+        {
+          "id": "VLT7",
+          "type": "recall",
+          "ask": "Plant factor",
+          "reveal": "Average load over the rating of the equipment; the same as the capacity factor."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VLQ1",
+          "type": "recall",
+          "ask": "Which quantity does a 'load factor' problem want first when given average load and capacity?",
+          "reveal": "The peak load, average over load factor; capacity enters only for the reserve."
+        },
+        {
+          "id": "VLQ2",
+          "type": "recall",
+          "ask": "A stem gives kWh and a capacity in MW. What is the usual slip?",
+          "reveal": "A factor of 1000; put both in kW or both in MW."
+        },
+        {
+          "id": "VLQ3",
+          "type": "recall",
+          "ask": "What hours go with 'daily' and 'annual'?",
+          "reveal": "24 and 8760 (8784 in a leap year)."
+        },
+        {
+          "id": "VLQ4",
+          "type": "recall",
+          "ask": "Can a computed use factor be below the capacity factor?",
+          "reveal": "No. If it is, the ratio was inverted."
+        },
+        {
+          "id": "VLQ5",
+          "type": "recall",
+          "ask": "Given CF and use factor, what follows without the energy?",
+          "reveal": "The hours of operation, 8760 CF/UF."
+        },
+        {
+          "id": "VLQ6",
+          "type": "recall",
+          "ask": "What do higher load factor and diversity factor do to cost per kWh?",
+          "reveal": "Both lower it."
+        }
+      ]
+    }
+  ]
+}

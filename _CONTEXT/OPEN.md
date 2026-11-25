@@ -28,7 +28,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## App & tests
 - `test-logic.js` and `test-ui.js` all pass (2026-11-26).
 - Drill:
-  - 13 remaining power plant lessons (9.1-9.10, 9.13-9.15) and other subjects still need formula lists + Easy/Average/Exam problems.
+  - 13 remaining power plant lessons (9.1-9.10, 9.13-9.15) and other subjects still need formula lists + Easy/Average/Exam problems (ALCO board-problem drills are now filed for 9.2-9.4, 9.6-9.11, 9.15 and 10.2, while lesson-text drills and formula lists are still open).
 
 ## PC programs & housekeeping
 - 13 cards have a subject area but no topic (`logs\tools.md` 2026-11-15): 8 were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937 — leave unless John says so); 5 can be tagged any time (`MD Elements & MCQ #1`, `PIPE Bank #3142`, `IBONG PIPE #609`, `ALCO Problem Sets #86, 87`).
@@ -40,7 +40,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## Study material
 - Khurmi packs filed 2026-11-26 (MD1 14.8, 14.9; MD2 15.1-15.14 with Images and drills in `QBank App\study\Machine Design 2`). MD2 numbering 15.x is the cloud's choice; MD2 has no `15.0 Course Overview` list of these packs yet. Not covered: Khurmi Ch 8 flanged pipe joints, Ch 16 columns.
-- ALCO packs (`cloud-results\packs-alco\`) not filed: 7 new packs need numbers and the additions to 5.1-5.2, 9.x and 6.2 need merging by hand.
+- ALCO packs filed 2026-11-26 (`cloud-results\packs-alco\` kept intact): 7 new packs (`1.9`, `3.1`, `4.1`, `6.1`, `7.1`, `8.1`, `10.2` with 37 PNGs; `3.0`/`4.0`/`7.0`/`8.0` Course Overviews numbered), 13 additions hand-merged (`5.1`-`5.2`, `6.2`, `9.2`-`9.4`, `9.6`-`9.11`, `9.15`), and 11 drills in `study\` (`Power Plant Engineering`, `Industrial Plant Engineering`). Remaining ALCO follow-ups: write two-stage, cascade and absorption refrigeration pack; check vault `6.2` Capote page cites; check the coil bypass card (0.8 per row, 8 rows).
 - Retired PIPE Week 1 primers (1.1-1.6) are in `_Archive\Vault reorganization 2026-11-24\Primers`; salvage their content into Thermodynamics 1 reading packs when written.
 - `OJT` in `READINGS\Other Subjects` has no `semester` property; add one if John specifies the term.
 - Machine Design 1 packs: arithmetic not independently second-checked yet; 2026-11-15 lesson diagrams not yet viewed in Obsidian or on the phone; 4 sections still lack a figure (14.3 sections 2, 9, 12; 14.7 section 9 — lint warnings only).

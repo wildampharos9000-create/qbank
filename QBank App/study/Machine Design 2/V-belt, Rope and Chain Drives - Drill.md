@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-vbelt-rope-chain
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 20-21 V-belt, Rope and Chain Drives"
 companion: "[[15.6 V-belt, Rope and Chain Drives]]"
+board-subject: MD
 tags:
   - drill
 ---

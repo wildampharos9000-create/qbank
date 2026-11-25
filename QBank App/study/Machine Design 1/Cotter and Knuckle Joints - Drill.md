@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-cotter-knuckle
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Khurmi Ch. 12 Cotter and Knuckle Joints"
 companion: "[[14.9 Cotter and Knuckle Joints]]"
+board-subject: MD
 tags:
   - drill
 ---

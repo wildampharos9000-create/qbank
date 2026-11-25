@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-ic-engine-parts
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 32 Internal Combustion Engine Parts"
 companion: "[[15.14 Internal Combustion Engine Parts]]"
+board-subject: MD
 tags:
   - drill
 ---

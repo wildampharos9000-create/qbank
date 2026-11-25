@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-riveted-joints
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 9 Riveted Joints"
 companion: "[[15.2 Riveted Joints]]"
+board-subject: MD
 tags:
   - drill
 ---

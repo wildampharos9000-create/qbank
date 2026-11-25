@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-flat-belts
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 18-19 Flat Belt Drives and Pulleys"
 companion: "[[15.5 Flat Belt Drives and Pulleys]]"
+board-subject: MD
 tags:
   - drill
 ---

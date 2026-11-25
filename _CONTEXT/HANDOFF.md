@@ -2,18 +2,20 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (2026-11-26 03:10)
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 03:08 by Antigravity (applied 12 drillbank fixes; render.js, test-logic.js, test-ui.js all pass)
+**Last updated:** 2026-11-26 03:40 by Antigravity (filed PIPE ALCO packs, images, hand merges, and drills; rebuilt ladder; build & tests pass)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
+
+**2026-11-26 (ALCO packs filed):** Antigravity filed the cloud PIPE ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` (kept intact): 7 new numbered packs (`1.9`, `3.1`, `4.1`, `6.1`, `7.1`, `8.1`, `10.2`) with 37 PNG images; renamed unnumbered `Course Overview.md` files to `3.0`, `4.0`, `7.0`, `8.0` and updated `1.0`, `6.0`, `10.0`, `ME BOARDS - Master Topic Index.md`, and 17 `Notes\*.md` backlinks; hand-merged all 13 additions files into `5.1`, `5.2`, `6.2`, `9.2`-`9.4`, `9.6`-`9.11`, and `9.15`; copied all 11 ALCO `.drill.json` files to `QBank App\study\` (`Power Plant Engineering`, `Industrial Plant Engineering`) with 6 stale `"reviewer"` fields fixed, verified via `drill_check.js` (11/11), and regenerated `- Drill.md` via `drill_to_md.py --all`. Rebuilt `WRITING-LADDER.md` (51 packs across 12/40 courses, 39 lesson drills, 11 reviewers; next: General Mathematics). `pack_lint.py` (0 errors on all 20 packs), `build-data.js` (51 packs, 710 WebP figures, 39 drills / 1521 items), `test-logic.js`, and `test-ui.js` (423/423 pass standalone) all pass. See `logs\study-material.md` and `OPEN.md` for remaining ALCO follow-ups.
 
 **2026-11-26 (drill-recheck):** Antigravity completed the second check of all 219 drill problems (`units-*` and `md1-*`, 208 generated + 11 fixed) in `QBANK\_CONTEXT\cloud-results\drill-recheck\` (`page-1`..`page-4` `calc.py` + `findings.md`, compiled in `summary.md`). **0 arithmetic mismatches**; applied 12 range/variety fixes across 7 `drillbank\*.json` files (the other 4 already had `ensure` guards). `render.js` (`219 problems; 0 failed draws`, 0 with `distinct300 < 10`), `test-logic.js`, and `test-ui.js` all pass. Not synced to the phone yet.
 
 **2026-11-26 (UI preview):** Built an isolated 2027 Material 3 Expressive + Pinterest fluid reskin sandbox in `QBank App\reskin-preview\` (served on `http://localhost:8082/` via `QBank App\PREVIEW-RESKIN.bat` / `tools\preview-reskin.ps1`). `QBank App\web\` is completely untouched so `SYNC.bat` / `QBank Sync` will not push it to the phone until John asks to promote it.
 
-**2026-11-26 (latest data):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills. ALCO packs are not filed yet (`cloud-results\packs-alco\`, needs numbering and hand merges). Closing checks pass. Not synced to the phone yet: ask John before running the sync.
+**2026-11-26 (latest data):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills; Antigravity has now also filed the ALCO packs and drills. Closing checks pass. Not synced to the phone yet: ask John before running the sync.
 
 **Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
 - **2026-11-26 cloud-verdicts pass finished:** Merged PR #7 (`1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`). Applied `key-check-v2` (steps 1 & 2; 1 quarantined), `text-fix` (174), `unchecked-pass` batches 1–7 (9, 1, 1, 56+1, 16, 10, 26), `sample-check` (3), and cleared redundant `Correction` on `PIPE|Ref Prob|99`. Bank is now **24,538 cards** (23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN). Updated `test-logic.js` and `test-ui.js` for the 28 `UNKNOWN` cards; `qbank_lint.py` (0 hard violations), `build-data.js`, `test-logic.js`, and `test-ui.js` all pass.

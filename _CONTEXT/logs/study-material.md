@@ -111,3 +111,20 @@ Checks: build 28 packs, 11 reviewers, 12 drills; drill copies 12 current; test-l
 - MACHINE DESIGN BOOK, Khurmi (1,251 pp): 28 pages checked; 3 clusters mislabelled (169-180, 428-440, 199-200) and chapter name at 1121; 29 writer jobs, all Mode A (the spine the other two layer onto); 2 optional extractor jobs (E1 p45, about 320 items; E2 p50, about 330 items).
 - PIPE ALCO BOOK (225 pp): 8 pages checked, 5 with wrong kind (it is a problem-and-solution book, no teaching text); 20 writer jobs (17 stand-alone packs), all Mode B; 0 extractor jobs (batch 34 did it).
 
+## 2026-11-26 (Antigravity): PIPE ALCO reading packs, additions, and drills filed
+What: filed the cloud ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` into `READINGS\` and `QBANK\QBank App\study\` (`packs-alco\` kept intact, not deleted).
+- **7 new numbered packs filed** in `READINGS\Power and Industrial Plant Engineering\` with **37 PNG images** copied into each course's `Images\` folder (0 name collisions):
+  - `Thermodynamics 1\1.9 Thermodynamic Properties and Processes of Gases and Vapors.md` (fixed 3 subtopic wikilinks to existing `Notes\` titles and added `[[1.0 Course Overview]]` link).
+  - `Fluid Mechanics\3.1 Fluid Statics, Flow and Pipe Losses.md`
+  - `Heat Transfer\4.1 Conduction, Convection, Radiation and Heat Exchangers.md` (updated `[[Course Overview]]` to `[[4.0 Course Overview]]`).
+  - `Fluid Machineries\6.1 Pumps.md`
+  - `Refrigeration Systems\7.1 Vapor Compression Refrigeration.md`
+  - `Air Conditioning and Ventilation\8.1 Psychrometrics and Air Conditioning Processes.md` (updated course links to `1.0`, `7.1`, `8.0`, and removed `alco_w20.py` script path references).
+  - `Industrial Plant Engineering\10.2 Air Compressors.md`
+- **Course overviews and Master Topic Index updated:** renamed `Course Overview.md` to `3.0`, `4.0`, `7.0`, `8.0 Course Overview.md` in those four PIPE courses, added a `Reading packs` table to each, updated `1.0`, `6.0`, `10.0 Course Overview.md`, updated the 4 overview links in `READINGS\ME BOARDS - Master Topic Index.md`, and updated 17 `Notes\*.md` backlinks across those 4 courses.
+- **13 additions files hand-merged** into `5.1`, `5.2`, `6.2`, `9.2`–`9.4`, `9.6`–`9.11`, and `9.15` (examples, quick facts, short-check tables, convention flags, board traps, `sources:` frontmatter, `Appendix C` source index rows, and non-colliding footnotes).
+- **11 ALCO drills filed and regenerated:** copied all 11 `.drill.json` files to `QBANK\QBank App\study\Power Plant Engineering\` (10) and `Industrial Plant Engineering\` (1); fixed stale `"reviewer"` targets in 6 files (`ipe-air-compressors-alco`, `ppe-diesel-alco`, `ppe-gas-turbine-alco`, `ppe-hydro-alco`, `ppe-geothermal-alco`, `ppe-foundations-alco`). Ran `drill_check.js` (11/11 pass, 300 draws each) and `drill_to_md.py --all` (written 27, same 12) so all `- Drill.md` copies carry full `area`, `semester`, `board-subject`, and `companion` links.
+- **Writing ladder rebuilt** via `writing_ladder.py`: `QBANK\_CONTEXT\WRITING-LADDER.md` now shows 51 written packs across 12 of 40 courses (including Khurmi MD1/MD2 and PIPE ALCO), 39 lesson drills, 11 reviewers; next course is General Mathematics.
+- **Checks:** `pack_lint.py --vault READINGS` on all 20 packs: 0 errors. `build-data.js`: 51 reading packs, 710 figures (37 converted, 673 up to date, 0 failed), 11 reviewers, 39 drills (1521 items), 24538 questions. `test-logic.js`: ALL TESTS PASSED. `test-ui.js`: 423 pass, 0 fail (ALL UI TESTS PASSED; an earlier chained run hit two transient async timing failures on `history.back()`, which passed standalone without code edits).
+
+

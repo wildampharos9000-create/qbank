@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-clutches
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
+semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 24 Clutches"
 companion: "[[15.8 Clutches]]"
+board-subject: MD
 tags:
   - drill
 ---

@@ -1,0 +1,1048 @@
+{
+  "id": "ipe-air-compressors-alco",
+  "title": "Air Compressors (ALCO board items)",
+  "lesson": "ALCO Air Compressor 3 to 36",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "10.2 Air Compressors",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ACF1",
+          "type": "recall",
+          "ask": "Piston displacement, single acting and double acting",
+          "reveal": "$V_D = \\dfrac{\\pi}{4}D^2 L N$ per cylinder per working side; double acting doubles it (rod neglected), $N$ in rev/s for m³/s"
+        },
+        {
+          "id": "ACF2",
+          "type": "recall",
+          "ask": "Clearance and clearance volumetric efficiency",
+          "reveal": "$c = V_c/V_D$; $\\eta_v = 1 + c - c\\,(P_2/P_1)^{1/n}$"
+        },
+        {
+          "id": "ACF3",
+          "type": "recall",
+          "ask": "Capacity and suction volume",
+          "reveal": "$V_1' = \\eta_v V_D$; $P_1V_1' = mRT_1$"
+        },
+        {
+          "id": "ACF4",
+          "type": "recall",
+          "ask": "Free air capacity",
+          "reveal": "$P_F V_F/T_F = P_1 V_1/T_1$ (absolute temperatures)"
+        },
+        {
+          "id": "ACF5",
+          "type": "recall",
+          "ask": "Polytropic compressor work",
+          "reveal": "$W = \\dfrac{n P_1 V_1}{n-1}\\left[(P_2/P_1)^{(n-1)/n} - 1\\right]$"
+        },
+        {
+          "id": "ACF6",
+          "type": "recall",
+          "ask": "Isentropic and isothermal work",
+          "reveal": "isentropic: $n \\to k = 1.4$; isothermal: $W = P_1V_1\\ln(P_2/P_1)$"
+        },
+        {
+          "id": "ACF7",
+          "type": "recall",
+          "ask": "Intercooler pressure, two stages and $s$ stages",
+          "reveal": "$P_x = \\sqrt{P_1P_2}$; $P_x = \\sqrt[s]{P_1^{\\,s-1}P_f}$ for the first interstage pressure"
+        },
+        {
+          "id": "ACF8",
+          "type": "recall",
+          "ask": "Work of $s$ stages with perfect intercooling",
+          "reveal": "$W = \\dfrac{s\\,n P_1V_1}{n-1}\\left[(P_x/P_1)^{(n-1)/n} - 1\\right]$"
+        },
+        {
+          "id": "ACF9",
+          "type": "recall",
+          "ask": "Intercooler heat",
+          "reveal": "$Q = m c_p (T_x - T_1)$ with $T_x = T_1(P_x/P_1)^{(n-1)/n}$; the book takes $c_p = 1.0$ kJ/kg·K"
+        },
+        {
+          "id": "ACF10",
+          "type": "recall",
+          "ask": "Piston speed and mean effective pressure",
+          "reveal": "$v_p = 2LN$; $W = P_m V_D$"
+        },
+        {
+          "id": "ACF11",
+          "type": "recall",
+          "ask": "Compressor, adiabatic and isothermal efficiency",
+          "reveal": "$\\eta_c = \\dfrac{\\text{compressor work}}{\\text{brake power}}$; $\\eta_{ad} = W_{isentropic}/W_{input}$; $\\eta_{iso} = W_{isothermal}/W_{input}$"
+        },
+        {
+          "id": "ACF12",
+          "type": "recall",
+          "ask": "Exponent $n$ from measured temperatures",
+          "reveal": "$\\dfrac{T_2}{T_1} = (P_2/P_1)^{(n-1)/n}$, so $\\dfrac{n-1}{n} = \\dfrac{\\ln(T_2/T_1)}{\\ln(P_2/P_1)}$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ACA1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.355,
+                0.3,
+                0.25
+              ]
+            },
+            "L": {
+              "pick": [
+                0.381,
+                0.3,
+                0.35
+              ]
+            },
+            "N": {
+              "pick": [
+                300,
+                500,
+                600
+              ]
+            },
+            "c": {
+              "pick": [
+                0.05,
+                0.04,
+                0.06
+              ]
+            },
+            "P1": {
+              "pick": [
+                98,
+                100,
+                101.325
+              ]
+            },
+            "P2": {
+              "pick": [
+                400,
+                500,
+                700
+              ]
+            },
+            "n": {
+              "pick": [
+                1.4,
+                1.3
+              ]
+            }
+          },
+          "calc": {
+            "VD": "pi/4*D^2*L*N/60",
+            "ev": "1+c-c*(P2/P1)^(1/n)",
+            "V1": "VD*ev",
+            "V1h": "V1*3600"
+          },
+          "ensure": [
+            "ev > 0.7",
+            "ev < 0.97"
+          ],
+          "stem": "A single-acting air compressor, bore {{D}} m and stroke {{L}} m, runs at {{N}} rpm. It has {{c}} clearance (as a fraction of displacement). Air enters at {{P1}} kPa and is delivered at {{P2}} kPa; the same exponent $n$ = {{n}} applies to compression and re-expansion.",
+          "parts": [
+            {
+              "ask": "Find the piston displacement in m³/s.",
+              "hint": "$V_D = (\\pi/4)D^2LN$",
+              "work": "$V_D = {{VD:4}}$ m³/s",
+              "answers": [
+                {
+                  "label": "V_D",
+                  "value": "VD",
+                  "unit": "m³/s",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the volumetric efficiency.",
+              "hint": "$\\eta_v = 1 + c - c(P_2/P_1)^{1/n}$",
+              "work": "$\\eta_v = {{ev:4}}$",
+              "answers": [
+                {
+                  "label": "η_v",
+                  "value": "ev",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the volume of air at suction in m³/h.",
+              "hint": "$V_1 = \\eta_v V_D$",
+              "work": "$V_1 = {{V1h:1}}$ m³/h",
+              "answers": [
+                {
+                  "label": "V_1",
+                  "value": "V1h",
+                  "unit": "m³/h",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA2",
+          "type": "numeric",
+          "vars": {
+            "VD": {
+              "pick": [
+                0.358,
+                0.3,
+                0.4
+              ]
+            },
+            "V1": {
+              "pick": [
+                0.166,
+                0.15,
+                0.2
+              ]
+            },
+            "P1": {
+              "pick": [
+                101.325,
+                100
+              ]
+            },
+            "P2": {
+              "pick": [
+                675,
+                600,
+                700
+              ]
+            },
+            "n": {
+              "pick": [
+                1.33,
+                1.3
+              ]
+            }
+          },
+          "calc": {
+            "ev": "V1/VD",
+            "Rr": "(P2/P1)^(1/n)",
+            "c": "(1-ev)/(Rr-1)",
+            "pc": "c*100"
+          },
+          "ensure": [
+            "c > 0.02",
+            "c < 0.2",
+            "ev < 1"
+          ],
+          "stem": "A double-acting compressor has a displacement of {{VD}} m³/s and delivers gas from {{P1}} kPa to {{P2}} kPa at a measured suction rate of {{V1}} m³/s. The exponent for compression and expansion is {{n}}.",
+          "parts": [
+            {
+              "ask": "Find the volumetric efficiency.",
+              "hint": "$\\eta_v = V_1/V_D$",
+              "work": "$\\eta_v = {{ev:4}}$",
+              "answers": [
+                {
+                  "label": "η_v",
+                  "value": "ev",
+                  "unit": "",
+                  "dp": 4
+                }
+              ]
+            },
+            {
+              "ask": "Find the percent clearance.",
+              "hint": "solve $\\eta_v = 1 + c - c(P_2/P_1)^{1/n}$ for $c$",
+              "work": "$c = (1 - \\eta_v)/[(P_2/P_1)^{1/n} - 1] = {{pc:2}}$ %",
+              "answers": [
+                {
+                  "label": "c",
+                  "value": "pc",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA3",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                97,
+                100,
+                101
+              ]
+            },
+            "V1": {
+              "pick": [
+                0.25,
+                0.2,
+                0.3
+              ]
+            },
+            "P2": {
+              "pick": [
+                650,
+                700,
+                800
+              ]
+            },
+            "n": {
+              "pick": [
+                1.4,
+                1.3
+              ]
+            }
+          },
+          "calc": {
+            "W1": "n*P1*V1/(n-1)*((P2/P1)^((n-1)/n)-1)",
+            "Px": "sqrt(P1*P2)",
+            "W2": "2*n*P1*V1/(n-1)*((Px/P1)^((n-1)/n)-1)",
+            "S": "W1-W2"
+          },
+          "ensure": [
+            "P2/P1 > 4"
+          ],
+          "stem": "An air compressor takes {{V1}} m³/s at {{P1}} kPa and discharges at {{P2}} kPa. Use $n$ = {{n}}. Compare one stage with two stages and a perfect intercooler.",
+          "parts": [
+            {
+              "ask": "Find the single-stage power.",
+              "hint": "$W = nP_1V_1/(n-1)\\,[(P_2/P_1)^{(n-1)/n} - 1]$",
+              "work": "$W_1 = {{W1:2}}$ kW",
+              "answers": [
+                {
+                  "label": "W_1",
+                  "value": "W1",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the intercooler pressure and the two-stage power.",
+              "hint": "$P_x = \\sqrt{P_1P_2}$; two equal stages",
+              "work": "$P_x = {{Px:2}}$ kPa; $W_2 = {{W2:2}}$ kW",
+              "answers": [
+                {
+                  "label": "P_x",
+                  "value": "Px",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "W_2",
+                  "value": "W2",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the power saved by staging.",
+              "hint": "$W_1 - W_2$",
+              "work": "saved = ${{S:2}}$ kW",
+              "answers": [
+                {
+                  "label": "saved",
+                  "value": "S",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA4",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                100,
+                101.3
+              ]
+            },
+            "P2": {
+              "pick": [
+                690,
+                600,
+                800
+              ]
+            },
+            "t1": {
+              "pick": [
+                22,
+                25,
+                20
+              ]
+            },
+            "tx": {
+              "pick": [
+                105,
+                110,
+                100
+              ]
+            }
+          },
+          "calc": {
+            "Px": "sqrt(P1*P2)",
+            "tr": "(tx+273)/(t1+273)",
+            "n": "1/(1-ln(tr)/ln(Px/P1))"
+          },
+          "ensure": [
+            "n > 1.15",
+            "n < 1.5"
+          ],
+          "stem": "A two-stage compressor takes air at {{P1}} kPa and {{t1}} °C and discharges at {{P2}} kPa. Air leaves the first stage (the intercooler intake) at {{tx}} °C. The intercooler pressure is the ideal one.",
+          "parts": [
+            {
+              "ask": "Find the intercooler pressure.",
+              "hint": "$P_x = \\sqrt{P_1P_2}$",
+              "work": "$P_x = {{Px:2}}$ kPa",
+              "answers": [
+                {
+                  "label": "P_x",
+                  "value": "Px",
+                  "unit": "kPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the polytropic exponent $n$.",
+              "hint": "$(n-1)/n = \\ln(T_x/T_1)/\\ln(P_x/P_1)$",
+              "work": "$T_x/T_1 = {{tr:4}}$; $n = {{n:3}}$",
+              "answers": [
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA5",
+          "type": "numeric",
+          "vars": {
+            "m": {
+              "pick": [
+                0.5,
+                0.3,
+                0.8
+              ]
+            },
+            "P1": {
+              "pick": [
+                120,
+                100,
+                150
+              ]
+            },
+            "P2": {
+              "pick": [
+                7000,
+                3000,
+                4000
+              ]
+            },
+            "T1": {
+              "pick": [
+                300,
+                290,
+                310
+              ]
+            }
+          },
+          "calc": {
+            "Px": "sqrt(P1*P2)",
+            "Tx": "T1*(Px/P1)^(0.4/1.4)",
+            "Q": "m*1.0*(Tx-T1)"
+          },
+          "ensure": [
+            "Tx < 600"
+          ],
+          "stem": "A two-stage compressor receives {{m}} kg/s of air at {{P1}} kPa and {{T1}} K and delivers it at {{P2}} kPa. Compression is isentropic ($k$ = 1.4) and the air leaving the intercooler is back at $T_1$. Use $c_p$ = 1.0 kJ/kg·K.",
+          "parts": [
+            {
+              "ask": "Find the intercooler pressure and the temperature entering the intercooler.",
+              "hint": "$P_x = \\sqrt{P_1P_2}$; $T_x = T_1(P_x/P_1)^{0.4/1.4}$",
+              "work": "$P_x = {{Px:2}}$ kPa; $T_x = {{Tx:2}}$ K",
+              "answers": [
+                {
+                  "label": "P_x",
+                  "value": "Px",
+                  "unit": "kPa",
+                  "dp": 2
+                },
+                {
+                  "label": "T_x",
+                  "value": "Tx",
+                  "unit": "K",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the heat removed in the intercooler.",
+              "hint": "$Q = mc_p(T_x - T_1)$",
+              "work": "$Q = {{Q:2}}$ kW",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA6",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                0.189,
+                0.2,
+                0.15
+              ]
+            },
+            "P1": {
+              "pick": [
+                101.4,
+                100
+              ]
+            },
+            "P2": {
+              "pick": [
+                377.1,
+                400,
+                450
+              ]
+            },
+            "Pin": {
+              "pick": [
+                37.3,
+                40,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "Wad": "1.4*P1*V/0.4*((P2/P1)^(0.4/1.4)-1)",
+            "Wiso": "P1*V*ln(P2/P1)",
+            "ead": "Wad/Pin*100",
+            "eiso": "Wiso/Pin*100"
+          },
+          "ensure": [
+            "ead < 98",
+            "eiso < ead"
+          ],
+          "stem": "A motor draws {{Pin}} kW to drive a compressor that handles {{V}} m³/s of air at {{P1}} kPa and 300 K and discharges at {{P2}} kPa.",
+          "parts": [
+            {
+              "ask": "Find the isentropic work and the adiabatic efficiency.",
+              "hint": "$W = kP_1V_1/(k-1)\\,[(P_2/P_1)^{(k-1)/k} - 1]$",
+              "work": "$W = {{Wad:2}}$ kW; $\\eta_{ad} = {{ead:2}}$ %",
+              "answers": [
+                {
+                  "label": "W_ad",
+                  "value": "Wad",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "η_ad",
+                  "value": "ead",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the isothermal work and the isothermal efficiency.",
+              "hint": "$W = P_1V_1\\ln(P_2/P_1)$",
+              "work": "$W = {{Wiso:2}}$ kW; $\\eta_{iso} = {{eiso:2}}$ %",
+              "answers": [
+                {
+                  "label": "W_iso",
+                  "value": "Wiso",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "η_iso",
+                  "value": "eiso",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA7",
+          "type": "numeric",
+          "vars": {
+            "P1": {
+              "pick": [
+                98.6,
+                100
+              ]
+            },
+            "P2": {
+              "pick": [
+                1103,
+                1000
+              ]
+            },
+            "V": {
+              "pick": [
+                0.142,
+                0.15
+              ]
+            },
+            "n": {
+              "pick": [
+                1.2,
+                1.3
+              ]
+            }
+          },
+          "calc": {
+            "Px": "sqrt(P1*P2)",
+            "W2": "2*n*P1*V/(n-1)*((Px/P1)^((n-1)/n)-1)",
+            "W1": "n*P1*V/(n-1)*((P2/P1)^((n-1)/n)-1)",
+            "inc": "(W1-W2)/W2*100"
+          },
+          "ensure": [
+            "inc > 5"
+          ],
+          "stem": "A two-stage compressor works between {{P1}} kPa and {{P2}} kPa with $PV^{n}$ = C, $n$ = {{n}}. The swept volume of the low-pressure piston is {{V}} m³. The intercooler water fails, so the air goes to the high-pressure cylinder without cooling, and the whole job behaves like a single stage.",
+          "parts": [
+            {
+              "ask": "Find the power per cycle with a working intercooler and without it.",
+              "hint": "two stages: $2nP_1V/(n-1)\\,[(P_x/P_1)^{(n-1)/n} - 1]$; single stage: use $P_2$",
+              "work": "$W_2 = {{W2:2}}$ kJ; $W_1 = {{W1:2}}$ kJ",
+              "answers": [
+                {
+                  "label": "W_2",
+                  "value": "W2",
+                  "unit": "kJ",
+                  "dp": 2
+                },
+                {
+                  "label": "W_1",
+                  "value": "W1",
+                  "unit": "kJ",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the percentage increase in power.",
+              "hint": "$(W_1 - W_2)/W_2$",
+              "work": "increase = ${{inc:2}}$ %",
+              "answers": [
+                {
+                  "label": "increase",
+                  "value": "inc",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA8",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.355,
+                0.3
+              ]
+            },
+            "L": {
+              "pick": [
+                0.381,
+                0.3
+              ]
+            },
+            "N": {
+              "pick": [
+                150,
+                200
+              ]
+            },
+            "c": {
+              "pick": [
+                0.05,
+                0.04
+              ]
+            },
+            "P1": {
+              "pick": [
+                97.9,
+                100
+              ]
+            },
+            "T1": {
+              "pick": [
+                27,
+                30
+              ]
+            },
+            "P2": {
+              "pick": [
+                379,
+                500
+              ]
+            },
+            "n": {
+              "pick": [
+                1.3,
+                1.25
+              ]
+            },
+            "Pa": {
+              "pick": [
+                100,
+                101.325
+              ]
+            },
+            "Ta": {
+              "pick": [
+                20,
+                15
+              ]
+            }
+          },
+          "calc": {
+            "VD": "pi/4*D^2*L*N/60",
+            "ev": "1+c-c*(P2/P1)^(1/n)",
+            "V1": "VD*ev",
+            "VF": "P1*V1*(Ta+273)/((T1+273)*Pa)"
+          },
+          "ensure": [
+            "ev > 0.7"
+          ],
+          "stem": "A single-acting compressor, bore {{D}} m, stroke {{L}} m, {{N}} rpm, clearance {{c}}, takes air at {{P1}} kPa and {{T1}} °C and delivers it at {{P2}} kPa; $n$ = {{n}} for compression and expansion. The surrounding air is at {{Pa}} kPa and {{Ta}} °C.",
+          "parts": [
+            {
+              "ask": "Find the volumetric efficiency and the suction volume.",
+              "hint": "$\\eta_v = 1 + c - c(P_2/P_1)^{1/n}$",
+              "work": "$V_D = {{VD:5}}$; $\\eta_v = {{ev:4}}$; $V_1 = {{V1:5}}$ m³/s",
+              "answers": [
+                {
+                  "label": "η_v",
+                  "value": "ev",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "V_1",
+                  "value": "V1",
+                  "unit": "m³/s",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the free air capacity.",
+              "hint": "$P_FV_F/T_F = P_1V_1/T_1$",
+              "work": "$V_F = {{VF:5}}$ m³/s",
+              "answers": [
+                {
+                  "label": "V_F",
+                  "value": "VF",
+                  "unit": "m³/s",
+                  "dp": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA9",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.25,
+                0.3
+              ]
+            },
+            "L": {
+              "pick": [
+                0.3,
+                0.35
+              ]
+            },
+            "N": {
+              "pick": [
+                500,
+                600
+              ]
+            },
+            "c": {
+              "pick": [
+                0.05,
+                0.04
+              ]
+            },
+            "P1": {
+              "pick": [
+                95,
+                100
+              ]
+            },
+            "P2": {
+              "pick": [
+                2000,
+                1200
+              ]
+            },
+            "n": {
+              "pick": [
+                1.3,
+                1.35
+              ]
+            }
+          },
+          "calc": {
+            "ev": "1+c-c*(P2/P1)^(1/n)",
+            "VD": "pi/4*D^2*L*N/60",
+            "V1": "VD*ev",
+            "W": "n*P1*V1/(n-1)*((P2/P1)^((n-1)/n)-1)"
+          },
+          "ensure": [
+            "ev > 0.4"
+          ],
+          "stem": "A single-acting reciprocating compressor, {{D}} m by {{L}} m, runs at {{N}} rpm with {{c}} clearance. Air enters at {{P1}} kPa (taken as the cylinder inlet pressure) and is delivered at {{P2}} kPa; $n$ = {{n}}.",
+          "parts": [
+            {
+              "ask": "Find the volumetric efficiency and the suction volume.",
+              "hint": "$\\eta_v = 1 + c - c(P_2/P_1)^{1/n}$",
+              "work": "$\\eta_v = {{ev:4}}$; $V_1 = {{V1:5}}$ m³/s",
+              "answers": [
+                {
+                  "label": "η_v",
+                  "value": "ev",
+                  "unit": "",
+                  "dp": 4
+                },
+                {
+                  "label": "V_1",
+                  "value": "V1",
+                  "unit": "m³/s",
+                  "dp": 5
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressor power.",
+              "hint": "$W = nP_1V_1/(n-1)\\,[(P_2/P_1)^{(n-1)/n} - 1]$",
+              "work": "$W = {{W:2}}$ kW",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ACA10",
+          "type": "numeric",
+          "vars": {
+            "VD": {
+              "pick": [
+                0.2,
+                0.25,
+                0.15
+              ]
+            },
+            "vp": {
+              "pick": [
+                140,
+                120,
+                150
+              ]
+            }
+          },
+          "calc": {
+            "LN": "vp/2",
+            "D": "sqrt(VD/(pi/4*LN/60))*1000"
+          },
+          "ensure": [
+            "D > 200",
+            "D < 700"
+          ],
+          "stem": "A single-acting air compressor has a displacement of {{VD}} m³/s and a piston speed of {{vp}} m/min.",
+          "parts": [
+            {
+              "ask": "Find the cylinder diameter in mm.",
+              "hint": "$v_p = 2LN$, so $LN = v_p/2$; then $V_D = (\\pi/4)D^2(LN)$",
+              "work": "$LN = {{LN:1}}$ m/min; $D = {{D:1}}$ mm",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ACT1",
+          "type": "recall",
+          "ask": "Compressor",
+          "reveal": "A machine that raises the pressure of a gas by reducing its volume."
+        },
+        {
+          "id": "ACT2",
+          "type": "recall",
+          "ask": "Piston displacement",
+          "reveal": "Volume swept by the piston from top to bottom dead centre per unit time."
+        },
+        {
+          "id": "ACT3",
+          "type": "recall",
+          "ask": "Clearance",
+          "reveal": "Volume left above the piston at the end of the stroke, as a fraction of displacement."
+        },
+        {
+          "id": "ACT4",
+          "type": "recall",
+          "ask": "Volumetric efficiency",
+          "reveal": "Actual volume drawn in at intake conditions over piston displacement."
+        },
+        {
+          "id": "ACT5",
+          "type": "recall",
+          "ask": "Free air capacity",
+          "reveal": "Capacity restated at the surrounding (atmospheric) pressure and temperature."
+        },
+        {
+          "id": "ACT6",
+          "type": "recall",
+          "ask": "Intercooler",
+          "reveal": "Heat exchanger between stages that returns the air to near its inlet temperature."
+        },
+        {
+          "id": "ACT7",
+          "type": "recall",
+          "ask": "Aftercooler",
+          "reveal": "Cools the final discharge and condenses moisture out of the compressed air."
+        },
+        {
+          "id": "ACT8",
+          "type": "recall",
+          "ask": "Compression ratio per stage",
+          "reveal": "Equal for every stage when the work is a minimum: $r = (P_f/P_1)^{1/s}$."
+        },
+        {
+          "id": "ACT9",
+          "type": "recall",
+          "ask": "Mean effective pressure",
+          "reveal": "Work per cycle over displacement: $P_m = W/V_D$."
+        },
+        {
+          "id": "ACT10",
+          "type": "recall",
+          "ask": "Compressor efficiency",
+          "reveal": "Compressor (air) power over brake power at the shaft."
+        },
+        {
+          "id": "ACT11",
+          "type": "recall",
+          "ask": "Rotary compressor use",
+          "reveal": "Large quantities of air at low pressure."
+        },
+        {
+          "id": "ACT12",
+          "type": "recall",
+          "ask": "Centrifugal compressor",
+          "reveal": "Static pressure of the air rises in the impeller and in the diffuser."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ACQ1",
+          "type": "recall",
+          "ask": "Why does clearance lower capacity but not the work per kg?",
+          "reveal": "The trapped gas re-expands and returns its work; only the intake volume falls."
+        },
+        {
+          "id": "ACQ2",
+          "type": "recall",
+          "ask": "Why is $P_x = \\sqrt{P_1P_2}$ used with absolute pressures?",
+          "reveal": "The ratio $P_x/P_1 = P_2/P_x$ holds for absolute pressures; gage values break it (ALCO No. 11)."
+        },
+        {
+          "id": "ACQ3",
+          "type": "recall",
+          "ask": "Why does intercooling reduce work?",
+          "reveal": "Cooling the air between stages brings its volume down before the second stage, so the second stage works on denser air."
+        },
+        {
+          "id": "ACQ4",
+          "type": "recall",
+          "ask": "What happens to the saving if the intercooler fails?",
+          "reveal": "The air enters the second stage hot, the compression is nearly a single stage, and power rises (ALCO No. 35: about 11 %)."
+        },
+        {
+          "id": "ACQ5",
+          "type": "recall",
+          "ask": "Does an increase of discharge pressure raise or lower $\\eta_v$?",
+          "reveal": "Lower: the trapped gas re-expands farther."
+        },
+        {
+          "id": "ACQ6",
+          "type": "recall",
+          "ask": "A compressor problem does not say single or double acting. Which do you assume?",
+          "reveal": "Single acting, unless the statement says double acting."
+        },
+        {
+          "id": "ACQ7",
+          "type": "recall",
+          "ask": "Why does isothermal work set the lower bound?",
+          "reveal": "Constant-temperature compression needs the least work between two pressures; polytropic and isentropic need more."
+        },
+        {
+          "id": "ACQ8",
+          "type": "recall",
+          "ask": "Does intercooling help a Brayton cycle?",
+          "reveal": "Yes for the net work, but it raises the heat added, so thermal efficiency can fall unless a regenerator is added."
+        }
+      ]
+    }
+  ]
+}

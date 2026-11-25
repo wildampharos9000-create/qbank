@@ -1,0 +1,680 @@
+{
+  "id": "ppe-gas-turbine-alco",
+  "title": "Gas Turbine Power Plants, ALCO board problems",
+  "lesson": "9.9 Gas Turbine Power Plants (ALCO additions)",
+  "subject": "Power Plant Engineering",
+  "reviewer": "9.9 Gas Turbine Power Plants",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "GTF1",
+          "type": "recall",
+          "ask": "Ideal Brayton efficiency, two forms",
+          "reveal": "$\\eta = 1 - r_p^{-(k-1)/k} = 1 - T_1/T_2 = 1 - T_4/T_3$"
+        },
+        {
+          "id": "GTF2",
+          "type": "recall",
+          "ask": "Temperature ratios of the ideal cycle",
+          "reveal": "$T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}$, so $T_2 = T_1T_3/T_4$"
+        },
+        {
+          "id": "GTF3",
+          "type": "recall",
+          "ask": "Actual compressor exit from its work",
+          "reveal": "$T_2' = T_1 + w_C'/c_p$; $\\eta_C = (T_{2s} - T_1)/(T_2' - T_1)$"
+        },
+        {
+          "id": "GTF4",
+          "type": "recall",
+          "ask": "Heat added in a real cycle",
+          "reveal": "$q_A = c_p(T_3 - T_2')$, from the actual compressor exit"
+        },
+        {
+          "id": "GTF5",
+          "type": "recall",
+          "ask": "Turbine pressure ratio with a combustor pressure drop",
+          "reveal": "$P_3 = r_pP_1 - \\Delta P$; turbine ratio $= P_3/P_4$"
+        },
+        {
+          "id": "GTF6",
+          "type": "recall",
+          "ask": "Combustor efficiency with kinetic energy",
+          "reveal": "$\\eta_{cc} = \\dfrac{c_p(T_{out} - T_{in}) + (V_{out}^2 - V_{in}^2)/2000}{(F/A)\\,Q_h}$"
+        },
+        {
+          "id": "GTF7",
+          "type": "recall",
+          "ask": "Mass flow of air",
+          "reveal": "From power: $P_{net}/w_{net}$; from heat input: $Q_A/(c_p(T_3 - T_2))$; from volume flow: $PV/RT$"
+        },
+        {
+          "id": "GTF8",
+          "type": "recall",
+          "ask": "The ALCO constants",
+          "reveal": "$c_p = 1.0$ kJ/kg·K, $k = 1.4$, $R = 0.287$ kJ/kg·K"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "GTN1",
+          "type": "numeric",
+          "vars": {
+            "rp": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "T1": {
+              "pick": [
+                298,
+                300,
+                303
+              ]
+            },
+            "T3": {
+              "pick": [
+                1373,
+                1300,
+                1350
+              ]
+            }
+          },
+          "calc": {
+            "T2": "T1*rp^0.285714",
+            "T4": "T3/rp^0.285714",
+            "wc": "T2-T1",
+            "wt": "T3-T4",
+            "wn": "wt-wc",
+            "eta": "wn/(T3-T2)*100"
+          },
+          "ensure": [
+            "T3 > T2"
+          ],
+          "stem": "An air-standard Brayton cycle ($c_p$ = 1.0 kJ/kg·K, $k$ = 1.4) has a pressure ratio of {{rp}}, $T_1$ = {{T1}} K and a maximum temperature $T_3$ = {{T3}} K.",
+          "parts": [
+            {
+              "ask": "Find the net work per kg of air.",
+              "hint": "$T_2 = T_1r_p^{0.2857}$, $T_4 = T_3/r_p^{0.2857}$",
+              "work": "$T_2 = {{T2:1}}$; $T_4 = {{T4:1}}$ K; $w_{net} = {{wt:1}} - {{wc:1}} = {{wn:1}}$ kJ/kg",
+              "answers": [
+                {
+                  "label": "w_net",
+                  "value": "wn",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle efficiency.",
+              "hint": "$\\eta = w_{net}/(T_3 - T_2)$",
+              "work": "$\\eta = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "η",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN2",
+          "type": "numeric",
+          "vars": {
+            "t3": {
+              "pick": [
+                850,
+                900,
+                800
+              ]
+            },
+            "t4": {
+              "pick": [
+                310,
+                330,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "T3": "t3+273",
+            "T4": "t4+273",
+            "eta": "(1-T4/T3)*100",
+            "rp": "(T3/T4)^3.5"
+          },
+          "ensure": [
+            "T3 > T4"
+          ],
+          "stem": "An air-standard Brayton cycle ($k$ = 1.4) has air leaving the high-temperature heat exchanger at {{t3}} °C and leaving the turbine at {{t4}} °C.",
+          "parts": [
+            {
+              "ask": "Find the thermal efficiency.",
+              "hint": "$\\eta = 1 - T_4/T_3$",
+              "work": "$\\eta = 1 - {{T4:0}}/{{T3:0}} = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "η",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the pressure ratio.",
+              "hint": "$r_p = (T_3/T_4)^{k/(k-1)}$",
+              "work": "$r_p = {{rp:2}}$",
+              "answers": [
+                {
+                  "label": "r_p",
+                  "value": "rp",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN3",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                100,
+                150,
+                200
+              ]
+            },
+            "t1": {
+              "pick": [
+                30,
+                25,
+                20
+              ]
+            },
+            "t3": {
+              "pick": [
+                750,
+                800,
+                700
+              ]
+            },
+            "t4": {
+              "pick": [
+                300,
+                320,
+                280
+              ]
+            }
+          },
+          "calc": {
+            "T1": "t1+273",
+            "T3": "t3+273",
+            "T4": "t4+273",
+            "T2": "T1*T3/T4",
+            "wn": "(T3-T4)-(T2-T1)",
+            "m": "P/wn",
+            "mh": "m*3600"
+          },
+          "ensure": [
+            "wn > 0"
+          ],
+          "stem": "An air-standard Brayton cycle ($c_p$ = 1.0 kJ/kg·K) delivers {{P}} kW net. Air enters the compressor at {{t1}} °C, leaves the high-temperature heat exchanger at {{t3}} °C and leaves the turbine at {{t4}} °C.",
+          "parts": [
+            {
+              "ask": "Find the compressor exit temperature.",
+              "hint": "$T_2/T_1 = T_3/T_4$",
+              "work": "$T_2 = {{T1:0}}({{T3:0}}/{{T4:0}}) = {{T2:1}}$ K",
+              "answers": [
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the air mass flow in kg/h.",
+              "hint": "$\\dot m = P/w_{net}$",
+              "work": "$w_{net} = {{wn:1}}$ kJ/kg; $\\dot m = {{mh:0}}$ kg/h",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "mh",
+                  "unit": "kg/h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN4",
+          "type": "numeric",
+          "vars": {
+            "wc": {
+              "pick": [
+                300,
+                280,
+                320
+              ]
+            },
+            "rp": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "t1": {
+              "pick": [
+                100,
+                80,
+                120
+              ]
+            }
+          },
+          "calc": {
+            "T1": "t1+273",
+            "T2a": "T1+wc",
+            "T2s": "T1*rp^0.285714",
+            "ec": "(T2s-T1)/wc*100"
+          },
+          "ensure": [
+            "ec < 90"
+          ],
+          "stem": "An actual compressor ($c_p$ = 1.0 kJ/kg·K, $k$ = 1.4) requires {{wc}} kJ/kg of work to raise the pressure {{rp}}-fold. The inlet air is at {{t1}} °C.",
+          "parts": [
+            {
+              "ask": "Find the actual exit temperature.",
+              "hint": "$T_2' = T_1 + w_C'/c_p$",
+              "work": "$T_2' = {{T1:0}} + {{wc}} = {{T2a:0}}$ K",
+              "answers": [
+                {
+                  "label": "T_2'",
+                  "value": "T2a",
+                  "unit": "K",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the compressor efficiency.",
+              "hint": "$\\eta_C = (T_{2s} - T_1)/w_C'$",
+              "work": "$T_{2s} = {{T2s:1}}$ K; $\\eta_C = {{ec:2}}$ %",
+              "answers": [
+                {
+                  "label": "η_C",
+                  "value": "ec",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN5",
+          "type": "numeric",
+          "vars": {
+            "rp": {
+              "pick": [
+                10,
+                9,
+                8
+              ]
+            },
+            "T1": {
+              "pick": [
+                300
+              ]
+            },
+            "T3": {
+              "pick": [
+                1350,
+                1300,
+                1400
+              ]
+            },
+            "ec": {
+              "pick": [
+                0.85,
+                0.8
+              ]
+            },
+            "et": {
+              "pick": [
+                0.85,
+                0.88
+              ]
+            },
+            "dp": {
+              "pick": [
+                27,
+                20,
+                30
+              ]
+            }
+          },
+          "calc": {
+            "T2s": "T1*rp^0.285714",
+            "T2": "T1+(T2s-T1)/ec",
+            "P3": "rp*100-dp",
+            "T4s": "T3*(100/P3)^0.285714",
+            "T4": "T3-et*(T3-T4s)",
+            "wc": "T2-T1",
+            "wt": "T3-T4",
+            "qa": "T3-T2",
+            "eta": "(wt-wc)/qa*100"
+          },
+          "ensure": [
+            "wt > wc"
+          ],
+          "stem": "Air enters a Brayton compressor at {{T1}} K and 100 kPa ($c_p$ = 1.0 kJ/kg·K, $k$ = 1.4). The pressure ratio is {{rp}}, $T_3$ = {{T3}} K, the compressor and turbine efficiencies are {{ec}} and {{et}}, and the pressure drop between compressor discharge and turbine inlet is {{dp}} kPa. The turbine exhausts at 100 kPa.",
+          "parts": [
+            {
+              "ask": "Find the actual compressor exit temperature and the compressor work.",
+              "hint": "$T_2' = T_1 + (T_{2s} - T_1)/\\eta_C$",
+              "work": "$T_{2s} = {{T2s:1}}$; $T_2' = {{T2:1}}$ K; $w_C' = {{wc:1}}$ kJ/kg",
+              "answers": [
+                {
+                  "label": "T_2'",
+                  "value": "T2",
+                  "unit": "K",
+                  "dp": 1
+                },
+                {
+                  "label": "w_C'",
+                  "value": "wc",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the turbine work, with the pressure drop.",
+              "hint": "$P_3 = 100r_p - \\Delta P$; $T_{4s} = T_3(100/P_3)^{0.2857}$",
+              "work": "$P_3 = {{P3:0}}$ kPa; $T_{4s} = {{T4s:1}}$; $T_4' = {{T4:1}}$ K; $w_T' = {{wt:1}}$ kJ/kg",
+              "answers": [
+                {
+                  "label": "w_T'",
+                  "value": "wt",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cycle efficiency.",
+              "hint": "$q_A = c_p(T_3 - T_2')$",
+              "work": "$q_A = {{qa:1}}$ kJ/kg; $\\eta = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "η",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN6",
+          "type": "numeric",
+          "vars": {
+            "ti": {
+              "pick": [
+                227,
+                250,
+                200
+              ]
+            },
+            "to": {
+              "pick": [
+                1004,
+                1000,
+                1050
+              ]
+            },
+            "v1": {
+              "pick": [
+                43,
+                40,
+                50
+              ]
+            },
+            "v2": {
+              "pick": [
+                140,
+                130,
+                150
+              ]
+            },
+            "fa": {
+              "pick": [
+                0.0229,
+                0.022,
+                0.024
+              ]
+            },
+            "Q": {
+              "pick": [
+                43000,
+                42500
+              ]
+            }
+          },
+          "calc": {
+            "qabs": "(to-ti)+(v2^2-v1^2)/2000",
+            "qf": "fa*Q",
+            "ecc": "qabs/qf*100"
+          },
+          "ensure": [
+            "ecc < 100"
+          ],
+          "stem": "Air enters a combustor at {{ti}} °C and {{v1}} m/s; the products leave at {{to}} °C and {{v2}} m/s ($c_p$ = 1.0 kJ/kg·K). The fuel has a heating value of {{Q}} kJ/kg and the fuel-air ratio is {{fa}}.",
+          "parts": [
+            {
+              "ask": "Find the heat absorbed per kg of air.",
+              "hint": "enthalpy rise plus kinetic-energy rise",
+              "work": "$q = ({{to}} - {{ti}}) + ({{v2}}^2 - {{v1}}^2)/2000 = {{qabs:1}}$ kJ/kg",
+              "answers": [
+                {
+                  "label": "q",
+                  "value": "qabs",
+                  "unit": "kJ/kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the combustor efficiency.",
+              "hint": "$\\eta_{cc} = q/((F/A)Q_h)$",
+              "work": "$q_f = {{qf:1}}$; $\\eta_{cc} = {{ecc:1}}$ %",
+              "answers": [
+                {
+                  "label": "η_cc",
+                  "value": "ecc",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GTN7",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                5,
+                4,
+                6
+              ]
+            },
+            "rp": {
+              "pick": [
+                10,
+                9
+              ]
+            },
+            "ec": {
+              "pick": [
+                0.85,
+                0.8
+              ]
+            },
+            "et": {
+              "pick": [
+                0.88,
+                0.85
+              ]
+            },
+            "T3": {
+              "pick": [
+                1400,
+                1300
+              ]
+            }
+          },
+          "calc": {
+            "m": "100*V/(0.287*300)",
+            "T2s": "300*rp^0.285714",
+            "T2": "300+(T2s-300)/ec",
+            "P3": "rp*100-50",
+            "T4s": "T3/(P3/100)^0.285714",
+            "Wc": "m*(T2-300)",
+            "Wt": "et*m*(T3-T4s)",
+            "Wn": "Wt-Wc",
+            "Qa": "m*(T3-T2)",
+            "eta": "Wn/Qa*100",
+            "etab": "Wn/(m*(T3-T2s))*100"
+          },
+          "ensure": [
+            "Wn > 0"
+          ],
+          "stem": "Air enters a gas turbine compressor at 100 kPa and 300 K at {{V}} m³/s ($R$ = 0.287 kJ/kg·K; $c_p$ = 1.0; $k$ = 1.4). The pressure ratio is {{rp}} with an isentropic efficiency of {{ec}}. The turbine inlet is at {{P3:0}} kPa and {{T3}} K, the turbine efficiency is {{et}} and it exhausts at 100 kPa.",
+          "parts": [
+            {
+              "ask": "Find the mass flow, the compressor power and the turbine power.",
+              "hint": "$\\dot m = PV/RT$",
+              "work": "$\\dot m = {{m:2}}$ kg/s; $\\dot W_C' = {{Wc:0}}$ kW; $\\dot W_T' = {{Wt:0}}$ kW",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg/s",
+                  "dp": 2
+                },
+                {
+                  "label": "W_C'",
+                  "value": "Wc",
+                  "unit": "kW",
+                  "dp": 0
+                },
+                {
+                  "label": "W_T'",
+                  "value": "Wt",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency (heat added from the actual compressor exit).",
+              "hint": "$\\dot Q_A = \\dot m c_p(T_3 - T_2')$",
+              "work": "$W_{net} = {{Wn:0}}$ kW; $Q_A = {{Qa:0}}$ kW; $\\eta = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "η",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "GTT1",
+          "type": "recall",
+          "ask": "Air-standard Brayton cycle",
+          "reveal": "Ideal gas cycle with isentropic compression and expansion and constant-pressure heat addition and rejection, on constant $c_p$ and $k$."
+        },
+        {
+          "id": "GTT2",
+          "type": "recall",
+          "ask": "Isentropic temperature relation",
+          "reveal": "$T_2/T_1 = r_p^{(k-1)/k}$, 0.2857 for $k = 1.4$."
+        },
+        {
+          "id": "GTT3",
+          "type": "recall",
+          "ask": "Actual compressor exit $T_2'$",
+          "reveal": "Higher than the isentropic $T_{2s}$; heat is added from it."
+        },
+        {
+          "id": "GTT4",
+          "type": "recall",
+          "ask": "Combustor efficiency",
+          "reveal": "Heat absorbed by the gas divided by the fuel energy supplied."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "GTQ1",
+          "type": "recall",
+          "ask": "Does the ideal Brayton efficiency depend on the turbine inlet temperature?",
+          "reveal": "No; only on the pressure ratio (and $k$). The inlet temperature changes the work."
+        },
+        {
+          "id": "GTQ2",
+          "type": "recall",
+          "ask": "The ALCO key takes $c_p$ = 1.0 and the pack 1.005. What changes?",
+          "reveal": "Works, heat and flows by 0.5 %; every efficiency is unchanged."
+        },
+        {
+          "id": "GTQ3",
+          "type": "recall",
+          "ask": "In a real cycle, from which temperature is the heat added?",
+          "reveal": "The actual compressor exit $T_2'$, not the isentropic $T_2$."
+        },
+        {
+          "id": "GTQ4",
+          "type": "recall",
+          "ask": "ALCO No. 13 prints 31.19 %. What is the corrected value and why?",
+          "reveal": "33.2 %; the key computed the heat added from the isentropic exit."
+        },
+        {
+          "id": "GTQ5",
+          "type": "recall",
+          "ask": "ALCO No. 12 prints 277 °C but solves with 227 °C. Which gives the keyed 79.8 %?",
+          "reveal": "227 °C."
+        }
+      ]
+    }
+  ]
+}

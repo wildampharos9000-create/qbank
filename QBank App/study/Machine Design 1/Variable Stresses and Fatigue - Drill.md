@@ -2,9 +2,12 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-fatigue
+area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
+semester: 4th Year - 1st Semester
 topic: "Khurmi Ch. 6 Variable Stresses in Machine Parts"
 companion: "[[14.8 Variable Stresses and Fatigue]]"
+board-subject: MD
 tags:
   - drill
 ---
