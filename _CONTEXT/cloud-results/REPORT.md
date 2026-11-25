@@ -77,3 +77,23 @@ Files changed (only those `test-failures.md` names): `QBank App/web/js/store.js`
 - `test-ui.js` (3 lines): drill answers accept a finite number or a non-empty string, label still required; the editor test expects 2 selects and one `.fu-multi` row.
 
 Tests run in a scratch copy of `QBank App/web` with the published data in `app/www/data` and jsdom installed (no `build-data.js`, no sync, no workbook): `test-logic.js` ALL TESTS PASSED (0 failures), `test-ui.js` ALL UI TESTS PASSED, including "axis header shows the live total". Not run: lint, build, `node` tests that need a rebuild of app data from the workbook, and the Python tests; John's PC runs the closing sequence.
+
+## Job 6, batches 4 to 7: the last 409 UNCHECKED cards (cloud, 2026-11-25, branch `claude/project-thread-1mgz2s`, PR #7)
+
+Folders: `unchecked-pass/batch-4/` to `batch-7/`, each with `verdicts.txt`, `ids.txt`, `examined.txt`, `notes.md`, `summary.md` and the per-page `calc.py` files. `unchecked-pass/pages.py` made the batches (it skips every earlier `ids.txt` and `examined.txt`, plus batch 3 from PR #6, copied here as `batch3-examined.txt`). `unchecked-pass/vcheck.py` stands in for `apply_verdicts.py` check mode in the cloud; all four files pass it. Each page was checked by a qbank-checker helper following the verification skill (question first, then key, numbers in Python) and reviewed here.
+
+| Batch | Examined | Blocks | Confirmed | Keys moved | UNKNOWN |
+|---|---|---|---|---|---|
+| 4 (77 problem cards first) | 100 | 56 | 39 | 7 | 15 |
+| 5 | 100 | 16 | 8 | 3 | 7 |
+| 6 | 100 | 10 | 10 | 2 | 0 |
+| 7 | 109 | 26 | 19 | 5 | 6 |
+| Total | 409 | 108 | 76 | 17 | 28 |
+
+The other 301 cards stay UNCHECKED: reviewer tables, Philippine Mechanical Code or PSME text, and maker terms that could not be found online. This closes the UNCHECKED pool: every UNCHECKED card in the bank has now been examined once by a cloud batch.
+
+Apply on the PC after batch 3 (PR #6): `batch-4/verdicts.txt`, `batch-5`, `batch-6`, `batch-7`, one at a time with `pick.py --ids-file <batch>/ids.txt` then `apply_verdicts.py`. Ids do not overlap with earlier files. If check mode refuses a block, settle it on the PC; known edge: PtPx 2 #17 (batch 4) also sets Type to Direct answer, because it has no options. Cards to look at first are listed in each batch's `summary.md` ("Keys moved" and "Worth a look"). Follow-up not in any batch: twin PIPE Problems 4 #26 needs the same pump-efficiency fix as PIPE ALCO Book 165.
+
+## Second check of the 178 generated drill problems: NOT DONE (prepared only)
+
+John asked to stop before this job started. Ready to run in the next thread: `drill-recheck/render.js` renders every generated problem with the app's own drill code (`node render.js` writes `items.json`; 219 problems in the `units-*` and `md1-*` drillbank files, which include the 178 generated ones), `drill-recheck/BRIEF.md` is the helper brief, and `page-1` to `page-4` hold the problems split for four helpers. Already found by the script: no problem fails to draw; 8 problems give fewer than 10 different number sets in 300 draws (md1-fasteners FA2, md1-keys KE6, md1-shafts e6, units-dimensions d2, units-temperature e4 and e5, units-thermal e2 and e5). Next thread: run one qbank-checker helper per page with BRIEF.md, collect each `findings.md`, write a summary and the fixes for the drillbank JSON.
