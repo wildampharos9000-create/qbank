@@ -13,7 +13,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Pipeline run 1 (2026-11-19) & Workflow improvements
 - Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): **complete** (batches 1–37 done, bank 24,539). Ready for Wave B and Phase 3c.
 - Before Phase 3c (writing packs):
-  - The four sampled books are mapped, spot-checked and planned (2026-11-25; `PLAN.md` in each `_READ\gemini\<book>\`). Open: John decides on the 2 optional Khurmi extractor jobs (about 650 exercises with printed answers); ALCO pages 161-198 need a later look by whoever writes those packs.
+  - The four sampled books are mapped, spot-checked and planned (2026-11-25; `PLAN.md` in each `_READ\gemini\<book>\`). Open: John decides on the 2 optional Khurmi extractor jobs (about 650 exercises with printed answers); ALCO pages 161-198 need a later look by whoever writes those packs. The maps and plans are not in Git (they sit under `SOURCES\`); they are on this PC only (and Google Drive if John linked `SOURCES`).
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs

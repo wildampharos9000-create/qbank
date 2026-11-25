@@ -3,7 +3,7 @@
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
 **Who is working now:** nobody (Claude Code stopped on purpose on 2026-11-25 so a new Claude session or Project can take over)
-**Last updated:** 2026-11-25 by Claude Code
+**Last updated:** 2026-11-25 (after the final save and sync) by Claude Code
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
@@ -22,7 +22,12 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 ## Half-done (finish or undo this before starting anything else)
 - Nothing is running and nothing is half-written. No background jobs, no helpers, no unapplied card files.
-- Saving: the "QBank Save Work" job pushes project files every 30 minutes (or run `QBank App	ools\git-save.ps1 -Message "..."`). The Gemini maps and `PLAN.md` files live in `SOURCES\To extract\_READ\gemini\`, outside the Git checkout, so they exist only on this PC (and Google Drive if John linked `SOURCES`). `SYNC.bat` has not been run for the Solving Guide button; ask John before running it.
+- Saved and synced on 2026-11-25: `git-save.ps1` pushed the project files to GitHub, and the full sync (`QBank App\tools\sync.ps1`, the script `SYNC.bat` runs) finished OK (24,539 questions, manifest 20261125-173440; it said "only the build time changed; nothing uploaded", so the phone already had the Solving Guide button from an earlier sync). The "QBank Save Work" and "QBank Sync" jobs keep doing this every 30 minutes. Tip: `SYNC.bat` ends with `pause`, so in Code run `powershell -NoProfile -ExecutionPolicy Bypass -File "QBank App\tools\sync.ps1"` instead. Ask John before syncing.
+
+## Files that exist only on this PC (not in Git, not on GitHub)
+- Everything under `Desktop\ME REVIEW\SOURCES\`: the source books and decks, the Gemini reading output (`SOURCES\To extract\_READ\gemini\<book>\`: `MAP.md`, `map.json`, `chunks\`, `questions.json`) and the four book **`PLAN.md`** files. They are lost if this PC fails, unless John has linked `SOURCES` to Google Drive (he does that himself; ask him if it matters). The Git checkout is only `QBANK\`.
+- Also outside Git: `_Archive\Old work files\scripts-*` (batch work files and `disagree.txt` lists), the workbook backups in `QBank App\backups`, and `QBANK\MASTER Question Bank.xlsx` itself (the app data in `QBANK` is rebuilt from it by the sync).
+- Rule for a new session: do not assume a fresh clone or a worktree has these files. Work in the `main` checkout on this PC, and if a plan or map is needed, read it from `SOURCES\To extract\_READ\gemini\` there.
 
 ## Decision waiting on John
 - Run the 2 optional Khurmi extractor jobs? About 650 chapter-end exercises with printed answers (E1: p45, about 320 items; E2: p50, about 330 items, in the Khurmi `PLAN.md`); the bank is thin on Khurmi topics; do the objective MCQs first. Textbook rule: only exercises with printed answers become cards; Khurmi's worked examples go into the packs, never into cards. If John says yes: one `qbank-extractor` per job, 30-50 pages each, 2-3 at a time, one result applied at a time with `finish_batch.py`.

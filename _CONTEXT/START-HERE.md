@@ -26,12 +26,13 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 | Helpers and skills | `QBank App\agents\README.md`, `QBank App\skills\README-INSTALL.md` |
 
 ## Current batches
-- Phase 3b card extraction: **finished** (batches 1-37; batch 38 not started and not needed now). Wave B done (2026-11-25). The four sampled books have plans (`SOURCES\To extract\_READ\gemini\<book>\PLAN.md`). Next: Phase 3c, reading packs in curriculum order (`WRITING-LADDER.md`), with `study-writer` helpers. Details in `HANDOFF.md`.
+- Phase 3b card extraction: **finished** (batches 1-37; batch 38 not started and not needed now). Wave B done (2026-11-25). The four sampled books have plans (`SOURCES\To extract\_READ\gemini\<book>\PLAN.md`). Next: Phase 3c, reading packs in curriculum order (`WRITING-LADDER.md`), with `study-writer` helpers. Details in `HANDOFF.md`. Saved to GitHub and synced to the phone app on 2026-11-25.
 - Workflow update: W1 (records), W2 (Gemini first), W3 (folder move: `Desktop\ME REVIEW\SOURCES`, `_Archive`) W4 (vault tidy: notes and their pictures only; one taxonomy pair) W5 (NEUST course names as labels in the outline, all four years) and W6 (writing ladder: reading packs only, in curriculum order, `WRITING-LADDER.md`; Markdown copy of each lesson drill) done 2026-11-19.
 - Pipeline run 1 on everything in `SOURCES\To extract` (John, 2026-11-19: start again at Phase 1): `PIPELINE-RUN-2026-11-19.md`. Phase 1 and Phase 2 done (Phase 2 closed 2026-11-20 12:00: 139 CONFIRMED, 1 parked; results in `To extract\_READ\PHASE2.md`, looks in `QBank App\phase2-looks.json`). Phase 3a (topic map) done 2026-11-20: `To extract\_READ\MAP.md`, missing topics added to the outline. Phase 3b (card extraction, `PHASE3B-BATCHES.md`) **done** 2026-11-24 (batches 1–37 added). Next: Wave B workflow updates + full map for 4 sampled books, then Phase 3c writers. Nothing reaches an extractor or writer unless `phase2.py confirm` marks it CONFIRMED.
 - Edit list of 2026-11-14: A to F done; waiting for John's feedback from the phone on B, C and D.
 
 ## Waiting on John
+- Reminder for any new session: the Gemini maps and the four book `PLAN.md` files (`SOURCES\To extract\_READ\gemini\`) and everything else under `SOURCES\` are on this PC only, not in Git. See `HANDOFF.md`, "Files that exist only on this PC".
 - Whether to run the 2 optional Khurmi exercise extractions (about 650 items with printed answers). See `HANDOFF.md`.
 - Workspace renamed to `Desktop\ME REVIEW` (2026-11-24): repoint Antigravity's project and open `READINGS` as the Obsidian vault.
 - `TUTORS\PIPE TUTOR` now holds only the tutor project's context file; its outputs are in `_Archive`. Obsidian may need a restart to drop its cached file list.
