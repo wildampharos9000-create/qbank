@@ -15,7 +15,7 @@ then run SYNC.bat on the PC.
 - Combustion Engineering: 488 cards
 - Computer Fundamentals and Programming: 5 cards
 - Control Engineering: 7 cards
-- DC and AC Machinery: 69 cards
+- DC and AC Machinery: 68 cards
 - Differential Equations: 301 cards
 - Dynamics of Rigid Bodies: 730 cards
 - Engineering Data Analysis: 503 cards
