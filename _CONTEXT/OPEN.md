@@ -3,6 +3,7 @@
 Delete an item when it is closed, and say in the matching log how it was closed. Newest items at the bottom of each section.
 
 ## Waiting on John
+- Khurmi exercises: run the 2 optional extractor jobs (about 650 items with printed answers, `MACHINE DESIGN BOOK\PLAN.md`)? Yes or skip.
 - After the rename to `Desktop\ME REVIEW` (2026-11-24): open `READINGS` as the Obsidian vault (and remove the old `Desktop\Claude` vault from Obsidian's list), and relink `SOURCES` in Google Drive if it was linked.
 - Phone feedback on batches B, C and D (published; not yet reviewed on the phone):
   - Library (batch B): year groups, bar icons, Pin, Edit names.
@@ -12,7 +13,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 ## Pipeline run 1 (2026-11-19) & Workflow improvements
 - Phase 3b card extraction (`_CONTEXT\PHASE3B-BATCHES.md`): **complete** (batches 1–37 done, bank 24,539). Ready for Wave B and Phase 3c.
 - Before Phase 3c (writing packs):
-  - Full maps of the four sampled books are done (2026-11-25, Gemini first pass). Still to do: a `qbank-textbook` spot-check and `PLAN.md` for each of `Machine Design Reviewer`, `MD Elements 09`, `Khurmi (MACHINE DESIGN BOOK)` and `PIPE ALCO BOOK`.
+  - The four sampled books are mapped, spot-checked and planned (2026-11-25; `PLAN.md` in each `_READ\gemini\<book>\`). Open: John decides on the 2 optional Khurmi extractor jobs (about 650 exercises with printed answers); ALCO pages 161-198 need a later look by whoever writes those packs.
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs

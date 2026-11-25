@@ -2,26 +2,42 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
+**Who is working now:** nobody (Claude Code stopped on purpose on 2026-11-25 so a new Claude session or Project can take over)
 **Last updated:** 2026-11-25 by Claude Code
 
 ## Where things stopped
-- Wave A of `SUGGESTIONS-2026-11-24.md` is complete and tested (`logs\tools.md`).
-- Phase 3b card extraction (`PHASE3B-BATCHES.md`): **batches 1–37 are complete**; bank is **24,539 cards** (23,789 CONFIRMED, 750 UNCHECKED).
-  - Finished by Antigravity on 2026-11-24 (+1,032 cards total):
-    - Batch 34 part 3 (`PIPE ALCO Book`, +223 cards -> 360 total; BOTH source stays in `To extract`).
-    - Batch 35 (`Capote Mandawe Plant`, +252 cards; BOTH source stays in `To extract`).
-    - Batch 37 Chunks 3–8 (`Faires Machine Design Solutions`, +557 cards -> 740 total across all 8 chunks; REVIEW source moved to `SOURCES\DONE\Textbooks\Textbooks\MDSP`).
-  - Closing sequence ran clean: `qbank_lint.py` PASS (0 hard violations, 24,539 rows), `build-data.js` wrote 24,539 questions, `test-logic.js` and `test-ui.js` passed with only the known pre-existing failures in `OPEN.md`.
+Read this section first; it is written so a fresh session needs no chat history.
+
+**Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
+- Phase 3b card extraction is finished (batches 1-37, `PHASE3B-BATCHES.md`). The bank has **24,539 cards** (23,789 CONFIRMED, 750 UNCHECKED). Batch 38 (Cengel and Boles solution manual, 2,041 pages) was never started; it is not needed before Phase 3c.
+- Wave A (bank tools) and **Wave B** (before Phase 3c) are done and tested: `SUGGESTIONS-2026-11-24.md`, `DECISIONS.md` section "Wave B", `logs\tools.md` entries of 2026-11-24 and 2026-11-25. In short: `reading-pack-builder` was slimmed (day mode, subject page, note tree, drill format and the poppler commands moved to its `references\`), `study-writer` no longer preloads `reviewer-builder`, extractor jobs are 30-50 pages with 2-3 helpers, `tools\sync-claude-config.ps1` copies skills and helpers to `C:\Users\mqrkd\.claude\` (`-DryRun`, `-Zip`).
+- John's Phase 3c writing rules are wired into `reading-pack-builder`, `study-writer` and `qbank-textbook`, and live in `_CONTEXT\CONTENT-TYPES.md` and `DECISIONS.md`. In brief: Mode A (textbook-anchored) or Mode B (fragment-assembled); textbook/modern standard wins on physics, math and tables, Philippine laws and PRC definitions win on codes, real convention splits are always flagged (prose, Solving Guide, Appendix B); every quantitative pack has `## Board-Exam Solving Guide (Under 3 Minutes)` and mirrors it into `drillbank\<id>.json` `solvingGuide`; formula sheets stay inside the pack as Appendix A; lesson drills only for Machine Design 1, Machine Design 2, Power Plant Engineering and Industrial Plant Engineering. Run `tools\topic_brief.py` before drafting.
+- The four sampled books are **fully mapped by Gemini, spot-checked by `qbank-textbook` helpers, and each has a `PLAN.md`** next to its `MAP.md` in `SOURCES\To extract\_READ\gemini\<book>\`:
+  - `MACHINE DESIGN BOOK` (Khurmi, 1,251 pp): 29 writer jobs, all Mode A; this is the spine for Machine Design 1 and 2. Gemini label corrections are at the top of its plan. 2 optional extractor jobs (see Decision below).
+  - `Machine Design Reviewer` (104 pp): 16 writer jobs, Mode B (layers onto Khurmi).
+  - `MD Elements 09.pptx` (329 pp, flashcard glossary): 5 writer jobs, Mode B (materials glossary core, gear terms).
+  - `PIPE ALCO BOOK` (225 pp, problems and solutions only): 20 writer jobs (17 stand-alone packs), Mode B; Power Plant and Industrial Plant Engineering material. Its pages 161-198 still need a look by the writer.
+  - Gemini page-kind labels are unreliable for PIPE ALCO and parts of Khurmi; trust the corrections in each `PLAN.md`, not `MAP.md`.
+- Khurmi map note: some 20-page pieces came back short from Gemini and were counted as done by `gemini_parse.py`. Workaround (also in `logs\tools.md`): move the piece file aside and rerun with `--pages-per-call 10 --pages A-B`, then run once without `--pages` to rebuild `MAP.md`. Set-aside files: `MACHINE DESIGN BOOK\chunks\_partial-2026-11-25\`.
 
 ## Half-done (finish or undo this before starting anything else)
-- None running. The Gemini first-read maps of all four sampled books are complete (2026-11-25): Machine Design Reviewer 104/104, MD Elements 09 329/329, MACHINE DESIGN BOOK (Khurmi) 1,251/1,251, PIPE ALCO BOOK 225/225. Each is in `SOURCES\To extract\_READ\gemini\<book>\` (`MAP.md`, `map.json`). They are a first pass: `qbank-textbook` still has to spot-check each one and write its `PLAN.md`. Khurmi note: Gemini gave short answers on some 20-page pieces and the program counted them as done; those piece files are kept in `chunks\_partial-2026-11-25\` and the gaps were re-read in 10-page pieces. If a map ever shows NOT_READ pages again, move the piece file that covers them aside and rerun with `--pages-per-call 10 --pages A-B`, then rerun once without `--pages` to rebuild `MAP.md`.
-- Bank cards flagged as possibly wrong during Phase 3b, to settle with `answer-verification`: listed in `OPEN.md`.
+- Nothing is running and nothing is half-written. No background jobs, no helpers, no unapplied card files.
+- Saving: the "QBank Save Work" job pushes project files every 30 minutes (or run `QBank App	ools\git-save.ps1 -Message "..."`). The Gemini maps and `PLAN.md` files live in `SOURCES\To extract\_READ\gemini\`, outside the Git checkout, so they exist only on this PC (and Google Drive if John linked `SOURCES`). `SYNC.bat` has not been run for the Solving Guide button; ask John before running it.
+
+## Decision waiting on John
+- Run the 2 optional Khurmi extractor jobs? About 650 chapter-end exercises with printed answers (E1: p45, about 320 items; E2: p50, about 330 items, in the Khurmi `PLAN.md`); the bank is thin on Khurmi topics; do the objective MCQs first. Textbook rule: only exercises with printed answers become cards; Khurmi's worked examples go into the packs, never into cards. If John says yes: one `qbank-extractor` per job, 30-50 pages each, 2-3 at a time, one result applied at a time with `finish_batch.py`.
 
 ## Next step
-1. One `qbank-textbook` helper per book (Machine Design Reviewer, MD Elements 09, Khurmi, PIPE ALCO): spot-check the map and write `PLAN.md` (the helper now also names writing mode A or B and the drill-subject flag). Then `gemini_draft.py` first drafts and the Phase 3c writers, in curriculum order (`WRITING-LADDER.md`).
-2. Wave B is done (see `DECISIONS.md` "Wave B", `logs\tools.md`). Optional leftovers are in `OPEN.md`.
-3. `answer-verification` on the flagged disagreements; app fixes.
+1. Start the working checks: read `START-HERE.md`, then `WRITING-LADDER.md`. The ladder (curriculum order) names **General Mathematics** as the next course with no packs, so Phase 3c writing starts there unless John names another lesson. For any course, ask `qbank-sorter` for its sources first. When the ladder reaches Machine Design 1 and 2, Power Plant Engineering or Industrial Plant Engineering, use the four `PLAN.md` files above (they already list jobs, modes, drill flags and conflict notes). Write with `study-writer` helpers, one per lesson, starting from `gemini_draft.py` drafts; each pack ends with its Appendix A; drills only for the four drill courses; save the finished pack in the vault (`READINGS\<group>\<course>\N.x ...md`) and the drill files in `QBank App\study\<course>\`; then `py QBank App\tools\writing_ladder.py` to rebuild the ladder.
+2. In between: `answer-verification` on the bank cards flagged as possibly wrong (list in `OPEN.md`); optional leftovers in `OPEN.md` (classifier hint in `queue.py`, filler-phrase check in `pack_lint.py`, fix `gemini_parse.py` so a piece counts as read only when every page came back).
+3. Keep the routine: log entry in `logs\`, trim `OPEN.md`, update this file and `START-HERE.md` before stopping.
+
+## Setup for a new Claude session or Project (what carries over, what does not)
+- The files carry over: this folder, `Desktop\ME REVIEW\CLAUDE.md`, the skills (`C:\Users\mqrkd\.claude\skills\`, master copies in `QBank App\skills\`) and the helpers (`C:\Users\mqrkd\.claude\agents\`, master copies in `QBank App\agents\`). If a skill or helper looks out of date, run `powershell -ExecutionPolicy Bypass -File "QBank App\tools\sync-claude-config.ps1"`.
+- Chat memory does not carry over. The standing rules are in `DECISIONS.md`; John's progress rule is: during long jobs report overall progress as a bare percentage in 10% steps. John is not a developer: explain in plain words.
+- Master workbook rules: one tool at a time, always from the `main` checkout, back it up first (`QBank App\backups`), and only the main session writes it.
+- Tell John when a thread's work is done so he starts a new thread. Never open `publish-token.txt` or `gemini-key.txt`.
+
 
 ## Notes for the other tool
 - 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).

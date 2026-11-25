@@ -104,3 +104,10 @@ Checks: build-data 28 packs, 13 reviewers (the whole-course Formula Sheet is new
   - Both sheets moved to `_Archive\Vault flatten 2026-11-24\READINGS\...\Power Plant Engineering`; pre-edit copies of the four packs in `_Archive\Vault flatten 2026-11-24\pack backups 2026-11-25`.
 - `formula-sheet.drill.json` "Read more" now opens 9.11; 9.0 Course Overview, Home, How To Use, CLAUDE.md, DECISIONS, memory, QBank App README and both writing skills corrected; `test-ui.js` checks 9.11 instead of the old sheet.
 Checks: build 28 packs, 11 reviewers, 12 drills; drill copies 12 current; test-logic 1 and test-ui 3 failures (the known ones in OPEN.md).
+
+## 2026-11-25: plans for the four sampled books (Claude Code, qbank-textbook helpers, one at a time)
+- Machine Design Reviewer (104 pp): 6 pages spot-checked, no label errors; 16 writer jobs, all Mode B; 0 extractor jobs.
+- MD Elements 09 (329 pp, flashcard glossary): 8 pages checked, topic labels right (lesson/review labels meaningless); 5 writer jobs, Mode B; 0 extractor jobs; overlaps the Reviewer's gears and materials jobs.
+- MACHINE DESIGN BOOK, Khurmi (1,251 pp): 28 pages checked; 3 clusters mislabelled (169-180, 428-440, 199-200) and chapter name at 1121; 29 writer jobs, all Mode A (the spine the other two layer onto); 2 optional extractor jobs (E1 p45, about 320 items; E2 p50, about 330 items).
+- PIPE ALCO BOOK (225 pp): 8 pages checked, 5 with wrong kind (it is a problem-and-solution book, no teaching text); 20 writer jobs (17 stand-alone packs), all Mode B; 0 extractor jobs (batch 34 did it).
+
