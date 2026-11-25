@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-25 22:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-25 22:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24539 cards** in 154 sheets; workbook saved 2026-11-24 20:42
@@ -9,19 +9,22 @@
 - newest backup: `backups\master-pre-faires-batch37-c7-20261124-204230.xlsx` (67 backups kept)
 
 ## App
-- web/manifest.json version **20261125-220033** (built 2026-11-25T14:00:33.777Z, minShell 2, 591 files); note: Synced from the PC
+- web/manifest.json version **20261125-223032** (built 2026-11-25T14:30:32.353Z, minShell 2, 591 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-25 22:00
-- phone-edits.json from 2026-11-25 22:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-25 22:30
+- phone-edits.json from 2026-11-25 22:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-25 22:05): 1220 questions found, 437 already in the bank, 783 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-25 22:35): 1220 questions found, 437 already in the bank, 783 new
 - card classifier last run 2026-11-24 21:01; nothing applied
 - study vault: 28 reading packs, 11 reviewers, 12 drills
 
 ## Changes seen at this run
-- added `web/lib/katex/fonts/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
-- app published as version 20261125-220033 (was 20261125-213029); note: Synced from the PC
+- changed `tools/gemini_parse.py` (md5 06bb70fcc971417b42455ddbb04e4ce1, was 6fbdffec; file time 2026-11-25 22:39)
+- changed `tools/test-logic.js` (md5 2c5884d7efa719daaf600f8614950a7f, was 1829405d; file time 2026-11-25 22:19)
+- changed `tools/test-ui.js` (md5 419777e5166220bef5c40cef1a74c06f, was 10e46d63; file time 2026-11-25 22:19)
+- changed `web/js/store.js` (md5 c03c97bd144fb887d3d55e82a57107c8, was 7b1752a7; file time 2026-11-25 22:19)
+- app published as version 20261125-223032 (was 20261125-220033); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -37,7 +40,7 @@
 | android-src/AndroidManifest.xml | 5cfa1d6e65cb1032fd4dfd0d7ad802b4 | 2026-11-06 23:44 |
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
-| android-src/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:36 |
+| android-src/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
 | intake-config.json | 3bb0c2f537ae3bce6d086fb31d837fce | 2026-11-24 16:37 |
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
@@ -53,7 +56,7 @@
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
 | tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
 | tools/gemini_draft.py | 0a30ea40b26b6889e4074724002cefef | 2026-11-24 20:13 |
-| tools/gemini_parse.py | 6fbdffecd58892e8ab0e94ca24f55f82 | 2026-11-24 17:47 |
+| tools/gemini_parse.py | 06bb70fcc971417b42455ddbb04e4ce1 | 2026-11-25 22:39 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
 | tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:15 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
@@ -85,29 +88,29 @@
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
-| tools/test-logic.js | 1829405d6cf4f20941984f3a56cd4651 | 2026-11-08 14:46 |
-| tools/test-ui.js | 10e46d6328a706000be4ed9bdbd01196 | 2026-11-25 02:45 |
+| tools/test-logic.js | 2c5884d7efa719daaf600f8614950a7f | 2026-11-25 22:19 |
+| tools/test-ui.js | 419777e5166220bef5c40cef1a74c06f | 2026-11-25 22:19 |
 | tools/topic_brief.py | e6786815422f16f336dc7787d02ad08c | 2026-11-24 20:11 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | 2f89ac4f7f1ccc8244864cd044360267 | 2026-11-24 22:15 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | c3043ac45bf3e81535793898294c4fa7 | 2026-11-24 20:13 |
-| web/css/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:38 |
+| web/css/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
 | web/index.html | c43a614014e3680a423a2cb8bbb67805 | 2026-11-14 19:41 |
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | ae9452bed043eba8e800d36f29ffb300 | 2026-11-15 10:07 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
-| web/js/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:38 |
+| web/js/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
 | web/js/drill.js | a6671ddf43cf5fbd19c50c85e1a0574a | 2026-11-24 20:13 |
 | web/js/parser.js | db51308540620816c3747b155465bb4d | 2026-11-12 15:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
-| web/js/store.js | 7b1752a770e350741f1cc1c44b9a423c | 2026-11-19 20:16 |
+| web/js/store.js | c03c97bd144fb887d3d55e82a57107c8 | 2026-11-25 22:19 |
 | web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-11-14 19:41 |
 | web/js/ui.js | 849d9b5026a1724e8bb6b7371c568ff2 | 2026-11-15 10:07 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |
 | web/js/views.js | 30bfd26cf3f847b590ae9e1d9f7ad5d5 | 2026-11-15 10:07 |
-| web/lib/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:38 |
-| web/lib/katex/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:40 |
+| web/lib/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
+| web/lib/katex/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
 | web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-07-19 01:35 |
@@ -128,7 +131,7 @@
 | web/lib/katex/fonts/KaTeX_Size3-Regular.woff2 | 9108a400f4787cffdcc3a3b813401e6a | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Size4-Regular.woff2 | 61522cd3d9043622e235ab57762754f2 | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2 | b8b8393d2e65fcebda5fa99fa3264f41 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 21:54 |
+| web/lib/katex/fonts/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-25 22:15 |
 | web/lib/katex/katex.min.css | d0d6077daa8d0c3b3aa3a5dca49e8031 | 2026-07-19 01:35 |
 | web/lib/katex/katex.min.js | f4e1ebdc2d32cfb3d40663302c96c4ff | 2026-07-19 01:35 |
 | web/lib/marked.min.js | c69e14e81a788e7ad92a8a1dc817db8a | 2026-07-16 22:27 |

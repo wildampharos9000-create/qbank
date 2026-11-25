@@ -1519,3 +1519,10 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-25 22:15
 - added `web/lib/katex/fonts/desktop.ini` (md5 646fb345135bd2bd37766e69a4d62fee)
 - app published as version 20261125-220033 (was 20261125-213029); note: Synced from the PC
+
+## 2026-11-25 22:45
+- changed `tools/gemini_parse.py` (md5 06bb70fcc971417b42455ddbb04e4ce1, was 6fbdffec; file time 2026-11-25 22:39)
+- changed `tools/test-logic.js` (md5 2c5884d7efa719daaf600f8614950a7f, was 1829405d; file time 2026-11-25 22:19)
+- changed `tools/test-ui.js` (md5 419777e5166220bef5c40cef1a74c06f, was 10e46d63; file time 2026-11-25 22:19)
+- changed `web/js/store.js` (md5 c03c97bd144fb887d3d55e82a57107c8, was 7b1752a7; file time 2026-11-25 22:19)
+- app published as version 20261125-223032 (was 20261125-220033); note: Synced from the PC
