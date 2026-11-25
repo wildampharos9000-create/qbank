@@ -2,6 +2,8 @@
 
 Every thread reads this first (one screen). Open other files only when the work needs them. Counts and versions are in `STATE.md`, which the sync rewrites; this file holds no numbers so it never goes stale.
 
+**Where we are (read first):** the Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2 lists every phase and task with checkboxes and cloud / PC / John tags. Any AI may add or change tasks there and ticks a task when it is done. Cloud threads also follow `_CONTEXT/claude-project-setup/PROJECT-INSTRUCTIONS.md` (Google Drive read-only, Gemini via project secret, outputs to `_CONTEXT/cloud-results/`, open a PR when a job is done).
+
 ## The two projects
 - **Question Bank** (`QBANK`): the master workbook `MASTER Question Bank.xlsx`, the phone app (`QBank App`), the PC programs and the GitHub sync.
 - **Study vault** (`READINGS`, reorganized 2026-11-24): Obsidian notes, later Notion; four group folders; each course folder opens with `N.0 Course Overview` and the packs `N.1`, `N.2` ... (no Reading Packs folder, flattened 2026-11-24). Reviewers and drills: `QBank App\study`. Tutor projects in `TUTORS`.
