@@ -17,8 +17,12 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
   // tree integrity: every question appears exactly once in outline tree
   const seen = new Map();
   const walk = n => {
-    if (Array.isArray(n.qids)) n.qids.forEach(id => seen.set(id, (seen.get(id) || 0) + 1));
-    ['subtopics', 'topics', 'courses'].forEach(k => Array.isArray(n[k]) && n[k].forEach(walk));
+    // count a card once per topic: a card may sit under two subtopics of the same topic ("A; B")
+    const own = new Set(Array.isArray(n.qids) ? n.qids : []);
+    const addSub = x => { (Array.isArray(x.qids) ? x.qids : []).forEach(id => own.add(id)); Array.isArray(x.subtopics) && x.subtopics.forEach(addSub); };
+    Array.isArray(n.subtopics) && n.subtopics.forEach(addSub);
+    own.forEach(id => seen.set(id, (seen.get(id) || 0) + 1));
+    ['topics', 'courses'].forEach(k => Array.isArray(n[k]) && n[k].forEach(walk));
   };
   S.outlineTree.forEach(walk);
   ok(seen.size === S.questions.length, `outline tree covers all questions (${seen.size}/${S.questions.length})`);

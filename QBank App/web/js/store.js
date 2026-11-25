@@ -320,14 +320,14 @@
   // Live per-node counts: how many of a node's questions survive the OTHER filters
   // (kind, status, bookmarks, Browse scope, the other axis). Returns key -> count.
   function countSelection(nodes, eligible) {
-    var map = {};
+    var map = {}, sets = {};
     (function walk(list) {
       list.forEach(function (n) {
         walk(n.children);
-        var c = 0;
-        n.qids.forEach(function (id) { if (eligible.has(id)) c++; });
-        n.children.forEach(function (k) { c += map[k.key]; });
-        map[n.key] = c;
+        var s = new Set();   // DIFFERENT eligible cards under n: a card filed under two subtopics counts once
+        n.qids.forEach(function (id) { if (eligible.has(id)) s.add(id); });
+        n.children.forEach(function (k) { sets[k.key].forEach(function (id) { s.add(id); }); });
+        sets[n.key] = s; map[n.key] = s.size;
       });
     })(nodes);
     return map;

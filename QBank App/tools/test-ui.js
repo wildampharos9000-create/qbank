@@ -758,10 +758,10 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   $$('#screen .group-row.nav')[0].click(); await sleep(150);
   ok(screenText().includes('Show answer') && !$('.keypad'), 'formula recall cards reveal instead of using the keypad');
 
-  // every numeric answer in every drill is a finite number with a label
+  // every drill answer is a finite number or a non-empty expression (evaluated by drill.js), with a label
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'drills.json'), 'utf8')).drills;
   let nAns = 0, bad = 0;
-  D.forEach(d => d.sections.forEach(s => s.items.forEach(it => (it.parts || []).forEach(p => p.answers.forEach(a => { nAns++; if (!isFinite(a.value) || !a.label) bad++; })))));
+  D.forEach(d => d.sections.forEach(s => s.items.forEach(it => (it.parts || []).forEach(p => p.answers.forEach(a => { nAns++; if (!((typeof a.value === 'number' && isFinite(a.value)) || (typeof a.value === 'string' && a.value.trim())) || !a.label) bad++; })))));
   ok(nAns > 100 && bad === 0, `all ${nAns} drill answers are well-formed`);
   await go('#/review'); await sleep(120);
   ok($$('#screen .rev-row').length > 0, 'the Review tab shows the reviewers');
@@ -859,7 +859,7 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   await go('#/cardbrowser'); await sleep(40);
   await go('#/edit?id=' + encodeURIComponent(FW.id) + '&from=browser'); await sleep(40);
   const fuSel = $$('#screen .fu .fu-row select');
-  ok(fuSel.length === 3 && fuSel[0].value === FW.subjectArea, 'editor shows Filed under pickers with the current subject area');
+  ok(fuSel.length === 2 && $$('#screen .fu .fu-multi').length === 1 && fuSel[0].value === FW.subjectArea, 'editor shows Filed under pickers with the current subject area');
   fuSel[0].value = 'Machine Elements'; fuSel[0].dispatchEvent(new w.Event('change')); await sleep(10);
   const tOpts = Array.from(fuSel[1].options).map(o => o.value).filter(v => v && v[0] !== '\u0000');
   ok(tOpts.length > 0 && tOpts.every(t => w.QBStore.topicsFor('Machine Elements').some(x => x.name === t)), 'topic picker offers the new area\'s topics only');

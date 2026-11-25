@@ -400,24 +400,59 @@ def contiguous_ranges(nums):
     return [(a, b) for a, b in out]
 
 
+def chunk_pages_read(a, b, fn):
+    """Pages (whole-book numbers) that the chunk file really holds. A file that is unreadable, or that
+    Gemini answered with fewer pages than asked, covers only the pages it contains."""
+    try:
+        with open(fn, encoding='utf-8') as f:
+            res = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    got = set()
+    for p in (res.get('pages') or []) if isinstance(res, dict) else []:
+        try:
+            n = a + int(p.get('page', 0)) - 1
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if a <= n <= b:
+            got.add(n)
+    return got
+
+
 def build_todo_pieces(outdir, first, last, step, redo=False):
-    """Find uncovered pages in [first, last] (respecting bisected sub-chunks) and pack into step-sized pieces."""
+    """Find pages in [first, last] with no answer yet and pack them into step-sized pieces.
+    A piece file only counts for the pages it really returned. Where an earlier answer was short
+    (some pages missing), the missing pages are asked again in pieces half the size."""
     if redo:
         return [(p, min(p + step - 1, last)) for p in range(first, last + 1, step)]
-    covered = set()
-    for a, b, _, _ in list_chunk_files(outdir):
+    covered, short = set(), set()
+    for a, b, _, fn in list_chunk_files(outdir):
         lo, hi = max(a, first), min(b, last)
-        if lo <= hi:
-            covered.update(range(lo, hi + 1))
+        if lo > hi:
+            continue
+        got = chunk_pages_read(a, b, fn)
+        covered.update(n for n in got if lo <= n <= hi)
+        if len(got) < b - a + 1:
+            short.update(range(lo, hi + 1))
     uncovered = [p for p in range(first, last + 1) if p not in covered]
     pieces = []
     for ra, rb in contiguous_ranges(uncovered):
-        for p in range(ra, rb + 1, step):
-            pieces.append((p, min(p + step - 1, rb)))
-    return pieces
+        # pages whose earlier piece came back short are re-asked in smaller pieces
+        sub = [(x, y) for x, y in contiguous_ranges(p for p in range(ra, rb + 1) if p in short)] if short else []
+        small = max(1, step // 2)
+        done_short = set()
+        for x, y in sub:
+            for p in range(x, y + 1, small):
+                pieces.append((p, min(p + small - 1, y)))
+            done_short.update(range(x, y + 1))
+        rest = [p for p in range(ra, rb + 1) if p not in done_short]
+        for x, y in contiguous_ranges(rest):
+            for p in range(x, y + 1, step):
+                pieces.append((p, min(p + step - 1, y)))
+    return sorted(pieces)
 
 
-def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None):
+def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None, asked=None):
     """Merge all chunk files overlapping [first, last], supporting bisected sub-chunks and refused pages."""
     pages, q_by_page = {}, {}
     chunks = list_chunk_files(outdir)
@@ -493,6 +528,9 @@ def merge(outdir, book, total, first, last, pieces, fitz, doc, split, names=None
          'Questions copied out: %d (with a printed or marked answer: %d, needing a figure: %d).'
          % (len(questions), keyed, figs),
          '', 'This is a first pass by Gemini. Kinds and questions still get checked by Claude helpers.', '']
+    if asked and asked != (first, last):
+        L[2:2] = ['This run asked for pages %d-%d only; this map still covers the whole book, so pages outside that '
+                  'range show as not read until they are asked for.' % asked]
     if names:
         L += ['Pages are numbered across all the files in name order (a photo is one page).', '',
               '| Pages | File | Kind | Chapter | Topics |', '|---|---|---|---|---|']
@@ -604,7 +642,7 @@ def run(a, files, book):
     key = get_key()
     cap = a.daily_cap or default_cap(a.model)
     wait = 60.0 / a.rpm if a.rpm > 0 else 0
-    used, tok_in, tok_out, refused_pages, stopped = 0, 0, 0, [], ''
+    used, tok_in, tok_out, refused_pages, stopped, short_pieces = 0, 0, 0, [], '', []
     queue = collections.deque(todo)
     while queue:
         if a.max_calls and used >= a.max_calls:
@@ -678,14 +716,24 @@ def run(a, files, book):
         with open(os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (x, y)), 'w', encoding='utf-8') as f:
             json.dump(res, f, ensure_ascii=False, indent=1)
         print('%d pages, %d questions' % (len(res.get('pages', [])), len(res.get('questions', []))), flush=True)
+        got = chunk_pages_read(x, y, os.path.join(outdir, 'chunks', 'p%04d-%04d.json' % (x, y)))
+        if len(got) < y - x + 1:
+            gone = contiguous_ranges(n for n in range(x, y + 1) if n not in got)
+            short_pieces.append(', '.join(('%d' % u if u == v else '%d-%d' % (u, v)) for u, v in gone))
+            print('    only %d of %d pages came back; the missing ones count as not read and are asked again '
+                  'in smaller pieces on the next run.' % (len(got), y - x + 1), flush=True)
         rest = wait - (time.time() - t0)
         if rest > 0 and queue:
             time.sleep(rest)
 
-    counts, nq, missing = merge(outdir, book, total, first, last, pieces, fitz, doc, a.split, names)
+    # outputs always describe the whole book, so a run with --pages never leaves MAP.md describing only that range
+    counts, nq, missing = merge(outdir, book, total, 1, total, pieces, fitz, doc, a.split, names, asked=(first, last))
     print('Calls this run: %d (words sent about %dk, received about %dk tokens).' % (used, tok_in // 1000, tok_out // 1000))
     if refused_pages:
         print('Refused pages marked REFUSED_BY_GEMINI (read from pictures): %s' % ', '.join(map(str, refused_pages)))
+    if short_pieces:
+        print('Gemini returned fewer pages than asked for: %s. Run the same command again to read them.'
+              % '; '.join(short_pieces))
     print('Uncovered ranges still to read: %d.%s' % (len(missing), (' ' + stopped) if stopped else ''))
     print('Map written: ' + os.path.join(outdir, 'MAP.md'))
     if a.split and missing:
