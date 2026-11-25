@@ -1,13 +1,13 @@
 # Job 6, batch 6: settle UNCHECKED cards (cloud, 2026-11-25)
 
-Files as in batch 4: `verdicts.txt` (11 blocks), `ids.txt`, `examined.txt` (100 ids), `notes.md`, `page-N/`. `../vcheck.py batch-6`: clean. Nothing in the bank was changed.
+Files as in batch 4: `verdicts.txt` (10 blocks), `ids.txt`, `examined.txt` (100 ids), `notes.md`, `page-N/`. `../vcheck.py batch-6`: clean. Nothing in the bank was changed.
 
 Pool: 100 theory cards, almost all Machine Design 2 (gears, belts, flywheels, bearings, levers). Most keys rest on reviewer tables or wording with no source online.
 
 | Result | Cards |
 |---|---|
-| Now confirmed | 11 (1 key moved, 1 with two options accepted, 5 stems reworded) |
-| No block, stays UNCHECKED | 89 |
+| Now confirmed | 10 (1 key moved, 1 with two options accepted, 4 stems reworded) |
+| No block, stays UNCHECKED | 90 |
 
 Keys moved:
 - PIPE Bank 3375: C to B. SAE 50 engine oil is 16.3 to 21.9 cSt at 100 C and SAE 80 gear oil 8.5 to 11.0 cSt (SAE J300, J306), so SAE 50 is the thickest; stem now names 100 C and both standards.
