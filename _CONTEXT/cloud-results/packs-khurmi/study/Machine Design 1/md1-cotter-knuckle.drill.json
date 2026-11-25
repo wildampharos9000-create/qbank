@@ -1,0 +1,84 @@
+{
+ "id": "md1-cotter-knuckle",
+ "title": "Cotter and Knuckle Joints",
+ "lesson": "Khurmi Ch. 12 Cotter and Knuckle Joints",
+ "subject": "Machine Design 1",
+ "reviewer": "14.9 Cotter and Knuckle Joints",
+ "sections": [
+  {"title": "Formulas from memory", "items": [
+   {"id": "CKF1", "type": "recall", "ask": "Spigot in tension across the slot", "reveal": "$P = (\\tfrac{\\pi}{4}d_2^2 - d_2 t)\\sigma_t$"},
+   {"id": "CKF2", "type": "recall", "ask": "Cotter in shear", "reveal": "$P = 2bt\\tau$ (double shear)"},
+   {"id": "CKF3", "type": "recall", "ask": "Crushing of rod or cotter", "reveal": "$P = d_2 t\\sigma_c$"},
+   {"id": "CKF4", "type": "recall", "ask": "Socket in tension across the slot", "reveal": "$P = [\\tfrac{\\pi}{4}(d_1^2 - d_2^2) - (d_1 - d_2)t]\\sigma_t$"},
+   {"id": "CKF5", "type": "recall", "ask": "Socket collar: crushing and shear", "reveal": "$P = (d_4 - d_2)t\\sigma_c$; $P = 2(d_4 - d_2)c\\tau$"},
+   {"id": "CKF6", "type": "recall", "ask": "Spigot collar: crushing and shear", "reveal": "$P = \\tfrac{\\pi}{4}(d_3^2 - d_2^2)\\sigma_c$; $P = \\pi d_2 t_1 \\tau$"},
+   {"id": "CKF7", "type": "recall", "ask": "Knuckle pin in shear", "reveal": "$P = 2\\cdot\\tfrac{\\pi}{4}d_1^2\\tau$"},
+   {"id": "CKF8", "type": "recall", "ask": "Knuckle eye and fork in tension", "reveal": "eye $P = (d_2 - d_1)t\\sigma_t$; fork $P = (d_2 - d_1)2t_1\\sigma_t$"},
+   {"id": "CKF9", "type": "recall", "ask": "Knuckle pin bending moment", "reveal": "$M = \\tfrac{P}{2}(\\tfrac{t_1}{3} + \\tfrac{t}{4})$"},
+   {"id": "CKF10", "type": "recall", "ask": "Knuckle joint proportions", "reveal": "$d_1 = d$, $d_2 = 2d$, $d_3 = 1.5d$, $t = 1.25d$, $t_1 = 0.75d$, $t_2 = 0.5d$"},
+   {"id": "CKF11", "type": "recall", "ask": "Turnbuckle design load and rod", "reveal": "$P_d = 1.3P$; $P_d = \\tfrac{\\pi}{4}d_c^2\\sigma_t$"}
+  ]},
+  {"title": "Problems with fresh numbers", "items": [
+   {"id": "CK1", "type": "numeric",
+    "vars": {"P": {"pick": [25, 30, 40, 50]}, "st": {"pick": [50, 60]}, "tau": {"pick": [35, 40]}, "sc": {"pick": [90, 100]}},
+    "calc": {"d": "sqrt(P*1000/(pi/4*st))", "d2t": "sqrt(P*1000/((pi/4-0.25)*st))", "d2c": "sqrt(P*1000/(0.25*sc))", "d2": "max(d2t,d2c)", "t": "d2/4", "b": "P*1000/(2*t*tau)"},
+    "ensure": ["P > 0"],
+    "stem": "A socket and spigot cotter joint carries {{P}} kN. $\\sigma_t$ = {{st}} MPa, $\\tau$ = {{tau}} MPa, $\\sigma_c$ = {{sc}} MPa. Take the cotter thickness as $d_2/4$ and do not round.",
+    "parts": [
+     {"ask": "Find the rod diameter.", "hint": "$P = \\tfrac{\\pi}{4}d^2\\sigma_t$", "work": "$d = \\sqrt{4({{P}} \\times 10^3)/(\\pi \\times {{st}})} = {{d:1}}$ mm", "answers": [{"label": "d", "value": "d", "unit": "mm", "dp": 1}]},
+     {"ask": "Find the spigot diameter from tension and from crushing; keep the larger.", "hint": "tension $P = (\\pi/4 - 1/4)d_2^2\\sigma_t$; crushing $P = d_2^2\\sigma_c/4$", "work": "tension ${{d2t:1}}$ mm; crushing ${{d2c:1}}$ mm; $d_2 = {{d2:1}}$ mm", "answers": [{"label": "d_2", "value": "d2", "unit": "mm", "dp": 1}]},
+     {"ask": "Find the cotter width.", "hint": "$P = 2bt\\tau$, $t = d_2/4$", "work": "$t = {{t:2}}$ mm; $b = {{P}} \\times 10^3/(2 \\times {{t:2}} \\times {{tau}}) = {{b:1}}$ mm", "answers": [{"label": "b", "value": "b", "unit": "mm", "dp": 1}]}
+    ]},
+   {"id": "CK2", "type": "numeric",
+    "vars": {"P": {"pick": [60, 80, 100, 150]}, "st": {"pick": [70, 75]}},
+    "calc": {"d": "sqrt(P*1000/(pi/4*st))"},
+    "ensure": ["P > 0"],
+    "stem": "A knuckle joint transmits {{P}} kN; permissible tensile stress {{st}} MPa.",
+    "parts": [
+     {"ask": "Find the rod diameter (unrounded).", "hint": "$P = \\tfrac{\\pi}{4}d^2\\sigma_t$", "work": "$d = {{d:1}}$ mm", "answers": [{"label": "d", "value": "d", "unit": "mm", "dp": 1}]}
+    ]},
+   {"id": "CK3", "type": "numeric",
+    "vars": {"P": {"pick": [70, 100, 150]}, "d": {"pick": [36, 44, 52]}},
+    "calc": {"tp": "P*1000/(2*pi/4*d^2)", "se": "P*1000/(d*1.25*d)", "sf": "P*1000/(d*2*0.75*d)"},
+    "ensure": ["tp < 80"],
+    "stem": "A knuckle joint for {{P}} kN has a {{d}} mm rod and standard proportions ($d_1 = d$, $d_2 = 2d$, $t = 1.25d$, $t_1 = 0.75d$).",
+    "parts": [
+     {"ask": "Find the shear stress in the pin.", "hint": "double shear", "work": "$\\tau = {{P}} \\times 10^3/[2(\\pi/4)({{d}})^2] = {{tp:1}}$ MPa", "answers": [{"label": "tau", "value": "tp", "unit": "MPa", "dp": 1}]},
+     {"ask": "Find the tensile stress in the single eye and in the fork.", "hint": "eye $(d_2 - d_1)t$; fork $(d_2 - d_1)2t_1$", "work": "eye ${{se:1}}$ MPa; fork ${{sf:1}}$ MPa", "answers": [{"label": "sigma_eye", "value": "se", "unit": "MPa", "dp": 1}, {"label": "sigma_fork", "value": "sf", "unit": "MPa", "dp": 1}]}
+    ]},
+   {"id": "CK4", "type": "numeric",
+    "vars": {"P": {"pick": [40, 50, 60]}, "st": {"pick": [75, 80]}, "tau": {"pick": [37.5, 40]}, "dc": {"pick": [34.093]}},
+    "calc": {"Pd": "1.3*P", "dcr": "sqrt(Pd*1000/(pi/4*st))", "l": "Pd*1000/(pi*dc*tau)"},
+    "ensure": ["dcr < 34.093"],
+    "stem": "A turnbuckle carries {{P}} kN. $\\sigma_t$ = {{st}} MPa, $\\tau$ = {{tau}} MPa. An M39 rod (core diameter {{dc}} mm) is chosen.",
+    "parts": [
+     {"ask": "Find the required core diameter.", "hint": "$P_d = 1.3P = \\tfrac{\\pi}{4}d_c^2\\sigma_t$", "work": "$P_d = {{Pd:1}}$ kN; $d_c = {{dcr:1}}$ mm", "answers": [{"label": "d_c", "value": "dcr", "unit": "mm", "dp": 1}]},
+     {"ask": "Find the coupler nut length from thread shear.", "hint": "$P_d = \\pi d_c l\\tau$", "work": "$l = {{Pd:1}} \\times 10^3/(\\pi \\times {{dc}} \\times {{tau}}) = {{l:1}}$ mm (use at least $d$)", "answers": [{"label": "l", "value": "l", "unit": "mm", "dp": 1}]}
+    ]},
+   {"id": "CK5", "type": "numeric",
+    "vars": {"P": {"pick": [40, 60, 80]}, "st": {"pick": [60]}, "d2": {"pick": [44, 48, 52]}},
+    "calc": {"t": "d2/4", "d1": "( t + sqrt(t^2 - 4*(pi/4)*(-(pi/4)*d2^2 + d2*t - P*1000/st)) ) / (2*pi/4)"},
+    "ensure": ["d1 > d2"],
+    "stem": "A sleeve and cotter joint carries {{P}} kN with $\\sigma_t$ = {{st}} MPa. The enlarged rod end is {{d2}} mm and the cotter is $d_2/4$ thick.",
+    "parts": [
+     {"ask": "Find the outside diameter of the sleeve (unrounded).", "hint": "$P = [\\tfrac{\\pi}{4}(d_1^2 - d_2^2) - (d_1 - d_2)t]\\sigma_t$", "work": "$t = {{t:1}}$ mm; solve the quadratic: $d_1 = {{d1:1}}$ mm", "answers": [{"label": "d_1", "value": "d1", "unit": "mm", "dp": 1}]}
+    ]}
+  ]},
+  {"title": "Terms", "items": [
+   {"id": "CKT1", "type": "recall", "ask": "Cotter", "reveal": "Flat wedge-shaped piece of rectangular section, tapered in width, driven through slots to join two coaxial rods."},
+   {"id": "CKT2", "type": "recall", "ask": "Usual taper of a cotter", "reveal": "1 in 48 to 1 in 24; up to 1 in 8 with a locking device."},
+   {"id": "CKT3", "type": "recall", "ask": "Draw of a cotter", "reveal": "The clearance taken up when the cotter is driven, 2 to 3 mm."},
+   {"id": "CKT4", "type": "recall", "ask": "Spigot", "reveal": "The end of a rod that enters the socket of the other rod."},
+   {"id": "CKT5", "type": "recall", "ask": "Gib", "reveal": "Mild steel piece of the same thickness and taper as the cotter that holds the strap sides together."},
+   {"id": "CKT6", "type": "recall", "ask": "Knuckle joint", "reveal": "Eye-and-fork joint with a pin, for two rods in tension that need small angular movement."},
+   {"id": "CKT7", "type": "recall", "ask": "Turnbuckle", "reveal": "Coupler with right- and left-hand threads that adjusts the length and tension of two tie rods."}
+  ]},
+  {"title": "Theory check", "items": [
+   {"id": "CKQ1", "type": "recall", "ask": "What carries the compressive load in a socket and spigot joint?", "reveal": "The collar on the spigot, bearing on the socket end."},
+   {"id": "CKQ2", "type": "recall", "ask": "Why is the knuckle pin made as large as the rod?", "reveal": "It is loose in the fork and bends as well as shears; $d_1 = d$ leaves a margin for bending."},
+   {"id": "CKQ3", "type": "recall", "ask": "Why is the fork made thicker than half the eye?", "reveal": "To stop the forks spreading, which would bend the pin more."},
+   {"id": "CKQ4", "type": "recall", "ask": "Why does a strap-end joint need a gib?", "reveal": "A cotter alone springs the strap sides apart by friction; the gib holds them and gives a larger bearing surface."},
+   {"id": "CKQ5", "type": "recall", "ask": "Why is a turnbuckle designed for 1.3P?", "reveal": "Tightening adds torsional shear; the combined principal stress is about 1.21 times the direct stress, rounded up for friction."}
+  ]}
+ ]
+}

@@ -1,0 +1,757 @@
+{
+ "id": "ppe-hydro-alco",
+ "title": "Hydroelectric Power Plants, ALCO board problems",
+ "lesson": "9.10 Hydroelectric Power Plants (ALCO additions)",
+ "subject": "Power Plant Engineering",
+ "reviewer": "9.10 Hydroelectric Power Plants - ALCO additions",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "HAF1",
+     "type": "recall",
+     "ask": "Net head from gross head with a percentage loss",
+     "reveal": "$h = h_g(1 - \\%)$, $h_g = h/(1 - \\%)$; head-water elevation $= $ tail-water elevation $+ h_g$"
+    },
+    {
+     "id": "HAF2",
+     "type": "recall",
+     "ask": "Annual energy",
+     "reveal": "$E = \\gamma Q h\\,e_te_g \\times 24 \\times \\text{days}$ (8760 h in a full year)"
+    },
+    {
+     "id": "HAF3",
+     "type": "recall",
+     "ask": "Morse head loss in a penstock",
+     "reveal": "$h_L = \\dfrac{2fLv^2}{gD}$ (Fanning-type coefficient), against Darcy $\\dfrac{fLv^2}{2gD}$"
+    },
+    {
+     "id": "HAF4",
+     "type": "recall",
+     "ask": "Turbine power with exit velocity and friction",
+     "reveal": "$P = \\gamma Q\\left(h - \\dfrac{v^2}{2g}\\right) - 2\\pi TN$"
+    },
+    {
+     "id": "HAF5",
+     "type": "recall",
+     "ask": "Specific speed, English units",
+     "reveal": "$N_s = N\\sqrt{\\text{hp}}/h_{ft}^{5/4}$; 1 hp = 0.746 kW"
+    },
+    {
+     "id": "HAF6",
+     "type": "recall",
+     "ask": "Mechanical efficiency of a turbine",
+     "reveal": "$e_m = e_{overall}/(e_he_v)$, $e_v = 1$ if not given"
+    },
+    {
+     "id": "HAF7",
+     "type": "recall",
+     "ask": "Pelton wheel diameter",
+     "reveal": "$D = \\phi\\sqrt{2gh}/(\\pi N)$, $N$ in rev/s"
+    },
+    {
+     "id": "HAF8",
+     "type": "recall",
+     "ask": "Pressure from a total head at the casing",
+     "reveal": "$p/\\gamma = h - v^2/2g$; 14.7 psi = 101.325 kPa"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "HAN1",
+     "type": "numeric",
+     "vars": {
+      "E": {
+       "pick": [
+        52650000,
+        40000000,
+        60000000
+       ]
+      },
+      "Qm": {
+       "pick": [
+        1665,
+        1500,
+        1800
+       ]
+      },
+      "et": {
+       "pick": [
+        0.87,
+        0.85
+       ]
+      },
+      "eg": {
+       "pick": [
+        0.92,
+        0.9
+       ]
+      },
+      "lo": {
+       "pick": [
+        0.038,
+        0.05,
+        0.04
+       ]
+      },
+      "tw": {
+       "pick": [
+        480,
+        450
+       ]
+      }
+     },
+     "calc": {
+      "P": "E/8760",
+      "Q": "Qm/60",
+      "h": "P/(9.81*Q*et*eg)",
+      "hg": "h/(1-lo)",
+      "hw": "tw+hg"
+     },
+     "ensure": [
+      "hg > 5",
+      "hg < 200"
+     ],
+     "stem": "A small plant must supply {{E}} kWh a year (8760 h). The flow is {{Qm}} m³/min, the tail-water level {{tw}} m, the turbine efficiency {{et}} and the generator efficiency {{eg}}. The head-works loss is {{lo}} of the available (gross) head.",
+     "parts": [
+      {
+       "ask": "Find the net head.",
+       "hint": "$P_{out} = \\gamma Q h\\,e_te_g$",
+       "work": "$P_{out} = {{P:1}}$ kW; $Q = {{Q:2}}$ m³/s; $h = {{h:2}}$ m",
+       "answers": [
+        {
+         "label": "h",
+         "value": "h",
+         "unit": "m",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the head-water elevation.",
+       "hint": "$h_g = h/(1 - \\text{loss})$",
+       "work": "$h_g = {{hg:2}}$ m; elevation $= {{hw:1}}$ m",
+       "answers": [
+        {
+         "label": "elev",
+         "value": "hw",
+         "unit": "m",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN2",
+     "type": "numeric",
+     "vars": {
+      "hw": {
+       "pick": [
+        600,
+        550,
+        650
+       ]
+      },
+      "tw": {
+       "pick": [
+        480,
+        450
+       ]
+      },
+      "w": {
+       "pick": [
+        4,
+        5
+       ]
+      },
+      "d": {
+       "pick": [
+        0.5,
+        0.6
+       ]
+      },
+      "v": {
+       "pick": [
+        5.5,
+        5
+       ]
+      },
+      "lo": {
+       "pick": [
+        0.04,
+        0.05
+       ]
+      },
+      "et": {
+       "pick": [
+        0.8,
+        0.85
+       ]
+      },
+      "eg": {
+       "pick": [
+        0.92,
+        0.9
+       ]
+      },
+      "days": {
+       "pick": [
+        350,
+        330,
+        365
+       ]
+      }
+     },
+     "calc": {
+      "Q": "w*d*v",
+      "h": "(hw-tw)*(1-lo)",
+      "P": "9.81*Q*h*et*eg",
+      "E": "P*24*days"
+     },
+     "ensure": [
+      "hw > tw"
+     ],
+     "stem": "At a proposed site the head-water elevation is {{hw}} m and the tail-water elevation {{tw}} m. The flow is that of a rectangular channel {{w}} m wide and {{d}} m deep at {{v}} m/s. The head-works loss is {{lo}} of the available head; turbine {{et}}, generator {{eg}}; the plant runs {{days}} days a year.",
+     "parts": [
+      {
+       "ask": "Find the generator output.",
+       "hint": "$Q = wdv$; $h = h_g(1 - \\text{loss})$",
+       "work": "$Q = {{Q:2}}$ m³/s; $h = {{h:1}}$ m; $P = {{P:0}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the annual energy.",
+       "hint": "$E = P \\times 24 \\times \\text{days}$",
+       "work": "$E = {{E:0}}$ kWh",
+       "answers": [
+        {
+         "label": "E",
+         "value": "E",
+         "unit": "kWh",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN3",
+     "type": "numeric",
+     "vars": {
+      "hh": {
+       "pick": [
+        30,
+        40,
+        25
+       ]
+      },
+      "pl": {
+       "pick": [
+        0.15,
+        0.12
+       ]
+      },
+      "L": {
+       "pick": [
+        80,
+        100
+       ]
+      },
+      "f": {
+       "pick": [
+        0.00093,
+        0.0008
+       ]
+      }
+     },
+     "calc": {
+      "hl": "pl*hh",
+      "h": "hh-hl",
+      "v": "sqrt(2*9.81*h)",
+      "D": "2*f*L*v^2/(9.81*hl)",
+      "Q": "pi/4*D^2*v",
+      "P": "9.81*Q*h"
+     },
+     "ensure": [
+      "D > 0.3"
+     ],
+     "stem": "A Pelton turbine is installed {{hh}} m below the head gate of its penstock. The friction head loss is {{pl}} of that elevation. The penstock is {{L}} m long with a Morse friction coefficient of {{f}}. Take the penstock velocity as $\\sqrt{2gh}$ with $h$ the net head, as the ALCO key does.",
+     "parts": [
+      {
+       "ask": "Find the penstock diameter.",
+       "hint": "$h_L = 2fLv^2/(gD)$",
+       "work": "$h = {{h:2}}$ m; $v = {{v:2}}$ m/s; $D = {{D:3}}$ m",
+       "answers": [
+        {
+         "label": "D",
+         "value": "D",
+         "unit": "m",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the power output.",
+       "hint": "$P = \\gamma Q h$",
+       "work": "$Q = {{Q:2}}$ m³/s; $P = {{P:0}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN4",
+     "type": "numeric",
+     "vars": {
+      "h": {
+       "pick": [
+        65,
+        60,
+        70
+       ]
+      },
+      "Q": {
+       "pick": [
+        0.85,
+        0.9
+       ]
+      },
+      "N": {
+       "pick": [
+        160,
+        150
+       ]
+      },
+      "T": {
+       "pick": [
+        540,
+        500
+       ]
+      },
+      "ve": {
+       "pick": [
+        4.75,
+        4,
+        5
+       ]
+      }
+     },
+     "calc": {
+      "hn": "h-ve^2/19.62",
+      "Pw": "9.81*Q*hn",
+      "Pf": "2*pi*T/1000*N/60",
+      "PT": "Pw-Pf"
+     },
+     "ensure": [
+      "PT > 0"
+     ],
+     "stem": "Water falls {{h}} m at {{Q}} m³/s and drives a turbine coupled to a {{N}} rpm generator. The total friction torque is {{T}} N·m and the water leaves the blades at {{ve}} m/s.",
+     "parts": [
+      {
+       "ask": "Find the water power with the exit velocity taken off.",
+       "hint": "$h' = h - v^2/2g$",
+       "work": "$h' = {{hn:2}}$ m; $P_w = {{Pw:1}}$ kW",
+       "answers": [
+        {
+         "label": "P_w",
+         "value": "Pw",
+         "unit": "kW",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the turbine brake power.",
+       "hint": "subtract $2\\pi TN$",
+       "work": "$P_f = {{Pf:2}}$ kW; $P_T = {{PT:1}}$ kW",
+       "answers": [
+        {
+         "label": "P_T",
+         "value": "PT",
+         "unit": "kW",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN5",
+     "type": "numeric",
+     "vars": {
+      "bp": {
+       "pick": [
+        1800,
+        1500,
+        2000
+       ]
+      },
+      "N": {
+       "pick": [
+        450,
+        400,
+        500
+       ]
+      },
+      "h": {
+       "pick": [
+        30,
+        25,
+        40
+       ]
+      }
+     },
+     "calc": {
+      "hp": "bp/0.746",
+      "hft": "h*3.281",
+      "Ns": "N*sqrt(hp)/hft^1.25"
+     },
+     "ensure": [
+      "Ns > 20"
+     ],
+     "stem": "A hydroelectric turbine develops {{bp}} kW brake power at {{N}} rpm under a net head of {{h}} m.",
+     "parts": [
+      {
+       "ask": "Find the specific speed in English units.",
+       "hint": "$N_s = N\\sqrt{hp}/h_{ft}^{5/4}$",
+       "work": "hp $= {{hp:0}}$; $h = {{hft:2}}$ ft; $N_s = {{Ns:2}}$",
+       "answers": [
+        {
+         "label": "N_s",
+         "value": "Ns",
+         "unit": "",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN6",
+     "type": "numeric",
+     "vars": {
+      "Ns": {
+       "pick": [
+        33,
+        29,
+        30
+       ]
+      },
+      "hg": {
+       "pick": [
+        134,
+        150,
+        140
+       ]
+      },
+      "lo": {
+       "pick": [
+        6.5,
+        6
+       ]
+      },
+      "Q": {
+       "pick": [
+        5,
+        6
+       ]
+      },
+      "et": {
+       "pick": [
+        0.9,
+        0.88
+       ]
+      }
+     },
+     "calc": {
+      "h": "hg-lo",
+      "hft": "h*3.281",
+      "P": "9.81*Q*h*et",
+      "hp": "P/0.746",
+      "N": "Ns*hft^1.25/sqrt(hp)",
+      "poles": "120*60/N",
+      "pr": "2*round(poles/2,0)"
+     },
+     "ensure": [
+      "h > 20"
+     ],
+     "stem": "A Francis turbine has a gross head of {{hg}} m with a friction loss of {{lo}} m and a discharge of {{Q}} m³/s at turbine efficiency {{et}}. A chart gives a specific speed (English units) of {{Ns}} for this head. The generator is 60 Hz.",
+     "parts": [
+      {
+       "ask": "Find the brake power in hp and the rated speed.",
+       "hint": "$N = N_sh_{ft}^{5/4}/\\sqrt{hp}$",
+       "work": "$P = {{P:0}}$ kW $= {{hp:0}}$ hp; $h = {{hft:1}}$ ft; $N = {{N:1}}$ rpm",
+       "answers": [
+        {
+         "label": "N",
+         "value": "N",
+         "unit": "rpm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the number of poles (nearest even number).",
+       "hint": "$P = 120f/N$",
+       "work": "$P = {{poles:2}}$, so {{pr:0}} poles",
+       "answers": [
+        {
+         "label": "poles",
+         "value": "poles",
+         "unit": "",
+         "dp": 2
+        },
+        {
+         "label": "poles (even)",
+         "value": "pr",
+         "unit": "",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN7",
+     "type": "numeric",
+     "vars": {
+      "hz": {
+       "pick": [
+        50,
+        60
+       ]
+      },
+      "v": {
+       "pick": [
+        5,
+        6
+       ]
+      },
+      "eh": {
+       "pick": [
+        0.86,
+        0.85
+       ]
+      },
+      "eo": {
+       "pick": [
+        0.83,
+        0.82
+       ]
+      }
+     },
+     "calc": {
+      "p": "9.81*(hz-v^2/19.62)",
+      "psi": "p*14.7/101.325",
+      "em": "eo/eh*100"
+     },
+     "ensure": [
+      "eo < eh"
+     ],
+     "stem": "A Francis turbine's reservoir is {{hz}} m above the centre line of the spiral casing; the inlet velocity is {{v}} m/s and no head is lost to friction. The hydraulic efficiency is {{eh}}, the overall efficiency {{eo}}, and leakage is negligible.",
+     "parts": [
+      {
+       "ask": "Find the gauge pressure at the inlet in psi.",
+       "hint": "$p/\\gamma + v^2/2g = h$",
+       "work": "$p = {{p:1}}$ kPa $= {{psi:2}}$ psi",
+       "answers": [
+        {
+         "label": "p",
+         "value": "psi",
+         "unit": "psi",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the mechanical efficiency.",
+       "hint": "$e_m = e_o/(e_h e_v)$, $e_v = 1$",
+       "work": "$e_m = {{em:2}}$ %",
+       "answers": [
+        {
+         "label": "e_m",
+         "value": "em",
+         "unit": "%",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "HAN8",
+     "type": "numeric",
+     "vars": {
+      "N": {
+       "pick": [
+        300,
+        250
+       ]
+      },
+      "h": {
+       "pick": [
+        150,
+        120
+       ]
+      },
+      "ph": {
+       "pick": [
+        0.45,
+        0.43
+       ]
+      },
+      "dp": {
+       "pick": [
+        172.4,
+        150
+       ]
+      },
+      "D": {
+       "pick": [
+        0.1524,
+        0.2
+       ]
+      },
+      "L": {
+       "pick": [
+        304.8,
+        250
+       ]
+      },
+      "v": {
+       "pick": [
+        3.05,
+        2.5
+       ]
+      }
+     },
+     "calc": {
+      "Dw": "ph*sqrt(19.62*h)/(pi*N/60)",
+      "hl": "dp/9.81",
+      "f": "hl*19.62*D/(L*v^2)"
+     },
+     "ensure": [
+      "f < 0.1"
+     ],
+     "stem": "A Pelton wheel runs at {{N}} rpm under an effective head of {{h}} m with a speed ratio $\\phi$ = {{ph}}. Separately, water flows at {{v}} m/s in a horizontal pipe {{D}} m in diameter, losing {{dp}} kPa of pressure over {{L}} m.",
+     "parts": [
+      {
+       "ask": "Find the wheel diameter.",
+       "hint": "$D = \\phi\\sqrt{2gh}/(\\pi N)$, $N$ in rev/s",
+       "work": "$D = {{Dw:2}}$ m",
+       "answers": [
+        {
+         "label": "D",
+         "value": "Dw",
+         "unit": "m",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the Darcy friction factor of the pipe.",
+       "hint": "$h_L = \\Delta p/\\gamma$; $f = h_L(2gD)/(Lv^2)$",
+       "work": "$h_L = {{hl:2}}$ m; $f = {{f:4}}$",
+       "answers": [
+        {
+         "label": "f",
+         "value": "f",
+         "unit": "",
+         "dp": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "HAT1",
+     "type": "recall",
+     "ask": "Head-works loss",
+     "reveal": "A loss in the intake works and conduit, quoted as a fraction of the gross head."
+    },
+    {
+     "id": "HAT2",
+     "type": "recall",
+     "ask": "Secondary energy (key's reading)",
+     "reveal": "Plant rating times overall efficiency times hours, less the energy supplied."
+    },
+    {
+     "id": "HAT3",
+     "type": "recall",
+     "ask": "Specific speed in the ALCO key",
+     "reveal": "$N\\sqrt{hp}/h_{ft}^{5/4}$, English units; chart values may be given without being stated."
+    },
+    {
+     "id": "HAT4",
+     "type": "recall",
+     "ask": "Speed ratio $\\phi$",
+     "reveal": "Peripheral velocity over $\\sqrt{2gh}$; 0.43 to 0.47 for a Pelton wheel."
+    },
+    {
+     "id": "HAT5",
+     "type": "recall",
+     "ask": "Minimum flow for a stated power",
+     "reveal": "The flow at 100 % efficiency, $P/(gh)$."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "HAQ1",
+     "type": "recall",
+     "ask": "ALCO No. 21 prints 532.40 kW. What is the corrected turbine power?",
+     "reveal": "523.4 kW: water power 532.4 minus 9.05 kW of friction."
+    },
+    {
+     "id": "HAQ2",
+     "type": "recall",
+     "ask": "Why do ALCO Nos. 14 and 20 use $v = \\sqrt{2gh}$ in the penstock?",
+     "reveal": "It is a board convention that closes the problem; the true pipe velocity is far lower."
+    },
+    {
+     "id": "HAQ3",
+     "type": "recall",
+     "ask": "A loss of 4 % of the available head: gross head from net head?",
+     "reveal": "$h_g = h/0.96$, not $h/1.04$."
+    },
+    {
+     "id": "HAQ4",
+     "type": "recall",
+     "ask": "Rated speed comes out as 382 rpm. What is used?",
+     "reveal": "The nearest standard synchronous speed, 400 rpm (18 poles at 60 Hz)."
+    },
+    {
+     "id": "HAQ5",
+     "type": "recall",
+     "ask": "Which efficiency is 1 when leakage is neglected?",
+     "reveal": "The volumetric efficiency."
+    }
+   ]
+  }
+ ]
+}
