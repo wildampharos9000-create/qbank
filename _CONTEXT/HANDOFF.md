@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody (Claude Code stopped on purpose on 2026-11-25 so a new Claude session or Project can take over)
+**Who is working now:** Claude Code (Phase 3c writing, General Mathematics, started 2026-11-25)
 **Last updated:** 2026-11-25 (after the final save and sync) by Claude Code
 
 ## Where things stopped
