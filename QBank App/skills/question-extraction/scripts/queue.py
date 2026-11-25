@@ -10,7 +10,7 @@ Uses the live cached bank index (QBank App\\tools\\bank_search.py) to:
        - no opposite/polarity/qualifier word difference (opposite-word guard)
        - not figure-dependent
        - matching answer value/text (or no key printed in the source)
-  2. Route same-question / conflicting-key items into disagree.txt for answer-verification.
+  2. Route same-question / conflicting-key items into disagree.txt for verification.
   3. Put genuinely new items, different-number twins (like), UNCHECKED twins, guarded items,
      and near matches into worksheet.txt + items.json for the extractor helper.
 

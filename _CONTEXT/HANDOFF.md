@@ -2,8 +2,8 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Claude Code (Phase 3c writing, General Mathematics, started 2026-11-25)
-**Last updated:** 2026-11-25 (after the final save and sync) by Claude Code
+**Who is working now:** nobody
+**Last updated:** 2026-11-25 20:55 by Antigravity (verification skill revamp)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
@@ -34,7 +34,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 ## Next step
 1. Start the working checks: read `START-HERE.md`, then `WRITING-LADDER.md`. The ladder (curriculum order) names **General Mathematics** as the next course with no packs, so Phase 3c writing starts there unless John names another lesson. For any course, ask `qbank-sorter` for its sources first. When the ladder reaches Machine Design 1 and 2, Power Plant Engineering or Industrial Plant Engineering, use the four `PLAN.md` files above (they already list jobs, modes, drill flags and conflict notes). Write with `study-writer` helpers, one per lesson, starting from `gemini_draft.py` drafts; each pack ends with its Appendix A; drills only for the four drill courses; save the finished pack in the vault (`READINGS\<group>\<course>\N.x ...md`) and the drill files in `QBank App\study\<course>\`; then `py QBank App\tools\writing_ladder.py` to rebuild the ladder.
-2. In between: `answer-verification` on the bank cards flagged as possibly wrong (list in `OPEN.md`); optional leftovers in `OPEN.md` (classifier hint in `queue.py`, filler-phrase check in `pack_lint.py`, fix `gemini_parse.py` so a piece counts as read only when every page came back).
+2. In between: `verification` (renamed from answer-verification, see Notes for the other tool) on the bank cards flagged as possibly wrong (list in `OPEN.md`); optional leftovers in `OPEN.md` (classifier hint in `queue.py`, filler-phrase check in `pack_lint.py`, fix `gemini_parse.py` so a piece counts as read only when every page came back).
 3. Keep the routine: log entry in `logs\`, trim `OPEN.md`, update this file and `START-HERE.md` before stopping.
 
 ## Setup for a new Claude session or Project (what carries over, what does not)
@@ -45,6 +45,13 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 
 ## Notes for the other tool
+- 2026-11-25: (Antigravity) **`answer-verification` is now `verification`** (John's request). Claude: please save this to your memory as a standing rule and update memory notes that name `answer-verification` (e.g. `settle-conflicts-by-web-lookup.md`). What changed:
+  - The skill does two jobs per card: (1) verify the question (complete, one reading, consistent, still current; name the reading or convention that decides the answer; repair or minimally reword a loose stem), then (2) verify the key against the question as settled.
+  - The check method is open-ended: no fixed card types. Each card's check is built from what governs its answer; `skills\verification\references\check-kinds.md` is a starting list that grows when a new kind turns up.
+  - **End goal (John):** a question item presents a question with a factual answer. When results conflict, that goal decides; a printed key is evidence, never the authority. The usual rules stay (own check per card, Python arithmetic, web lookup to settle conflicts, authority rule, UNCHECKED only when no source settles it).
+  - New grades: `[checked; stem restored]`, `[checked; stem reworded to one reading]`, `[question defect]`; `apply_verdicts.py` now also accepts "reworded" / "clarified" for text changes. Scripts are unchanged otherwise.
+  - Updated: `qbank-checker` helper, `card-builder`, `question-extraction` (+ `queue.py` comment), `README-INSTALL.md`, `agents\README.md`, `CLAUDE.md`, `AGENTS.md`, `DECISIONS.md`, `OPEN.md`, the two cloud prompts. Claude Code's copy: old `C:\Users\mqrkd\.claude\skills\answer-verification` moved to `_Archive\skills-before-2026-11-25\`, new copy installed with `sync-claude-config.ps1`. New `skills\verification.zip`; old zip archived. The Notion Skills page was renamed and rewritten (same page).
+  - John still has to remove `answer-verification` from the Claude account (web/app) and upload `verification.zip` (steps in `README-INSTALL.md`).
 - 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
 - 2026-11-24: (Claude Code) the two standing rules from the approved suggestions (opposite-word guard, targeted declauding edits) were saved to Claude memory and DECISIONS.md already has them; note cleared.

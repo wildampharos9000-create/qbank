@@ -13,7 +13,9 @@ verdicts.txt: one block per card, opened by "@ <CardID>":
     @ PIPE|IBONG PIPE|98
     status: CONFIRMED          CONFIRMED (default) | UNCHECKED | UNKNOWN
     key: D                     only when the key changes; "B,D" when both are right
-    grade: checked; printed text corrected     default: "checked", or
+    grade: checked; printed text corrected     default: "checked"; a stem or option change needs
+                                               corrected / rewritten / restored / completed /
+                                               reworded / clarified in it; or
                                                "checked; key changed X -> Y" when key changes
     basis: one or two plain sentences: the rule or computation in short, and its source
     set Question: ...          replace a field (Question, A, B, C, D, Type, Correction)
@@ -151,7 +153,7 @@ def main():
         if key != old_key and 'key changed' not in grade and 'accepted' not in grade:
             errs.append('%s: key changes %s -> %s but grade does not say "key changed"' % (tagc, old_key, key))
         at_changed = 'Answer text' in b['set'] and s(b['set']['Answer text']) != s(get('Answer text'))
-        if (at_changed or any(k in b['set'] for k in ('Question', 'A', 'B', 'C', 'D'))) and not re.search(r'corrected|rewritten|restored|completed', grade):
+        if (at_changed or any(k in b['set'] for k in ('Question', 'A', 'B', 'C', 'D'))) and not re.search(r'corrected|rewritten|restored|completed|reworded|clarified', grade):
             errs.append('%s: text changed; say so in grade ("printed text corrected", "option C rewritten")' % tagc)
         if status == 'UNCHECKED' and re.search(r'\b(key|answer) is wrong\b|\bwrong key\b', basis, re.I):
             errs.append('%s: UNCHECKED but the basis says the key is wrong: fix the key, or use UNKNOWN' % tagc)

@@ -1,6 +1,6 @@
 ---
 name: question-extraction
-description: Turn reviewer files (PDFs, decks, phone photos and screenshots) into cards in John's MASTER Question Bank.xlsx, as the second filter after the free reading program on the PC (intake.py). The program reads the file and drops questions already in the bank; this skill checks what is left one item at a time - stem against the picture, duplicate or new, key solved - and adds the new cards through card-builder's add_cards.py with a backup, then moves the source to DONE. Use when the user says extract, add this set to the bank, continue extraction, or names a folder under To extract. New cards written from scratch belong to card-builder; checking existing cards belongs to answer-verification.
+description: Turn reviewer files (PDFs, decks, phone photos and screenshots) into cards in John's MASTER Question Bank.xlsx, as the second filter after the free reading program on the PC (intake.py). The program reads the file and drops questions already in the bank; this skill checks what is left one item at a time - stem against the picture, duplicate or new, key solved - and adds the new cards through card-builder's add_cards.py with a backup, then moves the source to DONE. Use when the user says extract, add this set to the bank, continue extraction, or names a folder under To extract. New cards written from scratch belong to card-builder; checking existing cards belongs to verification.
 ---
 
 # Question extraction (second filter after the reading program)
@@ -26,7 +26,7 @@ open the source only for items flagged on it.
 |---|---|
 | Cards read out of a source file | **this skill** |
 | New cards written from a lesson or topic | `card-builder` (its `add_cards.py` also writes this skill's cards) |
-| Checking cards already in the bank, and the disagreements this skill finds | `answer-verification` |
+| Checking cards already in the bank, and the disagreements this skill finds | `verification` |
 | Fixing filing after the classifier | `topic-tagging` |
 
 ## Rules (John's, from `_CONTEXT\DECISIONS.md`, "Question bank")
@@ -96,7 +96,7 @@ at once (`finish_batch.py`) so the next chunk checks against a current bank.
    changed meanwhile).
 5. **Disagreements.** `disagree.txt` lists bank cards whose answer this source
    disagrees with. Do not change them in this pass: add them to `OPEN.md` for the
-   `answer-verification` skill (or check them now with it if there are few).
+   `verification` skill (or check them now with it if there are few).
 6. **Move the source** to `SOURCES\DONE\` under the same sub-path (create folders; move,
    never delete). John is not asked to do it.
 7. **Close.** Closing sequence: `py "QBank App\tools\qbank_lint.py" "<QBANK>"`, then in

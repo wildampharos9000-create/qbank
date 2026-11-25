@@ -24,7 +24,7 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - `PIPE|Ref Prob|99` (Problem solving, no options): 18 cm answer recomputes to ~15.5 cm (needs R-12 table).
   - Misfiled: `AERC Day Exams 2 #107` is under Thread forms, belongs under Sheet-metal & press work.
   - `PIPE|PIPE PPE|6` (UNCHECKED) can be CONFIRMED: AERC Day stem adds "25 API", key C reproduces (612.9 kg/hr).
-- Bank cards flagged as possibly wrong during Phase 3b (to settle with `answer-verification`, full details in each batch's `disagree.txt` under `_Archive\Old work files\`):
+- Bank cards flagged as possibly wrong during Phase 3b (to settle with `verification`, full details in each batch's `disagree.txt` under `_Archive\Old work files\`):
   - Wave 1-2 (`scripts-2026-11-20-we3`, `scripts-2026-11-21-refri221`, `scripts-2026-11-21-aerc-pipe`): IBONG PIPE 464 (lost minus sign on -20.5 C, key B not C), IBONG PIPE 24, 264, 932; MDSP IBONG 308; MDSL ATM Bank 207; PIPE 2HVAC 1 #16-18, card 1656, 150-ton condenser-water family; MESL Day Problems 486 (bank hole: no options or key).
   - Batches 26, 31, 32, 33 (`mdexam1-prob2`, `mdfound1-el14`, `mdel-multi`, `bluebook`): IBONG 1030, 1073, 1219, 1330, 1139, 1394, 1072, 1218, 1329 (+~15 more); MD Problems 3 #322; nut height (0.8d vs 0.7d) & short-column limit (80 vs 32); IBONG PIPE 464, 349, 66, 76, 73, 101, 8.
   - Batches 34, 35 & 36 (`alco-book`, `capote-plant`, `capote-math`): PIPE Bank 2058, 842, 592, 1158, 1980, 399, 391, 1370, 1429, ALCO Problem Sets 22 & 68, Feb 2022 Board Exam 51 (incomplete stem; Capote supplies givens), AERC Handouts PIPE 10, PIPE ALCO Book 258; MESL Day Problems 834, AERC Problem Sets 305, and 8 hole cards (MESL Day Problems 462, 463, 474, 485, 489, 115, 68, 69).

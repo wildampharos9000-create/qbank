@@ -380,3 +380,10 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - Found a gap in the tool: when Gemini returns fewer pages than asked (finish reason STOP), the piece file is still counted as read, so a rerun says "0 pieces still to read" while `MAP.md` shows NOT_READ pages. Worked around by moving those piece files to `chunks\_partial-2026-11-25\` and rerunning with `--pages-per-call 10 --pages A-B`. Also: a run with `--pages` rewrites `MAP.md` for that range only; rerun once without `--pages` (no calls needed) to rebuild it.
 - Not fixed in the tool: `gemini_parse.py` should count a piece as read only if every page of it comes back (candidate for `qbank-coder`).
 
+
+## 2026-11-25: answer-verification renamed and widened to `verification` (Antigravity)
+- John's request: verification now checks the question first (complete, one reading, consistent, current) and then the key against it. The method is built per card from what governs its answer, with `references\check-kinds.md` as an open list (no fixed card types). End goal: a question with one factual answer; it decides conflicting results.
+- `git mv` of `skills\answer-verification` to `skills\verification`; new SKILL.md and `references\check-kinds.md`; `apply_verdicts.py` accepts `reworded` / `clarified` in grades (one regex, header note). `pick.py` unchanged.
+- References updated in qbank-checker, card-builder, question-extraction, queue.py, README-INSTALL, agents\README, CLAUDE.md, AGENTS.md, DECISIONS.md, OPEN.md, HANDOFF.md, cloud prompts. Old logs and July files left as history.
+- Claude Code copy replaced (old folder in `_Archive\skills-before-2026-11-25`), `verification.zip` built, old zip archived. Notion Skills page renamed and rewritten.
+- Checks: `py_compile` of apply_verdicts.py OK; no workbook change.

@@ -11,7 +11,7 @@ the rest of `QBANK`). Updated 2026-11-15, edit list batches E1 and E2.
 | `reviewer-builder` | Short reviewer notes, formula sheets and lesson drill files for the Review tab | New 2026-11-15 (E1). Replaces study-material-builder. **On hold until next semester** (W6, 2026-11-19): only reading packs are written now; its drill format is still the reference. |
 | `card-builder` | New cards written into the master workbook | New 2026-11-15 (E1). Replaces anki-deck-builder (the app replaced Anki). |
 | `question-extraction` | Cards read out of source files | Rewritten 2026-11-15 (E2): second filter after the reading program (`tools\intake.py`); writes through card-builder's `add_cards.py`. |
-| `answer-verification` | Checking the keys of cards in the bank | Rewritten 2026-11-15 (E2): picks only the cards to check, 40 per page, short Basis; replaces the July receipts, solutions PDF and `qbank_batch.py` / `qbank_commit.py`. |
+| `verification` | Verifying cards in the bank: the question first, then the key | Renamed and widened 2026-11-25 from `answer-verification` (old copy in `_Archive\skills-before-2026-11-25`): checks that each question is sound and readable one way, then the key against it; the check is built per card from what governs its answer (`references\check-kinds.md`, an open list). Same scripts: picks only the cards to check, 40 per page, short Basis. |
 | `topic-tagging` | Subject Area / Topic / Subtopic and card type | Rewritten 2026-11-15 (E2): second filter after the classifier (`tools\classify.py`); writes through its apply step. |
 
 The document-writing skills run the `declauding` skill on their prose before delivery;
@@ -32,7 +32,9 @@ in `_Archive\skills-before-2026-11-15`.
 - **Claude account (app, Cowork, chat)**: upload the zip files in this folder. The E1
   zips were uploaded on 2026-11-15. The E2 zips (`question-extraction.zip`,
   `answer-verification.zip`, `topic-tagging.zip`) replace the July skills of the same
-  names: remove the old ones from the account first, then upload. After changing a
+  names: remove the old ones from the account first, then upload. On 2026-11-25
+  `answer-verification` became `verification` (`verification.zip`): remove
+  `answer-verification` from the account and upload the new zip. After changing a
   skill, rebuild its zip (forward-slash paths) and upload it again. The description in
   the SKILL.md header must be one plain line with no < or > (a folded `>-` block is
   refused as invalid characters). The bank skills' scripts need the PC; in a chat
@@ -50,7 +52,7 @@ in `_Archive\skills-before-2026-11-15`.
 - `question-extraction\scripts\queue.py` (worksheet from the reading program's output,
   each question beside its closest bank card), `to_cards.py` (decisions to `cards.json`
   for `add_cards.py`), `look.py` (renders a PDF page to read by eye).
-- `answer-verification\scripts\pick.py` (cards to check, by ID list, status, sheet or
+- `verification\scripts\pick.py` (cards to check, by ID list, status, sheet or
   audit finding), `apply_verdicts.py` (checks and writes verdicts with a backup).
 - `topic-tagging\scripts\review.py` (pages of classifier suggestions or cards to file,
   and a whole-bank outline check), `apply_tags.py` (checks and writes through

@@ -24,7 +24,7 @@ and reads the July 15-column layout, so it would need rewriting before use.
 |---|---|
 | Write new cards (from a lesson, pack, reviewer, or a thin topic) | **this skill** |
 | Read cards out of a reviewer PDF, deck or photo set | `question-extraction` |
-| Check existing cards' keys | `answer-verification` |
+| Check existing cards' keys | `verification` |
 | Fix Subject Area / Topic / Subtopic | `topic-tagging` |
 | Long notes and reviewers | `reading-pack-builder`, `reviewer-builder` |
 
