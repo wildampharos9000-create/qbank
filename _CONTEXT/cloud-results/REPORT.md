@@ -77,3 +77,13 @@ Files changed (only those `test-failures.md` names): `QBank App/web/js/store.js`
 - `test-ui.js` (3 lines): drill answers accept a finite number or a non-empty string, label still required; the editor test expects 2 selects and one `.fu-multi` row.
 
 Tests run in a scratch copy of `QBank App/web` with the published data in `app/www/data` and jsdom installed (no `build-data.js`, no sync, no workbook): `test-logic.js` ALL TESTS PASSED (0 failures), `test-ui.js` ALL UI TESTS PASSED, including "axis header shows the live total". Not run: lint, build, `node` tests that need a rebuild of app data from the workbook, and the Python tests; John's PC runs the closing sequence.
+
+## Job 10: Khurmi reading packs, Machine Design 1 and 2 (cloud, 2026-11-25, in progress)
+
+Branch `claude/project-thread-sbli5x`. Folder `packs-khurmi/`, laid out like the PC: `Machine Design N/<pack>.md`, `Machine Design N/Images/`, `study/Machine Design N/<id>.drill.json` plus the drill's Markdown copy, `_work/figures-<n>.md`.
+
+Scope: Khurmi chapters that already have an MD1 pack (14.3 shafts, 14.4 keys, 14.5 screws, 14.6 power screws, 14.7 springs) were not rewritten. New MD1 packs: 14.8 Variable Stresses and Fatigue (Ch 6), 14.9 Cotter and Knuckle Joints (Ch 12). Machine Design 2 packs are numbered 15.x (PC may renumber): 15.1 Pressure Vessels (Ch 7, 8), 15.2 Riveted, 15.3 Welded, 15.4 Levers, 15.5 Flat Belts, 15.6 V-belt, Rope and Chain, 15.7 Flywheels, 15.8 Clutches, 15.9 Brakes, 15.10 Sliding Bearings, 15.11 Rolling Bearings, 15.12 Spur Gears, 15.13 Helical, Bevel and Worm Gears, 15.14 IC Engine Parts.
+
+Done so far: 14.8, 14.9, 15.1 (each with drill, drill .md and figure list; lint clean apart from expected unresolved-link warnings). Next thread: continue from the first 15.x pack not in `packs-khurmi/Machine Design 2/`.
+
+To file on the PC: copy each pack and its Images into READINGS\<course>\, and the study files into QBank App\study\<course>\. No drillbank file exists for these topics, so no solvingGuide mirror was made.
