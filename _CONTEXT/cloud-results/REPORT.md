@@ -56,6 +56,12 @@ Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-2/`. 147 UNCHECKED cards ex
 
 Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, then `unchecked-pass/batch-2/verdicts.txt` (ids do not overlap).
 
+## Job 6, batch 3: settle UNCHECKED cards (cloud, 2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-3/`. The last 80 UNCHECKED cards of the Power Plant, Refrigeration and Air-conditioning pool. One confirmed (PIPE Elements 12 #121, key D kept), no key changed, 79 stay UNCHECKED (wording, code and marine-practice items with no reachable source, or cut-off stems). Cards worth a look with the source page are listed in `summary.md`.
+
+Suggested apply order: after `unchecked-pass/batch-2/verdicts.txt`, apply `unchecked-pass/batch-3/verdicts.txt` (ids do not overlap).
+
 ## Job 7: error-rate sample of CONFIRMED cards (2026-11-25)
 
 Folder: `_CONTEXT/cloud-results/sample-check/`. Seed 20261125, 200 cards. This is a sample, not a full check. 182 right, 0 key wrong, 3 text wrong, 15 cannot verify. Error rate 3 of 185 checkable, about 1.6%, likely between 0.6% and 4.7%. The three text defects (a garbled option, a stem and option with a lost letter, a missing option B) have verdict blocks in `sample-check/verdicts.txt`. Details in `sample-check/summary.md`.
