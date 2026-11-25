@@ -1,0 +1,63 @@
+# Cloud results report
+
+## Job 1: key check of flagged cards (2026-11-25)
+
+Branch: `claude/project-thread-i1hjb0`. Folder: `_CONTEXT/cloud-results/key-check/`.
+
+Checked 62 flagged cards plus twins: 36 verdict blocks. Keys changed 10, text corrected 16, answers corrected 3 (two-step), UNCHECKED 8 (6 new), quarantined 1, confirmed with a cleaner basis 14. Another 24 cards and the 9 repaired hole cards needed no change.
+
+Not found: "card 1656", "+~15 more IBONG cards". Needs source: Feb 2022 Board Exam 51 (PIPE).
+
+John to decide: the condenser-water reading (5 cards), the MDSP IBONG 1030 reversal, the superheat twins, AERC Problem Sets 305 (D only), and the misfiled AERC Day Exams 2 #107. Details in `key-check/summary.md`.
+
+To apply on the PC: `pick.py --ids-file ids.txt`, copy `verdicts.txt` into the work folder, `apply_verdicts.py` (check), then `--apply`. Then repeat with `verdicts-step2.txt` for the three two-step cards.
+
+## Job 2: read-only audit of the whole bank (2026-11-25)
+
+Branch: `claude/project-thread-i1hjb0`. Folder: `_CONTEXT/cloud-results/bank-audit/` (`audit.py`, `findings.csv`, `sheet_status.csv`, `summary.md`, `make_summary.py`). Nothing in the bank was changed.
+
+24,539 cards: 23,789 confirmed, 750 UNCHECKED, 0 UNKNOWN. 654 findings in all. Clear defects: 140 cards with two identical options, 11 cards with lost exponents ("x 106"), 14 cards with "%" for a fraction or a letter O in a number. Noisy lists (75 to 90% false positives in 20-card samples): lost degree signs 18 cards, stems ending mid-sentence 38, twins with different answers and different option sets 107. No exact twin conflicts, no missing keys, no CONFIRMED card with an empty basis. 205 cards write "oC" for °C (style only).
+
+John to decide: whether the clear text defects go to `answer-verification` as one text-fix batch, and whether to bulk-replace "oC" with "°C".
+
+## Job 3: two small code fixes (branch `claude/project-thread-xsbmlg`)
+
+**3a. `QBank App/tools/gemini_parse.py`.** A piece file now counts only for the pages it really contains. When Gemini returns fewer pages than asked (for example 7 of 20), the run says so, the missing pages show as NOT_READ, and the next run asks for just those pages in pieces half the normal size. An unreadable piece file is handled the same way. `merge` is now always called for the whole book, so a `--pages A-B` run no longer leaves `MAP.md` describing only that range; the map says which range the run asked for and lists the rest as not read. As a consequence, `--split` waits until the whole book is read, even with `--pages`. Daily-limit logic, key handling and output file names are untouched. Test: `code-fixes/test_gemini_parse.py` (fake Gemini, no key, fake PDF library; 13 checks pass).
+
+**3b. `QBank App/skills/reading-pack-builder/scripts/pack_lint.py`.** New warning for filler and self-aware wording, using the compiled rules of `declaude_lint.py` (categories filler, chatbot, self-grading, throat-clearing, humility). It skips frontmatter and code blocks, never adds an error, and does nothing if the declauding script is missing. I left out the "slop" category on purpose: it flags "leverage", which is a real mechanics word (14 of 19 hits in the first try were that). Test: `code-fixes/test_pack_lint.py`. Over all 324 notes: errors identical to the old script on every note; 5 warnings in 5 notes (4 "in order to", 1 "let me know if you'd" in `Untitled 1.md`).
+
+**John decides:** whether `--split` should still wait for the whole book when `--pages` is used (current behaviour), and whether "slop" words should be added back for non-engineering notes.
+
+## Job 4: why the app tests fail (diagnosis only)
+
+File: `_CONTEXT/cloud-results/test-failures.md`. I could reproduce all four failures here by running the tests on the app code plus `app/www/data`. Three are stale tests (the 25 double-subtopic cards; 224 drill answers that are formulas, not numbers; the Subtopics picker that is now a button). One is a real app bug: `countSelection` in `store.js` counts a card filed under two subtopics twice, so the Topics axis header shows 24564 instead of 24539. Proposed fixes are in the file; no code changed.
+
+**John decides:** whether the test fixes and the four-line `countSelection` fix go in on the PC.
+
+## Job 5: text-fix batch from the audit findings (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/text-fix/` (`verdicts.txt`, `ids.txt`, `calc.py`, `summary.md`, helper scripts). Nothing in the bank was changed.
+
+328 audit cards read: 174 verdict blocks (166 CONFIRMED with fixed text, 8 UNCHECKED), 153 with no defect found, 1 skipped (IBONG PIPE 101, done in Job 1). No key changed, no card quarantined. Identical options: 139 of 140 fixed (the 140th differs only in the case of `d` and `D`); about 115 of those replace a duplicate distractor with an inferred typical wrong value, the rest are restored from twins or from the stem. Lost exponents (11) are written `10^n`, the most common form in `bank/` (235 cards against 98 with superscript digits). The `%` for a fraction cards (6) are restored from the keyed answers. Of the 18 degree-sign cards only 3 were real; the mid-word and twin lists produced 8 more real fixes (three direct-answer cards that store `50 C` for 5 °C, and so on).
+
+John decides: whether inferred distractors are acceptable, the `10^n` form, the AERC Day Exams 2 fractions (taken from the keys), the copper-annealing twins (MD Elements 937 against 266), and the sign on ALCO Problem Sets 49. Details in `text-fix/summary.md`.
+
+Suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, then `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt` (the id sets do not overlap).
+
+## Job 6, batch 1: settle UNCHECKED cards (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-1/`. 100 UNCHECKED cards examined (the twin pairs, all problem cards of the Machine Design, Power Plant and Industrial Plant sheets and Phase 3b sheets, 8 physics theory cards). 9 now confirmed with a recompute (`verdicts.txt`), no key changed, no text corrected, 91 stay UNCHECKED (8 of them skipped because the basis names a table or assumption). The twin pairs (PIPE Bank 1611/3194, MD Terms Refresher 79 / Past Board 145) are not settleable online. Two of the nine rest on standard steel constants (Refresher Set 7 #6 and Set 9 #45). Details in `unchecked-pass/batch-1/summary.md`.
+
+Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, then `unchecked-pass/batch-1/verdicts.txt` (ids do not overlap).
+
+## Job 6, batch 2: settle UNCHECKED cards (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-2/`. 147 UNCHECKED cards examined (Power Plant, Refrigeration, Air-conditioning pool, first 147 of 227). One block: PIPE Bank 2081, key D to B (a console air conditioner has no cooling tower). The other 146 stay UNCHECKED: stems cut off, figures missing, reviewer-only values, code provisions and rules of thumb with no source online. Details in `unchecked-pass/batch-2/summary.md`.
+
+Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, then `unchecked-pass/batch-2/verdicts.txt` (ids do not overlap).
+
+## Job 7: error-rate sample of CONFIRMED cards (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/sample-check/`. Seed 20261125, 200 cards. This is a sample, not a full check. 182 right, 0 key wrong, 3 text wrong, 15 cannot verify. Error rate 3 of 185 checkable, about 1.6%, likely between 0.6% and 4.7%. The three text defects (a garbled option, a stem and option with a lost letter, a missing option B) have verdict blocks in `sample-check/verdicts.txt`. Details in `sample-check/summary.md`.
+
+Final suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, `unchecked-pass/batch-2/verdicts.txt`, and last `sample-check/verdicts.txt`. Each folder has its own `ids.txt` for `pick.py --ids-file`. No id appears in two files.

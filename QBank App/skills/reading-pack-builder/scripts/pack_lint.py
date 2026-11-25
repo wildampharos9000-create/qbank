@@ -13,6 +13,7 @@ usage: pack_lint.py PACK.md [PACK.md ...] [--vault DIR ...] [--days] [--slides S
 A pack with no figures is an error unless its frontmatter says `figures: none`;
 a numbered section without a figure, or a figure without a caption, is a warning.
 
+Filler and self-aware wording (phrase rules reused from the declauding skill) is a warning, never an error.
 Errors block delivery; warnings are advisory.
 """
 import re, sys, os, glob
@@ -21,6 +22,24 @@ FRONTMATTER_KEYS = ('type:', 'area:', 'subject:', 'topic:', 'status:', 'board-su
 BANNED = [r'\bOCR\b', r'\btoken', r'\bI (decided|chose|skipped)\b', r'\bthe model\b', r'as an AI',
           r'\bLLM\b', r'hard to read', r'could not be read', r'illegible', r'\bextraction (tool|script)\b']
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp')
+
+# Filler and self-aware wording: the phrase rules live in the declauding skill; reuse them, do not copy them.
+# Warnings only (candidates). If the declauding script is missing the check is skipped, never an error.
+FILLER_CATEGORIES = ('filler', 'chatbot', 'self-grading', 'throat-clearing', 'humility')   # not 'slop': it flags 'leverage', a real mechanics word
+DECLAUDE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'declauding', 'scripts',
+                             'declaude_lint.py')
+
+
+def filler_rules():
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('declaude_lint', DECLAUDE_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules.setdefault('declaude_lint', mod)
+        spec.loader.exec_module(mod)
+        return [(cat, rx, note) for cat, rx, note in mod.COMPILED if cat in FILLER_CATEGORIES]
+    except Exception:
+        return []
 
 
 def vault_index(dirs):
@@ -182,6 +201,21 @@ def lint(path, notes, imgs, days=False, slides=None):
         for i, l in enumerate(lines, 1):
             if re.search(pat, l, re.I):
                 warns.append(f'L{i}: production phrasing? /{pat}/: {l[:70]}')
+
+    # filler and self-aware wording (warning only; skips frontmatter and code blocks)
+    rules, in_code, in_fm = filler_rules(), False, s.startswith('---\n')
+    for i, l in enumerate(lines, 1):
+        if in_fm:
+            in_fm = i == 1 or l.strip() != '---'
+            continue
+        if l.startswith('```'):
+            in_code = not in_code
+        if in_code:
+            continue
+        for cat, rx, note in rules:
+            m = rx.search(l)
+            if m:
+                warns.append(f'L{i}: filler or self-aware wording? [{cat}] {note}: {m.group(0).strip()[:50]}')
 
     # required parts
     if not re.search(r'^> \[!example\]', s, re.M):
