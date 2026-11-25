@@ -1,0 +1,787 @@
+{
+ "id": "md2-flat-belts",
+ "title": "Flat Belt Drives and Pulleys",
+ "lesson": "Khurmi Ch. 18-19 Flat Belt Drives and Pulleys",
+ "subject": "Machine Design 2",
+ "reviewer": "15.5 Flat Belt Drives and Pulleys",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "FBF1",
+     "type": "recall",
+     "ask": "Velocity ratio with thickness and slip",
+     "reveal": "$N_2/N_1 = \\frac{d_1 + t}{d_2 + t}(1 - s/100)$"
+    },
+    {
+     "id": "FBF2",
+     "type": "recall",
+     "ask": "Open belt length",
+     "reveal": "$L = \\frac{\\pi}{2}(d_1 + d_2) + 2x + \\frac{(d_1 - d_2)^2}{4x}$"
+    },
+    {
+     "id": "FBF3",
+     "type": "recall",
+     "ask": "Crossed belt length",
+     "reveal": "$L = \\frac{\\pi}{2}(d_1 + d_2) + 2x + \\frac{(d_1 + d_2)^2}{4x}$"
+    },
+    {
+     "id": "FBF4",
+     "type": "recall",
+     "ask": "Ratio of driving tensions",
+     "reveal": "$T_1/T_2 = e^{\\mu\\theta}$, θ in rad"
+    },
+    {
+     "id": "FBF5",
+     "type": "recall",
+     "ask": "Arc of contact, open and crossed",
+     "reveal": "open $180 - 2\\alpha$, $\\sin\\alpha = (r_1 - r_2)/x$; crossed $180 + 2\\alpha$, $\\sin\\alpha = (r_1 + r_2)/x$"
+    },
+    {
+     "id": "FBF6",
+     "type": "recall",
+     "ask": "Centrifugal tension and maximum tension",
+     "reveal": "$T_C = mv^2$; $T = \\sigma bt = T_1 + T_C$"
+    },
+    {
+     "id": "FBF7",
+     "type": "recall",
+     "ask": "Condition for maximum power",
+     "reveal": "$T = 3T_C$, $v = \\sqrt{T/3m}$"
+    },
+    {
+     "id": "FBF8",
+     "type": "recall",
+     "ask": "Initial tension",
+     "reveal": "$T_0 = (T_1 + T_2 + 2T_C)/2$"
+    },
+    {
+     "id": "FBF9",
+     "type": "recall",
+     "ask": "Pulley arm bending moment and section",
+     "reveal": "$M = 2T/n$; $Z = \\frac{\\pi}{32}b_1a_1^2$"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "FB1",
+     "type": "numeric",
+     "vars": {
+      "N1": {
+       "pick": [
+        120,
+        150,
+        180
+       ]
+      },
+      "d1": {
+       "pick": [
+        750,
+        800
+       ]
+      },
+      "d2": {
+       "pick": [
+        450,
+        400
+       ]
+      },
+      "d3": {
+       "pick": [
+        900,
+        600
+       ]
+      },
+      "d4": {
+       "pick": [
+        150,
+        200
+       ]
+      },
+      "s": {
+       "pick": [
+        2,
+        3
+       ]
+      }
+     },
+     "calc": {
+      "N4": "N1*d1/d2*d3/d4",
+      "N4s": "N4*(1-s/100)^2"
+     },
+     "ensure": [
+      "N4 > N1"
+     ],
+     "stem": "An engine at {{N1}} r.p.m. drives a line shaft: engine pulley {{d1}} mm, line-shaft pulley {{d2}} mm. A {{d3}} mm pulley on the line shaft drives a {{d4}} mm dynamo pulley.",
+     "parts": [
+      {
+       "ask": "Find the dynamo speed with no slip.",
+       "hint": "product of drivers over product of driven",
+       "work": "$N_4 = {{N1}} \\times \\frac{ {{d1}} }{ {{d2}} } \\times \\frac{ {{d3}} }{ {{d4}} } = {{N4:1}}$",
+       "answers": [
+        {
+         "label": "N_4",
+         "value": "N4",
+         "unit": "rpm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the dynamo speed with {{s}}% slip at each drive.",
+       "hint": "multiply by $(1 - s/100)$ twice",
+       "work": "$N_4 = {{N4s:1}}$ r.p.m.",
+       "answers": [
+        {
+         "label": "N_4",
+         "value": "N4s",
+         "unit": "rpm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB2",
+     "type": "numeric",
+     "vars": {
+      "d1": {
+       "pick": [
+        450,
+        500,
+        600
+       ]
+      },
+      "d2": {
+       "pick": [
+        200,
+        250
+       ]
+      },
+      "x": {
+       "pick": [
+        1.95,
+        2.4,
+        3
+       ]
+      },
+      "N": {
+       "pick": [
+        200,
+        250
+       ]
+      },
+      "T1": {
+       "pick": [
+        1000,
+        1200
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.25,
+        0.3
+       ]
+      }
+     },
+     "calc": {
+      "S": "(d1+d2)/2000",
+      "L": "pi*S+2*x+S^2/x",
+      "al": "asin(S/x)",
+      "th": "pi+2*al",
+      "R": "exp(mu*th)",
+      "T2": "T1/R",
+      "v": "pi*d1/1000*N/60",
+      "P": "(T1-T2)*v/1000"
+     },
+     "ensure": [
+      "S < x"
+     ],
+     "stem": "Pulleys {{d1}} mm and {{d2}} mm on shafts {{x}} m apart are joined by a crossed belt. The larger pulley turns at {{N}} r.p.m.; maximum belt tension {{T1}} N; $\\mu$ = {{mu}}.",
+     "parts": [
+      {
+       "ask": "Find the belt length.",
+       "hint": "$L = \\pi(r_1 + r_2) + 2x + (r_1 + r_2)^2/x$",
+       "work": "$L = {{L:3}}$ m",
+       "answers": [
+        {
+         "label": "L",
+         "value": "L",
+         "unit": "m",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the angle of contact.",
+       "hint": "$\\sin\\alpha = (r_1 + r_2)/x$, $\\theta = \\pi + 2\\alpha$",
+       "work": "$\\theta = {{th:3}}$ rad",
+       "answers": [
+        {
+         "label": "θ",
+         "value": "th",
+         "unit": "rad",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the power transmitted.",
+       "hint": "$T_2 = T_1/e^{\\mu\\theta}$; $P = (T_1 - T_2)v$",
+       "work": "$T_2 = {{T2:0}}$ N; $v = {{v:3}}$ m/s; $P = {{P:3}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB3",
+     "type": "numeric",
+     "vars": {
+      "t": {
+       "pick": [
+        8,
+        9,
+        10
+       ]
+      },
+      "b": {
+       "pick": [
+        200,
+        250
+       ]
+      },
+      "D": {
+       "pick": [
+        0.9,
+        1.0,
+        1.2
+       ]
+      },
+      "N": {
+       "pick": [
+        300,
+        336
+       ]
+      },
+      "arc": {
+       "pick": [
+        120,
+        150
+       ]
+      },
+      "sig": {
+       "pick": [
+        2,
+        2.5
+       ]
+      },
+      "rho": {
+       "pick": [
+        980,
+        1000
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.3,
+        0.35
+       ]
+      }
+     },
+     "calc": {
+      "v": "pi*D*N/60",
+      "T": "sig*b*t",
+      "m": "b*t*rho/1e6",
+      "Tc": "m*v^2",
+      "T1": "T-Tc",
+      "R": "exp(mu*arc*pi/180)",
+      "T2": "T1/R",
+      "P": "(T1-T2)*v/1000"
+     },
+     "ensure": [
+      "T1 > 0"
+     ],
+     "stem": "A leather belt {{t}} mm × {{b}} mm drives a {{D}} m pulley at {{N}} r.p.m. The arc of contact is {{arc}}°, the tight-side stress {{sig}} MPa, density {{rho}} kg/m³, $\\mu$ = {{mu}}.",
+     "parts": [
+      {
+       "ask": "Find the centrifugal tension.",
+       "hint": "$m = bt\\rho$; $T_C = mv^2$",
+       "work": "$v = {{v:2}}$ m/s; $m = {{m:3}}$ kg/m; $T_C = {{Tc:0}}$ N",
+       "answers": [
+        {
+         "label": "T_C",
+         "value": "Tc",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the power capacity.",
+       "hint": "$T_1 = \\sigma bt - T_C$; $T_2 = T_1/e^{\\mu\\theta}$",
+       "work": "$T_1 = {{T1:0}}$; $T_2 = {{T2:0}}$ N; $P = {{P:2}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB4",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        20,
+        30
+       ]
+      },
+      "D": {
+       "pick": [
+        1.2,
+        1.5
+       ]
+      },
+      "N": {
+       "pick": [
+        300,
+        360
+       ]
+      },
+      "th": {
+       "pick": [
+        160,
+        165,
+        170
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.3,
+        0.35
+       ]
+      },
+      "t": {
+       "pick": [
+        9.5,
+        10
+       ]
+      },
+      "rho": {
+       "pick": [
+        1000,
+        1100
+       ]
+      },
+      "sig": {
+       "pick": [
+        2.5,
+        2.8
+       ]
+      }
+     },
+     "calc": {
+      "v": "pi*D*N/60",
+      "dT": "P*1000/v",
+      "R": "exp(mu*th*pi/180)",
+      "T1": "dT*R/(R-1)",
+      "b": "T1/(sig*t-rho*t/1e6*v^2)"
+     },
+     "ensure": [
+      "sig*t > rho*t/1e6*v^2"
+     ],
+     "stem": "A flat belt transmits {{P}} kW from a {{D}} m pulley at {{N}} r.p.m.; arc of contact {{th}}°; $\\mu$ = {{mu}}; thickness {{t}} mm; density {{rho}} kg/m³; allowable stress {{sig}} MPa. Include centrifugal tension.",
+     "parts": [
+      {
+       "ask": "Find the tight-side tension $T_1$.",
+       "hint": "$T_1 - T_2 = P/v$ with $T_1/T_2 = e^{\\mu\\theta}$",
+       "work": "$v = {{v:2}}$; $T_1 - T_2 = {{dT:0}}$; $T_1 = {{T1:0}}$ N",
+       "answers": [
+        {
+         "label": "T_1",
+         "value": "T1",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the belt width.",
+       "hint": "$T_1 + \\rho t v^2 b = \\sigma t b$",
+       "work": "$b = {{b:1}}$ mm",
+       "answers": [
+        {
+         "label": "b",
+         "value": "b",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB5",
+     "type": "numeric",
+     "vars": {
+      "b": {
+       "pick": [
+        100,
+        125
+       ]
+      },
+      "t": {
+       "pick": [
+        8,
+        10
+       ]
+      },
+      "v": {
+       "pick": [
+        15,
+        16.67,
+        18
+       ]
+      },
+      "k": {
+       "pick": [
+        1.8,
+        2
+       ]
+      },
+      "sig": {
+       "pick": [
+        1.6,
+        2
+       ]
+      },
+      "rho": {
+       "pick": [
+        1000
+       ]
+      }
+     },
+     "calc": {
+      "T": "sig*b*t",
+      "m": "b*t*rho/1e6",
+      "T1": "T-m*v^2",
+      "T2": "T1/(1+k)",
+      "P": "(T1-T2)*v/1000",
+      "vm": "sqrt(T/(3*m))",
+      "T1m": "2*T/3",
+      "Pm": "T1m*k/(1+k)*vm/1000"
+     },
+     "ensure": [
+      "T1 > 0"
+     ],
+     "stem": "A belt {{b}} mm × {{t}} mm runs at {{v}} m/s. The net driving tension is {{k}} times the slack-side tension. Safe stress {{sig}} MPa; density {{rho}} kg/m³.",
+     "parts": [
+      {
+       "ask": "Find the power at this speed.",
+       "hint": "$T_1 = \\sigma bt - mv^2$; $T_1 - T_2 = kT_2$",
+       "work": "$T_1 = {{T1:0}}$; $T_2 = {{T2:0}}$; $P = {{P:2}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the speed for maximum power and that maximum power.",
+       "hint": "$v = \\sqrt{T/3m}$, $T_1 = 2T/3$",
+       "work": "$v = {{vm:2}}$ m/s; $P_{max} = {{Pm:2}}$ kW",
+       "answers": [
+        {
+         "label": "v",
+         "value": "vm",
+         "unit": "m/s",
+         "dp": 2
+        },
+        {
+         "label": "P_max",
+         "value": "Pm",
+         "unit": "kW",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB6",
+     "type": "numeric",
+     "vars": {
+      "x": {
+       "pick": [
+        4.8,
+        4,
+        5
+       ]
+      },
+      "d1": {
+       "pick": [
+        1.5,
+        1.2
+       ]
+      },
+      "d2": {
+       "pick": [
+        1,
+        0.8
+       ]
+      },
+      "T0": {
+       "pick": [
+        2500,
+        3000
+       ]
+      },
+      "m": {
+       "pick": [
+        1.2,
+        1.5
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.3,
+        0.25
+       ]
+      },
+      "N": {
+       "pick": [
+        400,
+        360
+       ]
+      }
+     },
+     "calc": {
+      "v": "pi*d2*N/60",
+      "Tc": "m*v^2",
+      "S": "2*T0-2*Tc",
+      "th": "pi-2*asin((d1-d2)/(2*x))",
+      "R": "exp(mu*th)",
+      "T2": "S/(1+R)",
+      "T1": "S-T2",
+      "P": "(T1-T2)*v/1000"
+     },
+     "ensure": [
+      "S > 0",
+      "d1 > d2"
+     ],
+     "stem": "An open belt joins pulleys {{d1}} m and {{d2}} m on centres {{x}} m apart. Initial tension {{T0}} N; belt mass {{m}} kg/m; $\\mu$ = {{mu}}; the smaller pulley turns at {{N}} r.p.m. Include centrifugal tension.",
+     "parts": [
+      {
+       "ask": "Find $T_1 + T_2$.",
+       "hint": "$T_1 + T_2 = 2T_0 - 2T_C$",
+       "work": "$v = {{v:2}}$; $T_C = {{Tc:1}}$; sum $= {{S:0}}$ N",
+       "answers": [
+        {
+         "label": "T_1+T_2",
+         "value": "S",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the power transmitted.",
+       "hint": "$\\theta = \\pi - 2\\alpha$ on the small pulley",
+       "work": "$\\theta = {{th:3}}$; $T_1 = {{T1:0}}$; $T_2 = {{T2:0}}$; $P = {{P:2}}$ kW",
+       "answers": [
+        {
+         "label": "P",
+         "value": "P",
+         "unit": "kW",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "FB7",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        20,
+        15,
+        25
+       ]
+      },
+      "N": {
+       "pick": [
+        300,
+        250
+       ]
+      },
+      "n": {
+       "pick": [
+        4,
+        6
+       ]
+      },
+      "sb": {
+       "pick": [
+        15
+       ]
+      }
+     },
+     "calc": {
+      "T": "P*1e6*60/(2*pi*N)",
+      "M": "2*T/n",
+      "b1": "(8*M/(pi*sb))^(1/3)",
+      "a1": "2*b1"
+     },
+     "ensure": [
+      "T > 0"
+     ],
+     "stem": "A cast iron pulley transmits {{P}} kW at {{N}} r.p.m. through {{n}} straight elliptical arms with the major axis twice the minor axis. Allowable bending stress {{sb}} MPa.",
+     "parts": [
+      {
+       "ask": "Find the bending moment on one arm at the hub.",
+       "hint": "half the arms carry the torque: $M = 2T/n$",
+       "work": "$T = {{T:0}}$ N·mm; $M = {{M:0}}$ N·mm",
+       "answers": [
+        {
+         "label": "M",
+         "value": "M",
+         "unit": "N·mm",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the minor and major axes.",
+       "hint": "$Z = \\frac{\\pi}{8}b_1^3$",
+       "work": "$b_1 = {{b1:1}}$; $a_1 = {{a1:1}}$ mm",
+       "answers": [
+        {
+         "label": "b_1",
+         "value": "b1",
+         "unit": "mm",
+         "dp": 1
+        },
+        {
+         "label": "a_1",
+         "value": "a1",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "FBT1",
+     "type": "recall",
+     "ask": "Slip",
+     "reveal": "Loss of grip so the driver moves without fully carrying the belt; lowers the velocity ratio."
+    },
+    {
+     "id": "FBT2",
+     "type": "recall",
+     "ask": "Creep",
+     "reveal": "Relative motion from the belt stretching on the tight side and contracting on the slack side."
+    },
+    {
+     "id": "FBT3",
+     "type": "recall",
+     "ask": "Crowning",
+     "reveal": "Slight convexity of the pulley rim that keeps the belt central; about 9 mm per 300 mm face."
+    },
+    {
+     "id": "FBT4",
+     "type": "recall",
+     "ask": "Initial tension",
+     "reveal": "Tension given to the belt at rest so it grips the pulleys."
+    },
+    {
+     "id": "FBT5",
+     "type": "recall",
+     "ask": "Fast and loose pulley",
+     "reveal": "Fast pulley keyed to the shaft, loose pulley free on it; the belt is shifted to stop the machine."
+    },
+    {
+     "id": "FBT6",
+     "type": "recall",
+     "ask": "Centrifugal tension",
+     "reveal": "Extra tension $mv^2$ on both sides from the belt running round the pulley."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "FBQ1",
+     "type": "recall",
+     "ask": "Which side of a horizontal open belt should be the tight side?",
+     "reveal": "The lower side, so the slack side sags on top and raises the arc of contact."
+    },
+    {
+     "id": "FBQ2",
+     "type": "recall",
+     "ask": "Light, medium and heavy drive speeds?",
+     "reveal": "Up to 10 m/s; 10 to 22 m/s; above 22 m/s."
+    },
+    {
+     "id": "FBQ3",
+     "type": "recall",
+     "ask": "Which side of a leather belt goes on the pulley?",
+     "reveal": "The hair side."
+    },
+    {
+     "id": "FBQ4",
+     "type": "recall",
+     "ask": "When do the pulleys differ in μθ, which governs?",
+     "reveal": "The pulley with the smaller μθ."
+    },
+    {
+     "id": "FBQ5",
+     "type": "recall",
+     "ask": "Effect of centrifugal tension on power?",
+     "reveal": "None; it only uses up part of the allowable tension."
+    },
+    {
+     "id": "FBQ6",
+     "type": "recall",
+     "ask": "Minimum centre distance and speed for a crossed belt?",
+     "reveal": "20 times belt width; under 15 m/s."
+    },
+    {
+     "id": "FBQ7",
+     "type": "recall",
+     "ask": "Steel pulleys compared with cast iron?",
+     "reveal": "40 to 60% lighter, for high speeds."
+    }
+   ]
+  }
+ ]
+}

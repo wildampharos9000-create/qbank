@@ -1,0 +1,808 @@
+{
+ "id": "md2-clutches",
+ "title": "Clutches",
+ "lesson": "Khurmi Ch. 24 Clutches",
+ "subject": "Machine Design 2",
+ "reviewer": "15.8 Clutches",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "CLF1",
+     "type": "recall",
+     "ask": "Uniform pressure: p and mean radius",
+     "reveal": "$p = W/\\pi(r_1^2 - r_2^2)$; $R = \\frac{2}{3}\\frac{r_1^3 - r_2^3}{r_1^2 - r_2^2}$"
+    },
+    {
+     "id": "CLF2",
+     "type": "recall",
+     "ask": "Uniform wear: relation, force and mean radius",
+     "reveal": "$p\\,r = C$; $W = 2\\pi C(r_1 - r_2)$; $R = (r_1 + r_2)/2$"
+    },
+    {
+     "id": "CLF3",
+     "type": "recall",
+     "ask": "Pressure extremes at uniform wear",
+     "reveal": "$p_{max} = C/r_2$ (inner); $p_{min} = C/r_1$ (outer)"
+    },
+    {
+     "id": "CLF4",
+     "type": "recall",
+     "ask": "Clutch torque",
+     "reveal": "$T = n\\mu W R$"
+    },
+    {
+     "id": "CLF5",
+     "type": "recall",
+     "ask": "Pairs of surfaces, single plate and multiple disc",
+     "reveal": "single plate $n = 2$; multiple disc $n = n_1 + n_2 - 1$"
+    },
+    {
+     "id": "CLF6",
+     "type": "recall",
+     "ask": "Cone clutch torque, uniform wear",
+     "reveal": "$T = \\mu W R\\operatorname{cosec}\\alpha = \\mu W_n R = 2\\pi\\mu p_n R^2 b$"
+    },
+    {
+     "id": "CLF7",
+     "type": "recall",
+     "ask": "Cone clutch engaging force",
+     "reveal": "$W_e = W_n(\\sin\\alpha + 0.25\\mu\\cos\\alpha)$"
+    },
+    {
+     "id": "CLF8",
+     "type": "recall",
+     "ask": "Free disengagement of a cone clutch",
+     "reveal": "$\\tan\\alpha > \\mu$; otherwise $W_d = W_n(\\mu\\cos\\alpha - \\sin\\alpha)$"
+    },
+    {
+     "id": "CLF9",
+     "type": "recall",
+     "ask": "Heat per engagement",
+     "reveal": "$Q = T\\theta$, $\\theta$ = slip angle $\\theta_0 - \\theta_e$"
+    },
+    {
+     "id": "CLF10",
+     "type": "recall",
+     "ask": "Centrifugal clutch shoe forces",
+     "reveal": "$P_c = m\\omega^2 r$; $P_s = m\\omega_1^2 r = \\frac{9}{16}m\\omega^2 r$; $T = n\\mu(P_c - P_s)R$; $lbp = P_c - P_s$"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "CL1",
+     "type": "numeric",
+     "vars": {
+      "W": {
+       "pick": [
+        3000,
+        4000,
+        5000
+       ]
+      },
+      "r1": {
+       "pick": [
+        100,
+        120,
+        150
+       ]
+      },
+      "r2": {
+       "pick": [
+        50,
+        60,
+        75
+       ]
+      }
+     },
+     "calc": {
+      "C": "W/(2*pi*(r1-r2))",
+      "pmax": "C/r2",
+      "pmin": "C/r1",
+      "pav": "W/(pi*(r1^2-r2^2))"
+     },
+     "ensure": [
+      "r1 > r2",
+      "r1/r2 <= 2.5"
+     ],
+     "stem": "A plate clutch has an axial force of {{W}} N, inside radius {{r2}} mm and outside radius {{r1}} mm. Assume uniform wear.",
+     "parts": [
+      {
+       "ask": "Find the maximum pressure.",
+       "hint": "$W = 2\\pi C(r_1 - r_2)$; $p_{max} = C/r_2$",
+       "work": "$C = {{C:2}}$ N/mm; $p_{max} = {{pmax:4}}$ N/mm²",
+       "answers": [
+        {
+         "label": "p_max",
+         "value": "pmax",
+         "unit": "N/mm²",
+         "dp": 4
+        }
+       ]
+      },
+      {
+       "ask": "Find the minimum pressure.",
+       "hint": "$p_{min} = C/r_1$",
+       "work": "$p_{min} = {{pmin:4}}$ N/mm²",
+       "answers": [
+        {
+         "label": "p_min",
+         "value": "pmin",
+         "unit": "N/mm²",
+         "dp": 4
+        }
+       ]
+      },
+      {
+       "ask": "Find the average pressure.",
+       "hint": "$W/\\pi(r_1^2 - r_2^2)$",
+       "work": "$p_{av} = {{pav:3}}$ N/mm²",
+       "answers": [
+        {
+         "label": "p_av",
+         "value": "pav",
+         "unit": "N/mm²",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL2",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        90,
+        110,
+        130
+       ]
+      },
+      "N": {
+       "pick": [
+        1250,
+        1500
+       ]
+      },
+      "d1": {
+       "pick": [
+        300,
+        320
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.4,
+        0.35
+       ]
+      },
+      "p": {
+       "pick": [
+        0.17,
+        0.2
+       ]
+      }
+     },
+     "calc": {
+      "T": "P*1000*60/(2*pi*N)*1000",
+      "r1": "d1/2",
+      "k": "2*mu*p*pi*2/3",
+      "r23": "r1^3-T/k",
+      "r2": "r23^(1/3)",
+      "W": "p*pi*(r1^2-r2^2)",
+      "Tw": "2*mu*W*(r1+r2)/2/1000",
+      "pm": "W/(2*pi*r2*(r1-r2))"
+     },
+     "ensure": [
+      "r23 > 0",
+      "r2 > 0.3*r1",
+      "r2 < 0.9*r1"
+     ],
+     "stem": "A plate clutch with one driving plate effective on both sides transmits {{P}} kW at {{N}} r.p.m. Outer diameter {{d1}} mm; $\\mu$ = {{mu}}. Assume uniform pressure {{p}} N/mm² for the design.",
+     "parts": [
+      {
+       "ask": "Find the inner radius.",
+       "hint": "$T = 2\\mu W\\cdot\\frac{2}{3}\\frac{r_1^3 - r_2^3}{r_1^2 - r_2^2}$ with $W = p\\pi(r_1^2 - r_2^2)$",
+       "work": "$T = {{T:0}}$ N·mm; $r_2 = {{r2:1}}$ mm",
+       "answers": [
+        {
+         "label": "r_2",
+         "value": "r2",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "With the same thrust at uniform wear, find the torque.",
+       "hint": "$T = 2\\mu W(r_1 + r_2)/2$",
+       "work": "$W = {{W:0}}$ N; $T = {{Tw:1}}$ N·m",
+       "answers": [
+        {
+         "label": "T",
+         "value": "Tw",
+         "unit": "N·m",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the maximum pressure at uniform wear.",
+       "hint": "$W = 2\\pi p_{max}r_2(r_1 - r_2)$",
+       "work": "$p_{max} = {{pm:3}}$ N/mm²",
+       "answers": [
+        {
+         "label": "p_max",
+         "value": "pm",
+         "unit": "N/mm²",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL3",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        20,
+        25,
+        30
+       ]
+      },
+      "N": {
+       "pick": [
+        2400,
+        3000
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.255,
+        0.3
+       ]
+      },
+      "k": {
+       "pick": [
+        1.25,
+        1.5
+       ]
+      },
+      "pm": {
+       "pick": [
+        0.1,
+        0.08
+       ]
+      }
+     },
+     "calc": {
+      "T": "P*1000*60/(2*pi*N)*1000",
+      "c": "2*pi*pm*(k-1)",
+      "Rf": "(1+k)/2",
+      "r23": "T/(2*mu*c*Rf)",
+      "r2": "r23^(1/3)",
+      "r1": "k*r2",
+      "W": "c*r2^2"
+     },
+     "ensure": [
+      "r2 > 60",
+      "r2 < 130"
+     ],
+     "stem": "A single plate clutch, both sides effective, transmits {{P}} kW at {{N}} r.p.m.; $\\mu$ = {{mu}}; $d_1/d_2$ = {{k}}; $p_{max}$ = {{pm}} N/mm². Uniform wear.",
+     "parts": [
+      {
+       "ask": "Find the outer diameter.",
+       "hint": "$W = 2\\pi p_{max}r_2(r_1 - r_2)$, $R = (r_1 + r_2)/2$; solve $T = 2\\mu W R$ for $r_2$",
+       "work": "$r_2 = {{r2:1}}$; $r_1 = {{r1:1}}$ mm; $d_1 = 2r_1$",
+       "answers": [
+        {
+         "label": "d_1",
+         "value": "r1*2",
+         "unit": "mm",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the spring thrust.",
+       "hint": "$W = 2\\pi p_{max}r_2(r_1 - r_2)$",
+       "work": "$W = {{W:0}}$ N",
+       "answers": [
+        {
+         "label": "W",
+         "value": "W",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL4",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        4.5,
+        6,
+        7.5
+       ]
+      },
+      "N": {
+       "pick": [
+        750,
+        900
+       ]
+      },
+      "r2": {
+       "pick": [
+        40,
+        50
+       ]
+      },
+      "r1": {
+       "pick": [
+        70,
+        80
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.1,
+        0.08
+       ]
+      },
+      "pav": {
+       "pick": [
+        0.35,
+        0.4
+       ]
+      }
+     },
+     "calc": {
+      "T": "P*1000*60/(2*pi*N)*1000",
+      "R": "(r1+r2)/2",
+      "W": "pav*pi*(r1^2-r2^2)",
+      "nraw": "T/(mu*W*R)",
+      "n": "2*round(nraw/2+0.49,0)",
+      "Wa": "T/(n*mu*R)",
+      "pa": "Wa/(pi*(r1^2-r2^2))",
+      "pmx": "Wa/(2*pi*r2*(r1-r2))"
+     },
+     "ensure": [
+      "nraw > 1",
+      "r1 > r2"
+     ],
+     "stem": "A multiple disc clutch, steel on bronze in oil, transmits {{P}} kW at {{N}} r.p.m.; $r_2$ = {{r2}} mm, $r_1$ = {{r1}} mm; $\\mu$ = {{mu}}; allowable average pressure {{pav}} N/mm². Uniform wear. Round the pair count up to an even number.",
+     "parts": [
+      {
+       "ask": "Find the number of pairs of contact surfaces.",
+       "hint": "$n = T/(\\mu W R)$, then round up to even",
+       "work": "$n$ calculated = {{nraw:2}}; use {{n:0}} pairs",
+       "answers": [
+        {
+         "label": "n",
+         "value": "n",
+         "unit": "",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the actual axial force.",
+       "hint": "$W' = T/(n\\mu R)$",
+       "work": "$W' = {{Wa:0}}$ N",
+       "answers": [
+        {
+         "label": "W'",
+         "value": "Wa",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the actual maximum pressure.",
+       "hint": "$p_{max} = W'/[2\\pi r_2(r_1 - r_2)]$",
+       "work": "$p_{max} = {{pmx:3}}$ N/mm²",
+       "answers": [
+        {
+         "label": "p_max",
+         "value": "pmx",
+         "unit": "N/mm²",
+         "dp": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL5",
+     "type": "numeric",
+     "vars": {
+      "alpha": {
+       "pick": [
+        12,
+        12.5,
+        15
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.2,
+        0.3
+       ]
+      },
+      "D": {
+       "pick": [
+        80,
+        100
+       ]
+      },
+      "W": {
+       "pick": [
+        200,
+        250
+       ]
+      },
+      "m": {
+       "pick": [
+        14,
+        18
+       ]
+      },
+      "k": {
+       "pick": [
+        0.16,
+        0.2
+       ]
+      },
+      "N": {
+       "pick": [
+        900,
+        1200
+       ]
+      }
+     },
+     "calc": {
+      "R": "D/2",
+      "T": "mu*W*R/sind(alpha)/1000",
+      "I": "m*k^2",
+      "a": "T/I",
+      "w": "2*pi*N/60",
+      "t": "w/a",
+      "E": "T*w/2*t"
+     },
+     "ensure": [
+      "t < 8",
+      "t > 1"
+     ],
+     "stem": "A cone clutch has effective diameter {{D}} mm, semi-angle {{alpha}}°, $\\mu$ = {{mu}}, axial force {{W}} N. It joins a motor at {{N}} r.p.m. to a stationary flywheel of mass {{m}} kg and radius of gyration {{k}} m.",
+     "parts": [
+      {
+       "ask": "Find the slipping torque.",
+       "hint": "$T = \\mu W R\\operatorname{cosec}\\alpha$",
+       "work": "$T = {{T:3}}$ N·m",
+       "answers": [
+        {
+         "label": "T",
+         "value": "T",
+         "unit": "N·m",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the time to reach full speed.",
+       "hint": "$I = mk^2$; $\\alpha = T/I$; $t = \\omega/\\alpha$",
+       "work": "$I = {{I:4}}$; $t = {{t:2}}$ s",
+       "answers": [
+        {
+         "label": "t",
+         "value": "t",
+         "unit": "s",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the energy lost in slipping.",
+       "hint": "$T\\times\\frac{\\omega}{2}t$",
+       "work": "$E = {{E:0}}$ N·m",
+       "answers": [
+        {
+         "label": "E",
+         "value": "E",
+         "unit": "J",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL6",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        30,
+        45,
+        55
+       ]
+      },
+      "N": {
+       "pick": [
+        750,
+        1000
+       ]
+      },
+      "alpha": {
+       "pick": [
+        12,
+        12.5
+       ]
+      },
+      "D": {
+       "pick": [
+        500,
+        450
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.2,
+        0.25
+       ]
+      },
+      "pn": {
+       "pick": [
+        0.1,
+        0.08
+       ]
+      }
+     },
+     "calc": {
+      "R": "D/2",
+      "T": "P*1000*60/(2*pi*N)*1000",
+      "b": "T/(2*pi*mu*pn*R^2)",
+      "Wn": "pn*2*pi*R*b",
+      "We": "Wn*(sind(alpha)+0.25*mu*cosd(alpha))"
+     },
+     "ensure": [
+      "b > 30",
+      "b < 120"
+     ],
+     "stem": "A cone clutch built into a flywheel transmits {{P}} kW at {{N}} r.p.m.; face angle {{alpha}}°; mean diameter {{D}} mm; $\\mu$ = {{mu}}; normal pressure not above {{pn}} N/mm².",
+     "parts": [
+      {
+       "ask": "Find the face width.",
+       "hint": "$T = 2\\pi\\mu p_n R^2 b$",
+       "work": "$T = {{T:0}}$ N·mm; $b = {{b:1}}$ mm",
+       "answers": [
+        {
+         "label": "b",
+         "value": "b",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the axial spring force to engage.",
+       "hint": "$W_e = W_n(\\sin\\alpha + 0.25\\mu\\cos\\alpha)$",
+       "work": "$W_n = {{Wn:0}}$ N; $W_e = {{We:0}}$ N",
+       "answers": [
+        {
+         "label": "W_e",
+         "value": "We",
+         "unit": "N",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CL7",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        15,
+        22.5,
+        18
+       ]
+      },
+      "N": {
+       "pick": [
+        900,
+        750
+       ]
+      },
+      "n": {
+       "pick": [
+        4
+       ]
+      },
+      "R": {
+       "pick": [
+        150,
+        120
+       ]
+      },
+      "r": {
+       "pick": [
+        120,
+        100
+       ]
+      },
+      "mu": {
+       "pick": [
+        0.25
+       ]
+      }
+     },
+     "calc": {
+      "w": "2*pi*N/60",
+      "w1": "0.75*w",
+      "Pc": "w^2*r/1000",
+      "Ps": "w1^2*r/1000",
+      "T": "P*1000*60/(2*pi*N)",
+      "m": "T/(mu*(Pc-Ps)*R/1000*n)",
+      "l": "pi/3*R",
+      "b": "m*(Pc-Ps)/(l*0.1)"
+     },
+     "ensure": [
+      "r < R",
+      "m > 1",
+      "m < 9"
+     ],
+     "stem": "A centrifugal clutch transmits {{P}} kW at {{N}} r.p.m. with {{n}} shoes; engagement begins at 3/4 of the running speed; rim radius {{R}} mm; shoe centre of gravity at {{r}} mm; $\\mu$ = {{mu}}; shoe pressure 0.1 N/mm²; arc of contact 60°.",
+     "parts": [
+      {
+       "ask": "Find the mass of each shoe.",
+       "hint": "$T = n\\mu(P_c - P_s)R$, $P_c = m\\omega^2 r$, $P_s = m\\omega_1^2 r$",
+       "work": "$P_c = {{Pc:1}}\\,m$; $P_s = {{Ps:1}}\\,m$; $m = {{m:2}}$ kg",
+       "answers": [
+        {
+         "label": "m",
+         "value": "m",
+         "unit": "kg",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the width of each shoe.",
+       "hint": "$l = \\pi R/3$; $lbp = P_c - P_s$",
+       "work": "$l = {{l:1}}$ mm; $b = {{b:1}}$ mm",
+       "answers": [
+        {
+         "label": "b",
+         "value": "b",
+         "unit": "mm",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "CLT1",
+     "type": "recall",
+     "ask": "Jaw clutch",
+     "reveal": "Positive clutch of two interlocking halves; square jaws drive either way, spiral jaws one way."
+    },
+    {
+     "id": "CLT2",
+     "type": "recall",
+     "ask": "Axial friction clutch",
+     "reveal": "Clutch pressed together along the shaft: disc and cone clutches."
+    },
+    {
+     "id": "CLT3",
+     "type": "recall",
+     "ask": "Radial friction clutch",
+     "reveal": "Clutch pressed outward by centrifugal force: the centrifugal clutch."
+    },
+    {
+     "id": "CLT4",
+     "type": "recall",
+     "ask": "Uniform wear",
+     "reveal": "Condition after wearing in, $p\\,V$ constant, so $p\\,r = C$; used for design."
+    },
+    {
+     "id": "CLT5",
+     "type": "recall",
+     "ask": "Slip period",
+     "reveal": "Time during engagement while the two sides turn at different speeds; heat is made then."
+    },
+    {
+     "id": "CLT6",
+     "type": "recall",
+     "ask": "Pressure plate",
+     "reveal": "Spring-loaded plate that presses the clutch plate against the flywheel."
+    },
+    {
+     "id": "CLT7",
+     "type": "recall",
+     "ask": "Ferrodo",
+     "reveal": "Common friction lining on both sides of a clutch plate."
+    },
+    {
+     "id": "CLT8",
+     "type": "recall",
+     "ask": "Semi-cone angle",
+     "reveal": "Angle $\\alpha$ of the cone face with the clutch axis."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "CLQ1",
+     "type": "recall",
+     "ask": "Which pressure theory gives the higher torque?",
+     "reveal": "Uniform pressure; uniform wear is the safer design basis."
+    },
+    {
+     "id": "CLQ2",
+     "type": "recall",
+     "ask": "Where is the pressure greatest at uniform wear?",
+     "reveal": "At the inner radius, $p_{max} = C/r_2$."
+    },
+    {
+     "id": "CLQ3",
+     "type": "recall",
+     "ask": "Pairs of surfaces in a multiple disc clutch with $n_1$ and $n_2$ discs?",
+     "reveal": "$n_1 + n_2 - 1$."
+    },
+    {
+     "id": "CLQ4",
+     "type": "recall",
+     "ask": "Which jaw clutch can be engaged while running?",
+     "reveal": "The spiral jaw clutch (one direction only)."
+    },
+    {
+     "id": "CLQ5",
+     "type": "recall",
+     "ask": "Why is the cone engaging force larger than the running force?",
+     "reveal": "Sliding adds $\\mu W_n\\cos\\alpha$, taken as 25% effective."
+    },
+    {
+     "id": "CLQ6",
+     "type": "recall",
+     "ask": "Condition for free release of a cone clutch?",
+     "reveal": "$\\tan\\alpha > \\mu$."
+    },
+    {
+     "id": "CLQ7",
+     "type": "recall",
+     "ask": "What presses the shoe of a centrifugal clutch on the rim?",
+     "reveal": "The difference of centrifugal force and spring force."
+    },
+    {
+     "id": "CLQ8",
+     "type": "recall",
+     "ask": "Lining properties wanted?",
+     "reveal": "High and uniform friction, unaffected by oil and moisture, heat resistant, high conductivity, wear resistant."
+    }
+   ]
+  }
+ ]
+}

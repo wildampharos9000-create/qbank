@@ -1,0 +1,666 @@
+{
+ "id": "ppe-geothermal-alco",
+ "title": "Geothermal Power Plants, ALCO board problems",
+ "lesson": "9.11 Geothermal Power Plants (ALCO additions)",
+ "subject": "Power Plant Engineering",
+ "reviewer": "9.11 Geothermal Power Plants - ALCO additions",
+ "sections": [
+  {
+   "title": "Formulas from memory",
+   "items": [
+    {
+     "id": "GAF1",
+     "type": "recall",
+     "ask": "Steam fraction when the tank enthalpies are given",
+     "reveal": "$x = \\dfrac{h_1 - h_f}{h_g - h_f}$ (or $h_{fg}$ in the denominator); $\\dot m_s = x\\,\\dot m_g$"
+    },
+    {
+     "id": "GAF2",
+     "type": "recall",
+     "ask": "Overall plant efficiency in the ALCO key",
+     "reveal": "$\\eta_o = \\dfrac{\\text{output}}{\\dot m_g\\,h_1}$, the whole well-water flow times its enthalpy"
+    },
+    {
+     "id": "GAF3",
+     "type": "recall",
+     "ask": "Steam flow from the electrical output",
+     "reveal": "$\\dot m_s = \\dfrac{EP}{\\eta_g\\,\\eta_T\\,(h_3 - h_4)}$ when $h_3 - h_4$ is the ideal drop"
+    },
+    {
+     "id": "GAF4",
+     "type": "recall",
+     "ask": "Number of wells",
+     "reveal": "$n = \\dot m_g/\\dot m_{\\text{well}}$, rounded up unless the result is whole"
+    },
+    {
+     "id": "GAF5",
+     "type": "recall",
+     "ask": "Turbine exhaust enthalpy from the turbine power",
+     "reveal": "$h_4 = h_3 - W_T/\\dot m_s$"
+    },
+    {
+     "id": "GAF6",
+     "type": "recall",
+     "ask": "Absolute pressure from a vacuum in inches of mercury",
+     "reveal": "$P = (B - \\text{vac})\\dfrac{0.101325}{29.92}$ MPa, with $B$ and the vacuum in in Hg"
+    }
+   ]
+  },
+  {
+   "title": "Problems with fresh numbers",
+   "items": [
+    {
+     "id": "GAN1",
+     "type": "numeric",
+     "vars": {
+      "mg": {
+       "pick": [
+        1500000,
+        1200000,
+        1800000
+       ]
+      },
+      "x": {
+       "pick": [
+        0.3,
+        0.25,
+        0.2
+       ]
+      },
+      "dh": {
+       "pick": [
+        700,
+        650,
+        600
+       ]
+      }
+     },
+     "calc": {
+      "ms": "x*mg/3600",
+      "W": "ms*dh/1000"
+     },
+     "ensure": [
+      "ms > 0"
+     ],
+     "stem": "Ground water flows at {{mg}} kg/h in a geothermal plant. The quality after throttling is {{x}}. The enthalpy change of the steam across the turbine is {{dh}} kJ/kg.",
+     "parts": [
+      {
+       "ask": "Find the steam flow in kg/s.",
+       "hint": "$\\dot m_s = x\\dot m_g$",
+       "work": "$\\dot m_s = {{x}}({{mg}})/3600 = {{ms:2}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_s",
+         "value": "ms",
+         "unit": "kg/s",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the turbine power in MW.",
+       "hint": "$W_T = \\dot m_s\\Delta h$",
+       "work": "$W_T = {{ms:2}}({{dh}}) = {{W:2}}$ MW",
+       "answers": [
+        {
+         "label": "W_T",
+         "value": "W",
+         "unit": "MW",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN2",
+     "type": "numeric",
+     "vars": {
+      "h1": {
+       "pick": [
+        700,
+        650,
+        750
+       ]
+      },
+      "hf": {
+       "pick": [
+        500,
+        480,
+        520
+       ]
+      },
+      "hg": {
+       "pick": [
+        2750,
+        2700,
+        2780
+       ]
+      },
+      "mg": {
+       "pick": [
+        45,
+        60,
+        80
+       ]
+      }
+     },
+     "calc": {
+      "x": "(h1-hf)/(hg-hf)",
+      "ms": "x*mg"
+     },
+     "ensure": [
+      "h1 > hf",
+      "h1 < hg"
+     ],
+     "stem": "Ground water of enthalpy {{h1}} kJ/kg enters a flash tank. The hot water in the tank has $h_f$ = {{hf}} kJ/kg and the steam to the turbine has $h_g$ = {{hg}} kJ/kg. The ground-water flow is {{mg}} kg/s.",
+     "parts": [
+      {
+       "ask": "Find the steam fraction.",
+       "hint": "$x = (h_1 - h_f)/(h_g - h_f)$",
+       "work": "$x = ({{h1}} - {{hf}})/({{hg}} - {{hf}}) = {{x:4}}$",
+       "answers": [
+        {
+         "label": "x",
+         "value": "x",
+         "unit": "",
+         "dp": 4
+        }
+       ]
+      },
+      {
+       "ask": "Find the steam flow to the turbine.",
+       "hint": "$\\dot m_s = x\\dot m_g$",
+       "work": "$\\dot m_s = {{x:4}}({{mg}}) = {{ms:2}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_s",
+         "value": "ms",
+         "unit": "kg/s",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN3",
+     "type": "numeric",
+     "vars": {
+      "ms": {
+       "pick": [
+        1,
+        2,
+        3
+       ]
+      },
+      "h3": {
+       "pick": [
+        2750,
+        2780
+       ]
+      },
+      "WT": {
+       "pick": [
+        1000,
+        1500,
+        2000
+       ]
+      },
+      "h5": {
+       "pick": [
+        210,
+        225
+       ]
+      },
+      "dt": {
+       "pick": [
+        8,
+        10
+       ]
+      }
+     },
+     "calc": {
+      "h4": "h3-WT/ms",
+      "mw": "ms*(h4-h5)/(4.187*dt)"
+     },
+     "ensure": [
+      "h4 > h5 + 300"
+     ],
+     "stem": "A geothermal turbine takes {{ms}} kg/s of steam at $h_3$ = {{h3}} kJ/kg and delivers {{WT}} kW. The condenser outlet has $h_5$ = {{h5}} kJ/kg and the cooling water rises {{dt}} °C ($c_p$ = 4.187 kJ/kg·K).",
+     "parts": [
+      {
+       "ask": "Find the turbine exhaust enthalpy.",
+       "hint": "$h_4 = h_3 - W_T/\\dot m_s$",
+       "work": "$h_4 = {{h3}} - {{WT}}/{{ms}} = {{h4:0}}$ kJ/kg",
+       "answers": [
+        {
+         "label": "h_4",
+         "value": "h4",
+         "unit": "kJ/kg",
+         "dp": 0
+        }
+       ]
+      },
+      {
+       "ask": "Find the cooling-water flow.",
+       "hint": "$\\dot m_s(h_4 - h_5) = \\dot m_w c_p\\Delta t$",
+       "work": "$\\dot m_w = {{ms}}({{h4:0}} - {{h5}})/(4.187 \\times {{dt}}) = {{mw:2}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_w",
+         "value": "mw",
+         "unit": "kg/s",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN4",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        12,
+        15,
+        10
+       ]
+      },
+      "ms": {
+       "pick": [
+        26,
+        30,
+        24
+       ]
+      },
+      "x": {
+       "pick": [
+        0.25,
+        0.2,
+        0.3
+       ]
+      },
+      "h1": {
+       "pick": [
+        750,
+        700,
+        800
+       ]
+      }
+     },
+     "calc": {
+      "mg": "ms/x",
+      "eta": "P*1000/(mg*h1)*100"
+     },
+     "ensure": [
+      "eta < 30"
+     ],
+     "stem": "A {{P}} MW geothermal plant passes {{ms}} kg/s of steam to the turbine. The quality after throttling is {{x}} and the ground water has an enthalpy of {{h1}} kJ/kg.",
+     "parts": [
+      {
+       "ask": "Find the ground-water flow.",
+       "hint": "$\\dot m_g = \\dot m_s/x$",
+       "work": "$\\dot m_g = {{ms}}/{{x}} = {{mg:1}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_g",
+         "value": "mg",
+         "unit": "kg/s",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the overall efficiency.",
+       "hint": "$\\eta_o = P/(\\dot m_g h_1)$",
+       "work": "$\\eta_o = {{P}}(1000)/({{mg:1}} \\times {{h1}}) = {{eta:2}}$ %",
+       "answers": [
+        {
+         "label": "η_o",
+         "value": "eta",
+         "unit": "%",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN5",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        16000,
+        20000,
+        12000
+       ]
+      },
+      "eg": {
+       "pick": [
+        0.9,
+        0.92
+       ]
+      },
+      "et": {
+       "pick": [
+        0.8,
+        0.85
+       ]
+      },
+      "x": {
+       "pick": [
+        0.2,
+        0.25
+       ]
+      },
+      "w": {
+       "pick": [
+        200000,
+        180000,
+        250000
+       ]
+      },
+      "dh": {
+       "pick": [
+        500,
+        450,
+        550
+       ]
+      }
+     },
+     "calc": {
+      "ms": "P/(eg*et*dh)",
+      "mg": "ms*3600/x",
+      "n": "mg/w",
+      "nr": "round(n+0.4999,0)"
+     },
+     "ensure": [
+      "n > 1"
+     ],
+     "stem": "A {{P}} kW geothermal plant has generator and turbine efficiencies of {{eg}} and {{et}}. The quality after throttling is {{x}}, each well delivers {{w}} kg/h, and the turbine enthalpy drop is {{dh}} kJ/kg.",
+     "parts": [
+      {
+       "ask": "Find the steam flow in kg/s.",
+       "hint": "$\\dot m_s = P/(\\eta_g\\eta_T\\Delta h)$",
+       "work": "$\\dot m_s = {{P}}/({{eg}} \\times {{et}} \\times {{dh}}) = {{ms:2}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_s",
+         "value": "ms",
+         "unit": "kg/s",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the number of wells (calculated, then rounded up).",
+       "hint": "$\\dot m_g = \\dot m_s/x$; divide by the flow of one well",
+       "work": "$\\dot m_g = {{mg:0}}$ kg/h; $n = {{n:2}}$, so {{nr:0}} wells",
+       "answers": [
+        {
+         "label": "n",
+         "value": "n",
+         "unit": "wells",
+         "dp": 2
+        },
+        {
+         "label": "n (rounded up)",
+         "value": "nr",
+         "unit": "wells",
+         "dp": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN6",
+     "type": "numeric",
+     "vars": {
+      "W": {
+       "pick": [
+        10,
+        12,
+        8
+       ]
+      },
+      "et": {
+       "pick": [
+        0.85,
+        0.8,
+        0.75
+       ]
+      }
+     },
+     "calc": {
+      "x2": "(1333.3-844.89)/1947.3",
+      "x4": "(6.4448-1.3069)/6.048",
+      "h4": "419.04+x4*2257",
+      "ms": "W*1000/(et*(2792.2-h4))",
+      "mg": "ms/x2",
+      "eta": "W*1000/(mg*1333.3)*100"
+     },
+     "ensure": [
+      "ms > 0"
+     ],
+     "stem": "Well water at 20 MPa and 300 °C ($h_1$ = 1333.3 kJ/kg) is throttled to 1.5 MPa ($h_f$ = 844.89, $h_{fg}$ = 1947.3, $h_g$ = 2792.2 kJ/kg, $s_g$ = 6.4448 kJ/kg·K). The steam expands to 1 atm ($h_f$ = 419.04, $h_{fg}$ = 2257 kJ/kg, $s_f$ = 1.3069, $s_{fg}$ = 6.048 kJ/kg·K). The turbine efficiency is {{et}} and the turbine output {{W}} MW.",
+     "parts": [
+      {
+       "ask": "Find the steam fraction after throttling and the exhaust enthalpy.",
+       "hint": "$x_2 = (h_1 - h_f)/h_{fg}$; $s_4 = s_3$",
+       "work": "$x_2 = {{x2:4}}$; $x_4 = {{x4:4}}$; $h_4 = {{h4:1}}$ kJ/kg",
+       "answers": [
+        {
+         "label": "x_2",
+         "value": "x2",
+         "unit": "",
+         "dp": 4
+        },
+        {
+         "label": "h_4",
+         "value": "h4",
+         "unit": "kJ/kg",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the overall plant efficiency.",
+       "hint": "$\\eta_o = W_T/(\\dot m_g h_1)$",
+       "work": "$\\dot m_s = {{ms:2}}$; $\\dot m_g = {{mg:1}}$ kg/s; $\\eta_o = {{eta:2}}$ %",
+       "answers": [
+        {
+         "label": "η_o",
+         "value": "eta",
+         "unit": "%",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN7",
+     "type": "numeric",
+     "vars": {
+      "mg": {
+       "pick": [
+        29.6,
+        25,
+        32
+       ]
+      },
+      "dt": {
+       "pick": [
+        10,
+        8,
+        12
+       ]
+      }
+     },
+     "calc": {
+      "x2": "(697.22-640.23)/2108.5",
+      "ms": "x2*mg",
+      "P": "ms*(2748.7-2211)",
+      "mw": "ms*(2211-225.94)/(4.187*dt)"
+     },
+     "ensure": [
+      "mg > 0"
+     ],
+     "stem": "Saturated well water at 700 kPa ($h_f$ = 697.22 kJ/kg) is flashed to 500 kPa ($h_f$ = 640.23, $h_{fg}$ = 2108.5, $h_g$ = 2748.7 kJ/kg). The well flow is {{mg}} kg/s. The steam expands isentropically to 15 kPa (exhaust $h_4$ = 2211 kJ/kg from the Mollier chart, condensate $h_f$ = 225.94 kJ/kg). The cooling water rises {{dt}} °C.",
+     "parts": [
+      {
+       "ask": "Find the steam flow.",
+       "hint": "$x_2 = (h_1 - h_f)/h_{fg}$, $\\dot m_s = x_2\\dot m_g$",
+       "work": "$x_2 = {{x2:4}}$; $\\dot m_s = {{ms:3}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_s",
+         "value": "ms",
+         "unit": "kg/s",
+         "dp": 3
+        }
+       ]
+      },
+      {
+       "ask": "Find the power produced.",
+       "hint": "$W_T = \\dot m_s(h_3 - h_4)$",
+       "work": "$W_T = {{ms:3}}(2748.7 - 2211) = {{P:1}}$ kW",
+       "answers": [
+        {
+         "label": "W_T",
+         "value": "P",
+         "unit": "kW",
+         "dp": 1
+        }
+       ]
+      },
+      {
+       "ask": "Find the cooling-water flow.",
+       "hint": "$\\dot m_s(h_4 - h_5) = \\dot m_w c_p\\Delta t$",
+       "work": "$\\dot m_w = {{mw:2}}$ kg/s",
+       "answers": [
+        {
+         "label": "m_w",
+         "value": "mw",
+         "unit": "kg/s",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GAN8",
+     "type": "numeric",
+     "vars": {
+      "vac": {
+       "pick": [
+        25,
+        26,
+        24,
+        27
+       ]
+      },
+      "B": {
+       "pick": [
+        30,
+        29.92
+       ]
+      }
+     },
+     "calc": {
+      "Pabs": "(B-vac)*0.101325/29.92",
+      "Pk": "Pabs*1000"
+     },
+     "ensure": [
+      "B > vac"
+     ],
+     "stem": "A turbine exhausts at {{vac}} in Hg vacuum when the barometer reads {{B}} in Hg (standard atmosphere 29.92 in Hg = 0.101325 MPa).",
+     "parts": [
+      {
+       "ask": "Find the exhaust pressure in kPa absolute.",
+       "hint": "absolute = barometer - vacuum, then convert",
+       "work": "$P = ({{B}} - {{vac}})(101.325/29.92) = {{Pk:2}}$ kPa",
+       "answers": [
+        {
+         "label": "P",
+         "value": "Pk",
+         "unit": "kPa",
+         "dp": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Terms",
+   "items": [
+    {
+     "id": "GAT1",
+     "type": "recall",
+     "ask": "Pressurized ground water",
+     "reveal": "Compressed liquid; read $h_1$ from the compressed-liquid table, or take $h_f$ at its temperature when only the temperature is given."
+    },
+    {
+     "id": "GAT2",
+     "type": "recall",
+     "ask": "Combined (mechanical-electrical) efficiency",
+     "reveal": "$\\eta_m\\eta_g$; divide the electrical output by it to get the turbine work."
+    },
+    {
+     "id": "GAT3",
+     "type": "recall",
+     "ask": "Choice letters that do not match",
+     "reveal": "ALCO Nos. 2, 7 and 8 print choices that omit the worked value; trust the worked number."
+    },
+    {
+     "id": "GAT4",
+     "type": "recall",
+     "ask": "Chart value of the exhaust enthalpy",
+     "reveal": "Read from the Mollier chart in the key, good to about 5 kJ/kg; choose the nearest option."
+    }
+   ]
+  },
+  {
+   "title": "Theory check",
+   "items": [
+    {
+     "id": "GAQ1",
+     "type": "recall",
+     "ask": "Does the wellhead pressure enter the arithmetic of a saturated-liquid flash problem?",
+     "reveal": "No. Only the saturation state of the well water fixes $h_1$; the wellhead pressure is a distractor."
+    },
+    {
+     "id": "GAQ2",
+     "type": "recall",
+     "ask": "Why is the overall efficiency of a flash plant so low when the turbine is 85 % efficient?",
+     "reveal": "It divides by the energy of all the well water, and most of it never reaches the turbine."
+    },
+    {
+     "id": "GAQ3",
+     "type": "recall",
+     "ask": "In No. 5 the answer is exactly 4.00 wells. How many wells?",
+     "reveal": "Four. Round up only when the result is not whole."
+    },
+    {
+     "id": "GAQ4",
+     "type": "recall",
+     "ask": "Generator output or turbine power: which is given?",
+     "reveal": "Read the wording: 'brake power of the turbine' is $W_T$; 'plant output' is electrical and is divided by $\\eta_g$ (and $\\eta_T$ if an ideal drop is used)."
+    },
+    {
+     "id": "GAQ5",
+     "type": "recall",
+     "ask": "What does an unrounded $x_2$ change in ALCO No. 6?",
+     "reveal": "The answer moves from 7.26 % (with $x_2$ = 0.25) to 7.29 %, the printed choice."
+    }
+   ]
+  }
+ ]
+}

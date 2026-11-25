@@ -44,6 +44,31 @@ John decides: whether inferred distractors are acceptable, the `10^n` form, the 
 
 Suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, then `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt` (the id sets do not overlap).
 
+## Job 11: PIPE ALCO packs (cloud, 2026-11-25, done)
+
+Branch `claude/project-thread-sbli5x`. Folder `packs-alco/`, laid out like the PC: `<Course>/<pack>.md`, `<Course>/Images/`, `study/<Course>/<id>.drill.json` plus the drill's Markdown copy. Source: the ALCO PIPE problem-and-solution book (no teaching text), so every job is Mode B: verified ALCO problems as worked examples, teaching spine from Capote and Mandawe where it covers the topic, otherwise standard theory marked as such. Book errors are footnoted in each file.
+
+New packs (no number given; the PC numbers them):
+- Thermodynamics 1: Thermodynamic Properties and Processes of Gases and Vapors (W1, W2). Note: Thermodynamics 1 already has packs 1.1 to 1.8, so this one is best filed as a board-problem companion (for example 1.9) or split into those packs.
+- Heat Transfer: Conduction, Convection, Radiation and Heat Exchangers (W14).
+- Industrial Plant Engineering: Air Compressors (W15), with drill `ipe-air-compressors-alco`.
+- Fluid Machineries: Pumps (W16; the course overview lists it as 6.1).
+- Fluid Mechanics: Fluid Statics, Flow and Pipe Losses (W17).
+- Refrigeration Systems: Vapor Compression Refrigeration (W19).
+- Air-conditioning and Ventilation Systems: Psychrometrics and Air Conditioning Processes (W20).
+
+ALCO additions to existing packs (a note of where each block goes, then examples, quick facts, traps and convention flags; merge by hand into the vault pack):
+- Combustion Engineering 5.1 and 5.2 (W3).
+- Power Plant 9.2, 9.3, 9.4, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.15 (W4 to W13), each with a drill `ppe-*-alco`.
+- Fluid Machineries 6.2 Fans and Blowers (W16).
+
+Not covered: W18 Elements (quick-fact source only, used inside the packs above). Two-stage, cascade and absorption refrigeration items were left for a later pack.
+
+Open points for the PC:
+- Vault pack 6.2's Capote page cites (pp. 197 to 199) do not match the Capote PDF's printed numbering (chapter pages like III-n); worth a look.
+- Bank card on coil bypass ("0.8 per row, 8 rows", keyed 0.80) looks wrong: 0.8^8 = 0.168. Flagged in the air-conditioning pack's Appendix B.
+- `work` scripts that checked every number are not in the repo (cloud scratch only).
+
 ## Job 6, batch 1: settle UNCHECKED cards (2026-11-25)
 
 Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-1/`. 100 UNCHECKED cards examined (the twin pairs, all problem cards of the Machine Design, Power Plant and Industrial Plant sheets and Phase 3b sheets, 8 physics theory cards). 9 now confirmed with a recompute (`verdicts.txt`), no key changed, no text corrected, 91 stay UNCHECKED (8 of them skipped because the basis names a table or assumption). The twin pairs (PIPE Bank 1611/3194, MD Terms Refresher 79 / Past Board 145) are not settleable online. Two of the nine rest on standard steel constants (Refresher Set 7 #6 and Set 9 #45). Details in `unchecked-pass/batch-1/summary.md`.
@@ -55,6 +80,12 @@ Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, then `unchecked-pas
 Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-2/`. 147 UNCHECKED cards examined (Power Plant, Refrigeration, Air-conditioning pool, first 147 of 227). One block: PIPE Bank 2081, key D to B (a console air conditioner has no cooling tower). The other 146 stay UNCHECKED: stems cut off, figures missing, reviewer-only values, code provisions and rules of thumb with no source online. Details in `unchecked-pass/batch-2/summary.md`.
 
 Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, then `unchecked-pass/batch-2/verdicts.txt` (ids do not overlap).
+
+## Job 6, batch 3: settle UNCHECKED cards (cloud, 2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-3/`. The last 80 UNCHECKED cards of the Power Plant, Refrigeration and Air-conditioning pool. One confirmed (PIPE Elements 12 #121, key D kept), no key changed, 79 stay UNCHECKED (wording, code and marine-practice items with no reachable source, or cut-off stems). Cards worth a look with the source page are listed in `summary.md`.
+
+Suggested apply order: after `unchecked-pass/batch-2/verdicts.txt`, apply `unchecked-pass/batch-3/verdicts.txt` (ids do not overlap).
 
 ## Job 7: error-rate sample of CONFIRMED cards (2026-11-25)
 
@@ -97,3 +128,20 @@ Apply on the PC after batch 3 (PR #6): `batch-4/verdicts.txt`, `batch-5`, `batch
 ## Second check of the 178 generated drill problems: NOT DONE (prepared only)
 
 John asked to stop before this job started. Ready to run in the next thread: `drill-recheck/render.js` renders every generated problem with the app's own drill code (`node render.js` writes `items.json`; 219 problems in the `units-*` and `md1-*` drillbank files, which include the 178 generated ones), `drill-recheck/BRIEF.md` is the helper brief, and `page-1` to `page-4` hold the problems split for four helpers. Already found by the script: no problem fails to draw; 8 problems give fewer than 10 different number sets in 300 draws (md1-fasteners FA2, md1-keys KE6, md1-shafts e6, units-dimensions d2, units-temperature e4 and e5, units-thermal e2 and e5). Next thread: run one qbank-checker helper per page with BRIEF.md, collect each `findings.md`, write a summary and the fixes for the drillbank JSON.
+
+## Job 10: Khurmi reading packs, Machine Design 1 and 2 (cloud, 2026-11-25, done)
+
+Branch `claude/project-thread-sbli5x`. Folder `packs-khurmi/`, laid out like the PC: `Machine Design N/<pack>.md`, `Machine Design N/Images/`, `study/Machine Design N/<id>.drill.json` plus the drill's Markdown copy, `_work/figures-<n>.md`.
+
+Scope: Khurmi chapters that already have an MD1 pack (14.3 shafts, 14.4 keys, 14.5 screws, 14.6 power screws, 14.7 springs) were not rewritten. New MD1 packs: 14.8 Variable Stresses and Fatigue (Ch 6), 14.9 Cotter and Knuckle Joints (Ch 12). Machine Design 2 packs are numbered 15.x (PC may renumber): 15.1 Pressure Vessels (Ch 7, 8), 15.2 Riveted, 15.3 Welded, 15.4 Levers, 15.5 Flat Belts, 15.6 V-belt, Rope and Chain, 15.7 Flywheels, 15.8 Clutches, 15.9 Brakes, 15.10 Sliding Bearings, 15.11 Rolling Bearings, 15.12 Spur Gears, 15.13 Helical, Bevel and Worm Gears, 15.14 IC Engine Parts.
+
+Done: 14.8, 14.9 and 15.1 to 15.14, each with drill, drill .md and figure list; lint clean apart from expected unresolved-link and section-without-figure warnings. Book errors found are footnoted in each pack (for example Ex 18.11, 21.1, 22.10, 27.3, 27.6, 28.4, 30.3, 32.3, 32.5, 32.7, 32.8).
+
+New tasks found (not done):
+- Khurmi Ch 8 flanged pipe joints is not covered by 15.1.
+- Khurmi Ch 16 Columns has no pack.
+- Possible Khurmi additions to the existing MD1 packs 14.3 to 14.7 (examples and board traps they lack).
+- Khurmi chapters that belong to other courses were skipped.
+- PC to decide the final numbering of the Machine Design 2 packs (15.x used here).
+
+To file on the PC: copy each pack and its Images into READINGS\<course>\, and the study files into QBank App\study\<course>\. No drillbank file exists for these topics, so no solvingGuide mirror was made.
