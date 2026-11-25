@@ -1552,3 +1552,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - app published as version 20261126-020143 (was 20261126-010030); note: Synced from the PC
 - vault reading packs: 28 -> 44
 - vault drills: 12 -> 28
+
+## 2026-11-26 02:45
+- added `PREVIEW-RESKIN.bat` (md5 0641280b38f0251e5ae0dc46eba537ee)
+- added `tools/preview-reskin.ps1` (md5 643051579c7ea778a66882c4c31d244c)
+- app published as version 20261126-023033 (was 20261126-020143); note: Synced from the PC

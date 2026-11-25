@@ -141,3 +141,11 @@ What:
 - The preview server overlays `reskin-preview\` onto `web\` on `http://localhost:8082/` so the live data, cards, drills, and reading packs work untouched, and `SYNC.bat` / `QBank Sync` never push it to the phone.
 - Design & motion: Material 3 Expressive segmented cards, floating liquid-glass bottom dock with gliding indicator pill, scroll-driven condensing header, 4 dynamic color seed palettes (Cobalt, Sage, Coral, Iris) with dark/light modes, directional View Transitions, staggered spring entry cascades, tactile ink ripples, and a live "2027" studio popover (plus desktop phone-frame toggle).
 Checks: `node --check reskin-preview/js/reskin.js` passed; HTTP 200 verified on `/`, `/css/reskin.css`, `/js/reskin.js`, `/css/app.css`, and `/data/meta.json`; `git status` confirmed zero changes in `QBank App/web/`.
+
+
+## 2026-11-26 - Second check of generated drill problems (`drill-recheck`)
+Why: Picked up the cloud `drill-recheck` task (`QBANK\_CONTEXT\cloud-results\drill-recheck\`) to independently verify all Units & Dimensions and Machine Design 1 drill problems.
+What:
+- Checked all 219 items across `page-1` through `page-4` (`208` generated, `11` fixed) with independent first-principles Python scripts (`page-*/calc.py`) and per-problem audits (`page-*/findings.md`).
+- Compiled `QBANK\_CONTEXT\cloud-results\drill-recheck\summary.md` and updated `cloud-results\REPORT.md` and `OPEN.md`.
+- Result: **0 arithmetic mismatches** (all 219 items match within tolerance, and worked lines match). **16 range/variety fixes** proposed (8 range/physics/geometry guards in `units-gc|d4`, `units-machine-design|e4, x1`, `md1-fasteners|e4, FA5`, `md1-power-screws|x1`, `md1-springs|e6`, `md1-tolerances|d2`; 8 low-variety `distinct300 < 10` items). `drillbank\*.json` left untouched pending John's go-ahead.

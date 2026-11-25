@@ -913,8 +913,7 @@ nav.bottom.artbar button {
 .group > .group-row:first-child,
 .group > .checkrow:first-child,
 .row-list > .row-item:first-child,
-.row-list > .cb-row:first-child,
-.row-list > .acc:first-child > .acc-head {
+.row-list > .cb-row:first-child {
   border-top-left-radius: 22px;
   border-top-right-radius: 22px;
 }
@@ -922,8 +921,7 @@ nav.bottom.artbar button {
 .group > .checkrow:last-child,
 .group > details.group-details:last-child,
 .row-list > .row-item:last-child,
-.row-list > .cb-row:last-child,
-.row-list > .acc:last-child > .acc-head:not(.open) {
+.row-list > .cb-row:last-child {
   border-bottom-left-radius: 22px;
   border-bottom-right-radius: 22px;
 }
@@ -972,52 +970,109 @@ button:hover > .chev:empty {
   border-color: var(--accent);
 }
 
-/* Nested accordions inside segmented lists */
+/* Nested accordions: unified solid expanding shapes (zero left rails, zero borders) */
 .acc {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 0;
+  background: var(--bg2);
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: background-color 0.22s ease, border-radius 0.22s ease;
 }
 .acc > .acc-head {
-  border-radius: var(--r-xs);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+}
+.acc > .acc-head:hover {
+  background: color-mix(in oklab, var(--fg) 4%, transparent);
+}
+.acc > .acc-head:active {
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
+  transform: none;
+  border-radius: 0;
 }
 .acc > .acc-head.open {
-  background: color-mix(in oklab, var(--accent) 12%, var(--bg2));
+  background: transparent !important;
   color: var(--fg);
-  border-radius: 18px 18px var(--r-xs) var(--r-xs);
+  font-weight: 700;
+  border-radius: 0;
+}
+.acc > .acc-head.open .title {
+  font-weight: 700;
+}
+.acc:has(> .acc-head.open) {
+  border-radius: 22px;
+  padding-bottom: 8px;
 }
 .acc > .acc-children {
-  margin-left: 10px;
-  padding-left: 8px;
-  border-left: 2px solid color-mix(in oklab, var(--accent) 32%, transparent);
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border-left: none !important;
   animation: accPop 0.24s var(--ease-spring-soft);
 }
 @keyframes accPop {
   from { opacity: 0; transform: translateY(-6px) scale(0.985); }
   to { opacity: 1; transform: none; }
 }
-.acc-children .row-list {
+.acc-children > .row-list {
   margin: 0;
-  gap: 3px;
+  gap: 5px;
 }
 .acc-children .row-item {
+  background: var(--bg3);
+  border-radius: 16px !important;
+}
+.acc-children .row-item:hover {
+  background: var(--bg4);
+}
+.acc-children .row-item:active {
+  background: var(--bg4);
+  transform: scale(0.985);
+  border-radius: 14px !important;
+}
+.acc-children .acc {
+  background: var(--bg3);
+  border-radius: 16px;
+}
+.acc-children .acc:has(> .acc-head.open) {
+  background: color-mix(in oklab, var(--accent) 13%, var(--bg2));
+  border-radius: 18px;
+  padding-bottom: 8px;
+}
+.acc-children .acc-children .row-item {
   background: var(--bg2);
+  border-radius: 14px !important;
+}
+.acc-children .acc-children .row-item:hover {
+  background: var(--bg3);
+}
+.acc-children .acc-children .acc {
+  background: var(--bg2);
+  border-radius: 14px;
+}
+.acc-children .acc-children .acc:has(> .acc-head.open) {
+  background: var(--bg3);
+  border-radius: 16px;
+}
+.acc-children .acc-children .acc-children .row-item {
+  background: var(--bg3);
+  border-radius: 12px !important;
 }
 
-/* Collapsible subject / year / reviewer blocks */
+/* Collapsible subject / year / reviewer blocks (borderless solid tonal containers) */
 .fold-subject,
 .pick-subject {
   background: var(--bg2);
   border-radius: 24px;
-  border: 1px solid var(--glass-border);
+  border: none;
   box-shadow: var(--shadow);
   margin: 0 0 10px;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.fold-subject[open],
-.pick-subject[open] {
-  border-color: color-mix(in oklab, var(--accent) 30%, var(--glass-border));
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .fold-subject > summary,
 .pick-subject > summary {
@@ -1026,36 +1081,99 @@ button:hover > .chev:empty {
   font-weight: 700;
   font-size: 16px;
 }
+.year-group .fold-body,
+.lib-reviewers .fold-body {
+  border-top: none !important;
+  padding: 0 10px 10px;
+}
 .fold-subject > .group,
 .pick-subject > .group,
 .year-group .fold-body > .row-list,
 .lib-reviewers .fold-body > .group {
-  padding: 0 8px 8px;
+  padding: 0;
   margin: 0;
-  gap: 3px;
+  gap: 6px;
   border-top: none;
 }
 .fold-subject > .group .group-row,
 .pick-subject > .group .group-row,
-.year-group .fold-body > .row-list .row-item,
 .lib-reviewers .fold-body > .group .group-row {
   background: var(--bg3);
+  border-radius: 16px;
 }
 .fold-subject > .group .group-row:first-child,
 .pick-subject > .group .group-row:first-child {
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  border-radius: 16px;
 }
 .fold-subject > .group .group-row:last-child,
 .pick-subject > .group .group-row:last-child {
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  border-radius: 18px;
 }
+
+/* Inside Year folders: Level 1 subjects (bg3) -> Level 2 sections (bg2 / tinted) -> Level 3 subsections (bg2) */
+.year-group .fold-body > .row-list > .row-item,
+.year-group .fold-body > .row-list > .acc {
+  background: var(--bg3);
+  border-radius: 18px !important;
+}
+.year-group .fold-body > .row-list > .acc:has(> .acc-head.open) {
+  background: var(--bg3);
+  border-radius: 22px !important;
+  padding-bottom: 8px;
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .row-item {
+  background: var(--bg2);
+  border-radius: 16px !important;
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .row-item:hover {
+  background: color-mix(in oklab, var(--accent) 8%, var(--bg2));
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .acc {
+  background: var(--bg2);
+  border-radius: 16px;
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .acc:has(> .acc-head.open) {
+  background: color-mix(in oklab, var(--accent) 13%, var(--bg2));
+  border-radius: 18px;
+  padding-bottom: 8px;
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .acc > .acc-children .row-item {
+  background: var(--bg2);
+  border-radius: 14px !important;
+}
+.year-group .fold-body > .row-list > .acc > .acc-children .acc > .acc-children .row-item:hover {
+  background: var(--bg3);
+}
+
+/* Picker & Drawer trees: borderless solid tonal nesting */
+.pick-node > .pick-row {
+  border-bottom: none;
+  background: var(--bg2);
+  border-radius: 16px;
+  margin-bottom: 4px;
+}
+.pick-children {
+  margin-left: 0 !important;
+  padding-left: 10px;
+  border-left: none !important;
+}
+.pick-children .pick-node > .pick-row {
+  background: var(--bg3);
+  border-radius: 14px;
+}
+.drawer .acc > .acc-children {
+  margin-left: 0 !important;
+  padding: 0 6px !important;
+}
+
 .lib-pins {
-  gap: 3px;
+  gap: 5px;
 }
 .lib-pins .group-head {
-  border-radius: 22px 22px var(--r-xs) var(--r-xs);
+  border-radius: 22px 22px 10px 10px;
+}
+.lib-pins .row-item {
+  border-radius: 14px;
 }
 .lib-pins .row-item:last-child {
   border-bottom-left-radius: 22px;

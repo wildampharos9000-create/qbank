@@ -125,9 +125,9 @@ The other 301 cards stay UNCHECKED: reviewer tables, Philippine Mechanical Code 
 
 Apply on the PC after batch 3 (PR #6): `batch-4/verdicts.txt`, `batch-5`, `batch-6`, `batch-7`, one at a time with `pick.py --ids-file <batch>/ids.txt` then `apply_verdicts.py`. Ids do not overlap with earlier files. If check mode refuses a block, settle it on the PC; known edge: PtPx 2 #17 (batch 4) also sets Type to Direct answer, because it has no options. Cards to look at first are listed in each batch's `summary.md` ("Keys moved" and "Worth a look"). Follow-up not in any batch: twin PIPE Problems 4 #26 needs the same pump-efficiency fix as PIPE ALCO Book 165.
 
-## Second check of the 178 generated drill problems: NOT DONE (prepared only)
+## Second check of the 178 generated drill problems: DONE (Antigravity, 2026-11-26)
 
-John asked to stop before this job started. Ready to run in the next thread: `drill-recheck/render.js` renders every generated problem with the app's own drill code (`node render.js` writes `items.json`; 219 problems in the `units-*` and `md1-*` drillbank files, which include the 178 generated ones), `drill-recheck/BRIEF.md` is the helper brief, and `page-1` to `page-4` hold the problems split for four helpers. Already found by the script: no problem fails to draw; 8 problems give fewer than 10 different number sets in 300 draws (md1-fasteners FA2, md1-keys KE6, md1-shafts e6, units-dimensions d2, units-temperature e4 and e5, units-thermal e2 and e5). Next thread: run one qbank-checker helper per page with BRIEF.md, collect each `findings.md`, write a summary and the fixes for the drillbank JSON.
+All 219 items in `drill-recheck/items.json` (208 generated + 11 fixed across `units-*` and `md1-*`) were independently solved in Python (`page-1` to `page-4`, `calc.py` + `findings.md`, compiled in `drill-recheck/summary.md`): **0 arithmetic mismatches** (all 219 match within tolerance). **16 range/variety fixes** proposed (8 range/physics/geometry guards in `units-gc|d4`, `units-machine-design|e4, x1`, `md1-fasteners|e4, FA5`, `md1-power-screws|x1`, `md1-springs|e6`, `md1-tolerances|d2`; 8 low-variety `distinct300 < 10` items). `drillbank/*.json` not edited yet.
 
 ## Job 10: Khurmi reading packs, Machine Design 1 and 2 (cloud, 2026-11-25, done)
 

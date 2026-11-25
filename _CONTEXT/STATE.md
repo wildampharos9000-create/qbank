@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-26 02:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 02:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:58
@@ -9,20 +9,20 @@
 - newest backup: `backups\master-pre-revert-3-weak-20261126-015832.xlsx` (82 backups kept)
 
 ## App
-- web/manifest.json version **20261126-020143** (built 2026-11-25T18:01:43.055Z, minShell 2, 782 files); note: Synced from the PC
+- web/manifest.json version **20261126-023033** (built 2026-11-25T18:30:33.994Z, minShell 2, 782 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 02:03
-- phone-edits.json from 2026-11-26 02:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 02:37
+- phone-edits.json from 2026-11-26 02:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 02:07): 2912 questions found, 651 already in the bank, 2258 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 02:35): 2912 questions found, 651 already in the bank, 2258 new
 - card classifier last run 2026-11-26 02:01; nothing applied
 - study vault: 44 reading packs, 11 reviewers, 28 drills
 
 ## Changes seen at this run
-- app published as version 20261126-020143 (was 20261126-010030); note: Synced from the PC
-- vault reading packs: 28 -> 44
-- vault drills: 12 -> 28
+- added `PREVIEW-RESKIN.bat` (md5 0641280b38f0251e5ae0dc46eba537ee)
+- added `tools/preview-reskin.ps1` (md5 643051579c7ea778a66882c4c31d244c)
+- app published as version 20261126-023033 (was 20261126-020143); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -31,6 +31,7 @@
 | BUILD-APK.bat | 677d9ffe14854fd9b515f4b6c334d8e6 | 2026-11-12 08:17 |
 | CLASSIFY-CARDS.bat | f90e0a4592a039ec6dab235c57fc36e5 | 2026-11-12 18:45 |
 | EDIT-BANK.bat | 6bb2aa8102f41a1161a4ea12cb752d6d | 2026-10-11 01:35 |
+| PREVIEW-RESKIN.bat | 0641280b38f0251e5ae0dc46eba537ee | 2026-11-26 02:35 |
 | PREVIEW.bat | 72d8cf9c556aace9c75351795975577e | 2026-07-18 15:32 |
 | READ-REVIEWERS.bat | b446959017ae63f8c1eae18007794323 | 2026-11-12 08:17 |
 | SETUP-AUTO-SYNC.bat | 567e8bd927fae8631f944adaedeb7a91 | 2026-11-08 12:33 |
@@ -64,6 +65,7 @@
 | tools/phase1_inventory.py | 73e204b3e09f37c6e3c139007a388374 | 2026-11-19 22:39 |
 | tools/phase2-finish.ps1 | a1d22b553ad540e32f62f313152a1db4 | 2026-11-20 02:52 |
 | tools/phase2.py | 58e01528e7857352aaf2f9bee71cb976 | 2026-11-24 16:37 |
+| tools/preview-reskin.ps1 | 643051579c7ea778a66882c4c31d244c | 2026-11-26 02:35 |
 | tools/preview-server.ps1 | 7414b2d0cbbd95d81d9fc36a939004a6 | 2026-07-18 15:32 |
 | tools/progress.js | 494431f921af8067044dbc825cf1a359 | 2026-11-12 08:17 |
 | tools/publish.js | 6dd6af790c240294c80dbbb2d5beb433 | 2026-11-24 16:15 |
