@@ -1557,3 +1557,6 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - added `PREVIEW-RESKIN.bat` (md5 0641280b38f0251e5ae0dc46eba537ee)
 - added `tools/preview-reskin.ps1` (md5 643051579c7ea778a66882c4c31d244c)
 - app published as version 20261126-023033 (was 20261126-020143); note: Synced from the PC
+
+## 2026-11-26 03:15
+- app published as version 20261126-030031 (was 20261126-023033); note: Synced from the PC

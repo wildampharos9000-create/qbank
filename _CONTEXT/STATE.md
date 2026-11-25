@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-26 02:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 03:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:58
@@ -9,20 +9,18 @@
 - newest backup: `backups\master-pre-revert-3-weak-20261126-015832.xlsx` (82 backups kept)
 
 ## App
-- web/manifest.json version **20261126-023033** (built 2026-11-25T18:30:33.994Z, minShell 2, 782 files); note: Synced from the PC
+- web/manifest.json version **20261126-030031** (built 2026-11-25T19:00:31.852Z, minShell 2, 782 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 02:37
-- phone-edits.json from 2026-11-26 02:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 03:00
+- phone-edits.json from 2026-11-26 03:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 02:35): 2912 questions found, 651 already in the bank, 2258 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 03:05): 2912 questions found, 651 already in the bank, 2258 new
 - card classifier last run 2026-11-26 02:01; nothing applied
 - study vault: 44 reading packs, 11 reviewers, 28 drills
 
 ## Changes seen at this run
-- added `PREVIEW-RESKIN.bat` (md5 0641280b38f0251e5ae0dc46eba537ee)
-- added `tools/preview-reskin.ps1` (md5 643051579c7ea778a66882c4c31d244c)
-- app published as version 20261126-023033 (was 20261126-020143); note: Synced from the PC
+- app published as version 20261126-030031 (was 20261126-023033); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
