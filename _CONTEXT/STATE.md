@@ -1,27 +1,28 @@
-# STATE (written by tools\context.py at 2026-11-26 01:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-26 02:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:38
+- **24538 cards** in 154 sheets; workbook saved 2026-11-26 01:58
 - by group: MD 7451, MESL 7939, PIPE 9148
-- by status: CONFIRMED 23871, UNCHECKED 639, UNKNOWN 28
-- by type: Problem solving 11962, Theory 10996, (blank) 921, Direct answer 659
+- by status: CONFIRMED 23868, UNCHECKED 642, UNKNOWN 28
+- by type: Problem solving 11965, Theory 10996, (blank) 921, Direct answer 656
 - _QUARANTINE sheet: 102 rows
-- newest backup: `backups\master-pre-clear-refprob99-corr-20261126-013838.xlsx` (80 backups kept)
+- newest backup: `backups\master-pre-revert-3-weak-20261126-015832.xlsx` (82 backups kept)
 
 ## App
-- web/manifest.json version **20261126-010030** (built 2026-11-25T17:00:30.374Z, minShell 2, 591 files); note: Synced from the PC
+- web/manifest.json version **20261126-020143** (built 2026-11-25T18:01:43.055Z, minShell 2, 782 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-26 01:30
-- phone-edits.json from 2026-11-26 01:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-26 02:03
+- phone-edits.json from 2026-11-26 02:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-26 01:41): 1396 questions found, 440 already in the bank, 956 new
-- card classifier last run 2026-11-24 21:01; nothing applied
-- study vault: 28 reading packs, 11 reviewers, 12 drills
+- reading program (To extract\_READ\STATUS.md, 2026-11-26 02:07): 2912 questions found, 651 already in the bank, 2258 new
+- card classifier last run 2026-11-26 02:01; nothing applied
+- study vault: 44 reading packs, 11 reviewers, 28 drills
 
 ## Changes seen at this run
-- changed `tools/test-logic.js` (md5 24be2c011daa10ed2d7ccaf2858b68bb, was 2c5884d7; file time 2026-11-26 01:37)
-- changed `tools/test-ui.js` (md5 38f9dc282afa1a50e1e28448bab99058, was 419777e5; file time 2026-11-26 01:37)
+- app published as version 20261126-020143 (was 20261126-010030); note: Synced from the PC
+- vault reading packs: 28 -> 44
+- vault drills: 12 -> 28
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |

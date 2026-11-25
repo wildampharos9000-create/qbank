@@ -133,3 +133,11 @@ Scripts: `Set aside (not for extraction)\Old work files\scripts-20261115-batchD`
 What: OPEN.md now holds live to-dos only. These lines were finished work or judgement-call records; copied here word for word so nothing is lost.
 - E2 skills: question-extraction and card-builder (add_cards.py) used on a real batch on 2026-11-17 (REFRESHER SET 6, through the qbank-extractor helper); they worked. answer-verification and topic-tagging have been used on real cards since 2026-11-15/16.
 - Batch F done 2026-11-15 (overnight run): 6 sentences reworded in 5 Machine Design 1 and Power Plant packs; F2 report written. Batch G (self-updating project) stays open; it is done a little in every batch.
+
+## 2026-11-26 - Isolated 2027 Material 3 Expressive reskin preview sandbox
+Why: John asked to try a Google/Pinterest-inspired, fluid 2027 interface reskin without pushing it onto the live phone app (`web/`).
+What:
+- Created `QBank App\reskin-preview\` (`index.html`, `css\reskin.css`, `js\reskin.js`) plus `QBank App\tools\preview-reskin.ps1` and `QBank App\PREVIEW-RESKIN.bat`.
+- The preview server overlays `reskin-preview\` onto `web\` on `http://localhost:8082/` so the live data, cards, drills, and reading packs work untouched, and `SYNC.bat` / `QBank Sync` never push it to the phone.
+- Design & motion: Material 3 Expressive segmented cards, floating liquid-glass bottom dock with gliding indicator pill, scroll-driven condensing header, 4 dynamic color seed palettes (Cobalt, Sage, Coral, Iris) with dark/light modes, directional View Transitions, staggered spring entry cascades, tactile ink ripples, and a live "2027" studio popover (plus desktop phone-frame toggle).
+Checks: `node --check reskin-preview/js/reskin.js` passed; HTTP 200 verified on `/`, `/css/reskin.css`, `/js/reskin.js`, `/css/app.css`, and `/data/meta.json`; `git status` confirmed zero changes in `QBank App/web/`.

@@ -4,12 +4,14 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 02:20 by Claude Code (cloud results check, 3-card revert, Khurmi packs filed)
+**Last updated:** 2026-11-26 02:36 by Antigravity (isolated 2027 UI reskin preview added; live app untouched)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
 
-**2026-11-26 (latest):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills. ALCO packs are not filed yet (`cloud-results\packs-alco\`, needs numbering and hand merges). Closing checks pass. Not synced to the phone yet: ask John before running the sync.
+**2026-11-26 (UI preview):** Built an isolated 2027 Material 3 Expressive + Pinterest fluid reskin sandbox in `QBank App\reskin-preview\` (served on `http://localhost:8082/` via `QBank App\PREVIEW-RESKIN.bat` / `tools\preview-reskin.ps1`). `QBank App\web\` is completely untouched so `SYNC.bat` / `QBank Sync` will not push it to the phone until John asks to promote it.
+
+**2026-11-26 (latest data):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills. ALCO packs are not filed yet (`cloud-results\packs-alco\`, needs numbering and hand merges). Closing checks pass. Not synced to the phone yet: ask John before running the sync.
 
 **Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
 - **2026-11-26 cloud-verdicts pass finished:** Merged PR #7 (`1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`). Applied `key-check-v2` (steps 1 & 2; 1 quarantined), `text-fix` (174), `unchecked-pass` batches 1–7 (9, 1, 1, 56+1, 16, 10, 26), `sample-check` (3), and cleared redundant `Correction` on `PIPE|Ref Prob|99`. Bank is now **24,538 cards** (23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN). Updated `test-logic.js` and `test-ui.js` for the 28 `UNKNOWN` cards; `qbank_lint.py` (0 hard violations), `build-data.js`, `test-logic.js`, and `test-ui.js` all pass.
