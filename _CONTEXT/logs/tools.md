@@ -396,3 +396,9 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - What: Created `QBANK\_CONTEXT\claude-project-setup\` with `PROJECT-INSTRUCTIONS.md` (paste-ready Project Instructions), `PROJECT-REFERENCE.md` (optional static map for cloud/mobile threads), and `SETUP-GUIDE.md` (plain-language step-by-step matching the app buttons). Updated `HANDOFF.md`.
 - Files: `QBANK\_CONTEXT\claude-project-setup\PROJECT-INSTRUCTIONS.md`, `PROJECT-REFERENCE.md`, `SETUP-GUIDE.md`, `QBANK\_CONTEXT\HANDOFF.md`.
 
+
+## 2026-11-25 Cloud PRs merged, Notion roadmap
+- Google Drive had put desktop.ini files inside QBANK\.git, which broke git fetch; refetch worked after cleanup.
+- PR #5 (contains #2, #3, #4) and #1 merged into main locally; build-data, test-logic and test-ui all pass; pushed. GitHub closed all 5 PRs. PR #1's phone-sync fix was already in web/js/sync.js.
+- New Notion page "QBank Roadmap (where we are)" as John's visual tracker; rule recorded in DECISIONS.md, HANDOFF.md, project instructions.
+- Cloud verdict files are NOT yet applied to the workbook (next PC task).

@@ -106,3 +106,9 @@ Full plan and batches W1 to W6: `_CONTEXT\WORKFLOW-2026-11-19.md` (canvas: `Desk
 ## Cowork leftovers (moved out of CLAUDE.md 2026-11-24)
 - Working in Code (not Cowork): a shell now exists on the PC, so the closing sequence (lint, build, tests) can and should be run; edit files in place and publish through the project's own scripts. The old "commit under a new name / check md5 / mtime guard" workarounds were for chat sessions without a shell; they are not needed when writing files directly, but still back up the master workbook first.
 - The Cowork-only files (`claude/START-HERE.md`, memory files `areas/qbank-all-reviewers.md`, `verify-every-card-individually.md`, `qbank-android-app.md`, `topics/app-development.md`) are not on this PC. Use `_CONTEXT\DECISIONS.md`, `OPEN.md` and the logs instead; ask John if something seems missing.
+
+## Communication and tracking (John, 2026-11-25)
+- John does not review code, "job fixes" or card disputes. The AI settles them (verification skill, web lookup, own judgment) and reports in 1-3 plain lines. Bypass permissions is on; anything that fixes a problem is done without asking.
+- The Notion page "QBank Roadmap (where we are)" (https://app.notion.com/p/4236a668464681f2962df94bee6e39e2) is the visual to-do for John and every AI. Read it at the start; tick the task when it is done; add new tasks under the right phase with a cloud / PC / John tag.
+- Cloud sessions (Claude Project, free credit until 2026-11-26 17:23) take tasks tagged cloud and open a pull request; the PC session merges it after the tests pass.
+- Open cloud questions settled 2026-11-25: inferred distractors for identical options are fine; `10^n` is the exponent form; the three weakly sourced blocks (Refresher Set 7 #6, Set 9 #45, PIPE Bank 2081) are kept.
