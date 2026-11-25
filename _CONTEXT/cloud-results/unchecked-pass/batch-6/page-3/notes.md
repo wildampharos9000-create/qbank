@@ -1,0 +1,27 @@
+# Cards with no block (stay UNCHECKED) and what was searched
+- MD|MDSP Sets A-B|31: stem has no code or edition; older practice 5, old ASME VIII 4, now 3.5 on ultimate, so not one reading and no source for 5 found.
+- MD|Machine Elements Past Board|104: searched gear rim thickness 0.56 Pc (Runeberg handbook gives 0.5 P for rim edge only); no source for 0.56 and bead depth.
+- MD|Machine Elements Past Board|120: searched flywheel rim speed limits (Runeberg, industrialmonitordirect); no cast steel 12000 ft/min figure online. Needs Faires or Machinery's Handbook table.
+- MD|Machine Elements Past Board|130: gear efficiency 98% rule not searched beyond general results; no source found.
+- MD|Machine Elements Past Board|142: Gleason 0.003 in lift/depress limit not found (Gleason page 291 gives no value).
+- MD|Machine Elements Past Board|150: oxidation onset found as 140 F (Machinery Lubrication), 150-165 F elsewhere, above 210 F elsewhere; no source fixes 200 F, sources conflict.
+- MD|Machine Elements Past Board|152: searched wire rope uses (USBR, NIST CS154E); no 7x7 haulage/rigging/guard rail table fetched.
+- MD|Machine Elements Past Board|157: no source for 75 percent of friction energy stored in drum or disc (Cambridge brake notes gave none).
+- MD|Machine Elements Past Board|158: Cambridge brake notes define capacity as torque and average power; B and D both arguable, not settled.
+- MD|Machine Elements Past Board|173: not searched in depth; flat leather belt limit above 2000 ft/min unsourced.
+- MD|Machine Elements Past Board|182, 184: no source found (roller chain speed range, bearing for low-cost production).
+- MD|Machine Elements Past Board|284: no source for over 600 BHN found.
+- MD|Machine Elements Past Board|286: searched helix angle (Gear Technology, texts): no source gives less than 15 for wide face; source conflict remains.
+- MD|Machine Elements Past Board|291: engineersedge gives 100/85/70 percent by inspection (ASME UW-12), not 90; no textbook source for 90 percent found.
+- MD|Machine Elements Past Board|314: peening also tempering not found online.
+- MD|Machine Elements Past Board|35: searched, no source for an ideal contact ratio range 1.25-4.0.
+- MD|Machine Elements Past Board|38: single-pass fillet limits vary by position and process (Fabricator: 6.4 to 12.7 mm; AWS D1.1 values differ); 6 mm not settled.
+- MD|Machine Elements Past Board|59: crane chain working load P = 500 d^2 not found online.
+- MD|Machine Elements Past Board|83: split pulley 55 to 60 percent rule not found online.
+- PIPE|PIPE Bank 1-2399|3414 and MD|Machine Elements Past Board|150: oxidation or deterioration onset not fixed by any source (140 to 210 F range). PIPE 667: viscosity change point 180 F not found.
+- MD|Pang Malakasang MD Elements 08|161: cotton for agricultural belts no book text found.
+- MD|Pang Malakasang MD Elements 08|166: all belt stresses tensile is textbook wording only; bending has a compressive side.
+- MD|Pang Malakasang MD Elements 08|171: cast iron pulleys 200-600 mm use 4 arms (teachmint notes); steel pulley table (IS 1691) not found.
+- MD|Pang Malakasang MD Elements 08|178: PAES 301 does not use A-914-50 form; meaning not found.
+- MD|VIQ MD Recall|97: searched flywheel arm taper, 2/3 rule not found online.
+- MD|MD Elements & MCQ|752: plunger knob on planer rail lever: nothing found (tpub planer pages gave nothing).

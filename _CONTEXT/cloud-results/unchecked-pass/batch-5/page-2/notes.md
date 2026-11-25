@@ -1,0 +1,19 @@
+# Page 2 notes: cards with no block (stay UNCHECKED)
+- MD|MD Elements 06|2: no printed key; searched bilge manifold valve types; results were marine screw-down non-return valve products only, no page naming the manifold valve. Nothing settles it.
+- MD|MDSP IBONG|591: rule not found online (Commercial Motor 1908 gives only "gap twice the diameter difference"). Twin 597 uses 1/64 per inch, so scale is unclear.
+- MD|MDSP IBONG|892: stem figure (18 m2) and options do not fit any rule; PMC elevator table not online.
+- MD|MDSP Screenshots|9: no standard found for a whistle code for boom movement.
+- MESL|MESL Elements|1633, 1651, 1652, 1653, 1654, 1704: Philippine Mechanical Code text not reachable (scribd copy returns no body); no second source.
+- PIPE|PIPE ALCO Book|231: NPS is only loosely tied to inside diameter; option C also fits; left to the book.
+- PIPE|PIPE Bank 1-2399|1025: Wikipedia names the Blessing return trap; "nonreturn trap" class not found in any source.
+- PIPE|PIPE Bank 1-2399|1166: stem "Swimming pool water needs" is loose (super-chlorination and de-chlorination both in the sequence); no source picks one.
+- PIPE|PIPE Bank 1-2399|1376: 50% reaction is the usual value but is not an option; no source for 53%; Wikipedia Axial compressor gives no typical value.
+- PIPE|PIPE Bank 1-2399|1390, 1392, 1393: no authority for crankshaft material or portable compressor ranges found.
+- PIPE|PME Code MD|52, 54; PIPE|Ref Prob|73; PIPE|PIPE Bank 1-2399|2561: PSME/PMC text not online; ammonia colour differs by code.
+- MESL|ME LAWS 101 (KTC)|70: jur.ph IRR summary has no numbered rules; Rule XI title not confirmed.
+- MD|Feb 2020 Board Exam|94: no source for the exact wording.
+- MD|MD Elements & MCQ|19: stem cut off; nothing found for the 10 to 15% band.
+- MD|MD Elements & MCQ|392: stud is threaded at both ends and takes a nut, so C is arguable against keyed D; D repeated on cards 429 and 738; left for the main session.
+- MD|MD Elements 02|27: Khurmi list is high fatigue strength, high ductility, high resilience, creep resistance, so B and C both fit "essential".
+- MD|MD Elements 02|6: no source found.
+- MD|MD Elements 07|20: nut-height h/d for equal thread shear and bolt tension runs 0.55 to 0.82 with the shear-area assumption (calc.py); no source fixes 0.8.
