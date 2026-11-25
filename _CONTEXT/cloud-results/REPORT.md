@@ -49,3 +49,9 @@ Suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, then `key-check
 Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-1/`. 100 UNCHECKED cards examined (the twin pairs, all problem cards of the Machine Design, Power Plant and Industrial Plant sheets and Phase 3b sheets, 8 physics theory cards). 9 now confirmed with a recompute (`verdicts.txt`), no key changed, no text corrected, 91 stay UNCHECKED (8 of them skipped because the basis names a table or assumption). The twin pairs (PIPE Bank 1611/3194, MD Terms Refresher 79 / Past Board 145) are not settleable online. Two of the nine rest on standard steel constants (Refresher Set 7 #6 and Set 9 #45). Details in `unchecked-pass/batch-1/summary.md`.
 
 Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, then `unchecked-pass/batch-1/verdicts.txt` (ids do not overlap).
+
+## Job 6, batch 2: settle UNCHECKED cards (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/unchecked-pass/batch-2/`. 147 UNCHECKED cards examined (Power Plant, Refrigeration, Air-conditioning pool, first 147 of 227). One block: PIPE Bank 2081, key D to B (a console air conditioner has no cooling tower). The other 146 stay UNCHECKED: stems cut off, figures missing, reviewer-only values, code provisions and rules of thumb with no source online. Details in `unchecked-pass/batch-2/summary.md`.
+
+Suggested apply order: Job 1 files, `text-fix/verdicts.txt`, `unchecked-pass/batch-1/verdicts.txt`, then `unchecked-pass/batch-2/verdicts.txt` (ids do not overlap).
