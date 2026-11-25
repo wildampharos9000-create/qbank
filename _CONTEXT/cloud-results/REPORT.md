@@ -67,3 +67,13 @@ Final suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, `key-chec
 Folder `key-check-v2/`. Branch `claude/project-thread-wpo9ji` (contains fpp47y and xsbmlg). 41 verdict blocks, 11 keys changed, 8 stems reworded, 11 UNCHECKED, 1 quarantined. Details in `key-check-v2/summary.md`.
 
 Order for John's PC: (1) `pick.py --ids-file key-check-v2/ids.txt`, then `apply_verdicts.py` with `key-check-v2/verdicts.txt` (it replaces `key-check/`; apply nothing from `key-check/`). The three "problem solving" cards (Ref Prob 99, MDSP IBONG 860, 861) become direct-answer cards in that pass; a second pick and apply with `verdicts-step2.txt` finishes them. (2) Then the Job 9 code change, then build and tests.
+
+## Job 9: card counting fix and three out-of-date tests (cloud, 2026-11-25)
+
+Files changed (only those `test-failures.md` names): `QBank App/web/js/store.js`, `QBank App/tools/test-logic.js`, `QBank App/tools/test-ui.js`.
+
+- `store.js`, `countSelection` (about line 322, 5 lines changed): each node now builds a Set of its eligible card ids (own plus its children's sets) and stores `set.size`, so a card filed under two subtopics counts once. The Topics header should show 24,539, not 24,564.
+- `test-logic.js` (4 lines added, 2 removed in the tree walk): "no question appears twice" now counts a card once per topic (own ids plus subtopic ids in a Set).
+- `test-ui.js` (3 lines): drill answers accept a finite number or a non-empty string, label still required; the editor test expects 2 selects and one `.fu-multi` row.
+
+Tests run in a scratch copy of `QBank App/web` with the published data in `app/www/data` and jsdom installed (no `build-data.js`, no sync, no workbook): `test-logic.js` ALL TESTS PASSED (0 failures), `test-ui.js` ALL UI TESTS PASSED, including "axis header shows the live total". Not run: lint, build, `node` tests that need a rebuild of app data from the workbook, and the Python tests; John's PC runs the closing sequence.
