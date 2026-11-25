@@ -402,3 +402,9 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - PR #5 (contains #2, #3, #4) and #1 merged into main locally; build-data, test-logic and test-ui all pass; pushed. GitHub closed all 5 PRs. PR #1's phone-sync fix was already in web/js/sync.js.
 - New Notion page "QBank Roadmap (where we are)" as John's visual tracker; rule recorded in DECISIONS.md, HANDOFF.md, project instructions.
 - Cloud verdict files are NOT yet applied to the workbook (next PC task).
+
+
+## 2026-11-26 - Antigravity custom subagents and skill auto-discovery
+- What: Created 8 native Antigravity custom subagents in `QBANK\QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via new `QBank App\tools\sync-antigravity-config.ps1`) plus `.agents\skills.json` so all 7 QBank skills load directly from `QBANK\QBank App\skills\`. Claude Code's `QBank App\agents\` files were left untouched.
+- Model tiers & nesting: `qbank-runner` (`flash_lite`, leaf) and `qbank-sorter` (`flash_lite`); `qbank-textbook`, `qbank-mapper`, `qbank-coder`, `study-writer` (`flash`); `qbank-extractor`, `qbank-checker` (`pro`). Non-leaf agents include `invoke_subagent`, `send_message`, and `manage_subagents` with `Workspace="inherit"` and no-workbook-write guardrails.
+- Checks: `agy plugin validate --json` (scratch check) parsed all 8 agents with 0 errors/warnings; JSON/YAML validation passed; live smoke tests passed for both direct `qbank-runner` (`git status -s` in ~9s) and nested `qbank-coder` -> `qbank-runner` (`git status -s` in ~22s). Updated `AGENTS.md`, `HANDOFF.md`, and Notion roadmap.

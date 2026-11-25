@@ -4,10 +4,12 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 03:40 by Antigravity (filed PIPE ALCO packs, images, hand merges, and drills; rebuilt ladder; build & tests pass)
+**Last updated:** 2026-11-26 04:06 by Antigravity (set up 8 native Antigravity custom subagents with model tiers and nested delegation + auto-discovered skills; smoke-tested)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
+
+**2026-11-26 (Antigravity custom subagents & skills):** Set up 8 native Antigravity custom subagents in `QBANK\QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `QBank App\tools\sync-antigravity-config.ps1`) with 3 model tiers (`flash_lite`: `qbank-runner`, `qbank-sorter`; `flash`: `qbank-textbook`, `qbank-mapper`, `qbank-coder`, `study-writer`; `pro`: `qbank-extractor`, `qbank-checker`) and nested delegation (`invoke_subagent`, `Workspace="inherit"`, never write workbook), plus `.agents\skills.json` auto-discovering all 7 skills from `QBank App\skills\`. Both direct (`qbank-runner`) and nested (`qbank-coder` -> `qbank-runner`) smoke tests passed. Claude's `QBank App\agents\` was not modified.
 
 **2026-11-26 (ALCO packs filed):** Antigravity filed the cloud PIPE ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` (kept intact): 7 new numbered packs (`1.9`, `3.1`, `4.1`, `6.1`, `7.1`, `8.1`, `10.2`) with 37 PNG images; renamed unnumbered `Course Overview.md` files to `3.0`, `4.0`, `7.0`, `8.0` and updated `1.0`, `6.0`, `10.0`, `ME BOARDS - Master Topic Index.md`, and 17 `Notes\*.md` backlinks; hand-merged all 13 additions files into `5.1`, `5.2`, `6.2`, `9.2`-`9.4`, `9.6`-`9.11`, and `9.15`; copied all 11 ALCO `.drill.json` files to `QBank App\study\` (`Power Plant Engineering`, `Industrial Plant Engineering`) with 6 stale `"reviewer"` fields fixed, verified via `drill_check.js` (11/11), and regenerated `- Drill.md` via `drill_to_md.py --all`. Rebuilt `WRITING-LADDER.md` (51 packs across 12/40 courses, 39 lesson drills, 11 reviewers; next: General Mathematics). `pack_lint.py` (0 errors on all 20 packs), `build-data.js` (51 packs, 710 WebP figures, 39 drills / 1521 items), `test-logic.js`, and `test-ui.js` (423/423 pass standalone) all pass. See `logs\study-material.md` and `OPEN.md` for remaining ALCO follow-ups.
 
@@ -56,6 +58,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 
 ## Notes for the other tool
+- 2026-11-26: (Antigravity) Antigravity now has its own 8 native custom subagents in `QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `sync-antigravity-config.ps1`) and `.agents\skills.json`; Claude's `QBank App\agents\` was not modified.
 - 2026-11-26: (Claude Code) the `verification` rename is saved to Claude memory and `DECISIONS.md`; installed, nothing left for John to do. Note cleared.
 - 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
