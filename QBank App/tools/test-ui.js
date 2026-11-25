@@ -47,8 +47,10 @@ const DECK = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'meta.json'), 'u
 // the first time a card was re-filed from the app, and three tests failed for describing the
 // old world rather than checking anything.
 const BANK = (() => { const dir = path.join(ROOT, 'data', 'bank'); const ix = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')); const qs = []; ix.parts.forEach(p => JSON.parse(fs.readFileSync(path.join(dir, p.file), 'utf8')).forEach(q => qs.push(q))); qs.sort((a, b) => a._i - b._i); qs.forEach(q => delete q._i); return qs; })();
-const GM = BANK.filter(q => q.subjectArea === 'General Mathematics').length;
-const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.group === 'MESL').length;
+const STUDYABLE = BANK.filter(q => q.status !== 'unknown');
+const STUDY_DECK = STUDYABLE.length;
+const GM = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics').length;
+const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' && q.group === 'MESL').length;
 
 (async () => {
   // boot
@@ -147,7 +149,7 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
     if (!b.checked) { b.click(); await sleep(30); }
   }
   const wholeBank = poolCount();
-  ok(wholeBank === DECK, `a new set starts with the whole bank (${wholeBank})`);
+  ok(wholeBank === STUDY_DECK, `a new set starts with the whole bank (${wholeBank})`);
   axisHeads()[0].click(); await sleep(30);
   const areaNodes = $$('#screen .pick-node.d0');
   ok(areaNodes.length > 30, `taxonomy axis lists ${areaNodes.length} subject areas`);
@@ -521,7 +523,7 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   await setBox('Bookmarked only', false); await setBox('Mistakes only', false);
   axHeads()[0].click(); axHeads()[1].click(); await sleep(30);
   ok(rowCount(0, 'General Mathematics') === GM, `tree row shows the full count with no other filters (${GM})`);
-  ok(axHeads()[0].textContent.includes(String(DECK)), 'axis header shows the live total');
+  ok(axHeads()[0].textContent.includes(String(STUDY_DECK)), 'axis header shows the live total');
   await setBox('Multiple-choice cards', false);
   const openOnly = rowCount(0, 'General Mathematics');
   ok(openOnly < GM, `unticking multiple-choice cards drops the subject-area count (${openOnly})`);
@@ -537,7 +539,7 @@ const GM_MATH = BANK.filter(q => q.subjectArea === 'General Mathematics' && q.gr
   axHeads()[1].querySelector('.btn.tiny').click(); await sleep(40);
   ok(rowCount(0, 'General Mathematics') === GM, 'clearing the source pick restores the taxonomy counts');
   {
-    const all = w.QBStore.filterQuestions({});
+    const all = w.QBStore.filterQuestions({ statuses: ['confirmed', 'unchecked'] });
     const nWarn = all.filter(q => w.QBStore.warningOf(q)).length;
     const nSrc = all.filter(q => !w.QBStore.warningOf(q) && q.status !== 'confirmed').length;
     ok(nWarn > 0 && nSrc > 0, `the bank has warned (${nWarn}) and source-only (${nSrc}) cards to filter`);

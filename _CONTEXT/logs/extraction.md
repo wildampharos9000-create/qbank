@@ -340,3 +340,14 @@ Stopped at the 5-hour limit (~02:10): batch 34 part 3, batch 35 (Capote Plant, p
 - faires-batch37-c7: 104 cards added (104 CONFIRMED, 0 UNCHECKED; 0 duplicates skipped, 0 bank conflicts) on sheet Faires Machine Design Solutions (`MD|Faires Machine Design Solutions|637` to `740`); moved `Textbooks\Textbooks\MDSP\Solution to Problems on Design of Machine Elements (Faires)-4th-edition.pdf` to `SOURCES\DONE`; backup `master-pre-faires-batch37-c7-20261124-204230.xlsx`; work `scripts-2026-11-24-faires-c7`; bank 24,539.
 - Pages 721-840, problems 791-804, 841-874, 881-900 (60 problems read; 9 skipped for figures/catalog/derivations). Book errors corrected: 795d/f, 871a, 884b, 885a, 887a, 892a, 898b.
 - Batch 37 complete: 740 cards total across all 8 chunks (736 CONFIRMED, 4 UNCHECKED). Session total added by Antigravity (batches 34c, 35, 37c3-c8): +1,032 cards (bank 23,507 -> 24,539). Closing checks passed: `qbank_lint.py` 0 hard violations (23,789 CONFIRMED / 750 UNCHECKED), `build-data.js` wrote 24,539 questions, `test-logic.js` and `test-ui.js` passed with only the known pre-existing failures.
+
+## 2026-11-26: Applied all cloud verification verdicts (Antigravity)
+- Merged PR #7 (`origin/claude/project-thread-1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`) into `_CONTEXT\cloud-results\`.
+- Applied verdicts to `MASTER Question Bank.xlsx` in `REPORT.md` order (each with its own backup in `QBank App\backups\` and work folder in `_Archive\Old work files\`):
+  - `key-check-v2` step 1 (40 written, 1 quarantined: `PIPE|PIPE Bank 1-2399|3274`) and step 2 (3 direct-answer cards written). Fixed 4 `grade:` lines missing `key changed X -> Y`.
+  - `text-fix` (174 written: duplicate options, lost exponents as `10^n`, AERC Day Exams 2 fractions, degree/OCR typos).
+  - `unchecked-pass` `batch-1` (9 written), `batch-2` (1 written), `batch-3` (1 written), `batch-4` step 1 (56 written; fixed 7 `grade:` lines) & step 2 (`PIPE|PtPx 2|17` set to Direct answer `598.0 kW`, 1 written), `batch-5` (16 written; fixed 3 `grade:` lines), `batch-6` (10 written; fixed 1 `grade:` line), `batch-7` (26 written; fixed 4 `grade:` lines).
+  - `sample-check` (3 written).
+  - Cleared redundant `Correction` on `PIPE|Ref Prob|99` (1 written; `CONFIRMED` with `Answer text` already updated).
+- Updated `QBank App\tools\test-logic.js` and `test-ui.js` to partition `studyable` (`confirmed` + `unchecked`, 24,510) from `unknown` (28) and check quarantine via sheet prefix `_`.
+- Closing checks: `qbank_lint.py` 0 hard violations (24,538 rows: 23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN); `build-data.js` wrote 24,538 questions; `test-logic.js` (`ALL TESTS PASSED`) and `test-ui.js` (`ALL UI TESTS PASSED`) passed.

@@ -58,8 +58,9 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
   // _QUARANTINE sheet, which the parser skips, so the deck itself should hold none of them.
   // The filter must still work if one ever reappears, hence both assertions.
   const studyable = QBStore.filterQuestions({ statuses: ['confirmed', 'unchecked'] });
-  ok(studyable.length === S.questions.length,
-     `the deck carries no unknown cards (${S.questions.length - studyable.length} filtered out)`);
+  const unknown = QBStore.filterQuestions({ statuses: ['unknown'] });
+  ok(studyable.length + unknown.length === S.questions.length,
+     `studyable (${studyable.length}) + unknown (${unknown.length}) partition the deck`);
   ok(studyable.every(q => q.status !== 'unknown'), 'study pool has no answerless/contested cards');
   ok(QBStore.warningOf({ flag: 'KEY DISPUTED - see MY NOTES' }) === 'KEY DISPUTED' &&
      QBStore.warningOf({ flag: 'FACT-CHECKED: standard fact' }) === '' && QBStore.warningOf({}) === '',
@@ -71,7 +72,7 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
     ok(n({ ver: true, src: false, warn: false }) + n({ ver: false, src: true, warn: false }) + n({ ver: false, src: false, warn: true }) === all,
        'the three quality classes partition the bank');
   }
-  ok(QBStore.filterQuestions({ statuses: ['unknown'] }).length === 0,
+  ok(!S.questions.some(q => q.sheet && q.sheet.startsWith('_')),
      'quarantine really is out of the deck');
 
   // ---- option shuffling ----

@@ -2,15 +2,16 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium) — 2026-11-26 01:10
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-25 21:20 by Antigravity (Claude Projects Beta setup files)
+**Last updated:** 2026-11-26 01:42 by Antigravity (Gemini 4 Hydrogen Medium)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
 
 **Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
-- Phase 3b card extraction is finished (batches 1-37, `PHASE3B-BATCHES.md`). The bank has **24,539 cards** (23,789 CONFIRMED, 750 UNCHECKED). Batch 38 (Cengel and Boles solution manual, 2,041 pages) was never started; it is not needed before Phase 3c.
+- **2026-11-26 cloud-verdicts pass finished:** Merged PR #7 (`1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`). Applied `key-check-v2` (steps 1 & 2; 1 quarantined), `text-fix` (174), `unchecked-pass` batches 1–7 (9, 1, 1, 56+1, 16, 10, 26), `sample-check` (3), and cleared redundant `Correction` on `PIPE|Ref Prob|99`. Bank is now **24,538 cards** (23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN). Updated `test-logic.js` and `test-ui.js` for the 28 `UNKNOWN` cards; `qbank_lint.py` (0 hard violations), `build-data.js`, `test-logic.js`, and `test-ui.js` all pass.
+- Phase 3b card extraction is finished (batches 1-37, `PHASE3B-BATCHES.md`). Batch 38 (Cengel and Boles solution manual, 2,041 pages) was never started; it is not needed before Phase 3c.
 - Wave A (bank tools) and **Wave B** (before Phase 3c) are done and tested: `SUGGESTIONS-2026-11-24.md`, `DECISIONS.md` section "Wave B", `logs\tools.md` entries of 2026-11-24 and 2026-11-25. In short: `reading-pack-builder` was slimmed (day mode, subject page, note tree, drill format and the poppler commands moved to its `references\`), `study-writer` no longer preloads `reviewer-builder`, extractor jobs are 30-50 pages with 2-3 helpers, `tools\sync-claude-config.ps1` copies skills and helpers to `C:\Users\mqrkd\.claude\` (`-DryRun`, `-Zip`).
 - John's Phase 3c writing rules are wired into `reading-pack-builder`, `study-writer` and `qbank-textbook`, and live in `_CONTEXT\CONTENT-TYPES.md` and `DECISIONS.md`. In brief: Mode A (textbook-anchored) or Mode B (fragment-assembled); textbook/modern standard wins on physics, math and tables, Philippine laws and PRC definitions win on codes, real convention splits are always flagged (prose, Solving Guide, Appendix B); every quantitative pack has `## Board-Exam Solving Guide (Under 3 Minutes)` and mirrors it into `drillbank\<id>.json` `solvingGuide`; formula sheets stay inside the pack as Appendix A; lesson drills only for Machine Design 1, Machine Design 2, Power Plant Engineering and Industrial Plant Engineering. Run `tools\topic_brief.py` before drafting.
 - The four sampled books are **fully mapped by Gemini, spot-checked by `qbank-textbook` helpers, and each has a `PLAN.md`** next to its `MAP.md` in `SOURCES\To extract\_READ\gemini\<book>\`:

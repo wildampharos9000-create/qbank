@@ -205,7 +205,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Semiconductors & transistors (0)
     - Digital electronics (0)
 
-### DC and AC Machinery  (69)
+### DC and AC Machinery  (68)
 > NEUST: DC & AC Machinery
 - **DC & AC machinery** (49)
     - DC machines (23)
@@ -213,8 +213,8 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - AC machines (10)
     - Motor operation & control (3)
     - Transformers (0)
-- **Power transmission & distribution** (20)
-    - Power transmission & distribution (17)
+- **Power transmission & distribution** (19)
+    - Power transmission & distribution (16)
     - Power transmission — fundamentals (3)
 
 ### Dynamics of Rigid Bodies  (730)

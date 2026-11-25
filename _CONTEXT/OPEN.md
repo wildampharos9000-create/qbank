@@ -17,26 +17,15 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs
-- Bank text/display repairs still open:
-  - Lost degree signs (`59°` shown as `590`): only 6 cards fixed on 2026-11-15; whole bank not yet searched for more.
-  - `PIPE|PIPE Bank 1-2399|778` (UNCHECKED, gas turbine size): option reads "100 to 200 mv" where the key says "mw"; fix option text and check key.
-  - `PIPE|PIPE Bank 1-2399|3274` has options from a different question; quarantine next time.
-  - `PIPE|Ref Prob|99` (Problem solving, no options): 18 cm answer recomputes to ~15.5 cm (needs R-12 table).
+- Remaining open bank items (after 2026-11-26 cloud-verdicts pass; bank is 24,538 cards: 23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN):
   - Misfiled: `AERC Day Exams 2 #107` is under Thread forms, belongs under Sheet-metal & press work.
-  - `PIPE|PIPE PPE|6` (UNCHECKED) can be CONFIRMED: AERC Day stem adds "25 API", key C reproduces (612.9 kg/hr).
-- Bank cards flagged as possibly wrong during Phase 3b (to settle with `verification`, full details in each batch's `disagree.txt` under `_Archive\Old work files\`):
-  - Wave 1-2 (`scripts-2026-11-20-we3`, `scripts-2026-11-21-refri221`, `scripts-2026-11-21-aerc-pipe`): IBONG PIPE 464 (lost minus sign on -20.5 C, key B not C), IBONG PIPE 24, 264, 932; MDSP IBONG 308; MDSL ATM Bank 207; PIPE 2HVAC 1 #16-18, card 1656, 150-ton condenser-water family; MESL Day Problems 486 (bank hole: no options or key).
-  - Batches 26, 31, 32, 33 (`mdexam1-prob2`, `mdfound1-el14`, `mdel-multi`, `bluebook`): IBONG 1030, 1073, 1219, 1330, 1139, 1394, 1072, 1218, 1329 (+~15 more); MD Problems 3 #322; nut height (0.8d vs 0.7d) & short-column limit (80 vs 32); IBONG PIPE 464, 349, 66, 76, 73, 101, 8.
-  - Batches 34, 35 & 36 (`alco-book`, `capote-plant`, `capote-math`): PIPE Bank 2058, 842, 592, 1158, 1980, 399, 391, 1370, 1429, ALCO Problem Sets 22 & 68, Feb 2022 Board Exam 51 (incomplete stem; Capote supplies givens), AERC Handouts PIPE 10, PIPE ALCO Book 258; MESL Day Problems 834, AERC Problem Sets 305, and 8 hole cards (MESL Day Problems 462, 463, 474, 485, 489, 115, 68, 69).
-  - Batch 37 (`faires-c1`, `-c2`, `-c3`): MDSL ATM Bank 14; MDSP IBONG 860, 861; MD Problems 3 #371-374.
-- UNCHECKED cards in the bank (723 total per `STATE.md`):
-  - 577 older UNCHECKED after 2026-11-18 (mostly book/table values not online: PIPE Bank 1-2399 121, MD Terms Refresher 72, Machine Elements Past Board 47, MDSP IBONG 44, MESL Elements 35, PIPE 2HVAC 1 32, PIPE Elements 5/12/101 80, IBONG PIPE 25; includes AERC Day Exams 2 ADE-119/128/133/191, MD 500 Elements 10, MD Problems 3 13, RS1-83, RS2-21). Twin pairs still keyed differently: PIPE Bank 1611 vs 3194; MD Terms Refresher 79 vs Machine Elements Past Board 145; MDSL ATM Bank 202/210 vs 191.
-  - Phase 3b UNCHECKED cards (letters filled): Weekly Exams 2/5/6/8/9, Refresher Sets 7/8/9/10, PSE 22.1 #18/#63, MDSP Screenshots #80, AERC Problem Sets (11), MD1 Mastery (2), plus Wave 2-3 UNCHECKED cards listed in `PHASE3B-BATCHES.md`.
+  - Needs source: `Feb 2022 Board Exam 51` (Capote page), `"card 1656"` (likely `PIPE Bank 1656`), `"+~15 more IBONG cards"`, `PIPE Problems 4 #26` (needs same pump-efficiency fix as `PIPE ALCO Book 165`).
+  - Bulk style (optional, deferred): 205 cards write `oC` for `°C`.
+  - 639 UNCHECKED cards remain (every UNCHECKED card was examined once across `unchecked-pass` batches 1–7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not online).
+  - 28 UNKNOWN cards (`[stem incomplete]` / `[question defect]`, not dealt by default).
 
 ## App & tests
-- Old test failures (none from Phase 3b; give to `qbank-coder` / `topic-tagging` in its own thread):
-  - `test-logic.js`: "no question appears twice in outline tree" (25 older cards — 19 in `ME414 L5-L6 New Cards` and 6 in `PIPE Bank 1-2399` — carry two Gas turbine plants subtopics).
-  - `test-ui.js`: "axis header shows the live total", "all 548 drill answers are well-formed", "editor shows Filed under pickers with the current subject area".
+- `test-logic.js` and `test-ui.js` all pass (2026-11-26).
 - Drill:
   - 13 remaining power plant lessons (9.1-9.10, 9.13-9.15) and other subjects still need formula lists + Easy/Average/Exam problems.
   - 178 generated problems (Units and Dimensions 116, Machine Design 1 62) have had no independent second check of their arithmetic; a few generated problems still offer fewer than 10 number sets.
