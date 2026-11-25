@@ -33,3 +33,13 @@ John to decide: whether the clear text defects go to `answer-verification` as on
 File: `_CONTEXT/cloud-results/test-failures.md`. I could reproduce all four failures here by running the tests on the app code plus `app/www/data`. Three are stale tests (the 25 double-subtopic cards; 224 drill answers that are formulas, not numbers; the Subtopics picker that is now a button). One is a real app bug: `countSelection` in `store.js` counts a card filed under two subtopics twice, so the Topics axis header shows 24564 instead of 24539. Proposed fixes are in the file; no code changed.
 
 **John decides:** whether the test fixes and the four-line `countSelection` fix go in on the PC.
+
+## Job 5: text-fix batch from the audit findings (2026-11-25)
+
+Folder: `_CONTEXT/cloud-results/text-fix/` (`verdicts.txt`, `ids.txt`, `calc.py`, `summary.md`, helper scripts). Nothing in the bank was changed.
+
+328 audit cards read: 174 verdict blocks (166 CONFIRMED with fixed text, 8 UNCHECKED), 153 with no defect found, 1 skipped (IBONG PIPE 101, done in Job 1). No key changed, no card quarantined. Identical options: 139 of 140 fixed (the 140th differs only in the case of `d` and `D`); about 115 of those replace a duplicate distractor with an inferred typical wrong value, the rest are restored from twins or from the stem. Lost exponents (11) are written `10^n`, the most common form in `bank/` (235 cards against 98 with superscript digits). The `%` for a fraction cards (6) are restored from the keyed answers. Of the 18 degree-sign cards only 3 were real; the mid-word and twin lists produced 8 more real fixes (three direct-answer cards that store `50 C` for 5 °C, and so on).
+
+John decides: whether inferred distractors are acceptable, the `10^n` form, the AERC Day Exams 2 fractions (taken from the keys), the copper-annealing twins (MD Elements 937 against 266), and the sign on ALCO Problem Sets 49. Details in `text-fix/summary.md`.
+
+Suggested apply order on the PC: Job 1 `key-check/verdicts.txt`, then `key-check/verdicts-step2.txt`, then `text-fix/verdicts.txt` (the id sets do not overlap).
