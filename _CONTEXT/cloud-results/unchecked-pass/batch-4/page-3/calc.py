@@ -177,3 +177,26 @@ Wpump = (1-y)*mdot*wp1 + y*mdot*wp2
 Wnet = Wturb - Wpump
 Qin = mdot*(h1_-hmix) + mdot*(h3-h2)
 print(f'(c) Wnet = {Wnet/1000:.2f} MW ; (d) eta = {Wnet/Qin*100:.2f}%')
+
+# variants of Days 55: feedwater leaves closed heater as saturated liquid at 1 MPa temperature (h = hf at 1 MPa, Cengel style)
+hdr('Reviewer Days 55, variant: feedwater leaves heater with h = hf(1 MPa) (table-style approximation)')
+for lab, fo in (('h at 12.5 MPa, Tsat(1 MPa)', fw_out), ('hf at 1 MPa', f1.h)):
+    y2 = (fo - hp1)/((h4 - f1.h) + (fo - hp1))
+    hm = (1-y2)*fo + y2*hp2
+    Wt2 = mdot*(h1_-h2) + mdot*(h3 - h4) + (1-y2)*mdot*(h4-h5)
+    Wp2 = (1-y2)*mdot*wp1 + y2*mdot*wp2
+    Q2 = mdot*(h1_-hm) + mdot*(h3-h2)
+    print(f'{lab}: fw_out={fo:.1f} y={y2:.4f} m_ext={y2*mdot:.2f} kg/s Wnet={(Wt2-Wp2)/1000:.2f} MW eta={(Wt2-Wp2)/Q2*100:.2f}%')
+
+# cross-check of Diesel with Cengel A-2c cp(T) polynomial (kJ/kmol K), T in K
+hdr('ALCO Day Samples 5 cross-check, Cengel A-2c cubic cp for air')
+def cpm(T): return 28.11 + 0.1967e-2*T + 0.4802e-5*T**2 - 1.966e-9*T**3
+def s0m(T):  # integral cp/T dT from 300
+    a,b,c,d = 28.11, 0.1967e-2, 0.4802e-5, -1.966e-9
+    return a*math.log(T/300) + b*(T-300) + c*(T**2-300**2)/2 + d*(T**3-300**3)/3
+Rm = 8.314
+T1c = T1K
+T2c = bis(lambda T: s0m(T)-s0m(T1c)-Rm*math.log(15*T/T1c), T1c, 2500)
+T3c = 2.1*T2c
+T4c2 = bis(lambda T: s0m(T)-s0m(T3c)-Rm*math.log((T/T3c)/(15/2.1)), 300, T3c)
+print(f'T2={T2c*1.8:.0f} R T3={T3c*1.8:.0f} R T4={T4c2*1.8:.1f} R (cubic fit used beyond its 1800 K range at T3)')

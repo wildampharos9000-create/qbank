@@ -113,8 +113,8 @@ p(26,f"11.34*0.61*0.98 = {11.34*0.61*0.98:.2f}; 11.34*0.61={11.34*0.61:.2f}; 11.
 # 27
 p(27,f"oil side alone {0.8*9.81*4.2**2/2*9.6/1000:.4f} MN (kN->MN: /1000 gives MN)")
 # 28
-a,b,c,d=12,14,16,18; s=(a+b+c+d)/2; A=math.sqrt(a*b*c*d); sT=(a+c)
-p(28,f"opp sums {a+c},{b+d}; bicentric area {A:.2f}; r={A/sT:.3f}; d={2*A/sT:.3f}")
+a,b,c,d=12,14,18,16; s=(a+b+c+d)/2; A=math.sqrt((s-a)*(s-b)*(s-c)*(s-d))
+p(28,f"tangential order 12,14,18,16: opp sums {a+c},{b+d}, s={s:.0f}; cyclic (Brahmagupta) area {A:.2f}; r=A/s={A/s:.3f}; d={2*A/s:.3f} (C 14.66)")
 # 29
 p(29,"a^(n+m)=1e5, a^(n-m)=10 -> a free: a=10 needs n=3,m=2; a=12: n+m=%.3f,n-m=%.3f"%(math.log(1e5,12),math.log(10,12)))
 # 30
@@ -125,3 +125,14 @@ p(31,f"RT {RT:.4f}; 600/RT {600/RT:.2f}; 590/RT {590/RT:.2f}")
 # 33
 for Tc in (200,300):
     q=0.6*sig*(Tc+273.15)**4/1e4; p(33,f"{Tc} C: {q:.4f} W/cm2")
+
+# 32
+import math
+def steam(ro_pipe, r_ins_in, r_ins_out, L=120, k=0.0745, h=12, Ts=142, Ta=25, hfg=2139.4):
+    bare=h*2*math.pi*ro_pipe*L*(Ts-Ta)
+    R=math.log(r_ins_out/r_ins_in)/(2*math.pi*k*L)+1/(h*2*math.pi*r_ins_out*L)
+    ins=(Ts-Ta)/R
+    sav=(bare-ins)/1000/hfg*8760*3600
+    return bare/1000,ins/1000,sav*0.65/1000
+p(32,"book geometry (bare d 8 cm; cover r 2.5 cm to r 4 cm): bare %.2f kW, insulated %.2f kW, $%.0f/yr"%steam(0.04,0.025,0.04))
+p(32,"stem as printed (8 cm pipe, 5 cm cover -> r 4 cm to 9 cm): bare %.2f kW, insulated %.2f kW, $%.0f/yr"%steam(0.04,0.04,0.09))
