@@ -9,8 +9,8 @@ A course is **next** when it is the first one in this order with no reading pack
 | 1 | Year 1, semester 1 | General Mathematics (Mathematics for Engineers) | 3042 | 5 | 0 | 0 | 5 pack(s) written |
 | 2 | Year 1, semester 1 | Calculus 1 (Differential Calculus) | 860 | 6 | 0 | 0 | 6 pack(s) written |
 | 3 | Year 1, semester 1 | Chemistry for Engineers | 198 | 8 | 0 | 0 | 8 pack(s) written |
-| 4 | Year 1, semester 1 | Physics for Engineers 1 (Physics for Engineers) | 122 | 0 | 0 | 0 | **next** |
-| 5 | Year 1, semester 2 | Calculus 2 (Integral Calculus) | 318 | 0 | 0 | 0 | no pack yet |
+| 4 | Year 1, semester 1 | Physics for Engineers 1 (Physics for Engineers) | 122 | 8 | 0 | 0 | 8 pack(s) written |
+| 5 | Year 1, semester 2 | Calculus 2 (Integral Calculus) | 318 | 0 | 0 | 0 | **next** |
 | 6 | Year 1, semester 2 | Engineering Drawing | 10 | 0 | 0 | 0 | no pack yet |
 | 7 | Year 1, semester 2 | Physics for Engineers 2 (Physics for Engineers) | 32 | 0 | 0 | 0 | no pack yet |
 | 8 | Year 2, semester 1 | Differential Equations | 301 | 0 | 0 | 0 | no pack yet |
@@ -47,10 +47,10 @@ A course is **next** when it is the first one in this order with no reading pack
 | 39 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 40 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
 
-Written packs: 72; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 80; lesson drills: 39; reviewers (on hold): 11.
 
-## Next course: Physics for Engineers 1 (Year 1, semester 1)
+## Next course: Calculus 2 (Year 1, semester 2)
 
 No pack exists for this course yet. Topics of the outline to cover:
 
-- Units, dimensions & conversions
+- Integral calculus
