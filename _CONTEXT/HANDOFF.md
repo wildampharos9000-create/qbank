@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
+**Who is working now:** Antigravity (Gemini 4 Hydrogen High) — 2026-11-26 18:59
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-26 18:35 by Antigravity (wrote Calculus 1 Pack 6 `6. Partial Differentiation.md` with 5 figures via `study-writer`; updated `Course Overview.md`, rebuilt `WRITING-LADDER.md` to 64 packs; `pack_lint.py`, `build-data.js`, and `test-logic.js` pass)
 
