@@ -2,9 +2,9 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium) — 2026-11-26 12:50
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 04:17 by Antigravity (tagged 5 untagged cards, checked 25 two-subtopic cards; finished Khurmi follow-ups: MD2 15.0 numbering, Ch 8 flanged pipe joints in 15.1, Ch 16 Columns pack 13.1)
+**Last updated:** 2026-11-26 12:58 by Antigravity (closed ALCO follow-ups: wrote `7.2 Multi-Stage, Cascade, and Absorption Refrigeration.md`, fixed `6.2` Capote cites to `pp. IV-1 to IV-3`, verified coil bypass card `PIPE|AERC Problem Sets|132`)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
