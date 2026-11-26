@@ -155,3 +155,9 @@ Why: John approved applying the fixes from `drill-recheck/summary.md` and runnin
 What:
 - Updated 7 `QBank App\drillbank\*.json` files covering 12 items (`md1-fasteners` e4/FA2/FA5, `md1-keys` KE6, `md1-shafts` e6, `units-dimensions` d2, `units-machine-design` e4/x1, `units-temperature` e4/e5, `units-thermal` e2/e5); the other 4 flagged items (`units-gc|d4`, `md1-power-screws|x1`, `md1-springs|e6`, `md1-tolerances|d2`) already had `ensure` guards in place.
 - Checks: `node QBANK\_CONTEXT\cloud-results\drill-recheck\render.js` (`219 problems; 0 failed draws`, 0 items with `distinct300 < 10`), `node QBANK\QBank App\tools\test-logic.js` (`ALL TESTS PASSED`), and `node QBANK\QBank App\tools\test-ui.js` (`ALL TESTS PASSED`).
+
+## 2026-11-26 - 4-Level Taxonomy in the App (Browse, Pickers, Editor, Search, Tags)
+What:
+- Updated `web/js/parser.js` (`sub-subtopic` alias), `web/js/store.js` (`EDITABLE`, `subsubtopicsOf`, `subsubtopicsFor`, 4-level `buildTrees` & `selectionTrees` with deduplicated unique-card counts, `renameTag`/`tagCards`/`applyTagOverride` for `subsubtopic`), `web/js/cards.js` (4-row `filedUnder`, 4 filing chips + `MAX_SUBSUBTOPICS = 5` multi-picker on `Sub-subtopic` and single-select `Subtopic`, `ss:`/`subsub:`/`subsubtopic:` browser search, `moveSheet`), `web/js/views.js` (4-level nested accordion in Browse Outline + `&ss=` handling in `qlist`), `web/js/drill.js`, and `web/css/app.css` (`.pick-node.d3`).
+- Updated `tools/test-logic.js` and `tools/test-ui.js` with 4-level tree, multi-sub-subtopic, `ss:` search, and `renameTag` checks.
+Checks: `build-data.js` (24,538 questions, 1,331 sub-subtopics); `test-logic.js` (`ALL TESTS PASSED`); `test-ui.js` (`ALL UI TESTS PASSED`).

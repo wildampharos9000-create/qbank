@@ -83,7 +83,7 @@ at once (`finish_batch.py`) so the next chunk checks against a current bank.
    - Theory items: decide from the definition or the governing rule; the `like` card's
      Basis often already carries it.
    - Filing: leave `file:` out to copy the `like` / `near` card's place; give
-     `Area > Topic > Subtopic` (names exactly as in `QBANK\TOPIC OUTLINE.md`) when that
+     `Area > Topic > Subtopic > Sub-subtopic` (or 3-part `Area > Topic > Subtopic`, names exactly as in `QBANK\TOPIC OUTLINE.md`) when that
      card is filed for a different idea.
    - Basis: one or two plain sentences, the rule or the computation in short. Run the
      `declauding` skill on the Basis lines, then check no number changed.

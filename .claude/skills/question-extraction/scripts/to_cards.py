@@ -83,7 +83,8 @@ def bank_info():
         cid = s(r[ix['CardID']])
         if not cid:
             continue
-        c = {k: s(r[ix[k]]) for k in ('Subject Area', 'Topic', 'Subtopic', 'Group', 'Type')}
+        c = {k: s(r[ix[k]]) for k in ('Subject Area', 'Topic', 'Subtopic', 'Group', 'Type') if k in ix}
+        c['Sub-subtopic'] = s(r[ix['Sub-subtopic']]) if 'Sub-subtopic' in ix else ''
         cards[cid] = c
         area_group[c['Subject Area']][c['Group']] += 1
     wb.close()
@@ -144,18 +145,22 @@ def main():
         # filing
         f = b.get('file', 'like')
         ref = None
+        subsub = ''
         if f.lower() in ('like', 'near', 'same'):
             ref = bank.get(it.get('like') or '') or bank.get(it.get('near') or '')
             if not ref:
-                errs.append('%s: no like/near card to copy the filing from; give "file: Area > Topic > Subtopic"' % tag)
+                errs.append('%s: no like/near card to copy the filing from; give "file: Area > Topic > Subtopic > Sub-subtopic"' % tag)
                 continue
-            area, topic, sub = ref['Subject Area'], ref['Topic'], ref['Subtopic']
+            area, topic, sub, subsub = ref['Subject Area'], ref['Topic'], ref['Subtopic'], ref.get('Sub-subtopic', '')
         else:
             parts = [x.strip() for x in f.split('>')]
-            if len(parts) != 3:
-                errs.append('%s: file must be "Area > Topic > Subtopic"' % tag)
+            if len(parts) == 3:
+                area, topic, sub = parts
+            elif len(parts) == 4:
+                area, topic, sub, subsub = parts
+            else:
+                errs.append('%s: file must be "Area > Topic > Subtopic" or "Area > Topic > Subtopic > Sub-subtopic"' % tag)
                 continue
-            area, topic, sub = parts
         group = b.get('group') or (ref['Group'] if ref else '') or area_group.get(area, '')
         typ = b.get('type') or (ref['Type'] if ref and ref['Type'] else '') or (
             'Problem solving' if re.search(r'\d', c['Question']) else 'Theory')
@@ -175,7 +180,8 @@ def main():
         page = it.get('p')
         parts = re.split(r'[\\/]', it['file'])
         source = head.get('source') or ('\\'.join(parts[-2:]) + (' p%s' % page if page and str(page) != '1' else ''))
-        c.update({'Type': typ, 'Subject Area': area, 'Topic': topic, 'Subtopic': sub or None, 'Group': group,
+        c.update({'Type': typ, 'Subject Area': area, 'Topic': topic, 'Subtopic': sub or None,
+                  'Sub-subtopic': subsub or None, 'Group': group,
                   'Sheet': head.get('sheet', ''), 'Source': source,
                   'Orig Q#': '%s%s' % (head.get('prefix', ''), it.get('label') or it.get('n') or b['id']),
                   'Status': status, 'Basis': '[%s] %s' % (grade, b.get('basis', ''))})

@@ -70,7 +70,7 @@ def main():
         L = locks.get(cid, {})
         return [c for c in cols if c in L and not str(L[c]).startswith('kept')]
 
-    def place_ok(a, t, sub):
+    def place_ok(a, t, sub, subsub=''):
         if a not in tax:
             return 'area %r not in the outline' % a
         if t not in tax[a]:
@@ -81,6 +81,16 @@ def main():
         for x in subs:
             if x not in tax[a][t]:
                 return 'subtopic %r not under %s > %s' % (x, a, t)
+        if subsub:
+            sss = [x.strip() for x in subsub.split(';') if x.strip()]
+            if len(sss) > 5:
+                return 'more than 5 sub-subtopics'
+            allowed = set()
+            for x in subs:
+                allowed.update(tax[a][t].get(x, []))
+            for x in sss:
+                if x not in allowed:
+                    return 'sub-subtopic %r not under %s > %s > %s' % (x, a, t, sub)
         return ''
 
     props = C.load_json(os.path.join(work, 'last-proposals.json'), [])
@@ -162,20 +172,26 @@ def main():
             line = line.strip()
             if not line or line.startswith('#'):
                 continue
-            m = re.match(r'^(.+?)\s*=>\s*(.+?)\s*>\s*(.+?)\s*>\s*(.*)$', line)
-            if not m:
+            parts = [p.strip() for p in line.split('=>', 1)[1].split('>')] if '=>' in line else []
+            if len(parts) not in (3, 4):
                 problems.append('tags.txt line %d not understood' % ln); continue
-            cid = m.group(1).strip()
-            a, t, sub = full.get(m.group(2).strip(), m.group(2).strip()), m.group(3).strip(), m.group(4).strip()
-            e = place_ok(a, t, sub)
+            cid = line.split('=>', 1)[0].strip()
+            a = full.get(parts[0], parts[0])
+            t, sub = parts[1], parts[2]
+            subsub = parts[3] if len(parts) == 4 else ''
+            e = place_ok(a, t, sub, subsub)
             if e:
                 problems.append('tags.txt line %d: %s' % (ln, e)); continue
             now = cards.get(cid)
             if not now:
                 problems.append('tags.txt line %d: %s not in the bank' % (ln, cid)); continue
             counts['hand'] += 1
-            add_change(cid, {'Subject Area': a, 'Topic': t, 'Subtopic': sub},
-                       {k: now.get(k, '') for k in ('Subject Area', 'Topic', 'Subtopic')}, 'tags.txt line %d' % ln)
+            new_d = {'Subject Area': a, 'Topic': t, 'Subtopic': sub}
+            old_d = {k: now.get(k, '') for k in ('Subject Area', 'Topic', 'Subtopic')}
+            if len(parts) == 4:
+                new_d['Sub-subtopic'] = subsub
+                old_d['Sub-subtopic'] = now.get('Sub-subtopic', '')
+            add_change(cid, new_d, old_d, 'tags.txt line %d' % ln)
 
     print('Decisions: %d Y, %d K, %d C, %d filed by hand' % (counts['Y'], counts['K'], counts['C'], counts['hand']))
     print('Cards to change: %d; cards to lock (K): %d' % (len(changes), len(keep_add)))

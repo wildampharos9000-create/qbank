@@ -17,9 +17,13 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
   // tree integrity: every question appears exactly once in outline tree
   const seen = new Map();
   const walk = n => {
-    // count a card once per topic: a card may sit under two subtopics of the same topic ("A; B")
+    // count a card once per topic: a card may sit under multiple subtopics or sub-subtopics ("A; B")
     const own = new Set(Array.isArray(n.qids) ? n.qids : []);
-    const addSub = x => { (Array.isArray(x.qids) ? x.qids : []).forEach(id => own.add(id)); Array.isArray(x.subtopics) && x.subtopics.forEach(addSub); };
+    const addSub = x => {
+      (Array.isArray(x.qids) ? x.qids : []).forEach(id => own.add(id));
+      Array.isArray(x.subsubtopics) && x.subsubtopics.forEach(addSub);
+      Array.isArray(x.subtopics) && x.subtopics.forEach(addSub);
+    };
     Array.isArray(n.subtopics) && n.subtopics.forEach(addSub);
     own.forEach(id => seen.set(id, (seen.get(id) || 0) + 1));
     ['topics', 'courses'].forEach(k => Array.isArray(n[k]) && n[k].forEach(walk));
@@ -123,7 +127,10 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
     const out = [];
     S.outlineTree.forEach(sem => sem.courses.forEach(c => c.topics.forEach(t => {
       if ((t.qids || []).includes(id)) out.push(`${c.name} > ${t.name}`);
-      (t.subtopics || []).forEach(x => { if (x.qids.includes(id)) out.push(`${c.name} > ${t.name} > ${x.name}`); });
+      (t.subtopics || []).forEach(x => {
+        if (x.qids.includes(id)) out.push(`${c.name} > ${t.name} > ${x.name}`);
+        (x.subsubtopics || []).forEach(ss => { if (ss.qids.includes(id)) out.push(`${c.name} > ${t.name} > ${x.name} > ${ss.name}`); });
+      });
     })));
     return out;
   };
@@ -166,28 +173,32 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
     const out = [];
     S.outlineTree.forEach(sem => sem.courses.forEach(c => c.topics.forEach(t => {
       if ((t.qids || []).includes(id)) out.push(`${sem.name} > ${c.name} > ${t.name}`);
-      (t.subtopics || []).forEach(x => { if (x.qids.includes(id)) out.push(`${sem.name} > ${c.name} > ${t.name} > ${x.name}`); });
+      (t.subtopics || []).forEach(x => {
+        if (x.qids.includes(id)) out.push(`${sem.name} > ${c.name} > ${t.name} > ${x.name}`);
+        (x.subsubtopics || []).forEach(ss => { if (ss.qids.includes(id)) out.push(`${sem.name} > ${c.name} > ${t.name} > ${x.name} > ${ss.name}`); });
+      });
     })));
     return out.join();
   };
   const pid = 'MATH|MATH|108';
   const pq = S.byId[pid];
-  const pWas = { subjectArea: pq.subjectArea, topic: pq.topic, subtopic: pq.subtopic };
+  const pWas = { subjectArea: pq.subjectArea, topic: pq.topic, subtopic: pq.subtopic, subsubtopic: pq.subsubtopic };
   const homeWas = path2(pid);
 
-  await QBStore.saveEdit(pid, { subjectArea: 'Engineering Economics', topic: 'A brand new topic', subtopic: '' }, pWas);
+  await QBStore.saveEdit(pid, { subjectArea: 'Engineering Economics', topic: 'A brand new topic', subtopic: '', subsubtopic: '' }, pWas);
   ok(path2(pid).indexOf('Engineering Economics > A brand new topic') >= 0 &&
      path2(pid).indexOf('Other / untagged') < 0,
      `a new topic is created under the chosen subject area (${path2(pid)})`);
 
-  await QBStore.saveEdit(pid, { subtopic: 'A brand new subitem' }, { subtopic: '' });
-  ok(path2(pid).indexOf('A brand new topic > A brand new subitem') >= 0,
-     `a new subtopic is created under the chosen topic (${path2(pid)})`);
+  await QBStore.saveEdit(pid, { subtopic: 'A brand new subitem', subsubtopic: 'SS One; SS Two' }, { subtopic: '', subsubtopic: '' });
+  ok(path2(pid).indexOf('A brand new topic > A brand new subitem > SS One') >= 0 &&
+     path2(pid).indexOf('A brand new topic > A brand new subitem > SS Two') >= 0,
+     `a new subtopic and multi sub-subtopics are created under the chosen topic (${path2(pid)})`);
 
   // a course the outline defines but nothing has ever been filed under must accept a card
   await QBStore.saveEdit(pid,
-    { subjectArea: 'Differential Equations', topic: 'Differential equations', subtopic: 'Laplace transforms' }, pWas);
-  ok(path2(pid).indexOf('Differential Equations > Differential equations > Laplace transforms') >= 0,
+    { subjectArea: 'Differential Equations', topic: 'Differential equations', subtopic: 'Laplace transforms & systems', subsubtopic: '' }, pWas);
+  ok(path2(pid).indexOf('Differential Equations > Differential equations > Laplace transforms & systems') >= 0,
      'a card can be filed into a course that was empty');
 
   await QBStore.revertEdit(pid);
@@ -237,6 +248,7 @@ QBStore.init({ bank: BANKD, taxonomy: D('taxonomy.json'), primers: D('primers.js
     `selection trees: ${trees.taxonomy.length} subject areas, ${trees.source.length} source groups`);
   ok(trees.taxonomy.every(a => a.children.length > 0), 'every subject area has topics');
   ok(trees.taxonomy.some(a => a.children.some(t => t.children.length > 0)), 'topics carry subtopics');
+  ok(trees.taxonomy.some(a => a.children.some(t => t.children.some(st => st.children.length > 0))), 'subtopics carry sub-subtopics');
   const taxTotal = trees.taxonomy.reduce((a, n) => a + n.count, 0);
   const srcTotal2 = trees.source.reduce((a, n) => a + n.count, 0);
   ok(taxTotal === S.questions.length, `taxonomy tree counts cover the bank (${taxTotal})`);

@@ -77,9 +77,18 @@ def off_outline(c, tax):
         return 'area'
     if t not in tax[a]:
         return 'topic'
-    for sub in [x.strip() for x in c['Subtopic'].split(';') if x.strip()]:
+    subs = [x.strip() for x in c['Subtopic'].split(';') if x.strip()]
+    for sub in subs:
         if sub not in tax[a][t]:
             return 'subtopic'
+    subsubs = [x.strip() for x in c.get('Sub-subtopic', '').split(';') if x.strip()]
+    if subsubs and subs:
+        allowed = set()
+        for sub in subs:
+            allowed.update(tax[a][t].get(sub, []))
+        for ss in subsubs:
+            if ss not in allowed:
+                return 'sub-subtopic'
     return ''
 
 

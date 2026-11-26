@@ -42,7 +42,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 34 | Year 4, semester 1 | Control Engineering | 7 | 0 | 0 | 0 | no pack yet |
 | 35 | Year 4, semester 1 | Machine Design 1 | 1558 | 9 | 9 | 9 | 9 pack(s) written |
 | 36 | Year 4, semester 1 | Mechatronics Engineering (ME Elective 2) | 0 | 0 | 0 | 0 | no pack yet |
-| 37 | Year 4, semester 1 | Power Plant Design with Renewable Energy | 1885 | 15 | 15 | 16 | 15 pack(s) written |
+| 37 | Year 4, semester 1 | Power Plant Design with Renewable Energy | 1860 | 15 | 15 | 16 | 15 pack(s) written |
 | 38 | Year 4, semester 2 | Basic Occupational Safety and Health | 87 | 0 | 0 | 0 | no pack yet |
 | 39 | Year 4, semester 2 | Industrial Plant Engineering | 511 | 2 | 1 | 1 | 2 pack(s) written |
 | 40 | Year 4, semester 2 | ME Laws, Ethics, Codes and Standards (ME Laws, Ethics, Contract, Codes and Standards) | 175 | 0 | 0 | 0 | no pack yet |

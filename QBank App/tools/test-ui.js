@@ -863,7 +863,7 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   await go('#/cardbrowser'); await sleep(40);
   await go('#/edit?id=' + encodeURIComponent(FW.id) + '&from=browser'); await sleep(40);
   const fuSel = $$('#screen .fu .fu-row select');
-  ok(fuSel.length === 2 && $$('#screen .fu .fu-multi').length === 1 && fuSel[0].value === FW.subjectArea, 'editor shows Filed under pickers with the current subject area');
+  ok(fuSel.length === 3 && $$('#screen .fu .fu-multi').length === 1 && fuSel[0].value === FW.subjectArea, 'editor shows Filed under pickers (3 selects + Sub-subtopics multi) with the current subject area');
   fuSel[0].value = 'Machine Elements'; fuSel[0].dispatchEvent(new w.Event('change')); await sleep(10);
   const tOpts = Array.from(fuSel[1].options).map(o => o.value).filter(v => v && v[0] !== '\u0000');
   ok(tOpts.length > 0 && tOpts.every(t => w.QBStore.topicsFor('Machine Elements').some(x => x.name === t)), 'topic picker offers the new area\'s topics only');
@@ -901,8 +901,14 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   ok(w.QBCards.flagOf(FW.id) === 7, 'flag set from the card menu');
   await go('#/cardbrowser?filter=flagged'); await sleep(40);
   ok($$('#screen .cb-row').some(r => r.getAttribute('data-id') === FW.id), 'Flagged filter lists the flagged card');
-  await w.QBStore.saveEdit(FW.id, { topic: 'My own topic', subtopic: 'My own sub' }, {});
+  await w.QBStore.saveEdit(FW.id, { topic: 'My own topic', subtopic: 'My own sub', subsubtopic: 'Alpha; Beta' }, {});
   ok(w.QBStore.topicsFor('Machine Elements').some(t => t.name === 'My own topic' && t.subtopics.includes('My own sub')), 'a topic typed in with Other is offered in the pickers straight away');
+  ok(w.QBStore.subsubtopicsFor('Machine Elements', 'My own topic', 'My own sub').includes('Alpha') &&
+     w.QBStore.subsubtopicsFor('Machine Elements', 'My own topic', 'My own sub').includes('Beta'),
+     'multi sub-subtopics typed on a card are offered in subsubtopicsFor straight away');
+  ok(w.QBCards.parseQuery('ss:alpha').test(w.QBStore.state.byId[FW.id], Date.now()), 'ss: search term matches sub-subtopic');
+  await w.QBStore.renameTag('subsubtopic', 'Machine Elements', 'My own topic', 'Alpha', 'Alpha2', 'My own sub');
+  ok(w.QBStore.subsubtopicsOf(w.QBStore.state.byId[FW.id]).join('; ') === 'Alpha2; Beta', 'renaming one sub-subtopic preserves sibling sub-subtopics');
   await go('#/cardbrowser?filter=rotation'); await sleep(40);
   ok($$('#screen .cb-ov').length === 4, 'In rotation shows the due overview');
     ok(w.QBCards.parseDays('1-7').hi === 7 && w.QBCards.parseDays('x') === null, 'due-date input parses ranges');

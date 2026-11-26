@@ -19,8 +19,12 @@ Two passes, in this order:
 ## Fixed points
 
 - **The outline is the list of places.** `QBANK\TOPIC OUTLINE.md`: `### Subject Area`,
-  `- **Topic**`, indented `- Subtopic`. Every place written must be on it, spelled
-  exactly. Up to 5 subtopics per card, joined with `"; "`.
+  `- **Topic**`, `    - Subtopic`, `        - Sub-subtopic`. Every place written must be on it,
+  spelled exactly. `Sub-subtopic` may hold up to 5 values per card, joined with `"; "`.
+- **Auto-expand when a branch is missing (John, 2026-11-26).** If tagging encounters a genuine
+  missing topic, subtopic, or sub-subtopic, expand `TOPIC OUTLINE.md` (and matching `ROADMAP.md`
+  / `TOPIC RULES.json`) automatically without waiting for John's approval, and note it in the
+  session summary.
 - **App edits are authoritative** (John, 2026-11-15). Topics and subtopics John makes
   or sets in the app stay; the sync adds new names to the outline
   (`outline_sync.py --write`). A name missing from the outline means the outline is
