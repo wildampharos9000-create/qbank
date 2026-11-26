@@ -31,7 +31,13 @@
             topics: c.topics.map(function (t) {
               return {
                 name: t.name,
-                subtopics: t.subtopics.map(function (st) { return { name: st.name, qids: [] }; }),
+                subtopics: t.subtopics.map(function (st) {
+                  return {
+                    name: st.name,
+                    subsubtopics: (st.subsubtopics || []).map(function (ss) { return { name: ss.name, qids: [] }; }),
+                    qids: []
+                  };
+                }),
                 qids: [] // direct attachments (no/unknown subtopic)
               };
             })
@@ -91,13 +97,27 @@
         var hit = q.subjectArea ? null : topicIdx[lc(q.topic)];
         tNode = hit ? hit.topic : topicUnder(extraCourse(q.group), q.topic);
       }
-      // a card may carry several subtopics ("A; B; C"); it is listed under each of them
+      // a card may carry several subtopics ("A; B; C") or sub-subtopics ("X; Y"); it is listed under each of them
       var stNames = subtopicsOf(q).filter(function (n) { return lc(n) !== lc(tNode.name); });
+      var ssNames = subsubtopicsOf(q);
       if (stNames.length) {
         stNames.forEach(function (stName) {
           var st = tNode.subtopics.find(function (x) { return lc(x.name) === lc(stName); });
-          if (!st) { st = { name: stName, qids: [] }; tNode.subtopics.push(st); }
-          st.qids.push(q.id);
+          if (!st) { st = { name: stName, subsubtopics: [], qids: [] }; tNode.subtopics.push(st); }
+          if (ssNames.length) {
+            var matchedAny = false;
+            ssNames.forEach(function (ssName) {
+              var ss = st.subsubtopics.find(function (x) { return lc(x.name) === lc(ssName); });
+              if (!ss && stNames.length === 1) {
+                ss = { name: ssName, qids: [] };
+                st.subsubtopics.push(ss);
+              }
+              if (ss) { ss.qids.push(q.id); matchedAny = true; }
+            });
+            if (!matchedAny) st.qids.push(q.id);
+          } else {
+            st.qids.push(q.id);
+          }
         });
       } else {
         tNode.qids.push(q.id);
@@ -110,15 +130,25 @@
       semesters.push({ name: 'Other / untagged', courses: extras.sort().map(function (g) { return extraCourses[g]; }) });
     }
 
-    // prune empty subtopics/topics/courses/semesters & compute counts
+    // prune empty sub-subtopics/subtopics/topics/courses/semesters & compute counts
     semesters.forEach(function (sem) {
       sem.courses.forEach(function (c) {
         c.topics.forEach(function (t) {
-          t.subtopics = t.subtopics.filter(function (st) { return st.qids.length; });
-          // a card under two subtopics still counts once
+          t.subtopics.forEach(function (st) {
+            st.subsubtopics = (st.subsubtopics || []).filter(function (ss) { return ss.qids.length; });
+            var seenSt = {};
+            st.qids.forEach(function (id) { seenSt[id] = 1; });
+            st.subsubtopics.forEach(function (ss) { ss.qids.forEach(function (id) { seenSt[id] = 1; }); });
+            st.count = Object.keys(seenSt).length;
+          });
+          t.subtopics = t.subtopics.filter(function (st) { return st.count > 0; });
+          // a card under multiple subtopics/sub-subtopics still counts once
           var seenQ = {};
           t.qids.forEach(function (id) { seenQ[id] = 1; });
-          t.subtopics.forEach(function (st) { st.qids.forEach(function (id) { seenQ[id] = 1; }); });
+          t.subtopics.forEach(function (st) {
+            st.qids.forEach(function (id) { seenQ[id] = 1; });
+            st.subsubtopics.forEach(function (ss) { ss.qids.forEach(function (id) { seenQ[id] = 1; }); });
+          });
           t.count = Object.keys(seenQ).length;
         });
         c.topics = c.topics.filter(function (t) { return t.count > 0; });
@@ -144,7 +174,7 @@
     (function walk(n) {
       if (!n) return;
       if (Array.isArray(n.qids)) out = out.concat(n.qids);
-      ['subtopics', 'topics', 'courses', 'sheets'].forEach(function (k) {
+      ['subsubtopics', 'subtopics', 'topics', 'courses', 'sheets'].forEach(function (k) {
         if (Array.isArray(n[k])) n[k].forEach(walk);
       });
     })(node);
@@ -156,6 +186,16 @@
   function subtopicsOf(q) {
     var seen = {}, out = [];
     String((q && q.subtopic) || '').split(/\s*;\s*/).forEach(function (n) {
+      n = n.trim();
+      if (n && !seen[lc(n)]) { seen[lc(n)] = 1; out.push(n); }
+    });
+    return out;
+  }
+
+  /** The sub-subtopics of a card, as a list. The Sub-subtopic field holds them joined with "; ". */
+  function subsubtopicsOf(q) {
+    var seen = {}, out = [];
+    String((q && q.subsubtopic) || '').split(/\s*;\s*/).forEach(function (n) {
       n = n.trim();
       if (n && !seen[lc(n)]) { seen[lc(n)] = 1; out.push(n); }
     });
@@ -209,7 +249,7 @@
     var out = [];
     for (var i = 0; i < S.questions.length; i++) {
       var it = S.questions[i];
-      var hay = it._hay || (it._hay = lc(it.q + ' ' + it.answerText + ' ' + it.topic + ' ' + it.subtopic));
+      var hay = it._hay || (it._hay = lc(it.q + ' ' + it.answerText + ' ' + it.topic + ' ' + it.subtopic + ' ' + (it.subsubtopic || '')));
       var ok = true, score = 0;
       for (var t = 0; t < terms.length; t++) {
         var pos = hay.indexOf(terms[t]);
@@ -275,7 +315,15 @@
           var tkey = akey + '>t:' + t.name;
           var tn = { key: tkey, label: t.name, qids: t.qids.slice(), children: [] };
           t.subtopics.forEach(function (st) {
-            tn.children.push({ key: tkey + '>s:' + st.name, label: st.name, qids: st.qids.slice(), children: [] });
+            var stkey = tkey + '>s:' + st.name;
+            tn.children.push({
+              key: stkey,
+              label: st.name,
+              qids: st.qids.slice(),
+              children: (st.subsubtopics || []).map(function (ss) {
+                return { key: stkey + '>ss:' + ss.name, label: ss.name, qids: ss.qids.slice(), children: [] };
+              })
+            });
           });
           area.children.push(tn);
         });
@@ -482,7 +530,7 @@
   }
 
   var EDITABLE = ['q', 'A', 'B', 'C', 'D', 'answer', 'answerText', 'type',
-                  'subjectArea', 'topic', 'subtopic', 'source', 'flag', 'myNotes',
+                  'subjectArea', 'topic', 'subtopic', 'subsubtopic', 'source', 'flag', 'myNotes',
                   'status', 'basis', 'correction'];
 
   // How a card is reviewed. A card whose Type says it is a problem to solve is a
@@ -637,10 +685,34 @@
     });
     return out;
   }
+  /** The sub-subtopics that a (subjectArea, topic, subtopic) owns. Empty when unknown. */
+  function subsubtopicsFor(area, topic, subtopic) {
+    var out = [], seen = {};
+    function add(n) { n = String(n || '').trim(); if (n && !seen[lc(n)]) { seen[lc(n)] = 1; out.push(n); } }
+    ((S._taxonomy || {}).semesters || []).forEach(function (sem) {
+      (sem.courses || []).forEach(function (c) {
+        if (lc(c.name) !== lc(area)) return;
+        (c.topics || []).forEach(function (t) {
+          if (lc(t.name) !== lc(topic)) return;
+          (t.subtopics || []).forEach(function (st) {
+            if (lc(st.name) !== lc(subtopic)) return;
+            (st.subsubtopics || []).forEach(function (ss) { add(ss.name); });
+          });
+        });
+      });
+    });
+    (S.questions || []).forEach(function (q) {
+      if (lc(q.subjectArea) !== lc(area) || lc(q.topic) !== lc(topic)) return;
+      if (subtopic && !subtopicsOf(q).some(function (sn) { return lc(sn) === lc(subtopic); })) return;
+      subsubtopicsOf(q).forEach(add);
+    });
+    return out;
+  }
+
   // ---------- renaming and deleting tag names ----------
   // A rename or delete changes every card that carries the name (as ordinary card edits, so
   // they reach the workbook) and is also remembered here, so a name that comes from the
-  // outline stops being offered. level: 'area' | 'topic' | 'subtopic'.
+  // outline stops being offered. level: 'area' | 'topic' | 'subtopic' | 'subsubtopic'.
   function applyTagOverride(tax, o) {
     var to = o.to || '';
     (tax.semesters || []).forEach(function (sem) {
@@ -669,11 +741,23 @@
         topics.forEach(function (t) {
           if (lc(t.name) !== lc(o.topic)) return;
           var subs = t.subtopics || [];
-          var st = subs.filter(function (x) { return lc(x.name) === lc(o.from); })[0];
-          if (!st) return;
-          var exists = to && subs.some(function (x) { return x !== st && lc(x.name) === lc(to); });
-          if (!to || exists) t.subtopics = subs.filter(function (x) { return x !== st; });
-          else st.name = to;
+          if (o.level === 'subtopic') {
+            var st = subs.filter(function (x) { return lc(x.name) === lc(o.from); })[0];
+            if (!st) return;
+            var exists = to && subs.some(function (x) { return x !== st && lc(x.name) === lc(to); });
+            if (!to || exists) t.subtopics = subs.filter(function (x) { return x !== st; });
+            else st.name = to;
+            return;
+          }
+          subs.forEach(function (st) {
+            if (o.subtopic && lc(st.name) !== lc(o.subtopic)) return;
+            var sss = st.subsubtopics || [];
+            var ss = sss.filter(function (x) { return lc(x.name) === lc(o.from); })[0];
+            if (!ss) return;
+            var existsSs = to && sss.some(function (x) { return x !== ss && lc(x.name) === lc(to); });
+            if (!to || existsSs) st.subsubtopics = sss.filter(function (x) { return x !== ss; });
+            else ss.name = to;
+          });
         });
       });
     });
@@ -690,33 +774,44 @@
     });
   }
   /** The cards that carry a tag name. */
-  function tagCards(level, area, topic, name) {
+  function tagCards(level, area, topic, name, subtopic) {
     return (S.questions || []).filter(function (q) {
       if (level === 'area') return lc(q.subjectArea) === lc(name);
       if (lc(q.subjectArea) !== lc(area)) return false;
       if (level === 'topic') return lc(q.topic) === lc(name);
-      return lc(q.topic) === lc(topic) && subtopicsOf(q).some(function (n) { return lc(n) === lc(name); });
+      if (lc(q.topic) !== lc(topic)) return false;
+      if (level === 'subtopic') return subtopicsOf(q).some(function (n) { return lc(n) === lc(name); });
+      if (subtopic && !subtopicsOf(q).some(function (n) { return lc(n) === lc(subtopic); })) return false;
+      return subsubtopicsOf(q).some(function (n) { return lc(n) === lc(name); });
     });
   }
   /** Rename a tag on every card that carries it; an empty new name deletes it. */
-  function renameTag(level, area, topic, from, to) {
+  function renameTag(level, area, topic, from, to, subtopic) {
     to = String(to || '').replace(/;/g, ',').trim();
     if (!from || from === to) return Promise.resolve(0);
-    var list = tagCards(level, area, topic, from).map(function (q) {
+    var list = tagCards(level, area, topic, from, subtopic).map(function (q) {
       var f = {};
-      if (level === 'area') { f.subjectArea = to; if (!to) { f.topic = ''; f.subtopic = ''; } }
-      else if (level === 'topic') { f.topic = to; if (!to) f.subtopic = ''; }
-      else {
+      if (level === 'area') { f.subjectArea = to; if (!to) { f.topic = ''; f.subtopic = ''; f.subsubtopic = ''; } }
+      else if (level === 'topic') { f.topic = to; if (!to) { f.subtopic = ''; f.subsubtopic = ''; } }
+      else if (level === 'subtopic') {
         var seen = {}, out = [];
         subtopicsOf(q).forEach(function (n) {
           var v = lc(n) === lc(from) ? to : n;
           if (v && !seen[lc(v)]) { seen[lc(v)] = 1; out.push(v); }
         });
         f.subtopic = out.join('; ');
+        if (!to && !f.subtopic) f.subsubtopic = '';
+      } else {
+        var seenSs = {}, outSs = [];
+        subsubtopicsOf(q).forEach(function (n) {
+          var v = lc(n) === lc(from) ? to : n;
+          if (v && !seenSs[lc(v)]) { seenSs[lc(v)] = 1; outSs.push(v); }
+        });
+        f.subsubtopic = outSs.join('; ');
       }
       return { id: q.id, fields: f };
     });
-    var o = { level: level, area: area || '', topic: topic || '', from: from, to: to, at: new Date().toISOString() };
+    var o = { level: level, area: area || '', topic: topic || '', subtopic: subtopic || '', from: from, to: to, at: new Date().toISOString() };
     S.tagOverrides = (S.tagOverrides || []).concat([o]);
     applyTagOverride(S._taxonomy || { semesters: [] }, o);
     dbSet('kv', 'tagOverrides', S.tagOverrides);
@@ -795,9 +890,11 @@
     editsExport: editsExport,
     subjectAreas: subjectAreas,
     topicsFor: topicsFor,
+    subsubtopicsFor: subsubtopicsFor,
     tagCards: tagCards,
     renameTag: renameTag,
     subtopicsOf: subtopicsOf,
+    subsubtopicsOf: subsubtopicsOf,
     EDITABLE: EDITABLE,
     displayLetter: displayLetter,
     reshuffle: reshuffle,

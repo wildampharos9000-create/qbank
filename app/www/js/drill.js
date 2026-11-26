@@ -1075,7 +1075,7 @@ var QBDrill = (function () {
       var re = s.match ? new RegExp(s.match, 'i') : null, no = s.not ? new RegExp(s.not, 'i') : null;
       QBStore.state.questions.forEach(function (q) {
         if (seen[q.id] || q.subjectArea !== s.area || (s.topic && q.topic !== s.topic) || !bankUsable(q)) return;
-        var hay = q.q + ' ' + (q.subtopic || '');
+        var hay = q.q + ' ' + (q.subtopic || '') + ' ' + (q.subsubtopic || '');
         if ((re && !re.test(hay)) || (no && no.test(hay))) return;
         seen[q.id] = 1; out.push(q);
       });
