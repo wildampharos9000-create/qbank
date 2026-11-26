@@ -24,10 +24,23 @@ Calculus 1
 Question-bank topics for this subject, ordered basic -> applied.
 
 | # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Integral calculus]] | 10 |
+|---|---|---|
+| 1 | [[Integral calculus]] | 318 |
+| 2 | [[Infinite sequences & series]] | 0 |
+| 3 | [[Multiple integrals & parametric/polar calculus]] | 0 |
 
-Total questions: 10
+Total questions: 318
+
+## Reading packs
+
+| # | Pack | Roadmap section |
+|---|---|---|
+| 1 | [[1. Foundations of Integration]] | 6.1 Foundations of Integration |
+| 2 | [[2. Techniques of Integration]] | 6.2 Techniques of Integration |
+| 3 | [[3. Applications of Integration]] | 6.3 Applications of Integration |
+| 4 | [[4. Parametric and Polar Calculus]] | 6.4 Parametric and Polar Calculus |
+| 5 | [[5. Sequences and Infinite Series]] | 6.5 Sequences and Infinite Series |
+| 6 | [[6. Multiple Integrals]] | 6.6 Multiple Integrals |
 
 ## Roadmap scope (Complete Engineering Mathematics Roadmap, adopted 2026-11-26)
 This course carries **roadmap section 6, Calculus 2 (Integral Calculus and Series)**, which includes the integration the old Calculus 1 description listed.

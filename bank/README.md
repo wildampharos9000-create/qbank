@@ -22,7 +22,7 @@ then run SYNC.bat on the PC.
 - Engineering Drawing: 10 cards
 - Engineering Economics: 1014 cards
 - Engineering Management: 232 cards
-- Fluid Machineries: 664 cards
+- Fluid Machineries: 663 cards
 - Fluid Mechanics: 764 cards
 - General Mathematics: 3042 cards
 - Heat Transfer: 421 cards
