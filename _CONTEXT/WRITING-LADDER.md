@@ -7,7 +7,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | # | Semester | Course (NEUST name) | Bank cards | Packs | Lesson drills | Drill copies (.md) | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Year 1, semester 1 | General Mathematics (Mathematics for Engineers) | 3042 | 5 | 0 | 0 | 5 pack(s) written |
-| 2 | Year 1, semester 1 | Calculus 1 (Differential Calculus) | 860 | 2 | 0 | 0 | 2 pack(s) written |
+| 2 | Year 1, semester 1 | Calculus 1 (Differential Calculus) | 860 | 3 | 0 | 0 | 3 pack(s) written |
 | 3 | Year 1, semester 1 | Chemistry for Engineers | 198 | 0 | 0 | 0 | **next** |
 | 4 | Year 1, semester 1 | Physics for Engineers 1 (Physics for Engineers) | 122 | 0 | 0 | 0 | no pack yet |
 | 5 | Year 1, semester 2 | Calculus 2 (Integral Calculus) | 318 | 0 | 0 | 0 | no pack yet |
@@ -47,7 +47,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 39 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 40 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
 
-Written packs: 60; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 61; lesson drills: 39; reviewers (on hold): 11.
 
 ## Next course: Chemistry for Engineers (Year 1, semester 1)
 

@@ -168,3 +168,10 @@ What: filed the cloud ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` 
 - **Checks:** `pack_lint.py --vault` 0 errors, 0 warnings; `declaude_lint.py` targeted edits (0 slop/filler/flat-certainty); `Calculus 1\Course Overview.md` updated; `writing_ladder.py` (60 packs across 15/40 courses), `build-data.js` (60 packs, 753 WebP figures, 6 converted, 0 failed), and `test-logic.js` (ALL TESTS PASSED) all pass.
 - **Not done:** Calculus 1 packs 3 to 6.
 
+
+## 2026-11-26 (Antigravity): Calculus 1 pack 3, Differential Geometry of Plane Curves and Foundational Theorems
+- **Written:** `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\Calculus 1\3. Differential Geometry of Plane Curves and Foundational Theorems.md` (5 Python-generated figures `c1-3-01` to `c1-3-05` in `Calculus 1\Images`; 8 SymPy/NumPy-verified worked examples; 6 folded self-checks; 5-pattern `Board-Exam Solving Guide (Under 3 Minutes)`; Appendices A–C; 4 source-correction footnotes).
+- **Sources:** Roadmap section 5.3a, `topic_brief.py` (`Differential calculus`), Capote & Mandawe Ch. 7 (pp. 173–184 rendered via PyMuPDF), and DAY 10 / DAY 11 Lecture and Take-Home PDFs (0 Gemini calls).
+- **Discrepancies flagged:** DAY 11 Take-Home #68 (`y - 7` misprint for `y - 17`), DAY 11 Lecture #2 vs Take-Home #33 (`(1, 1)` not on `y^2 = 2x`; `k = 7` vs `k = 9`), DAY 11 Lecture #28 vs Take-Home #83 (`-96` vs `-92`), and Capote & Mandawe pp. 175–176 omitting `|...|` in polar/parametric curvature numerators.
+- **Checks:** `pack_lint.py --vault` 0 errors, 0 warnings; `declaude_lint.py` targeted edits applied; `Calculus 1\Course Overview.md` updated; `writing_ladder.py` (61 packs across 15/40 courses) and `build-data.js` (61 packs, 758 WebP figures, 5 converted, 0 failed) pass.
+- **Not done:** Calculus 1 packs 4 to 6.
