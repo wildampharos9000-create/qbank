@@ -17,10 +17,10 @@ Four group folders at the top of the vault: the three board groups, named in ful
 
 | Group | Folder | Entry points |
 |---|---|---|
-| Mathematics, Engineering Economics and Basic Engineering Sciences | `Mathematics, Engineering Economics and Basic Engineering Sciences/` | course folders; no index note yet |
-| Power and Industrial Plant Engineering | `Power and Industrial Plant Engineering/` | [[9.0 Course Overview\|Power Plant Engineering]] |
-| Machine Design, Materials and Shop Practice | `Machine Design, Materials and Shop Practice/` | [[14.0 Course Overview\|Machine Design 1]] |
-| Other Subjects | `Other Subjects/` | course folders |
+| Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) | `Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/` | [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/MESL ROADMAP|MESL ROADMAP]] (18 subjects) |
+| Power and Industrial Plant Engineering (PIPE) | `Power and Industrial Plant Engineering (PIPE)/` | [[Power and Industrial Plant Engineering (PIPE)/PIPE ROADMAP|PIPE ROADMAP]] · [[9.0 Course Overview|Power Plant Engineering]] (12 subjects) |
+| Machine Design, Materials and Shop Practice (MDSP) | `Machine Design, Materials and Shop Practice (MDSP)/` | [[Machine Design, Materials and Shop Practice (MDSP)/MDSP ROADMAP|MDSP ROADMAP]] · [[14.0 Course Overview|Machine Design 1]] (12 subjects) |
+| Other Subjects | `Other Subjects/` | labs, OJT, Research, Project Study, Technopreneurship |
 
 - [[ME BOARDS - Master Topic Index]]: the ladder every folder name follows
 

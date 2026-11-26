@@ -53,10 +53,10 @@ Scratchpad.md            <- working space, disposable
 ME BOARDS - Master Topic Index.md
 (topic ladder: QBANK\TOPIC OUTLINE.md, outside the vault; course folder names follow it)
 
-Power and Industrial Plant Engineering/                             <- board group (board-subject: PIPE)
-Machine Design, Materials and Shop Practice/                        <- board group (board-subject: MD)
-Mathematics, Engineering Economics and Basic Engineering Sciences/  <- board group (board-subject: MATH)
-Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, electives, Project Study
+Power and Industrial Plant Engineering (PIPE)/                             <- board group (board-subject: PIPE)
+Machine Design, Materials and Shop Practice (MDSP)/                        <- board group (board-subject: MD)
+Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/  <- board group (board-subject: MESL)
+Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, Project Study, Research
   <Course>/              <- the same layout in every course
     N.0 Course Overview.md   <- first file: description, reading-pack list, topic list
     N.1 ..., N.2 ...         <- the reading packs, in study order (formulas in each pack's Appendix A)
@@ -91,7 +91,7 @@ Every note carries:
 | `subtopic` | A list. What's actually inside. |
 | `source` | Which deck, book, or reviewer it came from |
 | `status` | `unread` → `reviewing` → `solid`, or `reference` for lookups |
-| `board-subject` | Which board group it sits under: `MATH`, `PIPE` or `MD` |
+| `board-subject` | Which board group it sits under: `MESL`, `PIPE` or `MD` |
 | `days` | Reading packs only: how many sittings it's built for |
 
 The tracker reads `board-subject` first and only falls back to the folder name, so a correctly tagged note is grouped right wherever it sits.
