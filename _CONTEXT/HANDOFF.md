@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
+**Who is working now:** Antigravity (Claude Sonnet 5.5) 2026-11-26 14:03 (Calculus 1 packs)
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-26 13:57 by Antigravity (wrote all 5 General Mathematics reading packs `1.`–`5.` with 16 Python figures; updated `Course Overview.md`, rebuilt `WRITING-LADDER.md` to 58 packs; next: Calculus 1)
 
