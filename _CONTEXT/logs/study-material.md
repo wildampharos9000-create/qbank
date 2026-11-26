@@ -161,3 +161,10 @@ What: filed the cloud ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` 
 - **Checks:** `pack_lint.py` 0 errors, 3 warnings (links to packs 2 and 5, not written yet); `declaude_lint.py` candidates are structural (Solving Guide labels). `writing_ladder.py`, `build-data.js` run (59 packs, 747 figures); `Calculus 1\Course Overview.md` has the pack list. Scripts: `_Archive\Old work files\scripts-2026-11-26-calculus1\`.
 - **Not done:** Calculus 1 packs 2 to 6. The ladder now shows Chemistry as next because Calculus 1 has one pack; John's order is still Calculus 1 first.
 
+## 2026-11-26 (Antigravity): Calculus 1 pack 2, Differentiation Fundamentals and Techniques
+- **Written:** `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\Calculus 1\2. Differentiation Fundamentals and Techniques.md` (10,758 words; 15 SymPy-verified worked examples across 40+ sub-parts; 7 folded self-checks; 5-pattern `Board-Exam Solving Guide (Under 3 Minutes)`; Appendices A–C; 5 footnotes; 6 Python-generated figures `c1-2-01` to `c1-2-06` in `Calculus 1\Images`).
+- **Sources & scripts:** Roadmap section 5.2, `topic_brief.py` (`Calculus 1`: 860 cards), `gemini_draft.py` on Capote & Mandawe Ch. 7 (PDF pp. 93–108, 1 call, 3,629 words), and DAY 10 / DAY 11 Lecture and Take-Home problem sets. Verification script (`verify_calc1_p2.py`) and temp extracts moved to `_Archive\Old work files\scripts-2026-11-26-calculus1-p2\`.
+- **Discrepancies flagged:** Capote & Mandawe p. 171 typo $f'(x)/g'(x)$ instead of $f'(t)/g'(t)$, omitted $|u|$ in $\operatorname{arcsec}/\operatorname{arccsc}$ (p. 167) and $\operatorname{csch}^{-1}$ (p. 170), DAY 10 Take-Home #58 exponent typo, and #83 denominator mismatch.
+- **Checks:** `pack_lint.py --vault` 0 errors, 0 warnings; `declaude_lint.py` targeted edits (0 slop/filler/flat-certainty); `Calculus 1\Course Overview.md` updated; `writing_ladder.py` (60 packs across 15/40 courses), `build-data.js` (60 packs, 753 WebP figures, 6 converted, 0 failed), and `test-logic.js` (ALL TESTS PASSED) all pass.
+- **Not done:** Calculus 1 packs 3 to 6.
+

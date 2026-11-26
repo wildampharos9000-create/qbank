@@ -32,7 +32,6 @@ Delete an item when it is closed, and say in the matching log how it was closed.
 
 ## PC programs & housekeeping
 - 8 cards have a subject area but no topic (`logs\tools.md` 2026-11-15): all 8 were edited on the phone on 2026-11-12 (PIPE Bank 1-2399 #285, 544, 823, 1487, 1503, 1527, 2639, 2937 — leave unless John says so). The other 5 were tagged 2026-11-26 (`logs\tools.md`).
-- `study-writer` helper has not yet run on a real pack (verify on first Phase 3c pack).
 - Loose notes in `QBank App` (`CURRICULUM CROSS-REFERENCE.md`, `PHASE-2-DATA-MODEL-PLAN.md`, `GEMINI-SETUP.md`, `topic-check.json`) not grouped yet; `TOPIC RULES.json` is unused (archive when John agrees).
 - Archived unique PIPE TUTOR study notes live in `_Archive\Vault tidy 2026-11-19\PROJECT\PIPE TUTOR` (restore any John wants back on the phone).
 - Test repo `QBank-clone` is a frozen copy of 2026-11-18; decide whether to refresh or retire it.
