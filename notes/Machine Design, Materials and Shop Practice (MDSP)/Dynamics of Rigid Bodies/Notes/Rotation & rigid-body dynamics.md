@@ -1,0 +1,31 @@
+---
+type: topic-index
+area: "Machine Design, Materials and Shop Practice"
+subject: Dynamics of Rigid Bodies
+topic: "Rotation & rigid-body dynamics"
+subtopic:
+  - "Rotation & rigid-body dynamics"
+status: reference
+board-subject: MD
+tags:
+  - Rotation-and-rigid-body-dynamics
+semester: 3rd Year - 1st Semester
+---
+
+# Rotation & rigid-body dynamics
+
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]]
+Questions: **10**
+
+Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
+
+**MATH Question Bank / MATH** (1): `#147`
+
+**MD Question Bank / MDSL Problems** (1): `#47`
+
+**MD Question Bank / MDSP IBONG** (2): `#745`, `#884`
+
+**PIPE Question Bank / ALCO Problem Sets** (1): `#238`
+
+**PIPE Question Bank / IBONG PIPE** (5): `#254`, `#371`, `#546`, `#616`, `#705`
+
