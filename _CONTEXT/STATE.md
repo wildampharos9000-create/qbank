@@ -1,27 +1,27 @@
-# STATE (written by tools\context.py at 2026-11-27 02:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-27 03:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **24538 cards** in 154 sheets; workbook saved 2026-11-27 02:39
-- by group: MD 7451, MESL 7939, PIPE 9148
-- by status: CONFIRMED 23868, UNCHECKED 642, UNKNOWN 28
-- by type: Problem solving 11965, Theory 10998, (blank) 919, Direct answer 656
-- _QUARANTINE sheet: 102 rows
-- newest backup: `backups\master-pre-polish-b2-20261127-023925.xlsx` (88 backups kept)
+- **24537 cards** in 154 sheets; workbook saved 2026-11-27 03:08
+- by group: MD 7451, MESL 7939, PIPE 9147
+- by status: CONFIRMED 23874, UNCHECKED 642, UNKNOWN 21
+- by type: Problem solving 11966, Theory 10992, (blank) 919, Direct answer 660
+- _QUARANTINE sheet: 103 rows
+- newest backup: `backups\master-pre-clear-corr-20261127.xlsx` (95 backups kept)
 
 ## App
 - web/manifest.json version **20261127-023041** (built 2026-11-26T18:30:41.679Z, minShell 2, 960 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-27 02:31
-- phone-edits.json from 2026-11-27 02:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-27 03:00
+- phone-edits.json from 2026-11-27 03:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-27 02:35): 2956 questions found, 651 already in the bank, 2302 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-27 03:10): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 00:01; nothing applied
 - study vault: 86 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261127-023041 (was 20261127-020032); note: Synced from the PC
-- vault reading packs: 80 -> 86
+- bank: 24537 cards (-1)
+  - PIPE: 9148 -> 9147
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
