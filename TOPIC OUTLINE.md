@@ -1747,18 +1747,18 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
     - Metrics and performance (34)
         - Metrics and performance — concepts & definitions (24)
         - Metrics and performance — calculations & applications (0)
-        - Set up and operation — concepts & definitions (10)  <!-- added by outline_sync -->
+        - Set up and operation — concepts & definitions (10)
     - Set up and operation (36)
         - Set up and operation — concepts & definitions (28)
         - Set up and operation — calculations & applications (0)
-        - Metrics and performance — concepts & definitions (8)  <!-- added by outline_sync -->
+        - Metrics and performance — concepts & definitions (8)
     - Solving (30)
         - Solving — concepts & definitions (0)
         - Solving — calculations & applications (30)
     - Types and components (3)
         - Types and components — concepts & definitions (2)
         - Types and components — calculations & applications (0)
-        - Set up and operation — concepts & definitions (1)  <!-- added by outline_sync -->
+        - Set up and operation — concepts & definitions (1)
 - **Hydroelectric power plants** (126)
     - Head, flow & power (57)
         - Hydrology & Site Assessment (1)
@@ -1776,20 +1776,20 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
     - Metrics and performance (14)
         - Metrics and performance — concepts & definitions (13)
         - Metrics and performance — calculations & applications (0)
-        - Set up and operation — concepts & definitions (1)  <!-- added by outline_sync -->
+        - Set up and operation — concepts & definitions (1)
     - Reservoir (3)
         - Reservoir — concepts & definitions (3)
         - Reservoir — calculations & applications (0)
     - Set up and operation (15)
         - Set up and operation — concepts & definitions (13)
         - Set up and operation — calculations & applications (0)
-        - Metrics and performance — concepts & definitions (1)  <!-- added by outline_sync -->
-        - Types, components, and layout — concepts & definitions (1)  <!-- added by outline_sync -->
+        - Metrics and performance — concepts & definitions (1)
+        - Types, components, and layout — concepts & definitions (1)
     - Types, components, and layout (23)
         - Types, components, and layout — concepts & definitions (19)
         - Types, components, and layout — calculations & applications (1)
-        - Reservoir — concepts & definitions (1)  <!-- added by outline_sync -->
-        - Set up and operation — concepts & definitions (2)  <!-- added by outline_sync -->
+        - Reservoir — concepts & definitions (1)
+        - Set up and operation — concepts & definitions (2)
 - **Nonconventional & nuclear energy** (95)
     - Nuclear power (39)
         - Nuclear power — concepts & definitions (38)

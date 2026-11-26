@@ -1671,3 +1671,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - changed `web/js/store.js` (md5 ae25acb2261b2008353b584d998a8265, was c03c97bd; file time 2026-11-26 23:43)
 - changed `web/js/views.js` (md5 b34a1f7562dc81bac4fe3678b0790d05, was f3efa1b6; file time 2026-11-26 23:43)
 - app published as version 20261126-233136 (was 20261126-230040); note: Synced from the PC
+
+## 2026-11-27 00:15
+- changed `tools/test-logic.js` (md5 154d61239ec2a5ad6b3d12c88f63dc47, was 24be2c01; file time 2026-11-26 23:49)
+- changed `tools/test-ui.js` (md5 e89b5154b6b942f9bb6a7940417df1e2, was cc5c9abf; file time 2026-11-26 23:49)
+- app published as version 20261127-000137 (was 20261126-233136); note: Synced from the PC
