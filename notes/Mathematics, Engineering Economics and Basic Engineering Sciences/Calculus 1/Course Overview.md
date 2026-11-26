@@ -19,6 +19,15 @@ None
 ---
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
 
+## Reading packs
+In study order (packs 3 to 6 are planned from the roadmap sections below and are not written yet):
+1. [[1. Limits and Continuity]] — limit concept, epsilon-delta, limit laws, special limits and squeeze theorem, infinite limits and asymptotes, continuity and the Intermediate Value Theorem (roadmap 5.1).
+2. [[2. Differentiation Fundamentals and Techniques]] — derivative limit definition, algebraic and transcendental rules, chain, implicit, logarithmic, and parametric differentiation, higher-order derivatives, and Leibniz's formula (roadmap 5.2).
+3. Differential Geometry of Plane Curves and Foundational Theorems (roadmap 5.3) — planned.
+4. Curve Sketching, Rates and Optimization (roadmap 5.3) — planned.
+5. Differentials, Newton-Raphson and Indeterminate Forms (roadmap 5.3) — planned.
+6. Partial Differentiation (roadmap 5.4) — planned.
+
 ## Topic list
 
 Question-bank topics for this subject, ordered basic -> applied.
