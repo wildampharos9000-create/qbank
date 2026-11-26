@@ -341,8 +341,7 @@ var QBViews = (function () {
   // `under`: listed inside another subject (Numerical Methods sits in Advanced Mathematics).
   // `after`: its own subject, placed after the named one (Mechatronics, once Elective 2).
   var SUPPLEMENTS = [
-    { name: 'Numerical Methods', under: 'Advanced Mathematics for ME' },
-    { name: 'Mechatronics', after: 'Control Engineering', elective: true }
+    { name: 'Numerical Methods', under: 'Advanced Mathematics for ME' }
   ];
   function yearOf(semName) {
     var m = /^(\d+\s*(st|nd|rd|th)\s+Year)/i.exec(semName || '');
@@ -351,7 +350,8 @@ var QBViews = (function () {
   // [{ year, subjects: [{ name, order, elective, nested: [supplement names] }] }] in program order
   function libraryLadder() {
     var years = [], byYear = {}, subj = {}, order = 0;
-    St.outlineTree.forEach(function (sem) {
+    var sems = (St._taxonomy && St._taxonomy.semesters && St._taxonomy.semesters.length) ? St._taxonomy.semesters : St.outlineTree;
+    sems.forEach(function (sem) {
       var y = yearOf(sem.name);
       if (!byYear[y]) { byYear[y] = { year: y, subjects: [] }; years.push(byYear[y]); }
       sem.courses.forEach(function (c) {
