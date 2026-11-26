@@ -1,28 +1,27 @@
-# STATE (written by tools\context.py at 2026-11-27 00:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-27 02:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
-- **24538 cards** in 154 sheets; workbook saved 2026-11-26 23:40
+- **24538 cards** in 154 sheets; workbook saved 2026-11-27 02:39
 - by group: MD 7451, MESL 7939, PIPE 9148
 - by status: CONFIRMED 23868, UNCHECKED 642, UNKNOWN 28
-- by type: Problem solving 11965, Theory 10996, (blank) 921, Direct answer 656
+- by type: Problem solving 11965, Theory 10998, (blank) 919, Direct answer 656
 - _QUARANTINE sheet: 102 rows
-- newest backup: `backups\master-pre-4level-20261126.xlsx` (85 backups kept)
+- newest backup: `backups\master-pre-polish-b2-20261127-023925.xlsx` (88 backups kept)
 
 ## App
-- web/manifest.json version **20261127-000137** (built 2026-11-26T16:01:37.050Z, minShell 2, 960 files); note: Synced from the PC
+- web/manifest.json version **20261127-023041** (built 2026-11-26T18:30:41.679Z, minShell 2, 960 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-27 00:04
-- phone-edits.json from 2026-11-27 00:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-27 02:31
+- phone-edits.json from 2026-11-27 02:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-27 00:06): 2956 questions found, 651 already in the bank, 2302 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-27 02:35): 2956 questions found, 651 already in the bank, 2302 new
 - card classifier last run 2026-11-27 00:01; nothing applied
-- study vault: 80 reading packs, 11 reviewers, 39 drills
+- study vault: 86 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- changed `tools/test-logic.js` (md5 154d61239ec2a5ad6b3d12c88f63dc47, was 24be2c01; file time 2026-11-26 23:49)
-- changed `tools/test-ui.js` (md5 e89b5154b6b942f9bb6a7940417df1e2, was cc5c9abf; file time 2026-11-26 23:49)
-- app published as version 20261127-000137 (was 20261126-233136); note: Synced from the PC
+- app published as version 20261127-023041 (was 20261127-020032); note: Synced from the PC
+- vault reading packs: 80 -> 86
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
