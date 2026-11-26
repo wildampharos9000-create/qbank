@@ -20,13 +20,13 @@ None
 *Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
 
 ## Reading packs
-In study order (pack 6 is planned from the roadmap sections below and is not written yet):
+In study order (all 6 packs complete):
 1. [[1. Limits and Continuity]] — limit concept, epsilon-delta, limit laws, special limits and squeeze theorem, infinite limits and asymptotes, continuity and the Intermediate Value Theorem (roadmap 5.1).
 2. [[2. Differentiation Fundamentals and Techniques]] — derivative limit definition, algebraic and transcendental rules, chain, implicit, logarithmic, and parametric differentiation, higher-order derivatives, and Leibniz's formula (roadmap 5.2).
 3. [[3. Differential Geometry of Plane Curves and Foundational Theorems]] — tangent and normal lines, subtangent and subnormal, angle of intersection, curvature, radius and circle of curvature, evolutes, involutes, envelopes, EVT, Fermat's Theorem, Rolle's Theorem, Mean Value Theorem, and Cauchy's MVT (roadmap 5.3a).
 4. [[4. Curve Sketching, Rates and Optimization]] — critical numbers, First and Second Derivative Tests, concavity and inflection points, complete curve tracing, related rates, and optimization applications (roadmap 5.3b).
 5. [[5. Differentials, Newton-Raphson and Indeterminate Forms]] — differentials, linear approximation, error propagation, Newton-Raphson method, L'Hôpital's rule, and indeterminate forms (roadmap 5.3c).
-6. Partial Differentiation (roadmap 5.4) — planned.
+6. [[6. Partial Differentiation]] — partial derivatives, Clairaut's theorem, implicit partial differentiation, total differential and error propagation, multivariable chain rule, gradient, directional derivatives, tangent planes and normal lines, and two-variable extrema (roadmap 5.4).
 
 ## Topic list
 
@@ -55,4 +55,4 @@ This course carries **roadmap section 5, Calculus 1 (Differential Calculus)**. T
 - Curvature of plane curves is here; space curves, torsion and Frenet-Serret formulas are Advanced Engineering Mathematics (8.2).
 - Taylor series are Calculus 2 (6.5); L'Hopital's rule is taught here without them.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`. Reading packs: not written yet (see `WRITING-LADDER.md`).
+Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`. Reading packs: all 6 packs written (see `WRITING-LADDER.md`).
