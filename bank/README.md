@@ -35,8 +35,7 @@ then run SYNC.bat on the PC.
 - Manufacturing and Industrial Processes: 321 cards
 - Materials Science and Engineering for ME: 1103 cards
 - Mechanics of Deformable Bodies: 881 cards
-- Physics for Engineers 1: 122 cards
-- Physics for Engineers 2: 32 cards
+- Physics for Engineers: 154 cards
 - Power Plant Design with Renewable Energy: 1860 cards
 - Refrigeration Systems: 1383 cards
 - Statics of Rigid Bodies: 276 cards
