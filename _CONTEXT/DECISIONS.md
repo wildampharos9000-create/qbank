@@ -118,3 +118,5 @@ Full plan and batches W1 to W6: `_CONTEXT\WORKFLOW-2026-11-19.md` (canvas: `Desk
 - Phone sync is automatic (the "QBank Sync" task every 30 minutes) whenever the PC is on; nothing to do by hand after the workbook changes.
 - Save right away (John, 2026-11-25): after any edit to instructions, rules or files the cloud or Antigravity reads, run `git-save.ps1 -Message "..."` at once; never leave it for the 30-minute auto-save.
 - Helpers and skills for cloud threads (2026-11-25): `QBANK\.claude\agents` and `.claude\skills` hold copies in Git. After changing a skill or helper, run `sync-claude-config.ps1` twice: once as usual, once with `-ClaudeHome "<QBANK>\.claude"`, then git-save.
+
+- 2026-11-26 (John, Antigravity): adopt `ROADMAP-ENGINEERING-MATH.md` (Complete Engineering Mathematics Roadmap) as the topic spine for Mathematics (parts 1-4, folder/app name stays General Mathematics, notes say Mathematics), Calculus 1 (5.1-5.4), Calculus 2 (6), Differential Equations (7) and Advanced Engineering Mathematics (8). Split topics to the right subject and note the split in each Course Overview ('Roadmap scope').

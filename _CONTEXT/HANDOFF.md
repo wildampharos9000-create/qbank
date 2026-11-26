@@ -1,12 +1,14 @@
-# HANDOFF: where the last session stopped
+﻿# HANDOFF: where the last session stopped
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Claude Sonnet 5.5) 2026-11-26 14:03 (Calculus 1 packs)
+**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium) (2026-11-26 15:10)
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-26 13:57 by Antigravity (wrote all 5 General Mathematics reading packs `1.`–`5.` with 16 Python figures; updated `Course Overview.md`, rebuilt `WRITING-LADDER.md` to 58 packs; next: Calculus 1)
 
 ## Where things stopped
+**2026-11-26 14:57 (Calculus 1 roadmap):** John gave `ROADMAP-ENGINEERING-MATH.md` (in `_CONTEXT`) as the spine for Mathematics (General Mathematics folder), Calculus 1, Calculus 2, Differential Equations and Advanced Engineering Mathematics. Done: a "Roadmap scope" section appended to all 5 Course Overviews (topic splits between subjects) and a DECISIONS entry. **Pack 1 `1. Limits and Continuity` is written and linted (2026-11-26 15:05); packs 2 to 6 are NOT written.** The ladder shows Chemistry as next only because Calculus 1 now has a pack; keep going with Calculus 1 pack 2. Pack 1 links to packs 2 and 5 by title (lint warns until they exist). Remaining list: Planned: `1. Limits and Continuity` (5.1), `2. Differentiation Fundamentals and Techniques` (5.2), `3. Differential Geometry of Plane Curves and Foundational Theorems` (5.3a), `4. Curve Sketching, Rates and Optimization` (5.3b), `5. Differentials, Newton-Raphson and Indeterminate Forms` (5.3c), `6. Partial Differentiation` (5.4); sources Capote and Mandawe differential-calculus chapter plus DAY 10 and DAY 11 problems; run `topic_brief.py` first. Then rebuild `WRITING-LADDER.md`.
+
 Read this section first; it is written so a fresh session needs no chat history.
 
 **2026-11-26 (General Mathematics packs):** Antigravity wrote all 5 General Mathematics reading packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\General Mathematics\` from Capote & Mandawe *Complete Engineering Mathematics & Sciences* (pp. 12–92, `gemini_draft.py` + direct PyMuPDF renders) and the 5 `topic_brief.py` scans (3,042 bank cards): `1. Algebra and Equations.md` (12,877 words, 27 verified examples, 3 figs), `2. Sequences, Series, and Progressions.md` (6,661 words, 4 figs), `3. Plane and Spherical Trigonometry.md` (11 verified examples, 3 figs), `4. Plane and Solid Geometry (Mensuration).md` (10,817 words, 9 verified examples, 3 figs), and `5. Analytic Geometry.md` (9,142 words, 3 figs). Updated `General Mathematics\Course Overview.md` and rebuilt `WRITING-LADDER.md` (58 packs across 14/40 courses; next: Calculus 1). `pack_lint.py` passed with 0 errors on all 5 packs; `build-data.js` (58 packs, 741 WebP figures, 16 converted, 0 failed) and `test-logic.js` pass. Not synced to the phone yet.
