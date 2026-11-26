@@ -1,12 +1,15 @@
-# Mechanical Engineering: Thermal-Fluid, Power & Plant Engineering Roadmap
+# Power and Industrial Plant Engineering (PIPE) Roadmap
 
-A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core subjects in thermal-fluid sciences, energy conversion, HVAC-R, power and industrial plants, controls, occupational safety, and professional mechanical engineering practice—arranged in logical study order.
+Curated topic-by-topic spine for all **12 PIPE board-exam subjects** (Philippines PRC ME Board classification, aligned with CHED CMO 97 s. 2017 and `QBANK\TOPIC OUTLINE.md`).
+
+> **Cross-pipeline note:** *Basic Occupational Safety and Health* and *ME Laws, Ethics, Codes and Standards* live in `MESL ROADMAP.md` (§17–§18); discrete *Manufacturing and Industrial Processes* lives in `MDSP ROADMAP.md` (§7), while continuous process-industry unit operations and major industrial plants live here under *Industrial Plant Engineering* (§11).
 
 ---
 
 # Part I: Core Thermal-Fluid Sciences
 
 ## 1. Thermodynamics 1
+
 
 ### 1.1 Basic Concepts and Definitions
 
@@ -55,6 +58,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ## 2. Thermodynamics 2
 
+
 ### 2.1 Gas Power Cycles
 
 * **Air-Standard Assumptions:** Cold-air-standard analysis, Mean Effective Pressure (MEP), compression ratio ($r$), cutoff ratio ($r_c$), pressure ratio ($r_p$)
@@ -102,6 +106,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ## 3. Fluid Mechanics
 
+
 ### 3.1 Fluid Properties and Fundamentals
 
 * **Continuum & Properties:** Density ($\rho$), specific weight ($\gamma$), specific volume ($v$), specific gravity ($SG$), bulk modulus of elasticity ($E_v$), compressibility
@@ -148,6 +153,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 * **Flow Measurement:** Pitot and Pitot-static tubes, Venturi meters, orifice plates, flow nozzles, rotameters, sharp-crested weirs (rectangular, triangular/V-notch)
 
 ## 4. Heat Transfer
+
 
 ### 4.1 Fundamentals of Heat Transfer
 
@@ -206,6 +212,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ## 5. Fluid Machineries
 
+
 ### 5.1 Turbomachinery Fundamentals
 
 * **Classification:** Positive displacement vs. rotodynamic (turbomachines); energy-adding (pumps, fans, blowers, compressors) vs. energy-extracting (hydraulic, steam, gas, wind turbines); radial, axial, and mixed flow
@@ -242,6 +249,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ## 6. Combustion Engineering
 
+
 ### 6.1 Fuels: Classification, Composition, and Properties
 
 * **Solid Fuels:** Coal ranks (peat, lignite, sub-bituminous, bituminous, anthracite), biomass, municipal solid waste; proximate analysis (moisture, volatile matter, fixed carbon, ash), ultimate analysis ($\text{C, H, O, N, S, ash, H}_2\text{O}$), ash fusion temperature, grindability (HGI)
@@ -274,6 +282,7 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ## 7. Refrigeration Systems
 
+
 ### 7.1 Refrigeration Principles and Vapor-Compression Cycles
 
 * **Units & Metrics:** Ton of Refrigeration ($\text{TR} = 3.517\text{ kW} = 12{,}000\text{ BTU/hr}$), Refrigerating Effect ($RE$), Coefficient of Performance ($\text{COP}$), Energy Efficiency Ratio ($\text{EER}$), $\text{kW/TR}$
@@ -304,7 +313,8 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 * **Applications:** Ice plants (block, flake, tube ice), blast freezers, cold storage warehouses, refrigerated transport
 * **Piping & Operations:** Suction, discharge, and liquid line sizing (pressure drop limits and minimum velocity for oil return, double-riser design); defrosting methods (off-cycle, electric, hot-gas, water); pressure testing, deep vacuum evacuation, charging, recovery/recycling
 
-## 8. Air Conditioning and Ventilation
+## 8. Air-conditioning and Ventilation Systems
+
 
 ### 8.1 Applied Psychrometrics and Air-Conditioning Processes
 
@@ -349,9 +359,10 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 
 ---
 
-# Part III: Power Plants, Industrial Plants, Controls, Safety & Professional Practice
+# Part III: Power Plants, Renewable Energy, Industrial Plants & Controls
 
-## 9. Power Plant Engineering
+## 9. Power Plant Design with Renewable Energy
+
 
 ### 9.1 Energy Resources and Power Plant Economics
 
@@ -387,89 +398,85 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 * **Nuclear Power Plants:** Fission physics, reactor components (fuel, moderator, coolant, control rods, reflector, biological shield); PWR, BWR, PHWR (CANDU), Gas-Cooled, Fast Breeder, and Small Modular Reactors (SMRs); radiation protection and waste management
 * **Renewables & Storage:** Solar PV (irradiance, cell/module efficiency, inverters, performance ratio) and Concentrated Solar Power (CSP); Wind Power (power in wind $P = \frac{1}{2}\rho A V^3$, Betz limit $59.3\%$, HAWT vs. VAWT, tip-speed ratio); Biomass/Biogas power; Battery Energy Storage Systems (BESS) and grid integration
 
-## 10. Industrial Plant Engineering
+### 9.7 Machine Foundations and Installation
 
-### 10.1 Plant Site Selection, Layout, and Building Utilities
+* **Foundation Design & Materials:** Concrete mix ratios (Class A/B/C), bearing capacity of soil, foundation mass-to-engine-mass ratios (3–5×), footing dimensions, reinforced concrete anchor bolts and grouting
+* **Vibration Isolation & Stacks:** Natural frequency vs. operating speed, elastomer/spring isolators, chimney/stack structural supports and guy wires
+
+## 10. Renewable Energy and Energy Management
+
+### 10.1 Energy Resources, Policy, and Philippine Framework
+
+* **Philippine Energy Statutes:** Renewable Energy Act of 2008 (RA 9513—Feed-In Tariff, Renewable Portfolio Standards, Green Energy Option, Net Metering), Energy Efficiency and Conservation Act (RA 11285—Designated Establishments, CEM/CEA, MEED)
+* **Resource & Economic Metrics:** Primary vs. secondary energy, capacity factor, Levelized Cost of Energy (LCOE), grid mix, carbon intensity, life-cycle assessment
+
+### 10.2 Solar Energy Engineering
+
+* **Solar Resource & Geometry:** Solar constant ($1367\ \text{W/m}^2$), air mass (AM1.5), declination, hour angle, solar altitude/azimuth, tilt optimization, pyranometers
+* **Solar Photovoltaics (PV):** $p$-$n$ junction physics, I-V and P-V curves, Maximum Power Point Tracking (MPPT), monocrystalline/polycrystalline/thin-film cells, string sizing, grid-tied vs. off-grid inverters, Performance Ratio (PR)
+* **Solar Thermal & CSP:** Flat-plate and evacuated-tube collectors, Hottel-Whillier-Bliss equation, solar water heating; parabolic trough, solar power tower, linear Fresnel, Stirling dish concentrators
+
+### 10.3 Wind Energy Engineering
+
+* **Wind Resource Assessment:** Wind shear (power-law and log-law profiles), Weibull and Rayleigh wind speed distributions, wind rose, air density correction for altitude/temperature
+* **Aerodynamics & Turbines:** Power in the wind ($P = \frac{1}{2}\rho A V^3$), Betz limit ($C_{p,\max} = 16/27 \approx 59.3\%$), tip-speed ratio ($\lambda$), blade element momentum basics, HAWT vs. VAWT, pitch/stall control, cut-in/rated/cut-out speeds, wind farm wake losses
+
+### 10.4 Micro-Hydro, Geothermal, Biomass, and Ocean Energy
+
+* **Micro-Hydroelectric Power:** Site hydrology, run-of-river intakes, penstock sizing and water hammer, impulse/cross-flow/reaction turbines, electronic load controllers (ELC)
+* **Geothermal & Ocean Energy:** Hydrothermal dry-steam, flash-steam, and binary Organic Rankine Cycle (ORC) systems; Enhanced Geothermal Systems (EGS); tidal barrage/stream, wave energy converters, Ocean Thermal Energy Conversion (OTEC)
+* **Bioenergy:** Biomass direct combustion, anaerobic digestion (biogas—$\text{CH}_4/\text{CO}_2$), thermochemical gasification (syngas), pyrolysis, bioethanol and biodiesel production
+
+### 10.5 Nuclear Energy Resources and Advanced Reactors
+
+* **Nuclear Physics & Reactors:** Fission cross-sections, neutron moderation, criticality ($k_{\text{eff}}$), PWR, BWR, PHWR (CANDU), Gas-Cooled, Fast Breeder, and Small Modular Reactors (SMRs)
+* **Safety, Fusion & Economics:** Decay heat removal, defense-in-depth containment, radioactive waste classification, nuclear fusion (D-T tokamak, magnetic/inertial confinement), nuclear power economics
+
+### 10.6 Energy Storage and Grid Integration
+
+* **Storage Technologies:** Battery Energy Storage Systems (BESS—Li-ion, LFP, flow batteries), Pumped Hydro Storage (PHS), Compressed Air Energy Storage (CAES), flywheels, Thermal Energy Storage (sensible, latent PCM, molten salt), green hydrogen electrolyzers and fuel cells
+* **Grid Integration:** Intermittency and firming, microgrids, smart inverters, demand-side management, net-metering/wheeling
+
+### 10.7 Energy Management, Auditing, and Building Conservation
+
+* **Energy Audits & Standards:** ASHRAE/RA 11285 Level 1 (walk-through), Level 2 (energy survey & engineering analysis), Level 3 (capital-intensive investment grade); ISO 50001 (EnMS), Energy Use Intensity (EUI), PSVARE building envelope & lighting/HVAC codes
+* **Industrial & Building Conservation:** VFD retrofits on pumps/fans (affinity laws), high-efficiency motors (IE3/IE4), power factor correction, steam trap & condensate/flash-steam recovery, compressed-air leak reduction, cogeneration (CHP) and trigeneration
+
+## 11. Industrial Plant Engineering
+
+
+### 11.1 Plant Site Selection, Layout, and Building Utilities
 
 * **Facility Planning:** Site selection factors (utilities, logistics, zoning, environmental), plant layout types (process, product, cellular, fixed-position), flowcharts, equipment clearances, maintenance access
 
-### 10.2 Industrial Piping Systems
+### 11.2 Industrial Piping Systems
 
 * **Codes & Materials:** ASME B31.1 (Power Piping) and B31.3 (Process Piping), ASTM pipe materials, Nominal Pipe Size (NPS) and Schedule numbers (Sch 40, 80, etc.), pipe color coding (ANSI/ASME A13.1)
 * **Piping Design & Components:** Economic pipe sizing for liquids, gases, and steam; valves (gate, globe, ball, butterfly, plug, diaphragm, check, pressure-reducing, safety/relief); steam traps (mechanical, thermostatic, thermodynamic); strainers, expansion joints and thermal expansion loops, pipe hangers and supports, thermal insulation
 * **Documentation:** Reading and creating Process Flow Diagrams (PFDs), Piping and Instrumentation Diagrams (P&IDs), and piping isometrics
 
-### 10.3 Compressed Air and Industrial Gas Systems
+### 11.3 Compressed Air and Industrial Gas Systems
 
 * **Plant Air Design:** Estimating plant air demand (load factor, diversity, leak allowance), compressor selection, air receiver sizing, aftercoolers, moisture separators, compressed air dryers (refrigerated, desiccant, membrane), filtration (ISO 8573-1 air quality classes)
 * **Distribution:** Ring-main vs. dead-end headers, condensate drip legs, pressure drop limits, ultrasonic leak detection and energy optimization
 
-### 10.4 Industrial Water Supply, Fire Protection, and Wastewater
+### 11.4 Industrial Water Supply, Fire Protection, and Wastewater
 
 * **Water Systems:** Deep wells, booster pumping systems, overhead storage tanks, hydropneumatic pressure tanks, industrial water treatment (filtration, softening, RO, demineralization)
 * **Fire Protection Engineering:** NFPA 13 (sprinklers), NFPA 14 (standpipes), NFPA 20 (fire pumps—jockey, electric, diesel fire pumps); wet-pipe, dry-pipe, pre-action, and deluge systems; hydraulic calculations, fire water reserve tank sizing
 * **Effluent & Drainage:** Storm drainage, oil-water separators, industrial wastewater treatment basics
 
-### 10.5 Material Handling Systems
+### 11.5 Material Handling Systems
 
 * **Conveyors:** Belt conveyors (capacity, belt tension, drive power, idlers, take-ups), screw (auger) conveyors, chain/apron/roller conveyors, bucket elevators, pneumatic conveying (dilute vs. dense phase)
 * **Hoisting & Lifting:** Overhead traveling cranes (EOT), jib cranes, monorails, chain/wire-rope hoists, freight elevators, forklifts, automated storage/retrieval systems (AS/RS)
 
-### 10.6 Industrial Energy Management and Maintenance Engineering
+### 11.6 Industrial Energy Management and Maintenance Engineering
 
 * **Energy Management:** Level 1–3 energy audits, steam system optimization (condensate recovery, flash steam recovery, blowdown heat recovery), waste heat recovery (recuperators, regenerators, heat pipes, economizers), ISO 50001
 * **Plant Maintenance:** Breakdown (reactive), Preventive (PM), Predictive (PdM—vibration, thermography, ultrasound, oil analysis), Reliability-Centered Maintenance (RCM), Total Productive Maintenance (TPM), Overall Equipment Effectiveness (OEE), Computerized Maintenance Management Systems (CMMS)
 
-## 11. Instrumentation and Control
-
-### 11.1 Measurement Fundamentals and Error Analysis
-
-* **Instrument Characteristics:** Static characteristics (accuracy, precision, repeatability, reproducibility, resolution, threshold, sensitivity, linearity, hysteresis, deadband, range/span); dynamic characteristics (zero-, first-, and second-order instrument response, time constant, damping)
-* **Error & Uncertainty:** Systematic vs. random errors, calibration and traceability, propagation of uncertainty (Kline-McClintock root-sum-square method)
-
-### 11.2 Industrial Sensors and Transducers
-
-* **Temperature:** Liquid-in-glass, bimetallic, filled-system thermometers; Thermocouples (Seebeck effect, types J, K, T, E, S, R; cold-junction compensation); RTDs (Pt100, 2/3/4-wire bridges); thermistors; infrared/optical pyrometers
-* **Pressure:** Manometers, Bourdon tubes, diaphragms, bellows, capsule gauges; strain-gauge, capacitive, piezoelectric, and resonant-wire transmitters; vacuum gauges (Pirani, McLeod, ionization)
-* **Flow:** Differential pressure (orifice, Venturi, flow nozzle, Pitot, Annubar), variable-area (rotameter), turbine, positive-displacement, electromagnetic, vortex-shedding, ultrasonic, thermal mass, and Coriolis mass flow meters
-* **Level & Mechanical Quantities:** Sight glasses, floats, displacers, hydrostatic DP cells, capacitance, ultrasonic, radar, nuclear level; LVDTs, optical encoders, tachometers, load cells, strain-gauge torque meters
-
-### 11.3 Signal Conditioning, Telemetry, and Industrial Automation
-
-* **Signal Conditioning:** Wheatstone bridge circuits, instrumentation amplifiers, analog active/passive filters, linearization, ADC/DAC conversion, Nyquist sampling theorem
-* **Transmission & Networks:** Pneumatic ($3\text{--}15\text{ psi}$), analog current ($4\text{--}20\text{ mA}$ DC), digital protocols (HART, Modbus, Profibus, Foundation Fieldbus, OPC-UA)
-* **Automation Architecture:** Programmable Logic Controllers (PLCs—ladder logic, I/O modules), Distributed Control Systems (DCS), Supervisory Control and Data Acquisition (SCADA), Human-Machine Interfaces (HMI)
-
-### 11.4 Control System Modeling
-
-* **Control Concepts:** Open-loop vs. closed-loop (feedback) control, controlled variable, manipulated variable, setpoint, disturbance, error signal
-* **Mathematical Modeling:** Laplace transforms, transfer functions $G(s) = Y(s)/U(s)$, poles and zeros; physical modeling of mechanical (translational/rotational), electrical, fluid/liquid-level, and thermal systems; linearization of nonlinear systems
-* **System Representation:** Block diagram algebra and reduction, Signal Flow Graphs (Mason's Gain Formula), State-Space Representation ($\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$, $\mathbf{y} = C\mathbf{x} + D\mathbf{u}$)
-
-### 11.5 Time-Domain, Stability, and Frequency-Domain Analysis
-
-* **Transient Response:** Standard test inputs (impulse, step, ramp, parabolic); first-order response; second-order response ($\omega_n$, $\zeta$, rise time $t_r$, peak time $t_p$, percent overshoot $\%OS$, settling time $t_s$)
-* **Steady-State Error:** System Type (Type 0, 1, 2), static error constants ($K_p, K_v, K_a$)
-* **Stability Analysis:** BIBO stability, pole locations in the $s$-plane, Routh-Hurwitz Stability Criterion (including special cases)
-* **Root Locus Method:** Rules for sketching root locus (asymptotes, breakaway/break-in points, imaginary-axis crossings, angles of departure/arrival)
-* **Frequency-Domain Analysis:** Sinusoidal steady-state response, Bode plots (magnitude in $\text{dB}$ and phase), Gain Margin (GM) and Phase Margin (PM), Polar plots, Nyquist Stability Criterion
-
-### 11.6 Controllers and Final Control Elements
-
-* **Control Actions:** On-Off (bang-bang) with deadband, Proportional (P—proportional band, offset), Integral (I—reset), Derivative (D—rate), PI, PD, and PID controllers; Ziegler-Nichols open-loop (process reaction curve) and closed-loop (ultimate gain) tuning
-* **Advanced Control Strategies:** Cascade control, feedforward control, ratio control, split-range control, Smith predictor for dead time
-* **Final Control Elements:** Control valves (globe, ball, butterfly), flow coefficient ($C_v$ sizing for liquids, gases, steam), flashing and cavitation, inherent flow characteristics (linear, equal-percentage, quick-opening), fail-open/fail-closed pneumatic diaphragm actuators, positioners, VFDs
-
-## 12. Manufacturing and Industrial Processes with Plant Visits
-
-### 12.1 Fundamentals of Industrial and Manufacturing Systems
-*   **Industry Classification:** Discrete parts manufacturing vs. continuous and batch process industries; primary, secondary, and tertiary industrial sectors
-*   **Production Systems:** Job shop, batch production, mass production, continuous flow processing, and flexible manufacturing systems (FMS)
-*   **Facility Planning:** Plant location factors (raw materials, utilities, logistics, zoning), facility layout types (process, product, cellular, fixed-position), and material flow analysis
-*   **Process Engineering Fundamentals:** Conservation of mass and energy across unit operations, steady-state material and energy balances, process yields, conversion, and plant capacity factors
-*   **Technical Plant Documentation:** Reading and drafting Block Flow Diagrams (BFD), Process Flow Diagrams (PFD), Piping and Instrumentation Diagrams (P&ID), equipment schedules, and plant plot plans
-
-### 12.2 Unit Operations and Industrial Process Equipment
+### 11.7 Unit Operations and Industrial Process Equipment
 *   **Size Reduction and Classification:**
     *   Crushers (jaw, gyratory, cone, roll, impact)
     *   Grinding and pulverizing mills (ball, rod, hammer, attrition, vertical roller mills)
@@ -492,32 +499,8 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
     *   Elevating and lifting equipment (centrifugal and continuous bucket elevators, overhead bridge cranes, jib cranes, hoists)
     *   Storage and feeding (silos, bins, hoppers, rotary airlocks, belt/apron/vibratory feeders)
 
-### 12.3. Primary and Discrete Manufacturing Processes
-*   **Metal Casting and Foundry Processes:**
-    *   Expendable mold casting (green sand, dry sand, furan/no-bake resin sand, shell molding, investment/lost-wax, lost-foam)
-    *   Permanent mold casting (gravity die, high-pressure die, low-pressure die, centrifugal, continuous casting)
-    *   Foundry operations (patternmaking, coremaking, molding, gating and risering design, cupola/induction/electric arc melting, fettling, casting defects and inspection)
-*   **Bulk Deformation and Sheet Metal Forming:**
-    *   Bulk forming (hot and cold rolling, open-die/closed-die/upset forging, direct and indirect extrusion, wire/bar/tube drawing)
-    *   Sheet metal working (shearing, blanking, piercing, notching, bending, flanging, deep drawing, hydroforming, metal spinning)
-*   **Machining and Material Removal:**
-    *   Conventional machining (turning, facing, milling, drilling, reaming, boring, shaping, planing, broaching)
-    *   Abrasive finishing (surface/cylindrical/centerless grinding, honing, lapping, polishing, superfinishing)
-    *   Non-traditional machining (EDM, wire-EDM, ECM, laser beam, plasma arc, abrasive waterjet, ultrasonic machining)
-*   **Joining, Welding, and Assembly:**
-    *   Fusion welding (SMAW, GMAW/MIG, GTAW/TIG, FCAW, SAW, oxy-fuel, electron beam, laser welding)
-    *   Solid-state welding (resistance spot/seam, friction stir, ultrasonic, explosion welding)
-    *   Brazing, soldering, structural adhesive bonding, and mechanical fastening
-*   **Polymers, Composites, and Powder Metallurgy:**
-    *   Plastics processing (injection molding, profile/film extrusion, blow molding, rotational molding, thermoforming, compression and transfer molding)
-    *   Composite fabrication (hand/spray layup, vacuum bagging, resin transfer molding, filament winding, pultrusion)
-    *   Powder metallurgy (powder atomization, blending, die compaction, isostatic pressing, sintering, infiltration)
-*   **Heat Treatment and Surface Engineering:**
-    *   Bulk heat treatment (annealing, normalizing, quenching, tempering, austempering, martempering)
-    *   Surface hardening (carburizing, nitriding, carbonitriding, flame and induction hardening)
-    *   Surface protection (electroplating, electroless plating, anodizing, hot-dip galvanizing, thermal spraying, PVD/CVD, powder coating)
 
-### 12.4. Major Process Industries and Industrial Plants
+### 11.8 Major Process Industries and Industrial Plants
 *   **Cement Manufacturing:** Quarrying and crushing, raw meal grinding and homogenization, dry vs. wet process, suspension preheater/precalciner towers, rotary kiln clinkerization, grate cooling, gypsum addition, finish grinding, and packing
 *   **Iron, Steel, and Metallurgical Plants:** Iron ore sintering/pelletizing, blast furnace ironmaking, Direct Reduced Iron (DRI), Basic Oxygen Furnace (BOF) and Electric Arc Furnace (EAF) steelmaking, ladle metallurgy, continuous slab/billet casting, hot and cold rolling mills, non-ferrous smelting (copper, aluminum)
 *   **Sugar Milling and Refining:** Cane handling and shredding, tandem milling vs. diffusion extraction, juice liming and clarification, multiple-effect evaporation, vacuum pan boiling and crystallization, centrifugation, raw sugar refining (affination, carbonatation/phosphatation, decolorization), bagasse-fired cogeneration
@@ -530,97 +513,49 @@ A comprehensive, topic-by-topic collegiate curriculum guide covering all 13 core
 *   **Glass, Ceramics, and Refractories:** Raw material batching, regenerative/recuperative melting furnaces, float glass process, glass container blowing and pressing, annealing lehrs, ceramic body preparation, slip casting, extrusion, pressing, glazing, and tunnel kiln firing
 *   **Petrochemical and Chemical Process Plants:** Crude oil desalting and atmospheric/vacuum fractional distillation, fluid catalytic cracking (FCC), hydrotreating, catalytic reforming, polymerization, industrial gas air separation units ($\text{O}_2$, $\text{N}_2$, Ar), ammonia and urea fertilizer synthesis
 
-### 12.5. Plant Utilities, Auxiliary Systems, and Environmental Control
-*   **Process Steam and Thermal Utilities:** Fire-tube and water-tube industrial boilers, boiler feedwater systems, steam headers, pressure-reducing and desuperheating stations (PRDS), steam traps, flash steam and condensate recovery, thermal oil (hot oil) heating loops
-*   **Compressed Air and Industrial Gas Systems:** Reciprocating, rotary screw, and centrifugal compressors; intake filtration, aftercoolers, wet/dry air receivers, refrigerated and desiccant air dryers, ring-main distribution piping, leak auditing
-*   **Water, Cooling, and Wastewater Systems:**
-    *   Raw water treatment (clarification, sand/carbon filtration, ion-exchange softening, reverse osmosis, demineralization)
-    *   Cooling systems (open/closed cooling towers, evaporative condensers, process chillers, makeup and blowdown control)
-    *   Industrial wastewater and Effluent Treatment Plants (ETP): physical, chemical, and biological treatment stages
-*   **Pollution Control and Plant Safety:** Flue gas scrubbing and desulfurization, particulate abatement, VOC control, industrial solid/hazardous waste management, noise attenuation, Process Safety Management (PSM), HAZOP fundamentals, Lockout/Tagout (LOTO), and plant fire protection systems
 
-### 12.6. Industrial Automation, Quality Control, and Plant Maintenance
-*   **Process Automation and Control:** Industrial sensors and final control elements, Programmable Logic Controllers (PLC), Distributed Control Systems (DCS), Supervisory Control and Data Acquisition (SCADA), CNC and industrial robotics, Automated Storage and Retrieval Systems (AS/RS), Industry 4.0 and IIoT integration
-*   **Quality Assurance and Lean Manufacturing:** Statistical Process Control (SPC), process capability ($C_p$, $C_{pk}$), Non-Destructive Testing (NDT: VT, PT, MT, UT, RT), 5S, kaizen, value stream mapping, bottleneck analysis, Six Sigma fundamentals
-*   **Plant Maintenance Management:** Corrective, preventive, and predictive maintenance (vibration analysis, infrared thermography, tribology/oil analysis, ultrasonic testing), Reliability-Centered Maintenance (RCM), Total Productive Maintenance (TPM), Overall Equipment Effectiveness (OEE), and turnaround/shutdown planning
+## 12. Control Engineering (Instrumentation and Control)
 
-### 12.7. Plant Visits, Field Audits, and Technical Documentation
-*   **Manufacturing Plant Visits:** Field observation of discrete and continuous production lines, raw-to-finished material flow, process machinery operation, utility interfaces, quality control labs, and plant safety practices
-*   **Power Plant Visits:** Field observation of thermal (coal, oil, natural gas, combined cycle), diesel, geothermal, hydroelectric, biomass, or renewable power plants; tracing fuel/working fluid circuits, boiler/reactor islands, turbine-generator halls, condensers, cooling systems, switchyards, and central control rooms
-*   **Field Data Gathering and Technical Reporting:** Pre-visit safety briefings and PPE compliance, equipment nameplate and operating parameter logging, reconstructing actual PFDs and layout sketches from site walkthroughs, utility and energy efficiency observations, and preparing formal engineering plant visit reports
 
-## 13. Basic Occupational Safety and Health (BOSH)
+### 12.1 Measurement Fundamentals and Error Analysis
 
-### 13.1 OSH Fundamentals, Legislation, and Accident Theory
+* **Instrument Characteristics:** Static characteristics (accuracy, precision, repeatability, reproducibility, resolution, threshold, sensitivity, linearity, hysteresis, deadband, range/span); dynamic characteristics (zero-, first-, and second-order instrument response, time constant, damping)
+* **Error & Uncertainty:** Systematic vs. random errors, calibration and traceability, propagation of uncertainty (Kline-McClintock root-sum-square method)
 
-* **OSH Framework:** Importance of OSH, Philippine OSH Law (RA 11058) and Implementing Rules (DOLE DO 198-18), Occupational Safety and Health Standards (OSHS), safety officer classifications (SO1–SO4), Health and Safety Committees, employee/employer rights and duties
-* **Accident Causation:** Direct vs. indirect costs of accidents, unsafe acts vs. unsafe conditions, Heinrich's Domino Theory, Bird's Loss Causation Model, Reason's Swiss Cheese Model; safety metrics (Frequency Rate, Severity Rate, Incidence Rate, Safe Man-Hours)
+### 12.2 Industrial Sensors and Transducers
 
-### 13.2 Hazard Identification, Risk Assessment, and Control (HIRAC)
+* **Temperature:** Liquid-in-glass, bimetallic, filled-system thermometers; Thermocouples (Seebeck effect, types J, K, T, E, S, R; cold-junction compensation); RTDs (Pt100, 2/3/4-wire bridges); thermistors; infrared/optical pyrometers
+* **Pressure:** Manometers, Bourdon tubes, diaphragms, bellows, capsule gauges; strain-gauge, capacitive, piezoelectric, and resonant-wire transmitters; vacuum gauges (Pirani, McLeod, ionization)
+* **Flow:** Differential pressure (orifice, Venturi, flow nozzle, Pitot, Annubar), variable-area (rotameter), turbine, positive-displacement, electromagnetic, vortex-shedding, ultrasonic, thermal mass, and Coriolis mass flow meters
+* **Level & Mechanical Quantities:** Sight glasses, floats, displacers, hydrostatic DP cells, capacitance, ultrasonic, radar, nuclear level; LVDTs, optical encoders, tachometers, load cells, strain-gauge torque meters
 
-* **Risk Management:** Identifying safety, health, and environmental hazards; Job Safety Analysis (JSA / JHA), risk matrix (likelihood $\times$ severity)
-* **Hierarchy of Controls:** Elimination, Substitution, Engineering Controls, Administrative Controls, and Personal Protective Equipment (PPE)
+### 12.3 Signal Conditioning, Telemetry, and Industrial Automation
 
-### 13.3 Industrial Hygiene and Occupational Health
+* **Signal Conditioning:** Wheatstone bridge circuits, instrumentation amplifiers, analog active/passive filters, linearization, ADC/DAC conversion, Nyquist sampling theorem
+* **Transmission & Networks:** Pneumatic ($3\text{--}15\text{ psi}$), analog current ($4\text{--}20\text{ mA}$ DC), digital protocols (HART, Modbus, Profibus, Foundation Fieldbus, OPC-UA)
+* **Automation Architecture:** Programmable Logic Controllers (PLCs—ladder logic, I/O modules), Distributed Control Systems (DCS), Supervisory Control and Data Acquisition (SCADA), Human-Machine Interfaces (HMI)
 
-* **Hazard Categories:**
-  * Physical hazards: Noise (dBA limits, audiometry), vibration (HAVS/WBV), thermal stress (WBGT heat stress, cold stress), illumination (lux standards), ionizing and non-ionizing radiation
-  * Chemical hazards: Routes of entry, Globally Harmonized System (GHS) labeling, Safety Data Sheets (SDS), Threshold Limit Values (TLV-TWA, STEL, Ceiling), Permissible Exposure Limits (PEL)
-  * Biological hazards: Pathogens, sanitation, ventilation
-  * Ergonomic & Psychosocial hazards: Manual lifting limits (NIOSH equation), repetitive strain / Musculoskeletal Disorders (MSDs), workstation design, workplace stress
-* **Industrial Ventilation & Monitoring:** Work Environment Measurement (WEM), local exhaust vs. dilution ventilation, occupational health programs and medical surveillance
+### 12.4 Control System Modeling
 
-### 13.4 Workplace Safety Programs and High-Risk Operations
+* **Control Concepts:** Open-loop vs. closed-loop (feedback) control, controlled variable, manipulated variable, setpoint, disturbance, error signal
+* **Mathematical Modeling:** Laplace transforms, transfer functions $G(s) = Y(s)/U(s)$, poles and zeros; physical modeling of mechanical (translational/rotational), electrical, fluid/liquid-level, and thermal systems; linearization of nonlinear systems
+* **System Representation:** Block diagram algebra and reduction, Signal Flow Graphs (Mason's Gain Formula), State-Space Representation ($\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$, $\mathbf{y} = C\mathbf{x} + D\mathbf{u}$)
 
-* **General Shop Safety:** 5S housekeeping, color coding and safety signage, hand and power tool safety
-* **Machinery & Energy Control:** Machine guarding (point-of-operation, nip points, interlocks, light curtains), Lockout/Tagout (LOTO) for zero-energy state (electrical, mechanical, hydraulic, pneumatic, thermal)
-* **Electrical Safety:** Shock, electrocution, arc flash, arc blast; grounding, GFCI, safe approach boundaries, NFPA 70E basics
-* **Permit-to-Work (PTW) Systems:** Hot work permits (welding/cutting fire watch), Confined Space Entry (atmospheric testing for $\text{O}_2$, LEL, $\text{H}_2\text{S}$, $\text{CO}$; attendant, rescue plan), Working at Heights (fall arrest systems, harnesses, scaffolding, ladder safety), crane/rigging and forklift safety
+### 12.5 Time-Domain, Stability, and Frequency-Domain Analysis
 
-### 13.5 Fire Safety, PPE, and Emergency Preparedness
+* **Transient Response:** Standard test inputs (impulse, step, ramp, parabolic); first-order response; second-order response ($\omega_n$, $\zeta$, rise time $t_r$, peak time $t_p$, percent overshoot $\%OS$, settling time $t_s$)
+* **Steady-State Error:** System Type (Type 0, 1, 2), static error constants ($K_p, K_v, K_a$)
+* **Stability Analysis:** BIBO stability, pole locations in the $s$-plane, Routh-Hurwitz Stability Criterion (including special cases)
+* **Root Locus Method:** Rules for sketching root locus (asymptotes, breakaway/break-in points, imaginary-axis crossings, angles of departure/arrival)
+* **Frequency-Domain Analysis:** Sinusoidal steady-state response, Bode plots (magnitude in $\text{dB}$ and phase), Gain Margin (GM) and Phase Margin (PM), Polar plots, Nyquist Stability Criterion
 
-* **Fire Safety:** Fire triangle and tetrahedron, stages of fire, classes of fire (A, B, C, D, K), portable fire extinguishers (PASS technique), fire detection/alarm/suppression systems, Fire Code of the Philippines (RA 9514) basics
-* **PPE Management:** Selection, fit-testing, limitations, and maintenance of head, eye/face, hearing, respiratory (N95, half/full-face, SCBA), hand, foot, and fall protection
-* **Emergency Response & Investigation:** Emergency Action Plans, evacuation drills, Incident Command System (ICS), basic first aid; accident investigation (root cause analysis), DOLE Work Accident/Illness Report (WAIR) and Annual Exposure Data Report (AEDR)
+### 12.6 Controllers and Final Control Elements
 
-## 14. ME Laws, Ethics, Codes and Standards
+* **Control Actions:** On-Off (bang-bang) with deadband, Proportional (P—proportional band, offset), Integral (I—reset), Derivative (D—rate), PI, PD, and PID controllers; Ziegler-Nichols open-loop (process reaction curve) and closed-loop (ultimate gain) tuning
+* **Advanced Control Strategies:** Cascade control, feedforward control, ratio control, split-range control, Smith predictor for dead time
+* **Final Control Elements:** Control valves (globe, ball, butterfly), flow coefficient ($C_v$ sizing for liquids, gases, steam), flashing and cavitation, inherent flow characteristics (linear, equal-percentage, quick-opening), fail-open/fail-closed pneumatic diaphragm actuators, positioners, VFDs
 
-### 14.1 Philippine Mechanical Engineering Act of 1998 (RA 8495)
+### 12.7 Digital Control Systems (Introductory)
 
-* **Scope of Practice:** Definition and legal boundaries of mechanical engineering practice (consultation, design, installation, operation, maintenance, manufacturing, teaching, sales of mechanical equipment/plants)
-* **Board of Mechanical Engineering (BME):** Composition, qualifications, powers, and duties under the Professional Regulation Commission (PRC Modernization Act—RA 8981)
-* **Licensure & Categories:**
-  * Professional Mechanical Engineer (PME): Qualifications, experience, technical report, oral exam, exclusive right to sign and seal mechanical plans
-  * Registered Mechanical Engineer (RME): Qualifications, board exam scope, plant supervision capacity limits ($\text{kW}$ thresholds)
-  * Certified Plant Mechanic (CPM): Qualifications, exam, plant operation limits
-* **Practice Regulations:** Registration, professional seal, roster, foreign reciprocity, temporary special permits, corporate/partnership practice restrictions, suspension/revocation of licenses, penal provisions, Continuing Professional Development Act (RA 10912)
+* **Discrete-Time Control:** Sampling and hold (ZOH), $z$-transforms, discrete transfer functions $G(z)$, Jury stability test, digital PID implementation
 
-### 14.2 Code of Ethics for Mechanical Engineers
-
-* **PSME Code of Ethics:** Fundamental canons and ethical principles
-* **Professional Responsibilities:**
-  * Relations with the State and the Public (paramountcy of public safety, health, and welfare; environmental stewardship)
-  * Relations with Clients and Employers (faithful agent, confidentiality, avoiding conflicts of interest, truthful reporting)
-  * Relations with Fellow Engineers (fair competition, credit for work, constructive criticism, refraining from undercutting/supplanting)
-* **Applied Engineering Ethics:** Case studies on engineering disasters, whistleblowing, bribery/corruption, intellectual property, and signing/sealing only within one's area of competence
-
-### 14.3 Engineering Contracts, Specifications, and Related Laws
-
-* **Obligations and Contracts:** Essential elements of a valid contract (consent, object, cause), types of engineering contracts (lump-sum, unit-price, cost-plus, turnkey/EPC), general/special conditions, technical specifications, change orders, liquidated damages, force majeure, warranties, arbitration and dispute resolution
-* **Procurement & Labor:** Government Procurement Reform Act (RA 9184) basics, bidding process, Labor Code of the Philippines (wages, hours, benefits, termination), professional liability and torts
-
-### 14.4 Philippine Engineering Codes and Environmental Laws
-
-* **Philippine Mechanical Engineering Code (PSME Code):** Mandatory local rules for boilers, pressure vessels, refrigeration, air conditioning, piping, elevators/escalators, internal combustion engines, and plant safety
-* **National Building & Fire Codes:** National Building Code of the Philippines (PD 1096—mechanical permits, certificates of operation) and Revised Fire Code of the Philippines (RA 9514)
-* **Environmental & Energy Laws:**
-  * Philippine Clean Air Act (RA 8749—emission standards, Permit to Operate)
-  * Philippine Clean Water Act (RA 9275—discharge permits)
-  * Ecological Solid Waste Management Act (RA 9003) and Toxic Substances/Hazardous Waste Act (RA 6969)
-  * Energy Efficiency and Conservation Act (RA 11285—Designated Establishments, Energy Managers/Auditors) and Renewable Energy Act (RA 9513)
-
-### 14.5 International Mechanical Engineering Codes and Standards
-
-* **Pressure Equipment & Piping:** ASME Boiler and Pressure Vessel Code (BPVC—Section I Power Boilers, Section IV Heating Boilers, Section VIII Pressure Vessels, Section IX Welding), ASME B31 Piping Codes (B31.1, B31.3, B31.5), API 650/653 (storage tanks)
-* **HVAC-R & Fire Protection:** ASHRAE Standards (15 Safety for Refrigeration, 34 Refrigerants, 55 Thermal Comfort, 62.1 Ventilation, 90.1 Energy Efficiency), SMACNA duct standards, NFPA Codes (13, 14, 20, 30, 54, 70, 90A)
-* **Materials, Quality & Management:** ASTM material standards, ISO 9001 (Quality), ISO 14001 (Environment), ISO 45001 (OSH), ISO 50001 (Energy Management), TEMA (heat exchangers), HI (Hydraulic Institute)
