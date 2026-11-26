@@ -182,22 +182,27 @@ def read_bank(path):
 
 
 def read_outline(folder):
-    """Subject Area -> Topic -> [Subtopic] from TOPIC OUTLINE.md (may be missing)."""
+    """Subject Area -> Topic -> {Subtopic: [Sub-subtopic]} from TOPIC OUTLINE.md (may be missing)."""
     path = os.path.join(folder, 'TOPIC OUTLINE.md')
-    tax, area, topic = {}, None, None
+    tax, area, topic, sub = {}, None, None, None
     if not os.path.exists(path):
         return tax
     for line in open(path, encoding='utf-8'):
         line = re.sub(r'\s*<!--.*?-->', '', line)   # outline_sync marks the lines it added
         m = re.match(r'^###\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
         if m:
-            area = m.group(1).strip(); tax.setdefault(area, {}); topic = None; continue
+            area = m.group(1).strip(); tax.setdefault(area, {}); topic = sub = None; continue
         m = re.match(r'^-\s+\*\*(.+?)\*\*', line)
         if m and area:
-            topic = m.group(1).strip(); tax[area].setdefault(topic, []); continue
-        m = re.match(r'^\s{2,}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
+            topic = m.group(1).strip(); tax[area].setdefault(topic, {}); sub = None; continue
+        m = re.match(r'^ {2,6}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
         if m and area and topic:
-            tax[area][topic].append(m.group(1).strip())
+            sub = m.group(1).strip()
+            tax[area][topic].setdefault(sub, [])
+            continue
+        m = re.match(r'^ {7,}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
+        if m and area and topic and sub:
+            tax[area][topic][sub].append(m.group(1).strip())
     return tax
 
 
@@ -223,7 +228,7 @@ def update_locks():
     pe = load_json(os.path.join(ROOT, 'sync', 'phone-edits.json'), {})
     for cid, rec in (pe.get('edits') or {}).items():
         f = (rec or {}).get('fields') or {}
-        for k, col in (('subjectArea', 'Subject Area'), ('topic', 'Topic'), ('subtopic', 'Subtopic'), ('type', 'Type')):
+        for k, col in (('subjectArea', 'Subject Area'), ('topic', 'Topic'), ('subtopic', 'Subtopic'), ('subsubtopic', 'Sub-subtopic'), ('type', 'Type')):
             if k in f:
                 locks.setdefault(cid, {})[col] = (rec.get('at') or '')
     for cid, whats in load_json(os.path.join(OUT, 'keep.json'), {}).items():

@@ -41,11 +41,12 @@ FIELD_COL = {
     "q": "Question", "A": "A", "B": "B", "C": "C", "D": "D",
     "answer": "Answer", "answerText": "Answer text", "type": "Type",
     "subjectArea": "Subject Area", "topic": "Topic", "subtopic": "Subtopic",
+    "subsubtopic": "Sub-subtopic",
     "source": "Source", "flag": "Flag", "myNotes": "MY NOTES",
     "status": "Status", "basis": "Basis", "correction": "Correction",
 }
 VALID_STATUS = {"CONFIRMED", "UNCHECKED", "UNKNOWN"}
-FILING_COLS = {"Subject Area", "Topic", "Subtopic", "Type"}
+FILING_COLS = {"Subject Area", "Topic", "Subtopic", "Sub-subtopic", "Type"}
 
 
 def load_taxonomy(folder):

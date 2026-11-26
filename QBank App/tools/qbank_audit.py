@@ -44,9 +44,9 @@ import openpyxl
 
 MASTER = "MASTER Question Bank.xlsx"
 
-# The 21-column MASTER header, in order. Kept here so a schema drift is obvious.
+# The 22-column MASTER header, in order. Kept here so a schema drift is obvious.
 COLS = ["CardID", "No.", "Question", "A", "B", "C", "D", "Answer", "Answer text",
-        "Type", "Subject Area", "Topic", "Subtopic", "Group", "Sheet", "Source",
+        "Type", "Subject Area", "Topic", "Subtopic", "Sub-subtopic", "Group", "Sheet", "Source",
         "Orig Q#", "Flag", "MY NOTES", "Status", "Basis"]
 
 VALID_STATUS = {"CONFIRMED", "UNCHECKED", "UNKNOWN"}
@@ -233,6 +233,7 @@ def build_bank(folder):
                 "answer_text": cell("Answer text"),
                 "type": cell("Type"), "subject": cell("Subject Area"),
                 "topic": cell("Topic"), "subtopic": cell("Subtopic"),
+                "subsubtopic": cell("Sub-subtopic"),
                 "source": cell("Source"), "orig": cell("Orig Q#"),
                 "flag": cell("Flag"), "notes": cell("MY NOTES"),
                 "status": cell("Status").upper(), "basis": cell("Basis"),

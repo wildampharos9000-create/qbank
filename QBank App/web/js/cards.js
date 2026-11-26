@@ -137,7 +137,8 @@ var QBCards = (function () {
     return ms ? new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'never';
   }
   function filedPath(q) {
-    return [q.subjectArea, q.topic, q.subtopic && q.subtopic !== q.topic ? q.subtopic : null].filter(Boolean).join(' › ');
+    return [q.subjectArea, q.topic, q.subtopic && q.subtopic !== q.topic ? q.subtopic : null,
+      q.subsubtopic || null].filter(Boolean).join(' › ');
   }
 
   // ---------- flag / due / info sheets ----------
@@ -298,10 +299,10 @@ var QBCards = (function () {
     txt.addEventListener('input', onChange);
     return api;
   }
-  // returns { el, value() -> {subjectArea, topic, subtopic} }
+  // returns { el, value() -> {subjectArea, topic, subtopic, subsubtopic} }
   function filedUnder(init) {
     var g = h('div', { class: 'group fu' });
-    var area, topic, sub;
+    var area, topic, sub, subsub;
     function topicsNow() { return QBStore.topicsFor(area.value()); }
     function fillTopics(cur) {
       topic.fill([{ items: topicsNow().map(function (t) { return t.name; }) }], cur);
@@ -310,34 +311,40 @@ var QBCards = (function () {
       var t = topicsNow().filter(function (x) { return x.name.toLowerCase() === (topic.value() || '').toLowerCase(); })[0];
       sub.fill([{ items: t ? t.subtopics : [] }], cur);
     }
+    function fillSubsubs(cur) {
+      subsub.fill(cur);
+    }
     area = pickerRow('Subject area', function () {
       var keepT = topic.value();
       fillTopics(topicsNow().some(function (t) { return t.name === keepT; }) ? keepT : '');
       fillSubs('');
+      fillSubsubs('');
     });
-    topic = pickerRow('Topic', function () { fillSubs(''); });
-    sub = (function () {
+    topic = pickerRow('Topic', function () { fillSubs(''); fillSubsubs(''); });
+    sub = pickerRow('Subtopic', function () { fillSubsubs(''); });
+    subsub = (function () {
       var cur = [];
       var val = h('span', { class: 'fu-multi-val' });
       var row = h('button', { class: 'group-row fu-row fu-multi', type: 'button', onclick: function () {
-        pickSubtopics(area.value(), topic.value(), cur, function (list) { cur = list; show(); });
-      } }, h('span', { class: 'fu-label', text: 'Subtopics' }), val, h('span', { class: 'tag-caret', text: '\u25BE' }));
+        pickSubsubtopics(area.value(), topic.value(), sub.value(), cur, function (list) { cur = list; show(); });
+      } }, h('span', { class: 'fu-label', text: 'Sub-subtopics' }), val, h('span', { class: 'tag-caret', text: '\u25BE' }));
       function show() { val.textContent = cur.length ? cur.join('; ') : 'None'; val.classList.toggle('none', !cur.length); }
       return { row: row, value: function () { return cur.join('; '); },
-        fill: function (groups, current) { cur = QBStore.subtopicsOf({ subtopic: current || '' }); show(); } };
+        fill: function (current) { cur = QBStore.subsubtopicsOf({ subsubtopic: current || '' }); show(); } };
     })();
     area.fill(semesterAreas().map(function (s) { return { label: s.label, items: s.areas }; }), init.subjectArea);
     fillTopics(init.topic);
     fillSubs(init.subtopic);
-    g.appendChild(area.row); g.appendChild(topic.row); g.appendChild(sub.row);
+    fillSubsubs(init.subsubtopic);
+    g.appendChild(area.row); g.appendChild(topic.row); g.appendChild(sub.row); g.appendChild(subsub.row);
     return {
       el: g,
-      value: function () { return { subjectArea: area.value(), topic: topic.value(), subtopic: sub.value() }; }
+      value: function () { return { subjectArea: area.value(), topic: topic.value(), subtopic: sub.value(), subsubtopic: subsub.value() }; }
     };
   }
 
-  // ---------- quick tags: subject area, topic and subtopics, changed from a list ----------
-  var MAX_SUBTOPICS = 5;
+  // ---------- quick tags: subject area, topic, subtopic and sub-subtopics, changed from a list ----------
+  var MAX_SUBSUBTOPICS = 5;
   function originalOf(q) {
     var rec = St.edits.get(q.id), o = {};
     QBStore.EDITABLE.forEach(function (f) { o[f] = (rec && rec.original && f in rec.original) ? rec.original[f] : fieldValue(q, f); });
@@ -358,7 +365,7 @@ var QBCards = (function () {
     function choose(name) {
       if (!opts.multi) { closeSheet(); opts.onDone(name ? [name] : []); return; }
       if (has(name)) picked = picked.filter(function (x) { return x.toLowerCase() !== name.toLowerCase(); });
-      else if (opts.max && picked.length >= opts.max) { toast('Up to ' + opts.max + ' subtopics on one card'); return; }
+      else if (opts.max && picked.length >= opts.max) { toast('Up to ' + opts.max + ' sub-subtopics on one card'); return; }
       else picked.push(name);
       paint();
     }
@@ -381,7 +388,7 @@ var QBCards = (function () {
       ed._row = r;
       function apply(to) {
         save.disabled = del.disabled = true;
-        QBStore.renameTag(opts.edit.level, opts.edit.area, opts.edit.topic, r.name, to).then(function (k) {
+        QBStore.renameTag(opts.edit.level, opts.edit.area, opts.edit.topic, r.name, to, opts.edit.subtopic).then(function (k) {
           var from = r.name;
           picked = picked.map(function (x) { return x.toLowerCase() === from.toLowerCase() ? to : x; }).filter(Boolean);
           var dup = to && rows.some(function (o) { return o !== r && o.name.toLowerCase() === to.toLowerCase(); });
@@ -452,7 +459,7 @@ var QBCards = (function () {
     var nCache = {};
     function nCards(name) {
       if (!opts.edit) return 0;
-      if (!(name in nCache)) nCache[name] = QBStore.tagCards(opts.edit.level, opts.edit.area, opts.edit.topic, name).length;
+      if (!(name in nCache)) nCache[name] = QBStore.tagCards(opts.edit.level, opts.edit.area, opts.edit.topic, name, opts.edit.subtopic).length;
       return nCache[name];
     }
     function applySort(how) {
@@ -486,11 +493,17 @@ var QBCards = (function () {
       edit: area ? { level: 'topic', area: area } : null,
       groups: [{ items: QBStore.topicsFor(area).map(function (t) { return t.name; }) }], onDone: function (v) { onDone(v[0] || ''); } });
   }
-  function pickSubtopics(area, topic, current, onDone, onEdited) {
+  function pickSubtopic(area, topic, current, onDone, onEdited) {
     var t = QBStore.topicsFor(area).filter(function (x) { return x.name.toLowerCase() === (topic || '').toLowerCase(); })[0];
-    pickSheet({ title: 'Subtopics' + (topic ? ' of ' + topic : ''), current: current, multi: true, max: MAX_SUBTOPICS,
-      edit: area && topic ? { level: 'subtopic', area: area, topic: topic } : null, onEdited: onEdited,
-      groups: [{ items: t ? t.subtopics : [] }], onDone: onDone });
+    pickSheet({ title: 'Subtopic' + (topic ? ' of ' + topic : ''), current: current ? [current] : [], onEdited: onEdited,
+      edit: area && topic ? { level: 'subtopic', area: area, topic: topic } : null,
+      groups: [{ items: t ? t.subtopics : [] }], onDone: function (v) { onDone(v[0] || ''); } });
+  }
+  function pickSubsubtopics(area, topic, subtopic, current, onDone, onEdited) {
+    var items = QBStore.subsubtopicsFor(area, topic, subtopic);
+    pickSheet({ title: 'Sub-subtopics' + (subtopic ? ' of ' + subtopic : ''), current: current, multi: true, max: MAX_SUBSUBTOPICS,
+      edit: area && topic && subtopic ? { level: 'subsubtopic', area: area, topic: topic, subtopic: subtopic } : null, onEdited: onEdited,
+      groups: [{ items: items }], onDone: onDone });
   }
   // The row of tags on a card. Each tag opens a list; a choice is saved at once.
   // opts: { onChange() } called after a save.
@@ -514,7 +527,7 @@ var QBCards = (function () {
     function edited() { paint(); if (opts.onChange) opts.onChange(); }
     function paint() {
       row.innerHTML = '';
-      var subs = QBStore.subtopicsOf(q);
+      var sss = QBStore.subsubtopicsOf(q);
       // the card type, first: MCQ or problem solving decides how the card is reviewed
       var tt = tag(typeShort(q), 'Card type', function () { typeSheet(q, edited); });
       tt.classList.add('tag-type');
@@ -523,17 +536,22 @@ var QBCards = (function () {
         pickArea(q.subjectArea, function (a) {
           // a topic that the new area does not own would file the card nowhere useful
           var keep = !a || QBStore.topicsFor(a).some(function (t) { return t.name.toLowerCase() === (q.topic || '').toLowerCase(); });
-          save(keep ? { subjectArea: a } : { subjectArea: a, topic: '', subtopic: '' });
+          save(keep ? { subjectArea: a } : { subjectArea: a, topic: '', subtopic: '', subsubtopic: '' });
           if (!keep && q.topic) toast('Topic cleared: it belongs to another subject area');
         }, edited);
       }));
       row.appendChild(tag(q.topic, 'Topic', function () {
         pickTopic(q.subjectArea, q.topic, function (t) {
-          save(t.toLowerCase() === (q.topic || '').toLowerCase() ? { topic: t } : { topic: t, subtopic: '' });
+          save(t.toLowerCase() === (q.topic || '').toLowerCase() ? { topic: t } : { topic: t, subtopic: '', subsubtopic: '' });
         }, edited);
       }));
-      row.appendChild(tag(subs.length > 1 ? subs[0] + ' +' + (subs.length - 1) : subs[0], 'Subtopic', function () {
-        pickSubtopics(q.subjectArea, q.topic, subs, function (list) { save({ subtopic: list.join('; ') }); }, edited);
+      row.appendChild(tag(q.subtopic, 'Subtopic', function () {
+        pickSubtopic(q.subjectArea, q.topic, q.subtopic, function (st) {
+          save(st.toLowerCase() === (q.subtopic || '').toLowerCase() ? { subtopic: st } : { subtopic: st, subsubtopic: '' });
+        }, edited);
+      }));
+      row.appendChild(tag(sss.length > 1 ? sss[0] + ' +' + (sss.length - 1) : sss[0], 'Sub-subtopic', function () {
+        pickSubsubtopics(q.subjectArea, q.topic, q.subtopic, sss, function (list) { save({ subsubtopic: list.join('; ') }); }, edited);
       }));
     }
     paint();
@@ -589,10 +607,10 @@ var QBCards = (function () {
 
     // ---- filed under (what this request is about: moving a card) ----
     main.appendChild(label('Filed under'));
-    var fu = filedUnder({ subjectArea: q.subjectArea, topic: q.topic, subtopic: q.subtopic });
+    var fu = filedUnder({ subjectArea: q.subjectArea, topic: q.topic, subtopic: q.subtopic, subsubtopic: q.subsubtopic });
     main.appendChild(fu.el);
-    if (rec && ('subjectArea' in rec.fields || 'topic' in rec.fields || 'subtopic' in rec.fields)) {
-      main.appendChild(h('p', { class: 'footnote', text: 'Was: ' + [original.subjectArea, original.topic, original.subtopic].filter(Boolean).join(' › ') }));
+    if (rec && ('subjectArea' in rec.fields || 'topic' in rec.fields || 'subtopic' in rec.fields || 'subsubtopic' in rec.fields)) {
+      main.appendChild(h('p', { class: 'footnote', text: 'Was: ' + [original.subjectArea, original.topic, original.subtopic, original.subsubtopic].filter(Boolean).join(' › ') }));
     }
 
     // ---- front ----
@@ -637,7 +655,7 @@ var QBCards = (function () {
     function collect() {
       var v = fu.value();
       var out = {
-        subjectArea: v.subjectArea, topic: v.topic, subtopic: v.subtopic,
+        subjectArea: v.subjectArea, topic: v.topic, subtopic: v.subtopic, subsubtopic: v.subsubtopic,
         q: fq.el.value, A: opts.A.el.value, B: opts.B.el.value, C: opts.C.el.value, D: opts.D.el.value,
         answer: ans.value(), answerText: fat.el.value, correction: fcor.el.value, myNotes: fmy.el.value,
         type: ftype.value, status: stat.value(), basis: fbasis.el.value, flag: fflag.el.value, source: fsrc.el.value
@@ -748,7 +766,7 @@ var QBCards = (function () {
   }
   function hayOf(q) {
     return lc(q.q + ' ' + Object.keys(q.choices || {}).map(function (k) { return q.choices[k]; }).join(' ') + ' ' +
-      q.answerText + ' ' + q.subjectArea + ' ' + q.topic + ' ' + q.subtopic + ' ' + q.id);
+      q.answerText + ' ' + q.subjectArea + ' ' + q.topic + ' ' + q.subtopic + ' ' + (q.subsubtopic || '') + ' ' + q.id);
   }
   /** Read a search line into a test. Returns { test(q, now), words, errors }. */
   function parseQuery(str) {
@@ -761,6 +779,7 @@ var QBCards = (function () {
       if (key === 'area' || key === 'subject') t = function (q) { return lv === 'none' ? !q.subjectArea : lc(q.subjectArea).indexOf(lv) >= 0; };
       else if (key === 'topic') t = function (q) { return lv === 'none' ? !q.topic : lc(q.topic).indexOf(lv) >= 0; };
       else if (key === 'sub' || key === 'subtopic') t = function (q) { return lv === 'none' ? !q.subtopic : lc(q.subtopic).indexOf(lv) >= 0; };
+      else if (key === 'ss' || key === 'subsub' || key === 'subsubtopic') t = function (q) { return lv === 'none' ? !q.subsubtopic : lc(q.subsubtopic).indexOf(lv) >= 0; };
       else if (key === 'source' || key === 'sheet' || key === 'deck') t = function (q) { return lc((q.group || '') + ' ' + (q.sheet || '') + ' ' + (q.source || '')).indexOf(lv) >= 0; };
       else if (key === 'id') t = function (q) { return lc(q.id).indexOf(lv) >= 0; };
       else if (key === 'type') {
@@ -1139,7 +1158,7 @@ var QBCards = (function () {
         ['"belt drive"', 'the exact phrase'],
         ['-spring', 'cards without the word'],
         ['area:machine', 'subject area contains "machine"'],
-        ['topic:"gear trains"', 'topic (sub: for subtopic)'],
+        ['topic:"gear trains"', 'topic (sub: subtopic, ss: sub-subtopic)'],
         ['source:refresher', 'source file or sheet'],
         ['type:mcq  type:problem', 'card type (direct, none)'],
         ['status:unchecked', 'answer status'],
@@ -1327,7 +1346,7 @@ var QBCards = (function () {
   // Move several cards to one place in the outline.
   function moveSheet(idList, done) {
     var first = St.byId[idList[0]] || {};
-    var fu = filedUnder({ subjectArea: first.subjectArea, topic: first.topic, subtopic: first.subtopic });
+    var fu = filedUnder({ subjectArea: first.subjectArea, topic: first.topic, subtopic: first.subtopic, subsubtopic: first.subsubtopic });
     sheet({
       title: 'Move ' + idList.length + ' card' + (idList.length === 1 ? '' : 's'),
       message: 'Choose where they belong.',

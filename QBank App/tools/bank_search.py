@@ -19,7 +19,7 @@ APP = os.path.dirname(HERE)
 QBANK = os.path.dirname(APP)
 DEFAULT_BANK = os.path.join(QBANK, 'MASTER Question Bank.xlsx')
 CACHE_DIR = os.path.join(APP, '.cache')
-INDEX_VERSION = 2
+INDEX_VERSION = 3
 
 STOPWORDS = frozenset({
     'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'being', 'by', 'calculate',
@@ -330,6 +330,7 @@ class BankIndex:
                 'Subject Area': s(r[ix['Subject Area']]) if 'Subject Area' in ix else '',
                 'Topic': s(r[ix['Topic']]) if 'Topic' in ix else '',
                 'Subtopic': s(r[ix['Subtopic']]) if 'Subtopic' in ix else '',
+                'Sub-subtopic': s(r[ix['Sub-subtopic']]) if 'Sub-subtopic' in ix else '',
                 'Group': s(r[ix['Group']]) if 'Group' in ix else '',
                 'Sheet': s(r[ix['Sheet']]) if 'Sheet' in ix else '',
                 'Source': s(r[ix['Source']]) if 'Source' in ix else '',

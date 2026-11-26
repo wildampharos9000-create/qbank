@@ -34,26 +34,29 @@ if (fs.existsSync(masterPath)) {
 }
 
 // ---------- 2. Taxonomy from TOPIC OUTLINE.md ----------
-// Format: ## semester / ### Course (n) / - **Topic** (n) / (indented) - Subtopic (n)
+// Format: ## semester / ### Course (n) / - **Topic** (n) /     - Subtopic (n) /         - Sub-subtopic (n)
 function parseOutline(md) {
   const semesters = [];
-  let sem = null, course = null, topic = null;
+  let sem = null, course = null, topic = null, sub = null;
   for (const line of md.split(/\r?\n/)) {
     // outline_sync marks entries it added with an HTML comment; it is not part of the name
     const raw = line.replace(/<!--.*?-->/g, '').replace(/\s+$/, '');
     let m;
     if ((m = raw.match(/^##\s+(?!#)(.+?)\s*$/))) {
-      sem = { name: m[1], courses: [] }; semesters.push(sem); course = topic = null;
+      sem = { name: m[1], courses: [] }; semesters.push(sem); course = topic = sub = null;
     } else if ((m = raw.match(/^###\s+(.+?)\s*(?:\((\d+)\))?\s*$/))) {
       course = { name: m[1].trim(), count: +(m[2] || 0), topics: [] };
-      if (sem) sem.courses.push(course); topic = null;
+      if (sem) sem.courses.push(course); topic = sub = null;
     } else if ((m = raw.match(/^>\s*Group:\s*(MESL|PIPE|MDSP)\s*$/i))) {
       if (course) course.explicitGroup = m[1].toUpperCase();
     } else if ((m = raw.match(/^-\s+\*\*(.+?)\*\*\s*(?:\((\d+)\))?\s*$/))) {
       topic = { name: m[1].trim(), count: +(m[2] || 0), subtopics: [] };
-      if (course) course.topics.push(topic);
-    } else if ((m = raw.match(/^\s{2,}-\s+(.+?)\s*(?:\((\d+)\))?\s*$/))) {
-      if (topic) topic.subtopics.push({ name: m[1].trim(), count: +(m[2] || 0) });
+      if (course) course.topics.push(topic); sub = null;
+    } else if ((m = raw.match(/^ {2,6}-\s+(.+?)\s*(?:\((\d+)\))?\s*$/))) {
+      sub = { name: m[1].trim(), count: +(m[2] || 0), subsubtopics: [] };
+      if (topic) topic.subtopics.push(sub);
+    } else if ((m = raw.match(/^ {7,}-\s+(.+?)\s*(?:\((\d+)\))?\s*$/))) {
+      if (sub) sub.subsubtopics.push({ name: m[1].trim(), count: +(m[2] || 0) });
     }
   }
   return semesters;
@@ -65,7 +68,9 @@ if (fs.existsSync(outlinePath)) {
   taxonomy = parseOutline(fs.readFileSync(outlinePath, 'utf8'));
   const nCourses = taxonomy.reduce((a, s) => a + s.courses.length, 0);
   const nTopics = taxonomy.reduce((a, s) => a + s.courses.reduce((b, c) => b + c.topics.length, 0), 0);
-  console.log('Taxonomy: ' + taxonomy.length + ' semesters, ' + nCourses + ' courses, ' + nTopics + ' topics');
+  const nSubs = taxonomy.reduce((a, s) => a + s.courses.reduce((b, c) => b + c.topics.reduce((d, t) => d + t.subtopics.length, 0), 0), 0);
+  const nSubSubs = taxonomy.reduce((a, s) => a + s.courses.reduce((b, c) => b + c.topics.reduce((d, t) => d + t.subtopics.reduce((e, st) => e + st.subsubtopics.length, 0), 0), 0), 0);
+  console.log('Taxonomy: ' + taxonomy.length + ' semesters, ' + nCourses + ' courses, ' + nTopics + ' topics, ' + nSubs + ' subtopics, ' + nSubSubs + ' sub-subtopics');
 } else console.error('MISSING: TOPIC OUTLINE.md');
 
 // Assign each course a group (MATH/MD/PIPE) by majority vote of its topics' questions.

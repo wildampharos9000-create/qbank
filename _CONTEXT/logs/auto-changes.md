@@ -1646,3 +1646,28 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-26 22:45
 - app published as version 20261126-223031 (was 20261126-220027); note: Synced from the PC
+
+## 2026-11-26 23:15
+- changed `tools/build-data.js` (md5 354ff64d1399b30508f9edd935623ce9, was 1142f5e1; file time 2026-11-26 23:10)
+- changed `tools/test-ui.js` (md5 cc5c9abfe00cb0c0c41808c75e8cadb1, was 38f9dc28; file time 2026-11-26 23:10)
+- changed `tools/topic_brief.py` (md5 a667edac6d10e11931aad10d67bc9dbf, was e6786815; file time 2026-11-26 23:10)
+- changed `tools/writing_ladder.py` (md5 a928d92e4841571c7ad83b5286e202cc, was 2f89ac4f; file time 2026-11-26 23:10)
+- changed `web/js/drill.js` (md5 2c12e6353fa86189b3662e9558341219, was a6671ddf; file time 2026-11-26 23:10)
+- changed `web/js/views.js` (md5 f3efa1b66a2568631ee6ad5633278587, was 30bfd26c; file time 2026-11-26 23:10)
+- app published as version 20261126-230040 (was 20261126-223031); note: Synced from the PC
+
+## 2026-11-26 23:45
+- changed `tools/apply_card_edits.py` (md5 dd20840774770b5c6cf802c42f3dfbc9, was 5b103c70; file time 2026-11-26 23:41)
+- changed `tools/bank_search.py` (md5 4379d5ec19420759e3416141e9023e52, was 861b36c9; file time 2026-11-26 23:41)
+- changed `tools/build-data.js` (md5 d05b8bce2f4802eb319164858046e6db, was 354ff64d; file time 2026-11-26 23:41)
+- changed `tools/build-master.py` (md5 a2d3c0ec8daa0fd6e85ea3b26278acff, was 99611c36; file time 2026-11-26 23:41)
+- changed `tools/classify.py` (md5 8bec254b7d6723d80d17a106f723ee42, was 8dd610cd; file time 2026-11-26 23:41)
+- changed `tools/outline_sync.py` (md5 f48d060977d4fdaec924c20753efaefb, was 250ccce0; file time 2026-11-26 23:41)
+- changed `tools/qbank_audit.py` (md5 0a32d026cd6321a802c11d6d21a49def, was 315f08b6; file time 2026-11-26 23:41)
+- changed `web/css/app.css` (md5 9a1dc66a6a3ead8bd60aaa6dce025a17, was c3043ac4; file time 2026-11-26 23:43)
+- changed `web/js/cards.js` (md5 055e41917bd4a6b5a3642d1515f3446c, was ae9452be; file time 2026-11-26 23:44)
+- changed `web/js/drill.js` (md5 c65680df7d5a8f8d200ddde9ea5ce4c3, was 2c12e635; file time 2026-11-26 23:43)
+- changed `web/js/parser.js` (md5 68ff767158412eb69f8874134560c371, was db513085; file time 2026-11-26 23:43)
+- changed `web/js/store.js` (md5 ae25acb2261b2008353b584d998a8265, was c03c97bd; file time 2026-11-26 23:43)
+- changed `web/js/views.js` (md5 b34a1f7562dc81bac4fe3678b0790d05, was f3efa1b6; file time 2026-11-26 23:43)
+- app published as version 20261126-233136 (was 20261126-230040); note: Synced from the PC

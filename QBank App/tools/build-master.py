@@ -32,7 +32,7 @@ WORKBOOKS = ["MATH Question Bank.xlsx", "MD Question Bank.xlsx", "PIPE Question 
 
 # final column order in the master
 COLUMNS = ["CardID", "No.", "Question", "A", "B", "C", "D", "Answer", "Answer text",
-           "Type", "Subject Area", "Topic", "Subtopic", "Group", "Sheet", "Source",
+           "Type", "Subject Area", "Topic", "Subtopic", "Sub-subtopic", "Group", "Sheet", "Source",
            "Orig Q#", "Flag", "MY NOTES"]
 
 # per-workbook header -> our field key
@@ -42,6 +42,7 @@ HEADER = {
     "answer": "answer", "answer text": "answerText", "type": "type",
     "flag": "flag", "my notes": "myNotes", "source": "source",
     "orig q#": "origQ", "topic": "topic", "subtopic": "subtopic",
+    "sub-subtopic": "subsubtopic", "subsubtopic": "subsubtopic",
 }
 
 def group_from_filename(name):
@@ -136,7 +137,8 @@ def main():
                     "A": cell("A"), "B": cell("B"), "C": cell("C"), "D": cell("D"),
                     "Answer": cell("answer"), "Answer text": cell("answerText"),
                     "Type": cell("type"), "Subject Area": area, "Topic": topic,
-                    "Subtopic": cell("subtopic"), "Group": group, "Sheet": ws.title,
+                    "Subtopic": cell("subtopic"), "Sub-subtopic": cell("subsubtopic"),
+                    "Group": group, "Sheet": ws.title,
                     "Source": cell("source"), "Orig Q#": cell("origQ"),
                     "Flag": cell("flag"), "MY NOTES": cell("myNotes"),
                 })
@@ -170,7 +172,7 @@ def main():
 
     widths = {"CardID": 26, "No.": 6, "Question": 60, "A": 18, "B": 18, "C": 18, "D": 18,
               "Answer": 8, "Answer text": 24, "Type": 12, "Subject Area": 26, "Topic": 24,
-              "Subtopic": 24, "Group": 8, "Sheet": 22, "Source": 30, "Orig Q#": 9,
+              "Subtopic": 24, "Sub-subtopic": 28, "Group": 8, "Sheet": 22, "Source": 30, "Orig Q#": 9,
               "Flag": 40, "MY NOTES": 40}
     for ci, name in enumerate(COLUMNS, start=1):
         ws.column_dimensions[get_column_letter(ci)].width = widths.get(name, 16)

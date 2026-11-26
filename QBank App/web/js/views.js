@@ -863,11 +863,38 @@ var QBViews = (function () {
                           h('div', { class: 'grow' }, h('span', { class: 'title', text: '(directly tagged / general)' })),
                           h('span', { class: 'count', text: String(t.qids.length) }), h('span', { class: 'chev', text: '›' })));
                       }
-                      browseOrder(t.subtopics, function (x) { return x.qids.length; }).forEach(function (sti) {
+                      browseOrder(t.subtopics, function (x) { return QBStore.collectQids(x).length; }).forEach(function (sti) {
                         var stn = t.subtopics[sti];
-                        leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti; } },
-                          h('div', { class: 'grow' }, h('span', { class: 'title', text: stn.name })),
-                          h('span', { class: 'count', text: String(stn.qids.length) }), h('span', { class: 'chev', text: '›' })));
+                        var stAll = QBStore.collectQids(stn);
+                        if (stn.subsubtopics && stn.subsubtopics.length) {
+                          var stKey = tKey + 'st' + sti;
+                          var stHeader = h('div', { class: 'grow' }, h('span', { class: 'title', text: stn.name }),
+                            h('span', { class: 'sub', text: stn.subsubtopics.length + ' sub-subtopics' }));
+                          leafList.appendChild(accordion(_exp.outline, stKey,
+                            [stHeader, h('span', { class: 'count', text: String(stAll.length) })],
+                            function () {
+                              var ssList = h('div', { class: 'row-list' });
+                              ssList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti; } },
+                                h('div', { class: 'grow' }, h('span', { class: 'title', text: 'All questions in this subtopic' })),
+                                h('span', { class: 'count', text: String(stAll.length) }), h('span', { class: 'chev', text: '›' })));
+                              if (stn.qids.length) {
+                                ssList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti + '&ss=general'; } },
+                                  h('div', { class: 'grow' }, h('span', { class: 'title', text: '(directly tagged / general)' })),
+                                  h('span', { class: 'count', text: String(stn.qids.length) }), h('span', { class: 'chev', text: '›' })));
+                              }
+                              browseOrder(stn.subsubtopics, function (x) { return x.qids.length; }).forEach(function (ssi) {
+                                var ssn = stn.subsubtopics[ssi];
+                                ssList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti + '&ss=' + ssi; } },
+                                  h('div', { class: 'grow' }, h('span', { class: 'title', text: ssn.name })),
+                                  h('span', { class: 'count', text: String(ssn.qids.length) }), h('span', { class: 'chev', text: '›' })));
+                              });
+                              return h('div', { class: 'acc-children' }, ssList);
+                            }));
+                        } else {
+                          leafList.appendChild(h('button', { class: 'row-item', onclick: function () { location.hash = '#/qlist?mode=outline&sem=' + si + '&course=' + ci + '&topic=' + ti + '&st=' + sti; } },
+                            h('div', { class: 'grow' }, h('span', { class: 'title', text: stn.name })),
+                            h('span', { class: 'count', text: String(stAll.length) }), h('span', { class: 'chev', text: '›' })));
+                        }
                       });
                       leafWrap.appendChild(leafList);
                       return leafWrap;
@@ -951,8 +978,22 @@ var QBViews = (function () {
       else if (st === 'general') { qs = topic.qids.map(function (id) { return St.byId[id]; }); title = topic.name + ' · general'; pref = { taxSel: [tkey] }; }
       else {
         var stn = topic.subtopics[+st]; if (!stn) return badLink(main);
-        qs = stn.qids.map(function (id) { return St.byId[id]; }); title = stn.name;
-        pref = { taxSel: [tkey + '>s:' + stn.name] };
+        var stkey = tkey + '>s:' + stn.name;
+        var ss = params.get('ss');
+        if (ss === null) {
+          qs = QBStore.collectQids(stn).map(function (id) { return St.byId[id]; });
+          title = stn.name;
+          pref = { taxSel: keysUnder('taxonomy', stkey) };
+        } else if (ss === 'general') {
+          qs = stn.qids.map(function (id) { return St.byId[id]; });
+          title = stn.name + ' · general';
+          pref = { taxSel: [stkey] };
+        } else {
+          var ssn = stn.subsubtopics && stn.subsubtopics[+ss]; if (!ssn) return badLink(main);
+          qs = ssn.qids.map(function (id) { return St.byId[id]; });
+          title = ssn.name;
+          pref = { taxSel: [stkey + '>ss:' + ssn.name] };
+        }
       }
     }
     if (qs.length) listActions(main, qs.map(function (q) { return q.id; }), pref, title);
@@ -1185,7 +1226,7 @@ var QBViews = (function () {
       };
     }
 
-    var axTax = axis('taxonomy', 'Topics', 'Subject area, topic, subtopic', trees.taxonomy);
+    var axTax = axis('taxonomy', 'Topics', 'Subject area, topic, subtopic, sub-subtopic', trees.taxonomy);
     var axSrc = axis('source', 'Sources', 'Reviewer group and sheet', trees.source);
     wrap.appendChild(axTax.el);
     wrap.appendChild(axSrc.el);

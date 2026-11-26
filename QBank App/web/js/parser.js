@@ -28,6 +28,7 @@
     'orig q#': 'origQ',
     'topic': 'topic',
     'subtopic': 'subtopic',
+    'sub-subtopic': 'subsubtopic', 'subsubtopic': 'subsubtopic',
     // master-workbook columns (Phase 2): stable id + explicit taxonomy/source
     'cardid': 'cardId', 'card id': 'cardId',
     'group': 'grp', 'sheet': 'sht',
@@ -145,6 +146,7 @@
           origQ: obj.origQ || '',
           topic: obj.topic || '',
           subtopic: obj.subtopic || '',
+          subsubtopic: obj.subsubtopic || '',
           kind: (hasChoices && !/problem|solv|comput/i.test(obj.type || '')) ? 'mcq' : 'open',
           status: readStatus(obj),
           basis: obj.basis || ''

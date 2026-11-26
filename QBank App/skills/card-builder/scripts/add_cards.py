@@ -43,20 +43,25 @@ REQUIRED = ['Question', 'Type', 'Subject Area', 'Topic', 'Group', 'Sheet', 'Sour
 
 
 def read_outline(folder):
-    """Subject Area -> Topic -> [Subtopic] (same reader as tools/classify.py)."""
+    """Subject Area -> Topic -> {Subtopic: [Sub-subtopic]} (same reader as tools/classify.py)."""
     path = os.path.join(folder, 'TOPIC OUTLINE.md')
-    tax, area, topic = {}, None, None
+    tax, area, topic, sub = {}, None, None, None
     for line in open(path, encoding='utf-8'):
         line = re.sub(r'\s*<!--.*?-->', '', line)
         m = re.match(r'^###\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
         if m:
-            area = m.group(1).strip(); tax.setdefault(area, {}); topic = None; continue
+            area = m.group(1).strip(); tax.setdefault(area, {}); topic = sub = None; continue
         m = re.match(r'^-\s+\*\*(.+?)\*\*', line)
         if m and area:
-            topic = m.group(1).strip(); tax[area].setdefault(topic, []); continue
-        m = re.match(r'^\s{2,}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
+            topic = m.group(1).strip(); tax[area].setdefault(topic, {}); sub = None; continue
+        m = re.match(r'^ {2,6}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
         if m and area and topic:
-            tax[area][topic].append(m.group(1).strip())
+            sub = m.group(1).strip()
+            tax[area][topic].setdefault(sub, [])
+            continue
+        m = re.match(r'^ {7,}-\s+(.+?)\s*(?:\(\d+\))?\s*$', line)
+        if m and area and topic and sub:
+            tax[area][topic][sub].append(m.group(1).strip())
     return tax
 
 
@@ -151,6 +156,16 @@ def main():
             for sub in subs:
                 if sub not in tax[area][topic]:
                     errs.append(f'{tag}: Subtopic "{sub}" not under {area} > {topic}')
+            subsubs = [x.strip() for x in s(c.get('Sub-subtopic')).split(';') if x.strip()]
+            if len(subsubs) > 5:
+                errs.append(f'{tag}: more than 5 sub-subtopics')
+            if subsubs:
+                allowed_ss = set()
+                for sub in subs:
+                    allowed_ss.update(tax[area][topic].get(sub, []))
+                for ss in subsubs:
+                    if ss not in allowed_ss:
+                        errs.append(f'{tag}: Sub-subtopic "{ss}" not under {area} > {topic} > {s(c.get("Subtopic"))}')
         key = s(c.get('Group')) + '|' + s(c.get('Sheet'))
         maxno[key] = maxno.get(key, 0) + 1
         no = maxno[key]

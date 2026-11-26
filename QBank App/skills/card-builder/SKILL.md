@@ -45,8 +45,8 @@ Correction`
   `Problem solving` card as a problem (options folded away, solve first); a
   card with options and another type as multiple choice; no options as an
   open card.
-- **Subject Area / Topic / Subtopic**: names exactly as in
-  `QBANK\TOPIC OUTLINE.md`; up to 5 subtopics joined with `"; "`.
+- **Subject Area / Topic / Subtopic / Sub-subtopic**: names exactly as in
+  `QBANK\TOPIC OUTLINE.md`; up to 5 sub-subtopics joined with `"; "`.
 - **Source**: where the content comes from (`Khurmi & Gupta 13.4`,
   `Agulan L4.0 slide 23`, `14.4 Keys and Couplings`). **Orig Q#**: the
   batch's own running label (`CB-KEYS-7`).
