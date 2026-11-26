@@ -235,3 +235,14 @@ What:
 - Updated frontmatter (`area`, `board-subject`, `subject`, `semester`) on 88 files, wikilinks on 20 files, `ME BOARDS - Master Topic Index.md`, `Home.md`, `How To Use This Vault.md`, and `WRITING-LADDER.md` (42 courses, 80 packs, next: Calculus 2).
 - Updated `wiki\_articles\` (merged `Physics for Engineers.md`, renamed `Mechatronics Engineering.md`, added `Renewable Energy and Energy Management.md` & `Computer-Aided Drafting.md`; old files archived).
 Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 courses / 0 unplaced notes.
+
+
+## 2026-11-27 (Antigravity): Calculus 2 reading packs (6 packs, 31 figures, 80,264 words)
+- **Written in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Calculus 2\` via 6 parallel `study-writer` helpers (`ROADMAP-ENGINEERING-MATH.md` §6.1–6.6, `topic_brief.py` 318 bank cards, Capote & Mandawe Ch. 8 pp. 109–121, DAY 12 & DAY 13 Lecture/Take-Home PDFs, AERC Day 18–19, `Math_3.pdf`):**
+  - `1. Foundations of Integration.md` (12,397 words; 5 figures `c2-1-01`..`c2-1-05`; 10 SymPy-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 7 footnotes).
+  - `2. Techniques of Integration.md` (13,834 words; 5 figures `c2-2-01`..`c2-2-05`; 12 SymPy-verified examples, 7 self-checks, 6-pattern Solving Guide, Appendices A–C, 8 footnotes).
+  - `3. Applications of Integration.md` (15,950 words; 6 figures `c2-3-01`..`c2-3-06`; 12 SymPy-verified examples, 7 self-checks, 6-pattern Solving Guide, Appendices A–C, 17 errata footnotes).
+  - `4. Parametric and Polar Calculus.md` (12,104 words; 5 figures `c2-4-01`..`c2-4-05`; 9 SymPy/SciPy-verified examples, 6 self-checks, Solving Guide, Appendices A–C, 6 footnotes).
+  - `5. Sequences and Infinite Series.md` (13,306 words; 5 figures `c2-5-01`..`c2-5-05`; 10 SymPy-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 4 footnotes).
+  - `6. Multiple Integrals.md` (12,673 words; 5 figures `c2-6-01`..`c2-6-05`; 10 SymPy-verified examples, 6 folded self-checks, 5-pattern Solving Guide, Appendices A–C, 3 footnotes).
+- **Vault, ladder & checks:** Updated `Calculus 2\Course Overview.md` (topic counts 318 + `Reading packs` table) and rebuilt `WRITING-LADDER.md` (86 packs across 18/42 courses). `pack_lint.py --vault READINGS --figures ...` passed with **0 errors, 0 warnings** across all 6 packs; `declaude_lint.py` targeted edits applied to all 6; `build-data.js` (86 packs, 883 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass; all 6 Calculus 2 packs render cleanly in `test-ui.js` (0 math/red/missing-figure errors). Scripts/briefs/figure lists archived in `_Archive\Old work files\scripts-2026-11-27-calc2-and-card-polish\`.

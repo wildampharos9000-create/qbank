@@ -17,13 +17,13 @@ Delete an item when it is closed, and say in the matching log how it was closed.
   - Wave B is done (2026-11-24, `DECISIONS.md` "Wave B"). Left over: the `queue.py` classifier hint in `worksheet.txt` (S7, optional); the pack-lint filler-phrase check (S5, optional).
 
 ## Cards still UNCHECKED & bank repairs
-- Remaining open bank items (after 2026-11-26 cloud-verdicts pass and the 3-card revert; bank is 24,538 cards: about 23,868 CONFIRMED, 642 UNCHECKED, 28 UNKNOWN):
+- Remaining open bank items (bank is 24,537 cards: 23,874 CONFIRMED, 642 UNCHECKED, 21 UNKNOWN; 20-subject polish pass 2026-11-27 resolved all `STEM_TRUNC_SOFT`, `BASIS_NO_GRADE`, `OPTION_BLEED`, `FEW_OPTIONS`, `STEM_TAIL_IN_ANSWER`, recovered 7 `UNKNOWN` cards, quarantined `PIPE|PIPE Bank 1-2399|3062`, cleaned 259 `°C`/`°F` cards, and filled 1,009 `Sub-subtopic` cells):
   - Misfiled: `AERC Day Exams 2 #107` is under Thread forms, belongs under Sheet-metal & press work.
   - Needs source: `Feb 2022 Board Exam 51` (Capote page), `"card 1656"` (likely `PIPE Bank 1656`), `"+~15 more IBONG cards"`, `PIPE Problems 4 #26` (needs same pump-efficiency fix as `PIPE ALCO Book 165`).
-  - Bulk style (optional, deferred): 205 cards write `oC` for `°C`.
+  - Bulk style (optional, deferred, outside the 20 polished subjects): remaining `oC` cards in Refrigeration/Air-con/non-closure subjects.
   - Held back for John (weak source, put back to UNCHECKED 2026-11-26): `PIPE Bank 1-2399 #2081` (key D to B, console AC has no cooling tower), `Refresher Set 7 #6` and `Refresher Set 9 #45` (answers rest on assumed standard steel constants). Confirm or leave.
   - 642 UNCHECKED cards remain (every UNCHECKED card was examined once across `unchecked-pass` batches 1–7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not online).
-  - 28 UNKNOWN cards (`[stem incomplete]` / `[question defect]`, not dealt by default).
+  - 21 UNKNOWN cards (`[stem incomplete]` / `[question defect]`, not dealt by default).
 
 ## App & tests
 - `test-logic.js` and `test-ui.js` all pass (2026-11-26).
