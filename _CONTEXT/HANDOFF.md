@@ -2,12 +2,14 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Hydrogen), started 2026-11-26 13:39
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-26 12:58 by Antigravity (closed ALCO follow-ups: wrote `7.2 Multi-Stage, Cascade, and Absorption Refrigeration.md`, fixed `6.2` Capote cites to `pp. IV-1 to IV-3`, verified coil bypass card `PIPE|AERC Problem Sets|132`)
+**Last updated:** 2026-11-26 13:57 by Antigravity (wrote all 5 General Mathematics reading packs `1.`–`5.` with 16 Python figures; updated `Course Overview.md`, rebuilt `WRITING-LADDER.md` to 58 packs; next: Calculus 1)
 
 ## Where things stopped
 Read this section first; it is written so a fresh session needs no chat history.
+
+**2026-11-26 (General Mathematics packs):** Antigravity wrote all 5 General Mathematics reading packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\General Mathematics\` from Capote & Mandawe *Complete Engineering Mathematics & Sciences* (pp. 12–92, `gemini_draft.py` + direct PyMuPDF renders) and the 5 `topic_brief.py` scans (3,042 bank cards): `1. Algebra and Equations.md` (12,877 words, 27 verified examples, 3 figs), `2. Sequences, Series, and Progressions.md` (6,661 words, 4 figs), `3. Plane and Spherical Trigonometry.md` (11 verified examples, 3 figs), `4. Plane and Solid Geometry (Mensuration).md` (10,817 words, 9 verified examples, 3 figs), and `5. Analytic Geometry.md` (9,142 words, 3 figs). Updated `General Mathematics\Course Overview.md` and rebuilt `WRITING-LADDER.md` (58 packs across 14/40 courses; next: Calculus 1). `pack_lint.py` passed with 0 errors on all 5 packs; `build-data.js` (58 packs, 741 WebP figures, 16 converted, 0 failed) and `test-logic.js` pass. Not synced to the phone yet.
 
 **2026-11-26 (Antigravity custom subagents & skills):** Set up 8 native Antigravity custom subagents in `QBANK\QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `QBank App\tools\sync-antigravity-config.ps1`) with 3 model tiers (`flash_lite`: `qbank-runner`, `qbank-sorter`; `flash`: `qbank-textbook`, `qbank-mapper`, `qbank-coder`, `study-writer`; `pro`: `qbank-extractor`, `qbank-checker`) and nested delegation (`invoke_subagent`, `Workspace="inherit"`, never write workbook), plus `.agents\skills.json` auto-discovering all 7 skills from `QBank App\skills\`. Both direct (`qbank-runner`) and nested (`qbank-coder` -> `qbank-runner`) smoke tests passed. Claude's `QBank App\agents\` was not modified.
 

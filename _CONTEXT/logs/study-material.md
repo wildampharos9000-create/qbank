@@ -143,3 +143,14 @@ What: filed the cloud ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` 
 - **Vault `6.2 Fans and Blowers.md` Capote page cites:** Verified against `Capote & Mandawe - Industrial Plant Engineering` Ch. 4 PDF text; updated `pp. 197-199` / `p. 197` / `p. 199` to `pp. IV-1 to IV-3` / `p. IV-1` / `p. IV-3`.
 - **Coil bypass card (`PIPE|AERC Problem Sets|132`):** Verified in `MASTER Question Bank.xlsx`; the card asks for 8 coils in *one* row (side by side, not 8 rows in series) and is already `CONFIRMED` with key `C` (`0.80`) and a full explanation in `Basis`.
 - **Checks:** `pack_lint.py` 0 errors, 0 warnings on `7.2`; 0 errors on `6.2`; `build-data.js`, `test-logic.js`, and `test-ui.js` pass.
+
+## 2026-11-26 (Antigravity): General Mathematics reading packs (5 packs, 16 figures)
+- **Written in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\General Mathematics\`:**
+  - `1. Algebra and Equations.md` (12,877 words, 27 Python-verified examples, 7 self-checks, 5-pattern Solving Guide, 11 correction footnotes; 3 diagrams `1-01` to `1-03`).
+  - `2. Sequences, Series, and Progressions.md` (6,661 words, Python-verified examples, 7 self-checks, 6-pattern Solving Guide, 3 footnotes; 4 diagrams `2-01` to `2-04`).
+  - `3. Plane and Spherical Trigonometry.md` (11 Python-verified examples, 7 self-checks, 6-pattern Solving Guide, 7 correction footnotes; 3 diagrams `3-01` to `3-03`).
+  - `4. Plane and Solid Geometry (Mensuration).md` (10,817 words, 9 Python-verified examples, 6 self-checks, Solving Guide, 5 textbook-typo footnotes; 3 diagrams `4-01` to `4-03`).
+  - `5. Analytic Geometry.md` (9,142 words, Python-verified examples, 6 self-checks, Solving Guide, 10 correction footnotes; 3 diagrams `5-01` to `5-03`).
+- **Sources & scripts:** Drafted from Capote & Mandawe *Complete Engineering Mathematics & Sciences* (pp. 12–92, using `gemini_draft.py` + direct PyMuPDF page renders where Gemini skipped/refused chunks) and the 5 `topic_brief.py` scans (3,042 bank cards). Helper scripts, `figures-1.md`..`figures-5.md`, and `brief-*.md` saved in `_Archive\Old work files\scripts-2026-11-26-general-math\`.
+- **Vault & ladder:** Added `Reading packs` list to `General Mathematics\Course Overview.md` and rebuilt `WRITING-LADDER.md` (58 packs across 14/40 courses; next: Calculus 1).
+- **Lints:** `pack_lint.py --vault READINGS --figures ...` passed with 0 errors on all 5 packs (0 warnings on packs 1–4; 3 advisory `section without a figure` warnings on pack 5); `declaude_lint.py` targeted edits applied to all 5.
