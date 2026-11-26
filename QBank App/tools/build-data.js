@@ -47,6 +47,8 @@ function parseOutline(md) {
     } else if ((m = raw.match(/^###\s+(.+?)\s*(?:\((\d+)\))?\s*$/))) {
       course = { name: m[1].trim(), count: +(m[2] || 0), topics: [] };
       if (sem) sem.courses.push(course); topic = null;
+    } else if ((m = raw.match(/^>\s*Group:\s*(MESL|PIPE|MDSP)\s*$/i))) {
+      if (course) course.explicitGroup = m[1].toUpperCase();
     } else if ((m = raw.match(/^-\s+\*\*(.+?)\*\*\s*(?:\((\d+)\))?\s*$/))) {
       topic = { name: m[1].trim(), count: +(m[2] || 0), subtopics: [] };
       if (course) course.topics.push(topic);
@@ -78,7 +80,8 @@ for (const s of taxonomy) for (const c of s.courses) {
     const v = topicGroup[t.name.toLowerCase()];
     if (v) for (const g in v) votes[g] = (votes[g] || 0) + v[g];
   }
-  c.group = Object.keys(votes).sort((a, b) => votes[b] - votes[a])[0] || 'OTHER';
+  c.group = c.explicitGroup || Object.keys(votes).sort((a, b) => votes[b] - votes[a])[0] || 'OTHER';
+  delete c.explicitGroup;
 }
 
 // ---------- 2b. Subject Area per question + sheet list ----------

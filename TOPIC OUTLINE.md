@@ -2,11 +2,12 @@
 
 Subject area > topic > subtopic, with question counts. Same ordering as the vault notes (basic -> applied).
 
-> NEUST labels (undergrad mode): lines starting with `> NEUST:` give the full course name in the NEUST BSME curriculum (effective AY 2018-2019, CHED CMO 97 s. 2017), names only, never course codes. All four years are labelled. NEUST courses with no outline entry (no cards): Mechanical Engineering Orientation (1st Year 1st sem), Computer-Aided Drafting (2nd Year 1st sem), Computer Application for ME (3rd Year 1st sem), Method of Research for ME, Mechanical Engineering Lab 1, Technopreneurship 101, Comprehensive Exam in Mathematics, Mechanical Engineering Elective 1 (3rd Year 2nd sem), ME Project Study 1, Mechanical Engineering Lab 2, Mechanical Engineering Elective 2 (4th Year 1st sem), ME Project Study 2, Mechanical Engineering Lab 3, Comprehensive Exam in Power Plant and Machine Design (4th Year 2nd sem). General education, Filipino, PE and NSTP courses are not listed. Programs read only the headings and topic lines, so these lines are ignored by them.
+> Curated 42-subject ME Board taxonomy (MESL 18 / PIPE 12 / MDSP 12), aligned with CHED CMO 97 s. 2017 and NEUST BSME curriculum. `> Group:` gives the PRC board pipeline (`MESL`, `PIPE`, `MDSP`); `> NEUST:` gives the full curriculum course name. Omitted undergrad-only courses (labs, OJT, Methods of Research, Project Study, ME Orientation, Computer Applications, Technopreneurship) stay in `READINGS\Other Subjects`.
 
 ## 1st Year - 1st Semester
 
 ### General Mathematics  (3042)
+> Group: MESL
 > NEUST: Mathematics for Engineers (closest NEUST course; the bank's algebra, trigonometry and geometry cards are board-style mathematics)
 - **Algebra & equations** (1251)
     - Ratio, proportion & variation (119)
@@ -36,13 +37,17 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Polar & special curves (96)
     - Solid analytic geometry (2)
 ### Calculus 1  (860)
+> Group: MESL
 > NEUST: Differential Calculus
 - **Differential calculus** (860)
     - Maxima, minima & applications (346)
     - Derivatives & rules (456)
     - Limits (58)
 
+- **Partial differentiation** (0)
+    - Multivariable functions, partial derivatives & gradients (0)
 ### Chemistry for Engineers  (198)
+> Group: MESL
 > NEUST: Chemistry for Engineers
 - **Chemistry** (198)
     - Atomic structure & elements (91)
@@ -51,37 +56,86 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Reactions & stoichiometry (30)
     - Organic & applied chemistry (13)
 
-### Physics for Engineers 1  (122)
-> NEUST: Physics for Engineers (Calculus Based); NEUST has one physics course, taken in the 2nd semester
-- **Units, dimensions & conversions** (122)
-    - SI & English units (47)
-    - Conversions (47)
-    - Mass, force & gravity (28)
-
+- **Thermochemistry, electrochemistry & nuclear chemistry** (0)
+    - Calorimetry, Hess's law & chemical thermodynamics (0)
+    - Electrochemistry, batteries & corrosion (0)
+    - Nuclear decay & binding energy (0)
 ## 1st Year - 2nd Semester
 
 ### Calculus 2  (318)
+> Group: MESL
 > NEUST: Integral Calculus
 - **Integral calculus** (318)
     - Integral calculus — fundamentals (2)
 
     - Applications of integration (199)
     - Integration methods & theorems (117)
+- **Infinite sequences & series** (0)
+    - Convergence tests, power series & Taylor/Maclaurin series (0)
+- **Multiple integrals & parametric/polar calculus** (0)
+    - Double/triple integrals & polar/parametric areas (0)
+### Physics for Engineers  (154)
+> Group: MESL
+> NEUST: Physics for Engineers (Calculus Based); unified from Physics 1 & 2
+- **Units, dimensions & conversions** (122)
+    - SI & English units (47)
+    - Conversions (47)
+    - Mass, force & gravity (28)
+- **Vectors & kinematics** (0)
+    - Vector algebra & components (0)
+    - Rectilinear, projectile & circular motion (0)
+- **Newton's laws & particle dynamics** (0)
+    - Laws of motion & friction (0)
+    - Circular dynamics & fluid drag (0)
+- **Work, energy, power & linear momentum** (0)
+    - Work-energy & conservation of energy (0)
+    - Impulse, momentum & collisions (0)
+- **Rotational motion, equilibrium & gravitation** (0)
+    - Rotational kinematics, torque & angular momentum (0)
+    - Static equilibrium, elasticity & gravitation (0)
+- **Fluid mechanics (physics level)** (0)
+    - Fluid statics & buoyancy (0)
+    - Continuity & Bernoulli equation (0)
+- **Heat, kinetic theory & thermodynamics (physics level)** (0)
+    - Temperature, expansion & calorimetry (0)
+    - Kinetic theory & thermodynamic laws (0)
+- **Electrostatics & DC circuits** (0)
+    - Electric charge, Gauss's law & capacitance (0)
+    - DC circuits & Kirchhoff's rules (0)
+- **Magnetism, electromagnetism & EM waves** (0)
+    - Magnetic fields, Faraday's law & inductance (0)
+    - Maxwell's equations & EM waves (0)
+- **Waves, sound, optics & modern physics** (32)
+    - Oscillations, waves & sound (9)
+    - Geometric & physical optics (13)
+    - Modern physics (8)
+    - Electricity & magnetism (2)
 ### Engineering Drawing  (10)
+> Group: MDSP
 > NEUST: Engineering Drawing
 - **Engineering drawing & standards** (10)
     - Engineering drawing & standards (8)
     - Engineering drawing — fundamentals (2)
 
-### Physics for Engineers 2  (32)
-> NEUST: Physics for Engineers (Calculus Based)
-- **Physics: waves, light, sound & modern physics** (32)
-    - Physics: waves, light, sound & modern physics (31)
-    - Physics: waves — fundamentals (1)
-
+- **Projections, sections & working drawings** (0)
+    - Orthographic, auxiliary & sectional views (0)
+    - Pictorial drawings, dimensioning & tolerances (0)
+### Computer-Aided Drafting  (0)
+> Group: MDSP
+> NEUST: Computer-Aided Drafting
+- **2D CAD fundamentals** (0)
+    - Coordinate systems, draw & modify commands (0)
+    - Layers, annotation, blocks & plotting (0)
+- **3D parametric & assembly modeling** (0)
+    - Feature-based solid modeling & design intent (0)
+    - Assembly mates, BOM & interference checks (0)
+- **Specialized CAD & GD&T** (0)
+    - Sheet metal, surface modeling & 2D drawing generation (0)
+    - GD&T & neutral data exchange (0)
 ## 2nd Year - 1st Semester
 
 ### Differential Equations  (301)
+> Group: MESL
 > NEUST: Differential Equations
 - **Differential equations** (301)
 
@@ -89,7 +143,10 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - First-order equations (15)
     - Higher-order linear equations (12)
     - Laplace transforms & systems (8)
+- **Numerical methods & series solutions for ODEs** (0)
+    - Euler, RK4 & power series / Frobenius methods (0)
 ### Thermodynamics 1  (1718)
+> Group: PIPE
 > NEUST: Thermodynamics 1
 - **Thermodynamic fundamentals & properties** (488)
     - Properties, state & systems (125)
@@ -120,6 +177,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 2nd Year - 2nd Semester
 
 ### Advanced Mathematics for ME  (279)
+> Group: MESL
 > NEUST: Advanced Mathematics for ME
 - **Advanced math: matrices, vectors & complex numbers** (279)
     - Matrices & determinants (108)
@@ -127,7 +185,12 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Vectors (49)
     - Hyperbolic & special functions (7)
 
+- **Fourier analysis, PDEs & numerical methods** (0)
+    - Fourier series & transforms (0)
+    - Wave, heat & Laplace PDEs (0)
+    - Numerical root-finding, interpolation & finite differences (0)
 ### Basic Electrical Engineering  (86)
+> Group: MESL
 > NEUST: Basic Electrical Engineering
 - **Electrical fundamentals & circuits** (86)
     - Capacitance, inductance & AC basics (31)
@@ -138,12 +201,17 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Three-phase circuits (0)
 
 ### Computer Fundamentals and Programming  (5)
+> Group: MESL
 > NEUST: Computer Fundamentals and Programming
 - **Computer fundamentals** (5)
     - Computer fundamentals — fundamentals (3)
     - Computer fundamentals (2)
 
+- **Programming, data structures & engineering computing** (0)
+    - Control flow, functions, arrays & OOP (0)
+    - Numerical computation & algorithms (0)
 ### Engineering Data Analysis  (503)
+> Group: MESL
 > NEUST: Engineering Data Analysis
 - **Probability & statistics** (503)
     - Probability & statistics (27)
@@ -151,7 +219,11 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Descriptive statistics (85)
     - Permutations & combinations (155)
 
+- **Statistical inference, regression & DOE** (0)
+    - Confidence intervals & hypothesis testing (0)
+    - Linear regression, ANOVA & quality control (SPC) (0)
 ### Engineering Management  (232)
+> Group: MESL
 > NEUST: Engineering Management
 - **Management & organization** (232)
     - Management & organization (19)
@@ -162,6 +234,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
     - Contracts & business law (20)
 ### Statics of Rigid Bodies  (276)
+> Group: MESL
 > NEUST: Statics of Rigid Bodies
 - **Statics: force systems & equilibrium** (176)
     - Equilibrium & supports (111)
@@ -175,6 +248,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Centroids & moments of inertia (37)
 
 ### Thermodynamics 2  (404)
+> Group: PIPE
 > NEUST: Thermodynamics 2
 - **Gas power cycles** (298)
     - Brayton & other cycles (109)
@@ -185,6 +259,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Vapor power cycles (101)
 
 ### Workshop Theory and Practice  (140)
+> Group: MDSP
 > NEUST: Workshop Theory and Practice
 - **Hand tools & bench work** (140)
     - Files, saws & cutting tools (85)
@@ -197,6 +272,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 3rd Year - 1st Semester
 
 ### Basic Electronics  (31)
+> Group: MESL
 > NEUST: Basic Electronics
 - **Electronics & instrumentation devices** (31)
     - Electronics & instrumentation devices (7)
@@ -206,6 +282,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Digital electronics (0)
 
 ### DC and AC Machinery  (68)
+> Group: MESL
 > NEUST: DC & AC Machinery
 - **DC & AC machinery** (49)
     - DC machines (23)
@@ -218,6 +295,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Power transmission — fundamentals (3)
 
 ### Dynamics of Rigid Bodies  (730)
+> Group: MESL
 > NEUST: Dynamics of Rigid Bodies
 - **Kinematics of particles** (217)
     - Rectilinear & projectile motion (95)
@@ -231,6 +309,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Rotation & rigid-body dynamics (74)
 
 ### Engineering Economics  (1014)
+> Group: MESL
 > NEUST: Engineering Economics
 - **Interest & time value of money** (332)
     - Simple & compound interest (216)
@@ -246,17 +325,17 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 
 - **Terminologies** (1)
 ### Fluid Mechanics  (764)
+> Group: PIPE
 > NEUST: Fluid Mechanics
 - **Fluid properties** (128)
     - Density & specific gravity (69)
     - Surface tension & other properties (28)
     - Viscosity (31)
 - **Fluid statics & pressure** (254)
-    - Manometers & pressure measurement (64)
+    - Manometers & pressure measurement (68)
     - Pressure-depth relations (72)
     - Hydrostatic force & buoyancy (41)
     - Hydrostatic pressure (32)
-    - Manometry & pressure measurement (4)
     - Buoyancy & flotation (41)
 - **Fluid flow & energy equations** (220)
     - Continuity & Bernoulli (134)
@@ -272,6 +351,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Velocity & open-channel measurement (14)
 
 ### Heat Transfer  (421)
+> Group: PIPE
 > NEUST: Heat Transfer
 - **Conduction** (172)
     - Conductivity concepts (50)
@@ -289,6 +369,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - LMTD & effectiveness (23)
 
 ### Machine Shop Theory  (829)
+> Group: MDSP
 > NEUST: Machine Shop Theory
 - **Measuring tools & metrology** (99)
     - Measuring tools & metrology (55)
@@ -310,6 +391,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Jigs, fixtures & gear cutting (16)
 
 ### Mechanics of Deformable Bodies  (881)
+> Group: MDSP
 > NEUST: Mechanics of Deformable Bodies
 - **Simple stress & strain** (421)
     - Elastic constants & material response (169)
@@ -326,13 +408,19 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Columns & combined loading (97)
 
 ### Vibration Engineering  (35)
+> Group: MDSP
 > NEUST: Vibration Engineering
 - **Vibrations** (35)
     - Vibrations (35)
 
+- **SDOF, MDOF, continuous & diagnostics** (0)
+    - Free & harmonically excited SDOF systems (0)
+    - 2-DOF/MDOF, vibration absorbers & isolation (0)
+    - Machinery fault diagnostics (FFT, unbalance, bearings) (0)
 ## 3rd Year - 2nd Semester
 
 ### Combustion Engineering  (488)
+> Group: PIPE
 > NEUST: Combustion Engineering
 - **Fuels & their properties** (286)
     - Coal & solid fuels (96)
@@ -350,6 +438,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Excess air & losses (14)
 
 ### Fluid Machineries  (664)
+> Group: PIPE
 > NEUST: Fluid Machineries
 - **Pumps** (376)
     - Head, power & efficiency (152)
@@ -368,6 +457,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Pelton wheels (18)
 
 ### Machine Elements  (207)
+> Group: MDSP
 > NEUST: Machine Elements
 - **Machine element fundamentals** (53)
     - Machine element fundamentals (36)
@@ -381,6 +471,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Cams & followers (13)
 
 ### Materials Science and Engineering for ME  (1103)
+> Group: MDSP
 > NEUST: Materials Science & Engineering for ME
 - **Material properties & testing** (181)
     - Mechanical properties (153)
@@ -404,6 +495,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Ceramics, glass & composites (17)
 
 ### Refrigeration Systems  (1383)
+> Group: PIPE
 > NEUST: Refrigeration System
 - **Refrigeration fundamentals & refrigerants** (515)
     - Refrigerant properties & numbering (171)
@@ -437,9 +529,30 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Brines & secondary refrigerants (18)
     - Cold storage & food preservation (48)
 
+### Renewable Energy and Energy Management  (0)
+> Group: PIPE
+> NEUST: ME Elective 1 (Energy Engineering and Management)
+- **Energy resources & Philippine framework** (0)
+    - RA 9513, RA 11285 & energy metrics (0)
+- **Solar energy engineering** (0)
+    - Solar PV & MPPT systems (0)
+    - Solar thermal & CSP (0)
+- **Wind energy engineering** (0)
+    - Wind resource, Betz limit & turbines (0)
+- **Micro-hydro, geothermal, biomass & ocean energy** (0)
+    - Micro-hydro & geothermal ORC (0)
+    - Biomass, biogas & ocean energy (0)
+- **Nuclear energy & advanced reactors** (0)
+    - Fission, reactor types & safety (0)
+- **Energy storage & grid integration** (0)
+    - BESS, pumped hydro, thermal storage & hydrogen (0)
+- **Energy management & auditing** (0)
+    - Energy audits, ISO 50001 & PSVARE (0)
+    - Industrial & building energy conservation (0)
 ## 4th Year - 1st Semester
 
 ### Air-conditioning and Ventilation Systems  (599)
+> Group: PIPE
 > NEUST: Airconditioning and Ventilation System
 - **Psychrometrics** (327)
     - Psychrometric properties (216)
@@ -448,8 +561,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 - **Air conditioning systems & loads** (177)
     - AC fundamentals & definitions (44)
     - Cooling loads & comfort (79)
-    - AC system types & equipment (12)
-    - AC systems & equipment (31)
+    - AC systems & equipment (43)
     - AC processes & control (6)
     - Comfort & ventilation (5)
 - **Ventilation & air distribution** (95)
@@ -457,16 +569,21 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Ventilation requirements (25)
 
 ### Control Engineering  (7)
+> Group: PIPE
 > NEUST: Control Engineering
 - **Control systems** (7)
     - Control systems (7)
 
+- **Modeling, stability & PID controllers** (0)
+    - Transfer functions, block diagrams & state-space (0)
+    - Time/frequency response, Routh-Hurwitz, Root Locus & Bode (0)
+    - PID tuning, instrumentation & final control elements (0)
 ### Machine Design 1  (1558)
+> Group: MDSP
 > NEUST: Machine Design 1
 - **Design stress, factor of safety & fatigue** (186)
-    - Factor of safety & design stress (58)
+    - Factor of safety & design stress (68)
     - Fatigue & endurance (71)
-    - Factor of safety & allowable stress (10)
     - Failure theories (30)
     - Stress concentration (13)
     - Stress analysis & Mohr's circle (4)
@@ -489,7 +606,25 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Helical spring design (225)
     - Spring types & applications (73)
 
+### Mechatronics Engineering  (0)
+> Group: MDSP
+> NEUST: ME Elective 2 (Mechatronics Engineering)
+- **Mechatronic architecture & interfacing** (0)
+    - System loops & mechanical transmission interfacing (0)
+- **Sensors, encoders & signal conditioning** (0)
+    - Position, force & proximity sensors (0)
+    - Signal conditioning, ADC & sampling (0)
+- **Actuators, power electronics & drives** (0)
+    - DC, BLDC, stepper & servo drives (PWM) (0)
+    - Pneumatic & hydraulic actuators (0)
+- **Digital logic, microcontrollers & PLCs** (0)
+    - Digital logic & embedded real-time control (0)
+    - PLC ladder logic, SCADA & fieldbuses (0)
+- **Robotics kinematics, dynamics & control** (0)
+    - Manipulator forward/inverse kinematics & Jacobian (0)
+    - Trajectory planning & motion/force control (0)
 ### Power Plant Design with Renewable Energy  (1885)
+> Group: PIPE
 > NEUST: Power Plant Design with Renewable Energy
 - **Plant load, capacity & economics** (83)
     - Load curves & operation (16)
@@ -543,8 +678,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Nuclear power (39)
     - Wind, tidal & ocean (28)
     - Solar energy (22)
-    - Geothermal & biomass (2)
-    - Geothermal & other renewables (1)
+    - Geothermal & biomass (3)
     - Nuclear energy (3)
 - **Machine foundations & installation** (82)
     - Foundation design & materials (38)
@@ -560,13 +694,18 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
 ## 4th Year - 2nd Semester
 
 ### Basic Occupational Safety and Health  (87)
+> Group: MESL
 > NEUST: Basic Occupational Safety and Health
 - **Fire protection & industrial safety** (87)
     - Fire protection & industrial safety (20)
     - Fire protection (58)
     - Industrial safety (9)
 
+- **OSH legislation, HIRAC & industrial hygiene** (0)
+    - RA 11058, DO 198-18 & accident causation (0)
+    - HIRAC, industrial hygiene, LOTO & permit-to-work (0)
 ### Industrial Plant Engineering  (511)
+> Group: PIPE
 > NEUST: Industrial Plant Engineering
 - **Steam distribution, piping & steam traps** (187)
     - Valves (98)
@@ -594,6 +733,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Conveyors & elevators (15)
 
 ### ME Laws, Ethics, Codes and Standards  (175)
+> Group: MESL
 > NEUST: ME Laws, Ethics, Contract, Codes and Standards
 - **ME laws, codes & professional practice** (175)
     - Codes & standards (22)
@@ -601,12 +741,15 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Code of ethics (0)
     - Environmental laws (Clean Air Act, RA 8749) (0)
 
+- **RA 8495, contracts & international codes** (0)
+    - RA 8495 licensure, PME/RME/CPM scope & practice (0)
+    - Engineering contracts, RA 9184 & ASME/ASHRAE/NFPA codes (0)
 ### Machine Design 2  (2276)
+> Group: MDSP
 > NEUST: Machine Design 2
 - **Belts, chains & wire ropes** (426)
-    - Flat & V-belts (232)
+    - Flat & V-belts (240)
     - Chains & sprockets (103)
-    - Belt drives (8)
     - Wire ropes (76)
     - Chain drives (7)
 - **Gears** (747)
@@ -639,6 +782,7 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Levers, crankshafts & engine parts (16)
 
 ### Manufacturing and Industrial Processes  (321)
+> Group: MDSP
 > NEUST: Manufacturing and Industrial Process with Plant Visits
 - **Casting & foundry** (87)
     - Sand casting & molds (34)
@@ -651,11 +795,9 @@ Subject area > topic > subtopic, with question counts. Same ordering as the vaul
     - Casting processes (1)
 - **Forming, forging & other processes** (116)
     - Forging (43)
-    - Sheet-metal & press work (52)
-    - Rolling, extrusion & drawing (11)
+    - Sheet-metal & press work (53)
+    - Rolling, extrusion & drawing (14)
     - Powder metallurgy & special (6)
-    - Rolling & extrusion (3)
-    - Sheet-metal & press (1)
 - **Welding & joining processes** (118)
     - Welding & joining processes (106)
     - Welding — fundamentals (12)

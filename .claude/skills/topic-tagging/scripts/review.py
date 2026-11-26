@@ -41,7 +41,9 @@ def abbreviations(areas):
              'Machine Design 1': 'MD1', 'Machine Design 2': 'MD2', 'Fluid Mechanics': 'FM', 'Fluid Machineries': 'FMach',
              'Refrigeration Systems': 'REF', 'Air-conditioning and Ventilation Systems': 'ACV',
              'Industrial Plant Engineering': 'IPE', 'Engineering Economics': 'EEcon', 'General Mathematics': 'GM',
-             'Machine Shop Theory': 'MST', 'Machine Elements': 'ME', 'Heat Transfer': 'HT'}
+             'Machine Shop Theory': 'MST', 'Machine Elements': 'ME', 'Heat Transfer': 'HT',
+             'Physics for Engineers': 'PHYS', 'Computer-Aided Drafting': 'CAD',
+             'Renewable Energy and Energy Management': 'REEM', 'Mechatronics Engineering': 'MECH'}
     ab = {}
     for a in sorted(areas):
         x = fixed.get(a) or (''.join(w[0] for w in re.findall(r'[A-Za-z]+', a) if w[0].isupper()) + ''.join(re.findall(r'\d+$', a)))

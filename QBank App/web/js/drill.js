@@ -1038,7 +1038,7 @@ var QBDrill = (function () {
   // Written topics are listed under the bank subject their problems belong to, so there is one
   // subject list (no separate Machine Design / Power Plant / Units and Dimensions block on top).
   // The subject is the area of the topic's first bank entry, or of a topic with the same
-  // "subject" line that has one (Units and Dimensions -> Physics for Engineers 1).
+  // "subject" line that has one (Units and Dimensions -> Physics for Engineers).
   function homeSubject(t) {
     if (!t || t.bankOnly) return t ? t.subject : '';
     if (t._home) return t._home;

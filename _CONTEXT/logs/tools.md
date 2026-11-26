@@ -415,3 +415,10 @@ Left open: `SYNC.bat` not run (waits for John's confirmation to push the new Sol
 - Decisions: 0 Y, 0 K, 0 C, 5 filed by hand; 5 written, 0 skipped. Backup: `QBank App\backups\master-pre-classify-20261126-040955.xlsx`; work folder: `_Archive\Old work files\scripts-20261126-tags-blank`.
 - Off-outline count: 13 before -> 8 after (all 8 remaining are the 2026-11-12 phone edits).
 - Checked the 25 cards with two subtopics (`A; B`): 19 under `Gas turbine plants`, 6 under `Hydroelectric power plants`. 24 of 25 are locked phone edits in `classify\locked.json` (authoritative per `DECISIONS.md`; app and tests support `A; B`), so they were left untouched.
+
+## 2026-11-26 - Taxonomy Migration (TOPIC OUTLINE, TOPIC RULES, MASTER, App & Tests)
+What:
+- Migrated `MASTER Question Bank.xlsx` (`_Archive\Old work files\scripts-2026-11-26-taxonomy-reorg\migrate_taxonomy.py`, backup `QBank App\backups\master-pre-taxonomy-20261126-230311.xlsx`): merged `Physics for Engineers 1` (122) + `Physics for Engineers 2` (32) → `Physics for Engineers` (154); consolidated 39 unlocked duplicate-spelling subtopics; updated `locked.json` for 2 locked Physics 2 cards.
+- Updated `TOPIC OUTLINE.md` (42 courses, `> Group: MESL|PIPE|MDSP` metadata, expanded thin subjects + added `Computer-Aided Drafting`, `Renewable Energy and Energy Management`, `Mechatronics Engineering`) and ran `outline_sync.py --write` (0 unknown areas, 0 new topics, 0 new subtopics). Updated `TOPIC RULES.json` (115 rules).
+- Updated `build-data.js` (`> Group:` parsing), `web\js\views.js` (`SUPPLEMENTS` & `libraryLadder()`), `web\js\drill.js`, `drillbank\units-volume-flow.json`, `writing_ladder.py`, `topic_brief.py`, `skills\topic-tagging\scripts\review.py`, and `test-ui.js`. Synced skills/agents.
+Checks: `qbank_lint.py` 0 HARD violations (24,538 rows); `review.py check` 8 off-outline (all 8 pre-existing phone-locked blank-topic cards); `build-data.js` (24,538 questions, 42 courses, 42 wiki articles, 80 packs); `test-logic.js` and `test-ui.js` passed.

@@ -1,5 +1,7 @@
 # Complete Engineering Mathematics Roadmap
 
+> **Note (2026-11-26):** The curated master MESL spine—including Engineering Mathematics, Sciences, Statics, Dynamics, Allied EE/ECE, Economics, Management, BOSH, and ME Laws—now lives in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\MESL ROADMAP.md`. This file is preserved as the original Engineering Mathematics reference.
+
 A comprehensive, topic-by-topic collegiate curriculum guide designed for engineering students, spanning foundational prerequisites through Advanced Engineering Mathematics.
 
 ---

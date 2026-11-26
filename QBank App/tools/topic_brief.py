@@ -35,13 +35,17 @@ PROBLEM_TYPE_RE = re.compile(r'problem|solv|comput', re.I)
 SUBJECT_ALIASES = {
     'power plant engineering': 'Power Plant Design with Renewable Energy',
     'power plant design with renewable energy': 'Power Plant Engineering',
-    'physics 1': 'Physics for Engineers 1',
-    'physics 2': 'Physics for Engineers 2',
+    'physics 1': 'Physics for Engineers',
+    'physics 2': 'Physics for Engineers',
+    'physics for engineers 1': 'Physics for Engineers',
+    'physics for engineers 2': 'Physics for Engineers',
     'advanced engineering mathematics': 'Advanced Mathematics for ME',
     'air conditioning and ventilation': 'Air-conditioning and Ventilation Systems',
     'airconditioning and ventilation system': 'Air-conditioning and Ventilation Systems',
     'materials science and engineering': 'Materials Science and Engineering for ME',
     'refrigeration system': 'Refrigeration Systems',
+    'instrumentation and control': 'Control Engineering',
+    'mechatronics': 'Mechatronics Engineering',
 }
 
 TRAP_SIGNALS = [

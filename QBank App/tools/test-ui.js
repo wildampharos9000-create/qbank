@@ -330,7 +330,7 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   const St = w.QBStore.state;
   if (St.primers.length > 2) {
     ok(screenText().includes('General Mathematics'), 'ladder lists General Mathematics');
-    ok(screenText().includes('Numerical Methods') && screenText().includes('Mechatronics'), 'ladder lists supplementary areas');
+    ok(screenText().includes('Numerical Methods') && screenText().includes('Mechatronics Engineering'), 'ladder lists supplementary & promoted areas');
     // batch B: subjects grouped by year level, folded by default; reviewers folded too
     const years = $$('#screen details.year-group');
     ok(years.length >= 4 && years.every(d => !d.open) && years[0].textContent.includes('1st Year'), `subjects are grouped by year level, folded (${years.length})`);
@@ -343,16 +343,18 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
     advHead.click(); await sleep(30);
     const nmHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Numerical Methods');
     ok(!!nmHead && nmHead.textContent.includes('supplementary'), 'supplementary rows are labeled');
-    const mechHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Mechatronics');
-    ok(!!mechHead && mechHead.closest('details.year-group').textContent.includes('Control Engineering'), 'Mechatronics is its own subject beside Control Engineering');
+    const mechHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Mechatronics Engineering');
+    ok(!!mechHead && mechHead.closest('details.year-group').textContent.includes('Control Engineering'), 'Mechatronics Engineering is its own subject beside Control Engineering');
+    ok(screenText().includes('Physics for Engineers') && !screenText().includes('Physics for Engineers 1'), 'Physics is unified as Physics for Engineers');
     ok(screenText().includes('Calculus 1'), 'ladder lists Calculus 1');
+    const calc2Head = $$('#screen .acc-head').find(b => barTitle(b) === 'Calculus 2');
+    ok(!!calc2Head && calc2Head.textContent.includes('article'), 'Calculus 2 row is marked as an article');
     const calcHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Calculus 1');
-    ok(!!calcHead && calcHead.textContent.includes('article'), 'Calculus 1 row is marked as an article');
     ok(['Open', 'Pin', 'Edit'].every(l => calcHead.querySelector('.bar-ico[aria-label="' + l + '"]')), 'a subject bar carries Open, Pin and Edit icons');
     ok(!$$('#screen .btn').some(b => b.textContent.includes('Open the full page')), 'the old blue Open button is gone');
-    calcHead.click(); await sleep(30);
-    ok(calcHead.classList.contains('open'), 'tapping a subject bar expands it');
-    const secBars = Array.from(calcHead.parentNode.children[1].querySelectorAll('.lib-bar'));
+    calc2Head.click(); await sleep(30);
+    ok(calc2Head.classList.contains('open'), 'tapping a subject bar expands it');
+    const secBars = Array.from(calc2Head.parentNode.children[1].querySelectorAll('.lib-bar'));
     ok(secBars.length > 2, 'expanded area lists its topics as bars');
     const withSubs = secBars.find(b => !b.classList.contains('leaf'));
     if (withSubs) {
@@ -361,9 +363,9 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
       withSubs.click(); await sleep(20);
       ok(!withSubs.classList.contains('open'), 'tapping it again folds it');
     }
-    calcHead.click(); await sleep(20);
-    ok(!calcHead.classList.contains('open'), 'tapping the subject bar again folds it');
-    calcHead.click(); await sleep(20);
+    calc2Head.click(); await sleep(20);
+    ok(!calc2Head.classList.contains('open'), 'tapping the subject bar again folds it');
+    calc2Head.click(); await sleep(20);
     const secRow = secBars[0];
     ok(!!secRow, 'expanded area lists sections/subsections');
     secRow.querySelector('.ico-open').click(); await sleep(80);   // deep-link into the article

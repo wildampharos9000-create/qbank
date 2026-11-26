@@ -31,11 +31,17 @@ LADDER = QBANK / "_CONTEXT" / "WRITING-LADDER.md"
 # Old or alternate names a note's `subject:` may carry -> the outline's course name.
 ALIASES = {
     "power plant engineering": "Power Plant Design with Renewable Energy",
-    "physics 1": "Physics for Engineers 1",
-    "physics 2": "Physics for Engineers 2",
+    "physics 1": "Physics for Engineers",
+    "physics 2": "Physics for Engineers",
+    "physics for engineers 1": "Physics for Engineers",
+    "physics for engineers 2": "Physics for Engineers",
     "advanced engineering mathematics": "Advanced Mathematics for ME",
     "air conditioning and ventilation": "Air-conditioning and Ventilation Systems",
     "materials science and engineering": "Materials Science and Engineering for ME",
+    "instrumentation and control": "Control Engineering",
+    "mechatronics": "Mechatronics Engineering",
+    "me elective 2 mechatronics engineering": "Mechatronics Engineering",
+    "me elective 1 energy engineering and management": "Renewable Energy and Energy Management",
 }
 
 
