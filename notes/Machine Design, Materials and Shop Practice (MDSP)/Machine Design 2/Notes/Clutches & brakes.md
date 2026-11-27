@@ -16,7 +16,7 @@ semester: 4th Year - 2nd Semester
 
 # Clutches & brakes
 
-Subject area: [[15.0 Course Overview|Machine Design 2]]
+Subject area: [[D6.0 Course Overview|Machine Design 2]]
 Questions: **27**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

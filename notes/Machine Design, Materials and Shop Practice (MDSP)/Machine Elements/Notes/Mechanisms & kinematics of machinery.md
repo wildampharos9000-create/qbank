@@ -25,7 +25,7 @@ semester: 3rd Year - 2nd Semester
 
 # Mechanisms & kinematics of machinery
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Elements/Course Overview|Machine Elements]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Elements/D4A.0 Course Overview|Machine Elements]]
 Questions: **70**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

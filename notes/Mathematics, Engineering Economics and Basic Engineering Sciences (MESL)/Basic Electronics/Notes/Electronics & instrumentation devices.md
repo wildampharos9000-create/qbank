@@ -18,7 +18,7 @@ semester: 3rd Year - 1st Semester
 
 # Electronics & instrumentation devices
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electronics/Course Overview|Basic Electronics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electronics/M4C.0 Course Overview|Basic Electronics]]
 Questions: **10**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

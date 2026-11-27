@@ -16,7 +16,7 @@ semester: 1st Year - 2nd Semester
 
 # Engineering drawing & standards
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Engineering Drawing/Course Overview|Engineering Drawing]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Engineering Drawing/D1.0 Course Overview|Engineering Drawing]]
 Questions: **11**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 
 # Bolts, screws & power screws
 
-Subject area: [[14.0 Course Overview|Machine Design 1]]
+Subject area: [[D5A.0 Course Overview|Machine Design 1]]
 Questions: **218**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

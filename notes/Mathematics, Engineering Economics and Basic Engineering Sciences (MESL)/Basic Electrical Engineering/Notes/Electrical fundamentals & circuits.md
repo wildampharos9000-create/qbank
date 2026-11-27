@@ -21,7 +21,7 @@ semester: 2nd Year - 2nd Semester
 
 # Electrical fundamentals & circuits
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electrical Engineering/Course Overview|Basic Electrical Engineering]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electrical Engineering/M3C.0 Course Overview|Basic Electrical Engineering]]
 Questions: **87**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

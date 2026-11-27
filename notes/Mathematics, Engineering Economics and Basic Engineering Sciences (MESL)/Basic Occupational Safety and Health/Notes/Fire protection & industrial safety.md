@@ -18,7 +18,7 @@ semester: 4th Year - 2nd Semester
 
 # Fire protection & industrial safety
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Occupational Safety and Health/Course Overview|Basic Occupational Safety and Health]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Occupational Safety and Health/M5C.0 Course Overview|Basic Occupational Safety and Health]]
 Questions: **37**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

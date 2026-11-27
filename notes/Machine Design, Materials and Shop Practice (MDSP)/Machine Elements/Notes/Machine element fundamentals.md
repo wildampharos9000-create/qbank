@@ -16,7 +16,7 @@ semester: 3rd Year - 2nd Semester
 
 # Machine element fundamentals
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Elements/Course Overview|Machine Elements]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Elements/D4A.0 Course Overview|Machine Elements]]
 Questions: **29**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

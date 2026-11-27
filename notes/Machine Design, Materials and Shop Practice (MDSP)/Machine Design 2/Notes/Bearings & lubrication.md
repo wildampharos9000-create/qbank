@@ -21,7 +21,7 @@ semester: 4th Year - 2nd Semester
 
 # Bearings & lubrication
 
-Subject area: [[15.0 Course Overview|Machine Design 2]]
+Subject area: [[D6.0 Course Overview|Machine Design 2]]
 Questions: **127**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

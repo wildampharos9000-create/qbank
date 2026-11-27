@@ -23,7 +23,7 @@ semester: 4th Year - 2nd Semester
 
 # Belts, chains & wire ropes
 
-Subject area: [[15.0 Course Overview|Machine Design 2]]
+Subject area: [[D6.0 Course Overview|Machine Design 2]]
 Questions: **126**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

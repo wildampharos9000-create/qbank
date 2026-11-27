@@ -29,7 +29,7 @@ semester: 4th Year - 2nd Semester
 
 # Casting & foundry
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/Course Overview|Manufacturing and Industrial Processes]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Manufacturing and Industrial Processes/D4B.0 Course Overview|Manufacturing and Industrial Processes]]
 Questions: **70**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

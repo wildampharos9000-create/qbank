@@ -25,7 +25,7 @@ semester: 2nd Year - 2nd Semester
 
 # Hand tools & bench work
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Workshop Theory and Practice/Course Overview|Workshop Theory and Practice]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Workshop Theory and Practice/D2B.0 Course Overview|Workshop Theory and Practice]]
 Questions: **105**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

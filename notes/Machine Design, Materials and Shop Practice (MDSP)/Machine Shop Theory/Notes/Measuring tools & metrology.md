@@ -22,7 +22,7 @@ semester: 3rd Year - 1st Semester
 
 # Measuring tools & metrology
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Shop Theory/Course Overview|Machine Shop Theory]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Machine Shop Theory/D3A.0 Course Overview|Machine Shop Theory]]
 Questions: **44**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

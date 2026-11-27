@@ -20,7 +20,7 @@ semester: 4th Year - 2nd Semester
 
 # Pressure vessels & thick cylinders
 
-Subject area: [[15.0 Course Overview|Machine Design 2]]
+Subject area: [[D6.0 Course Overview|Machine Design 2]]
 Questions: **24**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

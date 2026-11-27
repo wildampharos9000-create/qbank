@@ -14,7 +14,7 @@ semester: 3rd Year - 1st Semester
 
 # Vibrations
 
-Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Vibration Engineering/Course Overview|Vibration Engineering]]
+Subject area: [[Machine Design, Materials and Shop Practice (MDSP)/Vibration Engineering/D3C.0 Course Overview|Vibration Engineering]]
 Questions: **6**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
