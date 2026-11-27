@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Flow measurement
 
-Subject area: [[3.0 Course Overview|Fluid Mechanics]]
+Subject area: [[P2B.0 Course Overview|Fluid Mechanics]]
 Questions: **44**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

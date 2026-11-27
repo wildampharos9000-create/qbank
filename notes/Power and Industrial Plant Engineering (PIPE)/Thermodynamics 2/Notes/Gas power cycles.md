@@ -21,7 +21,7 @@ semester: 2nd Year - 2nd Semester
 
 # Gas power cycles
 
-Subject area: [[2.0 Course Overview|Thermodynamics 2]]
+Subject area: [[P2A.0 Course Overview|Thermodynamics 2]]
 Questions: **130**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

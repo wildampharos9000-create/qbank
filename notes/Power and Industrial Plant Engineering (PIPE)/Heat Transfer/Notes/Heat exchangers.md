@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Heat exchangers
 
-Subject area: [[4.0 Course Overview|Heat Transfer]]
+Subject area: [[P3A.0 Course Overview|Heat Transfer]]
 Questions: **55**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

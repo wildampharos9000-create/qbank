@@ -2,6 +2,23 @@
 
 Curated topic-by-topic spine for all **12 PIPE board-exam subjects** (Philippines PRC ME Board classification, aligned with CHED CMO 97 s. 2017 and `QBANK\TOPIC OUTLINE.md`).
 
+## Prerequisite Ladder (`P` Series)
+
+| Code | Subject | Prerequisites | Overview |
+|---|---|---|---|
+| `P1` | Thermodynamics 1 | `M2B` Physics 1, `M2A` Calculus 2 (PIPE Base) | [[P1.0 Course Overview]] |
+| `P2A` | Thermodynamics 2 | `P1` Thermodynamics 1 | [[P2A.0 Course Overview]] |
+| `P2B` | Fluid Mechanics | `P1` Thermodynamics 1, `M2B` Physics 1 | [[P2B.0 Course Overview]] |
+| `P3A` | Heat Transfer | `P2B` Fluid Mechanics, `P1` Thermodynamics 1 | [[P3A.0 Course Overview]] |
+| `P3B` | Combustion Engineering | `P2A` Thermodynamics 2, `M1C` Chemistry | [[P3B.0 Course Overview]] |
+| `P3C` | Fluid Machineries | `P2B` Fluid Mechanics | [[P3C.0 Course Overview]] |
+| `P3D` | Refrigeration Systems | `P2A` Thermodynamics 2 | [[P3D.0 Course Overview]] |
+| `P4A` | Renewable Energy and Energy Management | `P2A` Thermodynamics 2, `P3A` Heat Transfer | [[P4A.0 Course Overview]] |
+| `P4B` | Air-conditioning and Ventilation Systems | `P3D` Refrigeration Systems | [[P4B.0 Course Overview]] |
+| `P4C` | Power Plant Design with Renewable Energy | `P2A` Thermodynamics 2, `P3C` Fluid Machineries | [[P4C.0 Course Overview]] |
+| `P5A` | Control Engineering | `M3A` Diff Eq, `M4A` Adv Math (4th Yr 1st Sem) | [[P5A.0 Course Overview]] |
+| `P5B` | Industrial Plant Engineering | `M6` Engg Mgmt, `D4B` Mfg Processes (4th Yr 2nd Sem) | [[P5B.0 Course Overview]] |
+
 > **Cross-pipeline note:** *Basic Occupational Safety and Health* and *ME Laws, Ethics, Codes and Standards* live in `MESL ROADMAP.md` (§17–§18); discrete *Manufacturing and Industrial Processes* lives in `MDSP ROADMAP.md` (§7), while continuous process-industry unit operations and major industrial plants live here under *Industrial Plant Engineering* (§11).
 
 ---

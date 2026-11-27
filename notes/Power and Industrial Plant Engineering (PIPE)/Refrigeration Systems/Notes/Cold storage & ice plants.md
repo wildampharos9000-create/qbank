@@ -19,7 +19,7 @@ semester: 3rd Year - 2nd Semester
 
 # Cold storage & ice plants
 
-Subject area: [[7.0 Course Overview|Refrigeration Systems]]
+Subject area: [[P3D.0 Course Overview|Refrigeration Systems]]
 Questions: **33**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

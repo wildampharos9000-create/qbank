@@ -23,7 +23,7 @@ semester: 3rd Year - 2nd Semester
 
 # Pumps
 
-Subject area: [[6.0 Course Overview|Fluid Machineries]]
+Subject area: [[P3C.0 Course Overview|Fluid Machineries]]
 Questions: **214**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

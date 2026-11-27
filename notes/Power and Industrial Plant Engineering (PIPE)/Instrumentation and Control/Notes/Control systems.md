@@ -14,7 +14,7 @@ semester: 4th Year - 1st Semester
 
 # Control systems
 
-Subject area: [[Power and Industrial Plant Engineering (PIPE)/Instrumentation and Control/Course Overview|Control Engineering]]
+Subject area: [[Power and Industrial Plant Engineering (PIPE)/Instrumentation and Control/P5A.0 Course Overview|Control Engineering]]
 Questions: **7**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

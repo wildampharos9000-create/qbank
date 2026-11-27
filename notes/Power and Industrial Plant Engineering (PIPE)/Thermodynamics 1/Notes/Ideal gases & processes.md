@@ -21,7 +21,7 @@ semester: 2nd Year - 1st Semester
 
 # Ideal gases & processes
 
-Subject area: [[1.0 Course Overview|Thermodynamics 1]]
+Subject area: [[P1.0 Course Overview|Thermodynamics 1]]
 Questions: **217**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

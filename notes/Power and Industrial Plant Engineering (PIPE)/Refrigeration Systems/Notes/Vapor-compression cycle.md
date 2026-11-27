@@ -21,7 +21,7 @@ semester: 3rd Year - 2nd Semester
 
 # Vapor-compression cycle
 
-Subject area: [[7.0 Course Overview|Refrigeration Systems]]
+Subject area: [[P3D.0 Course Overview|Refrigeration Systems]]
 Questions: **128**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

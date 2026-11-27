@@ -27,7 +27,7 @@ semester: 3rd Year - 2nd Semester
 
 # Fuels & their properties
 
-Subject area: [[5.0 Course Overview|Combustion Engineering]]
+Subject area: [[P3B.0 Course Overview|Combustion Engineering]]
 Questions: **280**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

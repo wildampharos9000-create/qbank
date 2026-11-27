@@ -23,7 +23,7 @@ semester: 4th Year - 2nd Semester
 
 # Compressed air & gas compressors
 
-Subject area: [[10.0 Course Overview|Industrial Plant Engineering]]
+Subject area: [[P5B.0 Course Overview|Industrial Plant Engineering]]
 Questions: **82**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
