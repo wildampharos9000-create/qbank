@@ -6,20 +6,20 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
 
 ## 1st Year - 1st Semester
 
-### General Mathematics  (3042)
+### General Mathematics  (3041)
 > Group: MESL
 > NEUST: Mathematics for Engineers (closest NEUST course; the bank's algebra, trigonometry and geometry cards are board-style mathematics)
-- **Algebra & equations** (1251)
+- **Algebra & equations** (1250)
     - Ratio, proportion & variation (119)
         - Ratio & proportion (56)
         - Direct, inverse & joint variation (27)
         - Basic Formulas (68)
-    - Equations, roots & polynomials (261)
+    - Equations, roots & polynomials (260)
         - Linear & literal equations (66)
         - Quadratic equations & discriminant (53)
         - Remainder, factor & higher-degree polynomials (52)
         - Radical & rational equations (28)
-        - Systems of equations (142)
+        - Systems of equations (141)
         - Polynomials (19)
         - Equations (69)
         - Linear Systems (8)
@@ -405,12 +405,13 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Euler, RK4 & power series / Frobenius methods — concepts & definitions (0)
         - Euler, RK4 & power series / Frobenius methods — calculations & applications (0)
 
-### Thermodynamics 1  (1718)
+### Thermodynamics 1  (1719)
 > Group: PIPE
 > NEUST: Thermodynamics 1
-- **Thermodynamic fundamentals & properties** (488)
-    - Properties, state & systems (125)
+- **Thermodynamic fundamentals & properties** (489)
+    - Properties, state & systems (126)
         - Properties and State (125)
+        - Systems of equations (1)  <!-- added by outline_sync -->
     - Heat, work & energy forms (138)
         - Energy Forms (119)
         - Ideal Gas Properties (30)
@@ -2139,4 +2140,4 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Welding — concepts & definitions (11)
         - Welding — calculations & applications (1)
 
-**Totals: 42 subject areas / 144 topics / 476 subtopics / 1331 sub-subtopics / 24537 questions.**
+**Totals: 42 subject areas / 144 topics / 476 subtopics / 1332 sub-subtopics / 24537 questions.**
