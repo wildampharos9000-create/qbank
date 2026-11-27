@@ -179,3 +179,14 @@ What:
 - Promoted `reskin.css` and `reskin.js` into `QBank App\web\css\reskin.css` and `QBank App\web\js\reskin.js`, and wired them in `QBank App\web\index.html`.
 - Fixed a `MutationObserver` re-entrancy loop in `syncFieldKatex` / `runPostRender` caught by `test-ui.js`, and updated `tools\test-ui.js` for the renumbered `P4C.x` packs and new Library/Review UI.
 Checks: `node --check web/js/reskin.js` passed; `test-logic.js` ALL TESTS PASSED; `test-ui.js` passed all UI/interaction tests (2 pre-existing data-only failures: `Calculus 2` now has packs instead of `article`, and `P1.3` has pre-existing `20\,^\circ\text{C}` KaTeX syntax). Not synced to phone yet (awaiting John's go-ahead).
+
+## 2026-11-28 - Fix 7 reskin & app UX bugs before phone sync
+Why: John tested `http://localhost:8082/` and reported 7 issues (missing drill problem text, blank `#/cards` screen on tab switch, unscrollable card-session tags, separate fraction vs division key, oversized formula rows, and Library `Lesson Reviewers` layout).
+What (applied identically to `reskin-preview/` and `web/`):
+- Fixed `QBUI.renderMarkdown` wrapper in `reskin.js` so prose paragraphs containing inline `$...$` are never deleted (only standalone math-only paragraphs become `.math-block-eq`).
+- Fixed `QBUI.tab` same-tab unwind in `web/js/ui.js` (`p.then !== hash`) and View Transition cancellation/redirect guards in `reskin.js` so switching back to `#/cards` from a deep `#/q` screen renders cleanly instead of blank.
+- Added a dedicated `a/b` (`/`) fraction key to Row 1 (`.fn-row`) in `web/js/drill.js`, keeping `÷` in the operator column; updated `exprToTex` so `/` renders stacked `\frac{}{}` and `÷` renders inline `\div`.
+- Removed `.ak-back::after` 96px spacer in `reskin.css` and added bottom scroll clearance on `body[data-route="cards/session"] #app` and `practice` so `.tagrow` scrolls cleanly above `.ak-bar`.
+- Compacted `.formula-row` and `.math-block-eq` spacing on `#/driller/topic`.
+- Rebuilt Library `Lesson Reviewers` in `reskin.js` with a big heading + Sort pill and Year-level collapsible cards (`1st Year`–`4th Year`) containing subject dropdowns, matching `Subjects` below; fixed `#screen` repeat-visit guard.
+Checks: `node --check` passed on all edited JS files; `in oklch` count = 0; preview HTTP 200; `test-logic.js` ALL TESTS PASSED; `test-ui.js` passed all UI/regression tests (same 2 pre-existing data-only failures: `Calculus 2` and `P1.3`).
