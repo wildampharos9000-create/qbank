@@ -2,11 +2,23 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium) — 2026-11-27 14:19
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-27 14:02 by Antigravity (Statics of Rigid Bodies reading packs 1–8)
+**Last updated:** 2026-11-27 14:55 by Antigravity (Thermodynamics 1 reading packs 1.1–1.8)
 
 ## Where things stopped
+**2026-11-27 14:55 (Thermodynamics 1 reading packs — complete):**
+- **Thermodynamics 1 reading packs (8 concept notes `1.1`–`1.8` upgraded to full reading packs, 102,994 words total, alongside existing `1.9`):** Upgraded all 8 packs in `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 1\` (`subject: Thermodynamics 1`, Mode A on Çengel & Boles 8e Ch. 1–8, layered with `PIPE ROADMAP.md` §1.1–§1.6, Capote & Mandawe, Agulan L1.0, and 1,718 bank cards via `topic_brief.py`):
+  - `1.1 Introduction, Systems, and Basic Concepts.md` (11,897 words, 17 figures)
+  - `1.2 Temperature and the Zeroth Law.md` (8,014 words, 5 figures)
+  - `1.3 Properties of Pure Compressible Substances.md` (12,552 words, 9 figures)
+  - `1.4 Equations of State; Ideal and Real Gases.md` (13,009 words, 5 figures)
+  - `1.5 Energy, Work, Heat, and the First Law for Closed Systems.md` (15,165 words, 23 figures)
+  - `1.6 First Law for Open Systems (Control Volumes).md` (12,690 words, 7 figures)
+  - `1.7 The Second Law of Thermodynamics.md` (12,243 words, 7 figures)
+  - `1.8 Entropy.md` (17,424 words, 8 figures)
+  Updated `Thermodynamics 1\1.0 Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (102 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied. No `.drill.json` created (drills paused for Thermo 1).
+- **Checks:** `build-data.js` and `test-logic.js` pass. Not synced to the phone yet (ask John before running `SYNC.bat`).
 **2026-11-27 14:02 (Statics of Rigid Bodies reading packs — complete):**
 - **Statics of Rigid Bodies reading packs (8 packs, 39 figures, 89,470 words):** Wrote all 8 packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Statics of Rigid Bodies\` (`subject: Statics of Rigid Bodies`, Mode A on Hibbeler *Engineering Mechanics: Statics* 14e Ch. 1–11, layered with `MESL ROADMAP.md` §9.1–9.8, Capote & Mandawe Ch. 13 pp. 337–355, DAY 19 Lecture & Take-Home PDFs, and 276 bank cards via `topic_brief.py`):
   - `1. Force Vectors and Particle Equilibrium.md` (11,643 words, 5 figures `stat-1-01`..`stat-1-05`)
@@ -96,8 +108,8 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 ## Next step
 1. **Priority Prerequisite Track (John's 2026-11-27 request — PPE, IPE, MD1, MD2 + all prerequisites):**
-   - **Next course:** **Thermodynamics 1** (upgrade `1.1`–`1.8` concept notes to full reading packs; prereq for `Thermodynamics 2` & `Fluid Mechanics`).
-   - **Remaining order:** `Thermodynamics 1` -> `Thermodynamics 2` (`2.4`–`2.6`) -> `Fluid Mechanics` (§3.1–3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (§3.1–3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (§11.1, §11.3–11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`–`14.7` Khurmi/Solving Guide polish).
+   - **Next course:** **Thermodynamics 2** (add `2.4`–`2.6` packs; prereq for `Power Plant Design with Renewable Energy`).
+   - **Remaining order:** `Thermodynamics 2` (`2.4`–`2.6`) -> `Fluid Mechanics` (§3.1–3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (§3.1–3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (§11.1, §11.3–11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`–`14.7` Khurmi/Solving Guide polish).
    - For any course: run `topic_brief.py`, use `study-writer` helpers (one per lesson), each pack ends with Appendix A, drills only for the 4 drill courses, then `py QBank App\tools\writing_ladder.py`.
 2. In between: `verification` on remaining non-closure UNCHECKED/flagged cards (`OPEN.md`), optional leftovers in `OPEN.md`.
 3. Keep the routine: log entry in `logs\`, trim `OPEN.md`, update this file, `START-HERE.md`, and Notion roadmap before stopping.

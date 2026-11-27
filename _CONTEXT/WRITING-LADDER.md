@@ -14,7 +14,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 6 | Year 1, semester 2 | Engineering Drawing | 10 | 0 | 0 | 0 | **next** |
 | 7 | Year 1, semester 2 | Computer-Aided Drafting | 0 | 0 | 0 | 0 | no pack yet |
 | 8 | Year 2, semester 1 | Differential Equations | 301 | 0 | 0 | 0 | no pack yet |
-| 9 | Year 2, semester 1 | Thermodynamics 1 | 1718 | 1 | 0 | 0 | 1 pack(s) written |
+| 9 | Year 2, semester 1 | Thermodynamics 1 | 1718 | 9 | 0 | 0 | 9 pack(s) written |
 | 10 | Year 2, semester 2 | Advanced Mathematics for ME | 279 | 0 | 0 | 0 | no pack yet |
 | 11 | Year 2, semester 2 | Basic Electrical Engineering | 86 | 0 | 0 | 0 | no pack yet |
 | 12 | Year 2, semester 2 | Computer Fundamentals and Programming | 5 | 0 | 0 | 0 | no pack yet |
@@ -49,7 +49,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 41 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 42 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
 
-Written packs: 94; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 102; lesson drills: 39; reviewers (on hold): 11.
 
 ## Next course: Engineering Drawing (Year 1, semester 2)
 

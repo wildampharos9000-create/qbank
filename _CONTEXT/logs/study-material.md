@@ -260,3 +260,17 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
   - `8. Principle of Virtual Work and Stability.md` (9,892 words; 4 figures `stat-8-01`..`stat-8-04`; 11 Python-verified examples, 7 self-checks, 4-pattern Solving Guide, Appendices A–C).
 - **Vault, ladder & checks:** Updated `Statics of Rigid Bodies\Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (94 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied to all 8; `build-data.js` (94 packs, 922 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass.
 - **Next:** `Thermodynamics 1` (`1.1`–`1.8` concept notes upgrade) on a new thread.
+
+
+## 2026-11-27 (Antigravity): Thermodynamics 1 reading packs (8 concept notes upgraded to full packs; 102,994 words)
+- **Upgraded `1.1`–`1.8` in `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 1\` via 8 `study-writer` helpers (Mode A, Çengel & Boles *Thermodynamics: An Engineering Approach* 8e Ch. 1–8 spine, layered with `PIPE ROADMAP.md` §1.1–§1.6, Capote & Mandawe, Agulan L1.0, and `topic_brief.py` 1,718 bank cards; `1.9` ALCO board-problem pack already existed):**
+  - `1.1 Introduction, Systems, and Basic Concepts.md` (11,897 words; 17 embedded figures including 11 new diagrams `1.1-01`..`1.1-11`; 10 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 4 footnotes).
+  - `1.2 Temperature and the Zeroth Law.md` (8,014 words; 5 figures `1.2-01`..`1.2-05`; 5 Python-verified examples, 6 self-checks, Solving Guide, Appendices A–C, 5 footnotes).
+  - `1.3 Properties of Pure Compressible Substances.md` (12,552 words; 9 figures including `1.3-03`..`1.3-06` and restored `ppe-ch01a-thermo-fig-12`/`13`; 11 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 7 footnotes).
+  - `1.4 Equations of State; Ideal and Real Gases.md` (13,009 words; 5 figures `1.4-01`..`1.4-05`; 10 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `1.5 Energy, Work, Heat, and the First Law for Closed Systems.md` (15,165 words; 23 embedded figures including 6 new diagrams `1.5-01`..`1.5-06`; 19 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `1.6 First Law for Open Systems (Control Volumes).md` (12,690 words; 7 embedded figures including `1.6-01`..`1.6-06`; 13 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `1.7 The Second Law of Thermodynamics.md` (12,243 words; 7 embedded figures including `1.7-01`..`1.7-06`; 10 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `1.8 Entropy.md` (17,424 words; 8 figures `1.8-01`..`1.8-08`; 26 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 4 footnotes).
+- **Vault, ladder & checks:** Updated `Thermodynamics 1\1.0 Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (102 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 upgraded packs (`1.1`–`1.8`); `declaude_lint.py` targeted edits applied to all 8. No `.drill.json` created (drills paused for Thermo 1).
+- **Next:** `Thermodynamics 2` (`2.4`–`2.6` packs; prereq for `Power Plant Design with Renewable Energy`) on a new thread.
