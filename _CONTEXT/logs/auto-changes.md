@@ -1774,3 +1774,40 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-27 23:45
 - app published as version 20261127-233107 (was 20261127-230106); note: Synced from the PC
+
+## 2026-11-28 00:15
+- changed `tools/test-ui.js` (md5 412af7a9eb41d28ade0a130288e73b49, was 7e9f2fb2; file time 2026-11-28 00:09)
+- changed `web/js/reskin.js` (md5 aa6b587eba360fbaaae909a28be1f5a6, was 1fb79c5d; file time 2026-11-28 00:09)
+- app published as version 20261128-001049 (was 20261127-233107); note: 
+
+## 2026-11-28 00:45
+- app published as version 20261128-003058 (was 20261128-001049); note: Synced from the PC
+
+## 2026-11-28 01:15
+- app published as version 20261128-010056 (was 20261128-003058); note: Synced from the PC
+
+## 2026-11-28 01:45
+- app published as version 20261128-013103 (was 20261128-010056); note: Synced from the PC
+
+## 2026-11-28 02:15
+- app published as version 20261128-020054 (was 20261128-013103); note: Synced from the PC
+
+## 2026-11-28 02:45
+- app published as version 20261128-023109 (was 20261128-020054); note: Synced from the PC
+
+## 2026-11-28 03:15
+- app published as version 20261128-030054 (was 20261128-023109); note: Synced from the PC
+
+## 2026-11-28 03:45
+- app published as version 20261128-033027 (was 20261128-030054); note: Synced from the PC
+
+## 2026-11-28 04:15
+- app published as version 20261128-040038 (was 20261128-033027); note: Synced from the PC
+
+## 2026-11-28 04:45
+- changed `tools/test-ui.js` (md5 64ea7123e8b4b797bcd4dab521b9a98f, was 412af7a9; file time 2026-11-28 04:44)
+- changed `web/css/reskin.css` (md5 1ff781101612a16d32893a6bf6359e36, was 07cea614; file time 2026-11-28 04:33)
+- changed `web/js/drill.js` (md5 ee732a4fd16d5375e2b5227c40af08b3, was c65680df; file time 2026-11-28 04:33)
+- changed `web/js/reskin.js` (md5 db6fcd685c941aca1d24cff14a3cf4cb, was aa6b587e; file time 2026-11-28 04:39)
+- changed `web/js/ui.js` (md5 de22c5d077c153b99c7cda127a25494d, was 849d9b50; file time 2026-11-28 04:33)
+- app published as version 20261128-043044 (was 20261128-040038); note: Synced from the PC

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-27 23:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-28 04:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,18 +9,23 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261127-233107** (built 2026-11-27T15:31:07.749Z, minShell 2, 1111 files); note: Synced from the PC
+- web/manifest.json version **20261128-043044** (built 2026-11-27T20:30:44.092Z, minShell 2, 1111 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-27 23:31
-- phone-edits.json from 2026-11-27 23:30: 1 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-28 04:30
+- phone-edits.json from 2026-11-28 04:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-27 23:35): 6682 questions found, 660 already in the bank, 6014 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-28 04:35): 6682 questions found, 660 already in the bank, 6014 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 102 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261127-233107 (was 20261127-230106); note: Synced from the PC
+- changed `tools/test-ui.js` (md5 64ea7123e8b4b797bcd4dab521b9a98f, was 412af7a9; file time 2026-11-28 04:44)
+- changed `web/css/reskin.css` (md5 1ff781101612a16d32893a6bf6359e36, was 07cea614; file time 2026-11-28 04:33)
+- changed `web/js/drill.js` (md5 ee732a4fd16d5375e2b5227c40af08b3, was c65680df; file time 2026-11-28 04:33)
+- changed `web/js/reskin.js` (md5 db6fcd685c941aca1d24cff14a3cf4cb, was aa6b587e; file time 2026-11-28 04:39)
+- changed `web/js/ui.js` (md5 de22c5d077c153b99c7cda127a25494d, was 849d9b50; file time 2026-11-28 04:33)
+- app published as version 20261128-043044 (was 20261128-040038); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -88,26 +93,26 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 154d61239ec2a5ad6b3d12c88f63dc47 | 2026-11-26 23:49 |
-| tools/test-ui.js | 7e9f2fb2020909f997afdcf0a90d99ca | 2026-11-27 23:15 |
+| tools/test-ui.js | 64ea7123e8b4b797bcd4dab521b9a98f | 2026-11-28 04:44 |
 | tools/topic_brief.py | a667edac6d10e11931aad10d67bc9dbf | 2026-11-26 23:10 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | a928d92e4841571c7ad83b5286e202cc | 2026-11-26 23:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-11-26 23:49 |
 | web/css/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-27 20:26 |
-| web/css/reskin.css | 07cea614bb581237fc1c0cf698d0e582 | 2026-11-27 23:15 |
+| web/css/reskin.css | 1ff781101612a16d32893a6bf6359e36 | 2026-11-28 04:33 |
 | web/index.html | 4c2d47fca71fd80fb5dd22d891daff21 | 2026-11-27 23:15 |
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | 055e41917bd4a6b5a3642d1515f3446c | 2026-11-26 23:49 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
 | web/js/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-27 20:26 |
-| web/js/drill.js | c65680df7d5a8f8d200ddde9ea5ce4c3 | 2026-11-26 23:49 |
+| web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-11-28 04:33 |
 | web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-11-26 23:49 |
-| web/js/reskin.js | 1fb79c5dbcebcef9168c50f9e3d44108 | 2026-11-27 23:15 |
+| web/js/reskin.js | db6fcd685c941aca1d24cff14a3cf4cb | 2026-11-28 04:39 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
 | web/js/store.js | ae25acb2261b2008353b584d998a8265 | 2026-11-26 23:49 |
 | web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-11-14 19:41 |
-| web/js/ui.js | 849d9b5026a1724e8bb6b7371c568ff2 | 2026-11-15 10:07 |
+| web/js/ui.js | de22c5d077c153b99c7cda127a25494d | 2026-11-28 04:33 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |
 | web/js/views.js | 0eb2b427696c0e8169a307dd7eaab8c4 | 2026-11-27 23:15 |
 | web/lib/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-27 20:26 |

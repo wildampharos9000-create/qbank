@@ -332,24 +332,24 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
     ok(screenText().includes('General Mathematics'), 'ladder lists General Mathematics');
     ok(screenText().includes('Numerical Methods') && screenText().includes('Mechatronics Engineering'), 'ladder lists supplementary & promoted areas');
     // batch B: subjects grouped by year level, folded by default; reviewers folded too
-    const years = $$('#screen details.year-group');
+    const years = $$('#screen details.year-group:not(.lib-rev-year)');
     ok(years.length >= 4 && years.every(d => !d.open) && years[0].textContent.includes('1st Year'), `subjects are grouped by year level, folded (${years.length})`);
     const revFold = $('#screen details.lib-reviewers');
     ok(!revFold || !revFold.open, 'the reviewer block starts folded');
     const barTitle = b => (b.querySelector('.title') || {}).textContent;
-    const advHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Advanced Mathematics for ME');
+    const advHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Advanced Mathematics for ME');
     ok(!!advHead && advHead.textContent.includes('Numerical Methods'), 'Numerical Methods sits under Advanced Mathematics');
-    ok(!$$('#screen details.year-group > .fold-body > .row-list > .acc > .acc-head').some(b => barTitle(b) === 'Numerical Methods'), 'Numerical Methods is no longer its own subject');
+    ok(!$$('#screen details.year-group:not(.lib-rev-year) > .fold-body > .row-list > .acc > .acc-head').some(b => barTitle(b) === 'Numerical Methods'), 'Numerical Methods is no longer its own subject');
     advHead.click(); await sleep(30);
-    const nmHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Numerical Methods');
+    const nmHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Numerical Methods');
     ok(!!nmHead && nmHead.textContent.includes('supplementary'), 'supplementary rows are labeled');
-    const mechHead = $$('#screen .acc-head').find(b => barTitle(b) === 'Mechatronics Engineering');
+    const mechHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Mechatronics Engineering');
     ok(!!mechHead && mechHead.closest('details.year-group').textContent.includes('Control Engineering'), 'Mechatronics Engineering is its own subject beside Control Engineering');
     ok(screenText().includes('Physics for Engineers') && !screenText().includes('Physics for Engineers 1'), 'Physics is unified as Physics for Engineers');
     ok(screenText().includes('Calculus 1'), 'ladder lists Calculus 1');
-    const calc2Head = $$('#screen details.year-group .acc-head').find(b => barTitle(b) === 'Calculus 2');
+    const calc2Head = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Calculus 2');
     ok(!!calc2Head && calc2Head.textContent.includes('article'), 'Calculus 2 row is marked as an article');
-    const calcHead = $$('#screen details.year-group .acc-head').find(b => barTitle(b) === 'Calculus 1');
+    const calcHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Calculus 1');
     ok(['Open', 'Pin', 'Edit'].every(l => calcHead.querySelector('.bar-ico[aria-label="' + l + '"]')), 'a subject bar carries Open, Pin and Edit icons');
     ok(!$$('#screen .btn').some(b => b.textContent.includes('Open the full page')), 'the old blue Open button is gone');
     calc2Head.click(); await sleep(30);
@@ -416,13 +416,13 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
     const packs = St.primers.filter(n => n.kind === 'pack');
     if (packs.length) {
       await go('#/primers?r=packs'); await sleep(60);
-      const ppHead = $$('#screen details.year-group .acc-head').find(b => b.textContent.includes('Power Plant Design with Renewable Energy'));
+      const ppHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => b.textContent.includes('Power Plant Design with Renewable Energy'));
       ok(!!ppHead && /reading packs?/.test(ppHead.textContent), 'a subject area with packs is labelled with its reading packs');
       ppHead.click(); await sleep(40);
-      const titles = $$('#screen details.year-group .acc-head .title').map(t => t.textContent).filter(t => /^P4C\.\d+ /.test(t));
+      const titles = $$('#screen details.year-group:not(.lib-rev-year) .acc-head .title').map(t => t.textContent).filter(t => /^P4C\.\d+ /.test(t));
       ok(titles.length >= 3 && titles.indexOf('P4C.1 Introduction to Power Plants') < titles.findIndex(t => t.startsWith('P4C.2 ')) &&
         titles.findIndex(t => t.startsWith('P4C.9 ')) < titles.findIndex(t => t.startsWith('P4C.10 ')), 'packs are listed in note-number order (P4C.9 before P4C.10)');
-      const pkHead = $$('#screen details.year-group .acc-head').find(b => b.textContent.startsWith('P4C.8 Diesel'));
+      const pkHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => b.textContent.startsWith('P4C.8 Diesel'));
       pkHead.click(); await sleep(40);
       ok(!!pkHead.querySelector('.ico-open'), 'a pack bar offers to open it');
       const pkBody = pkHead.parentNode.children[1];   // this pack's own rows (other areas may still be open)
@@ -713,7 +713,10 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
 
   await go('#/primers'); await sleep(80);
   ok(screenText().includes('Lesson Reviewers'), 'the Library opens with the Lesson Reviewers section');
-  const revAccs = $$('#screen .lib-reviewers .acc-head');
+  const revYears = $$('#screen .lib-rev-year');
+  ok(revYears.length >= 2, `lesson reviewer year dropdowns are listed (${revYears.length})`);
+  revYears.forEach(d => { d.open = true; });
+  const revAccs = $$('#screen .lib-reviewers-section .acc-head');
   ok(revAccs.length >= 2, `lesson reviewer subject dropdowns are listed (${revAccs.length})`);
   revAccs.forEach(a => a.click()); await sleep(40);
   const revRows = $$('#screen .rev-row');
@@ -723,6 +726,27 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   geoRow.querySelector('.rev-open').click(); await sleep(80);
   ok(w.location.hash.includes('#/article'), 'a library pack opens in the reader');
   ok($$('#screen .katex-error').length === 0, 'reviewer maths renders cleanly');
+
+  // Regression: renderMarkdown keeps prose paragraphs with inline math intact, only promoting standalone math paragraphs
+  {
+    const proseEl = w.QBUI.renderMarkdown('A penstock with $f_D = 0.02$. Find the velocity.');
+    ok(proseEl.textContent.includes('A penstock with') && proseEl.textContent.includes('Find the velocity.'), 'renderMarkdown preserves prose around inline math');
+    const eqEl = w.QBUI.renderMarkdown('$v = Q/A$');
+    ok(!!eqEl.querySelector('.math-block-eq'), 'renderMarkdown promotes standalone equation paragraphs');
+  }
+
+  // Regression: tab unwind from deep #/q back to #/cards renders #/cards cleanly (not blank)
+  {
+    const firstQ = w.QBStore.state.questions[0];
+    if (firstQ) {
+      await go('#/home'); await sleep(40);
+      await go('#/cards'); await sleep(60);
+      await go('#/q?id=' + encodeURIComponent(firstQ.id)); await sleep(60);
+      w.QBUI.tab('#/cards'); await sleep(120);
+      ok(w.location.hash === '#/cards' && $('#screenTitle').textContent === 'Cards' && $('#screen').children.length > 0,
+        'switching back to Cards tab from a deep question view renders Cards cleanly');
+    }
+  }
   // the standalone formula sheet was folded into the 9.11 pack's Appendix A (2026-11-25)
   for (const t of ['Combined Cycle Power Plant - Reviewer', 'P4C.11 Geothermal Power Plants']) {
     const n = w.QBStore.state.primers.find(x => x.title === t);
@@ -734,6 +758,8 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   ok(screenText().includes('Geothermal Power Plant drill') && $$('#screen .group-row.nav').length >= 7, 'drill home lists its sections');
   $$('#screen .group-row.nav')[1].click(); await sleep(150);      // Flash, turbine and power
   ok(w.location.hash.includes('drill/run') && !!$('.keypad'), 'a section opens with the keypad');
+  ok(!!$$('.keypad .key').find(x => x.getAttribute('data-k') === '/') && !!$$('.keypad .key').find(x => x.getAttribute('data-k') === '÷'), 'keypad has separate fraction (/) and division (÷) keys');
+  ok(Math.abs(E('9/2') - 4.5) < 1e-12 && Math.abs(E('9÷2') - 4.5) < 1e-12, 'both fraction (/) and division (÷) evaluate accurately');
   ok(w.document.body.getAttribute('data-route') === 'drill/run', 'the runner route is flagged so the tab bar steps aside for the keypad');
   const key = k => { const b = $$('.keypad .key').find(x => x.getAttribute('data-k') === k); b.click(); };
   const typeExpr = str => { for (const ch of str) key(ch); };

@@ -208,12 +208,16 @@
   var origRenderMd = QBUI.renderMarkdown;
   QBUI.renderMarkdown = function (body) {
     var div = origRenderMd(body);
-    // Promote standalone equation paragraphs or slash/equals slots inside blocks to display mode
+    // Promote standalone equation paragraphs (only a single .math-slot and whitespace) to display mode
     var ps = div.querySelectorAll('p');
     for (var i = 0; i < ps.length; i++) {
       var p = ps[i];
-      if (p.children.length === 1 && p.firstElementChild.classList.contains('math-slot')) {
-        var slot = p.firstElementChild;
+      var slot = (p.children.length === 1 && p.firstElementChild.classList.contains('math-slot'))
+        ? p.firstElementChild : null;
+      var onlyMath = !!slot && Array.prototype.every.call(p.childNodes, function (n) {
+        return n === slot || (n.nodeType === 3 && !n.nodeValue.trim());
+      });
+      if (onlyMath) {
         if (!slot.classList.contains('math-display')) {
           var txt = slot.textContent || '';
           if (/[=\/]/.test(txt) || slot.querySelector('.mfrac')) {
@@ -277,13 +281,15 @@
     s = s.replace(/E([−\-]?[0-9\u0007]+)/g, '\\times 10^{$1}');
     s = s.replace(/E/g, '\\times 10^{\\square}');
 
-    // Convert ÷ into \frac{num}{den}
-    for (var fPass = 0; fPass < 5; fPass++) {
-      var di = s.indexOf('÷');
+    // Convert / into \frac{num}{den} (keep ÷ as inline \div)
+    var atomLeft = /(\([^()]+\)|\\(?:sqrt|log|ln)\{[^{}]*\}|\\(?:sin|cos|tan)\^\{\\circ\}\([^()]+\)|\\frac\{[^{}]*\}\{[^{}]*\}|[0-9.π\u0007]+(?:\^\{[^{}]*\})*)$/;
+    var atomRight = /^(\([^()]+\)|\\(?:sqrt|log|ln)\{[^{}]*\}|\\(?:sin|cos|tan)\^\{\\circ\}\([^()]+\)|\\frac\{[^{}]*\}\{[^{}]*\}|[−\-]?[0-9.π\u0007]+(?:\^\{[^{}]*\})*)/;
+    for (var fPass = 0; fPass < 6; fPass++) {
+      var di = s.indexOf('/');
       if (di < 0) break;
       var left = s.slice(0, di), right = s.slice(di + 1);
-      var lm = /(\([^()]+\)|\\sqrt\{[^{}]*\}|[0-9.π\u0007]+(?:\^\{[^{}]*\})*)$/.exec(left);
-      var rm = /^(\([^()]+\)|\\sqrt\{[^{}]*\}|[−\-]?[0-9.π\u0007]+(?:\^\{[^{}]*\})*)/.exec(right);
+      var lm = atomLeft.exec(left);
+      var rm = atomRight.exec(right);
       var num = lm ? lm[1] : '\\square';
       var den = rm ? rm[1] : '\\square';
       var lCut = lm ? left.slice(0, left.length - num.length) : left;
@@ -293,7 +299,8 @@
       s = lCut + '\\frac{' + num + '}{' + den + '}' + rCut;
     }
 
-    s = s.replace(/×/g, ' \\times ')
+    s = s.replace(/÷/g, ' \\div ')
+         .replace(/×/g, ' \\times ')
          .replace(/−/g, '-')
          .replace(/π/g, '\\pi ');
 
@@ -492,61 +499,82 @@
     return '';
   }
 
-  function enhanceLibraryScreen(screen) {
-    var revBlock = screen.querySelector('.lib-reviewers');
-    if (!revBlock || revBlock.dataset.reskinLib) return;
-    revBlock.dataset.reskinLib = '1';
+  var _libRevOpen = {};
+  function libRevYearOf(semName) {
+    var m = /^(\d+\s*(?:st|nd|rd|th)\s+Year)/i.exec(semName || '');
+    return m ? m[1] : (semName || 'Other');
+  }
 
-    var sumTitle = revBlock.querySelector('summary .grow');
-    var sumCount = revBlock.querySelector('summary .count');
-    var body = revBlock.querySelector('.fold-body');
-    if (!body || typeof QBStore === 'undefined' || !QBStore.state) return;
+  function enhanceLibraryScreen(screen) {
+    if (screen.querySelector('.lib-reviewers-section')) return;
+    var revBlock = screen.querySelector('.lib-reviewers');
+    if (!revBlock || typeof QBStore === 'undefined' || !QBStore.state) return;
 
     var packs = (QBStore.state.primers || []).filter(function (n) { return n.kind === 'pack'; });
-    if (sumTitle) sumTitle.textContent = 'Lesson Reviewers';
-    if (sumCount) sumCount.textContent = String(packs.length);
-
-    body.innerHTML = '';
-    var subNote = document.createElement('p');
-    subNote.className = 'muted';
-    subNote.style.cssText = 'margin: 2px 6px 8px; font-size: 12.5px;';
-    subNote.textContent = 'Summaries, formula sheets & solving guides from your library packs';
-    body.appendChild(subNote);
-
-    if (!packs.length) {
-      var emp = document.createElement('div');
-      emp.className = 'group';
-      emp.innerHTML = '<div class="group-row"><div class="grow"><span class="title">No library packs yet</span></div></div>';
-      body.appendChild(emp);
-      return;
-    }
-
     var bySubj = {};
     packs.forEach(function (n) {
       var s = n.subject || 'Other';
       (bySubj[s] = bySubj[s] || []).push(n);
     });
-    var listWrap = document.createElement('div');
-    listWrap.className = 'row-list';
-    Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (subj) {
-      var items = bySubj[subj].slice().sort(function (a, b) {
+
+    // Map subjects into Year-level buckets matching Subjects below
+    var sems = (QBStore.state._taxonomy && QBStore.state._taxonomy.semesters && QBStore.state._taxonomy.semesters.length)
+      ? QBStore.state._taxonomy.semesters
+      : (QBStore.state.outlineTree || []);
+    var years = [], byYear = {}, seenSubj = {}, order = 0;
+    sems.forEach(function (sem) {
+      var yName = libRevYearOf(sem.name);
+      if (!byYear[yName]) { byYear[yName] = { year: yName, subjects: [] }; years.push(byYear[yName]); }
+      (sem.courses || []).forEach(function (c) {
+        if (seenSubj[c.name] || !bySubj[c.name]) return;
+        seenSubj[c.name] = 1;
+        byYear[yName].subjects.push({ name: c.name, order: order++, packs: bySubj[c.name] });
+      });
+    });
+    Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (sName) {
+      if (seenSubj[sName]) return;
+      if (!byYear['Other']) { byYear['Other'] = { year: 'Other', subjects: [] }; years.push(byYear['Other']); }
+      byYear['Other'].subjects.push({ name: sName, order: order++, packs: bySubj[sName] });
+    });
+
+    var section = document.createElement('div');
+    section.className = 'lib-reviewers-section';
+
+    var head = document.createElement('div');
+    head.className = 'section-label big list-head lib-rev-heading';
+    var hSpan = document.createElement('span');
+    hSpan.textContent = 'Lesson Reviewers';
+    head.appendChild(hSpan);
+
+    var bodyWrap = document.createElement('div');
+    var revSort = QBUI.sortControl({
+      key: 'libReviewers',
+      options: [['order', 'Program order'], ['az', 'Name A–Z'], ['packs', 'Most packs']],
+      onChange: function () { paintRevYears(); }
+    });
+    head.appendChild(revSort.el);
+    section.appendChild(head);
+    section.appendChild(bodyWrap);
+
+    function buildSubjectAcc(subjName, rawItems) {
+      var items = rawItems.slice().sort(function (a, b) {
         return QBUI.cmpText(a.lesson || a.num || a.title, b.lesson || b.num || b.title);
       });
       var acc = document.createElement('div');
       acc.className = 'acc';
-      var head = document.createElement('button');
-      head.type = 'button';
-      head.className = 'row-item acc-head';
-      head.innerHTML = '<div class="grow"><span class="title">' + QBUI.esc(subj) + '</span>' +
+      var hBtn = document.createElement('button');
+      hBtn.type = 'button';
+      hBtn.className = 'row-item acc-head';
+      hBtn.innerHTML = '<div class="grow"><span class="title">' + QBUI.esc(subjName) + '</span>' +
         '<span class="sub">' + items.length + (items.length === 1 ? ' pack' : ' packs') + '</span></div>' +
         '<span class="chev">›</span>';
       var kids = document.createElement('div');
       kids.className = 'acc-children';
       kids.style.display = 'none';
 
-      head.addEventListener('click', function () {
-        var open = !head.classList.contains('open');
-        head.classList.toggle('open', open);
+      hBtn.addEventListener('click', function () {
+        var open = !hBtn.classList.contains('open');
+        hBtn.classList.toggle('open', open);
         kids.style.display = open ? '' : 'none';
         if (open && !kids.dataset.built) {
           kids.dataset.built = '1';
@@ -584,18 +612,54 @@
         }
       });
 
-      acc.appendChild(head);
+      acc.appendChild(hBtn);
       acc.appendChild(kids);
-      listWrap.appendChild(acc);
-    });
-    body.appendChild(listWrap);
+      return acc;
+    }
+
+    function paintRevYears() {
+      bodyWrap.innerHTML = '';
+      if (!packs.length) {
+        var emp = document.createElement('div');
+        emp.className = 'group';
+        emp.innerHTML = '<div class="group-row"><div class="grow"><span class="title">No library packs yet</span></div></div>';
+        bodyWrap.appendChild(emp);
+        return;
+      }
+      var how = revSort.value();
+      years.forEach(function (y) {
+        if (!y.subjects.length) return;
+        var list = y.subjects.slice().sort(function (a, b) {
+          if (how === 'az') return QBUI.cmpText(a.name, b.name);
+          if (how === 'packs') return (b.packs.length - a.packs.length) || (a.order - b.order);
+          return a.order - b.order;
+        });
+        var det = document.createElement('details');
+        det.className = 'pick-subject fold-subject year-group lib-rev-year';
+        det.innerHTML = '<summary><span class="grow">' + QBUI.esc(y.year) + '</span>' +
+          '<span class="count">' + list.length + '</span></summary>';
+        if (_libRevOpen[y.year]) det.open = true;
+        det.addEventListener('toggle', function () { _libRevOpen[y.year] = det.open; });
+
+        var foldBody = document.createElement('div');
+        foldBody.className = 'fold-body';
+        var rl = document.createElement('div');
+        rl.className = 'row-list';
+        list.forEach(function (s) { rl.appendChild(buildSubjectAcc(s.name, s.packs)); });
+        foldBody.appendChild(rl);
+        det.appendChild(foldBody);
+        bodyWrap.appendChild(det);
+      });
+    }
+
+    paintRevYears();
+    revBlock.parentNode.replaceChild(section, revBlock);
   }
 
   function enhanceReviewScreen(screen) {
-    if (screen.dataset.reskinReview) return;
+    if (screen.querySelector('.empty-semester-card')) return;
     var labels = screen.querySelectorAll('.section-label');
     if (labels.length < 2) return;
-    screen.dataset.reskinReview = '1';
 
     // 1. Out-of-semester handling for Reviewers section (first section)
     var revLabel = labels[0];
@@ -655,8 +719,9 @@
           var sum = det.querySelector('summary');
           if (sum && !sum.querySelector('.archive-btn')) {
             sum.insertBefore(makeArchiveBtn(key, name, function () {
-              screen.dataset.reskinReview = '';
-              enhanceReviewScreen(screen);
+              var emp = screen.querySelector('.empty-semester-card');
+              if (emp) emp.remove();
+              QBUI.navigate();
             }), sum.querySelector('.count'));
           }
         }
@@ -938,6 +1003,7 @@
     _screenObs.observe(screen, { childList: true, subtree: true });
   }
 
+  var _activeVT = null;
   var origNavigate = QBUI.navigate;
   QBUI.navigate = function () {
     saveCurrentScroll();
@@ -952,8 +1018,20 @@
     _prevHash = nextHash;
     _booted = true;
 
+    if (_activeVT) {
+      try { _activeVT.skipTransition(); } catch (e) {}
+      _activeVT = null;
+    }
+
     function runUpdate() {
       origNavigate();
+      var screen = document.getElementById('screen');
+      if ((location.hash || '#/home') !== nextHash || (screen && screen.childNodes.length === 0)) {
+        if (_activeVT) {
+          try { _activeVT.skipTransition(); } catch (e) {}
+        }
+        return;
+      }
       if (!skipStagger) applyStagger();
       runPostRender(nextPath);
       attachScreenObserver();
@@ -975,13 +1053,16 @@
     } catch (e) {
       vt = document.startViewTransition(runUpdate);
     }
+    _activeVT = vt || null;
     if (vt && vt.finished) {
       vt.finished.finally(function () {
+        if (_activeVT === vt) _activeVT = null;
         clearMorphClasses();
         if (savedScrollY > 0) restoreScrollPosition(savedScrollY);
         routeFocusIfSafe();
       });
     } else {
+      _activeVT = null;
       clearMorphClasses();
     }
   };
