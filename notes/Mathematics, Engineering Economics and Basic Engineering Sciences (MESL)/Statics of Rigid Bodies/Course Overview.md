@@ -31,3 +31,21 @@ Question-bank topics for this subject, ordered basic -> applied.
 | 3 | [[Centroids & moments of inertia]] | 3 |
 
 Total questions: 105
+
+## Reading packs
+
+| # | Pack | Roadmap section |
+|---|---|---|
+| 1 | [[1. Force Vectors and Particle Equilibrium]] | 9.1 Force Vectors and Particle Equilibrium |
+| 2 | [[2. Force System Resultants]] | 9.2 Force System Resultants |
+| 3 | [[3. Equilibrium of Rigid Bodies]] | 9.3 Equilibrium of Rigid Bodies |
+| 4 | [[4. Structural Analysis (Trusses, Frames, and Machines)]] | 9.4 Structural Analysis |
+| 5 | [[5. Internal Forces, Beams, and Cables]] | 9.5 Internal Forces and Cables |
+| 6 | [[6. Dry Friction and Applications]] | 9.6 Friction |
+| 7 | [[7. Centroids, Center of Gravity, and Moments of Inertia]] | 9.7 Geometric Properties of Areas and Masses |
+| 8 | [[8. Principle of Virtual Work and Stability]] | 9.8 Virtual Work |
+
+## Roadmap scope (MESL Roadmap, §9)
+
+- **Spine:** Hibbeler, *Engineering Mechanics: Statics* (14th ed., Chapters 1–11), layered with Capote & Mandawe (Ch. 13), DAY 19 Lecture and Take-Home problems, and the 276 bank cards.
+- **Hands on to:** [[Mechanics of Deformable Bodies/Course Overview|Mechanics of Deformable Bodies]] (internal forces, SFD/BMD, centroids, area moments of inertia, Mohr's circle for inertia) and [[Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]] (FBDs, dry friction, mass moment of inertia, virtual work).
