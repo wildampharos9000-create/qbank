@@ -1,4 +1,4 @@
-/* QBank 2027 Reskin — Material 3 Expressive + Pinterest Fluid Runtime */
+/* QBank 2027 Reskin — Material 3 Expressive + Pinterest Fluid + Math & UX Engine */
 (function () {
   'use strict';
   if (typeof QBUI === 'undefined') return;
@@ -16,7 +16,7 @@
     iris:   { dark: '#0d0c18', light: '#f6f4fc' }
   };
 
-  // ---------- 1. Studio Preferences (Palette, Motion, Phone Frame) ----------
+  // ---------- 1. Studio Preferences & Archive Store ----------
   function lsGet(k, def) {
     try { var v = localStorage.getItem(k); return v || def; } catch (e) { return def; }
   }
@@ -29,6 +29,16 @@
     motion:  lsGet('qb_reskin_motion', 'spring'),
     frame:   lsGet('qb_reskin_frame', window.innerWidth >= 720 ? 'phone' : 'wide')
   };
+
+  function getArchived() {
+    try { return JSON.parse(localStorage.getItem('qb_reskin_archived') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function isArchived(key) { return !!getArchived()[key]; }
+  function setArchived(key, val, label) {
+    var map = getArchived();
+    if (val) map[key] = label || key; else delete map[key];
+    try { localStorage.setItem('qb_reskin_archived', JSON.stringify(map)); } catch (e) {}
+  }
 
   function syncThemeMeta() {
     var mode = docEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -47,12 +57,8 @@
   }
 
   function syncStudioButtons() {
-    var themeNow = docEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     document.querySelectorAll('[data-set-palette]').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-set-palette') === state.palette);
-    });
-    document.querySelectorAll('[data-set-theme]').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-set-theme') === themeNow);
     });
     document.querySelectorAll('[data-set-motion]').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-set-motion') === state.motion);
@@ -69,7 +75,7 @@
     syncStudioButtons();
   };
 
-  // ---------- 2. Material 3 Rounded Icons (Line + Filled active states) ----------
+  // ---------- 2. Material 3 Rounded Icons ----------
   var M3_ICONS = {
     home: {
       line: '<path d="M4 10.5 12 4l8 6.5V19a2 2 0 0 1-2 2h-4v-6h-4v6H6a2 2 0 0 1-2-2z"/>',
@@ -90,9 +96,6 @@
     cards: {
       line: '<rect x="3.5" y="6.5" width="13.5" height="14" rx="3"/><path d="M7.5 3.5h10A3 3 0 0 1 20.5 6.5v10"/>',
       fill: '<path fill="currentColor" stroke="none" d="M6.5 5.5h8.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6.5a3 3 0 0 1-3-3V8.5a3 3 0 0 1 3-3Zm1.5-3h9.5A3.5 3.5 0 0 1 21 6v9.5a1 1 0 0 1-2 0V6a1.5 1.5 0 0 0-1.5-1.5H8a1 1 0 0 1 0-2Z"/>'
-    },
-    palette: {
-      line: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.4-.15-.8-.42-1.12-.26-.32-.42-.72-.42-1.18a1.6 1.6 0 0 1 1.6-1.6H16.5A4.5 4.5 0 0 0 21 10.9C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>'
     }
   };
 
@@ -105,14 +108,617 @@
         '<g class="ic-fill">' + m.fill + '</g>' +
         '</svg>';
     }
-    if (m && m.line) {
-      return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        m.line + '</svg>';
-    }
     return origIcon(name);
   };
 
-  // ---------- 3. Floating Bottom Dock Indicator ----------
+  // ---------- 3. Global Math Beautifier & Top-Down Zero-Scroll Engine ----------
+  function slashToFrac(s) {
+    // Replace algebraic a/b with \frac{a}{b} iteratively (outside \text{} placeholders)
+    for (var pass = 0; pass < 4; pass++) {
+      var next = s.replace(/(\([^()]+\)|\\[A-Za-z]+(?:\{[^{}]*\})*|[A-Za-z0-9_.]+(?:\^[A-Za-z0-9_{}]+)?)\s*\/\s*(\([^()]+\)|\\[A-Za-z]+(?:\{[^{}]*\})*|[A-Za-z0-9_.]+(?:\^[A-Za-z0-9_{}]+)?)/g,
+        function (_, a, b) {
+          if (a.charAt(0) === '(' && a.charAt(a.length - 1) === ')') a = a.slice(1, -1);
+          if (b.charAt(0) === '(' && b.charAt(b.length - 1) === ')') b = b.slice(1, -1);
+          return '\\frac{' + a + '}{' + b + '}';
+        });
+      if (next === s) break;
+      s = next;
+    }
+    return s;
+  }
+
+  function beautifyTex(raw) {
+    var s = String(raw || '');
+    if (!s) return s;
+
+    // Protect \text{...}, \mathrm{...}, \operatorname{...} so units like \text{m/s} stay intact
+    var slots = [];
+    s = s.replace(/\\(?:text|mathrm|operatorname|textbf)\{[^{}]*\}/g, function (m) {
+      slots.push(m);
+      return '\u0003T' + (slots.length - 1) + '\u0003';
+    });
+
+    if (s.indexOf('/') >= 0 && s.indexOf('\\frac') < 0) {
+      s = slashToFrac(s);
+    } else if (s.indexOf('/') >= 0) {
+      s = slashToFrac(s);
+    }
+
+    // Split multi-clause horizontal formulas (comma/semicolon + quad or multiple =) into top-down lines
+    if (s.indexOf('\\begin{') < 0) {
+      var parts = null;
+      if (/[,;]\s*\\q?quad\s*/.test(s)) {
+        parts = s.split(/[,;]\s*\\q?quad\s*/);
+      } else if (/,/.test(s) && (s.match(/=/g) || []).length >= 2) {
+        parts = s.split(/\s*,\s*(?=[^,]*=)/);
+      }
+      if (parts && parts.length > 1) {
+        s = '\\begin{aligned}' + parts.map(function (p) { return p.trim(); }).filter(Boolean).join(' \\\\ ') + '\\end{aligned}';
+      }
+    }
+
+    s = s.replace(/\u0003T(\d+)\u0003/g, function (_, idx) { return slots[+idx]; });
+    return s;
+  }
+
+  if (typeof katex !== 'undefined' && katex.render && !katex._reskinWrapped) {
+    var origKatexRender = katex.render.bind(katex);
+    katex.render = function (src, el, opts) {
+      var pretty = beautifyTex(src);
+      if (pretty !== src) {
+        try {
+          var testOpts = Object.assign({}, opts || {}, { throwOnError: true });
+          origKatexRender(pretty, el, testOpts);
+          return;
+        } catch (e) { /* fall back to original TeX */ }
+      }
+      return origKatexRender(src, el, opts);
+    };
+    katex._reskinWrapped = true;
+  }
+
+  function fitWideMath(root) {
+    if (!root) return;
+    var els = root.querySelectorAll('.katex-display, .formula-tex .katex');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.style.fontSize = '';
+      var box = el.closest('.formula-tex, .drill-card, .drill-feedback, .card, .md, .group-row') || el.parentElement;
+      if (!box) continue;
+      var avail = box.clientWidth - 20;
+      if (avail > 80 && el.scrollWidth > avail) {
+        var ratio = Math.max(0.74, avail / el.scrollWidth);
+        el.style.fontSize = (ratio * 100).toFixed(1) + '%';
+      }
+    }
+  }
+
+  var origRenderMd = QBUI.renderMarkdown;
+  QBUI.renderMarkdown = function (body) {
+    var div = origRenderMd(body);
+    // Promote standalone equation paragraphs or slash/equals slots inside blocks to display mode
+    var ps = div.querySelectorAll('p');
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (p.children.length === 1 && p.firstElementChild.classList.contains('math-slot')) {
+        var slot = p.firstElementChild;
+        if (!slot.classList.contains('math-display')) {
+          var txt = slot.textContent || '';
+          if (/[=\/]/.test(txt) || slot.querySelector('.mfrac')) {
+            var wrap = document.createElement('div');
+            wrap.className = 'math-block-eq';
+            slot.classList.add('math-display');
+            p.parentNode.insertBefore(wrap, p);
+            wrap.appendChild(slot);
+            p.remove();
+          }
+        }
+      }
+    }
+    requestAnimationFrame(function () { fitWideMath(div); });
+    return div;
+  };
+
+  // ---------- 4. Live KaTeX Expression Box & Drill Workspace ----------
+  function findCloseParen(s, openIdx) {
+    var d = 0;
+    for (var i = openIdx; i < s.length; i++) {
+      if (s[i] === '(') d++;
+      else if (s[i] === ')') { d--; if (d === 0) return i; }
+    }
+    return -1;
+  }
+
+  function exprToTex(raw, caretPos) {
+    var marker = '\u0007';
+    var s = raw.slice(0, caretPos) + marker + raw.slice(caretPos);
+
+    // Replace functions
+    s = s.replace(/sin\(/g, '\\sin^{\\circ}(')
+         .replace(/cos\(/g, '\\cos^{\\circ}(')
+         .replace(/tan\(/g, '\\tan^{\\circ}(')
+         .replace(/log\(/g, '\\log(')
+         .replace(/ln\(/g, '\\ln(');
+
+    // Convert √(...) recursively
+    for (var rPass = 0; rPass < 6; rPass++) {
+      var ri = s.indexOf('√(');
+      if (ri < 0) break;
+      var rc = findCloseParen(s, ri + 1);
+      if (rc >= 0) {
+        s = s.slice(0, ri) + '\\sqrt{' + s.slice(ri + 2, rc) + '}' + s.slice(rc + 1);
+      } else {
+        s = s.slice(0, ri) + '\\sqrt{' + s.slice(ri + 2) + '}';
+        break;
+      }
+    }
+    s = s.replace(/√/g, '\\sqrt{}');
+
+    // Convert ^exponents
+    s = s.replace(/\^(\([^()]+\)|[−\-]?[0-9.π\u0007]+)/g, function (_, exp) {
+      if (exp.charAt(0) === '(' && exp.charAt(exp.length - 1) === ')') exp = exp.slice(1, -1);
+      return '^{' + exp + '}';
+    });
+    s = s.replace(/\^/g, '^{\\square}');
+
+    // Convert E scientific notation
+    s = s.replace(/E([−\-]?[0-9\u0007]+)/g, '\\times 10^{$1}');
+    s = s.replace(/E/g, '\\times 10^{\\square}');
+
+    // Convert ÷ into \frac{num}{den}
+    for (var fPass = 0; fPass < 5; fPass++) {
+      var di = s.indexOf('÷');
+      if (di < 0) break;
+      var left = s.slice(0, di), right = s.slice(di + 1);
+      var lm = /(\([^()]+\)|\\sqrt\{[^{}]*\}|[0-9.π\u0007]+(?:\^\{[^{}]*\})*)$/.exec(left);
+      var rm = /^(\([^()]+\)|\\sqrt\{[^{}]*\}|[−\-]?[0-9.π\u0007]+(?:\^\{[^{}]*\})*)/.exec(right);
+      var num = lm ? lm[1] : '\\square';
+      var den = rm ? rm[1] : '\\square';
+      var lCut = lm ? left.slice(0, left.length - num.length) : left;
+      var rCut = rm ? right.slice(den.length) : right;
+      if (num.charAt(0) === '(' && num.charAt(num.length - 1) === ')') num = num.slice(1, -1);
+      if (den.charAt(0) === '(' && den.charAt(den.length - 1) === ')') den = den.slice(1, -1);
+      s = lCut + '\\frac{' + num + '}{' + den + '}' + rCut;
+    }
+
+    s = s.replace(/×/g, ' \\times ')
+         .replace(/−/g, '-')
+         .replace(/π/g, '\\pi ');
+
+    s = s.replace(marker, '\\htmlClass{k-caret}{\\vphantom{0}}');
+    return s;
+  }
+
+  function syncFieldKatex(box) {
+    if (!box || typeof katex === 'undefined') return;
+    var disp = box.querySelector('.f-expr');
+    if (!disp) return;
+
+    var chs = disp.querySelectorAll('.ch');
+    var expr = '', caretPos = 0, seenCaret = false;
+    var nodes = disp.childNodes;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.nodeType !== 1) continue;
+      if (n.classList.contains('caret')) { caretPos = expr.length; seenCaret = true; }
+      else if (n.classList.contains('ch')) {
+        var idx = +n.getAttribute('data-i');
+        // Reconstruct original character (e10 was 'E', ghost was '^' or '(' or ')')
+        if (n.classList.contains('e10')) expr += 'E';
+        else if (n.classList.contains('ghost')) {
+          expr += n.textContent || '';
+        } else {
+          expr += n.textContent || '';
+        }
+        if (!seenCaret) caretPos = expr.length;
+      }
+    }
+
+    var kWrap = box.querySelector('.f-katex');
+    if (!kWrap) {
+      kWrap = document.createElement('div');
+      kWrap.className = 'f-katex';
+      box.appendChild(kWrap);
+    }
+
+    var isFocused = box.classList.contains('focus');
+    if (!expr && !isFocused) {
+      box.classList.remove('has-katex');
+      kWrap.innerHTML = '<span class="f-placeholder">Tap to enter value or formula</span>';
+      box.classList.add('has-katex');
+      return;
+    }
+
+    try {
+      var texStr = exprToTex(expr, isFocused ? caretPos : expr.length);
+      katex.render(texStr, kWrap, {
+        throwOnError: true,
+        displayMode: false,
+        trust: function (ctx) { return ctx.command === '\\htmlClass'; },
+        strict: false
+      });
+      box.classList.add('has-katex');
+    } catch (e) {
+      box.classList.remove('has-katex');
+    }
+  }
+
+  function enhanceDrillRun(screen) {
+    // 1. Collapsible stem bar for long problems
+    var stem = screen.querySelector('.drill-stem');
+    if (stem && !stem.dataset.reskinStem && (stem.textContent || '').trim().length > 160) {
+      stem.dataset.reskinStem = '1';
+      var bar = document.createElement('div');
+      bar.className = 'drill-stem-bar';
+      bar.innerHTML = '<span class="drill-stem-lbl">Problem</span>';
+      var tgl = document.createElement('button');
+      tgl.type = 'button';
+      tgl.className = 'drill-stem-toggle';
+      tgl.textContent = 'Hide problem';
+      tgl.addEventListener('click', function () {
+        var c = stem.classList.toggle('collapsed');
+        tgl.textContent = c ? 'Show problem' : 'Hide problem';
+      });
+      bar.appendChild(tgl);
+      stem.parentNode.insertBefore(bar, stem);
+    }
+
+    // 2. Live KaTeX expression boxes
+    screen.querySelectorAll('.f-box').forEach(function (box) {
+      syncFieldKatex(box);
+      if (!box.dataset.reskinObs) {
+        box.dataset.reskinObs = '1';
+        var fObs = new MutationObserver(function () { syncFieldKatex(box); });
+        fObs.observe(box, { attributes: true, attributeFilter: ['class'] });
+        var disp = box.querySelector('.f-expr');
+        if (disp) fObs.observe(disp, { childList: true, subtree: true });
+      }
+    });
+
+    // 3. Smart auto-shift when keypad opens or focus changes
+    var pad = screen.querySelector('.keypad');
+    if (pad && !pad.dataset.reskinObs) {
+      pad.dataset.reskinObs = '1';
+      var shiftIntoView = function () {
+        var spacer = screen.querySelector('.pad-spacer');
+        var isOpen = pad.classList.contains('open');
+        if (spacer) spacer.style.height = (isOpen ? (pad.offsetHeight || 340) + 120 : 120) + 'px';
+        if (!isOpen) return;
+        var fbox = screen.querySelector('.f-box.focus');
+        if (!fbox) return;
+        var row = fbox.closest('.f-row') || fbox;
+        setTimeout(function () {
+          var rect = row.getBoundingClientRect();
+          var padH = pad.offsetHeight || 320;
+          var topSafe = 66;
+          var availBottom = window.innerHeight - padH - 18;
+          if (rect.bottom > availBottom || rect.top < topSafe) {
+            var targetY = window.scrollY + rect.top - (topSafe + Math.max(20, (availBottom - topSafe - rect.height) * 0.45));
+            window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+          }
+        }, 60);
+      };
+      var pObs = new MutationObserver(shiftIntoView);
+      pObs.observe(pad, { attributes: true, attributeFilter: ['class'] });
+      screen.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.f-box, .scratch-chip, [data-k="next"]')) {
+          setTimeout(shiftIntoView, 40);
+        }
+      });
+      shiftIntoView();
+    }
+
+    // 4. Promote math inside drill-hint / drill-reveal / drill-work
+    screen.querySelectorAll('.drill-hint, .drill-reveal, .drill-work').forEach(function (blk) {
+      if (blk.dataset.reskinMath) return;
+      blk.dataset.reskinMath = '1';
+      fitWideMath(blk);
+    });
+  }
+
+  // ---------- 5. Library "Lesson Reviewers" vs Review Tab + Uniform Archiving ----------
+  function makeArchiveBtn(key, label, onDone) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'archive-btn';
+    b.textContent = 'Archive';
+    b.setAttribute('aria-label', 'Archive ' + label);
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setArchived(key, true, label);
+      QBUI.toast('Archived “' + label + '”');
+      if (onDone) onDone();
+    });
+    return b;
+  }
+
+  function renderArchivedDrawer(container, items, onRestore) {
+    if (!items.length) return;
+    var old = container.querySelector('.archived-fold');
+    if (old) old.remove();
+    var det = document.createElement('details');
+    det.className = 'pick-subject fold-subject archived-fold';
+    det.innerHTML = '<summary><span class="grow">Archived</span><span class="count">' + items.length + '</span></summary>';
+    var g = document.createElement('div');
+    g.className = 'group';
+    items.forEach(function (it) {
+      var row = document.createElement('div');
+      row.className = 'group-row';
+      row.innerHTML = '<div class="grow"><span class="title">' + QBUI.esc(it.label) + '</span></div>';
+      var rb = document.createElement('button');
+      rb.type = 'button';
+      rb.className = 'capsule';
+      rb.textContent = 'Restore';
+      rb.addEventListener('click', function () {
+        setArchived(it.key, false);
+        QBUI.toast('Restored');
+        onRestore();
+      });
+      row.appendChild(rb);
+      g.appendChild(row);
+    });
+    det.appendChild(g);
+    container.appendChild(det);
+  }
+
+  function findPackHeadingId(note, needles) {
+    var lines = String(note.body || '').split('\n');
+    var seen = {};
+    for (var i = 0; i < lines.length; i++) {
+      var m = /^#{2,3}\s+(.+?)\s*$/.exec(lines[i]);
+      if (!m) continue;
+      var txt = m[1].replace(/\$([^$]+)\$/g, '$1');
+      var slug = QBUI.slugify(txt) || 'section';
+      if (seen[slug]) { seen[slug]++; slug += '-' + seen[slug]; } else seen[slug] = 1;
+      var low = txt.toLowerCase();
+      for (var k = 0; k < needles.length; k++) {
+        if (low.indexOf(needles[k]) >= 0) return slug;
+      }
+    }
+    return '';
+  }
+
+  function enhanceLibraryScreen(screen) {
+    var revBlock = screen.querySelector('.lib-reviewers');
+    if (!revBlock || revBlock.dataset.reskinLib) return;
+    revBlock.dataset.reskinLib = '1';
+
+    var sumTitle = revBlock.querySelector('summary .grow');
+    var sumCount = revBlock.querySelector('summary .count');
+    var body = revBlock.querySelector('.fold-body');
+    if (!body || typeof QBStore === 'undefined' || !QBStore.state) return;
+
+    var packs = (QBStore.state.primers || []).filter(function (n) { return n.kind === 'pack'; });
+    if (sumTitle) sumTitle.textContent = 'Lesson Reviewers';
+    if (sumCount) sumCount.textContent = String(packs.length);
+
+    body.innerHTML = '';
+    var subNote = document.createElement('p');
+    subNote.className = 'muted';
+    subNote.style.cssText = 'margin: 2px 6px 8px; font-size: 12.5px;';
+    subNote.textContent = 'Summaries, formula sheets & solving guides from your library packs';
+    body.appendChild(subNote);
+
+    if (!packs.length) {
+      var emp = document.createElement('div');
+      emp.className = 'group';
+      emp.innerHTML = '<div class="group-row"><div class="grow"><span class="title">No library packs yet</span></div></div>';
+      body.appendChild(emp);
+      return;
+    }
+
+    var bySubj = {};
+    packs.forEach(function (n) {
+      var s = n.subject || 'Other';
+      (bySubj[s] = bySubj[s] || []).push(n);
+    });
+    Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (subj) {
+      var g = document.createElement('div');
+      g.className = 'group';
+      var gh = document.createElement('div');
+      gh.className = 'group-head';
+      gh.textContent = subj;
+      g.appendChild(gh);
+
+      bySubj[subj].slice().sort(function (a, b) {
+        return QBUI.cmpText(a.lesson || a.num || a.title, b.lesson || b.num || b.title);
+      }).forEach(function (n) {
+        var row = document.createElement('div');
+        row.className = 'group-row rev-row';
+        var openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'grow rev-open';
+        openBtn.innerHTML = '<span class="title">' + QBUI.esc(n.title) + '</span>' +
+          (n.lesson ? '<span class="sub">' + QBUI.esc(n.lesson) + '</span>' : '');
+        openBtn.addEventListener('click', function () { QBUI.go(QBUI.noteHref(n)); });
+        row.appendChild(openBtn);
+
+        var fSlug = findPackHeadingId(n, ['appendix a', 'formula sheet', 'formulas']);
+        if (fSlug) {
+          var fBtn = document.createElement('button');
+          fBtn.type = 'button';
+          fBtn.className = 'capsule';
+          fBtn.textContent = 'Formulas';
+          fBtn.addEventListener('click', function () {
+            QBUI.go('#/article?path=' + encodeURIComponent(n.path) + '&sec=' + encodeURIComponent(fSlug));
+          });
+          row.appendChild(fBtn);
+        } else {
+          var ch = document.createElement('span');
+          ch.className = 'chev';
+          row.appendChild(ch);
+        }
+        g.appendChild(row);
+      });
+      body.appendChild(g);
+    });
+  }
+
+  function enhanceReviewScreen(screen) {
+    if (screen.dataset.reskinReview) return;
+    var labels = screen.querySelectorAll('.section-label');
+    if (labels.length < 2) return;
+    screen.dataset.reskinReview = '1';
+
+    // 1. Out-of-semester handling for Reviewers section (first section)
+    var revLabel = labels[0];
+    var revBox = revLabel.nextElementSibling;
+    if (revLabel && revBox) {
+      var revSpan = revLabel.querySelector('span');
+      if (revSpan) revSpan.textContent = 'Current Semester Lessons';
+      var sortEl = revLabel.querySelector('.sort-pill');
+      if (sortEl) sortEl.style.display = 'none';
+
+      // Change any "Drill" buttons inside past reviewers to "Review"
+      revBox.querySelectorAll('.rev-row .capsule').forEach(function (b) {
+        if (b.textContent === 'Drill') b.textContent = 'Review';
+      });
+
+      var pastCount = revBox.querySelectorAll('.rev-row').length;
+      var oldChildren = Array.prototype.slice.call(revBox.children);
+      revBox.innerHTML = '';
+
+      var card = document.createElement('div');
+      card.className = 'empty-semester-card';
+      card.innerHTML = '<div class="empty-semester-title">Out of semester</div>' +
+        '<div class="empty-semester-sub">Active class lessons and quick reviews will appear here when the semester resumes.</div>';
+      revBox.appendChild(card);
+
+      if (pastCount > 0) {
+        var pastDet = document.createElement('details');
+        pastDet.className = 'pick-subject fold-subject archived-fold';
+        pastDet.style.marginTop = '8px';
+        pastDet.innerHTML = '<summary><span class="grow">Past semester reviewers</span><span class="count">' + pastCount + '</span></summary>';
+        var pWrap = document.createElement('div');
+        pWrap.style.padding = '0 10px 10px';
+        oldChildren.forEach(function (c) { pWrap.appendChild(c); });
+        pastDet.appendChild(pWrap);
+        revBox.appendChild(pastDet);
+      }
+    }
+
+    // 2. Lesson Practice Sets (second section) + Archive support
+    var drLabel = labels[1];
+    var drBox = drLabel && drLabel.nextElementSibling;
+    if (drLabel && drBox) {
+      var drSpan = drLabel.querySelector('span');
+      if (drSpan) drSpan.textContent = 'Lesson Practice Sets';
+      var archivedList = [];
+      drBox.querySelectorAll(':scope > .fold-subject').forEach(function (det) {
+        var titleEl = det.querySelector('summary .grow');
+        var name = titleEl ? titleEl.textContent : '';
+        var key = 'rev:' + name;
+        if (isArchived(key)) {
+          det.style.display = 'none';
+          archivedList.push({ key: key, label: name });
+        } else {
+          var sum = det.querySelector('summary');
+          if (sum && !sum.querySelector('.archive-btn')) {
+            sum.insertBefore(makeArchiveBtn(key, name, function () {
+              screen.dataset.reskinReview = '';
+              enhanceReviewScreen(screen);
+            }), sum.querySelector('.count'));
+          }
+        }
+      });
+      renderArchivedDrawer(drBox, archivedList, function () {
+        QBUI.navigate();
+      });
+    }
+  }
+
+  function enhanceSetListArchive(screen, prefix, listSelector) {
+    var list = screen.querySelector(listSelector);
+    if (!list || list.dataset.reskinArch) return;
+    var rows = list.querySelectorAll(':scope > .set-row2');
+    if (!rows.length) return;
+    list.dataset.reskinArch = '1';
+
+    var archivedList = [];
+    rows.forEach(function (row, idx) {
+      var titleEl = row.querySelector('.title');
+      var name = titleEl ? titleEl.textContent.trim() : '';
+      if (!name || (prefix === 'cards:' && idx === 0 && name === 'All cards')) return;
+      var key = prefix + name;
+      if (isArchived(key)) {
+        row.style.display = 'none';
+        archivedList.push({ key: key, label: name });
+      } else {
+        var btn = makeArchiveBtn(key, name, function () {
+          list.dataset.reskinArch = '';
+          enhanceSetListArchive(screen, prefix, listSelector);
+        });
+        var more = row.querySelector('.more-btn, .more-gap');
+        if (more) row.insertBefore(btn, more);
+        else row.appendChild(btn);
+      }
+    });
+    renderArchivedDrawer(screen, archivedList, function () { QBUI.navigate(); });
+  }
+
+  // ---------- 6. Settings: Embedded 2027 Studio ----------
+  function enhanceSettingsScreen(screen) {
+    if (screen.querySelector('.studio-settings')) return;
+    var labels = screen.querySelectorAll('.section-label');
+    var appLabel = null;
+    for (var i = 0; i < labels.length; i++) {
+      if (labels[i].textContent.trim().toLowerCase() === 'appearance') { appLabel = labels[i]; break; }
+    }
+    var insertAfter = appLabel && appLabel.nextElementSibling ? appLabel.nextElementSibling : screen.firstElementChild;
+
+    var secLbl = document.createElement('div');
+    secLbl.className = 'section-label';
+    secLbl.innerHTML = '<span>2027 Interface Studio</span>';
+
+    var box = document.createElement('div');
+    box.className = 'studio-settings';
+    box.innerHTML =
+      '<div class="studio-badge"><span class="studio-dot" aria-hidden="true"></span><span>Preview sandbox — live phone app untouched</span></div>' +
+      '<div class="studio-section">' +
+        '<div class="studio-lbl">Dynamic Color Seed</div>' +
+        '<div class="studio-swatches" role="group" aria-label="Color palette">' +
+          '<button type="button" class="swatch-btn" data-set-palette="cobalt"><span class="swatch-orb" style="background:linear-gradient(135deg,#8ab4f8,#4285f4)"></span><span>Cobalt</span></button>' +
+          '<button type="button" class="swatch-btn" data-set-palette="sage"><span class="swatch-orb" style="background:linear-gradient(135deg,#78dc9d,#22a06b)"></span><span>Sage</span></button>' +
+          '<button type="button" class="swatch-btn" data-set-palette="coral"><span class="swatch-orb" style="background:linear-gradient(135deg,#ff8fa3,#e60023)"></span><span>Coral</span></button>' +
+          '<button type="button" class="swatch-btn" data-set-palette="iris"><span class="swatch-orb" style="background:linear-gradient(135deg,#c7a7ff,#7c4dff)"></span><span>Iris</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="studio-section" style="margin-top:12px;">' +
+        '<div class="studio-lbl">Motion Feel</div>' +
+        '<div class="studio-pills" role="group" aria-label="Motion feel">' +
+          '<button type="button" class="studio-pill" data-set-motion="spring">Jumpy Spring</button>' +
+          '<button type="button" class="studio-pill" data-set-motion="fluid">Smooth Fluid</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="studio-section studio-frame-row" style="margin-top:12px;">' +
+        '<div class="studio-lbl">Desktop Viewport</div>' +
+        '<div class="studio-pills" role="group" aria-label="Viewport layout">' +
+          '<button type="button" class="studio-pill" data-set-frame="phone">Phone Frame</button>' +
+          '<button type="button" class="studio-pill" data-set-frame="wide">Full Width</button>' +
+        '</div>' +
+      '</div>';
+
+    box.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-set-palette]');
+      if (p) { state.palette = p.getAttribute('data-set-palette'); lsSet('qb_reskin_palette', state.palette); applyStudioState(); return; }
+      var mt = e.target.closest('[data-set-motion]');
+      if (mt) { state.motion = mt.getAttribute('data-set-motion'); lsSet('qb_reskin_motion', state.motion); applyStudioState(); return; }
+      var fr = e.target.closest('[data-set-frame]');
+      if (fr) { state.frame = fr.getAttribute('data-set-frame'); lsSet('qb_reskin_frame', state.frame); applyStudioState(); }
+    });
+
+    if (insertAfter && insertAfter.parentNode) {
+      insertAfter.parentNode.insertBefore(secLbl, insertAfter.nextSibling);
+      insertAfter.parentNode.insertBefore(box, secLbl.nextSibling);
+    } else {
+      screen.appendChild(secLbl);
+      screen.appendChild(box);
+    }
+    syncStudioButtons();
+  }
+
+  // ---------- 7. Floating Bottom Dock Indicator ----------
   function updateNavIndicator() {
     var nav = document.getElementById('bottomNav');
     if (!nav || nav.style.display === 'none') return;
@@ -128,7 +734,7 @@
     ind.style.opacity = '1';
   }
 
-  // ---------- 4. View Transitions + Directional Navigation ----------
+  // ---------- 8. View Transitions + Universal Back Scroll Memory ----------
   var supportsVT = typeof document.startViewTransition === 'function';
   if (supportsVT) docEl.classList.add('vt-ready');
 
@@ -136,18 +742,48 @@
   var _prevRoute = null;
   var _prevHash = null;
   var _booted = false;
+  var _scrollMap = {};
+  var _restoreObs = null;
+
+  function saveCurrentScroll() {
+    if (_prevHash) _scrollMap[_prevHash] = window.scrollY || window.pageYOffset || 0;
+  }
 
   var origGo = QBUI.go, origLeave = QBUI.leave, origUp = QBUI.up, origTab = QBUI.tab, origSwap = QBUI.swap;
-  QBUI.go = function (h) { _navHint = 'forward'; return origGo(h); };
-  QBUI.leave = function (fb) { _navHint = 'backward'; return origLeave(fb); };
-  QBUI.up = function (h) { _navHint = 'backward'; return origUp(h); };
-  QBUI.tab = function (h) { _navHint = 'tab'; return origTab(h); };
-  QBUI.swap = function (h) { _navHint = 'swap'; return origSwap(h); };
+  QBUI.go = function (h) { saveCurrentScroll(); _navHint = 'forward'; return origGo(h); };
+  QBUI.leave = function (fb) { saveCurrentScroll(); _navHint = 'backward'; return origLeave(fb); };
+  QBUI.up = function (h) { saveCurrentScroll(); _navHint = 'backward'; return origUp(h); };
+  QBUI.tab = function (h) { saveCurrentScroll(); _navHint = 'tab'; return origTab(h); };
+  QBUI.swap = function (h) { saveCurrentScroll(); _navHint = 'swap'; return origSwap(h); };
 
   function clearMorphClasses() {
     document.querySelectorAll('.vt-morph').forEach(function (el) {
       el.classList.remove('vt-morph');
     });
+  }
+
+  function restoreScrollPosition(targetY) {
+    if (!targetY || targetY <= 0) return;
+    if (_restoreObs) { _restoreObs.disconnect(); _restoreObs = null; }
+    var cancelled = false;
+    var cancel = function () { cancelled = true; if (_restoreObs) { _restoreObs.disconnect(); _restoreObs = null; } };
+    window.addEventListener('wheel', cancel, { once: true, passive: true });
+    window.addEventListener('touchstart', cancel, { once: true, passive: true });
+
+    var apply = function () {
+      if (cancelled) return;
+      if (document.documentElement.scrollHeight >= targetY + window.innerHeight * 0.4) {
+        window.scrollTo(0, targetY);
+      }
+    };
+    apply();
+    requestAnimationFrame(apply);
+    var screen = document.getElementById('screen');
+    if (screen) {
+      _restoreObs = new MutationObserver(apply);
+      _restoreObs.observe(screen, { childList: true, subtree: true });
+      setTimeout(function () { if (_restoreObs) { _restoreObs.disconnect(); _restoreObs = null; } }, 450);
+    }
   }
 
   function applyStagger() {
@@ -199,13 +835,44 @@
     return 'fade';
   }
 
+  function runPostRender(path) {
+    var screen = document.getElementById('screen');
+    if (!screen) return;
+    if (path === 'settings') enhanceSettingsScreen(screen);
+    if (path === 'primers') enhanceLibraryScreen(screen);
+    if (path === 'review') enhanceReviewScreen(screen);
+    if (path === 'cards') enhanceSetListArchive(screen, 'cards:', '.setlist2');
+    if (path === 'driller') enhanceSetListArchive(screen, 'driller:', '.group');
+    if (path === 'drill/run' || path === 'driller/run') enhanceDrillRun(screen);
+    fitWideMath(screen);
+  }
+
+  // Observe async screen renders (primers, review, driller, cards, drill/run)
+  var _screenObs = null;
+  function attachScreenObserver() {
+    var screen = document.getElementById('screen');
+    if (!screen || _screenObs) return;
+    var pending = false;
+    _screenObs = new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        runPostRender(QBUI.parseHash().path);
+      });
+    });
+    _screenObs.observe(screen, { childList: true });
+  }
+
   var origNavigate = QBUI.navigate;
   QBUI.navigate = function () {
+    saveCurrentScroll();
     var parsed = QBUI.parseHash();
     var nextPath = parsed.path;
     var nextHash = location.hash || '#/home';
     var tType = computeTransitionType(nextPath, nextHash);
     var skipStagger = (nextPath === 'cards/session' && nextHash === _prevHash);
+    var savedScrollY = (tType === 'backward') ? (_scrollMap[nextHash] || 0) : 0;
 
     _prevRoute = nextPath;
     _prevHash = nextHash;
@@ -214,6 +881,9 @@
     function runUpdate() {
       origNavigate();
       if (!skipStagger) applyStagger();
+      runPostRender(nextPath);
+      attachScreenObserver();
+      if (savedScrollY > 0) restoreScrollPosition(savedScrollY);
       requestAnimationFrame(updateNavIndicator);
     }
 
@@ -234,6 +904,7 @@
     if (vt && vt.finished) {
       vt.finished.finally(function () {
         clearMorphClasses();
+        if (savedScrollY > 0) restoreScrollPosition(savedScrollY);
         routeFocusIfSafe();
       });
     } else {
@@ -241,8 +912,8 @@
     }
   };
 
-  // ---------- 5. Tactile Ink Ripple & Shared-Element Origin Tagging ----------
-  var RIPPLE_SEL = '.btn, .tile, .group-row, .row-item, .choice, .capsule, .continue-card, .drill-banner, .cb-chip, .key, .ak-show, .ak-grades button, .iconbtn, nav.bottom button, .sh-item, .studio-pill';
+  // ---------- 9. Tactile Ink Ripple ----------
+  var RIPPLE_SEL = '.btn, .tile, .group-row, .row-item, .choice, .capsule, .continue-card, .drill-banner, .cb-chip, .key, .ak-show, .ak-grades button, .iconbtn, nav.bottom button, .sh-item, .studio-pill, .archive-btn';
 
   document.addEventListener('pointerdown', function (e) {
     if (e.button && e.button !== 0) return;
@@ -271,84 +942,22 @@
     setTimeout(cleanup, 600);
   }, { passive: true });
 
-  // ---------- 6. Scroll-Driven Header Fallback ----------
+  // ---------- 10. Scroll Tracking & Condensing Header Fallback ----------
   var supportsScrollTimeline = window.CSS && CSS.supports &&
     CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
 
-  if (!supportsScrollTimeline) {
-    var updateScrollHeader = function () {
+  window.addEventListener('scroll', function () {
+    saveCurrentScroll();
+    if (!supportsScrollTimeline) {
       document.body.classList.toggle('header-condensed', (window.scrollY || window.pageYOffset || 0) > 28);
-    };
-    window.addEventListener('scroll', updateScrollHeader, { passive: true });
-  }
-
-  // ---------- 7. Studio Popover Wiring + Boot ----------
-  function initStudio() {
-    var btn = document.getElementById('studioBtn');
-    var panel = document.getElementById('studioPanel');
-    if (btn) btn.innerHTML = QBUI.icon('palette');
-    if (!btn || !panel) return;
-
-    function setOpen(open) {
-      panel.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setOpen(panel.hidden);
-    });
-
-    panel.addEventListener('click', function (e) {
-      var p = e.target.closest('[data-set-palette]');
-      if (p) {
-        state.palette = p.getAttribute('data-set-palette');
-        lsSet('qb_reskin_palette', state.palette);
-        applyStudioState();
-        return;
-      }
-      var th = e.target.closest('[data-set-theme]');
-      if (th) {
-        var mode = th.getAttribute('data-set-theme');
-        if (window.QBStore && QBStore.state && QBStore.state.settings) {
-          QBStore.state.settings.theme = mode;
-          if (QBStore.saveSetting) QBStore.saveSetting('theme', mode);
-        }
-        QBUI.applyTheme(mode);
-        return;
-      }
-      var mt = e.target.closest('[data-set-motion]');
-      if (mt) {
-        state.motion = mt.getAttribute('data-set-motion');
-        lsSet('qb_reskin_motion', state.motion);
-        applyStudioState();
-        return;
-      }
-      var fr = e.target.closest('[data-set-frame]');
-      if (fr) {
-        state.frame = fr.getAttribute('data-set-frame');
-        lsSet('qb_reskin_frame', state.frame);
-        applyStudioState();
-      }
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) {
-        setOpen(false);
-      }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !panel.hidden) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-
-    applyStudioState();
-  }
+  }, { passive: true });
 
   window.addEventListener('resize', function () {
-    requestAnimationFrame(updateNavIndicator);
+    requestAnimationFrame(function () {
+      updateNavIndicator();
+      fitWideMath(document.getElementById('screen'));
+    });
   }, { passive: true });
 
   if (document.fonts && document.fonts.ready) {
@@ -356,8 +965,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStudio);
+    document.addEventListener('DOMContentLoaded', applyStudioState);
   } else {
-    initStudio();
+    applyStudioState();
   }
 })();

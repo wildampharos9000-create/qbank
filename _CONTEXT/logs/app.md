@@ -161,3 +161,13 @@ What:
 - Updated `web/js/parser.js` (`sub-subtopic` alias), `web/js/store.js` (`EDITABLE`, `subsubtopicsOf`, `subsubtopicsFor`, 4-level `buildTrees` & `selectionTrees` with deduplicated unique-card counts, `renameTag`/`tagCards`/`applyTagOverride` for `subsubtopic`), `web/js/cards.js` (4-row `filedUnder`, 4 filing chips + `MAX_SUBSUBTOPICS = 5` multi-picker on `Sub-subtopic` and single-select `Subtopic`, `ss:`/`subsub:`/`subsubtopic:` browser search, `moveSheet`), `web/js/views.js` (4-level nested accordion in Browse Outline + `&ss=` handling in `qlist`), `web/js/drill.js`, and `web/css/app.css` (`.pick-node.d3`).
 - Updated `tools/test-logic.js` and `tools/test-ui.js` with 4-level tree, multi-sub-subtopic, `ss:` search, and `renameTag` checks.
 Checks: `build-data.js` (24,538 questions, 1,331 sub-subtopics); `test-logic.js` (`ALL TESTS PASSED`); `test-ui.js` (`ALL UI TESTS PASSED`).
+
+
+## 2026-11-27 - 2027 Reskin Preview v2 polish (18 UI/UX fixes across all screens)
+Why: John reviewed `http://localhost:8082/` and left 18 specific comments on layout, math rendering, drill interaction, back scroll, Library vs Review distinction, and archiving.
+What (all inside `QBank App\reskin-preview\`, `web\` untouched):
+- Moved the 2027 Studio controls out of the top bar into `#/settings`, fixed `.hero-num`/`.big-score` gradient clipping, hid `#bottomNav` on `#/driller/run` as well as `#/drill/run`, and tightened/inset nested collapsible rows uniformly.
+- Added global top-down KaTeX math beautifier (stacked `\frac`, vertical multi-clause equations, zero horizontal scrolling via auto-fit) + live KaTeX expression rendering inside drill answer boxes, collapsible long stems, and smart auto-shift when the keypad opens.
+- Added universal Back scroll-position restoration across all routes.
+- Distinguished Library `Lesson Reviewers` (sourced from library reading packs with `Formulas` shortcut pills) from Review `Current Semester Lessons` (out-of-semester empty state + collapsed past reviewers with `Review` buttons + `Lesson Practice Sets`), and added uniform `Archive`/`Restore` controls across Review, Cards, and Drill.
+Checks: `node --check reskin-preview/js/reskin.js` passed; `oklch matches: 0`; HTTP 200 on `/`, `/css/reskin.css`, `/js/reskin.js`; `git status` confirmed zero changes in `QBank App/web/`.
