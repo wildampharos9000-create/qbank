@@ -791,9 +791,9 @@ var QBDrill = (function () {
     // desktop keyboard
     var onKey = function (e) {
       if (!document.body.contains(pad)) { document.removeEventListener('keydown', onKey); return; }
-      var map = { '*': '×', '/': '÷', '-': '−', 'Backspace': 'del', 'Enter': 'check', 'Tab': 'next', 'e': 'E', 'E': 'E', 'ArrowLeft': 'left', 'ArrowRight': 'right' };
+      var map = { '*': '×', '-': '−', 'Backspace': 'del', 'Enter': 'check', 'Tab': 'next', 'e': 'E', 'E': 'E', 'ArrowLeft': 'left', 'ArrowRight': 'right' };
       var k = map[e.key] || e.key;
-      if (/^[0-9.+^()×÷−E]$/.test(k) || ['del', 'check', 'next', 'left', 'right'].indexOf(k) >= 0) { e.preventDefault(); press(k); }
+      if (/^[0-9.+^()×÷\/−E]$/.test(k) || ['del', 'check', 'next', 'left', 'right'].indexOf(k) >= 0) { e.preventDefault(); press(k); }
     };
     document.addEventListener('keydown', onKey);
     showPart();
@@ -804,7 +804,7 @@ var QBDrill = (function () {
     // middle, the four operations down the right edge, editing keys in the last column.
     var rows = [
       [['sin°', 'sin(', 'fx'], ['cos°', 'cos(', 'fx'], ['tan°', 'tan(', 'fx'], ['log', 'log(', 'fx'], ['ln', 'ln(', 'fx']],
-      [['(', '(', 'fn'], [')', ')', 'fn'], ['x²', '^2', 'fn'], ['xʸ', '^', 'fn'], ['√', '√(', 'fn']],
+      [['(', '(', 'fn'], [')', ')', 'fn'], ['a/b', '/', 'fn'], ['x²', '^2', 'fn'], ['xʸ', '^', 'fn'], ['√', '√(', 'fn']],
       [['7', '7'], ['8', '8'], ['9', '9'], ['÷', '÷', 'op'], ['⌫', 'del', 'fn']],
       [['4', '4'], ['5', '5'], ['6', '6'], ['×', '×', 'op'], ['AC', 'clear', 'fn']],
       [['1', '1'], ['2', '2'], ['3', '3'], ['−', '−', 'op'], ['Ans', 'ans', 'fn']],
@@ -826,7 +826,7 @@ var QBDrill = (function () {
     pad.appendChild(adjust);
     pad.appendChild(strip);
     rows.forEach(function (r, ri) {
-      var row = h('div', { class: 'pad-row' + (ri === 0 ? ' fx-row' : '') });
+      var row = h('div', { class: 'pad-row' + (ri === 0 ? ' fx-row' : ri === 1 ? ' fn-row' : '') });
       r.forEach(function (k) {
         var label = k[0];
         row.appendChild(h('button', {

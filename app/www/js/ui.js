@@ -302,9 +302,9 @@ var QBUI = (function () {
     var last = _stack.length - 1;
     if (p && p.t === 'back') {
       _stack.length = Math.min(_stack.length, p.to + 1);
-      if (p.then) { _pending = { t: 'replace' }; location.replace(p.then); return; }
+      if (p.then && p.then !== hash) { _pending = { t: 'replace' }; location.replace(p.then); return; }
       _stack[_stack.length - 1] = hash;
-      dir = 'back';
+      dir = p.then ? 'fade' : 'back';
     } else if (p && p.t === 'replace') {
       if (_stack.length) _stack[last] = hash; else _stack.push(hash);
       dir = topLevel ? 'fade' : (hash === _lastHash ? '' : 'fade');
