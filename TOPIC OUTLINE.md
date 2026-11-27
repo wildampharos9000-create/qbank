@@ -411,7 +411,7 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
 - **Thermodynamic fundamentals & properties** (489)
     - Properties, state & systems (126)
         - Properties and State (125)
-        - Systems of equations (1)  <!-- added by outline_sync -->
+        - Systems of equations (1)
     - Heat, work & energy forms (138)
         - Energy Forms (119)
         - Ideal Gas Properties (30)
