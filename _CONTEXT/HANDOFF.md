@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
+**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium), 2026-11-27 13:40
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-27 03:20 by Antigravity (Calculus 2 reading packs 1–6 + 20-subject card polish pass)
 
