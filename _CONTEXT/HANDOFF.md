@@ -2,9 +2,9 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Claude Sonnet 5.5) 2026-11-27 15:50 (Thermodynamics 2, packs via self subagents)
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-27 14:55 by Antigravity (Thermodynamics 1 reading packs 1.1–1.8)
+**Last updated:** 2026-11-27 23:00 by Antigravity (Prerequisite ladder numbering M/P/D across 42 subjects & 102 packs)
 
 ## Where things stopped
 **2026-11-27 14:55 (Thermodynamics 1 reading packs — complete):**

@@ -1762,3 +1762,12 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-11-27 22:45
 - app published as version 20261127-223056 (was 20261127-220100); note: Synced from the PC
+
+## 2026-11-27 23:15
+- added `web/css/reskin.css` (md5 07cea614bb581237fc1c0cf698d0e582)
+- added `web/js/reskin.js` (md5 1fb79c5dbcebcef9168c50f9e3d44108)
+- changed `tools/build-data.js` (md5 ab45db943cfc614dd41e1287d6baa679, was d05b8bce; file time 2026-11-27 22:56)
+- changed `tools/test-ui.js` (md5 7e9f2fb2020909f997afdcf0a90d99ca, was e89b5154; file time 2026-11-27 23:13)
+- changed `web/index.html` (md5 4c2d47fca71fd80fb5dd22d891daff21, was c43a6140; file time 2026-11-27 23:07)
+- changed `web/js/views.js` (md5 0eb2b427696c0e8169a307dd7eaab8c4, was b34a1f75; file time 2026-11-27 22:56)
+- app published as version 20261127-230106 (was 20261127-223056); note: Synced from the PC

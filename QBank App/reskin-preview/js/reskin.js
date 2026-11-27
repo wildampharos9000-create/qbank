@@ -47,12 +47,24 @@
     if (meta) meta.setAttribute('content', pal[mode]);
   }
 
+  function isDesktopFrameAllowed() {
+    return !window.QBAndroid && window.innerWidth >= 600;
+  }
+
+  function syncTopbarHeight() {
+    var tb = document.querySelector('header.topbar');
+    if (tb && tb.offsetHeight) {
+      docEl.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+    }
+  }
+
   function applyStudioState() {
     docEl.setAttribute('data-palette', state.palette);
     docEl.setAttribute('data-motion', state.motion);
-    document.body.classList.toggle('phone-frame', state.frame === 'phone');
+    document.body.classList.toggle('phone-frame', isDesktopFrameAllowed() && state.frame === 'phone');
     syncThemeMeta();
     syncStudioButtons();
+    syncTopbarHeight();
     requestAnimationFrame(updateNavIndicator);
   }
 
@@ -513,46 +525,69 @@
       var s = n.subject || 'Other';
       (bySubj[s] = bySubj[s] || []).push(n);
     });
+    var listWrap = document.createElement('div');
+    listWrap.className = 'row-list';
     Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (subj) {
-      var g = document.createElement('div');
-      g.className = 'group';
-      var gh = document.createElement('div');
-      gh.className = 'group-head';
-      gh.textContent = subj;
-      g.appendChild(gh);
-
-      bySubj[subj].slice().sort(function (a, b) {
+      var items = bySubj[subj].slice().sort(function (a, b) {
         return QBUI.cmpText(a.lesson || a.num || a.title, b.lesson || b.num || b.title);
-      }).forEach(function (n) {
-        var row = document.createElement('div');
-        row.className = 'group-row rev-row';
-        var openBtn = document.createElement('button');
-        openBtn.type = 'button';
-        openBtn.className = 'grow rev-open';
-        openBtn.innerHTML = '<span class="title">' + QBUI.esc(n.title) + '</span>' +
-          (n.lesson ? '<span class="sub">' + QBUI.esc(n.lesson) + '</span>' : '');
-        openBtn.addEventListener('click', function () { QBUI.go(QBUI.noteHref(n)); });
-        row.appendChild(openBtn);
-
-        var fSlug = findPackHeadingId(n, ['appendix a', 'formula sheet', 'formulas']);
-        if (fSlug) {
-          var fBtn = document.createElement('button');
-          fBtn.type = 'button';
-          fBtn.className = 'capsule';
-          fBtn.textContent = 'Formulas';
-          fBtn.addEventListener('click', function () {
-            QBUI.go('#/article?path=' + encodeURIComponent(n.path) + '&sec=' + encodeURIComponent(fSlug));
-          });
-          row.appendChild(fBtn);
-        } else {
-          var ch = document.createElement('span');
-          ch.className = 'chev';
-          row.appendChild(ch);
-        }
-        g.appendChild(row);
       });
-      body.appendChild(g);
+      var acc = document.createElement('div');
+      acc.className = 'acc';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'row-item acc-head';
+      head.innerHTML = '<div class="grow"><span class="title">' + QBUI.esc(subj) + '</span>' +
+        '<span class="sub">' + items.length + (items.length === 1 ? ' pack' : ' packs') + '</span></div>' +
+        '<span class="chev">›</span>';
+      var kids = document.createElement('div');
+      kids.className = 'acc-children';
+      kids.style.display = 'none';
+
+      head.addEventListener('click', function () {
+        var open = !head.classList.contains('open');
+        head.classList.toggle('open', open);
+        kids.style.display = open ? '' : 'none';
+        if (open && !kids.dataset.built) {
+          kids.dataset.built = '1';
+          var rl = document.createElement('div');
+          rl.className = 'row-list';
+          items.forEach(function (n) {
+            var row = document.createElement('div');
+            row.className = 'row-item rev-row';
+            var openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'grow rev-open';
+            openBtn.innerHTML = '<span class="title">' + QBUI.esc(n.title) + '</span>' +
+              (n.lesson ? '<span class="sub">' + QBUI.esc(n.lesson) + '</span>' : '');
+            openBtn.addEventListener('click', function () { QBUI.go(QBUI.noteHref(n)); });
+            row.appendChild(openBtn);
+
+            var fSlug = findPackHeadingId(n, ['appendix a', 'formula sheet', 'formulas']);
+            if (fSlug) {
+              var fBtn = document.createElement('button');
+              fBtn.type = 'button';
+              fBtn.className = 'capsule';
+              fBtn.textContent = 'Formulas';
+              fBtn.addEventListener('click', function () {
+                QBUI.go('#/article?path=' + encodeURIComponent(n.path) + '&sec=' + encodeURIComponent(fSlug));
+              });
+              row.appendChild(fBtn);
+            } else {
+              var ch = document.createElement('span');
+              ch.className = 'chev';
+              row.appendChild(ch);
+            }
+            rl.appendChild(row);
+          });
+          kids.appendChild(rl);
+        }
+      });
+
+      acc.appendChild(head);
+      acc.appendChild(kids);
+      listWrap.appendChild(acc);
     });
+    body.appendChild(listWrap);
   }
 
   function enhanceReviewScreen(screen) {
@@ -657,7 +692,7 @@
     renderArchivedDrawer(screen, archivedList, function () { QBUI.navigate(); });
   }
 
-  // ---------- 6. Settings: Embedded 2027 Studio ----------
+  // ---------- 6. Settings: Embedded 2027 Studio inside Appearance ----------
   function enhanceSettingsScreen(screen) {
     if (screen.querySelector('.studio-settings')) return;
     var labels = screen.querySelectorAll('.section-label');
@@ -667,16 +702,11 @@
     }
     var insertAfter = appLabel && appLabel.nextElementSibling ? appLabel.nextElementSibling : screen.firstElementChild;
 
-    var secLbl = document.createElement('div');
-    secLbl.className = 'section-label';
-    secLbl.innerHTML = '<span>2027 Interface Studio</span>';
-
     var box = document.createElement('div');
     box.className = 'studio-settings';
     box.innerHTML =
-      '<div class="studio-badge"><span class="studio-dot" aria-hidden="true"></span><span>Preview sandbox — live phone app untouched</span></div>' +
-      '<div class="studio-section">' +
-        '<div class="studio-lbl">Dynamic Color Seed</div>' +
+      '<div class="studio-section" style="margin-top:0;">' +
+        '<div class="studio-lbl">Color Palette</div>' +
         '<div class="studio-swatches" role="group" aria-label="Color palette">' +
           '<button type="button" class="swatch-btn" data-set-palette="cobalt"><span class="swatch-orb" style="background:linear-gradient(135deg,#8ab4f8,#4285f4)"></span><span>Cobalt</span></button>' +
           '<button type="button" class="swatch-btn" data-set-palette="sage"><span class="swatch-orb" style="background:linear-gradient(135deg,#78dc9d,#22a06b)"></span><span>Sage</span></button>' +
@@ -691,13 +721,13 @@
           '<button type="button" class="studio-pill" data-set-motion="fluid">Smooth Fluid</button>' +
         '</div>' +
       '</div>' +
-      '<div class="studio-section studio-frame-row" style="margin-top:12px;">' +
+      (isDesktopFrameAllowed() ? '<div class="studio-section studio-frame-row" style="margin-top:12px;">' +
         '<div class="studio-lbl">Desktop Viewport</div>' +
         '<div class="studio-pills" role="group" aria-label="Viewport layout">' +
           '<button type="button" class="studio-pill" data-set-frame="phone">Phone Frame</button>' +
           '<button type="button" class="studio-pill" data-set-frame="wide">Full Width</button>' +
         '</div>' +
-      '</div>';
+      '</div>' : '');
 
     box.addEventListener('click', function (e) {
       var p = e.target.closest('[data-set-palette]');
@@ -709,13 +739,36 @@
     });
 
     if (insertAfter && insertAfter.parentNode) {
-      insertAfter.parentNode.insertBefore(secLbl, insertAfter.nextSibling);
-      insertAfter.parentNode.insertBefore(box, secLbl.nextSibling);
+      insertAfter.parentNode.insertBefore(box, insertAfter.nextSibling);
     } else {
-      screen.appendChild(secLbl);
       screen.appendChild(box);
     }
     syncStudioButtons();
+  }
+
+  // ---------- 6b. Card Session / Question View: Bottom Tags + Google Look-up FAB ----------
+  function enhanceCardScreen(screen) {
+    // Move .tagrow to the bottom of .ak-card / .fc-card (or card container)
+    var tagRow = screen.querySelector('.tagrow');
+    if (tagRow && !tagRow.dataset.reskinBottom) {
+      var cardHost = tagRow.closest('.ak-card, .fc-card') || screen;
+      tagRow.dataset.reskinBottom = '1';
+      cardHost.appendChild(tagRow);
+    }
+    // Transform .why-btn into floating Google/magnifying-glass FAB bubble
+    var why = screen.querySelector('.why-btn');
+    if (why && !why.classList.contains('why-fab')) {
+      why.classList.add('why-fab');
+      why.setAttribute('aria-label', 'Look up why this is the answer');
+      why.setAttribute('title', 'Look up why this is the answer');
+      why.innerHTML =
+        '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+          '<path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.2-1 2.3-2.1 3v2.5h3.4c2-1.8 3-4.5 3-7.3z"/>' +
+          '<path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.8-2.5l-3.4-2.5c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H2.9v2.6C4.6 19.8 8 22 12 22z"/>' +
+          '<path fill="#FBBC05" d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H2.9C2.3 8.8 2 10.4 2 12s.3 3.2.9 4.5l3.5-2.6z"/>' +
+          '<path fill="#EA4335" d="M12 6c1.5 0 2.9.5 3.9 1.5l2.9-2.9C17.1 2.9 14.8 2 12 2 8 2 4.6 4.2 2.9 7.5l3.5 2.6C7.2 7.8 9.4 6 12 6z"/>' +
+        '</svg>';
+    }
   }
 
   // ---------- 7. Floating Bottom Dock Indicator ----------
@@ -838,16 +891,18 @@
   function runPostRender(path) {
     var screen = document.getElementById('screen');
     if (!screen) return;
+    syncTopbarHeight();
     if (path === 'settings') enhanceSettingsScreen(screen);
     if (path === 'primers') enhanceLibraryScreen(screen);
     if (path === 'review') enhanceReviewScreen(screen);
     if (path === 'cards') enhanceSetListArchive(screen, 'cards:', '.setlist2');
     if (path === 'driller') enhanceSetListArchive(screen, 'driller:', '.group');
     if (path === 'drill/run' || path === 'driller/run') enhanceDrillRun(screen);
+    if (path === 'cards/session' || path === 'practice' || path === 'q') enhanceCardScreen(screen);
     fitWideMath(screen);
   }
 
-  // Observe async screen renders (primers, review, driller, cards, drill/run)
+  // Observe async screen renders (primers, review, driller, cards, drill/run, cards/session)
   var _screenObs = null;
   function attachScreenObserver() {
     var screen = document.getElementById('screen');
@@ -861,7 +916,7 @@
         runPostRender(QBUI.parseHash().path);
       });
     });
-    _screenObs.observe(screen, { childList: true });
+    _screenObs.observe(screen, { childList: true, subtree: true });
   }
 
   var origNavigate = QBUI.navigate;
@@ -955,6 +1010,8 @@
 
   window.addEventListener('resize', function () {
     requestAnimationFrame(function () {
+      document.body.classList.toggle('phone-frame', isDesktopFrameAllowed() && state.frame === 'phone');
+      syncTopbarHeight();
       updateNavIndicator();
       fitWideMath(document.getElementById('screen'));
     });
