@@ -246,3 +246,17 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
   - `5. Sequences and Infinite Series.md` (13,306 words; 5 figures `c2-5-01`..`c2-5-05`; 10 SymPy-verified examples, 7 self-checks, Solving Guide, Appendices A–C, 4 footnotes).
   - `6. Multiple Integrals.md` (12,673 words; 5 figures `c2-6-01`..`c2-6-05`; 10 SymPy-verified examples, 6 folded self-checks, 5-pattern Solving Guide, Appendices A–C, 3 footnotes).
 - **Vault, ladder & checks:** Updated `Calculus 2\Course Overview.md` (topic counts 318 + `Reading packs` table) and rebuilt `WRITING-LADDER.md` (86 packs across 18/42 courses). `pack_lint.py --vault READINGS --figures ...` passed with **0 errors, 0 warnings** across all 6 packs; `declaude_lint.py` targeted edits applied to all 6; `build-data.js` (86 packs, 883 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass; all 6 Calculus 2 packs render cleanly in `test-ui.js` (0 math/red/missing-figure errors). Scripts/briefs/figure lists archived in `_Archive\Old work files\scripts-2026-11-27-calc2-and-card-polish\`.
+
+
+## 2026-11-27 (Antigravity): Statics of Rigid Bodies reading packs (8 packs, 39 figures, 89,470 words)
+- **Written in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Statics of Rigid Bodies\` via 8 parallel `study-writer` helpers (Mode A, Hibbeler *Engineering Mechanics: Statics* 14e Ch. 1–11 spine, layered with `MESL ROADMAP.md` §9.1–9.8, Capote & Mandawe Ch. 13 pp. 337–355, DAY 19 Lecture/Take-Home PDFs, and `topic_brief.py` 276 bank cards):**
+  - `1. Force Vectors and Particle Equilibrium.md` (11,643 words; 5 figures `stat-1-01`..`stat-1-05`; 18 Python-verified examples, Solving Guide, Appendices A–C, 5 footnotes).
+  - `2. Force System Resultants.md` (12,444 words; 5 figures `stat-2-01`..`stat-2-05`; 18 Python-verified examples, 6 self-checks, Solving Guide, Appendices A–C, 4 footnotes).
+  - `3. Equilibrium of Rigid Bodies.md` (9,967 words; 5 figures `stat-3-01`..`stat-3-05`; 10 Python-verified examples, 7 self-checks, 5-pattern Solving Guide, Appendices A–C).
+  - `4. Structural Analysis (Trusses, Frames, and Machines).md` (8,692 words; 5 figures `stat-4-01`..`stat-4-05`; 10 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `5. Internal Forces, Beams, and Cables.md` (10,928 words; 5 figures `stat-5-01`..`stat-5-05`; 12 Python-verified examples, 6 self-checks, Solving Guide, Appendices A–C, 5 footnotes).
+  - `6. Dry Friction and Applications.md` (11,921 words; 5 figures `stat-6-01`..`stat-6-05`; 13 Python-verified examples, 6 self-checks, 5-pattern Solving Guide, Appendices A–C, 4 footnotes).
+  - `7. Centroids, Center of Gravity, and Moments of Inertia.md` (13,983 words; 5 figures `stat-7-01`..`stat-7-05`; 10 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C).
+  - `8. Principle of Virtual Work and Stability.md` (9,892 words; 4 figures `stat-8-01`..`stat-8-04`; 11 Python-verified examples, 7 self-checks, 4-pattern Solving Guide, Appendices A–C).
+- **Vault, ladder & checks:** Updated `Statics of Rigid Bodies\Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (94 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied to all 8; `build-data.js` (94 packs, 922 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass.
+- **Next:** `Thermodynamics 1` (`1.1`–`1.8` concept notes upgrade) on a new thread.

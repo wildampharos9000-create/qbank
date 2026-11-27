@@ -2,11 +2,23 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Antigravity (Gemini 4 Hydrogen Medium), 2026-11-27 13:40
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-27 03:20 by Antigravity (Calculus 2 reading packs 1–6 + 20-subject card polish pass)
+**Last updated:** 2026-11-27 14:02 by Antigravity (Statics of Rigid Bodies reading packs 1–8)
 
 ## Where things stopped
+**2026-11-27 14:02 (Statics of Rigid Bodies reading packs — complete):**
+- **Statics of Rigid Bodies reading packs (8 packs, 39 figures, 89,470 words):** Wrote all 8 packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Statics of Rigid Bodies\` (`subject: Statics of Rigid Bodies`, Mode A on Hibbeler *Engineering Mechanics: Statics* 14e Ch. 1–11, layered with `MESL ROADMAP.md` §9.1–9.8, Capote & Mandawe Ch. 13 pp. 337–355, DAY 19 Lecture & Take-Home PDFs, and 276 bank cards via `topic_brief.py`):
+  - `1. Force Vectors and Particle Equilibrium.md` (11,643 words, 5 figures `stat-1-01`..`stat-1-05`)
+  - `2. Force System Resultants.md` (12,444 words, 5 figures `stat-2-01`..`stat-2-05`)
+  - `3. Equilibrium of Rigid Bodies.md` (9,967 words, 5 figures `stat-3-01`..`stat-3-05`)
+  - `4. Structural Analysis (Trusses, Frames, and Machines).md` (8,692 words, 5 figures `stat-4-01`..`stat-4-05`)
+  - `5. Internal Forces, Beams, and Cables.md` (10,928 words, 5 figures `stat-5-01`..`stat-5-05`)
+  - `6. Dry Friction and Applications.md` (11,921 words, 5 figures `stat-6-01`..`stat-6-05`)
+  - `7. Centroids, Center of Gravity, and Moments of Inertia.md` (13,983 words, 5 figures `stat-7-01`..`stat-7-05`)
+  - `8. Principle of Virtual Work and Stability.md` (9,892 words, 4 figures `stat-8-01`..`stat-8-04`)
+  Updated `Statics of Rigid Bodies\Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (94 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied.
+- **Checks:** `build-data.js` (24,537 questions, 94 reading packs, 922 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass. Not synced to the phone yet (ask John before running `SYNC.bat`).
 **2026-11-27 03:20 (Calculus 2 packs + 20-subject card polish — complete):**
 - **Calculus 2 reading packs (6 packs, 31 figures, 80,264 words):** Wrote all 6 packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Calculus 2\` (`subject: Calculus 2`, `ROADMAP-ENGINEERING-MATH.md` §6.1–6.6, Capote & Mandawe Ch. 8, DAY 12 & DAY 13 Lecture/Take-Home PDFs, AERC Day 18–19, `Math_3.pdf`, 318 bank cards):
   - `1. Foundations of Integration.md` (12,397 words, 5 figures `c2-1-01`..`c2-1-05`)
@@ -84,8 +96,8 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 ## Next step
 1. **Priority Prerequisite Track (John's 2026-11-27 request — PPE, IPE, MD1, MD2 + all prerequisites):**
-   - **Next course:** **Statics of Rigid Bodies** (0 packs; prereq for `Mechanics of Deformable Bodies`).
-   - **Remaining order:** `Statics of Rigid Bodies` -> `Thermodynamics 1` (upgrade `1.1`–`1.8` concept notes) -> `Thermodynamics 2` (`2.4`–`2.6`) -> `Fluid Mechanics` (§3.1–3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (§3.1–3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (§11.1, §11.3–11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`–`14.7` Khurmi/Solving Guide polish).
+   - **Next course:** **Thermodynamics 1** (upgrade `1.1`–`1.8` concept notes to full reading packs; prereq for `Thermodynamics 2` & `Fluid Mechanics`).
+   - **Remaining order:** `Thermodynamics 1` -> `Thermodynamics 2` (`2.4`–`2.6`) -> `Fluid Mechanics` (§3.1–3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (§3.1–3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (§11.1, §11.3–11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`–`14.7` Khurmi/Solving Guide polish).
    - For any course: run `topic_brief.py`, use `study-writer` helpers (one per lesson), each pack ends with Appendix A, drills only for the 4 drill courses, then `py QBank App\tools\writing_ladder.py`.
 2. In between: `verification` on remaining non-closure UNCHECKED/flagged cards (`OPEN.md`), optional leftovers in `OPEN.md`.
 3. Keep the routine: log entry in `logs\`, trim `OPEN.md`, update this file, `START-HERE.md`, and Notion roadmap before stopping.
