@@ -171,3 +171,11 @@ What (all inside `QBank App\reskin-preview\`, `web\` untouched):
 - Added universal Back scroll-position restoration across all routes.
 - Distinguished Library `Lesson Reviewers` (sourced from library reading packs with `Formulas` shortcut pills) from Review `Current Semester Lessons` (out-of-semester empty state + collapsed past reviewers with `Review` buttons + `Lesson Practice Sets`), and added uniform `Archive`/`Restore` controls across Review, Cards, and Drill.
 Checks: `node --check reskin-preview/js/reskin.js` passed; `oklch matches: 0`; HTTP 200 on `/`, `/css/reskin.css`, `/js/reskin.js`; `git status` confirmed zero changes in `QBank App/web/`.
+
+## 2026-11-28 - Promote 2027 Material 3 Expressive reskin into live web app
+Why: John reviewed all 10 final UI/UX polish items and asked to prepare to push the edits into live.
+What:
+- Finalized `reskin-preview\css\reskin.css`, `reskin-preview\js\reskin.js`, and `web\index.html` (consistent inherited font family, borderless translucent scroll header, sticky `.ak-top` overlap fix, bottom `.tagrow`, floating Google Look-up FAB `.why-fab`, Library `Lesson Reviewers` collapsed subject dropdowns matching `Subjects`, distinct `Jumpy Spring` vs `Smooth Fluid` motion modes, responsive phone layout, and Settings-embedded 2027 Studio inside `Appearance`).
+- Promoted `reskin.css` and `reskin.js` into `QBank App\web\css\reskin.css` and `QBank App\web\js\reskin.js`, and wired them in `QBank App\web\index.html`.
+- Fixed a `MutationObserver` re-entrancy loop in `syncFieldKatex` / `runPostRender` caught by `test-ui.js`, and updated `tools\test-ui.js` for the renumbered `P4C.x` packs and new Library/Review UI.
+Checks: `node --check web/js/reskin.js` passed; `test-logic.js` ALL TESTS PASSED; `test-ui.js` passed all UI/interaction tests (2 pre-existing data-only failures: `Calculus 2` now has packs instead of `article`, and `P1.3` has pre-existing `20\,^\circ\text{C}` KaTeX syntax). Not synced to phone yet (awaiting John's go-ahead).

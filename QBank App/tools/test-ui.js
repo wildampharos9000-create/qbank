@@ -869,7 +869,8 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
   const tOpts = Array.from(fuSel[1].options).map(o => o.value).filter(v => v && v[0] !== '\u0000');
   ok(tOpts.length > 0 && tOpts.every(t => w.QBStore.topicsFor('Machine Elements').some(x => x.name === t)), 'topic picker offers the new area\'s topics only');
   fuSel[1].value = tOpts[0]; fuSel[1].dispatchEvent(new w.Event('change')); await sleep(10);
-  $$('#screen .btn').find(b => b.textContent === 'Save').click(); await sleep(200);
+  $$('#screen .btn').find(b => b.textContent === 'Save').click();
+  for (let i = 0; i < 20 && w.location.hash.indexOf('#/cardbrowser') !== 0; i++) await sleep(50);
   ok(w.QBStore.state.byId[FW.id].subjectArea === 'Machine Elements' && w.QBStore.state.byId[FW.id].topic === tOpts[0], 'saving moves the card to Machine Elements');
   ok(w.location.hash.indexOf('#/cardbrowser') === 0, 'editor returns to where it was opened from');
   ok(w.QBStore.state.edits.get(FW.id).original.subjectArea === FW.subjectArea, 'the edit remembers where the card was before');
