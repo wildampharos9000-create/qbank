@@ -22,7 +22,7 @@ semester: 4th Year - 1st Semester
 > - The three turbine efficiencies, generator speed, peripheral coefficient, specific speed.
 > - Reservoir energy, stream power, pumped storage.
 
-Full treatment, derivations and every worked step: [[9.10 Hydroelectric Power Plants]]. Formula sheet and methods: Gas Turbine and Hydroelectric - Formula Sheet.
+Full treatment, derivations and every worked step: [[P4C.10 Hydroelectric Power Plants]]. Formula sheet and methods: Gas Turbine and Hydroelectric - Formula Sheet.
 
 ## 1. Terms
 

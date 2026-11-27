@@ -225,7 +225,7 @@ if (fs.existsSync(PACK_ROOT)) {
     } else {
       if (/\b(Day|Night)\b/i.test(base)) continue;
       if (fm.type !== 'reading-pack') continue;
-      const num = (base.match(/^(\d+(?:\.\d+)*)\s/) || [])[1] || '';
+      const num = (base.match(/^([MPD]\d+[A-Z]?(?:\.\d+)*)\s/) || base.match(/^(\d+(?:\.\d+)*)\s/) || [])[1] || '';
       primers.push({
         path: '_packs/' + safeSubject + '/' + base + '.md',
         title: base, body: body, kind: 'pack', subject: subject, topic: fm.topic || '', num: num

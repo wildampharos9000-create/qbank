@@ -309,7 +309,7 @@ var QBViews = (function () {
   function slugify(t) { return QBUI.slugify(t); }
   // Reading packs (the primer format): notes bundled under _packs/<subject>/,
   // listed under the subject area named in their frontmatter, in note-number order.
-  function numKey(n) { return (n || '').split('.').map(function (x) { return ('0000' + x).slice(-4); }).join('.'); }
+  function numKey(n) { return (n || '').split('.').map(function (x) { return x.replace(/\d+/, function (d) { return ('0000' + d).slice(-4); }); }).join('.'); }
   function packsFor(areaName) {
     return St.primers.filter(function (n) { return n.kind === 'pack' && n.subject === areaName; })
       .sort(function (a, b) { var x = numKey(a.num), y = numKey(b.num); return x < y ? -1 : x > y ? 1 : a.title < b.title ? -1 : 1; });

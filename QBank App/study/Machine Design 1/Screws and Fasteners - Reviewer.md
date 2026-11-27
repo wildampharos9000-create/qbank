@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 > - Stresses in screw fastenings
 > - Preload and resultant bolt load
 
-Full treatment, derivations and every worked step: [[14.5 Screws and Fasteners]].
+Full treatment, derivations and every worked step: [[D5A.5 Screws and Fasteners]].
 
 ## 1. Terms
 

@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 > - The combined cycle gas turbine (CCGT) plant.
 > - Performance: temperatures, works, efficiency, back work ratio, air rate, heat rate, regenerator effectiveness, optimum pressure ratio.
 
-Full treatment, derivations and every worked step: [[9.9 Gas Turbine Power Plants]]. Formula sheet and methods: Gas Turbine and Hydroelectric - Formula Sheet.
+Full treatment, derivations and every worked step: [[P4C.9 Gas Turbine Power Plants]]. Formula sheet and methods: Gas Turbine and Hydroelectric - Formula Sheet.
 
 ## 1. Terms
 

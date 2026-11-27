@@ -22,7 +22,7 @@ semester: 4th Year - 1st Semester
 > - ASME shock and fatigue factors
 > - Torsional rigidity
 
-Full treatment, derivations and every worked step: [[14.3 Shaft Design]].
+Full treatment, derivations and every worked step: [[D5A.3 Shaft Design]].
 
 ## 1. Terms
 

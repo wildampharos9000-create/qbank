@@ -6,7 +6,7 @@ area: Power and Industrial Plant Engineering
 subject: Industrial Plant Engineering
 semester: 4th Year - 2nd Semester
 topic: "ALCO Air Compressor 3 to 36"
-companion: "[[10.2 Air Compressors]]"
+companion: "[[P5B.2 Air Compressors]]"
 board-subject: PIPE
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[10.2 Air Compressors]].
+> - Read first: [[P5B.2 Air Compressors]].
 
 ## Formulas from memory
 

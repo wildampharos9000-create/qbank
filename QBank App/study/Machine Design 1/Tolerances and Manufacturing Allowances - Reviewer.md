@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 > - Tolerance stack-up
 > - Geometric dimensioning and tolerancing
 
-Full treatment, derivations and every worked step: [[14.2 Tolerances and Manufacturing Allowances]].
+Full treatment, derivations and every worked step: [[D5A.2 Tolerances and Manufacturing Allowances]].
 
 ## 1. Terms
 

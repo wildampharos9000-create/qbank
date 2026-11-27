@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 > - Fatigue and cyclic stress
 > - Engineering materials
 
-Full treatment, derivations and every worked step: [[14.1 Introduction to Machine Design]].
+Full treatment, derivations and every worked step: [[D5A.1 Introduction to Machine Design]].
 
 ## 1. Terms
 

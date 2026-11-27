@@ -1,671 +1,671 @@
 {
- "id": "md2-vbelt-rope-chain",
- "title": "V-belt, Rope and Chain Drives",
- "lesson": "Khurmi Ch. 20-21 V-belt, Rope and Chain Drives",
- "subject": "Machine Design 2",
- "reviewer": "15.6 V-belt, Rope and Chain Drives",
- "sections": [
-  {
-   "title": "Formulas from memory",
-   "items": [
+  "id": "md2-vbelt-rope-chain",
+  "title": "V-belt, Rope and Chain Drives",
+  "lesson": "Khurmi Ch. 20-21 V-belt, Rope and Chain Drives",
+  "subject": "Machine Design 2",
+  "reviewer": "D6.6 V-belt, Rope and Chain Drives",
+  "sections": [
     {
-     "id": "VRF1",
-     "type": "recall",
-     "ask": "V-belt or rope tension ratio",
-     "reveal": "$T_1/T_2 = e^{\\mu\\theta\\operatorname{cosec}\\beta}$, β = half groove angle"
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "VRF1",
+          "type": "recall",
+          "ask": "V-belt or rope tension ratio",
+          "reveal": "$T_1/T_2 = e^{\\mu\\theta\\operatorname{cosec}\\beta}$, β = half groove angle"
+        },
+        {
+          "id": "VRF2",
+          "type": "recall",
+          "ask": "V-belt pitch length additions A to E",
+          "reveal": "+36, 43, 56, 79, 92 mm"
+        },
+        {
+          "id": "VRF3",
+          "type": "recall",
+          "ask": "Rope bending stress (Reuleaux)",
+          "reveal": "$\\sigma_b = E_r d_w/D$"
+        },
+        {
+          "id": "VRF4",
+          "type": "recall",
+          "ask": "Acceleration load on a rope",
+          "reveal": "$W_a = (W + w)a/g$"
+        },
+        {
+          "id": "VRF5",
+          "type": "recall",
+          "ask": "Starting load, no slack",
+          "reveal": "$W_{st} = 2(W + w)$"
+        },
+        {
+          "id": "VRF6",
+          "type": "recall",
+          "ask": "Chain pitch circle diameter",
+          "reveal": "$D = p\\operatorname{cosec}(180°/T)$"
+        },
+        {
+          "id": "VRF7",
+          "type": "recall",
+          "ask": "Number of chain links",
+          "reveal": "$K = \\frac{T_1 + T_2}{2} + \\frac{2x}{p} + \\left(\\frac{T_2 - T_1}{2\\pi}\\right)^2\\frac{p}{x}$"
+        },
+        {
+          "id": "VRF8",
+          "type": "recall",
+          "ask": "Chain service factor",
+          "reveal": "$K_S = K_1K_2K_3$ (load, lubrication, rating)"
+        }
+      ]
     },
     {
-     "id": "VRF2",
-     "type": "recall",
-     "ask": "V-belt pitch length additions A to E",
-     "reveal": "+36, 43, 56, 79, 92 mm"
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "VR1",
+          "type": "numeric",
+          "vars": {
+            "P": {
+              "pick": [
+                90,
+                60,
+                75
+              ]
+            },
+            "N1": {
+              "pick": [
+                750,
+                960
+              ]
+            },
+            "N2": {
+              "pick": [
+                250,
+                320
+              ]
+            },
+            "d2": {
+              "pick": [
+                1
+              ]
+            },
+            "x": {
+              "pick": [
+                1.75,
+                2
+              ]
+            },
+            "A": {
+              "pick": [
+                375,
+                300
+              ]
+            },
+            "sig": {
+              "pick": [
+                2.5
+              ]
+            },
+            "g": {
+              "pick": [
+                35,
+                34,
+                38
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.25,
+                0.3
+              ]
+            },
+            "vm": {
+              "pick": [
+                1600,
+                1500
+              ]
+            }
+          },
+          "calc": {
+            "d1": "d2*N2/N1",
+            "th": "pi-2*asin((d2-d1)/(2*x))",
+            "v": "vm/60",
+            "Tc": "A*1e-6*1000*v^2",
+            "T1": "sig*A-Tc",
+            "R": "exp(mu*th/sin(g/2*pi/180))",
+            "Pb": "(T1-T1/R)*v/1000",
+            "n": "P/Pb"
+          },
+          "ensure": [
+            "T1 > 0",
+            "N1 > N2"
+          ],
+          "stem": "A {{P}} kW compressor at {{N2}} r.p.m. is V-belt driven from a {{N1}} r.p.m. motor. Compressor pulley {{d2}} m; centres {{x}} m; belt speed {{vm}} m/min. Each belt: {{A}} mm², 1000 kg/m³, {{sig}} MPa. Groove angle {{g}}°; $\\mu$ = {{mu}}.",
+          "parts": [
+            {
+              "ask": "Find the angle of lap on the motor pulley.",
+              "hint": "$d_1 = d_2N_2/N_1$; $\\theta = \\pi - 2\\alpha$",
+              "work": "$d_1 = {{d1:3}}$ m; $\\theta = {{th:3}}$ rad",
+              "answers": [
+                {
+                  "label": "θ",
+                  "value": "th",
+                  "unit": "rad",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the power per belt and the number of belts (before rounding up).",
+              "hint": "$T_1 = \\sigma A - mv^2$; ratio $e^{\\mu\\theta\\operatorname{cosec}\\beta}$",
+              "work": "$T_C = {{Tc:0}}$; $T_1 = {{T1:1}}$; ratio ${{R:2}}$; per belt ${{Pb:2}}$ kW; $n = {{n:2}}$",
+              "answers": [
+                {
+                  "label": "P_belt",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "n",
+                  "value": "n",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VR2",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                2,
+                3
+              ]
+            },
+            "g": {
+              "pick": [
+                30,
+                34
+              ]
+            },
+            "A": {
+              "pick": [
+                750,
+                600
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.12,
+                0.15
+              ]
+            },
+            "rho": {
+              "pick": [
+                1200,
+                1100
+              ]
+            },
+            "sig": {
+              "pick": [
+                7,
+                6
+              ]
+            },
+            "d": {
+              "pick": [
+                0.3,
+                0.25
+              ]
+            },
+            "N": {
+              "pick": [
+                1500,
+                1200
+              ]
+            }
+          },
+          "calc": {
+            "m": "A*1e-6*rho",
+            "v": "pi*d*N/60",
+            "Tc": "m*v^2",
+            "T": "sig*A",
+            "T1": "T-Tc",
+            "R": "exp(mu*pi/sin(g/2*pi/180))",
+            "P": "n*(T1-T1/R)*v/1000",
+            "Nm": "sqrt(T/(3*m))*60/(pi*d)"
+          },
+          "ensure": [
+            "T1 > 0"
+          ],
+          "stem": "{{n}} V-belts run on equal {{d}} m pulleys at {{N}} r.p.m.; groove angle {{g}}°; each belt {{A}} mm², density {{rho}} kg/m³, safe stress {{sig}} MPa; $\\mu$ = {{mu}}.",
+          "parts": [
+            {
+              "ask": "Find the power transmitted.",
+              "hint": "equal pulleys: $\\theta = \\pi$",
+              "work": "$T_C = {{Tc:0}}$; $T_1 = {{T1:0}}$; ratio ${{R:2}}$; $P = {{P:1}}$ kW",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "P",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the shaft speed for maximum power.",
+              "hint": "$mv^2 = T/3$",
+              "work": "$N = {{Nm:0}}$ r.p.m.",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "Nm",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VR3",
+          "type": "numeric",
+          "vars": {
+            "n": {
+              "pick": [
+                10,
+                12
+              ]
+            },
+            "vm": {
+              "pick": [
+                1500,
+                1200
+              ]
+            },
+            "P": {
+              "pick": [
+                115,
+                100
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.2,
+                0.25
+              ]
+            },
+            "m": {
+              "pick": [
+                0.6,
+                0.5
+              ]
+            }
+          },
+          "calc": {
+            "v": "vm/60",
+            "d": "P*1000/(v*n)",
+            "R": "exp(mu*pi/sin(22.5*pi/180))",
+            "T1": "d*R/(R-1)",
+            "T2": "T1-d",
+            "Tt1": "T1+m*v^2"
+          },
+          "ensure": [
+            "d > 0"
+          ],
+          "stem": "A rope pulley with {{n}} ropes runs at {{vm}} m/min and transmits {{P}} kW. Lap 180°, groove 45°, $\\mu$ = {{mu}}, rope {{m}} kg/m; on the point of slipping.",
+          "parts": [
+            {
+              "ask": "Find $T_1$ and $T_2$ (driving tensions).",
+              "hint": "$T_1 - T_2 = P/(nv)$; ratio $e^{\\mu\\pi\\operatorname{cosec}22.5°}$",
+              "work": "$T_1 - T_2 = {{d:0}}$; ratio ${{R:2}}$; $T_1 = {{T1:0}}$, $T_2 = {{T2:0}}$ N",
+              "answers": [
+                {
+                  "label": "T_1",
+                  "value": "T1",
+                  "unit": "N",
+                  "dp": 0
+                },
+                {
+                  "label": "T_2",
+                  "value": "T2",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the total tight-side tension.",
+              "hint": "add $mv^2$",
+              "work": "$T_{t1} = {{Tt1:0}}$ N",
+              "answers": [
+                {
+                  "label": "T_t1",
+                  "value": "Tt1",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VR4",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "pick": [
+                55,
+                40,
+                60
+              ]
+            },
+            "H": {
+              "pick": [
+                300,
+                250,
+                400
+              ]
+            },
+            "d": {
+              "pick": [
+                38,
+                36,
+                40
+              ]
+            },
+            "vm": {
+              "pick": [
+                500,
+                400
+              ]
+            },
+            "t": {
+              "pick": [
+                10,
+                8
+              ]
+            },
+            "k": {
+              "pick": [
+                100,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "dw": "0.063*d",
+            "A": "0.38*d^2",
+            "w": "0.0363*d^2*H",
+            "Wb": "84000*dw/(k*d)*A",
+            "a": "vm/(60*t)",
+            "Wa": "(W*1000+w)*a/9.81",
+            "FSw": "595*d^2/(W*1000+w+Wb)",
+            "FSa": "595*d^2/(W*1000+w+Wb+Wa)",
+            "FSs": "595*d^2/(2*(W*1000+w)+Wb)"
+          },
+          "ensure": [
+            "FSs > 0"
+          ],
+          "stem": "A {{d}} mm 6 × 19 rope (breaking load 595d² N, weight 0.0363d² N/m, $d_w$ = 0.063d, A = 0.38d²) lifts {{W}} kN from {{H}} m over a sheave {{k}}d in diameter; $E_r$ = 84 GPa. Speed {{vm}} m/min is reached in {{t}} s.",
+          "parts": [
+            {
+              "ask": "Find the rope weight and the equivalent bending load.",
+              "hint": "$W_b = E_r d_w A/D$",
+              "work": "$w = {{w:0}}$ N; $W_b = {{Wb:0}}$ N",
+              "answers": [
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "N",
+                  "dp": 0
+                },
+                {
+                  "label": "W_b",
+                  "value": "Wb",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the factor of safety in normal working and during acceleration.",
+              "hint": "$a = v/60t$; $W_a = (W + w)a/g$",
+              "work": "FS working ${{FSw:2}}$; accelerating ${{FSa:2}}$",
+              "answers": [
+                {
+                  "label": "FS_w",
+                  "value": "FSw",
+                  "unit": "",
+                  "dp": 2
+                },
+                {
+                  "label": "FS_a",
+                  "value": "FSa",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the factor of safety at starting with no slack.",
+              "hint": "$W_{st} = 2(W + w)$",
+              "work": "FS starting ${{FSs:2}}$",
+              "answers": [
+                {
+                  "label": "FS_s",
+                  "value": "FSs",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "VR5",
+          "type": "numeric",
+          "vars": {
+            "p": {
+              "pick": [
+                19.05,
+                15.875,
+                25.4
+              ]
+            },
+            "T1": {
+              "pick": [
+                25,
+                21,
+                19
+              ]
+            },
+            "T2": {
+              "pick": [
+                72,
+                63,
+                57
+              ]
+            },
+            "N": {
+              "pick": [
+                1000,
+                720
+              ]
+            },
+            "c": {
+              "pick": [
+                30,
+                40
+              ]
+            },
+            "P": {
+              "pick": [
+                15,
+                10
+              ]
+            }
+          },
+          "calc": {
+            "D1": "p/sin(pi/T1)",
+            "D2": "p/sin(pi/T2)",
+            "v": "pi*D1*N/60000",
+            "W": "P*1000/v",
+            "x": "c*p-4",
+            "K": "(T1+T2)/2+2*x/p+((T2-T1)/(2*pi))^2*p/x"
+          },
+          "ensure": [
+            "T2 > T1"
+          ],
+          "stem": "A roller chain of pitch {{p}} mm joins a {{T1}}-tooth pinion at {{N}} r.p.m. to a {{T2}}-tooth wheel; {{P}} kW; centre distance {{c}} pitches less 4 mm.",
+          "parts": [
+            {
+              "ask": "Find both pitch circle diameters.",
+              "hint": "$D = p\\operatorname{cosec}(180/T)$",
+              "work": "$D_1 = {{D1:1}}$, $D_2 = {{D2:1}}$ mm",
+              "answers": [
+                {
+                  "label": "D_1",
+                  "value": "D1",
+                  "unit": "mm",
+                  "dp": 1
+                },
+                {
+                  "label": "D_2",
+                  "value": "D2",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the chain speed and the chain load.",
+              "hint": "$v = \\pi D_1N/60$; $W = P/v$",
+              "work": "$v = {{v:2}}$ m/s; $W = {{W:0}}$ N",
+              "answers": [
+                {
+                  "label": "v",
+                  "value": "v",
+                  "unit": "m/s",
+                  "dp": 2
+                },
+                {
+                  "label": "W",
+                  "value": "W",
+                  "unit": "N",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the number of links before rounding.",
+              "hint": "formula, then round up to even",
+              "work": "$x = {{x:1}}$; $K = {{K:2}}$",
+              "answers": [
+                {
+                  "label": "K",
+                  "value": "K",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "VRF3",
-     "type": "recall",
-     "ask": "Rope bending stress (Reuleaux)",
-     "reveal": "$\\sigma_b = E_r d_w/D$"
+      "title": "Terms",
+      "items": [
+        {
+          "id": "VRT1",
+          "type": "recall",
+          "ask": "Lang's lay",
+          "reveal": "Wires twisted the same way as the strands; wear resistant and flexible, but spins."
+        },
+        {
+          "id": "VRT2",
+          "type": "recall",
+          "ask": "Regular (cross) lay",
+          "reveal": "Wires twisted opposite to the strands; the most popular."
+        },
+        {
+          "id": "VRT3",
+          "type": "recall",
+          "ask": "V-flat drive",
+          "reveal": "V-belts on a grooved small pulley and a flat-faced large pulley."
+        },
+        {
+          "id": "VRT4",
+          "type": "recall",
+          "ask": "Angle of articulation",
+          "reveal": "Angle θ/2 a link swings through as it engages the sprocket."
+        },
+        {
+          "id": "VRT5",
+          "type": "recall",
+          "ask": "Silent chain",
+          "reveal": "Inverted tooth chain that corrects for stretch and runs quietly."
+        },
+        {
+          "id": "VRT6",
+          "type": "recall",
+          "ask": "Chordal action",
+          "reveal": "Speed fluctuation from the chain riding a polygon, not a circle."
+        }
+      ]
     },
     {
-     "id": "VRF4",
-     "type": "recall",
-     "ask": "Acceleration load on a rope",
-     "reveal": "$W_a = (W + w)a/g$"
-    },
-    {
-     "id": "VRF5",
-     "type": "recall",
-     "ask": "Starting load, no slack",
-     "reveal": "$W_{st} = 2(W + w)$"
-    },
-    {
-     "id": "VRF6",
-     "type": "recall",
-     "ask": "Chain pitch circle diameter",
-     "reveal": "$D = p\\operatorname{cosec}(180°/T)$"
-    },
-    {
-     "id": "VRF7",
-     "type": "recall",
-     "ask": "Number of chain links",
-     "reveal": "$K = \\frac{T_1 + T_2}{2} + \\frac{2x}{p} + \\left(\\frac{T_2 - T_1}{2\\pi}\\right)^2\\frac{p}{x}$"
-    },
-    {
-     "id": "VRF8",
-     "type": "recall",
-     "ask": "Chain service factor",
-     "reveal": "$K_S = K_1K_2K_3$ (load, lubrication, rating)"
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "VRQ1",
+          "type": "recall",
+          "ask": "Usual V-belt groove angles?",
+          "reveal": "32° to 38°."
+        },
+        {
+          "id": "VRQ2",
+          "type": "recall",
+          "ask": "What does A-914-50 mean?",
+          "reveal": "Type A, inside length 914 mm, standard pitch length (950 mm)."
+        },
+        {
+          "id": "VRQ3",
+          "type": "recall",
+          "ask": "Which wire rope is the standard hoisting rope?",
+          "reveal": "6 × 19."
+        },
+        {
+          "id": "VRQ4",
+          "type": "recall",
+          "ask": "Which rope rests on the groove bottom, wire or fibre?",
+          "reveal": "Wire rope."
+        },
+        {
+          "id": "VRQ5",
+          "type": "recall",
+          "ask": "Speed variation for 11, 17 and 24 sprocket teeth?",
+          "reveal": "About 4%, 1.6% and 1%."
+        },
+        {
+          "id": "VRQ6",
+          "type": "recall",
+          "ask": "Minimum pinion teeth for moderate and high speeds?",
+          "reveal": "17 and 21."
+        },
+        {
+          "id": "VRQ7",
+          "type": "recall",
+          "ask": "Loss of strength from splicing a wire rope?",
+          "reveal": "25 to 30%."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "Problems with fresh numbers",
-   "items": [
-    {
-     "id": "VR1",
-     "type": "numeric",
-     "vars": {
-      "P": {
-       "pick": [
-        90,
-        60,
-        75
-       ]
-      },
-      "N1": {
-       "pick": [
-        750,
-        960
-       ]
-      },
-      "N2": {
-       "pick": [
-        250,
-        320
-       ]
-      },
-      "d2": {
-       "pick": [
-        1
-       ]
-      },
-      "x": {
-       "pick": [
-        1.75,
-        2
-       ]
-      },
-      "A": {
-       "pick": [
-        375,
-        300
-       ]
-      },
-      "sig": {
-       "pick": [
-        2.5
-       ]
-      },
-      "g": {
-       "pick": [
-        35,
-        34,
-        38
-       ]
-      },
-      "mu": {
-       "pick": [
-        0.25,
-        0.3
-       ]
-      },
-      "vm": {
-       "pick": [
-        1600,
-        1500
-       ]
-      }
-     },
-     "calc": {
-      "d1": "d2*N2/N1",
-      "th": "pi-2*asin((d2-d1)/(2*x))",
-      "v": "vm/60",
-      "Tc": "A*1e-6*1000*v^2",
-      "T1": "sig*A-Tc",
-      "R": "exp(mu*th/sin(g/2*pi/180))",
-      "Pb": "(T1-T1/R)*v/1000",
-      "n": "P/Pb"
-     },
-     "ensure": [
-      "T1 > 0",
-      "N1 > N2"
-     ],
-     "stem": "A {{P}} kW compressor at {{N2}} r.p.m. is V-belt driven from a {{N1}} r.p.m. motor. Compressor pulley {{d2}} m; centres {{x}} m; belt speed {{vm}} m/min. Each belt: {{A}} mm², 1000 kg/m³, {{sig}} MPa. Groove angle {{g}}°; $\\mu$ = {{mu}}.",
-     "parts": [
-      {
-       "ask": "Find the angle of lap on the motor pulley.",
-       "hint": "$d_1 = d_2N_2/N_1$; $\\theta = \\pi - 2\\alpha$",
-       "work": "$d_1 = {{d1:3}}$ m; $\\theta = {{th:3}}$ rad",
-       "answers": [
-        {
-         "label": "θ",
-         "value": "th",
-         "unit": "rad",
-         "dp": 3
-        }
-       ]
-      },
-      {
-       "ask": "Find the power per belt and the number of belts (before rounding up).",
-       "hint": "$T_1 = \\sigma A - mv^2$; ratio $e^{\\mu\\theta\\operatorname{cosec}\\beta}$",
-       "work": "$T_C = {{Tc:0}}$; $T_1 = {{T1:1}}$; ratio ${{R:2}}$; per belt ${{Pb:2}}$ kW; $n = {{n:2}}$",
-       "answers": [
-        {
-         "label": "P_belt",
-         "value": "Pb",
-         "unit": "kW",
-         "dp": 2
-        },
-        {
-         "label": "n",
-         "value": "n",
-         "unit": "",
-         "dp": 2
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "VR2",
-     "type": "numeric",
-     "vars": {
-      "n": {
-       "pick": [
-        2,
-        3
-       ]
-      },
-      "g": {
-       "pick": [
-        30,
-        34
-       ]
-      },
-      "A": {
-       "pick": [
-        750,
-        600
-       ]
-      },
-      "mu": {
-       "pick": [
-        0.12,
-        0.15
-       ]
-      },
-      "rho": {
-       "pick": [
-        1200,
-        1100
-       ]
-      },
-      "sig": {
-       "pick": [
-        7,
-        6
-       ]
-      },
-      "d": {
-       "pick": [
-        0.3,
-        0.25
-       ]
-      },
-      "N": {
-       "pick": [
-        1500,
-        1200
-       ]
-      }
-     },
-     "calc": {
-      "m": "A*1e-6*rho",
-      "v": "pi*d*N/60",
-      "Tc": "m*v^2",
-      "T": "sig*A",
-      "T1": "T-Tc",
-      "R": "exp(mu*pi/sin(g/2*pi/180))",
-      "P": "n*(T1-T1/R)*v/1000",
-      "Nm": "sqrt(T/(3*m))*60/(pi*d)"
-     },
-     "ensure": [
-      "T1 > 0"
-     ],
-     "stem": "{{n}} V-belts run on equal {{d}} m pulleys at {{N}} r.p.m.; groove angle {{g}}°; each belt {{A}} mm², density {{rho}} kg/m³, safe stress {{sig}} MPa; $\\mu$ = {{mu}}.",
-     "parts": [
-      {
-       "ask": "Find the power transmitted.",
-       "hint": "equal pulleys: $\\theta = \\pi$",
-       "work": "$T_C = {{Tc:0}}$; $T_1 = {{T1:0}}$; ratio ${{R:2}}$; $P = {{P:1}}$ kW",
-       "answers": [
-        {
-         "label": "P",
-         "value": "P",
-         "unit": "kW",
-         "dp": 1
-        }
-       ]
-      },
-      {
-       "ask": "Find the shaft speed for maximum power.",
-       "hint": "$mv^2 = T/3$",
-       "work": "$N = {{Nm:0}}$ r.p.m.",
-       "answers": [
-        {
-         "label": "N",
-         "value": "Nm",
-         "unit": "rpm",
-         "dp": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "VR3",
-     "type": "numeric",
-     "vars": {
-      "n": {
-       "pick": [
-        10,
-        12
-       ]
-      },
-      "vm": {
-       "pick": [
-        1500,
-        1200
-       ]
-      },
-      "P": {
-       "pick": [
-        115,
-        100
-       ]
-      },
-      "mu": {
-       "pick": [
-        0.2,
-        0.25
-       ]
-      },
-      "m": {
-       "pick": [
-        0.6,
-        0.5
-       ]
-      }
-     },
-     "calc": {
-      "v": "vm/60",
-      "d": "P*1000/(v*n)",
-      "R": "exp(mu*pi/sin(22.5*pi/180))",
-      "T1": "d*R/(R-1)",
-      "T2": "T1-d",
-      "Tt1": "T1+m*v^2"
-     },
-     "ensure": [
-      "d > 0"
-     ],
-     "stem": "A rope pulley with {{n}} ropes runs at {{vm}} m/min and transmits {{P}} kW. Lap 180°, groove 45°, $\\mu$ = {{mu}}, rope {{m}} kg/m; on the point of slipping.",
-     "parts": [
-      {
-       "ask": "Find $T_1$ and $T_2$ (driving tensions).",
-       "hint": "$T_1 - T_2 = P/(nv)$; ratio $e^{\\mu\\pi\\operatorname{cosec}22.5°}$",
-       "work": "$T_1 - T_2 = {{d:0}}$; ratio ${{R:2}}$; $T_1 = {{T1:0}}$, $T_2 = {{T2:0}}$ N",
-       "answers": [
-        {
-         "label": "T_1",
-         "value": "T1",
-         "unit": "N",
-         "dp": 0
-        },
-        {
-         "label": "T_2",
-         "value": "T2",
-         "unit": "N",
-         "dp": 0
-        }
-       ]
-      },
-      {
-       "ask": "Find the total tight-side tension.",
-       "hint": "add $mv^2$",
-       "work": "$T_{t1} = {{Tt1:0}}$ N",
-       "answers": [
-        {
-         "label": "T_t1",
-         "value": "Tt1",
-         "unit": "N",
-         "dp": 0
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "VR4",
-     "type": "numeric",
-     "vars": {
-      "W": {
-       "pick": [
-        55,
-        40,
-        60
-       ]
-      },
-      "H": {
-       "pick": [
-        300,
-        250,
-        400
-       ]
-      },
-      "d": {
-       "pick": [
-        38,
-        36,
-        40
-       ]
-      },
-      "vm": {
-       "pick": [
-        500,
-        400
-       ]
-      },
-      "t": {
-       "pick": [
-        10,
-        8
-       ]
-      },
-      "k": {
-       "pick": [
-        100,
-        80
-       ]
-      }
-     },
-     "calc": {
-      "dw": "0.063*d",
-      "A": "0.38*d^2",
-      "w": "0.0363*d^2*H",
-      "Wb": "84000*dw/(k*d)*A",
-      "a": "vm/(60*t)",
-      "Wa": "(W*1000+w)*a/9.81",
-      "FSw": "595*d^2/(W*1000+w+Wb)",
-      "FSa": "595*d^2/(W*1000+w+Wb+Wa)",
-      "FSs": "595*d^2/(2*(W*1000+w)+Wb)"
-     },
-     "ensure": [
-      "FSs > 0"
-     ],
-     "stem": "A {{d}} mm 6 × 19 rope (breaking load 595d² N, weight 0.0363d² N/m, $d_w$ = 0.063d, A = 0.38d²) lifts {{W}} kN from {{H}} m over a sheave {{k}}d in diameter; $E_r$ = 84 GPa. Speed {{vm}} m/min is reached in {{t}} s.",
-     "parts": [
-      {
-       "ask": "Find the rope weight and the equivalent bending load.",
-       "hint": "$W_b = E_r d_w A/D$",
-       "work": "$w = {{w:0}}$ N; $W_b = {{Wb:0}}$ N",
-       "answers": [
-        {
-         "label": "w",
-         "value": "w",
-         "unit": "N",
-         "dp": 0
-        },
-        {
-         "label": "W_b",
-         "value": "Wb",
-         "unit": "N",
-         "dp": 0
-        }
-       ]
-      },
-      {
-       "ask": "Find the factor of safety in normal working and during acceleration.",
-       "hint": "$a = v/60t$; $W_a = (W + w)a/g$",
-       "work": "FS working ${{FSw:2}}$; accelerating ${{FSa:2}}$",
-       "answers": [
-        {
-         "label": "FS_w",
-         "value": "FSw",
-         "unit": "",
-         "dp": 2
-        },
-        {
-         "label": "FS_a",
-         "value": "FSa",
-         "unit": "",
-         "dp": 2
-        }
-       ]
-      },
-      {
-       "ask": "Find the factor of safety at starting with no slack.",
-       "hint": "$W_{st} = 2(W + w)$",
-       "work": "FS starting ${{FSs:2}}$",
-       "answers": [
-        {
-         "label": "FS_s",
-         "value": "FSs",
-         "unit": "",
-         "dp": 2
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "VR5",
-     "type": "numeric",
-     "vars": {
-      "p": {
-       "pick": [
-        19.05,
-        15.875,
-        25.4
-       ]
-      },
-      "T1": {
-       "pick": [
-        25,
-        21,
-        19
-       ]
-      },
-      "T2": {
-       "pick": [
-        72,
-        63,
-        57
-       ]
-      },
-      "N": {
-       "pick": [
-        1000,
-        720
-       ]
-      },
-      "c": {
-       "pick": [
-        30,
-        40
-       ]
-      },
-      "P": {
-       "pick": [
-        15,
-        10
-       ]
-      }
-     },
-     "calc": {
-      "D1": "p/sin(pi/T1)",
-      "D2": "p/sin(pi/T2)",
-      "v": "pi*D1*N/60000",
-      "W": "P*1000/v",
-      "x": "c*p-4",
-      "K": "(T1+T2)/2+2*x/p+((T2-T1)/(2*pi))^2*p/x"
-     },
-     "ensure": [
-      "T2 > T1"
-     ],
-     "stem": "A roller chain of pitch {{p}} mm joins a {{T1}}-tooth pinion at {{N}} r.p.m. to a {{T2}}-tooth wheel; {{P}} kW; centre distance {{c}} pitches less 4 mm.",
-     "parts": [
-      {
-       "ask": "Find both pitch circle diameters.",
-       "hint": "$D = p\\operatorname{cosec}(180/T)$",
-       "work": "$D_1 = {{D1:1}}$, $D_2 = {{D2:1}}$ mm",
-       "answers": [
-        {
-         "label": "D_1",
-         "value": "D1",
-         "unit": "mm",
-         "dp": 1
-        },
-        {
-         "label": "D_2",
-         "value": "D2",
-         "unit": "mm",
-         "dp": 1
-        }
-       ]
-      },
-      {
-       "ask": "Find the chain speed and the chain load.",
-       "hint": "$v = \\pi D_1N/60$; $W = P/v$",
-       "work": "$v = {{v:2}}$ m/s; $W = {{W:0}}$ N",
-       "answers": [
-        {
-         "label": "v",
-         "value": "v",
-         "unit": "m/s",
-         "dp": 2
-        },
-        {
-         "label": "W",
-         "value": "W",
-         "unit": "N",
-         "dp": 0
-        }
-       ]
-      },
-      {
-       "ask": "Find the number of links before rounding.",
-       "hint": "formula, then round up to even",
-       "work": "$x = {{x:1}}$; $K = {{K:2}}$",
-       "answers": [
-        {
-         "label": "K",
-         "value": "K",
-         "unit": "",
-         "dp": 2
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Terms",
-   "items": [
-    {
-     "id": "VRT1",
-     "type": "recall",
-     "ask": "Lang's lay",
-     "reveal": "Wires twisted the same way as the strands; wear resistant and flexible, but spins."
-    },
-    {
-     "id": "VRT2",
-     "type": "recall",
-     "ask": "Regular (cross) lay",
-     "reveal": "Wires twisted opposite to the strands; the most popular."
-    },
-    {
-     "id": "VRT3",
-     "type": "recall",
-     "ask": "V-flat drive",
-     "reveal": "V-belts on a grooved small pulley and a flat-faced large pulley."
-    },
-    {
-     "id": "VRT4",
-     "type": "recall",
-     "ask": "Angle of articulation",
-     "reveal": "Angle θ/2 a link swings through as it engages the sprocket."
-    },
-    {
-     "id": "VRT5",
-     "type": "recall",
-     "ask": "Silent chain",
-     "reveal": "Inverted tooth chain that corrects for stretch and runs quietly."
-    },
-    {
-     "id": "VRT6",
-     "type": "recall",
-     "ask": "Chordal action",
-     "reveal": "Speed fluctuation from the chain riding a polygon, not a circle."
-    }
-   ]
-  },
-  {
-   "title": "Theory check",
-   "items": [
-    {
-     "id": "VRQ1",
-     "type": "recall",
-     "ask": "Usual V-belt groove angles?",
-     "reveal": "32° to 38°."
-    },
-    {
-     "id": "VRQ2",
-     "type": "recall",
-     "ask": "What does A-914-50 mean?",
-     "reveal": "Type A, inside length 914 mm, standard pitch length (950 mm)."
-    },
-    {
-     "id": "VRQ3",
-     "type": "recall",
-     "ask": "Which wire rope is the standard hoisting rope?",
-     "reveal": "6 × 19."
-    },
-    {
-     "id": "VRQ4",
-     "type": "recall",
-     "ask": "Which rope rests on the groove bottom, wire or fibre?",
-     "reveal": "Wire rope."
-    },
-    {
-     "id": "VRQ5",
-     "type": "recall",
-     "ask": "Speed variation for 11, 17 and 24 sprocket teeth?",
-     "reveal": "About 4%, 1.6% and 1%."
-    },
-    {
-     "id": "VRQ6",
-     "type": "recall",
-     "ask": "Minimum pinion teeth for moderate and high speeds?",
-     "reveal": "17 and 21."
-    },
-    {
-     "id": "VRQ7",
-     "type": "recall",
-     "ask": "Loss of strength from splicing a wire rope?",
-     "reveal": "25 to 30%."
-    }
-   ]
-  }
- ]
+  ]
 }

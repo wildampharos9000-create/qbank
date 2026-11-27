@@ -6,7 +6,7 @@ area: Power and Industrial Plant Engineering
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "ALCO Variable Load Problems 1 to 4"
-companion: "[[9.7 Variable Load Problems]]"
+companion: "[[P4C.7 Variable Load Problems]]"
 board-subject: PIPE
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[9.7 Variable Load Problems]].
+> - Read first: [[P4C.7 Variable Load Problems]].
 
 ## Formulas from memory
 

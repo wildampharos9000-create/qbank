@@ -24,7 +24,7 @@ semester: 4th Year - 1st Semester
 > - Extension and torsion springs
 > - Leaf springs and nipping
 
-Full treatment, derivations and every worked step: [[14.7 Mechanical Springs]].
+Full treatment, derivations and every worked step: [[D5A.7 Mechanical Springs]].
 
 ## 1. Terms
 

@@ -1,98 +1,674 @@
 {
- "id": "md1-fatigue",
- "title": "Variable Stresses and Fatigue",
- "lesson": "Khurmi Ch. 6 Variable Stresses in Machine Parts",
- "subject": "Machine Design 1",
- "reviewer": "14.8 Variable Stresses and Fatigue",
- "sections": [
-  {"title": "Formulas from memory", "items": [
-   {"id": "FAF1", "type": "recall", "ask": "Mean and variable stress", "reveal": "$\\sigma_m = (\\sigma_{\\max} + \\sigma_{\\min})/2$; $\\sigma_v = (\\sigma_{\\max} - \\sigma_{\\min})/2$"},
-   {"id": "FAF2", "type": "recall", "ask": "Stress ratio, reversed and repeated values", "reveal": "$R = \\sigma_{\\min}/\\sigma_{\\max}$; $-1$ reversed, $0$ repeated"},
-   {"id": "FAF3", "type": "recall", "ask": "Endurance limit from ultimate strength (Khurmi)", "reveal": "steel $0.5\\sigma_u$; cast steel $0.4\\sigma_u$; cast iron $0.35\\sigma_u$; non-ferrous $0.3\\sigma_u$"},
-   {"id": "FAF4", "type": "recall", "ask": "Load correction factors (Khurmi)", "reveal": "bending $K_b = 1$; axial $K_a = 0.8$; torsion $K_s = 0.55$ ductile, $0.8$ brittle"},
-   {"id": "FAF5", "type": "recall", "ask": "Size factor steps (Khurmi)", "reveal": "1.0 at 7.657 mm; 0.85 up to 50 mm; 0.75 above 50 mm"},
-   {"id": "FAF6", "type": "recall", "ask": "Stress concentration at an elliptical hole", "reveal": "$K_t = 1 + 2a/b$; circular hole $K_t = 3$"},
-   {"id": "FAF7", "type": "recall", "ask": "Fatigue stress concentration factor from notch sensitivity", "reveal": "$K_f = 1 + q(K_t - 1)$"},
-   {"id": "FAF8", "type": "recall", "ask": "Gerber relation", "reveal": "$1/F.S. = (\\sigma_m/\\sigma_u)^2 F.S. + \\sigma_v/\\sigma_e$"},
-   {"id": "FAF9", "type": "recall", "ask": "Goodman relation with stress concentration", "reveal": "$1/F.S. = \\sigma_m/\\sigma_u + K_f\\sigma_v/(\\sigma_e K_{sur} K_{sz})$"},
-   {"id": "FAF10", "type": "recall", "ask": "Soderberg relation with stress concentration", "reveal": "$1/F.S. = \\sigma_m/\\sigma_y + K_f\\sigma_v/(\\sigma_e K_{sur} K_{sz})$"},
-   {"id": "FAF11", "type": "recall", "ask": "Equivalent normal stress (Soderberg form)", "reveal": "$\\sigma_{ne} = \\sigma_m + \\sigma_v\\,\\sigma_y K_f/(\\sigma_e K_{sur} K_{sz})$"},
-   {"id": "FAF12", "type": "recall", "ask": "Combined variable bending and torsion, ductile shaft", "reveal": "$\\tfrac{1}{2}\\sqrt{\\sigma_{ne}^2 + 4\\tau_{es}^2} = \\tau_y/F.S.$"}
-  ]},
-  {"title": "Problems with fresh numbers", "items": [
-   {"id": "FA1", "type": "numeric",
-    "vars": {"b": {"pick": [100, 120, 150]}, "Wmax": {"pick": [200, 250, 300]}, "Wmin": {"pick": [50, 100, 150]}, "se": {"pick": [200, 225, 250]}, "sy": {"pick": [280, 300, 320]}, "FS": {"pick": [1.5, 2]}},
-    "calc": {"Wm": "(Wmax+Wmin)/2", "Wv": "(Wmax-Wmin)/2", "t": "FS*(Wm*1000/(b*sy) + Wv*1000/(b*se))"},
-    "ensure": ["Wmin < Wmax", "t < 40"],
-    "stem": "A uniform plate {{b}} mm wide carries a tensile load that varies from {{Wmin}} kN to {{Wmax}} kN. Endurance limit {{se}} MPa, yield point {{sy}} MPa, factor of safety {{FS}} on yield. Use Soderberg.",
-    "parts": [
-     {"ask": "Find the mean and variable loads.", "hint": "$W_m = (W_{\\max}+W_{\\min})/2$", "work": "$W_m = ({{Wmax}} + {{Wmin}})/2 = {{Wm:1}}$ kN; $W_v = ({{Wmax}} - {{Wmin}})/2 = {{Wv:1}}$ kN", "answers": [{"label": "W_m", "value": "Wm", "unit": "kN", "dp": 1}, {"label": "W_v", "value": "Wv", "unit": "kN", "dp": 1}]},
-     {"ask": "Find the plate thickness.", "hint": "$1/F.S. = W_m/(bt\\sigma_y) + W_v/(bt\\sigma_e)$", "work": "$t = {{FS}}\\,[{{Wm:1}} \\times 10^3/({{b}} \\times {{sy}}) + {{Wv:1}} \\times 10^3/({{b}} \\times {{se}})] = {{t:2}}$ mm", "answers": [{"label": "t", "value": "t", "unit": "mm", "dp": 2}]}
-    ]},
-   {"id": "FA2", "type": "numeric",
-    "vars": {"se": {"pick": [240, 265, 290]}, "sy": {"pick": [320, 350, 380]}, "Wmax": {"pick": [500, 600, 700]}, "Wmin": {"pick": [-300, -200, -100]}, "Kf": {"pick": [1.5, 1.65, 1.8]}, "FS": {"pick": [2]}},
-    "calc": {"Wm": "(Wmax+Wmin)/2", "Wv": "(Wmax-Wmin)/2", "d": "sqrt(FS*(Wm*1000/(pi/4)/sy + Kf*Wv*1000/(pi/4)/se))"},
-    "ensure": ["Wm > 0"],
-    "stem": "A ductile rod carries an axial load that varies from {{Wmin}} kN to {{Wmax}} kN (negative = compression). $\\sigma_e$ = {{se}} MPa, $\\sigma_y$ = {{sy}} MPa, $K_f$ = {{Kf}}, factor of safety {{FS}}. Use Soderberg.",
-    "parts": [
-     {"ask": "Find the diameter of the rod.", "hint": "$1/F.S. = \\sigma_m/\\sigma_y + K_f\\sigma_v/\\sigma_e$, $A = \\pi d^2/4$", "work": "$W_m = {{Wm:0}}$ kN, $W_v = {{Wv:0}}$ kN; $d^2 = {{FS}}[{{Wm:0}} \\times 10^3/(0.7854 \\times {{sy}}) + {{Kf}} \\times {{Wv:0}} \\times 10^3/(0.7854 \\times {{se}})]$; $d = {{d:1}}$ mm", "answers": [{"label": "d", "value": "d", "unit": "mm", "dp": 1}]}
-    ]},
-   {"id": "FA3", "type": "numeric",
-    "vars": {"d": {"pick": [40, 45, 50, 55]}, "su": {"pick": [600, 630, 660]}, "Tmax": {"pick": [1500, 2000, 2500]}, "Tmin": {"pick": [-1000, -800, -500]}, "sy": {"pick": [480, 510]}},
-    "calc": {"Tm": "(Tmax+Tmin)/2", "Tv": "(Tmax-Tmin)/2", "tm": "16*Tm*1000/(pi*d^3)", "tv": "16*Tv*1000/(pi*d^3)", "te": "0.275*su", "ty": "0.5*sy", "FSx": "1/(tm/ty + tv/(te*0.87*0.85))"},
-    "ensure": ["FSx > 0.8"],
-    "stem": "A {{d}} mm carbon steel shaft ($\\sigma_u$ = {{su}} MPa, $\\sigma_y$ = {{sy}} MPa) carries a torque that fluctuates between {{Tmax}} N·m and {{Tmin}} N·m. Take $\\tau_e = 0.55(0.5\\sigma_u)$, $\\tau_y = 0.5\\sigma_y$, $K_{sur}$ = 0.87, $K_{sz}$ = 0.85, $K_{fs}$ = 1. Use Soderberg.",
-    "parts": [
-     {"ask": "Find the mean and variable shear stresses.", "hint": "$\\tau = 16T/(\\pi d^3)$", "work": "$T_m = {{Tm:0}}$ N·m, $\\tau_m = {{tm:2}}$ MPa; $T_v = {{Tv:0}}$ N·m, $\\tau_v = {{tv:2}}$ MPa", "answers": [{"label": "tau_m", "value": "tm", "unit": "MPa", "dp": 2}, {"label": "tau_v", "value": "tv", "unit": "MPa", "dp": 2}]},
-     {"ask": "Find the factor of safety.", "hint": "$1/F.S. = \\tau_m/\\tau_y + \\tau_v/(\\tau_e K_{sur} K_{sz})$", "work": "$\\tau_e = {{te:2}}$ MPa, $\\tau_y = {{ty:1}}$ MPa; $F.S. = 1/[{{tm:2}}/{{ty:1}} + {{tv:2}}/({{te:2}} \\times 0.87 \\times 0.85)] = {{FSx:2}}$", "answers": [{"label": "F.S.", "value": "FSx", "unit": "", "dp": 2}]}
-    ]},
-   {"id": "FA4", "type": "numeric",
-    "vars": {"s1": {"pick": [250, 300, 350]}, "s2": {"pick": [-100, -150, -200]}, "FS": {"pick": [1.5, 2]}},
-    "calc": {"sm": "(s1+s2)/2", "sv": "(s1-s2)/2", "suG": "FS*(sm + sv/0.5)", "suS": "FS*(sm/0.55 + sv/0.5)"},
-    "ensure": ["sm > 0"],
-    "stem": "A bending stress fluctuates between {{s1}} MPa and {{s2}} MPa. Take $\\sigma_y = 0.55\\sigma_u$, $\\sigma_e = 0.5\\sigma_u$ and a factor of safety of {{FS}}.",
-    "parts": [
-     {"ask": "Find the minimum ultimate strength by Goodman.", "hint": "$1/F.S. = \\sigma_m/\\sigma_u + \\sigma_v/(0.5\\sigma_u)$", "work": "$\\sigma_m = {{sm:1}}$, $\\sigma_v = {{sv:1}}$ MPa; $\\sigma_u = {{FS}}({{sm:1}} + {{sv:1}}/0.5) = {{suG:1}}$ MPa", "answers": [{"label": "sigma_u", "value": "suG", "unit": "MPa", "dp": 1}]},
-     {"ask": "Find the minimum ultimate strength by Soderberg.", "hint": "$1/F.S. = \\sigma_m/(0.55\\sigma_u) + \\sigma_v/(0.5\\sigma_u)$", "work": "$\\sigma_u = {{FS}}({{sm:1}}/0.55 + {{sv:1}}/0.5) = {{suS:1}}$ MPa", "answers": [{"label": "sigma_u", "value": "suS", "unit": "MPa", "dp": 1}]}
-    ]},
-   {"id": "FA5", "type": "numeric",
-    "vars": {"W": {"pick": [120, 150, 180, 200]}, "su": {"pick": [900, 1000, 1070]}, "Ka": {"pick": [0.7, 0.8]}, "Ksur": {"pick": [0.8, 0.85]}, "FS": {"pick": [2]}},
-    "calc": {"sea": "0.5*su*Ka", "d": "sqrt(FS*W*1000/(0.7854*sea*Ksur*0.85))"},
-    "ensure": ["d > 7.657"],
-    "stem": "A steel rod carries a completely reversed axial load of {{W}} kN. $\\sigma_u$ = {{su}} MPa, $\\sigma_e = 0.5\\sigma_u$, axial load factor {{Ka}}, surface factor {{Ksur}}, size factor 0.85, no stress concentration, factor of safety {{FS}}.",
-    "parts": [
-     {"ask": "Find the endurance limit for reversed axial load.", "hint": "$\\sigma_{ea} = 0.5\\sigma_u K_a$", "work": "$\\sigma_{ea} = 0.5 \\times {{su}} \\times {{Ka}} = {{sea:1}}$ MPa", "answers": [{"label": "sigma_ea", "value": "sea", "unit": "MPa", "dp": 1}]},
-     {"ask": "Find the rod diameter.", "hint": "$\\sigma_m = 0$; $1/F.S. = \\sigma_v/(\\sigma_{ea}K_{sur}K_{sz})$", "work": "$d^2 = {{FS}} \\times {{W}} \\times 10^3/(0.7854 \\times {{sea:1}} \\times {{Ksur}} \\times 0.85)$; $d = {{d:1}}$ mm", "answers": [{"label": "d", "value": "d", "unit": "mm", "dp": 1}]}
-    ]},
-   {"id": "FA6", "type": "numeric",
-    "vars": {"b": {"pick": [50, 60, 80]}, "dh": {"pick": [10, 12, 15]}, "t": {"pick": [8, 10, 12]}, "W": {"pick": [10, 12, 15]}, "Kt": {"pick": [2.5]}, "q": {"pick": [0.8, 0.9]}},
-    "calc": {"A": "(b-dh)*t", "sn": "W*1000/A", "smax": "Kt*sn", "Kf": "1+q*(Kt-1)"},
-    "ensure": ["dh/b <= 0.25", "dh/b >= 0.15"],
-    "stem": "A plate {{b}} mm × {{t}} mm has a central hole of {{dh}} mm and carries {{W}} kN in tension. Take $K_t$ = {{Kt}} from Table 6.1 and notch sensitivity {{q}}.",
-    "parts": [
-     {"ask": "Find the nominal stress on the net section.", "hint": "$A = (b - d)t$", "work": "$A = ({{b}} - {{dh}})({{t}}) = {{A:0}}$ mm²; $\\sigma = {{W}} \\times 10^3/{{A:0}} = {{sn:2}}$ MPa", "answers": [{"label": "sigma_nom", "value": "sn", "unit": "MPa", "dp": 2}]},
-     {"ask": "Find the peak static stress and the fatigue factor.", "hint": "$\\sigma_{\\max} = K_t\\sigma$; $K_f = 1 + q(K_t - 1)$", "work": "$\\sigma_{\\max} = {{Kt}} \\times {{sn:2}} = {{smax:2}}$ MPa; $K_f = 1 + {{q}}({{Kt}} - 1) = {{Kf:2}}$", "answers": [{"label": "sigma_max", "value": "smax", "unit": "MPa", "dp": 2}, {"label": "K_f", "value": "Kf", "unit": "", "dp": 2}]}
-    ]}
-  ]},
-  {"title": "Terms", "items": [
-   {"id": "FAT1", "type": "recall", "ask": "Fatigue", "reveal": "Failure under repeated stress below the yield point, by a crack that grows a little each cycle."},
-   {"id": "FAT2", "type": "recall", "ask": "Endurance limit", "reveal": "Maximum completely reversed bending stress a polished standard specimen withstands for an infinite number of cycles (about $10^7$)."},
-   {"id": "FAT3", "type": "recall", "ask": "Completely reversed stress", "reveal": "Stress that varies from a compressive value to the same tensile value; $R = -1$."},
-   {"id": "FAT4", "type": "recall", "ask": "Repeated stress", "reveal": "Stress that varies from zero to a maximum; $R = 0$, $\\sigma_m = \\sigma_v$."},
-   {"id": "FAT5", "type": "recall", "ask": "Fluctuating stress", "reveal": "Stress that varies between two values of the same sign."},
-   {"id": "FAT6", "type": "recall", "ask": "Theoretical stress concentration factor", "reveal": "Maximum stress at the notch divided by the nominal stress on the net section; depends on geometry only."},
-   {"id": "FAT7", "type": "recall", "ask": "Notch sensitivity", "reveal": "Degree to which the theoretical stress concentration is actually reached in fatigue; $q = (K_f - 1)/(K_t - 1)$."},
-   {"id": "FAT8", "type": "recall", "ask": "Soderberg line", "reveal": "Straight line from $\\sigma_e$ to $\\sigma_y$ on the mean stress and variable stress plane; design on yield."},
-   {"id": "FAT9", "type": "recall", "ask": "Goodman line", "reveal": "Straight line from $\\sigma_e$ to $\\sigma_u$; design on ultimate strength."},
-   {"id": "FAT10", "type": "recall", "ask": "Gerber parabola", "reveal": "Parabola from $\\sigma_e$ to $\\sigma_u$; closest to test data for ductile metals."}
-  ]},
-  {"title": "Theory check", "items": [
-   {"id": "FAQ1", "type": "recall", "ask": "Which of Gerber, Goodman and Soderberg is the most conservative?", "reveal": "Soderberg: its line ends at the yield strength, so it needs the strongest material or the largest section."},
-   {"id": "FAQ2", "type": "recall", "ask": "For a ductile part, which stress gets the fatigue stress concentration factor?", "reveal": "The variable stress only. For a brittle part, $K_t$ also multiplies the mean stress."},
-   {"id": "FAQ3", "type": "recall", "ask": "Why is stress concentration serious in fatigue even for ductile materials?", "reveal": "Local yielding relieves a static peak but cannot stop a fatigue crack starting wherever the local stress exceeds the endurance limit."},
-   {"id": "FAQ4", "type": "recall", "ask": "Does a compressive mean stress shorten fatigue life?", "reveal": "Hardly: tests show failure depends little on a compressive mean stress but strongly on a tensile one."},
-   {"id": "FAQ5", "type": "recall", "ask": "Name four ways to raise the fatigue strength of a part.", "reveal": "Gradual changes of section with fillets; smooth surface finish; protection from corrosion; residual compressive surface stress (shot peening, rolling, surface hardening)."},
-   {"id": "FAQ6", "type": "recall", "ask": "Why does a larger part have a lower endurance limit?", "reveal": "It contains more material and more defects, so a crack is more likely to start; hence the size factor below 1."}
-  ]}
- ]
+  "id": "md1-fatigue",
+  "title": "Variable Stresses and Fatigue",
+  "lesson": "Khurmi Ch. 6 Variable Stresses in Machine Parts",
+  "subject": "Machine Design 1",
+  "reviewer": "D5A.8 Variable Stresses and Fatigue",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "FAF1",
+          "type": "recall",
+          "ask": "Mean and variable stress",
+          "reveal": "$\\sigma_m = (\\sigma_{\\max} + \\sigma_{\\min})/2$; $\\sigma_v = (\\sigma_{\\max} - \\sigma_{\\min})/2$"
+        },
+        {
+          "id": "FAF2",
+          "type": "recall",
+          "ask": "Stress ratio, reversed and repeated values",
+          "reveal": "$R = \\sigma_{\\min}/\\sigma_{\\max}$; $-1$ reversed, $0$ repeated"
+        },
+        {
+          "id": "FAF3",
+          "type": "recall",
+          "ask": "Endurance limit from ultimate strength (Khurmi)",
+          "reveal": "steel $0.5\\sigma_u$; cast steel $0.4\\sigma_u$; cast iron $0.35\\sigma_u$; non-ferrous $0.3\\sigma_u$"
+        },
+        {
+          "id": "FAF4",
+          "type": "recall",
+          "ask": "Load correction factors (Khurmi)",
+          "reveal": "bending $K_b = 1$; axial $K_a = 0.8$; torsion $K_s = 0.55$ ductile, $0.8$ brittle"
+        },
+        {
+          "id": "FAF5",
+          "type": "recall",
+          "ask": "Size factor steps (Khurmi)",
+          "reveal": "1.0 at 7.657 mm; 0.85 up to 50 mm; 0.75 above 50 mm"
+        },
+        {
+          "id": "FAF6",
+          "type": "recall",
+          "ask": "Stress concentration at an elliptical hole",
+          "reveal": "$K_t = 1 + 2a/b$; circular hole $K_t = 3$"
+        },
+        {
+          "id": "FAF7",
+          "type": "recall",
+          "ask": "Fatigue stress concentration factor from notch sensitivity",
+          "reveal": "$K_f = 1 + q(K_t - 1)$"
+        },
+        {
+          "id": "FAF8",
+          "type": "recall",
+          "ask": "Gerber relation",
+          "reveal": "$1/F.S. = (\\sigma_m/\\sigma_u)^2 F.S. + \\sigma_v/\\sigma_e$"
+        },
+        {
+          "id": "FAF9",
+          "type": "recall",
+          "ask": "Goodman relation with stress concentration",
+          "reveal": "$1/F.S. = \\sigma_m/\\sigma_u + K_f\\sigma_v/(\\sigma_e K_{sur} K_{sz})$"
+        },
+        {
+          "id": "FAF10",
+          "type": "recall",
+          "ask": "Soderberg relation with stress concentration",
+          "reveal": "$1/F.S. = \\sigma_m/\\sigma_y + K_f\\sigma_v/(\\sigma_e K_{sur} K_{sz})$"
+        },
+        {
+          "id": "FAF11",
+          "type": "recall",
+          "ask": "Equivalent normal stress (Soderberg form)",
+          "reveal": "$\\sigma_{ne} = \\sigma_m + \\sigma_v\\,\\sigma_y K_f/(\\sigma_e K_{sur} K_{sz})$"
+        },
+        {
+          "id": "FAF12",
+          "type": "recall",
+          "ask": "Combined variable bending and torsion, ductile shaft",
+          "reveal": "$\\tfrac{1}{2}\\sqrt{\\sigma_{ne}^2 + 4\\tau_{es}^2} = \\tau_y/F.S.$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "FA1",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                100,
+                120,
+                150
+              ]
+            },
+            "Wmax": {
+              "pick": [
+                200,
+                250,
+                300
+              ]
+            },
+            "Wmin": {
+              "pick": [
+                50,
+                100,
+                150
+              ]
+            },
+            "se": {
+              "pick": [
+                200,
+                225,
+                250
+              ]
+            },
+            "sy": {
+              "pick": [
+                280,
+                300,
+                320
+              ]
+            },
+            "FS": {
+              "pick": [
+                1.5,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "Wm": "(Wmax+Wmin)/2",
+            "Wv": "(Wmax-Wmin)/2",
+            "t": "FS*(Wm*1000/(b*sy) + Wv*1000/(b*se))"
+          },
+          "ensure": [
+            "Wmin < Wmax",
+            "t < 40"
+          ],
+          "stem": "A uniform plate {{b}} mm wide carries a tensile load that varies from {{Wmin}} kN to {{Wmax}} kN. Endurance limit {{se}} MPa, yield point {{sy}} MPa, factor of safety {{FS}} on yield. Use Soderberg.",
+          "parts": [
+            {
+              "ask": "Find the mean and variable loads.",
+              "hint": "$W_m = (W_{\\max}+W_{\\min})/2$",
+              "work": "$W_m = ({{Wmax}} + {{Wmin}})/2 = {{Wm:1}}$ kN; $W_v = ({{Wmax}} - {{Wmin}})/2 = {{Wv:1}}$ kN",
+              "answers": [
+                {
+                  "label": "W_m",
+                  "value": "Wm",
+                  "unit": "kN",
+                  "dp": 1
+                },
+                {
+                  "label": "W_v",
+                  "value": "Wv",
+                  "unit": "kN",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the plate thickness.",
+              "hint": "$1/F.S. = W_m/(bt\\sigma_y) + W_v/(bt\\sigma_e)$",
+              "work": "$t = {{FS}}\\,[{{Wm:1}} \\times 10^3/({{b}} \\times {{sy}}) + {{Wv:1}} \\times 10^3/({{b}} \\times {{se}})] = {{t:2}}$ mm",
+              "answers": [
+                {
+                  "label": "t",
+                  "value": "t",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA2",
+          "type": "numeric",
+          "vars": {
+            "se": {
+              "pick": [
+                240,
+                265,
+                290
+              ]
+            },
+            "sy": {
+              "pick": [
+                320,
+                350,
+                380
+              ]
+            },
+            "Wmax": {
+              "pick": [
+                500,
+                600,
+                700
+              ]
+            },
+            "Wmin": {
+              "pick": [
+                -300,
+                -200,
+                -100
+              ]
+            },
+            "Kf": {
+              "pick": [
+                1.5,
+                1.65,
+                1.8
+              ]
+            },
+            "FS": {
+              "pick": [
+                2
+              ]
+            }
+          },
+          "calc": {
+            "Wm": "(Wmax+Wmin)/2",
+            "Wv": "(Wmax-Wmin)/2",
+            "d": "sqrt(FS*(Wm*1000/(pi/4)/sy + Kf*Wv*1000/(pi/4)/se))"
+          },
+          "ensure": [
+            "Wm > 0"
+          ],
+          "stem": "A ductile rod carries an axial load that varies from {{Wmin}} kN to {{Wmax}} kN (negative = compression). $\\sigma_e$ = {{se}} MPa, $\\sigma_y$ = {{sy}} MPa, $K_f$ = {{Kf}}, factor of safety {{FS}}. Use Soderberg.",
+          "parts": [
+            {
+              "ask": "Find the diameter of the rod.",
+              "hint": "$1/F.S. = \\sigma_m/\\sigma_y + K_f\\sigma_v/\\sigma_e$, $A = \\pi d^2/4$",
+              "work": "$W_m = {{Wm:0}}$ kN, $W_v = {{Wv:0}}$ kN; $d^2 = {{FS}}[{{Wm:0}} \\times 10^3/(0.7854 \\times {{sy}}) + {{Kf}} \\times {{Wv:0}} \\times 10^3/(0.7854 \\times {{se}})]$; $d = {{d:1}}$ mm",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA3",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                40,
+                45,
+                50,
+                55
+              ]
+            },
+            "su": {
+              "pick": [
+                600,
+                630,
+                660
+              ]
+            },
+            "Tmax": {
+              "pick": [
+                1500,
+                2000,
+                2500
+              ]
+            },
+            "Tmin": {
+              "pick": [
+                -1000,
+                -800,
+                -500
+              ]
+            },
+            "sy": {
+              "pick": [
+                480,
+                510
+              ]
+            }
+          },
+          "calc": {
+            "Tm": "(Tmax+Tmin)/2",
+            "Tv": "(Tmax-Tmin)/2",
+            "tm": "16*Tm*1000/(pi*d^3)",
+            "tv": "16*Tv*1000/(pi*d^3)",
+            "te": "0.275*su",
+            "ty": "0.5*sy",
+            "FSx": "1/(tm/ty + tv/(te*0.87*0.85))"
+          },
+          "ensure": [
+            "FSx > 0.8"
+          ],
+          "stem": "A {{d}} mm carbon steel shaft ($\\sigma_u$ = {{su}} MPa, $\\sigma_y$ = {{sy}} MPa) carries a torque that fluctuates between {{Tmax}} N·m and {{Tmin}} N·m. Take $\\tau_e = 0.55(0.5\\sigma_u)$, $\\tau_y = 0.5\\sigma_y$, $K_{sur}$ = 0.87, $K_{sz}$ = 0.85, $K_{fs}$ = 1. Use Soderberg.",
+          "parts": [
+            {
+              "ask": "Find the mean and variable shear stresses.",
+              "hint": "$\\tau = 16T/(\\pi d^3)$",
+              "work": "$T_m = {{Tm:0}}$ N·m, $\\tau_m = {{tm:2}}$ MPa; $T_v = {{Tv:0}}$ N·m, $\\tau_v = {{tv:2}}$ MPa",
+              "answers": [
+                {
+                  "label": "tau_m",
+                  "value": "tm",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "tau_v",
+                  "value": "tv",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the factor of safety.",
+              "hint": "$1/F.S. = \\tau_m/\\tau_y + \\tau_v/(\\tau_e K_{sur} K_{sz})$",
+              "work": "$\\tau_e = {{te:2}}$ MPa, $\\tau_y = {{ty:1}}$ MPa; $F.S. = 1/[{{tm:2}}/{{ty:1}} + {{tv:2}}/({{te:2}} \\times 0.87 \\times 0.85)] = {{FSx:2}}$",
+              "answers": [
+                {
+                  "label": "F.S.",
+                  "value": "FSx",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA4",
+          "type": "numeric",
+          "vars": {
+            "s1": {
+              "pick": [
+                250,
+                300,
+                350
+              ]
+            },
+            "s2": {
+              "pick": [
+                -100,
+                -150,
+                -200
+              ]
+            },
+            "FS": {
+              "pick": [
+                1.5,
+                2
+              ]
+            }
+          },
+          "calc": {
+            "sm": "(s1+s2)/2",
+            "sv": "(s1-s2)/2",
+            "suG": "FS*(sm + sv/0.5)",
+            "suS": "FS*(sm/0.55 + sv/0.5)"
+          },
+          "ensure": [
+            "sm > 0"
+          ],
+          "stem": "A bending stress fluctuates between {{s1}} MPa and {{s2}} MPa. Take $\\sigma_y = 0.55\\sigma_u$, $\\sigma_e = 0.5\\sigma_u$ and a factor of safety of {{FS}}.",
+          "parts": [
+            {
+              "ask": "Find the minimum ultimate strength by Goodman.",
+              "hint": "$1/F.S. = \\sigma_m/\\sigma_u + \\sigma_v/(0.5\\sigma_u)$",
+              "work": "$\\sigma_m = {{sm:1}}$, $\\sigma_v = {{sv:1}}$ MPa; $\\sigma_u = {{FS}}({{sm:1}} + {{sv:1}}/0.5) = {{suG:1}}$ MPa",
+              "answers": [
+                {
+                  "label": "sigma_u",
+                  "value": "suG",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum ultimate strength by Soderberg.",
+              "hint": "$1/F.S. = \\sigma_m/(0.55\\sigma_u) + \\sigma_v/(0.5\\sigma_u)$",
+              "work": "$\\sigma_u = {{FS}}({{sm:1}}/0.55 + {{sv:1}}/0.5) = {{suS:1}}$ MPa",
+              "answers": [
+                {
+                  "label": "sigma_u",
+                  "value": "suS",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA5",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "pick": [
+                120,
+                150,
+                180,
+                200
+              ]
+            },
+            "su": {
+              "pick": [
+                900,
+                1000,
+                1070
+              ]
+            },
+            "Ka": {
+              "pick": [
+                0.7,
+                0.8
+              ]
+            },
+            "Ksur": {
+              "pick": [
+                0.8,
+                0.85
+              ]
+            },
+            "FS": {
+              "pick": [
+                2
+              ]
+            }
+          },
+          "calc": {
+            "sea": "0.5*su*Ka",
+            "d": "sqrt(FS*W*1000/(0.7854*sea*Ksur*0.85))"
+          },
+          "ensure": [
+            "d > 7.657"
+          ],
+          "stem": "A steel rod carries a completely reversed axial load of {{W}} kN. $\\sigma_u$ = {{su}} MPa, $\\sigma_e = 0.5\\sigma_u$, axial load factor {{Ka}}, surface factor {{Ksur}}, size factor 0.85, no stress concentration, factor of safety {{FS}}.",
+          "parts": [
+            {
+              "ask": "Find the endurance limit for reversed axial load.",
+              "hint": "$\\sigma_{ea} = 0.5\\sigma_u K_a$",
+              "work": "$\\sigma_{ea} = 0.5 \\times {{su}} \\times {{Ka}} = {{sea:1}}$ MPa",
+              "answers": [
+                {
+                  "label": "sigma_ea",
+                  "value": "sea",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the rod diameter.",
+              "hint": "$\\sigma_m = 0$; $1/F.S. = \\sigma_v/(\\sigma_{ea}K_{sur}K_{sz})$",
+              "work": "$d^2 = {{FS}} \\times {{W}} \\times 10^3/(0.7854 \\times {{sea:1}} \\times {{Ksur}} \\times 0.85)$; $d = {{d:1}}$ mm",
+              "answers": [
+                {
+                  "label": "d",
+                  "value": "d",
+                  "unit": "mm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA6",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                50,
+                60,
+                80
+              ]
+            },
+            "dh": {
+              "pick": [
+                10,
+                12,
+                15
+              ]
+            },
+            "t": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            },
+            "W": {
+              "pick": [
+                10,
+                12,
+                15
+              ]
+            },
+            "Kt": {
+              "pick": [
+                2.5
+              ]
+            },
+            "q": {
+              "pick": [
+                0.8,
+                0.9
+              ]
+            }
+          },
+          "calc": {
+            "A": "(b-dh)*t",
+            "sn": "W*1000/A",
+            "smax": "Kt*sn",
+            "Kf": "1+q*(Kt-1)"
+          },
+          "ensure": [
+            "dh/b <= 0.25",
+            "dh/b >= 0.15"
+          ],
+          "stem": "A plate {{b}} mm × {{t}} mm has a central hole of {{dh}} mm and carries {{W}} kN in tension. Take $K_t$ = {{Kt}} from Table 6.1 and notch sensitivity {{q}}.",
+          "parts": [
+            {
+              "ask": "Find the nominal stress on the net section.",
+              "hint": "$A = (b - d)t$",
+              "work": "$A = ({{b}} - {{dh}})({{t}}) = {{A:0}}$ mm²; $\\sigma = {{W}} \\times 10^3/{{A:0}} = {{sn:2}}$ MPa",
+              "answers": [
+                {
+                  "label": "sigma_nom",
+                  "value": "sn",
+                  "unit": "MPa",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the peak static stress and the fatigue factor.",
+              "hint": "$\\sigma_{\\max} = K_t\\sigma$; $K_f = 1 + q(K_t - 1)$",
+              "work": "$\\sigma_{\\max} = {{Kt}} \\times {{sn:2}} = {{smax:2}}$ MPa; $K_f = 1 + {{q}}({{Kt}} - 1) = {{Kf:2}}$",
+              "answers": [
+                {
+                  "label": "sigma_max",
+                  "value": "smax",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "K_f",
+                  "value": "Kf",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "FAT1",
+          "type": "recall",
+          "ask": "Fatigue",
+          "reveal": "Failure under repeated stress below the yield point, by a crack that grows a little each cycle."
+        },
+        {
+          "id": "FAT2",
+          "type": "recall",
+          "ask": "Endurance limit",
+          "reveal": "Maximum completely reversed bending stress a polished standard specimen withstands for an infinite number of cycles (about $10^7$)."
+        },
+        {
+          "id": "FAT3",
+          "type": "recall",
+          "ask": "Completely reversed stress",
+          "reveal": "Stress that varies from a compressive value to the same tensile value; $R = -1$."
+        },
+        {
+          "id": "FAT4",
+          "type": "recall",
+          "ask": "Repeated stress",
+          "reveal": "Stress that varies from zero to a maximum; $R = 0$, $\\sigma_m = \\sigma_v$."
+        },
+        {
+          "id": "FAT5",
+          "type": "recall",
+          "ask": "Fluctuating stress",
+          "reveal": "Stress that varies between two values of the same sign."
+        },
+        {
+          "id": "FAT6",
+          "type": "recall",
+          "ask": "Theoretical stress concentration factor",
+          "reveal": "Maximum stress at the notch divided by the nominal stress on the net section; depends on geometry only."
+        },
+        {
+          "id": "FAT7",
+          "type": "recall",
+          "ask": "Notch sensitivity",
+          "reveal": "Degree to which the theoretical stress concentration is actually reached in fatigue; $q = (K_f - 1)/(K_t - 1)$."
+        },
+        {
+          "id": "FAT8",
+          "type": "recall",
+          "ask": "Soderberg line",
+          "reveal": "Straight line from $\\sigma_e$ to $\\sigma_y$ on the mean stress and variable stress plane; design on yield."
+        },
+        {
+          "id": "FAT9",
+          "type": "recall",
+          "ask": "Goodman line",
+          "reveal": "Straight line from $\\sigma_e$ to $\\sigma_u$; design on ultimate strength."
+        },
+        {
+          "id": "FAT10",
+          "type": "recall",
+          "ask": "Gerber parabola",
+          "reveal": "Parabola from $\\sigma_e$ to $\\sigma_u$; closest to test data for ductile metals."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "FAQ1",
+          "type": "recall",
+          "ask": "Which of Gerber, Goodman and Soderberg is the most conservative?",
+          "reveal": "Soderberg: its line ends at the yield strength, so it needs the strongest material or the largest section."
+        },
+        {
+          "id": "FAQ2",
+          "type": "recall",
+          "ask": "For a ductile part, which stress gets the fatigue stress concentration factor?",
+          "reveal": "The variable stress only. For a brittle part, $K_t$ also multiplies the mean stress."
+        },
+        {
+          "id": "FAQ3",
+          "type": "recall",
+          "ask": "Why is stress concentration serious in fatigue even for ductile materials?",
+          "reveal": "Local yielding relieves a static peak but cannot stop a fatigue crack starting wherever the local stress exceeds the endurance limit."
+        },
+        {
+          "id": "FAQ4",
+          "type": "recall",
+          "ask": "Does a compressive mean stress shorten fatigue life?",
+          "reveal": "Hardly: tests show failure depends little on a compressive mean stress but strongly on a tensile one."
+        },
+        {
+          "id": "FAQ5",
+          "type": "recall",
+          "ask": "Name four ways to raise the fatigue strength of a part.",
+          "reveal": "Gradual changes of section with fillets; smooth surface finish; protection from corrosion; residual compressive surface stress (shot peening, rolling, surface hardening)."
+        },
+        {
+          "id": "FAQ6",
+          "type": "recall",
+          "ask": "Why does a larger part have a lower endurance limit?",
+          "reveal": "It contains more material and more defects, so a crack is more likely to start; hence the size factor below 1."
+        }
+      ]
+    }
+  ]
 }
