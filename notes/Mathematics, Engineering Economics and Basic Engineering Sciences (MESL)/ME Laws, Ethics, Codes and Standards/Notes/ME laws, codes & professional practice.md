@@ -16,7 +16,7 @@ semester: 4th Year - 2nd Semester
 
 # ME laws, codes & professional practice
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/ME Laws, Ethics, Codes and Standards/Course Overview|ME Laws, Ethics, Codes and Standards]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/ME Laws, Ethics, Codes and Standards/M5D.0 Course Overview|ME Laws, Ethics, Codes and Standards]]
 Questions: **12**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

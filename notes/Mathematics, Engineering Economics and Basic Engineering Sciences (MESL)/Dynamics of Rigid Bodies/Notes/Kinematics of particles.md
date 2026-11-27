@@ -17,7 +17,7 @@ semester: 3rd Year - 1st Semester
 
 # Kinematics of particles
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/M4B.0 Course Overview|Dynamics of Rigid Bodies]]
 Questions: **16**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

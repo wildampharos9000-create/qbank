@@ -20,7 +20,7 @@ semester: 2nd Year - 2nd Semester
 
 # Probability & statistics
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Data Analysis/Course Overview|Engineering Data Analysis]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Data Analysis/M2C.0 Course Overview|Engineering Data Analysis]]
 Questions: **45**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

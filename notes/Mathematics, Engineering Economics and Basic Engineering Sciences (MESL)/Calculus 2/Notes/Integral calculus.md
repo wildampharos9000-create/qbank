@@ -15,7 +15,7 @@ semester: 1st Year - 2nd Semester
 
 # Integral calculus
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 2/Course Overview|Calculus 2]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 2/M2A.0 Course Overview|Calculus 2]]
 Questions: **10**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

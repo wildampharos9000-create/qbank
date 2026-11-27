@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Engineering economy: costs & decisions
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/Course Overview|Engineering Economics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/M5B.0 Course Overview|Engineering Economics]]
 Questions: **19**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

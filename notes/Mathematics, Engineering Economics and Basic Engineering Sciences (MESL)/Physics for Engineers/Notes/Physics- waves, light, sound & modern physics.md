@@ -16,7 +16,7 @@ semester: 1st Year - 2nd Semester
 
 # Physics: waves, light, sound & modern physics
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/Course Overview|Physics for Engineers 2]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers 2]]
 Questions: **38**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

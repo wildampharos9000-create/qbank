@@ -17,7 +17,7 @@ semester: 1st Year - 1st Semester
 
 # Trigonometry
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/General Mathematics/Course Overview|General Mathematics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/General Mathematics/M1A.0 Course Overview|General Mathematics]]
 Questions: **32**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

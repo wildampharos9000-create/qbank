@@ -17,7 +17,7 @@ semester: 3rd Year - 1st Semester
 
 # Annuities, depreciation & valuation
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/Course Overview|Engineering Economics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/M5B.0 Course Overview|Engineering Economics]]
 Questions: **5**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

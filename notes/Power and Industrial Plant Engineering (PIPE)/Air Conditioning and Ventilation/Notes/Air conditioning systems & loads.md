@@ -25,7 +25,7 @@ semester: 4th Year - 1st Semester
 
 # Air conditioning systems & loads
 
-Subject area: [[8.0 Course Overview|Air-conditioning and Ventilation Systems]]
+Subject area: [[P4B.0 Course Overview|Air-conditioning and Ventilation Systems]]
 Questions: **86**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

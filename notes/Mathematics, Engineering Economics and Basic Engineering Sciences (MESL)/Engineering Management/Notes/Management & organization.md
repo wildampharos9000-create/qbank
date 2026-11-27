@@ -22,7 +22,7 @@ semester: 2nd Year - 2nd Semester
 
 # Management & organization
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Management/Course Overview|Engineering Management]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Management/M6.0 Course Overview|Engineering Management]]
 Questions: **53**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

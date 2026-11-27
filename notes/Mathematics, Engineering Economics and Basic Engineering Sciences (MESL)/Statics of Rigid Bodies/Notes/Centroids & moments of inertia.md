@@ -16,7 +16,7 @@ semester: 2nd Year - 2nd Semester
 
 # Centroids & moments of inertia
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Statics of Rigid Bodies/Course Overview|Statics of Rigid Bodies]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Statics of Rigid Bodies/M3B.0 Course Overview|Statics of Rigid Bodies]]
 Questions: **3**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

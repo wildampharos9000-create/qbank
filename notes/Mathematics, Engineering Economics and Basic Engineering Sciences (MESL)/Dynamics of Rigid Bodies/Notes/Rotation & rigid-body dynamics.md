@@ -14,7 +14,7 @@ semester: 3rd Year - 1st Semester
 
 # Rotation & rigid-body dynamics
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/Course Overview|Dynamics of Rigid Bodies]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/M4B.0 Course Overview|Dynamics of Rigid Bodies]]
 Questions: **10**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

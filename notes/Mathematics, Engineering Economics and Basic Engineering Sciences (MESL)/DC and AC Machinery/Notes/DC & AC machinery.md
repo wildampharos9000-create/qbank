@@ -21,7 +21,7 @@ semester: 3rd Year - 1st Semester
 
 # DC & AC machinery
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/DC and AC Machinery/Course Overview|DC and AC Machinery]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/DC and AC Machinery/M4D.0 Course Overview|DC and AC Machinery]]
 Questions: **65**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

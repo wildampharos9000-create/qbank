@@ -19,7 +19,7 @@ semester: 4th Year - 1st Semester
 
 # Psychrometrics
 
-Subject area: [[8.0 Course Overview|Air-conditioning and Ventilation Systems]]
+Subject area: [[P4B.0 Course Overview|Air-conditioning and Ventilation Systems]]
 Questions: **182**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

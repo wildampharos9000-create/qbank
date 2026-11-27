@@ -17,7 +17,7 @@ semester: 3rd Year - 1st Semester
 
 # Interest & time value of money
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/Course Overview|Engineering Economics]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/M5B.0 Course Overview|Engineering Economics]]
 Questions: **18**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

@@ -23,7 +23,7 @@ semester: 1st Year - 1st Semester
 
 # Chemistry
 
-Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Chemistry for Engineers/Course Overview|Chemistry for Engineers]]
+Subject area: [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Chemistry for Engineers/M1C.0 Course Overview|Chemistry for Engineers]]
 Questions: **201**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).
