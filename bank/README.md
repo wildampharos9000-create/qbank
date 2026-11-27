@@ -24,7 +24,7 @@ then run SYNC.bat on the PC.
 - Engineering Management: 232 cards
 - Fluid Machineries: 663 cards
 - Fluid Mechanics: 764 cards
-- General Mathematics: 3042 cards
+- General Mathematics: 3041 cards
 - Heat Transfer: 421 cards
 - Industrial Plant Engineering: 511 cards
 - ME Laws, Ethics, Codes and Standards: 175 cards
@@ -39,7 +39,7 @@ then run SYNC.bat on the PC.
 - Power Plant Design with Renewable Energy: 1860 cards
 - Refrigeration Systems: 1383 cards
 - Statics of Rigid Bodies: 276 cards
-- Thermodynamics 1: 1718 cards
+- Thermodynamics 1: 1719 cards
 - Thermodynamics 2: 404 cards
 - Vibration Engineering: 35 cards
 - Workshop Theory and Practice: 140 cards
