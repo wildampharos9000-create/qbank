@@ -302,11 +302,10 @@
   }
 
   function syncFieldKatex(box) {
-    if (!box || typeof katex === 'undefined') return;
+    if (!box || box._syncing || typeof katex === 'undefined') return;
     var disp = box.querySelector('.f-expr');
     if (!disp) return;
 
-    var chs = disp.querySelectorAll('.ch');
     var expr = '', caretPos = 0, seenCaret = false;
     var nodes = disp.childNodes;
     for (var i = 0; i < nodes.length; i++) {
@@ -314,44 +313,46 @@
       if (n.nodeType !== 1) continue;
       if (n.classList.contains('caret')) { caretPos = expr.length; seenCaret = true; }
       else if (n.classList.contains('ch')) {
-        var idx = +n.getAttribute('data-i');
-        // Reconstruct original character (e10 was 'E', ghost was '^' or '(' or ')')
         if (n.classList.contains('e10')) expr += 'E';
-        else if (n.classList.contains('ghost')) {
-          expr += n.textContent || '';
-        } else {
-          expr += n.textContent || '';
-        }
+        else expr += n.textContent || '';
         if (!seenCaret) caretPos = expr.length;
       }
     }
 
-    var kWrap = box.querySelector('.f-katex');
-    if (!kWrap) {
-      kWrap = document.createElement('div');
-      kWrap.className = 'f-katex';
-      box.appendChild(kWrap);
-    }
-
     var isFocused = box.classList.contains('focus');
-    if (!expr && !isFocused) {
-      box.classList.remove('has-katex');
-      kWrap.innerHTML = '<span class="f-placeholder">Tap to enter value or formula</span>';
-      box.classList.add('has-katex');
-      return;
-    }
+    var key = (isFocused ? '1:' : '0:') + expr + ':' + caretPos;
+    if (box.dataset.katexKey === key) return;
+    box.dataset.katexKey = key;
+    box._syncing = true;
 
     try {
-      var texStr = exprToTex(expr, isFocused ? caretPos : expr.length);
-      katex.render(texStr, kWrap, {
-        throwOnError: true,
-        displayMode: false,
-        trust: function (ctx) { return ctx.command === '\\htmlClass'; },
-        strict: false
-      });
-      box.classList.add('has-katex');
-    } catch (e) {
-      box.classList.remove('has-katex');
+      var kWrap = box.querySelector('.f-katex');
+      if (!kWrap) {
+        kWrap = document.createElement('div');
+        kWrap.className = 'f-katex';
+        box.appendChild(kWrap);
+      }
+
+      if (!expr && !isFocused) {
+        kWrap.innerHTML = '<span class="f-placeholder">Tap to enter value or formula</span>';
+        box.classList.add('has-katex');
+        return;
+      }
+
+      try {
+        var texStr = exprToTex(expr, isFocused ? caretPos : expr.length);
+        katex.render(texStr, kWrap, {
+          throwOnError: true,
+          displayMode: false,
+          trust: function (ctx) { return ctx.command === '\\htmlClass'; },
+          strict: false
+        });
+        box.classList.add('has-katex');
+      } catch (e) {
+        box.classList.remove('has-katex');
+      }
+    } finally {
+      box._syncing = false;
     }
   }
 
@@ -627,7 +628,10 @@
         pastDet.innerHTML = '<summary><span class="grow">Past semester reviewers</span><span class="count">' + pastCount + '</span></summary>';
         var pWrap = document.createElement('div');
         pWrap.style.padding = '0 10px 10px';
-        oldChildren.forEach(function (c) { pWrap.appendChild(c); });
+        oldChildren.forEach(function (c) {
+          if (c && c.tagName === 'DETAILS') c.open = false;
+          pWrap.appendChild(c);
+        });
         pastDet.appendChild(pWrap);
         revBox.appendChild(pastDet);
       }
@@ -888,18 +892,25 @@
     return 'fade';
   }
 
+  var _inPostRender = false;
   function runPostRender(path) {
+    if (_inPostRender) return;
     var screen = document.getElementById('screen');
     if (!screen) return;
-    syncTopbarHeight();
-    if (path === 'settings') enhanceSettingsScreen(screen);
-    if (path === 'primers') enhanceLibraryScreen(screen);
-    if (path === 'review') enhanceReviewScreen(screen);
-    if (path === 'cards') enhanceSetListArchive(screen, 'cards:', '.setlist2');
-    if (path === 'driller') enhanceSetListArchive(screen, 'driller:', '.group');
-    if (path === 'drill/run' || path === 'driller/run') enhanceDrillRun(screen);
-    if (path === 'cards/session' || path === 'practice' || path === 'q') enhanceCardScreen(screen);
-    fitWideMath(screen);
+    _inPostRender = true;
+    try {
+      syncTopbarHeight();
+      if (path === 'settings') enhanceSettingsScreen(screen);
+      if (path === 'primers') enhanceLibraryScreen(screen);
+      if (path === 'review') enhanceReviewScreen(screen);
+      if (path === 'cards') enhanceSetListArchive(screen, 'cards:', '.setlist2');
+      if (path === 'driller') enhanceSetListArchive(screen, 'driller:', '.group');
+      if (path === 'drill/run' || path === 'driller/run') enhanceDrillRun(screen);
+      if (path === 'cards/session' || path === 'practice' || path === 'q') enhanceCardScreen(screen);
+      fitWideMath(screen);
+    } finally {
+      _inPostRender = false;
+    }
   }
 
   // Observe async screen renders (primers, review, driller, cards, drill/run, cards/session)
@@ -908,8 +919,16 @@
     var screen = document.getElementById('screen');
     if (!screen || _screenObs) return;
     var pending = false;
-    _screenObs = new MutationObserver(function () {
-      if (pending) return;
+    _screenObs = new MutationObserver(function (muts) {
+      if (_inPostRender || pending) return;
+      var relevant = false;
+      for (var i = 0; i < muts.length; i++) {
+        var t = muts[i].target;
+        if (t && t.closest && (t.closest('.f-katex') || t.closest('.ink-ripple'))) continue;
+        relevant = true;
+        break;
+      }
+      if (!relevant) return;
       pending = true;
       requestAnimationFrame(function () {
         pending = false;
