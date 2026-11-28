@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-28 14:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-28 15:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,18 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261128-143026** (built 2026-11-28T06:30:26.716Z, minShell 2, 1111 files); note: Synced from the PC
+- web/manifest.json version **20261128-150043** (built 2026-11-28T07:00:43.524Z, minShell 2, 1111 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-28 14:30
-- phone-edits.json from 2026-11-28 14:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-28 15:00
+- phone-edits.json from 2026-11-28 15:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-28 14:35): 6682 questions found, 660 already in the bank, 6014 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-28 15:05): 6682 questions found, 660 already in the bank, 6014 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 102 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261128-143026 (was 20261128-140026); note: Synced from the PC
+- removed `android-src/desktop.ini`
+- app published as version 20261128-150043 (was 20261128-143026); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -37,7 +38,6 @@
 | android-src/AndroidManifest.xml | 5cfa1d6e65cb1032fd4dfd0d7ad802b4 | 2026-11-06 23:44 |
 | android-src/MainActivity.java | bad273b8fa75f9a89f56bc9436677711 | 2026-11-08 08:42 |
 | android-src/Updater.java | 12829ae4443e01beb62db22081aef2c8 | 2026-11-06 23:44 |
-| android-src/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
 | intake-config.json | 3bb0c2f537ae3bce6d086fb31d837fce | 2026-11-24 16:37 |
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
