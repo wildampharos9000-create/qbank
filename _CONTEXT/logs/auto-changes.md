@@ -1863,3 +1863,11 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-11-28 15:15
 - removed `android-src/desktop.ini`
 - app published as version 20261128-150043 (was 20261128-143026); note: Synced from the PC
+
+## 2026-11-28 15:45
+- removed `web/css/desktop.ini`
+- removed `web/js/desktop.ini`
+- removed `web/lib/desktop.ini`
+- removed `web/lib/katex/desktop.ini`
+- removed `web/lib/katex/fonts/desktop.ini`
+- app published as version 20261128-153039 (was 20261128-150043); note: Synced from the PC

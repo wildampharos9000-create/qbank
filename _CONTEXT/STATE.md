@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-28 15:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-11-28 15:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,19 +9,23 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261128-150043** (built 2026-11-28T07:00:43.524Z, minShell 2, 1111 files); note: Synced from the PC
+- web/manifest.json version **20261128-153039** (built 2026-11-28T07:30:39.682Z, minShell 2, 1103 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-28 15:00
-- phone-edits.json from 2026-11-28 15:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-11-28 15:31
+- phone-edits.json from 2026-11-28 15:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-28 15:05): 6682 questions found, 660 already in the bank, 6014 new
+- reading program (To extract\_READ\STATUS.md, 2026-11-28 15:35): 6682 questions found, 660 already in the bank, 6014 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 102 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- removed `android-src/desktop.ini`
-- app published as version 20261128-150043 (was 20261128-143026); note: Synced from the PC
+- removed `web/css/desktop.ini`
+- removed `web/js/desktop.ini`
+- removed `web/lib/desktop.ini`
+- removed `web/lib/katex/desktop.ini`
+- removed `web/lib/katex/fonts/desktop.ini`
+- app published as version 20261128-153039 (was 20261128-150043); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -94,13 +98,11 @@
 | tools/writing_ladder.py | a928d92e4841571c7ad83b5286e202cc | 2026-11-26 23:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-11-26 23:49 |
-| web/css/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
 | web/css/reskin.css | 1ff781101612a16d32893a6bf6359e36 | 2026-11-28 04:33 |
 | web/index.html | 4c2d47fca71fd80fb5dd22d891daff21 | 2026-11-27 23:15 |
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
 | web/js/cards.js | 055e41917bd4a6b5a3642d1515f3446c | 2026-11-26 23:49 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
-| web/js/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
 | web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-11-28 04:33 |
 | web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-11-26 23:49 |
 | web/js/reskin.js | db6fcd685c941aca1d24cff14a3cf4cb | 2026-11-28 04:39 |
@@ -110,8 +112,6 @@
 | web/js/ui.js | de22c5d077c153b99c7cda127a25494d | 2026-11-28 04:33 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |
 | web/js/views.js | 0eb2b427696c0e8169a307dd7eaab8c4 | 2026-11-27 23:15 |
-| web/lib/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
-| web/lib/katex/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
 | web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-07-19 01:35 |
@@ -132,7 +132,6 @@
 | web/lib/katex/fonts/KaTeX_Size3-Regular.woff2 | 9108a400f4787cffdcc3a3b813401e6a | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Size4-Regular.woff2 | 61522cd3d9043622e235ab57762754f2 | 2026-07-19 01:35 |
 | web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2 | b8b8393d2e65fcebda5fa99fa3264f41 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/desktop.ini | 646fb345135bd2bd37766e69a4d62fee | 2026-11-28 12:01 |
 | web/lib/katex/katex.min.css | d0d6077daa8d0c3b3aa3a5dca49e8031 | 2026-07-19 01:35 |
 | web/lib/katex/katex.min.js | f4e1ebdc2d32cfb3d40663302c96c4ff | 2026-07-19 01:35 |
 | web/lib/marked.min.js | c69e14e81a788e7ad92a8a1dc817db8a | 2026-07-16 22:27 |
