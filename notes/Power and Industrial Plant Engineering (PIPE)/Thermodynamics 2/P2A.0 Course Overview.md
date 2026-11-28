@@ -20,10 +20,11 @@ Applied thermodynamics: gas power cycles (Otto, Diesel, Brayton/Joule, Stirling)
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
-Applied thermodynamics: the cycles that later courses turn into real plants. Two packs are written; exergy and refrigeration cycles exist only as short topic notes for now.
+Applied thermodynamics: the cycles that later courses turn into real plants, and the moist-air thermodynamics behind air conditioning. Three packs are written; refrigeration cycles exist only as a short topic note for now.
 
 1. **Power cycles (P2A.2, P2A.3):** air-standard gas cycles, then Rankine and its improvements.
-2. **Still to write:** exergy analysis, refrigeration and heat pump cycles, gas mixtures and psychrometrics, compressible flow and property relations (roadmap 2.3 to 2.6).
+2. **Gas mixtures and moist air (P2A.5):** ideal-gas mixtures, then psychrometrics and air-conditioning processes.
+3. **Still to write:** refrigeration and heat pump cycles (P2A.4), compressible flow (P2A.6) and property relations (P2A.7) (roadmap 2.3, 2.5, 2.6). Exergy is taught in Thermodynamics 1, [[P1.8 Entropy]].
 
 ## Reading packs, in study order
 Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
@@ -32,6 +33,7 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | --- | --- | --- |
 | P2A.2 | [[P2A.2 Gas Power Cycles]] | Air-standard idealization, Otto, Diesel, dual and Brayton cycles, regeneration and intercooling, octane and cetane |
 | P2A.3 | [[P2A.3 Vapor and Combined Power Cycles]] | Steam tables, simple Rankine, reheat, regenerative with open and closed heaters, reheat-regenerative cases |
+| P2A.5 | [[P2A.5 Non-Reacting Gas Mixtures and Psychrometrics]] | Mass and mole fractions, Dalton and Amagat, mixture properties, humidity ratio and relative humidity, dew and wet-bulb points, the psychrometric chart, air-conditioning processes, mixing of airstreams, cooling towers |
 
 Short topic notes (not reading packs): [[2.1 Exergy (Availability) Analysis]] and [[2.4 Refrigeration and Heat Pump Cycles]].
 
@@ -49,4 +51,4 @@ Each pack's Board-Exam Solving Guide gives the three-minute route for its proble
 
 ## Related courses and boundaries
 - Plant hardware for the same cycles: [[P4C.8 Diesel Power Plants]], [[P4C.9 Gas Turbine Power Plants]], [[P4C.2 Steam Power Plant Layout, Circuits and Components]].
-- Refrigeration practice is in [[P3D.0 Course Overview|Refrigeration Systems]]; psychrometrics in [[P4B.0 Course Overview|Air Conditioning and Ventilation]].
+- Refrigeration practice is in [[P3D.0 Course Overview|Refrigeration Systems]]; applied psychrometrics and loads in [[P4B.0 Course Overview|Air Conditioning and Ventilation]] (P2A.5 gives the thermodynamics underneath).
