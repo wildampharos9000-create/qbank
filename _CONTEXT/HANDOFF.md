@@ -2,7 +2,7 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** nobody
+**Who is working now:** Claude Code (2026-11-29, Thermo 2 + Fluid Mechanics + Fluid Machineries packs)
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-28 16:30 by Claude Code (filled in Antigravity's last two app jobs, which it logged in `logs/app.md` but ran out of usage before writing here)
 
