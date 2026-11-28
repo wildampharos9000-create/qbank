@@ -1871,3 +1871,42 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - removed `web/lib/katex/desktop.ini`
 - removed `web/lib/katex/fonts/desktop.ini`
 - app published as version 20261128-153039 (was 20261128-150043); note: Synced from the PC
+
+## 2026-11-28 16:15
+- app published as version 20261128-160041 (was 20261128-153039); note: Synced from the PC
+
+## 2026-11-28 16:45
+- app published as version 20261128-163056 (was 20261128-160041); note: Synced from the PC
+
+## 2026-11-28 17:15
+- app published as version 20261128-170105 (was 20261128-163056); note: Synced from the PC
+
+## 2026-11-28 17:45
+- app published as version 20261128-173027 (was 20261128-170105); note: Synced from the PC
+
+## 2026-11-28 18:15
+- app published as version 20261128-180103 (was 20261128-173027); note: Synced from the PC
+
+## 2026-11-28 18:45
+- app published as version 20261128-183041 (was 20261128-180103); note: Synced from the PC
+
+## 2026-11-28 19:15
+- app published as version 20261128-190035 (was 20261128-183041); note: Synced from the PC
+
+## 2026-11-28 19:45
+- app published as version 20261128-193028 (was 20261128-190035); note: Synced from the PC
+
+## 2026-11-28 20:15
+- app published as version 20261128-200026 (was 20261128-193028); note: Synced from the PC
+
+## 2026-11-28 20:45
+- app published as version 20261128-203035 (was 20261128-200026); note: Synced from the PC
+
+## 2026-11-28 21:15
+- app published as version 20261128-210031 (was 20261128-203035); note: Synced from the PC
+
+## 2026-11-28 21:45
+- app published as version 20261128-213031 (was 20261128-210031); note: Synced from the PC
+
+## 2026-11-28 22:15
+- app published as version 20261128-220036 (was 20261128-213031); note: Synced from the PC
