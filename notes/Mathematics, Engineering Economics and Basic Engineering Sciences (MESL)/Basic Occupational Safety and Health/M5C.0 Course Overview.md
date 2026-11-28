@@ -8,24 +8,26 @@ board-subject: MESL
 
 # Basic Occupational Safety and Health
 
-## Course Description
+## What this course is about
 Philippine OSH standards and RA 11058: occupational health hazards (chemical, physical, biological, ergonomic, psychosocial) and their control; risk assessment and hazard identification; personal protective equipment (PPE); safety programs and committees; accident investigation and reporting; fire safety; emergency preparedness; and OSH management systems (OSHAS 18001/ISO 45001).
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-None
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | None |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 87 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Fire protection & industrial safety]] | 87 | no pack yet |
+| OSH legislation, HIRAC & industrial hygiene | 0 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Fire protection & industrial safety]] | 37 |
-
-Total questions: 37
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

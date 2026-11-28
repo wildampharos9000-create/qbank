@@ -7,24 +7,26 @@ type: note
 
 # Computer Fundamentals and Programming
 
-## Course Description
+## What this course is about
 Computer hardware and software concepts, number systems, algorithms and flowcharts, programming fundamentals using a high-level language (C or MATLAB), control structures, functions, arrays, and engineering problem-solving with computers.
 
-## Units
-Lec 2 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-None
+| | |
+|---|---|
+| Units | Lec 2 units, Lab 1 unit |
+| Prerequisites | None |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 5 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Computer fundamentals]] | 5 | no pack yet |
+| Programming, data structures & engineering computing | 0 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Computer fundamentals]] | 4 |
-
-Total questions: 4
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

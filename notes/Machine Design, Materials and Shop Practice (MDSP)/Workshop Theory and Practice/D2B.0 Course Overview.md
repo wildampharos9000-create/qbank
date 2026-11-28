@@ -7,24 +7,25 @@ type: note
 
 # Workshop Theory and Practice
 
-## Course Description
+## What this course is about
 Practical workshop skills in a supervised laboratory: safe use of hand tools and measuring instruments (vernier caliper, micrometer, dial indicator); bench operations (filing, sawing, drilling, tapping, reaming); basic sheet metal work; and an introduction to lathe and milling machine operations. Emphasis on precision, craftsmanship, and safety.
 
-## Units
-Lab 2 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Engineering Drawing
+| | |
+|---|---|
+| Units | Lab 2 units |
+| Prerequisites | [[D1.0 Course Overview\|Engineering Drawing]] |
+| Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 140 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Hand tools & bench work]] | 140 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Hand tools & bench work]] | 105 |
-
-Total questions: 105
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

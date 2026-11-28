@@ -7,14 +7,19 @@ type: note
 
 # Computer-Aided Drafting
 
-## Course Description
+## What this course is about
 Introduction to 2D and 3D CAD (AutoCAD, SolidWorks, or equivalent): basic and advanced drafting commands, solid modeling, assembly modeling, drawing generation, and application of CAD to mechanical engineering design problems.
 
-## Units
-Lec 2 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Engineering Drawing
+| | |
+|---|---|
+| Units | Lec 2 units, Lab 1 unit |
+| Prerequisites | [[D1.0 Course Overview\|Engineering Drawing]] |
+| Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
+
+## How it shows up on the board exam
+The question bank has no cards filed under this course yet.

@@ -7,40 +7,43 @@ type: note
 
 # Industrial Plant Engineering
 
-## Course Description
+## What this course is about
 Planning and management of industrial facilities: plant location analysis, plant layout types (process, product, fixed-position, cellular), material handling equipment and systems, production planning and control (MRP, JIT), plant maintenance management (preventive, predictive, corrective), plant utilities (compressed air, steam, water), plant safety and environmental management, and economic evaluation of plant investments.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Engineering Management | Manufacturing and Industrial Processes
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M6.0 Course Overview\|Engineering Management]], [[D4B.0 Course Overview\|Manufacturing and Industrial Processes]] |
+| Board subject | Power and Industrial Plant Engineering (PIPE) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## How the course is organized
+1. **Piping (P5B.1):** pipe, materials, joints, fittings, valves, colors and wall thickness.
+2. **Compressed air (P5B.2):** compressor types, work, efficiencies and multistage compression.
+3. **Still to write:** plant utilities and water systems, materials handling (roadmap 11.1, 11.3 to 11.8).
 
-# Industrial Plant Engineering - Reading packs
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
 
-Numbered 10.x, after the Power Plant Engineering notes (9.x). Each pack is continuous; read top to bottom.
+| # | Reading pack | What it covers |
+| --- | --- | --- |
+| P5B.1 | [[P5B.1 Piping Systems]] | Pipe and tube, materials, joints, fittings and flanges, valves, color codes, wall thickness, steam traps |
+| P5B.2 | [[P5B.2 Air Compressors]] | Compressor types, single-stage work, free air and capacity, efficiencies, multistage with intercooling |
 
-| # | Reading pack | Main sources | QBANK topic |
-| --- | --- | --- | --- |
-| 1 | [[P5B.1 Piping Systems]] | Capote & Mandawe Ch. 18 Piping System; PIPE question bank items on valves and steam traps | [[Steam distribution, piping & steam traps]] |
-| 2 | [[P5B.2 Air Compressors]] | Capote & Mandawe IPE Ch. 2; ALCO Air Compressors | [[Compressed air & gas compressors]] |
+## How it shows up on the board exam
+The question bank holds about 511 cards for this course. Bank topics, largest first:
 
-The other two bank topics ([[Plant utilities & water systems]], [[Materials handling & industrial equipment]]) have no reading pack yet. The question counts are in the topic list below.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Compressed air & gas compressors]] | 228 | P5B.2 |
+| [[Steam distribution, piping & steam traps]] | 187 | P5B.1 |
+| [[Plant utilities & water systems]] | 55 | no pack yet |
+| [[Materials handling & industrial equipment]] | 41 | no pack yet |
 
-## Topic list
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 
-Question-bank topics for this subject, ordered basic -> applied.
+Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Steam distribution, piping & steam traps]] | 143 |
-| 2 | [[Compressed air & gas compressors]] | 82 |
-| 3 | [[Plant utilities & water systems]] | 39 |
-| 4 | [[Materials handling & industrial equipment]] | 30 |
-
-Total questions: 294
-
-Reading packs: [[P5B.1 Piping Systems]] (topic 1), [[P5B.2 Air Compressors]] (topic 2).
+## Related courses and boundaries
+Lesson drills for these packs are in `QBANK\QBank App\study\Industrial Plant Engineering\`. Boiler-side piping and feed pumps are in [[P4C.0 Course Overview|Power Plant Engineering]].

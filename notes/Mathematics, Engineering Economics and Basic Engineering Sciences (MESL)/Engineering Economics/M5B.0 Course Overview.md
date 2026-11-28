@@ -7,26 +7,28 @@ type: note
 
 # Engineering Economics
 
-## Course Description
+## What this course is about
 Economic analysis of engineering decisions: time value of money, cash flow diagrams, present worth, annual worth, rate of return, benefit-cost analysis, depreciation methods, income taxes, inflation, break-even and sensitivity analysis, and capital budgeting.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-None
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | None |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 1,014 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Annuities, depreciation & valuation]] | 437 | no pack yet |
+| [[Interest & time value of money]] | 332 | no pack yet |
+| [[Engineering economy- costs & decisions]] | 244 | no pack yet |
+| Terminologies | 1 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Interest & time value of money]] | 18 |
-| 2 | [[Annuities, depreciation & valuation]] | 5 |
-| 3 | [[Engineering economy- costs & decisions]] | 19 |
-
-Total questions: 42
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

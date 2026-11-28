@@ -9,57 +9,77 @@ semester: 4th Year - 1st Semester
 
 # Power Plant Engineering
 
-## Course Description
-Analysis and design of power generation systems: steam power plants (Rankine cycle, boiler types, turbines, condensers, feedwater heaters); gas turbine plants (Brayton cycle, combined cycle — CCGT); internal combustion engine power plants; hydroelectric plants; and renewable energy systems (solar PV and solar thermal, wind turbines, geothermal, biomass). Covers plant selection, efficiency analysis, and environmental impact.
+## What this course is about
+Analysis and design of power generation systems: steam power plants (Rankine cycle, boiler types, turbines, condensers, feedwater heaters); gas turbine plants (Brayton cycle, combined cycle or CCGT); internal combustion engine power plants; hydroelectric plants; and renewable energy systems (solar PV and solar thermal, wind turbines, geothermal, biomass). Covers plant selection, efficiency analysis, and environmental impact.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Thermodynamics 2 | Fluid Machineries
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[P2A.0 Course Overview\|Thermodynamics 2]], [[P3C.0 Course Overview\|Fluid Machineries]] |
+| Board subject | Power and Industrial Plant Engineering (PIPE) |
 
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## How the course is organized
+The course moves from the whole plant down to its parts, then across the other plant types, and ends with the money side.
 
-## Reading packs
+1. **The big picture (P4C.1):** what a power plant is, energy sources, and how plants are classified and compared.
+2. **The steam plant, part by part (P4C.2 to P4C.6):** layout and the four circuits, then the boiler, the turbine, the condenser side, and the draft and chimney system.
+3. **Running a plant on a changing load (P4C.7):** load curves and the load, demand, capacity and diversity factors.
+4. **Other plant types (P4C.8 to P4C.13):** diesel, gas turbine, hydroelectric, geothermal, combined cycle, and the non-conventional and nuclear plants.
+5. **Cost and support (P4C.14 and P4C.15):** power plant economics and machine foundations.
 
-Read in this order. Each pack is continuous, top to bottom, and ends with self-checks, a formula sheet, a corrections register and a source index. Figures are in `Images/`, named `9.N-NN-description`.
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
 
-| # | Reading pack | Main sources |
+| # | Reading pack | What it covers |
 | --- | --- | --- |
-| P4C.1 | [[P4C.1 Introduction to Power Plants]] | Agulan L1.0; Mallare Deck 1 |
-| P4C.2 | [[P4C.2 Steam Power Plant Layout, Circuits and Components]] | Agulan L2.0; Mallare Deck 2 |
-| P4C.3 | [[P4C.3 Steam Generators (Boilers)]] | Agulan L2.1; Capote & Mandawe Ch. 7; Mallare Deck 2 |
-| P4C.4 | [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]] | Agulan L2.2; Capote & Mandawe Ch. 8; Mallare Deck 2.5 |
-| P4C.5 | [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]] | Agulan L2.2; Capote & Mandawe Ch. 8, Ch. 10; Mallare Deck 2.5 |
-| P4C.6 | [[P4C.6 Draft Systems and Chimneys]] | Agulan L2.3; Capote & Mandawe Ch. 9, IPE Ch. 16; Mallare Deck 2.5 |
-| P4C.7 | [[P4C.7 Variable Load Problems]] | Agulan L3.0; Capote & Mandawe Ch. 17 |
-| P4C.8 | [[P4C.8 Diesel Power Plants]] | Agulan L4.0; Capote & Mandawe Ch. 4 |
-| P4C.9 | [[P4C.9 Gas Turbine Power Plants]] | Agulan L5.0; Mallare Deck 5; Capote & Mandawe Ch. 5 |
-| P4C.10 | [[P4C.10 Hydroelectric Power Plants]] | Agulan L6.0; Capote & Mandawe Ch. 12 |
-| P4C.11 | [[P4C.11 Geothermal Power Plants]] | Agulan L7.0; Capote & Mandawe Ch. 11 |
-| P4C.12 | [[P4C.12 Combined Cycle Power Plants]] | Agulan L8.0 |
-| P4C.13 | [[P4C.13 Non-conventional and Nuclear Power Plants]] | Agulan L9.0; Capote & Mandawe Ch. 13, Ch. 14 |
-| P4C.14 | [[P4C.14 Power Plant Economics]] | Agulan L10 |
-| P4C.15 | [[P4C.15 Machine Foundations]] | Capote & Mandawe Ch. 15; ALCO PPE Problem Set 8 |
+| P4C.1 | [[P4C.1 Introduction to Power Plants]] | Forms and sources of energy, classification and comparison of plants |
+| P4C.2 | [[P4C.2 Steam Power Plant Layout, Circuits and Components]] | Plant layout, the four main circuits, major components |
+| P4C.3 | [[P4C.3 Steam Generators (Boilers)]] | PSME Code definitions, boiler parts and types, rating, efficiency, energy balance |
+| P4C.4 | [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]] | Steam nozzles, impulse and reaction turbines, steam engines |
+| P4C.5 | [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]] | Condenser types and heat balance, vacuum, cooling towers, boiler feed pump |
+| P4C.6 | [[P4C.6 Draft Systems and Chimneys]] | Natural and mechanical draft, chimney height and diameter, draft fans |
+| P4C.7 | [[P4C.7 Variable Load Problems]] | Load curves, load and plant factors, base and peak load, unit selection |
+| P4C.8 | [[P4C.8 Diesel Power Plants]] | Engine types, plant systems, performance, heat balance, altitude correction |
+| P4C.9 | [[P4C.9 Gas Turbine Power Plants]] | Open and closed cycles, intercooling, regeneration, reheat, performance |
+| P4C.10 | [[P4C.10 Hydroelectric Power Plants]] | Site and plant types, components, hydraulic turbines, plant performance |
+| P4C.11 | [[P4C.11 Geothermal Power Plants]] | Dry steam, flash and binary plants, single-flash performance |
+| P4C.12 | [[P4C.12 Combined Cycle Power Plants]] | Gas-steam combined cycle, cogeneration, binary vapor cycle, plant selection |
+| P4C.13 | [[P4C.13 Non-conventional and Nuclear Power Plants]] | Solar, wind, tidal, OTEC, MHD, biomass and nuclear plants |
+| P4C.14 | [[P4C.14 Power Plant Economics]] | Fixed and operating cost, time value of money, life-cycle cost |
+| P4C.15 | [[P4C.15 Machine Foundations]] | Foundation size, weight and depth from the soil bearing capacity |
 
-## Formulas
+Lesson drills for these packs (the phone app's Drill tab) are in `QBANK\QBank App\study\Power Plant Engineering\`.
 
-Every pack ends with its own formula sheet (Appendix A). The two old standalone sheets were folded into the packs on 2026-11-25: the Lessons 7 and 8 sheet into [[P4C.11 Geothermal Power Plants]] and [[P4C.12 Combined Cycle Power Plants]], the course sheet into [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]] and [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]].
+## How it shows up on the board exam
+This course carries the largest share of the PIPE question bank (about 1,860 cards). The bank topics, largest first:
 
-## Filed under other subjects
+| Bank topic | Cards | Main packs |
+| --- | --- | --- |
+| Boilers and steam generators | 564 | P4C.3, P4C.6 |
+| Diesel and gas engine power plants | 326 | P4C.8 |
+| Condensers, feedwater and cooling towers | 213 | P4C.5 |
+| Steam engines and turbines | 192 | P4C.4 |
+| Hydroelectric power plants | 126 | P4C.10 |
+| Gas turbine plants | 122 | P4C.9, P4C.12 |
+| Nonconventional and nuclear energy | 95 | P4C.13 |
+| Plant load, capacity and economics | 83 | P4C.7, P4C.14 |
+| Machine foundations and installation | 82 | P4C.15 |
+| Geothermal power plants | 46 | P4C.11 |
+| Combined cycle power plants | 11 | P4C.12 |
 
-The same ME 414 lessons and reviewer chapters also feed packs in other courses. The hydraulic turbine material of Agulan L6.0 stays in [[P4C.10 Hydroelectric Power Plants]] (Sections 5 and 7.5) and is also the reading for the Fluid Machineries topic 6.3.
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28). From the topic sizes, boilers and diesel plants make up almost half of the cards. Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
-| Pack | Why it lives there |
+## Related courses
+The same lessons also feed packs in other courses. Read these alongside this course when a topic sends you there.
+
+| Topic | Where it lives |
 | --- | --- |
-| [[P2A.3 Vapor and Combined Power Cycles]] | Rankine, reheat, regenerative and reheat-regenerative cycle analysis (Agulan L1.0 cycles, Capote & Mandawe Ch. 6, Mallare Deck 1) |
-| [[P2A.2 Gas Power Cycles]] | Otto, Diesel, Dual and Brayton air-standard analysis (Capote & Mandawe Ch. 2 and Ch. 5, Agulan L4.0 and L5.0 cycle slides) |
-| [[P1.3 Properties of Pure Compressible Substances]] | The thermodynamics review of Agulan L1.0 |
-| [[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]] | Capote & Mandawe Ch. 3; flue-gas treatment slides of Agulan L2.3 |
-| [[P3C.2 Fans and Blowers]] | Fan and blower slides of Agulan L2.3; Capote & Mandawe IPE Ch. 4 |
-| [[P5B.1 Piping Systems]] | Capote & Mandawe Ch. 18 Piping System; piping, valves and steam traps belong to Industrial Plant Engineering |
-
-## Moved out of this folder (2026-11-24)
-
-- The ME 414 coursework (Case 4 and 8 project files, midterm drills and briefing), the plant element notes, the chimney problem set, the reference sheets, the question-bank topic notes and the old PPE Index: `Desktop\ME REVIEW\_Archive\Vault flatten 2026-11-24\`.
-- Reviewers and lesson drills (the phone app's Review and Drill tabs): `QBANK\QBank App\study\Power Plant Engineering\`.
+| Rankine, reheat and regenerative cycle analysis | [[P2A.3 Vapor and Combined Power Cycles]] |
+| Otto, Diesel, Dual and Brayton cycle analysis | [[P2A.2 Gas Power Cycles]] |
+| Steam properties and steam tables | [[P1.3 Properties of Pure Compressible Substances]] |
+| Fuels, combustion and flue-gas analysis | [[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]] |
+| Fans and blowers | [[P3C.2 Fans and Blowers]] |
+| Piping, valves and steam traps | [[P5B.1 Piping Systems]] |
+| Hydraulic turbines as a Fluid Machineries topic | [[P4C.10 Hydroelectric Power Plants]] Section 5 (listed in [[P3C.0 Course Overview\|Fluid Machineries]]) |

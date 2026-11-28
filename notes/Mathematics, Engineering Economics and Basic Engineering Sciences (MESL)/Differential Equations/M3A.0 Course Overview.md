@@ -7,46 +7,47 @@ type: note
 
 # Differential Equations
 
-## Course Description
+## What this course is about
 Ordinary differential equations (ODE), first-order equations and their applications, higher-order linear ODEs with constant coefficients, systems of differential equations, series solutions, Laplace transforms, and engineering applications.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Calculus 2
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M2A.0 Course Overview\|Calculus 2]] |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
-
-## Topic list
-
-Question-bank topics for this subject, ordered basic -> applied.
-
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Differential equations]] | 2 |
-
-Total questions: 2
-
-## Roadmap scope (Complete Engineering Mathematics Roadmap, adopted 2026-11-26)
-This course carries **roadmap section 7, Ordinary Differential Equations**.
+## How the course is organized
+This course carries roadmap section 7, Ordinary Differential Equations. The planned packs follow the roadmap order:
 
 | Roadmap section | Content |
 |---|---|
-| 7.1 Fundamentals and Qualitative Analysis | classification, solutions, IVP and BVP, direction fields, autonomous equations |
-| 7.2 First-Order ODEs | separable, homogeneous, exact, integrating factors, linear, Bernoulli, Riccati, Clairaut |
-| 7.3 Applications of First-Order ODEs | trajectories, growth and decay, cooling, mixing, falling bodies, circuits |
-| 7.4 Higher-Order Linear ODEs | Wronskian, constant coefficients, undetermined coefficients, variation of parameters, D-operator, Cauchy-Euler |
-| 7.5 Applications of Higher-Order ODEs | vibrations, RLC circuits, beam deflection, pendulum |
-| 7.6 Laplace Transforms | transforms, shifting theorems, convolution, solving IVPs |
-| 7.7 Systems of ODEs | elimination, eigenvalue method, matrix exponential, phase portraits |
-| 7.8 Series Solutions, Special Functions, BVPs | Frobenius, Bessel, Legendre, Sturm-Liouville |
-| 7.9 Numerical Methods for ODEs | Euler, Heun, Runge-Kutta, predictor-corrector |
+| 7.1 Fundamentals and Qualitative Analysis | classification, IVP and BVP, direction fields |
+| 7.2 First-Order ODEs | separable, homogeneous, exact, linear, Bernoulli, Riccati, Clairaut |
+| 7.3 Applications of First-Order ODEs | growth and decay, cooling, mixing, falling bodies, circuits |
+| 7.4 Higher-Order Linear ODEs | constant coefficients, undetermined coefficients, variation of parameters, Cauchy-Euler |
+| 7.5 Applications of Higher-Order ODEs | vibrations, RLC circuits, beam deflection |
+| 7.6 Laplace Transforms | transforms, shifting theorems, convolution, IVPs |
+| 7.7 Systems of ODEs | elimination, eigenvalue method, phase portraits |
+| 7.8 Series Solutions and Special Functions | Frobenius, Bessel, Legendre, Sturm-Liouville |
+| 7.9 Numerical Methods for ODEs | Euler, Heun, Runge-Kutta |
 
-**Split to and from other subjects**
-- Needs from Calculus 2: integration techniques, partial fractions, improper integrals and the Gamma function (Laplace), power series (7.8).
-- Needs from Advanced Engineering Mathematics: the eigenvalue and matrix-exponential method in 7.7 uses basics of matrices (Mathematics 1.5); the full theory is Advanced Engineering Mathematics (8.1) and is recalled inline here.
-- Handed on: Fourier series, Fourier transforms and all partial differential equations to Advanced Engineering Mathematics (8.3, 8.4); the Z-transform for difference equations (8.6); other numerical methods (8.7).
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`.
+## How it shows up on the board exam
+The question bank holds about 301 cards for this course. Bank topics, largest first:
+
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Differential equations]] | 301 | no pack yet |
+| Numerical methods & series solutions for ODEs | 0 | no pack yet |
+
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
+
+## Related courses and boundaries
+- Needs from [[M2A.0 Course Overview|Calculus 2]]: integration techniques, partial fractions, improper integrals, Gamma function and power series.
+- Hands on to [[M4A.0 Course Overview|Advanced Engineering Mathematics]]: Fourier series and transforms, all PDEs, the Z-transform and other numerical methods.
+
+Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 7).

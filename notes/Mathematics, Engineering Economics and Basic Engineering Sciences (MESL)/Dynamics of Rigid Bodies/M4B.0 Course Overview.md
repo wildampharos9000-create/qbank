@@ -8,26 +8,27 @@ board-subject: MESL
 
 # Dynamics of Rigid Bodies
 
-## Course Description
+## What this course is about
 Kinematics and kinetics of particles and rigid bodies: Newton's laws of motion, work-energy theorem, impulse-momentum principle, relative motion, kinematics of mechanisms, dynamic equilibrium, and vibration fundamentals.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Statics of Rigid Bodies
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M3B.0 Course Overview\|Statics of Rigid Bodies]] |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 730 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Kinetics, work-energy & momentum]] | 439 | no pack yet |
+| [[Kinematics of particles]] | 217 | no pack yet |
+| [[Rotation & rigid-body dynamics]] | 74 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Kinematics of particles]] | 16 |
-| 2 | [[Kinetics, work-energy & momentum]] | 38 |
-| 3 | [[Rotation & rigid-body dynamics]] | 10 |
-
-Total questions: 64
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

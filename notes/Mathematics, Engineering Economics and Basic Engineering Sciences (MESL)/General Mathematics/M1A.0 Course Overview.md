@@ -1,50 +1,63 @@
-﻿---
+---
 area: "Mathematics, Engineering Economics and Basic Engineering Sciences"
 subject: General Mathematics
 semester: 1st Year - 1st Semester
 type: note
 ---
+
 # General Mathematics
 
-## Reading packs
-In study order:
-1. [[M1A.1 Algebra and Equations]] — number systems, exponents/radicals, polynomials & partial fractions, logarithms, binomial theorem, sets/Venn diagrams, word problems.
-2. [[M1A.2 Sequences, Series, and Progressions]] — arithmetic, geometric, infinite geometric, and harmonic progressions, means, special series.
-3. [[M1A.3 Plane and Spherical Trigonometry]] — angle measure, identities & equations, oblique triangles & surveying, Napier's rules & terrestrial navigation.
-4. [[M1A.4 Plane and Solid Geometry (Mensuration)]] — triangles, cyclic quadrilaterals, polygons, circles/sectors/segments, prisms, pyramids, cones, spheres, prismatoids, torus.
-5. [[M1A.5 Analytic Geometry]] — lines & angle bisectors, conics (circle, parabola, ellipse, hyperbola), translation & rotation of axes, polar & special curves, solid analytic geometry.
+## What this course is about
+Prerequisite mathematics for the ME board: college and advanced algebra, progressions and series, plane and spherical trigonometry, plane and solid geometry (mensuration), and analytic geometry in two and three dimensions.
 
-## Topic list
-Question-bank topics for this subject, ordered basic -> applied.
+*Source: Complete Engineering Mathematics Roadmap, Part I (`QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`). CHED CMO No. 97 has no separate course with this name; it is a board review subject.*
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Algebra & equations]] | 218 |
-| 2 | [[Sequences, series & progressions]] | 14 |
-| 3 | [[Trigonometry]] | 32 |
-| 4 | [[Plane & solid geometry (mensuration)]] | 84 |
-| 5 | [[Analytic geometry]] | 23 |
-
-Total questions: 371
-
-
-## Roadmap scope (Complete Engineering Mathematics Roadmap, adopted 2026-11-26)
-This course is called **Mathematics** in the roadmap (the word "General" is dropped in the notes; the folder and the app's subject name stay `General Mathematics` so the Library keeps matching). It carries **Part I, Prerequisite Mathematics**: roadmap sections 1 to 4.
-
-| Roadmap section | Reading pack |
+| | |
 |---|---|
-| 1. College and Advanced Algebra (1.1 to 1.8, including partial fractions 1.6 and sequences, binomial theorem and counting 1.7) | [[M1A.1 Algebra and Equations]], [[M1A.2 Sequences, Series, and Progressions]] |
-| 2. Plane and Spherical Trigonometry (2.1 to 2.7, including inverse trigonometric and hyperbolic functions) | [[M1A.3 Plane and Spherical Trigonometry]] |
-| 3. Plane and Solid Geometry (3.1, 3.2) | [[M1A.4 Plane and Solid Geometry (Mensuration)]] |
-| 4. Analytic Geometry, 2D and 3D (4.1 to 4.6) | [[M1A.5 Analytic Geometry]] |
+| Units | Not a separate CHED course |
+| Prerequisites | None |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
-**Topics that belong here but are used, or continued, in another subject**
-- Inverse trigonometric functions (2.3) and hyperbolic functions (2.6) are defined here; their derivatives are in Calculus 1 (roadmap 5.2) and their integrals in Calculus 2 (6.1).
-- Partial fractions (1.6) are the algebra; their use in integration is Calculus 2 (6.2) and in inverse Laplace transforms is Differential Equations (7.6).
-- Polar and parametric curves (4.5) are graphed here; differentiating them is Calculus 1 (5.2) and their areas and lengths are Calculus 2 (6.4).
-- Quadric surfaces, cylindrical and spherical coordinates (4.6) are set up here; triple integrals in them are Calculus 2 (6.6) and the curvilinear operators are Advanced Engineering Mathematics (8.2).
-- Systems of equations and 2 x 2, 3 x 3 determinants (1.5) are here; matrix theory, eigenvalues and decompositions are Advanced Engineering Mathematics (8.1).
-- Complex numbers (1.1) are the number-system basics; complex analysis is Advanced Engineering Mathematics (8.5).
-- Progressions and finite series (1.7) are here; convergence of infinite series is Calculus 2 (6.5).
+## How the course is organized
+The roadmap calls this course **Mathematics** (Part I, Prerequisite Mathematics, sections 1 to 4). The folder and the app keep the name General Mathematics. It is the base for every other math and science course, so the packs follow the order the later courses need them:
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`.
+1. **Algebra (M1A.1, M1A.2):** equations, polynomials, logarithms, then progressions and series.
+2. **Trigonometry (M1A.3):** plane and spherical.
+3. **Geometry (M1A.4, M1A.5):** mensuration of plane and solid figures, then analytic geometry in 2D and 3D.
+
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
+
+| # | Reading pack | What it covers |
+| --- | --- | --- |
+| M1A.1 | [[M1A.1 Algebra and Equations]] | Number systems, exponents and radicals, polynomials and partial fractions, logarithms, binomial theorem, sets, word problems |
+| M1A.2 | [[M1A.2 Sequences, Series, and Progressions]] | Arithmetic, geometric, infinite geometric and harmonic progressions, means, special series |
+| M1A.3 | [[M1A.3 Plane and Spherical Trigonometry]] | Angle measure, identities and equations, oblique triangles and surveying, Napier's rules and navigation |
+| M1A.4 | [[M1A.4 Plane and Solid Geometry (Mensuration)]] | Triangles, polygons, circles, prisms, pyramids, cones, spheres, prismatoids, torus |
+| M1A.5 | [[M1A.5 Analytic Geometry]] | Lines, conics, translation and rotation of axes, polar and special curves, solid analytic geometry |
+
+## How it shows up on the board exam
+The question bank holds about 3,041 cards for this course. Bank topics, largest first:
+
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Algebra & equations]] | 1,250 | M1A.1 |
+| [[Analytic geometry]] | 775 | M1A.5 |
+| [[Plane & solid geometry (mensuration)]] | 536 | M1A.4 |
+| [[Trigonometry]] | 311 | M1A.3 |
+| [[Sequences, series & progressions]] | 169 | M1A.2 |
+
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
+
+Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
+
+## Related courses and boundaries
+Topics that start here and continue in another course:
+- Inverse trigonometric and hyperbolic functions are defined here; their derivatives are in [[M1B.0 Course Overview|Calculus 1]] and their integrals in [[M2A.0 Course Overview|Calculus 2]].
+- Partial fractions are the algebra; their use in integration is Calculus 2 and in inverse Laplace transforms is [[M3A.0 Course Overview|Differential Equations]].
+- Polar and parametric curves are graphed here; their derivatives are in Calculus 1, their areas and lengths in Calculus 2.
+- Quadric surfaces and cylindrical and spherical coordinates are set up here; triple integrals in them are Calculus 2.
+- Systems of equations and small determinants are here; matrix theory and eigenvalues are [[M4A.0 Course Overview|Advanced Engineering Mathematics]], as is complex analysis.
+- Finite progressions are here; convergence of infinite series is Calculus 2.
+
+Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (sections 1 to 4).

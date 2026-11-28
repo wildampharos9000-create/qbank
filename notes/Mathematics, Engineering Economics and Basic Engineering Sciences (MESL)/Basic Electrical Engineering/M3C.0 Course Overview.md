@@ -7,24 +7,25 @@ type: note
 
 # Basic Electrical Engineering
 
-## Course Description
+## What this course is about
 Fundamentals of electrical circuits: basic quantities (voltage, current, power), DC circuit analysis (Ohm's Law, KVL, KCL, network theorems), AC circuit analysis (phasors, impedance, resonance), three-phase systems, and introduction to electric power.
 
-## Units
-Lec 3 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Physics for Engineers 2
+| | |
+|---|---|
+| Units | Lec 3 units, Lab 1 unit |
+| Prerequisites | Physics for Engineers 2 |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 86 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Electrical fundamentals & circuits]] | 86 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Electrical fundamentals & circuits]] | 87 |
-
-Total questions: 87
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

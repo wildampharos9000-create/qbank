@@ -7,34 +7,42 @@ type: note
 
 # Fluid Mechanics
 
-## Course Description
-Properties of fluids; fluid statics (pressure, manometry, forces on submerged surfaces); kinematics; conservation equations (continuity, momentum, energy — Bernoulli's equation); pipe flow (Darcy-Weisbach, Moody diagram, minor losses); dimensional analysis and similitude; boundary layer theory; and introduction to compressible flow.
+## What this course is about
+Properties of fluids; fluid statics (pressure, manometry, forces on submerged surfaces); kinematics; conservation equations (continuity, momentum, energy (Bernoulli's equation)); pipe flow (Darcy-Weisbach, Moody diagram, minor losses); dimensional analysis and similitude; boundary layer theory; and introduction to compressible flow.
 
-## Units
-Lec 3 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Thermodynamics 1 | Physics for Engineers 1
+| | |
+|---|---|
+| Units | Lec 3 units, Lab 1 unit |
+| Prerequisites | [[P1.0 Course Overview\|Thermodynamics 1]], [[M2B.0 Course Overview\|Physics for Engineers 1]] |
+| Board subject | Power and Industrial Plant Engineering (PIPE) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## How the course is organized
+One pack so far covers the whole board range, from fluid properties to pipe losses, built on the ALCO Fluid Mechanics problems. Roadmap sections 3.1 to 3.7 will split it into fuller packs later.
 
-## Topic list
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
 
-Question-bank topics for this subject, ordered basic -> applied.
+| # | Reading pack | What it covers |
+| --- | --- | --- |
+| P2B.1 | [[P2B.1 Fluid Statics, Flow and Pipe Losses]] | Properties, manometers, buoyancy, continuity and energy equation, venturi, orifice and pitot, jets, Reynolds number and friction loss |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Fluid properties]] | 85 |
-| 2 | [[Fluid statics & pressure]] | 124 |
-| 3 | [[Fluid flow & energy equations]] | 121 |
-| 4 | [[Pipe flow & losses]] | 59 |
-| 5 | [[Flow measurement]] | 44 |
+## How it shows up on the board exam
+The question bank holds about 764 cards for this course. Bank topics, largest first:
 
-Total questions: 433
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Fluid statics & pressure]] | 254 | P2B.1 |
+| [[Fluid flow & energy equations]] | 220 | P2B.1 |
+| [[Fluid properties]] | 128 | P2B.1 |
+| [[Pipe flow & losses]] | 108 | P2B.1 |
+| [[Flow measurement]] | 53 | P2B.1 |
 
-## Reading packs
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 
-| # | Reading pack | Main sources | QBANK topics |
-| --- | --- | --- | --- |
-| 1 | [[P2B.1 Fluid Statics, Flow and Pipe Losses]] | ALCO Fluid Mechanics Nos. 1 to 29 | Topics 1 to 5 (433 questions) |
+Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
+
+## Related courses and boundaries
+- Physics-level fluids come first in [[M2B.6 Fluid Mechanics (Physics Level)]].
+- Pumps, fans and turbines continue in [[P3C.0 Course Overview|Fluid Machineries]].

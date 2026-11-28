@@ -7,24 +7,25 @@ type: note
 
 # Basic Electronics
 
-## Course Description
+## What this course is about
 Electronic devices and circuits: PN junction diode (LED, Zener), rectifier circuits and DC power supplies, Bipolar Junction Transistor (BJT), Field Effect Transistor (FET), amplifier configurations, and Operational Amplifiers (op-amp circuits and applications).
 
-## Units
-Lec 2 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Basic Electrical Engineering
+| | |
+|---|---|
+| Units | Lec 2 units, Lab 1 unit |
+| Prerequisites | [[M3C.0 Course Overview\|Basic Electrical Engineering]] |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 31 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Electronics & instrumentation devices]] | 31 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Electronics & instrumentation devices]] | 10 |
-
-Total questions: 10
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

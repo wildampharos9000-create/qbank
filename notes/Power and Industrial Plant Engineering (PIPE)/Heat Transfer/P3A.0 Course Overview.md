@@ -7,32 +7,39 @@ type: note
 
 # Heat Transfer
 
-## Course Description
-Mechanisms of heat transfer — conduction: steady-state 1D and 2D, transient conduction (lumped capacitance, Heisler charts); convection: internal and external forced convection, natural convection, empirical correlations; radiation: Stefan-Boltzmann law, view factors, radiation between surfaces; heat exchangers: LMTD and NTU-effectiveness methods.
+## What this course is about
+Mechanisms of heat transfer (conduction: steady-state 1D and 2D, transient conduction (lumped capacitance, Heisler charts)); convection: internal and external forced convection, natural convection, empirical correlations; radiation: Stefan-Boltzmann law, view factors, radiation between surfaces; heat exchangers: LMTD and NTU-effectiveness methods.
 
-## Units
-Lec 3 units | Lab 1 unit
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Fluid Mechanics | Thermodynamics 1
+| | |
+|---|---|
+| Units | Lec 3 units, Lab 1 unit |
+| Prerequisites | [[P2B.0 Course Overview\|Fluid Mechanics]], [[P1.0 Course Overview\|Thermodynamics 1]] |
+| Board subject | Power and Industrial Plant Engineering (PIPE) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## How the course is organized
+One pack covers the three modes and heat exchangers, built on Capote and Mandawe IPE Ch. 1 and the ALCO Heat Transfer problems.
 
-## Topic list
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
 
-Question-bank topics for this subject, ordered basic -> applied.
+| # | Reading pack | What it covers |
+| --- | --- | --- |
+| P3A.1 | [[P3A.1 Conduction, Convection, Radiation and Heat Exchangers]] | Fourier's law, plane and composite walls, pipes and insulation, convection, radiation, LMTD, NTU and effectiveness |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Conduction]] | 72 |
-| 2 | [[Convection, radiation & combined heat transfer]] | 93 |
-| 3 | [[Heat exchangers]] | 55 |
+## How it shows up on the board exam
+The question bank holds about 421 cards for this course. Bank topics, largest first:
 
-Total questions: 220
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Conduction]] | 172 | P3A.1 |
+| [[Convection, radiation & combined heat transfer]] | 160 | P3A.1 |
+| [[Heat exchangers]] | 89 | P3A.1 |
 
-## Reading packs
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 
-| # | Reading pack | Main sources | QBANK topics |
-| --- | --- | --- | --- |
-| 1 | [[P3A.1 Conduction, Convection, Radiation and Heat Exchangers]] | Capote & Mandawe IPE Ch. 1; ALCO Heat Transfer | Topics 1 to 3 (220 questions) |
+Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
+
+## Related courses and boundaries
+Condensers and cooling towers as plant equipment are in [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]].

@@ -8,26 +8,27 @@ board-subject: MD
 
 # Manufacturing and Industrial Processes
 
-## Course Description
+## What this course is about
 Overview of manufacturing methods and industrial operations: casting (sand, die, investment), forming (forging, rolling, extrusion, drawing), metal cutting (turning, milling, drilling, grinding), welding and joining processes, powder metallurgy, and polymer processing. Also covers process planning, plant layout, material handling, production systems, and quality control basics.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Materials Science and Engineering for ME
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[D3D.0 Course Overview\|Materials Science and Engineering for ME]] |
+| Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 321 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Welding & joining processes]] | 118 | no pack yet |
+| [[Forming, forging & other processes]] | 116 | no pack yet |
+| [[Casting & foundry]] | 87 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Casting & foundry]] | 70 |
-| 2 | [[Forming, forging & other processes]] | 31 |
-| 3 | [[Welding & joining processes]] | 39 |
-
-Total questions: 140
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

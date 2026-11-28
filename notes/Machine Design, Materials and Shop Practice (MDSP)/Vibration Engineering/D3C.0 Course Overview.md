@@ -7,24 +7,26 @@ type: note
 
 # Vibration Engineering
 
-## Course Description
+## What this course is about
 Theory and application of mechanical vibrations: free vibration of single-degree-of-freedom (SDOF) systems (undamped and damped), forced harmonic vibration and resonance, vibration isolation and transmissibility; multi-degree-of-freedom systems; vibration of continuous systems (beams, rods); balancing of rotating and reciprocating machinery; and vibration measurement and instrumentation.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Dynamics of Rigid Bodies | Differential Equations
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M4B.0 Course Overview\|Dynamics of Rigid Bodies]], [[M3A.0 Course Overview\|Differential Equations]] |
+| Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 35 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Vibrations]] | 35 | no pack yet |
+| SDOF, MDOF, continuous & diagnostics | 0 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Vibrations]] | 6 |
-
-Total questions: 6
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

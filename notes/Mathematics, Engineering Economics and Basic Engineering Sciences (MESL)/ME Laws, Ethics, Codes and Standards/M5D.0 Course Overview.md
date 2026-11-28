@@ -8,24 +8,26 @@ board-subject: MESL
 
 # ME Laws, Ethics, Codes and Standards
 
-## Course Description
-Legal and ethical framework for ME practice in the Philippines: Republic Act No. 8495 (Philippine Mechanical Engineering Act of 1998) — Board of ME, licensure examinations (PME, ME, CPM), scope of practice, and professional obligations; engineering ethics (codes of conduct, ethical decision-making); applicable codes and standards (ASME, PNS, ASHRAE, NEC); and professional liability and contracts.
+## What this course is about
+Legal and ethical framework for ME practice in the Philippines: Republic Act No. 8495 (Philippine Mechanical Engineering Act of 1998) (Board of ME, licensure examinations (PME, ME, CPM)), scope of practice, and professional obligations; engineering ethics (codes of conduct, ethical decision-making); applicable codes and standards (ASME, PNS, ASHRAE, NEC); and professional liability and contracts.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-None
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | None |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 175 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[ME laws, codes & professional practice]] | 175 | no pack yet |
+| RA 8495, contracts & international codes | 0 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[ME laws, codes & professional practice]] | 12 |
-
-Total questions: 12
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

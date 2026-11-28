@@ -7,24 +7,26 @@ type: note
 
 # Engineering Data Analysis
 
-## Course Description
+## What this course is about
 Statistical methods for engineering: probability theory, discrete and continuous probability distributions, statistical inference (estimation, hypothesis testing), correlation and linear regression, and introduction to statistical quality control. Emphasis on data-driven decision-making in engineering.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Calculus 1
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M1B.0 Course Overview\|Calculus 1]] |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
-## Topic list
+## How it shows up on the board exam
+The question bank holds about 503 cards for this course. Bank topics, largest first:
 
-Question-bank topics for this subject, ordered basic -> applied.
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Probability & statistics]] | 503 | no pack yet |
+| Statistical inference, regression & DOE | 0 | no pack yet |
 
-| # | Topic | Questions |
-|---|-------|-----------|
-| 1 | [[Probability & statistics]] | 45 |
-
-Total questions: 45
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

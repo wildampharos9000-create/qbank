@@ -8,27 +8,32 @@ type: index
 
 # Mechatronics Engineering
 
-## Course Description
+## What this course is about
 Integration of mechanical systems, industrial sensors, power electronics, actuators, embedded microcontrollers, PLCs, and robotics into unified automated machines (promoted from CHED CMO 97 Suggested Elective A: Mechatronics Engineering). Covers mechanical interfacing, encoders and signal conditioning, DC/BLDC/stepper/servo drives and PWM, digital logic and real-time embedded control, ladder logic and SCADA, and robot manipulator kinematics, dynamics, and trajectory control.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Basic Electronics, Control Engineering
+| | |
+|---|---|
+| Units | Lec 3 units |
+| Prerequisites | [[M4C.0 Course Overview\|Basic Electronics]], [[P5A.0 Course Overview\|Control Engineering]] |
+| Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Suggested Elective A: Mechatronics Engineering*
-
-## Roadmap scope (MDSP ROADMAP.md Section 12)
-Full spine: `READINGS\Machine Design, Materials and Shop Practice (MDSP)\MDSP ROADMAP.md` (Section 12: `12.1`–`12.7`).
+## How the course is organized
+This course carries MDSP roadmap section 12. The planned packs follow the roadmap order:
 
 | Roadmap section | Topic |
 |---|---|
-| 12.1 | Mechatronic System Architecture and Mechanical Interfacing |
-| 12.2 | Industrial Sensors, Encoders, and Feedback Instrumentation |
-| 12.3 | Actuators, Power Electronics, and Motion Drives |
-| 12.4 | Digital Logic, Microcontrollers, and Embedded Real-Time Control |
-| 12.5 | Programmable Logic Controllers (PLCs) and Industrial Automation |
-| 12.6 | Robotics Fundamentals and Manipulator Kinematics |
-| 12.7 | Robot Dynamics, Trajectory Planning, and Motion/Force Control |
+| 12.1 | Mechatronic system architecture and mechanical interfacing |
+| 12.2 | Industrial sensors, encoders and feedback instrumentation |
+| 12.3 | Actuators, power electronics and motion drives |
+| 12.4 | Digital logic, microcontrollers and embedded real-time control |
+| 12.5 | PLCs and industrial automation |
+| 12.6 | Robotics fundamentals and manipulator kinematics |
+| 12.7 | Robot dynamics, trajectory planning and control |
+
+## Reading packs
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
+
+## How it shows up on the board exam
+The question bank has no cards filed under this course yet.

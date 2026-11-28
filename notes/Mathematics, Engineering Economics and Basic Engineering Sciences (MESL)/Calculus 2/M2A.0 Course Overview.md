@@ -7,56 +7,52 @@ type: note
 
 # Calculus 2
 
-## Course Description
+## What this course is about
 Techniques of integration (integration by parts, trigonometric substitution, partial fractions), improper integrals, applications of integration (areas, volumes of revolution, arc length, surface area), sequences and infinite series, power series, and Taylor/Maclaurin series.
 
-## Units
-Lec 3 units
+*Source: CHED Memorandum Order No. 97, Series of 2017 (Policies, Standards and Guidelines for the BSME Program)*
 
-## Prerequisites
-Calculus 1
-
----
-*Source: CHED Memorandum Order No. 97, Series of 2017 — Policies, Standards and Guidelines for the BSME Program*
-
-## Topic list
-
-Question-bank topics for this subject, ordered basic -> applied.
-
-| # | Topic | Questions |
-|---|---|---|
-| 1 | [[Integral calculus]] | 318 |
-| 2 | [[Infinite sequences & series]] | 0 |
-| 3 | [[Multiple integrals & parametric/polar calculus]] | 0 |
-
-Total questions: 318
-
-## Reading packs
-
-| # | Pack | Roadmap section |
-|---|---|---|
-| 1 | [[M2A.1 Foundations of Integration]] | 6.1 Foundations of Integration |
-| 2 | [[M2A.2 Techniques of Integration]] | 6.2 Techniques of Integration |
-| 3 | [[M2A.3 Applications of Integration]] | 6.3 Applications of Integration |
-| 4 | [[M2A.4 Parametric and Polar Calculus]] | 6.4 Parametric and Polar Calculus |
-| 5 | [[M2A.5 Sequences and Infinite Series]] | 6.5 Sequences and Infinite Series |
-| 6 | [[M2A.6 Multiple Integrals]] | 6.6 Multiple Integrals |
-
-## Roadmap scope (Complete Engineering Mathematics Roadmap, adopted 2026-11-26)
-This course carries **roadmap section 6, Calculus 2 (Integral Calculus and Series)**, which includes the integration the old Calculus 1 description listed.
-
-| Roadmap section | Content |
+| | |
 |---|---|
-| 6.1 Foundations of Integration | antiderivatives, Riemann sums, Fundamental Theorem, u-substitution |
-| 6.2 Techniques of Integration | by parts, trigonometric integrals, trigonometric substitution, partial fractions, special substitutions, improper integrals, Leibniz integral rule, Gamma and Beta functions, elliptic integrals, numerical integration (Simpson) |
-| 6.3 Applications of Integration | areas, volumes, arc length, surface area, work, fluid force, centroids, Pappus, moments of inertia |
-| 6.4 Parametric and Polar Calculus | slopes, areas, lengths, surface areas |
-| 6.5 Sequences and Infinite Series | convergence tests, power series, Taylor and Maclaurin series |
-| 6.6 Multiple Integrals | double and triple integrals, Jacobian, applications |
+| Units | Lec 3 units |
+| Prerequisites | [[M1B.0 Course Overview\|Calculus 1]] |
+| Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
-**Split to and from other subjects**
-- Needs from Mathematics: partial fraction algebra (1.6), trigonometric identities (2.2), hyperbolic and inverse trigonometric definitions (2.3, 2.6), cylindrical and spherical coordinates (4.6).
-- Needs from Calculus 1: all derivative rules, parametric differentiation (5.2) and partial derivatives (5.4).
-- Handed on: Gamma function to Laplace transforms in Differential Equations (7.6); Sturm-Liouville and Bessel work to Differential Equations (7.8); general numerical methods (beyond Simpson and trapezoid) to Advanced Engineering Mathematics (8.7); line, surface and flux integrals to Advanced Engineering Mathematics (8.2).
+## How the course is organized
+This course carries roadmap section 6, Integral Calculus and Series, including the integration the old Calculus 1 description listed.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md`.
+1. **Integration (M2A.1, M2A.2):** the definite integral and the Fundamental Theorem, then every technique.
+2. **Applications (M2A.3, M2A.4):** areas, volumes, lengths, work, centroids; then the same in parametric and polar form.
+3. **Series and several variables (M2A.5, M2A.6):** convergence and power series, then double and triple integrals.
+
+## Reading packs, in study order
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
+
+| # | Reading pack | What it covers |
+| --- | --- | --- |
+| M2A.1 | [[M2A.1 Foundations of Integration]] | Antiderivatives, Riemann sums, Fundamental Theorem, u-substitution |
+| M2A.2 | [[M2A.2 Techniques of Integration]] | By parts, trigonometric integrals and substitution, partial fractions, improper integrals, Gamma and Beta, Simpson's rule |
+| M2A.3 | [[M2A.3 Applications of Integration]] | Area, volume, arc length, surface area, work, fluid force, centroids, Pappus, moments of inertia |
+| M2A.4 | [[M2A.4 Parametric and Polar Calculus]] | Slopes, areas, lengths and surface areas of parametric and polar curves |
+| M2A.5 | [[M2A.5 Sequences and Infinite Series]] | Convergence tests, power series, Taylor and Maclaurin series |
+| M2A.6 | [[M2A.6 Multiple Integrals]] | Double and triple integrals, Jacobian, applications |
+
+## How it shows up on the board exam
+The question bank holds about 318 cards for this course. Bank topics, largest first:
+
+| Bank topic | Cards | Where to read it |
+| --- | --- | --- |
+| [[Integral calculus]] | 318 | M2A.1 to M2A.3 |
+| Infinite sequences & series | 0 | M2A.5 |
+| Multiple integrals & parametric/polar calculus | 0 | M2A.4, M2A.6 |
+
+Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
+
+Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
+
+## Related courses and boundaries
+- Needs from [[M1A.0 Course Overview|General Mathematics]]: partial fractions, trigonometric identities, hyperbolic and inverse trigonometric definitions, cylindrical and spherical coordinates.
+- Needs from [[M1B.0 Course Overview|Calculus 1]]: all derivative rules, parametric differentiation and partial derivatives.
+- Hands on to [[M3A.0 Course Overview|Differential Equations]] (Gamma function for Laplace transforms, Bessel work) and [[M4A.0 Course Overview|Advanced Engineering Mathematics]] (general numerical methods, line, surface and flux integrals).
+
+Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 6).
