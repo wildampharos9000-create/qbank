@@ -2,13 +2,15 @@
 
 Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
 
-**Who is working now:** Claude Code (2026-11-29, Thermo 2 + Fluid Mechanics + Fluid Machineries packs)
+**Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-28 16:30 by Claude Code (filled in Antigravity's last two app jobs, which it logged in `logs/app.md` but ran out of usage before writing here)
+**Last updated:** 2026-11-29 by Claude Code (Thermodynamics 2 pack P2A.5 written; paused on John's request)
 
 **PC away 2026-11-29 to 2026-12-05:** the PC is with someone else and offline (no wifi). John works only through cloud sessions (Claude at claude.ai/code, Antigravity's "QBANK REMOTE" project; cloud rules in `QBANK/AGENTS.md`). Cloud work arrives as pull requests and `_CONTEXT/cloud-results/`; the first PC session after Dec 5 merges them, writes cards to the workbook and syncs. The Drive copy of ME REVIEW (5 TB account, Computers > My Laptop > Desktop) is John's live backup: read-only for every tool. Plan: `_CONTEXT/AWAY-WEEK-2026-11-28-transcript.md`.
 
 ## Where things stopped
+**2026-11-29 (Claude Code): Thermodynamics 2 pack P2A.5 done, then paused (John asked for one pack only).** `P2A.5 Non-Reacting Gas Mixtures and Psychrometrics.md` (12,557 words, 11 figures) is in the vault and in `P2A.0 Course Overview.md`; lint, build and tests pass (2 old known test-ui failures). Log: `logs\study-material.md`.
+
 **2026-11-28 (Claude Code): all 42 Course Overviews rewritten as true overviews.** One layout for every `<Code>.0 Course Overview.md` (rule in `DECISIONS.md` 2026-11-28; details in `logs\study-material.md`). Nothing moved into packs (no overview held lesson content); no renames (the `.0` numbering was already in place). Originals in `_Archive\Course Overviews before rewrite 2026-11-28\`. Waiting on John's look in Obsidian. Other Subjects overviews untouched.
 
 **2026-11-28 (Antigravity, recorded by Claude Code): 2027 Material Expressive reskin is live.**
@@ -105,7 +107,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 - Khurmi map note: some 20-page pieces came back short from Gemini and were counted as done by `gemini_parse.py`. Workaround (also in `logs\tools.md`): move the piece file aside and rerun with `--pages-per-call 10 --pages A-B`, then run once without `--pages` to rebuild `MAP.md`. Set-aside files: `MACHINE DESIGN BOOK\chunks\_partial-2026-11-25\`.
 
 ## Half-done (finish or undo this before starting anything else)
-- **2026-11-27 15:47 Thermodynamics 2 (stopped, quota 429, resets about 17:47):** 4 packs planned in READINGS\...\Thermodynamics 2\: 2.4 Refrigeration and Heat Pump Cycles, 2.5 Non-Reacting Gas Mixtures and Psychrometrics, 2.6 Introductory Compressible Flow, 2.7 Thermodynamic Property Relations (roadmap 2.3-2.6; Cengel Ch. 11, 13-14, compressible flow, property relations). Writers 2.4, 2.6, 2.7 died at the start with nothing written; 2.5 may hold partial files (check the folder and _Archive\Old work files\scripts-2026-11-27-thermo2-*). Still to do after packs: update 2.0 Course Overview.md (stale: lists 2.1 Exergy, 2.4 Refrigeration), master topic index, writing_ladder.py, pack_lint, build-data, test-logic, log, Notion roadmap.
+- **Thermodynamics 2, 3 packs left (paused 2026-11-29 on John's request):** P2A.4 Refrigeration and Heat Pump Cycles, P2A.6 Introductory Compressible Flow, P2A.7 Thermodynamic Property Relations (roadmap 2.3, 2.5, 2.6; Cengel & Boles Ch. 11, 17, 12). Partial work to reuse: `_Archive\Old work files\scripts-2026-11-28-thermo2-partial\` (P2A.6: a full but UNCHECKED draft, 14,570 words, and 13 figures; P2A.4: 11 figures), plus the work folders `scripts-2026-11-29-thermo2-P2A.4` and `-P2A.6` (Cengel/Arora text, solver scripts) and `scripts-2026-11-27-thermo2-2.7` (Ch. 12 text and page renders). The P2A.6 draft needs lint, number checks and declauding before it goes back into the vault. After that: update `P2A.0 Course Overview.md`, run `writing_ladder.py`, tick Thermodynamics 2 on Notion.
 - Nothing is running and nothing is half-written. No background jobs, no helpers, no unapplied card files.
 - Saved and synced on 2026-11-25: `git-save.ps1` pushed the project files to GitHub, and the full sync (`QBank App\tools\sync.ps1`, the script `SYNC.bat` runs) finished OK (24,539 questions, manifest 20261125-173440; it said "only the build time changed; nothing uploaded", so the phone already had the Solving Guide button from an earlier sync). The "QBank Save Work" and "QBank Sync" jobs keep doing this every 30 minutes. Tip: `SYNC.bat` ends with `pause`, so in Code run `powershell -NoProfile -ExecutionPolicy Bypass -File "QBank App\tools\sync.ps1"` instead. Ask John before syncing.
 
@@ -119,7 +121,7 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 ## Next step
 1. **Priority Prerequisite Track (John's 2026-11-27 request � PPE, IPE, MD1, MD2 + all prerequisites):**
-   - **Next course:** **Thermodynamics 2** (add `2.4`�`2.6` packs; prereq for `Power Plant Design with Renewable Energy`).
+   - **Next:** finish **Thermodynamics 2** (P2A.4, P2A.6, P2A.7; see Half-done). Then **Fluid Mechanics**: keep `P2B.1` and add `P2B.2`-`P2B.8`, one per PIPE ROADMAP 3.1-3.7, Mode A on Hibbeler *Fluid Mechanics in SI Units* 2e (`SOURCES\INBOX\Reference Books\`). Then **Fluid Machineries**: `P3C.3` Turbomachinery Fundamentals, `P3C.4` Positive Displacement Pumps, `P3C.5` Hydraulic Turbines, `P3C.6` Compressors (Hibbeler Ch. 14, Capote IPE, ALCO; link `P4C.10` and `P5B.2`).
    - **Remaining order:** `Thermodynamics 2` (`2.4`�`2.6`) -> `Fluid Mechanics` (�3.1�3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (�3.1�3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (�11.1, �11.3�11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`�`14.7` Khurmi/Solving Guide polish).
    - For any course: run `topic_brief.py`, use `study-writer` helpers (one per lesson), each pack ends with Appendix A, drills only for the 4 drill courses, then `py QBank App\tools\writing_ladder.py`.
 2. In between: `verification` on remaining non-closure UNCHECKED/flagged cards (`OPEN.md`), optional leftovers in `OPEN.md`.
