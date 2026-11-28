@@ -4,11 +4,17 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-27 23:00 by Antigravity (Prerequisite ladder numbering M/P/D across 42 subjects & 102 packs)
+**Last updated:** 2026-11-28 16:30 by Claude Code (filled in Antigravity's last two app jobs, which it logged in `logs/app.md` but ran out of usage before writing here)
 
 **PC away 2026-11-29 to 2026-12-05:** the PC is with someone else and offline (no wifi). John works only through cloud sessions (Claude at claude.ai/code, Antigravity's "QBANK REMOTE" project; cloud rules in `QBANK/AGENTS.md`). Cloud work arrives as pull requests and `_CONTEXT/cloud-results/`; the first PC session after Dec 5 merges them, writes cards to the workbook and syncs. The Drive copy of ME REVIEW (5 TB account, Computers > My Laptop > Desktop) is John's live backup: read-only for every tool. Plan: `_CONTEXT/AWAY-WEEK-2026-11-28-transcript.md`.
 
 ## Where things stopped
+**2026-11-28 (Antigravity, recorded by Claude Code): 2027 Material Expressive reskin is live.**
+- Promoted the reskin from `QBank App/reskin-preview/` into the live app (`web/css/reskin.css`, `web/js/reskin.js`, `web/index.html`), then fixed 7 bugs John found: missing drill problem text, blank Cards screen after switching tabs, card tags that would not scroll, a separate fraction key on the drill keypad, oversized formula rows, and the Library `Lesson Reviewers` layout. Details: `logs/app.md`, entries of 2026-11-28.
+- Already on the phone: the scheduled QBank Sync published it (the app copy on GitHub matches `web/`), although Antigravity's log says it was waiting for John's go-ahead.
+- Checked by Claude Code 2026-11-28: build and `test-logic.js` pass. Antigravity reported 2 old data-only failures in `test-ui.js`: `Calculus 2` now has packs instead of an article page, and pack `P1.3` has a bad KaTeX string (`20\,^\circ\text{C}`). Both still to fix.
+- Nothing half-done: the workbook is unchanged since 2026-11-27 19:01, and READINGS has no edits after the M/P/D renumbering.
+
 **2026-11-27 14:55 (Thermodynamics 1 reading packs — complete):**
 - **Thermodynamics 1 reading packs (8 concept notes `1.1`–`1.8` upgraded to full reading packs, 102,994 words total, alongside existing `1.9`):** Upgraded all 8 packs in `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 1\` (`subject: Thermodynamics 1`, Mode A on Çengel & Boles 8e Ch. 1–8, layered with `PIPE ROADMAP.md` §1.1–§1.6, Capote & Mandawe, Agulan L1.0, and 1,718 bank cards via `topic_brief.py`):
   - `1.1 Introduction, Systems, and Basic Concepts.md` (11,897 words, 17 figures)
