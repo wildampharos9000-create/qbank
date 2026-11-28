@@ -6,6 +6,8 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
 **Last updated:** 2026-11-27 23:00 by Antigravity (Prerequisite ladder numbering M/P/D across 42 subjects & 102 packs)
 
+**PC away 2026-11-29 to 2026-12-05:** the PC is with someone else and offline (no wifi). John works only through cloud sessions (Claude at claude.ai/code, Antigravity's "QBANK REMOTE" project; cloud rules in `QBANK/AGENTS.md`). Cloud work arrives as pull requests and `_CONTEXT/cloud-results/`; the first PC session after Dec 5 merges them, writes cards to the workbook and syncs. The Drive copy of ME REVIEW (5 TB account, Computers > My Laptop > Desktop) is John's live backup: read-only for every tool. Plan: `_CONTEXT/AWAY-WEEK-2026-11-28-transcript.md`.
+
 ## Where things stopped
 **2026-11-27 14:55 (Thermodynamics 1 reading packs — complete):**
 - **Thermodynamics 1 reading packs (8 concept notes `1.1`–`1.8` upgraded to full reading packs, 102,994 words total, alongside existing `1.9`):** Upgraded all 8 packs in `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 1\` (`subject: Thermodynamics 1`, Mode A on Çengel & Boles 8e Ch. 1–8, layered with `PIPE ROADMAP.md` §1.1–§1.6, Capote & Mandawe, Agulan L1.0, and 1,718 bank cards via `topic_brief.py`):
