@@ -158,3 +158,15 @@ Branch `claude/project-thread-snoq7y`. Folder `packs-thermo2/Thermodynamics 2/` 
 The PC also holds partial drafts of P2A.4 and P2A.6 from 2026-11-28 (`_Archive\Old work files\scripts-2026-11-28-thermo2-partial\`); they were not reachable from the cloud. Compare and keep the better parts when filing.
 
 To file on the PC: copy the three packs and their Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+
+## Job 13: Fluid Mechanics packs P2B.2 to P2B.8 (cloud, 2026-11-29, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-fluid-mechanics/Fluid Mechanics/` (seven packs, 95 figures in `Images/`), plus `OVERVIEW-ROWS.md` for `P2B.0 Course Overview.md`. P2B.2 to P2B.5 were already merged in PR 8; P2B.6 to P2B.8 come in the next PR.
+
+Packs, one per PIPE ROADMAP section 3.1 to 3.7: P2B.2 Fluid Properties and Fundamentals, P2B.3 Fluid Statics, P2B.4 Fluid Kinematics, Bernoulli, Energy and Momentum, P2B.5 Dimensional Analysis and Similitude, P2B.6 Pipe Flow, Losses and Networks (Colebrook iterated for every turbulent example), P2B.7 External Flow, Boundary Layers, Drag and Lift, P2B.8 Open Channel Flow and Flow Measurement. About 8,800 to 12,600 words each.
+
+Sources: Mode B. Hibbeler, Fluid Mechanics in SI Units 2e is a 189 MB PDF that the cloud could not open, so Hibbeler and Cengel & Cimbala are cited by chapter only (Appendix C says so). The PIPE Reviewer Day 5 lesson text (Drive) is cited by page; its misprints are footnoted. Typical values (roughness, K, n, Cd) are textbook-typical and not looked up page by page.
+
+Checks: pack_lint 0 errors on all seven (remaining warnings: P2B.5 "the model" phrasing false positives for scale models, two P2B.8 sections without a figure); no em or en dashes; all 95 images present; every wikilink resolves against notes/ or the new packs. Worked numbers checked in Python by the writers.
+
+To file on the PC: copy the packs and Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Fluid Mechanics\`, apply `OVERVIEW-ROWS.md`, add Hibbeler page numbers if wanted, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
