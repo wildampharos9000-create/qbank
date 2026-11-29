@@ -184,3 +184,15 @@ Source conflicts flagged in the packs: ALCO Hydro No. 13 multiplies by hydraulic
 Checks: pack_lint 0 errors on all four (warnings: "the model" false positives in P3C.3, three P3C.4 sections without a figure); no em dashes; all images present except `pump-06-affinity-laws.png`, which P3C.3 reuses from the vault.
 
 To file on the PC: copy the packs and Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Fluid Machineries\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+
+## Job 15: Mechanics of Deformable Bodies packs D3B.2 to D3B.9 (cloud, 2026-11-29, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-deformable-bodies/Mechanics of Deformable Bodies/` (eight packs, 111 figures in `Images/`), plus `OVERVIEW-ROWS.md` for `D3B.0 Course Overview.md`.
+
+Packs, one per MDSP ROADMAP section 3.1 to 3.8: D3B.2 Stress, Strain and Mechanical Properties; D3B.3 Axial Loading; D3B.4 Torsion; D3B.5 Bending; D3B.6 Transverse Shear; D3B.7 Combined Loadings and Thin-Walled Pressure Vessels; D3B.8 Stress and Strain Transformation; D3B.9 Deflection of Beams. About 9,300 to 13,800 words each by the lint count (math included).
+
+Sources: Khurmi & Gupta, Machine Design, Ch. 4 Simple Stresses and Ch. 5 Torsional and Bending Stresses (text layer from the Drive copy), cited by printed page; every Khurmi example used was re-solved in Python and the book errors are footnoted (for example Ex. 4.10 percent elongation, Ex. 5.2 twist, Ex. 5.27 I-section moment of inertia, and Art. 5.14 distortion-energy formula printed with the Tresca factor). Topics Khurmi does not cover (transverse shear distribution, shear center, Mohr's circle, rosettes, deflection methods, thin vessels, composite and curved beams) come from Hibbeler, Pytel & Singer, Gere and Timoshenko, cited by chapter only (Appendix C says page numbers were not checked).
+
+Checks: pack_lint 0 errors and 0 warnings on all eight; no em dashes; all 111 images present; wikilinks to D5A.* and M3B.* resolve against notes/. Worked numbers checked in Python by the writers.
+
+To file on the PC: copy the packs and Images into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Mechanics of Deformable Bodies\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
