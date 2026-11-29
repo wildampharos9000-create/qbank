@@ -170,3 +170,17 @@ Sources: Mode B. Hibbeler, Fluid Mechanics in SI Units 2e is a 189 MB PDF that t
 Checks: pack_lint 0 errors on all seven (remaining warnings: P2B.5 "the model" phrasing false positives for scale models, two P2B.8 sections without a figure); no em or en dashes; all 95 images present; every wikilink resolves against notes/ or the new packs. Worked numbers checked in Python by the writers.
 
 To file on the PC: copy the packs and Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Fluid Mechanics\`, apply `OVERVIEW-ROWS.md`, add Hibbeler page numbers if wanted, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+
+## Job 14: Fluid Machineries packs P3C.3 to P3C.6 (cloud, 2026-11-29, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-fluid-machineries/Fluid Machineries/` (four packs, 43 new figures in `Images/`), plus `OVERVIEW-ROWS.md` for `P3C.0 Course Overview.md`.
+
+Packs: P3C.3 Turbomachinery Fundamentals, P3C.4 Positive Displacement Pumps, P3C.5 Hydraulic Turbines, P3C.6 Compressors. About 9,800 to 11,200 prose words each (the linter counts 13,000 to 16,000 with math).
+
+Sources: Capote IPE and ALCO (text layers from the Drive copy) cited by page; worked ALCO and Capote items re-solved in Python. Turbomachinery theory (Euler, slip, Thoma, specific-speed ranges) comes from standard texts (Cengel & Cimbala Ch. 14, Hibbeler Ch. 14) cited by chapter only, which Appendix C says.
+
+Source conflicts flagged in the packs: ALCO Hydro No. 13 multiplies by hydraulic efficiency for "effective head" while IBONG PIPE divides (34.72 m against 43.10 m); ALCO jet-count key ignores wheel efficiency; Capote Problem 31 rounds a factor (780.39 against 781.9); P3C.1 prints 2733 for the US-to-dimensionless specific-speed factor where 2734 is computed.
+
+Checks: pack_lint 0 errors on all four (warnings: "the model" false positives in P3C.3, three P3C.4 sections without a figure); no em dashes; all images present except `pump-06-affinity-laws.png`, which P3C.3 reuses from the vault.
+
+To file on the PC: copy the packs and Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Fluid Machineries\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
