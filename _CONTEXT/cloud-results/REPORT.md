@@ -145,3 +145,16 @@ New tasks found (not done):
 - PC to decide the final numbering of the Machine Design 2 packs (15.x used here).
 
 To file on the PC: copy each pack and its Images into READINGS\<course>\, and the study files into QBank App\study\<course>\. No drillbank file exists for these topics, so no solvingGuide mirror was made.
+
+## Job 12: Thermodynamics 2 packs P2A.4, P2A.6, P2A.7 (cloud, 2026-11-29, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-thermo2/Thermodynamics 2/` (packs and `Images/`), plus `packs-thermo2/OVERVIEW-ROWS.md` (rows for `P2A.0 Course Overview.md`).
+
+- P2A.4 Refrigeration and Heat Pump Cycles: about 12,900 words, 16 figures. Mode B; Cengel 8e Ch. 11 cited by section with start pages from the book's contents (the chapter body was not readable in the cloud), so the worked examples are original numbers. R-134a values from CoolProp (third-digit differences from Cengel tables A-11 to A-13).
+- P2A.6 Introductory Compressible Flow: about 13,200 words, 15 figures. Mode A on Cengel Ch. 17 text (Drive). All 13 Cengel examples reproduced in Python; steam nozzle critical ratio flagged (Cengel 0.576 vs board 0.577).
+- P2A.7 Thermodynamic Property Relations: about 7,600 words, 8 figures. Mode A on Cengel Ch. 12 (pp. 655-681).
+- Lint: 0 errors on all three (one "section without figure" warning on P2A.6). No em dashes. Links resolve against the vault copy.
+
+The PC also holds partial drafts of P2A.4 and P2A.6 from 2026-11-28 (`_Archive\Old work files\scripts-2026-11-28-thermo2-partial\`); they were not reachable from the cloud. Compare and keep the better parts when filing.
+
+To file on the PC: copy the three packs and their Images into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).

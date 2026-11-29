@@ -196,8 +196,6 @@ Cengel defines the hypersonic and transonic regimes only as Ma $\gg1$ and Ma $\a
 >
 > $c=\sqrt{1.4(287)(360)}=380.3\ \text{m/s}$, so $V=\text{Ma}\cdot c=265.2\ \text{m/s}$
 >
-> **Check with the energy form:** $V=\sqrt{2c_p(T_0-T)}=\sqrt{2(1005)(35)}=265.2$ m/s.
->
 > > [!success] Answer
 > > $\text{Ma}=$ **0.697**, $V=$ **265 m/s**.
 
@@ -292,7 +290,7 @@ Dividing the general mass flow of an isentropic stream by the flow at the sonic 
 
 $$\frac{A}{A^*}=\frac{1}{\text{Ma}}\left[\frac{2}{k+1}\left(1+\frac{k-1}{2}\text{Ma}^2\right)\right]^{(k+1)/[2(k-1)]}$$
 
-Here $A^*$ is the area where the flow is (or would be) sonic. There is one $A/A^*$ for each Mach number, but **two Mach numbers for each $A/A^*>1$**, one subsonic and one supersonic. Which one applies depends on the pressure ratio the nozzle operates under, not on the shape alone.
+Here $A^*$ is the area where the flow is (or would be) sonic. There is one $A/A^*$ for each Mach number, but **two Mach numbers for each $A/A^*>1$**, one subsonic and one supersonic. Which one applies depends on the pressure ratio the nozzle operates under as well as on the shape.
 
 ![[2.6-05-area-ratio-vs-mach.png|480]]
 *Fig. 5. $A/A^*$ against Mach number for $k=1.4$. A section with $A/A^*=1.6875$ passes either Ma $=0.372$ (subsonic branch) or Ma $=2$ (supersonic branch). Cengel Eq. 17-26, p. 853.*
@@ -359,7 +357,7 @@ As the back pressure is lowered from $P_0$:
 ![[2.6-07-converging-nozzle-back-pressure.png|520]]
 *Fig. 7. Pressure along a converging nozzle for decreasing back pressure; computed from the isentropic relations. Cengel Fig. 17-20, p. 852.*
 
-The reason is that a sonic stream cannot feel a pressure below $P^*$ downstream: disturbances travel at the speed of sound, the same as the flow speed at the exit, so they cannot move upstream *(Cengel p. 853)*.
+A sonic stream cannot sense a lower back pressure: disturbances travel at the speed of sound, equal to the exit speed, so they cannot move upstream *(Cengel p. 853)*.
 
 ### 4.1 Mass flow rate
 
@@ -436,8 +434,6 @@ For air this is $\dot m_{\max}=0.0404\,A^*P_0/\sqrt{T_0}$ in SI base units (kg/s
 >
 > $\rho^*=\dfrac{317.0}{0.287(333.3)}=3.313$ kg/m$^3$; $\dot m=\rho^*A_eV_e=(3.313)(6\times10^{-4})(366.0)=0.7275$ kg/s
 >
-> **Check with the formula:** $\dot m_{\max}=0.0404(6\times10^{-4})(600{,}000)/\sqrt{400}=0.727$ kg/s.
->
 > **The trap.** Expanding all the way to 100 kPa, $V=\sqrt{2c_pT_0[1-(100/600)^{0.2857}]}=568$ m/s, is wrong for a converging nozzle: it overstates the exit velocity by 55 %, because the stream cannot expand below $P^*$ inside the nozzle.
 >
 > **If the back pressure were 400 kPa instead** ($>P^*$): $\text{Ma}_e=0.784$, $T_e=356.2$ K, $V_e=296.5$ m/s, $\dot m=0.696$ kg/s, below the choked value.
@@ -448,12 +444,12 @@ For air this is $\dot m_{\max}=0.0404\,A^*P_0/\sqrt{T_0}$ in SI base units (kg/s
 
 ## 5. Isentropic flow through converging-diverging nozzles
 
-Accelerating a gas beyond sonic speed needs a converging-diverging (C-D) nozzle, but the shape is no guarantee of supersonic flow. The state of the flow is fixed by the overall pressure ratio $P_b/P_0$, and the nozzle can act as a venturi, a choked nozzle with a shock, or a true supersonic nozzle *(Cengel pp. 856-857)*.
+Accelerating a gas beyond sonic speed needs a converging-diverging (C-D) nozzle, but the shape is no guarantee of supersonic flow. The state of the flow is fixed by the overall pressure ratio $P_b/P_0$, and the nozzle can serve as a venturi, a choked nozzle with a shock, or a true supersonic nozzle *(Cengel pp. 856-857)*.
 
 Let the fluid enter from a reservoir at $P_0$ with negligible velocity and lower the back pressure step by step (the letters A to G are those of Cengel's Fig. 17-27, p. 857):
 
 1. **A. $P_b=P_0$:** no flow.
-2. **B. $P_0>P_b>P_C$:** the flow is **subsonic throughout**: velocity peaks at the throat (Ma $<1$) and the diverging section acts as a **diffuser**; pressure is lowest at the throat. The mass flow is below the choked value.
+2. **B. $P_0>P_b>P_C$:** the flow is **subsonic throughout**: velocity peaks at the throat (Ma $<1$) and the diverging section works as a **diffuser**; pressure is lowest at the throat. The mass flow is below the choked value.
 3. **C. $P_b=P_C$:** the throat pressure is $P^*$ and the throat is sonic, but the diverging section still decelerates the flow to a subsonic exit. The mass flow reaches its **maximum**. $P_C$ is the exit pressure of the **subsonic** isentropic solution for the area ratio $A_e/A_t$.
 4. **D. $P_C>P_b>P_E$:** the flow accelerates to supersonic speed after the throat and then a **normal shock** forms in the diverging section; downstream of the shock the flow is subsonic and decelerates to the exit. The shock moves downstream as $P_b$ falls and reaches the exit plane when $P_b=P_E$.
 5. **E. $P_b=P_E$:** the shock stands in the exit plane. The flow is supersonic and isentropic throughout the diverging section, and drops to subsonic through the shock just at the exit. $P_E$ is the **pressure behind a normal shock** in the design exit stream.
@@ -624,7 +620,7 @@ $$\tan\theta=\frac{2\cot\beta\left(\text{Ma}_1^2\sin^2\beta-1\right)}{\text{Ma}_
 ![[2.6-12-oblique-shock-wedge-theta-beta.png|560]]
 *Fig. 12. A wedge with its oblique shock (left) and the $\theta$-$\beta$-Ma relation for air from the equation above (right). Dots mark $\theta_{\max}$; the two squares are the weak and strong solutions of Example 17. Cengel Figs. 17-39 and 17-43, pp. 867 and 869.*
 
-The equation is implicit in $\beta$ and is solved by iteration or read from the chart. What the chart shows *(Cengel pp. 868-870)*:
+The equation is implicit in $\beta$ and is solved by iteration or read from the chart. The chart gives *(Cengel pp. 868-870)*:
 
 - For a given Ma$_1$ and $\theta<\theta_{\max}$ there are **two** shock angles: the smaller gives a **weak** shock (the usual one; Ma$_2$ normally still supersonic) and the larger a **strong** shock (Ma$_2<1$).
 - If the wedge angle exceeds $\theta_{\max}$ the shock **detaches** and becomes a curved **bow wave**; a blunt body always carries one.
@@ -701,7 +697,7 @@ Combustion, evaporation, condensation and wall heating add or remove thermal ene
 
 $$\rho_1V_1=\rho_2V_2\qquad P_1+\rho_1V_1^2=P_2+\rho_2V_2^2\qquad q=h_{02}-h_{01}=c_p(T_{02}-T_{01})$$
 
-with $s_2-s_1=c_p\ln(T_2/T_1)-R\ln(P_2/P_1)$. The stagnation temperature **changes** in Rayleigh flow: it rises with heat added and falls with heat removed. For one inlet state the locus of all attainable downstream states is the **Rayleigh line** on the $T$-$s$ plane; heating moves the state to the right, cooling to the left, whatever the initial Mach number *(Cengel pp. 877-878)*.
+with $s_2-s_1=c_p\ln(T_2/T_1)-R\ln(P_2/P_1)$. The stagnation temperature **changes** in Rayleigh flow: it rises with heat added and falls with heat removed. For one inlet state the locus of all attainable downstream states is the **Rayleigh line** on the $T$-$s$ plane; heating moves the state to the right and cooling to the left, for any initial Mach number *(Cengel pp. 877-878)*.
 
 ![[2.6-13-rayleigh-line-and-functions.png|560]]
 *Fig. 13. The Rayleigh line for $k=1.4$ in non-dimensional form (left) and the Rayleigh flow functions against Mach number (right); computed from the relations below. Cengel Fig. 17-54 and Table A-34, pp. 877 and 881-882.*
@@ -788,7 +784,7 @@ Supersonic Rayleigh flow cannot be cooled indefinitely either: as Ma $\to\infty$
 
 ## 9. Steam nozzles
 
-Most of the relations of this chapter assume an ideal gas with constant specific heats, and water vapor at moderate and high pressure is not one. Steam enthalpy depends on pressure as well as temperature, and no simple property relation exists, so the accurate analysis of a steam nozzle uses **steam tables, an $h$-$s$ diagram or a property program** and works with enthalpy differences rather than with Mach-number ratios *(Cengel p. 884)*. The ideal-gas critical-pressure ratio, however, is a good estimate over a wide range of inlet states, and that is the part the board uses.
+Most of the relations of this chapter assume an ideal gas with constant specific heats, and water vapor at moderate and high pressure is not one. Steam enthalpy depends on pressure as well as temperature, and no simple property relation exists, so the accurate analysis of a steam nozzle uses **steam tables, an $h$-$s$ diagram or a property program** and works with enthalpy differences rather than with Mach-number ratios *(Cengel p. 884)*. The ideal-gas critical-pressure ratio, however, is a good estimate over a wide range of inlet states, and the board uses this part.
 
 ### 9.1 Supersaturation and the Wilson line
 
@@ -853,7 +849,7 @@ $$\eta_N=\frac{h_{01}-h_2}{h_{01}-h_{2s}}=\frac{V_2^2}{V_{2s}^2}$$
 > [!example] Worked Example 22. Steam flow through a converging-diverging nozzle (Cengel Example 17-16, pp. 885-887)
 > Steam enters a C-D nozzle at 2 MPa and 400 deg C with negligible velocity and a mass flow rate of 2.5 kg/s, and exits at 300 kPa. The flow is isentropic from the inlet to the throat and the overall nozzle efficiency is 93 %. Find (a) the throat and exit areas and (b) the Mach number at the throat and at the exit.
 >
-> **Basis:** steam states from IAPWS-95 (CoolProp); Cengel's table values are given in the footnote.[^cengel-ex1716]
+> **Basis:** IAPWS-95 steam states (CoolProp); Cengel's table values are in the footnote.[^cengel-ex1716]
 >
 > **Inlet.** $P_{01}=P_1=2000$ kPa, $T_1=400$ deg C: $h_1=h_{01}=3248.3$ kJ/kg, $s_1=7.1292$ kJ/kg$\cdot$K.
 >
@@ -1118,12 +1114,12 @@ The nozzle relations of this chapter are the thermodynamic core of several piece
 3. **Choked is not supersonic.** A C-D nozzle is choked from $P_C$ downward, but the exit is subsonic (with a shock inside) until $P_b\le P_E$. $P_C$ is far above $0.5283P_0$.
 4. **One $A/A^*$, two Mach numbers.** The converging side is subsonic; the diverging side is supersonic only when the throat is sonic and $P_b\le P_E$.
 5. **Unit factor of 1000.** $V^2/(2000c_p)$ in K with $c_p$ in kJ/kg$\cdot$K; $\sqrt{kRT\times1000}$ with $R$ in kJ/kg$\cdot$K; $\sqrt{1000}$ in the choked-flow formula with $P_0$ in kPa.
-6. **Static against stagnation.** A probe reads $T_0$; a problem that gives "entrance temperature" and a velocity wants $T_0=T+V^2/2000c_p$. $T_0$ is constant in friction; $P_0$ is not.
+6. **Static against stagnation.** A probe reads $T_0$; a problem that gives "entrance temperature" and a velocity wants $T_0=T+V^2/2000c_p$. $T_0$ stays constant with friction, while $P_0$ falls.
 7. **Other gases.** $k=1.3$ (steam), 1.33 (combustion products), 1.289 (CO$_2$), 1.667 (helium); $R$ = 287 (air), 2077 (helium), 188.9 (CO$_2$) J/kg$\cdot$K. Using 1.4 for them gives wrong ratios and areas.
 8. **A shock never raises $P_0$ or lowers $s$.** Stagnation pressure falls, $T_0$ is unchanged, the downstream Mach number is below 1, and the mass flow of the nozzle is unchanged by it. After the shock, use the new $A^*=A^*_1P_{01}/P_{02}$.
 9. **Oblique shocks use $\text{Ma}_1\sin\beta$** in the normal-shock tables, not $\text{Ma}_1$. Two shock angles exist (weak, strong); the weak one is the default, and Ma$_2$ behind it is usually supersonic.
 10. **Mach angle does not depend on $k$.** $\sin\mu=1/\text{Ma}$.
-11. **Rayleigh flow changes $T_0$**; isentropic flow and a shock do not. Heating drives Ma toward 1 from both sides, lowers $P_0$ always, and the static temperature falls when heating subsonic flow between Ma $=1/\sqrt{k}$ and 1.
+11. **Rayleigh flow changes $T_0$**; isentropic flow and a shock leave it constant. Heating drives Ma toward 1 from both sides, lowers $P_0$ always, and the static temperature falls when heating subsonic flow between Ma $=1/\sqrt{k}$ and 1.
 12. **Fanno and Rayleigh lines.** Fanno: constant $h_0$ and $\rho V$. Rayleigh: constant $\rho V$ and $P+\rho V^2$. Both peak in entropy at Ma $=1$.
 13. **Velocity coefficient against nozzle efficiency.** $V_{\text{actual}}=\sqrt{\eta_N}V_{\text{ideal}}$. Check whether a stated efficiency is on enthalpy drop or on velocity ("nozzle coefficient" and "velocity coefficient" are the same ratio of velocities).
 14. **Critical pressure ratio of saturated steam: 0.577 in the board books, 0.576 in Cengel** (exponents 1.135 and 1.14); superheated 0.546 in both. The ratio is an approximation for steam and does not change the answers beyond a table-reading error.[^satsteam]
