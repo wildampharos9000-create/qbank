@@ -232,3 +232,26 @@ Bank keys to look at (found by the writers while scanning; bank not edited; the 
 - From M5B.5 writer: Day Problems 1849 (P1,000,000 bond, 3.5%, 15 yr, sold at 80%) keyed 4.375% (coupon over price); yield to maturity is 5.49% (checked in Python). Day Problems 1874 (3%, sold at 95%) keyed 3%; current yield 3.16%, YTM 3.43%. Problem 3|80 stem wording inconsistent (12 dividends, final at year 10) though key P1,129.69 reproduces the literal reading. Day Problems 1843 sinking-fund stem cut off in the bank.
 
 To file on the PC: copy the packs and Images into `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Engineering Economics\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. The bank items above can go to a `verification` pass.
+
+## Job 18: Engineering Management packs M6.1 to M6.5 (cloud, 2026-11-30, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-engineering-management/Engineering Management/` (five packs, 94 figures in `Images/`), plus `OVERVIEW-ROWS.md` for `M6.0 Course Overview.md`.
+
+Packs, one per MESL ROADMAP section 16.1 to 16.5: M6.1 Foundations of Engineering Management; M6.2 Decision Making and Planning; M6.3 Organizing, Staffing and Leading; M6.4 Controlling and Project Management; M6.5 Managing Engineering Operations and Innovation. About 10,900 to 12,000 words each by the lint count.
+
+Sources: no engineering management textbook text is on the Drive copy, so these are Mode B packs, cited by chapter only (Morse & Babcock; Robbins & Coulter; PMI PMBOK Guide; Heizer & Render; Stevenson; Taha). Appendix C of each pack says page numbers were not checked. RA 8293 terms for patent, utility model, industrial design and trademark were checked against the statute text; copyright terms came from a secondary source.
+
+Checks: pack_lint shows only the accepted "no slide/page citations found" error on each pack (one extra warning on M6.1: a short dates list has no figure). No em dashes. Every worked number checked in Python by the writers. No drill (not a drill subject).
+
+Bank notes (bank not edited):
+
+- The bank holds almost no management-theory, project-scheduling or quality cards, so the Solving Guides rest on standard board treatment for those parts. The real management cards are labor terms and business forms.
+- MESL Elements 1268 (minimum incorporators, keyed 5): follows the old Corporation Code; RA 11232 (2019) allows as few as 2. Dated, not wrong for the old law.
+- MESL Elements 1227 ("highest position in the corporation", keyed Chairman of the Board): arguable.
+- PIPE Bank 2746: stem fused from two questions (fire prevention plus another).
+- Engineering Management.json index 30 (speed of sound): stem says "all of the following properties" with no "except", though key D only fits an except item.
+- MESL ECON Elements 3 ("accounting term that represents an inventory account adjustment", keyed Cost of goods sold): not confirmed either way.
+- Misfiled under Management & organization / Network Scheduling (thermo, fluid or maintenance cards): PIPE Bank 1-2399 ids 20, 445, 476, 563, 570, 573, 643, 696, 1238, 1270, 1323, 1567, 2094, 2362, 2367, 2745, 2746, 3288, 3429. These can go to a `topic-tagging` pass.
+- A writer reported MESL Elements 1183 (non-union plant) as keyed Closed shop; the main thread checked the bank and it is keyed B Open shop, so no change is needed.
+
+To file on the PC: copy the packs and Images into `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Engineering Management\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests.
