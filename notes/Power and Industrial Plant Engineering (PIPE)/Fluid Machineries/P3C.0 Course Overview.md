@@ -23,8 +23,10 @@ Theory, performance, and selection of turbomachinery and fluid power machines: c
 ## How the course is organized
 1. **Pumps (P3C.1):** heads, power, curves, affinity laws, specific speed, NPSH.
 2. **Fans and blowers (P3C.2):** fan types, heads and the fan laws.
-3. **Hydraulic turbines:** no separate pack; read [[P4C.10 Hydroelectric Power Plants#5. Hydraulic turbines|P4C.10, Section 5]] and its Section 7.
-4. **Compressors:** read [[P5B.2 Air Compressors]].
+3. **Turbomachinery fundamentals (P3C.3):** the theory common to pumps, fans, compressors and turbines.
+4. **Positive displacement pumps (P3C.4).**
+5. **Hydraulic turbines (P3C.5).** Plant side: [[P4C.10 Hydroelectric Power Plants]].
+6. **Compressors (P3C.6).** Plant side: [[P5B.2 Air Compressors]].
 
 ## Reading packs, in study order
 Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
@@ -33,6 +35,10 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | --- | --- | --- |
 | P3C.1 | [[P3C.1 Pumps]] | Pump families, total dynamic head, power and efficiency, curves, affinity laws, specific speed, NPSH, reciprocating pumps |
 | P3C.2 | [[P3C.2 Fans and Blowers]] | Fan types, heads, capacity and power, fan laws, fans in the draft system |
+| P3C.3 | [[P3C.3 Turbomachinery Fundamentals]] | Classification, velocity triangles, Euler equation, slip, degree of reaction, similarity and affinity laws, specific speed, unit quantities, cavitation, NPSH and Thoma, machine selection |
+| P3C.4 | [[P3C.4 Positive Displacement Pumps]] | Reciprocating, rotary and diaphragm pumps, displacement, slip and volumetric efficiency, indicator diagrams, acceleration head, air vessels, NPSH, comparison with centrifugal pumps |
+| P3C.5 | [[P3C.5 Hydraulic Turbines]] | Heads and efficiencies, Pelton, Francis and Kaplan turbines, velocity triangles, draft tubes and setting, specific speed and selection, governing |
+| P3C.6 | [[P3C.6 Compressors]] | Reciprocating compressors (work, clearance, volumetric efficiency, multistaging, intercooling), centrifugal and axial stages, rotary screw and vane machines |
 
 ## How it shows up on the board exam
 The question bank holds about 663 cards for this course. Bank topics, largest first:
@@ -40,7 +46,7 @@ The question bank holds about 663 cards for this course. Bank topics, largest fi
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
 | [[Pumps]] | 375 | P3C.1 |
-| [[Hydraulic turbines]] | 164 | P4C.10 Section 5 |
+| [[Hydraulic turbines]] | 164 | P3C.5 |
 | [[Fans & blowers]] | 124 | P3C.2 |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
