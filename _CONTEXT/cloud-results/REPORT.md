@@ -196,3 +196,17 @@ Sources: Khurmi & Gupta, Machine Design, Ch. 4 Simple Stresses and Ch. 5 Torsion
 Checks: pack_lint 0 errors and 0 warnings on all eight; no em dashes; all 111 images present; wikilinks to D5A.* and M3B.* resolve against notes/. Worked numbers checked in Python by the writers.
 
 To file on the PC: copy the packs and Images into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Mechanics of Deformable Bodies\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+
+## Job 16: Machine Elements packs D4A.1 to D4A.5 (cloud, 2026-11-30, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-machine-elements/Machine Elements/` (five packs, 75 figures in `Images/`), plus `OVERVIEW-ROWS.md` for `D4A.0 Course Overview.md`.
+
+Packs, one per MDSP ROADMAP section 8.1 to 8.5: D4A.1 Mechanisms, Linkages and Mobility; D4A.2 Position, Velocity and Acceleration Analysis; D4A.3 Cams and Followers; D4A.4 Gears and Gear Trains; D4A.5 Force Analysis, Balancing and Flywheels. About 11,700 to 12,000 words each by the lint count.
+
+Sources: Mode B. John's Drive copy holds no kinematics-of-machinery textbook, so Norton, Uicker et al., Myszka and Khurmi & Gupta (Theory of Machines) are cited by chapter only (Appendix C says so). Paged sources used: Faires, Solution to Problems on Design of Machine Elements (text layer, PDF pages) in D4A.4 and D4A.5, and the Francis "MDSP Practice Problems 1" review set (numbered items, no pages).
+
+Key checks against Francis (footnoted in the packs): No. 36 key 23.97 deg does not reproduce (data give 21.94 deg); No. 39 key 486.66 lb against a computed 490.2 lb (option b); No. 44 key (c) is wrong, arctan(14/42) = 18.43 deg (option a); Nos. 34 and 35 reproduce only when the rim is taken as W/1.1.
+
+Checks: pack_lint 0 errors on D4A.4 and D4A.5. D4A.1 to D4A.3 each show one error, "no slide/page citations found", because their only sources are chapter-cited textbooks; no page was invented. Remaining warnings are sections without a figure. No em dashes; all 75 images present; wikilinks resolve against notes/ and the new packs.
+
+To file on the PC: copy the packs and Images into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Machine Elements\`, apply `OVERVIEW-ROWS.md`, add textbook page numbers if a kinematics book is at hand (this clears the three lint errors), run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
