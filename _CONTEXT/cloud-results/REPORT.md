@@ -255,3 +255,7 @@ Bank notes (bank not edited):
 - A writer reported MESL Elements 1183 (non-union plant) as keyed Closed shop; the main thread checked the bank and it is keyed B Open shop, so no change is needed.
 
 To file on the PC: copy the packs and Images into `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Engineering Management\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests.
+
+## Study roadmap (2026-11-30)
+
+`study-roadmap/STUDY-ROADMAP.md`: every course in curriculum order with its topics and subtopics as tick boxes, the prerequisite chain up to Industrial Plant Engineering, Power Plant Engineering and Machine Design 2, and which reading pack covers each topic. Built from TOPIC OUTLINE.md and the course overviews by `build.py` then `render.py` (paths inside point to this container). Nothing to apply on the PC; the file can be copied into READINGS or kept as is.
