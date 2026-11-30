@@ -210,3 +210,25 @@ Key checks against Francis (footnoted in the packs): No. 36 key 23.97 deg does n
 Checks: pack_lint 0 errors on D4A.4 and D4A.5. D4A.1 to D4A.3 each show one error, "no slide/page citations found", because their only sources are chapter-cited textbooks; no page was invented. Remaining warnings are sections without a figure. No em dashes; all 75 images present; wikilinks resolve against notes/ and the new packs.
 
 To file on the PC: copy the packs and Images into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Machine Elements\`, apply `OVERVIEW-ROWS.md`, add textbook page numbers if a kinematics book is at hand (this clears the three lint errors), run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+
+## Job 17: Engineering Economics packs M5B.1 to M5B.5 (cloud, 2026-11-30, done)
+
+Branch `claude/project-thread-snoq7y`. Folder `packs-engineering-economics/Engineering Economics/` (five packs, 79 figures in `Images/`), plus `OVERVIEW-ROWS.md` for `M5B.0 Course Overview.md`.
+
+Packs, one per MESL ROADMAP section 15.1 to 15.5: M5B.1 Time Value of Money, Interest and Cash Flow Equivalence; M5B.2 Evaluating Engineering Alternatives; M5B.3 Depreciation, Depletion and Taxes; M5B.4 Replacement, Breakeven and Risk; M5B.5 Financial Accounting and Capital Financing. About 11,900 words each by the lint count.
+
+Sources: Mandawe & Capote, Engineering Mathematics and Sciences reviewer, Engineering Economy chapter (text layer from the Drive copy, printed pp. about 325 to 336, PDF pp. 169 to 179), cited by page; its printed PW inflow P506,370 is P507,440 when recomputed (footnoted). Topics it does not cover come from Blank & Tarquin, Sullivan et al. and Sta. Maria, cited by chapter only. The 25 % Philippine corporate tax rate (CREATE Act) is stated from memory and web summaries, not a staged statute.
+
+Checks: pack_lint 0 errors and 0 warnings on all five (with notes/ as vault); no em dashes; all 79 images present. Every worked number checked in Python by the writers. No drill (Engineering Economics is not a drill subject).
+
+Bank keys to look at (found by the writers while scanning; bank not edited; the first and the bond YTM item were re-checked in Python by the main thread):
+
+- AERC Problem Sets|504 (5.5% compounded daily, P7,000 due in 5 yr): key B P5,356 is the annual-compounding value; daily gives P5,317 (checked in Python). Card basis line already notes it. Not changed.
+- From M5B.4 writer (not independently re-checked): inflation-adjusted rate convention split. Multiply (1+i)(1+f): AERC Problem Sets 490, 508, 509, 536; AERC Day Exams 332; Prime Coaching 93, 96, 97; Weekly Exam 5|52; Refresher Set 11|29. Divide: Day Problems 1764, AERC Problem Sets 553.
+- Break-even rounding: Problem 1|207 key 222,223 vs exact 221,311; Day Problems 1873 key 2368 (2369 if rounded up); Prime Coaching 30 key 6400 vs 6,429 (nearest option).
+- Day Problems 1827: answer text unit label "Php 2,200.00/unit" on a fixed cost (value right, label wrong).
+- From M5B.3 writer: Prime Coaching 73 / Day Problems 532 (MACRS, 50,000 over 10 years) computes 18,432 against option 18,500; the card basis says P18,430. Day Problems 1862: basis 183,897 against option 183,892. Mandawe p. 332 prints PW inflow P506,370; recomputed P507,440 (footnoted in pack).
+- From M5B.2 writer: MESL|AERC Handouts MESL|133 keyed 1.83 (modified B/C per Mandawe) while conventional B/C gives 1.45 (option C); siblings 36, 98, 612 use conventional, so this is a convention split. MESL|MESL 5|40 keyed P7,164.37 vs exact P7,157.44. MESL|Day Problems|1823 keyed 2.16 yr vs 2.17 (table) / 2.15 (closed form).
+- From M5B.5 writer: Day Problems 1849 (P1,000,000 bond, 3.5%, 15 yr, sold at 80%) keyed 4.375% (coupon over price); yield to maturity is 5.49% (checked in Python). Day Problems 1874 (3%, sold at 95%) keyed 3%; current yield 3.16%, YTM 3.43%. Problem 3|80 stem wording inconsistent (12 dividends, final at year 10) though key P1,129.69 reproduces the literal reading. Day Problems 1843 sinking-fund stem cut off in the bank.
+
+To file on the PC: copy the packs and Images into `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Engineering Economics\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests. The bank items above can go to a `verification` pass.
