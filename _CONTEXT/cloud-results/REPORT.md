@@ -255,3 +255,7 @@ Bank notes (bank not edited):
 - A writer reported MESL Elements 1183 (non-union plant) as keyed Closed shop; the main thread checked the bank and it is keyed B Open shop, so no change is needed.
 
 To file on the PC: copy the packs and Images into `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Engineering Management\`, apply `OVERVIEW-ROWS.md`, run `writing_ladder.py`, then lint, build and tests.
+
+## Handover to Antigravity (cloud, 2026-12-01, done)
+
+John asked for a complete handover of the project to Antigravity. Written to `_CONTEXT/ANTIGRAVITY-HANDOVER/` (index in its `README.md`), with a copy on Google Drive in `ME REVIEW/ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`. Also updated at John's request: `HANDOFF.md` (new entries, note for the other tool, stale skill-swap note removed), `START-HERE.md` (one row), `AGENTS.md` (read-first pointer). PC step: paste `ANTIGRAVITY-HANDOVER/PC-RULEBOOK-UPDATES.md` into `Desktop\ME REVIEW\AGENTS.md`.
