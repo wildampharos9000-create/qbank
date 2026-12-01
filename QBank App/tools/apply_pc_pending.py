@@ -101,12 +101,13 @@ def main():
     # Drive-only notes made in the cloud (dated names, outside QBANK): once the files above are in
     # place they are redundant, so they go to _Archive too (never deleted).
     for name in json.load(open(MANIFEST, encoding='utf-8')).get('archive_after', []):
-        p = os.path.join(root, name)
+        p = os.path.join(root, *name.split('/'))
         if os.path.exists(p):
             lines.append('- Drive copy moved to _Archive: ' + name)
             if a.apply and counts['bad'] == 0:
-                os.makedirs(archive, exist_ok=True)
-                shutil.move(p, os.path.join(archive, name))
+                dest = os.path.join(archive, *name.split('/'))
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.move(p, dest)
 
     verb = 'Done' if a.apply else 'Check only (nothing changed)'
     summary = ('%s: %d new, %d replaced (old copies archived), %d already in place, %d problems.'

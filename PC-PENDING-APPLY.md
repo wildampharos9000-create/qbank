@@ -9,7 +9,7 @@ While the PC was away, the cloud wrote work that belongs on the PC but could not
 - Files: `QBANK\_CONTEXT\PC-PENDING\ME REVIEW\` (it mirrors `C:\Users\mqrkd\Desktop\ME REVIEW\`)
 - List with sizes and SHA-256 checksums, and whether each is new or replaces an old file: `QBANK\_CONTEXT\PC-PENDING\MANIFEST.json`
 - A program that puts them in place: `QBANK\QBank App\tools\apply_pc_pending.py`, started by double-clicking `QBANK\QBank App\APPLY-CLOUD-FILES.bat`
-- On Google Drive there are only notes, with dated names so they can never clash with a real file: `ME REVIEW\PC-PENDING-APPLY (Drive copy 2026-12-01).md` (this file), `ME REVIEW\AGENTS-2026-12-01.md` (the new rulebook, same text as the `AGENTS.md` in PC-PENDING) and the folder `ME REVIEW\ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`. The program moves all three to `_Archive` once the real files are in place.
+- On Google Drive there are only notes, with dated names so they can never clash with a real file: `ME REVIEW\PC-PENDING-APPLY (Drive copy 2026-12-01).md` (this file), `ME REVIEW\AGENTS-2026-12-01.md` (the new rulebook, same text as the `AGENTS.md` in PC-PENDING) and the folder `ME REVIEW\ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`. There is also `ME REVIEW\READINGS\_cloud-packs-2026-11-30\` (a README only, left by the cloud reading-pack thread on 2026-11-30; the build skips folders starting with `_`). The program moves all four to `_Archive` once the real files are in place.
 
 The program never deletes. Where a file is replaced, the old one moves to `Desktop\ME REVIEW\_Archive\PC-PENDING replaced <date and time>\` with the same sub-path.
 
@@ -80,6 +80,10 @@ Older notes may still list these as waiting for the PC. They are finished:
 2. **Page numbers.** Fluid Mechanics packs cite Hibbeler by chapter only; Machine Elements D4A.1 to D4A.3, Engineering Management and Materials Science packs cite standard texts by chapter only. Add page numbers if the books are on the PC.
 3. **Card fixes found while writing packs** (use the `verification` and `topic-tagging` skills; details in `QBANK\_CONTEXT\cloud-results\REPORT.md` Jobs 15 to 18 and `cloud-results\packs-materials-science\_work\card-findings.md`): Day Problems 1849 (bond yield keyed 4.375 %, yield to maturity is 5.49 %); MESL Elements 1268 (minimum incorporators: 2 under RA 11232); PIPE Bank 2746 (stem fused from two questions); 19 PIPE Bank 1-2399 cards misfiled under Management (ids 20, 445, 476, 563, 570, 573, 643, 696, 1238, 1270, 1323, 1567, 2094, 2362, 2367, 2745, 2746, 3288, 3429); 13 "twist drill" shop cards filed under Torsion.
 4. **Unfinished packs** (can be done in the cloud too): Materials Science D3D.3 to D3D.5, partly drafted in `QBANK\_CONTEXT\cloud-results\packs-materials-science\` (resume with `_work\BRIEF.md`). Then the Notion roadmap order: Manufacturing and Industrial Processes, Industrial Plant Engineering, Power Plant drills, Machine Design 1 follow-ups.
+
+## Where this work came from
+
+The packs were written by the cloud thread "Work through Notion roadmap tasks" (2026-11-29 to 2026-11-30, pull requests 8 to 17), paused by John on 2026-11-30 at 11:00 UTC. Its full log is the Notion page "Handoff (cloud run while the PC is away)" (https://app.notion.com/p/4276a668464681af8123ea99f74b4776) and `QBANK\_CONTEXT\cloud-results\REPORT.md` Jobs 12 to 18. Each course's source packs, figures and `OVERVIEW-ROWS.md` are also kept in `QBANK\_CONTEXT\cloud-results\packs-*\` (do not copy those into READINGS as well; the PC-PENDING copies are the ones to use). Courses with no textbook on Drive were written in Mode B, cite chapters only, and keep one accepted lint error ("no slide/page citations found").
 
 ## Where the rest of the context is
 
