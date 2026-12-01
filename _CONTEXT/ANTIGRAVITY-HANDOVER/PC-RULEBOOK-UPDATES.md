@@ -51,3 +51,5 @@ If you run in Antigravity's cloud environment (no `C:\Users\mqrkd` path), sectio
 - John is not a developer. Plain words, short replies, progress in 10% steps, no em dashes, and say what you are about to change before you change it.
 
 ---
+
+Update (later on 2026-12-01): no pasting is needed any more. The finished file is `_CONTEXT/PC-PENDING/ME REVIEW/AGENTS.md` (it adds a section 00 on the pending PC files) and `apply_pc_pending.py` puts it in place; see `PC-PENDING-APPLY.md` at the top of the repository.

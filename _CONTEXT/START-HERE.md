@@ -2,6 +2,8 @@
 
 Every thread reads this first (one screen). Open other files only when the work needs them. Counts and versions are in `STATE.md`, which the sync rewrites; this file holds no numbers so it never goes stale.
 
+**PC back after 2026-12-01? Read `PC-PENDING-APPLY.md` (top of `QBANK`) first:** 39 cloud reading packs, 8 Course Overviews and a new `AGENTS.md` wait in `_CONTEXT\PC-PENDING\` to be put in place with `QBank App\APPLY-CLOUD-FILES.bat` before the next sync. When `_CONTEXT\PC-PENDING\APPLIED.md` exists, this is done.
+
 **Where we are (read first):** the Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2 lists every phase and task with checkboxes and cloud / PC / John tags. Any AI may add or change tasks there and ticks a task when it is done. Cloud threads also follow `_CONTEXT/claude-project-setup/PROJECT-INSTRUCTIONS.md` (Google Drive read-only, Gemini via project secret, outputs to `_CONTEXT/cloud-results/`, open a PR when a job is done).
 
 ## The two projects
