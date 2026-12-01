@@ -5,6 +5,7 @@
 **In a cloud environment** (Antigravity's "QBANK REMOTE" project, or any clone of `qbank` that is not on the PC), follow this file. It matches the Claude cloud rules in `_CONTEXT/claude-project-setup/PROJECT-INSTRUCTIONS.md`; read that file's "In GitHub cloud threads" and "Hard safety rules" sections too.
 
 ## Read first
+0. Once: `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` (Claude's full handover of 2026-12-01: how to work like Claude, architecture, scripts, skills and helpers with porting steps, current state).
 1. `_CONTEXT/START-HERE.md`, then only the files your job needs.
 2. The Notion page "QBank Roadmap (where we are)" (link in START-HERE). Pick only tasks tagged **cloud**.
 3. John is not a developer. Decide card, code and format questions yourself, and report in a few plain lines.

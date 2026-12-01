@@ -20,6 +20,7 @@ Free tools first: Gemini (`tools\gemini_parse.py` for maps and question copies o
 | Need | File |
 |---|---|
 | Where the last session stopped (Claude or Antigravity) | `HANDOFF.md`: read it first |
+| Full handover to Antigravity (how to work like Claude, architecture, scripts, skills, helpers, porting, state) | `ANTIGRAVITY-HANDOVER/README.md` |
 | Standing rules | `DECISIONS.md` |
 | Open to-dos (live items only) | `OPEN.md` |
 | Which course gets packs next | `WRITING-LADDER.md` (rebuilt by `tools\writing_ladder.py`) |

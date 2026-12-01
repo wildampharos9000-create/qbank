@@ -4,11 +4,15 @@ Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REV
 
 **Who is working now:** nobody
 **Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-11-29 by Claude Code (Thermodynamics 2 pack P2A.5 written; paused on John's request)
+**Last updated:** 2026-12-01 by Claude (cloud): full handover to Antigravity written in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (John's request). The 2026-11-29 entries below are older than the cloud run; read `ANTIGRAVITY-HANDOVER/05-CURRENT-STATE.md` for the state as of 2026-12-01.
 
 **PC away 2026-11-29 to 2026-12-05:** the PC is with someone else and offline (no wifi). John works only through cloud sessions (Claude at claude.ai/code, Antigravity's "QBANK REMOTE" project; cloud rules in `QBANK/AGENTS.md`). Cloud work arrives as pull requests and `_CONTEXT/cloud-results/`; the first PC session after Dec 5 merges them, writes cards to the workbook and syncs. The Drive copy of ME REVIEW (5 TB account, Computers > My Laptop > Desktop) is John's live backup: read-only for every tool. Plan: `_CONTEXT/AWAY-WEEK-2026-11-28-transcript.md`.
 
 ## Where things stopped
+**2026-12-01 (Claude, cloud): handover to Antigravity.** John asked for a complete handover so Antigravity can carry on the way Claude works. It is in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (start with its `README.md`): how to work like Claude, current state, architecture, every script and scheduled job, skills and helpers with porting steps, domain rules, Claude's exported memory, and new text for the PC-only `Desktop\ME REVIEW\AGENTS.md`. A copy is on Google Drive in `ME REVIEW\ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`.
+
+**2026-11-29 to 2026-11-30 (Claude, cloud run while the PC was away):** 39 reading packs written and merged (PRs 8 to 17): Thermodynamics 2 P2A.4, P2A.6, P2A.7; Fluid Mechanics P2B.2 to P2B.8; Fluid Machineries P3C.3 to P3C.6; Mechanics of Deformable Bodies D3B.2 to D3B.9; Machine Elements D4A.1 to D4A.5; Engineering Economics M5B.1 to M5B.5; Engineering Management M6.1 to M6.5; Materials Science D3D.1, D3D.2. PR 17 filed them into GitHub `notes/` and the phone app (version 20261130-234822). **Before the next PC sync, copy them from GitHub `notes/` into `READINGS`**, or the PC build drops them from the app. Materials Science D3D.3 to D3D.5 are partly done in `_CONTEXT/cloud-results/packs-materials-science/` (paused by John 2026-11-30 11:00 UTC). Details: `cloud-results/REPORT.md` Jobs 12 to 18 and the Notion cloud Handoff page.
+
 **2026-11-29 (Claude Code): Thermodynamics 2 pack P2A.5 done, then paused (John asked for one pack only).** `P2A.5 Non-Reacting Gas Mixtures and Psychrometrics.md` (12,557 words, 11 figures) is in the vault and in `P2A.0 Course Overview.md`; lint, build and tests pass (2 old known test-ui failures). Log: `logs\study-material.md`.
 
 **2026-11-28 (Claude Code): all 42 Course Overviews rewritten as true overviews.** One layout for every `<Code>.0 Course Overview.md` (rule in `DECISIONS.md` 2026-11-28; details in `logs\study-material.md`). Nothing moved into packs (no overview held lesson content); no renames (the `.0` numbering was already in place). Originals in `_Archive\Course Overviews before rewrite 2026-11-28\`. Waiting on John's look in Obsidian. Other Subjects overviews untouched.
@@ -136,8 +140,8 @@ Read this section first; it is written so a fresh session needs no chat history.
 
 
 ## Notes for the other tool
+- 2026-12-01: (Claude, cloud) Antigravity is taking over the project. Read `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` once, then `06-HOW-TO-WORK-LIKE-CLAUDE.md`. On the PC, paste the text in `ANTIGRAVITY-HANDOVER/PC-RULEBOOK-UPDATES.md` into `Desktop\ME REVIEW\AGENTS.md`. The old skill-swap to-do (verification rename) is finished and removed from this list; nothing is left for John to do about it.
 - 2026-11-26: (Antigravity) Antigravity now has its own 8 native custom subagents in `QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `sync-antigravity-config.ps1`) and `.agents\skills.json`; Claude's `QBank App\agents\` was not modified.
-- 2026-11-26: (Claude Code) the `verification` rename is saved to Claude memory and `DECISIONS.md`; installed, nothing left for John to do. Note cleared.
 - 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).
 - 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
 - 2026-11-24: (Claude Code) the two standing rules from the approved suggestions (opposite-word guard, targeted declauding edits) were saved to Claude memory and DECISIONS.md already has them; note cleared.
