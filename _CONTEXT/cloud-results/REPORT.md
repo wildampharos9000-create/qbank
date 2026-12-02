@@ -259,3 +259,13 @@ To file on the PC: copy the packs and Images into `READINGS\Mathematics, Enginee
 ## Handover to Antigravity (cloud, 2026-12-01, done)
 
 John asked for a complete handover of the project to Antigravity. Written to `_CONTEXT/ANTIGRAVITY-HANDOVER/` (index in its `README.md`), with a copy on Google Drive in `ME REVIEW/ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`. Also updated at John's request: `HANDOFF.md` (new entries, note for the other tool, stale skill-swap note removed), `START-HERE.md` (one row), `AGENTS.md` (read-first pointer). PC step: paste `ANTIGRAVITY-HANDOVER/PC-RULEBOOK-UPDATES.md` into `Desktop\ME REVIEW\AGENTS.md`.
+
+## Antigravity cloud handover setup (cloud, 2026-12-02, done)
+
+Branch: `antigravity/handover-setup-2026-12-02`.
+
+- Installed all 7 QBank skills (`card-builder`, `declauding`, `question-extraction`, `reading-pack-builder`, `reviewer-builder`, `topic-tagging`, `verification`) into Antigravity.
+- Fixed a YAML frontmatter syntax error on line 3 of `QBank App/skills/reading-pack-builder/SKILL.md` (quoted `description` because of an unquoted colon in `in use: every pack`), which had prevented Antigravity from loading that skill.
+- Verified cloud toolchain (`python3`, `matplotlib`, `scipy`, `CoolProp`, `pymupdf`, `openpyxl`, `PIL`, `node` v22.23.5), Google Drive read-only access to `ME REVIEW`, `bank/*.json` (39 files, 24,537 cards), and `node tools/test-logic.js` against published `app/www/data` (ALL TESTS PASSED).
+- Cloud note on helpers: `QBank App/agents-antigravity/*.md` files list PC tool names (`read_file`, `write_file`, `edit_file`, `search_web`), which Antigravity Cloud rejects (`no tool converter registered for read_file`). Left untouched so PC Antigravity is not affected; cloud sessions can define runtime helpers with `define_subagent` when needed.
+
