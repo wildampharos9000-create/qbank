@@ -259,3 +259,19 @@ To file on the PC: copy the packs and Images into `READINGS\Mathematics, Enginee
 ## Handover to Antigravity (cloud, 2026-12-01, done)
 
 John asked for a complete handover of the project to Antigravity. Written to `_CONTEXT/ANTIGRAVITY-HANDOVER/` (index in its `README.md`), with a copy on Google Drive in `ME REVIEW/ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`. Also updated at John's request: `HANDOFF.md` (new entries, note for the other tool, stale skill-swap note removed), `START-HERE.md` (one row), `AGENTS.md` (read-first pointer). PC step: paste `ANTIGRAVITY-HANDOVER/PC-RULEBOOK-UPDATES.md` into `Desktop\ME REVIEW\AGENTS.md`.
+
+## Job 19: Materials Science and Engineering packs D3D.3 to D3D.5 (cloud, 2026-12-02, done)
+
+Branch `antigravity/materials-science-d3d3-d3d5`. Folder `packs-materials-science/Materials Science and Engineering/` (completes the 5-pack Materials Science set alongside D3D.1 and D3D.2), plus `packs-materials-science/OVERVIEW-ROWS.md` for `D3D.0 Course Overview.md`.
+
+- D3D.3 Mechanical Properties, Dislocations and Strengthening: 9,878 words, 21 figures (`4.3-01` to `4.3-21`).
+- D3D.4 Phase Diagrams, Phase Transformations and Heat Treatment: 11,924 words, 16 figures (`4.4-01` to `4.4-16`).
+- D3D.5 Engineering Materials and Corrosion: 11,960 words, 20 figures (`4.5-01` to `4.5-20`).
+
+Sources: Mode B (no materials science textbook text on Drive), cited by chapter only (Callister & Rethwisch, Askeland, Smith & Hashemi, Faires, ASM Handbook Vol. 4). Worked numbers checked in Python.
+
+Checks: `pack_lint.py` shows only the accepted "no slide/page citations found" error and 0 warnings on all three packs; `declaude_lint.py` pass completed; 0 em dashes; all 57 `4.3-*` to `4.5-*` figures present in `Images/` and embedded with italic captions. No drill (not a drill subject).
+
+Bank findings logged in `packs-materials-science/_work/card-findings.md` (bank not edited): `MD|MD Terms Refresher|54` (mild steel UTS vs UCS), `MD Elements & MCQ #891` / `MDSP IBONG #493` (hardness vs hardenability), `#937` ("cooling slowly in water" typo vs `#266`), `#880` (9 atoms in BCC), `#1007` (graphite vs silver conductor), `Pang Malakasang MD Elements 08 #3` (white iron vs malleable cast iron).
+
+To file on the PC: copy `D3D.3`, `D3D.4`, `D3D.5` and `Images/` into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, apply `OVERVIEW-ROWS.md` to `D3D.0 Course Overview.md`, run `writing_ladder.py`, then lint, build and tests.
