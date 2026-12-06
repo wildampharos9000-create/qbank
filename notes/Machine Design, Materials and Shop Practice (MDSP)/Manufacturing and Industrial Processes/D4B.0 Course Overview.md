@@ -20,15 +20,26 @@ Overview of manufacturing methods and industrial operations: casting (sand, die,
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
+
+| Pack | Read | Covers |
+| --- | --- | --- |
+| D4B.1 | [[D4B.1 Production Systems and Process Selection]] | Job shop, batch, mass/flow and continuous production, plant layouts, MTS/MTO/ATO/ETO, process capability and break-even economics, DFMA |
+| D4B.2 | [[D4B.2 Metal Casting Processes]] | Solidification and Chvorinov's rule, gating and riser design, pattern allowances, sand/shell/lost-foam/investment/plaster casting, permanent-mold, die and centrifugal casting, furnaces and defects |
+| D4B.3 | [[D4B.3 Bulk Deformation and Metal Forming]] | Cold/warm/hot working, flow stress, flat/shape/ring/thread rolling, open-die/impression-die/flashless forging, heading/upsetting/drawing out, extrusion and wire/tube drawing |
+| D4B.4 | [[D4B.4 Sheet Metal Forming Processes]] | Shearing/blanking/piercing, die clearance, cutting force and 80*d*t shop rule, punch energy and press power, V-bending and springback, deep drawing and LDR |
+| D4B.5 | [[D4B.5 Powder Metallurgy, Polymer, and Composite Processing]] | Powder production, compaction, CIP/HIP, sintering and MIM, polymer extrusion, injection/blow/compression/rotational molding, thermoforming, open/closed composites, RTM, filament winding and pultrusion |
+| D4B.6 | [[D4B.6 Advanced Joining and Welding Processes]] | SMAW, GMAW, FCAW, GTAW, SAW, PAW, ESW, Thermit, oxy-acetylene cutting/gas math, LBW/EBW, resistance welding, solid-state welding, brazing/soldering, HAZ, carbon equivalent and NDT |
+| D4B.7 | [[D4B.7 Non-Traditional Machining and Additive Manufacturing]] | Mechanical (USM, WJM, AWJM, AJM), thermal (EDM, Wire-EDM, LBM, EBM, PAC) and chemical/electrochemical (CHM, PCM, ECM, ECG) NTM, plus all 7 ISO/ASTM 52900 additive manufacturing categories |
+| D4B.8 | [[D4B.8 Surface Engineering, Automation, and Quality Systems]] | Shot peening, electroplating, anodizing, galvanizing, PVD/CVD, thermal spraying, NC/robotics, GT/FMS/CIM/Industry 4.0, SPC control charts, Cp/Cpk, Lean and Six Sigma |
 
 ## How it shows up on the board exam
 The question bank holds about 321 cards for this course. Bank topics, largest first:
 
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
-| [[Welding & joining processes]] | 118 | no pack yet |
-| [[Forming, forging & other processes]] | 116 | no pack yet |
-| [[Casting & foundry]] | 87 | no pack yet |
+| [[Welding & joining processes]] | 118 | D4B.6 |
+| [[Forming, forging & other processes]] | 116 | D4B.1, D4B.3, D4B.4, D4B.5, D4B.7, D4B.8 |
+| [[Casting & foundry]] | 87 | D4B.2 |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
