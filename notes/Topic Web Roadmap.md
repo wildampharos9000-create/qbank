@@ -9,7 +9,7 @@ Every topic placed after the topics it needs. Built by `QBank App\tools\topic_we
 
 Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.
 
-Placed: 203 topics (152 with a pack, 51 planned). Packs not placed yet (no `needs:`): 0.
+Placed: 210 topics (159 with a pack, 51 planned). Packs not placed yet (no `needs:`): 0.
 
 ## Next to write
 
@@ -256,6 +256,8 @@ Planned topics whose needs all have packs:
 | [[Tolerances and Manufacturing Allowances]] | Machine Design 1 | MDSP | Tolerances, fits & standards, [[Production Systems and Process Selection]] | yes |
 | [[Non-Traditional Machining and Additive Manufacturing]] | Manufacturing and Industrial Processes | MDSP | [[Production Systems and Process Selection]], Machine tools & operations | yes |
 | [[Surface Engineering, Automation, and Quality Systems]] | Manufacturing and Industrial Processes | MDSP | [[Production Systems and Process Selection]], Probability & statistics | yes |
+| [[Material Handling Systems]] | Industrial Plant Engineering | PIPE | [[Work, Energy, Power, and Linear Momentum]], [[Production Systems and Process Selection]] | yes |
+| [[Plant Site Selection, Layout, and Building Utilities]] | Industrial Plant Engineering | PIPE | [[Managing Engineering Operations and Innovation]], [[Production Systems and Process Selection]] | yes |
 | [[Power Plant Economics]] | Power Plant Design with Renewable Energy | PIPE | [[Variable Load Problems]], [[Evaluating Engineering Alternatives]], [[Depreciation, Depletion and Taxes]] | yes |
 | Solar energy engineering | Renewable Energy and Energy Management | PIPE | Energy resources & Philippine framework, [[Conduction, Convection, Radiation and Heat Exchangers]] | planned |
 | Wind energy engineering | Renewable Energy and Energy Management | PIPE | Energy resources & Philippine framework, [[External Flow, Boundary Layers, Drag and Lift]] | planned |
@@ -295,6 +297,7 @@ Planned topics whose needs all have packs:
 | [[Sliding Contact Bearings]] | Machine Design 2 | MDSP | [[Fluid Properties and Fundamentals]], [[Shaft Design]] | yes |
 | Fire protection & industrial safety | Basic Occupational Safety and Health | MESL | [[Combustion and Flue Gas Analysis]], [[Piping Systems]] | planned |
 | [[Air Compressors]] | Industrial Plant Engineering | PIPE | [[Compressors]], [[Piping Systems]] | yes |
+| [[Industrial Water Supply, Fire Protection, and Wastewater]] | Industrial Plant Engineering | PIPE | [[Piping Systems]], [[Pumps]], [[Water and Environmental Chemistry]] | yes |
 | [[Steam Power Plant Layout, Circuits and Components]] | Power Plant Design with Renewable Energy | PIPE | [[Introduction to Power Plants]], [[Piping Systems]] | yes |
 
 ## Level 16
@@ -305,6 +308,9 @@ Planned topics whose needs all have packs:
 | [[Internal Combustion Engine Parts]] | Machine Design 2 | MDSP | [[Shaft Design]], [[Gas Power Cycles]], [[Sliding Contact Bearings]] | yes |
 | [[V-belt, Rope and Chain Drives]] | Machine Design 2 | MDSP | [[Flat Belt Drives and Pulleys]] | yes |
 | OSH legislation, HIRAC & industrial hygiene | Basic Occupational Safety and Health | MESL | Fire protection & industrial safety | planned |
+| [[Compressed Air and Industrial Gas Systems]] | Industrial Plant Engineering | PIPE | [[Air Compressors]], [[Piping Systems]] | yes |
+| [[Industrial Energy Management and Maintenance Engineering]] | Industrial Plant Engineering | PIPE | [[Piping Systems]], [[Steam Power Plant Layout, Circuits and Components]], [[Managing Engineering Operations and Innovation]] | yes |
+| [[Unit Operations and Industrial Process Equipment]] | Industrial Plant Engineering | PIPE | [[Fluid Properties and Fundamentals]], [[Pipe Flow, Losses and Networks]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
 | [[Combined Cycle Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Gas Turbine Power Plants]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
 | [[Non-conventional and Nuclear Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Nuclear Chemistry and Radiochemistry]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
 | [[Steam Generators (Boilers)]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Power Plant Layout, Circuits and Components]], [[Combustion and Flue Gas Analysis]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
@@ -313,6 +319,7 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| [[Major Process Industries and Industrial Plants]] | Industrial Plant Engineering | PIPE | [[Unit Operations and Industrial Process Equipment]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
 | [[Steam Prime Movers (Nozzles, Turbines and Engines)]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Generators (Boilers)]], [[Introductory Compressible Flow]] | yes |
 | Nuclear energy & advanced reactors | Renewable Energy and Energy Management | PIPE | [[Non-conventional and Nuclear Power Plants]] | planned |
 
