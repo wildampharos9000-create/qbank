@@ -60,7 +60,10 @@ semester: 2nd Year - 2nd Semester
 
 ---
 
-## 1. Engines, cycles and the air-standard idealization
+## 1. Reciprocating Engines and the Air-Standard Idealization
+
+> [!tip] Quick fact
+> Air-standard cycles replace combustion with constant-volume or constant-pressure heat addition to air in a closed loop ($c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$, $c_v = 0.718\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$). Real engines reach about half to two thirds of the air-standard efficiency.
 
 > [!info] Internal combustion engine
 > An **internal combustion engine** is an engine in which heat is generated **inside the work-producing unit**. The combustor and the work-producing unit are the same, and the products of combustion become the working fluid.
@@ -121,9 +124,15 @@ The air-standard cycles are models, not predictions. Their efficiencies are opti
 > It lets engines of different sizes be compared: a higher MEP means more work from the same swept volume.
 > *(Capote & Mandawe pp. 202 to 204)*
 
+![[2.2-11-reciprocating-geometry.png|520]]
+*Reciprocating cylinder geometry (TDC, BDC, bore $D$, stroke $L$, clearance volume $V_c$, displacement $V_D$) and the equal-area mean effective pressure rectangle on $P$–$V$ coordinates.*
+
 ---
 
 ## 2. The Otto cycle
+
+> [!tip] Quick fact
+> **Otto efficiency** depends only on compression ratio $r_k$ and $k$: $e = 1 - r_k^{1-k}$. At $r_k = 8$ and $k = 1.4$, $e = 56.5\ \%$.
 
 > [!info] Otto cycle
 > The **Otto cycle** is the ideal (air-standard) cycle for the **spark-ignition** engine, commonly the gasoline engine. It is a **constant-volume combustion** cycle, named after Nikolaus A. Otto (1832 to 1891).[^si-fuels]
@@ -191,6 +200,9 @@ $P_m = \dfrac{W_{\text{net}}}{v_1 - v_2} = \dfrac{451.8}{0.861 - 0.1076} = 599.7
 ---
 
 ## 3. The Diesel cycle
+
+> [!tip] Quick fact
+> At the **same compression ratio**, Otto is more efficient than Diesel ($B > 1$ for $r_c > 1$). In practice, diesels run higher $r_k$ (14 to 22 vs. 8 to 12) because they compress air alone without knock.
 
 > [!info] Diesel cycle
 > The **Diesel cycle** is the ideal (air-standard) cycle for the **compression-ignition** engine (diesel engine). It is a **constant-pressure combustion** cycle, named after Rudolf Diesel (1858 to 1913).
@@ -319,6 +331,9 @@ Check: $C = \dfrac{(1.5)(1.9309) - 1}{0.5 + (1.5)(1.4)(0.6)} = \dfrac{1.8964}{1.
 ---
 
 ## 5. The Brayton cycle
+
+> [!tip] Quick fact
+> **Brayton back work ratio** ($W_C/W_t$) is typically **40 to 60 %**, because the compressor handles a large-volume gas rather than a liquid.
 
 > [!info] Brayton cycle
 > The **Brayton cycle** is the ideal cycle for **gas-turbine** engines. The working fluid is modelled as circulating in a closed loop: the combustion and exhaust processes are replaced by **constant-pressure heat addition and heat rejection**.
@@ -489,6 +504,9 @@ $w_{\text{net}} = 565.54 - 349.60 = 215.94$ kJ/kg
 
 ## 6. Improving the Brayton cycle
 
+> [!tip] Quick fact
+> **Intercooling or reheating alone lowers** Brayton thermal efficiency because heat is added at a lower average temperature; they raise efficiency only when paired with **regeneration**.
+
 ### 6.1 Regeneration
 
 > [!info] Regeneration (gas turbine)
@@ -565,6 +583,12 @@ Both modifications raise the net work and lower the back work ratio. On their ow
 
 Fuel properties in general are the subject of [[P3B.1 Fuels and Their Properties]].
 
+> [!tip] Quick fact
+> **Opposite requirements:** Spark-ignition fuels need a **high octane** number (resist autoignition; typical $r_k \approx 8\text{–}12$), while diesel fuels need a **high cetane** number (ignite readily with short delay; typical $r_k \approx 14\text{–}22$).
+
+![[2.2-12-octane-cetane-scales.png|520]]
+*Octane and cetane rating scales showing the opposing ignition-delay requirements of spark-ignition and compression-ignition fuels.*
+
 ---
 
 ## 8. Self-checks
@@ -602,6 +626,62 @@ Fuel properties in general are the subject of [[P3B.1 Fuels and Their Properties
 > > For isentropic processes of air with variable specific heats: $P_{r2}/P_{r1} = P_2/P_1$. Multiply (compression) or divide (expansion) by the pressure ratio and read $h$ at the new $P_r$.
 
 ---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+**Pattern 1. Otto cycle (efficiency, temperatures, MEP)**
+
+- **Spot it:** "spark-ignition", "Otto", "constant-volume heat addition", compression ratio $r_k$ or percent clearance $c$.
+- **3-Minute Steps:**
+  1. Convert $c$ to $r_k$ if given: $r_k = 1 + 1/c$.
+  2. Thermal efficiency: $e = 1 - r_k^{1-k}$ (for air $k = 1.4$, $e = 1 - r_k^{-0.4}$).
+  3. Isentropic temperature jump: $T_2 = T_1 r_k^{k-1}$ (temperatures in K), then $T_3 = T_2 + q_A/c_v$ and $T_4 = T_3 / r_k^{k-1}$.
+  4. Net work and MEP: $w_{\text{net}} = e\,q_A = c_v[(T_3 - T_2) - (T_4 - T_1)]$, $P_m = w_{\text{net}} / (v_1 - v_2)$ with $v_1 = RT_1/P_1$ and $v_2 = v_1/r_k$.
+- **Traps and conventions:** $r_k$ is a volume ratio, never a pressure ratio; $q_A$ uses $c_v = 0.718\ \text{kJ/kg}\cdot\text{K}$ (not $c_p$); MEP divides by $V_D = V_1 - V_2$, not $V_1$.
+- **Sanity check:** For $r_k = 8$ to $10$ with $k = 1.4$, Otto efficiency lies between $56\ \%$ and $60\ \%$.
+
+**Pattern 2. Diesel cycle (cutoff ratio and efficiency)**
+
+- **Spot it:** "compression-ignition", "Diesel", "constant-pressure heat addition", cutoff ratio $r_c$ or fuel-cutoff percentage of stroke.
+- **3-Minute Steps:**
+  1. Find $r_c = V_3/V_2$ (if cutoff is $p\ \%$ of stroke, $r_c = 1 + (p/100)(r_k - 1)$).
+  2. Efficiency: $e = 1 - \dfrac{1}{r_k^{k-1}}\cdot\dfrac{r_c^k - 1}{k(r_c - 1)}$.
+  3. Shortcut temperatures: $T_2 = T_1 r_k^{k-1}$, $T_3 = r_c T_2 = T_2 + q_A/c_p$, $T_4 = T_1 r_c^k$.
+  4. Expansion ratio check: $r_e = V_4/V_3 = r_k / r_c$.
+- **Traps and conventions:** $q_A$ uses $c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$ while $q_R$ uses $c_v = 0.718\ \text{kJ/kg}\cdot\text{K}$; the numerator exponent in the Diesel factor is $r_c^k$, not $r_c^{k-1}$.
+- **Sanity check:** At the same $r_k$, Diesel efficiency is always lower than Otto efficiency because the cutoff factor $(r_c^k - 1)/[k(r_c - 1)] > 1$ for $r_c > 1$.
+
+**Pattern 3. Dual (limited-pressure) cycle**
+
+- **Spot it:** "dual cycle", "mixed cycle", "limited-pressure", both pressure ratio $r_p = P_3/P_2$ and cutoff ratio $r_c = V_4/V_3$ given.
+- **3-Minute Steps:**
+  1. State temperatures: $T_2 = T_1 r_k^{k-1}$, $T_3 = r_p T_2$, $T_4 = r_c T_3$, $T_5 = T_1 r_p r_c^k$.
+  2. Split heat addition: $q_A = c_v(T_3 - T_2) + c_p(T_4 - T_3)$ and $q_R = c_v(T_5 - T_1)$.
+  3. Efficiency: $e = 1 - q_R/q_A$, or $1 - \dfrac{1}{r_k^{k-1}}\cdot\dfrac{r_p r_c^k - 1}{(r_p - 1) + r_p k(r_c - 1)}$.
+- **Traps and conventions:** Dual cycle has 5 states (state 3 is end of constant-volume heating, state 4 is end of constant-pressure heating, state 5 is exhaust).
+- **Sanity check:** At the same $r_k$, dual efficiency always sits between Otto ($r_c = 1$) and Diesel ($r_p = 1$).
+
+**Pattern 4. Ideal and actual Brayton cycle (gas turbine)**
+
+- **Spot it:** "Brayton", "gas turbine", pressure ratio $r_p = P_2/P_1$, compressor and turbine efficiencies $e_c$, $e_t$, back work ratio $BWR$.
+- **3-Minute Steps:**
+  1. Isentropic temperatures: $T_{2s} = T_1 r_p^{(k-1)/k}$ and $T_{4s} = T_3 / r_p^{(k-1)/k}$ ($k = 1.4 \Rightarrow (k-1)/k = 0.2857$).
+  2. Actual temperatures (if $e_c, e_t < 1$): $T_{2a} = T_1 + (T_{2s} - T_1)/e_c$ and $T_{4a} = T_3 - e_t(T_3 - T_{4s})$.
+  3. Specific works and heat: $w_c = c_p(T_{2a} - T_1)$, $w_t = c_p(T_3 - T_{4a})$, $q_A = c_p(T_3 - T_{2a})$.
+  4. Metrics: $w_{\text{net}} = w_t - w_c$, $BWR = w_c/w_t$, $e = w_{\text{net}}/q_A$, $\dot W_{\text{net}} = \dot m\, w_{\text{net}}$.
+- **Traps and conventions:** $r_p$ is a **pressure** ratio, not a volume ratio; $e_c$ puts ideal work on top while $e_t$ puts actual work on top; convert volumetric flow $\dot V_1$ to mass flow via $\dot m = P_1 \dot V_1 / (R T_1)$.
+- **Sanity check:** Gas-turbine $BWR$ is typically $35\ \%$ to $65\ \%$, far higher than a Rankine pump's $1\ \%$.
+
+**Pattern 5. Regeneration, intercooling, and variable specific heats**
+
+- **Spot it:** "regenerator" with effectiveness $\varepsilon$, "intercooling" ($P_x$), "maximum net work" ($r_{p,\text{opt}}$), or "variable specific heats" / Table A-17.
+- **3-Minute Steps:**
+  1. Ideal regenerator ($T_5 = T_4$): $e = 1 - (T_1/T_3)r_p^{(k-1)/k}$; actual regenerator: $T_5 = T_2 + \varepsilon(T_4 - T_2)$ and $q_A = c_p(T_3 - T_5)$.
+  2. Check feasibility: regeneration helps only when $T_4 > T_2$.
+  3. Optimum pressure ratios: max net work at $r_{p,\text{opt}} = (T_3/T_1)^{k/[2(k-1)]}$; two-stage intercooling at $P_x = \sqrt{P_1 P_2}$.
+  4. Variable specific heats: read $h_1, P_{r1}$ at $T_1$; compute $P_{r2} = P_{r1}(P_2/P_1)$ and interpolate $h_{2s}$; read $h_3, P_{r3}$ at $T_3$, compute $P_{r4} = P_{r3}(P_4/P_3)$ and interpolate $h_{4s}$.
+- **Traps and conventions:** Intercooling or reheating alone **lowers** thermal efficiency unless paired with regeneration; with Table A-17, never use $T_2/T_1 = r_p^{(k-1)/k}$.
+- **Sanity check:** $r_{p,\text{opt}}$ is smaller than the pressure ratio where $T_4 = T_2$; for $T_1 = 300\ \text{K}$, $T_3 = 1300\ \text{K}$, $r_{p,\text{opt}} \approx 13$.
 
 ## Appendix A. Formula sheet
 
