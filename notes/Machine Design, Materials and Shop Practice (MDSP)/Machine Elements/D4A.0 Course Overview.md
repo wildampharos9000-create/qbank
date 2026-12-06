@@ -19,22 +19,14 @@ Analysis and design of standard machine components: threaded fasteners, power sc
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
-
-| Pack | Read | Covers |
-| --- | --- | --- |
-| D4A.1 | [[D4A.1 Mechanisms, Linkages and Mobility]] | Links, pairs and chains, Gruebler/Kutzbach mobility, Grashof classes and inversions, quick return, straight-line, toggle, steering, Geneva, ratchet, Hooke's joint |
-| D4A.2 | [[D4A.2 Position, Velocity and Acceleration Analysis]] | Vector loops, transmission angle, toggle positions, velocity polygons, instant centers and Kennedy's theorem, acceleration with Coriolis, slider-crank kinematics |
-| D4A.3 | [[D4A.3 Cams and Followers]] | Cam and follower types, SVAJ motion programs and peak coefficients, base circle, pressure angle, radius of curvature, profile layout, spring and jump |
-| D4A.4 | [[D4A.4 Gears and Gear Trains]] | Law of gearing, involute geometry, contact ratio, interference, helical, bevel and worm geometry, simple, compound, reverted and epicyclic trains, differential |
-| D4A.5 | [[D4A.5 Force Analysis, Balancing and Flywheels]] | Static and dynamic force analysis, engine forces, one- and two-plane balancing, reciprocating balance, turning-moment diagrams and flywheel sizing |
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
 ## How it shows up on the board exam
 The question bank holds about 207 cards for this course. Bank topics, largest first:
 
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
-| [[Mechanisms & kinematics of machinery]] | 154 | D4A.1 to D4A.4 |
-| [[Machine element fundamentals]] | 53 | D4A.1, D4A.5 |
+| [[Mechanisms & kinematics of machinery]] | 154 | no pack yet |
+| [[Machine element fundamentals]] | 53 | no pack yet |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).

@@ -19,7 +19,7 @@ Properties of fluids; fluid statics (pressure, manometry, forces on submerged su
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
-P2B.1 is a short whole-course pack on ALCO problems; P2B.2 to P2B.8 follow PIPE ROADMAP 3.1 to 3.7 in full.
+One pack so far covers the whole board range, from fluid properties to pipe losses, built on the ALCO Fluid Mechanics problems. Roadmap sections 3.1 to 3.7 will split it into fuller packs later.
 
 ## Reading packs, in study order
 Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
@@ -27,24 +27,17 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | # | Reading pack | What it covers |
 | --- | --- | --- |
 | P2B.1 | [[P2B.1 Fluid Statics, Flow and Pipe Losses]] | Properties, manometers, buoyancy, continuity and energy equation, venturi, orifice and pitot, jets, Reynolds number and friction loss |
-| P2B.2 | [[P2B.2 Fluid Properties and Fundamentals]] | Density, specific weight and gravity, bulk modulus, viscosity and Newton's law, non-Newtonian fluids, surface tension and capillarity, vapor pressure and cavitation |
-| P2B.3 | [[P2B.3 Fluid Statics]] | Pressure and manometers, forces on plane and curved surfaces, center of pressure, buoyancy and stability, rigid-body motion |
-| P2B.4 | [[P2B.4 Fluid Kinematics, Bernoulli, Energy and Momentum]] | Flow description, continuity, Bernoulli, energy equation with pumps and turbines, HGL and EGL, momentum on bends, nozzles and vanes, jets |
-| P2B.5 | [[P2B.5 Dimensional Analysis and Similitude]] | Buckingham Pi, dimensionless groups, model laws and similarity |
-| P2B.6 | [[P2B.6 Pipe Flow, Losses and Networks]] | Laminar and turbulent pipe flow, Darcy-Weisbach, Moody and Colebrook, minor losses, series, parallel and branching pipes, Hardy Cross |
-| P2B.7 | [[P2B.7 External Flow, Boundary Layers, Drag and Lift]] | Boundary layers, drag on plates, cylinders and spheres, terminal velocity, lift and airfoils |
-| P2B.8 | [[P2B.8 Open Channel Flow and Flow Measurement]] | Manning and Chezy, critical depth, hydraulic jump, pitot, venturi, orifices and tanks, weirs |
 
 ## How it shows up on the board exam
 The question bank holds about 764 cards for this course. Bank topics, largest first:
 
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
-| [[Fluid statics & pressure]] | 254 | P2B.3 |
-| [[Fluid flow & energy equations]] | 220 | P2B.4 |
-| [[Fluid properties]] | 128 | P2B.2 |
-| [[Pipe flow & losses]] | 108 | P2B.6 |
-| [[Flow measurement]] | 53 | P2B.8 |
+| [[Fluid statics & pressure]] | 254 | P2B.1 |
+| [[Fluid flow & energy equations]] | 220 | P2B.1 |
+| [[Fluid properties]] | 128 | P2B.1 |
+| [[Pipe flow & losses]] | 108 | P2B.1 |
+| [[Flow measurement]] | 53 | P2B.1 |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 

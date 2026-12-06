@@ -19,24 +19,16 @@ Economic analysis of engineering decisions: time value of money, cash flow diagr
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.
-
-| Pack | Read | Covers |
-| --- | --- | --- |
-| M5B.1 | [[M5B.1 Time Value of Money, Interest and Cash Flow Equivalence]] | Economic concepts and cost types, simple (ordinary and exact) and compound interest, nominal and effective rates, continuous compounding, cash-flow diagrams, annuities (ordinary, due, deferred), perpetuities and capitalized cost, gradients |
-| M5B.2 | [[M5B.2 Evaluating Engineering Alternatives]] | PW, FW, AW and EUAC, unequal lives, capitalized cost comparison, ROR, ERR and incremental ROR, payback, B/C and incremental B/C |
-| M5B.3 | [[M5B.3 Depreciation, Depletion and Taxes]] | SL, sinking fund, declining balance, DDB, SYD, units of production, MACRS, depletion, after-tax cash flow |
-| M5B.4 | [[M5B.4 Replacement, Breakeven and Risk]] | Defender and challenger, economic service life, breakeven and make-or-buy, sensitivity, inflation, expected value, decision trees, Monte Carlo |
-| M5B.5 | [[M5B.5 Financial Accounting and Capital Financing]] | Balance sheet, income and cash flow statements, financial ratios, stocks, loans and amortization, bonds and yield, WACC and MARR |
+No reading packs written yet. Until they are, the bank topics below show what the course covers.
 
 ## How it shows up on the board exam
 The question bank holds about 1,014 cards for this course. Bank topics, largest first:
 
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
-| [[Annuities, depreciation & valuation]] | 437 | M5B.1, M5B.3, M5B.5 |
-| [[Interest & time value of money]] | 332 | M5B.1 |
-| [[Engineering economy- costs & decisions]] | 244 | M5B.2, M5B.4 |
+| [[Annuities, depreciation & valuation]] | 437 | no pack yet |
+| [[Interest & time value of money]] | 332 | no pack yet |
+| [[Engineering economy- costs & decisions]] | 244 | no pack yet |
 | Terminologies | 1 | no pack yet |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
