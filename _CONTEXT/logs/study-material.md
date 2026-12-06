@@ -320,3 +320,13 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - Updated `build-data.js`, `store.js`, `views.js`, `ui.js`, and `reskin.js` to sort packs by `topic-web/order.json` and migrate saved reading places, recents, and pins via `renames.json`.
 - **Closing checks:** `build-data.js` (exit 0: 24,537 questions, 205 primers), `qbank_lint.py` (0 HARD violations), `test-logic.js` (ALL PASS), `test-ui.js` (only the 2 known pre-existing failures).
 
+
+## 2026-12-06 (Antigravity): Topic Web full rollout across `READINGS`
+- Archived all 40 legacy `Notes\` topic-index folders (210 files) from `READINGS\` to `_Archive\Notes-topic-indexes-2026-12-06`.
+- Ran `rename_packs.py --all --apply`: renamed the remaining 158 coded packs/overviews to plain topic titles / `<Course> Overview.md`, updated links across 237 files, backed up touched files to `_Archive\topic-web-rename-20261206-221311`, and appended all mappings to `QBank App\topic-web\renames.json`.
+- Added `needs:` front matter to all remaining 122 packs and expanded `QBANK\TOPIC WEB.md` with 51 planned topics across all 18 unwritten courses.
+- Rebuilt `READINGS\Topic Web Roadmap.md` and `QBank App\topic-web\order.json` via `topic_web.py`: 203 topics placed across 20 levels, 0 unplaced packs, 0 missing needs, 0 loops.
+- Updated `MDSP ROADMAP.md`, `MESL ROADMAP.md`, `PIPE ROADMAP.md`, `reading-pack-builder\SKILL.md`, `study-writer.md` (synced via `sync-antigravity-config.ps1`), `test-ui.js`, and `DECISIONS.md`.
+- **Closing checks:** `build-data.js` (24,537 questions, 205 primers, 152 reading packs), `qbank_lint.py` (0 HARD violations), `test-logic.js` (ALL PASS), `test-ui.js` (updated pack-order/pin/geothermal tests pass; only the 2 known pre-existing failures remain).
+
+
