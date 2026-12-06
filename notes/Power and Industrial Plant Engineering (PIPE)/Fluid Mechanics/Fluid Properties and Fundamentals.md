@@ -52,7 +52,7 @@ needs:
 
 **How to read this pack.** Sections 1 and 2 are definitions and unit work. Section 3 is the first place a derivative of a property appears ($E_v = -V\,dp/dV$). Sections 4 to 7 are the four calculation families the board asks: **shear stress in a film**, **capillary and droplet pressure**, **bulk modulus and speed of sound**, and **vapor pressure and suction lift**. Each family ends in a short procedure in the Board-Exam Solving Guide.
 
-**Assumed background.** Force, pressure and units of mass, length and time ([[M2B.6 Fluid Mechanics (Physics Level)]]); the ideal-gas equation ([[Equations of State; Ideal and Real Gases]]). The earlier whole-course pack [[Fluid Statics, Flow and Pipe Losses]] uses these properties inside larger problems.
+**Assumed background.** Force, pressure and units of mass, length and time ([[Fluid Mechanics (Physics Level)]]); the ideal-gas equation ([[Equations of State; Ideal and Real Gases]]). The earlier whole-course pack [[Fluid Statics, Flow and Pipe Losses]] uses these properties inside larger problems.
 
 **Constants used throughout.** $g = 9.81\ \text{m/s}^2$; water at the standard board condition $\rho_w = 1000\ \text{kg/m}^3$, $\gamma_w = 9.81\ \text{kN/m}^3$ (62.4 lbf/ft$^3$); air $R = 0.287\ \text{kJ/kg}\cdot\text{K}$. Property tables for water at a stated temperature give slightly different densities (998.0 kg/m$^3$ at 20 $^\circ$C); a problem that gives a table value must be solved with it.
 
@@ -796,7 +796,7 @@ $$h_\text{max} = \frac{p_\text{atm} - p_v}{\gamma}$$
 ![[3.1-14-suction-lift-limit.png|420]]
 *Column of liquid supported by the atmosphere. Above it the pressure is the vapor pressure, so the supported height is $(p_\text{atm} - p_v)/\gamma$.*
 
-The real suction lift is lower, because pipe friction, entrance loss and inlet velocity head use part of the available head; what is left is the net positive suction head available (NPSHa), treated in [[P3C.1 Pumps]].
+The real suction lift is lower, because pipe friction, entrance loss and inlet velocity head use part of the available head; what is left is the net positive suction head available (NPSHa), treated in [[Pumps]].
 
 > [!example] Worked Example 20. Maximum suction lift of water with temperature and altitude
 > Find the theoretical maximum suction lift of water (a) at 20 $^\circ$C at sea level ($p_\text{atm} = 101.325$ kPa, $\gamma = 9.79$ kN/m$^3$, $p_v = 2.339$ kPa), (b) at 70 $^\circ$C at sea level ($\rho = 977.5\ \text{kg/m}^3$, $p_v = 31.51$ kPa), and (c) at 20 $^\circ$C at 1500 m ($p_\text{atm} = 84.56$ kPa, standard atmosphere).
@@ -871,7 +871,7 @@ Bubbles collapse in microseconds and the surrounding liquid rushes in. When the 
 
 > [!tip] Quick fact
 > - Prevent cavitation by raising the system pressure, lowering the liquid temperature (lowering $p_v$), lowering the speed, or choosing smoother shapes.
-> - Pump suction conditions are graded by NPSH, which restates the cavitation margin in metres of head ([[P3C.1 Pumps]]).
+> - Pump suction conditions are graded by NPSH, which restates the cavitation margin in metres of head ([[Pumps]]).
 
 ---
 

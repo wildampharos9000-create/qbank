@@ -15,7 +15,7 @@ Properties of fluids; fluid statics (pressure, manometry, forces on submerged su
 | | |
 |---|---|
 | Units | Lec 3 units, Lab 1 unit |
-| Prerequisites | [[Thermodynamics 1 Overview\|Thermodynamics 1]], [[M2B.0 Course Overview\|Physics for Engineers 1]] |
+| Prerequisites | [[Thermodynamics 1 Overview\|Thermodynamics 1]], [[Physics for Engineers Overview\|Physics for Engineers 1]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
@@ -51,5 +51,5 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- Physics-level fluids come first in [[M2B.6 Fluid Mechanics (Physics Level)]].
-- Pumps, fans and turbines continue in [[P3C.0 Course Overview|Fluid Machineries]].
+- Physics-level fluids come first in [[Fluid Mechanics (Physics Level)]].
+- Pumps, fans and turbines continue in [[Fluid Machineries Overview|Fluid Machineries]].

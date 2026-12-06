@@ -2,22 +2,24 @@
 
 Curated topic-by-topic spine for all **12 PIPE board-exam subjects** (Philippines PRC ME Board classification, aligned with CHED CMO 97 s. 2017 and `QBANK\TOPIC OUTLINE.md`).
 
-## Prerequisite Ladder (`P` Series)
+## Study Order & Prerequisites
 
-| Code | Subject | Prerequisites | Overview |
-|---|---|---|---|
-| `P1` | Thermodynamics 1 | `M2B` Physics 1, `M2A` Calculus 2 (PIPE Base) | [[Thermodynamics 1 Overview]] |
-| `P2A` | Thermodynamics 2 | `P1` Thermodynamics 1 | [[P2A.0 Course Overview]] |
-| `P2B` | Fluid Mechanics | `P1` Thermodynamics 1, `M2B` Physics 1 | [[Fluid Mechanics Overview]] |
-| `P3A` | Heat Transfer | `P2B` Fluid Mechanics, `P1` Thermodynamics 1 | [[Heat Transfer Overview]] |
-| `P3B` | Combustion Engineering | `P2A` Thermodynamics 2, `M1C` Chemistry | [[P3B.0 Course Overview]] |
-| `P3C` | Fluid Machineries | `P2B` Fluid Mechanics | [[P3C.0 Course Overview]] |
-| `P3D` | Refrigeration Systems | `P2A` Thermodynamics 2 | [[P3D.0 Course Overview]] |
-| `P4A` | Renewable Energy and Energy Management | `P2A` Thermodynamics 2, `P3A` Heat Transfer | [[P4A.0 Course Overview]] |
-| `P4B` | Air-conditioning and Ventilation Systems | `P3D` Refrigeration Systems | [[P4B.0 Course Overview]] |
-| `P4C` | Power Plant Design with Renewable Energy | `P2A` Thermodynamics 2, `P3C` Fluid Machineries | [[P4C.0 Course Overview]] |
-| `P5A` | Control Engineering | `M3A` Diff Eq, `M4A` Adv Math (4th Yr 1st Sem) | [[P5A.0 Course Overview]] |
-| `P5B` | Industrial Plant Engineering | `M6` Engg Mgmt, `D4B` Mfg Processes (4th Yr 2nd Sem) | [[P5B.0 Course Overview]] |
+> **Topic Web (2026-12-06):** Prerequisites and study order are no longer tracked by per-group subject ladders. Every pack lists its own `needs:` across all subjects, and the unified order lives in [[Topic Web Roadmap]].
+
+| Subject | Overview |
+|---|---|
+| Thermodynamics 1 | [[Thermodynamics 1 Overview]] |
+| Thermodynamics 2 | [[Thermodynamics 2 Overview]] |
+| Fluid Mechanics | [[Fluid Mechanics Overview]] |
+| Heat Transfer | [[Heat Transfer Overview]] |
+| Combustion Engineering | [[Combustion Engineering Overview]] |
+| Fluid Machineries | [[Fluid Machineries Overview]] |
+| Refrigeration Systems | [[Refrigeration Systems Overview]] |
+| Renewable Energy and Energy Management | [[Renewable Energy and Energy Management Overview]] |
+| Air-conditioning and Ventilation Systems | [[Air Conditioning and Ventilation Overview]] |
+| Power Plant Design with Renewable Energy | [[Power Plant Engineering Overview]] |
+| Control Engineering | [[Instrumentation and Control Overview]] |
+| Industrial Plant Engineering | [[Industrial Plant Engineering Overview]] |
 
 > **Cross-pipeline note:** *Basic Occupational Safety and Health* and *ME Laws, Ethics, Codes and Standards* live in `MESL ROADMAP.md` (§17–§18); discrete *Manufacturing and Industrial Processes* lives in `MDSP ROADMAP.md` (§7), while continuous process-industry unit operations and major industrial plants live here under *Industrial Plant Engineering* (§11).
 

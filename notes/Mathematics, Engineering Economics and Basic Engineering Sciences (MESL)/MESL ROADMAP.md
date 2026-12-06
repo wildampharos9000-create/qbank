@@ -2,28 +2,30 @@
 
 Curated topic-by-topic spine for all **18 MESL board-exam subjects** (Philippines PRC ME Board classification, aligned with CHED CMO 97 s. 2017 and `QBANK\TOPIC OUTLINE.md`).
 
-## Prerequisite Ladder (`M` Series)
+## Study Order & Prerequisites
 
-| Code | Subject | Prerequisites | Overview |
-|---|---|---|---|
-| `M1A` | General Mathematics | None (Base) | [[M1A.0 Course Overview]] |
-| `M1B` | Calculus 1 | None (Base) | [[Calculus 1 Overview]] |
-| `M1C` | Chemistry for Engineers | None (Base) | [[M1C.0 Course Overview]] |
-| `M2A` | Calculus 2 | `M1B` Calculus 1 | [[Calculus 2 Overview]] |
-| `M2B` | Physics for Engineers | `M1B` Calculus 1 (Coreq: `M2A`) | [[M2B.0 Course Overview]] |
-| `M2C` | Engineering Data Analysis | `M1B` Calculus 1 | [[M2C.0 Course Overview]] |
-| `M3A` | Differential Equations | `M2A` Calculus 2 | [[Differential Equations Overview]] |
-| `M3B` | Statics of Rigid Bodies | `M2B` Physics for Engineers | [[M3B.0 Course Overview]] |
-| `M3C` | Basic Electrical Engineering | `M2B` Physics for Engineers | [[M3C.0 Course Overview]] |
-| `M4A` | Advanced Mathematics for ME | `M3A` Differential Equations | [[M4A.0 Course Overview]] |
-| `M4B` | Dynamics of Rigid Bodies | `M3B` Statics of Rigid Bodies | [[M4B.0 Course Overview]] |
-| `M4C` | Basic Electronics | `M3C` Basic Electrical Engineering | [[M4C.0 Course Overview]] |
-| `M4D` | DC and AC Machinery | `M3C` Basic Electrical Engineering | [[M4D.0 Course Overview]] |
-| `M5A` | Computer Fundamentals and Programming | None (2nd Yr 2nd Sem) | [[M5A.0 Course Overview]] |
-| `M5B` | Engineering Economics | None (3rd Yr 1st Sem) | [[M5B.0 Course Overview]] |
-| `M5C` | Basic Occupational Safety and Health | None (4th Yr 2nd Sem) | [[M5C.0 Course Overview]] |
-| `M5D` | ME Laws, Ethics, Codes and Standards | None (4th Yr 2nd Sem) | [[M5D.0 Course Overview]] |
-| `M6` | Engineering Management | `M5B` Engineering Economics | [[M6.0 Course Overview]] |
+> **Topic Web (2026-12-06):** Prerequisites and study order are no longer tracked by per-group subject ladders. Every pack lists its own `needs:` across all subjects, and the unified order lives in [[Topic Web Roadmap]].
+
+| Subject | Overview |
+|---|---|
+| General Mathematics | [[General Mathematics Overview]] |
+| Calculus 1 | [[Calculus 1 Overview]] |
+| Chemistry for Engineers | [[Chemistry for Engineers Overview]] |
+| Calculus 2 | [[Calculus 2 Overview]] |
+| Physics for Engineers | [[Physics for Engineers Overview]] |
+| Engineering Data Analysis | [[Engineering Data Analysis Overview]] |
+| Differential Equations | [[Differential Equations Overview]] |
+| Statics of Rigid Bodies | [[Statics of Rigid Bodies Overview]] |
+| Basic Electrical Engineering | [[Basic Electrical Engineering Overview]] |
+| Advanced Mathematics for ME | [[Advanced Engineering Mathematics Overview]] |
+| Dynamics of Rigid Bodies | [[Dynamics of Rigid Bodies Overview]] |
+| Basic Electronics | [[Basic Electronics Overview]] |
+| DC and AC Machinery | [[DC and AC Machinery Overview]] |
+| Computer Fundamentals and Programming | [[Computer Fundamentals and Programming Overview]] |
+| Engineering Economics | [[Engineering Economics Overview]] |
+| Basic Occupational Safety and Health | [[Basic Occupational Safety and Health Overview]] |
+| ME Laws, Ethics, Codes and Standards | [[ME Laws, Ethics, Codes and Standards Overview]] |
+| Engineering Management | [[Engineering Management Overview]] |
 
 ---
 

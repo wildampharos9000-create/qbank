@@ -42,4 +42,4 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-Condensers and cooling towers as plant equipment are in [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]].
+Condensers and cooling towers as plant equipment are in [[Condensers, Cooling Towers and Feedwater Pumps]].

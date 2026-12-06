@@ -48,6 +48,6 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 
 ## Related courses and boundaries
 - Needs from [[Calculus 2 Overview|Calculus 2]]: integration techniques, partial fractions, improper integrals, Gamma function and power series.
-- Hands on to [[M4A.0 Course Overview|Advanced Engineering Mathematics]]: Fourier series and transforms, all PDEs, the Z-transform and other numerical methods.
+- Hands on to [[Advanced Engineering Mathematics Overview|Advanced Engineering Mathematics]]: Fourier series and transforms, all PDEs, the Z-transform and other numerical methods.
 
 Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 7).
