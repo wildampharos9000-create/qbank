@@ -2,22 +2,24 @@
 
 Curated topic-by-topic spine for all **12 MDSP board-exam subjects** (Philippines PRC ME Board classification, aligned with CHED CMO 97 s. 2017 and `QBANK\TOPIC OUTLINE.md`).
 
-## Prerequisite Ladder (`D` Series)
+## Study Order & Prerequisites
 
-| Code | Subject | Prerequisites | Overview |
-|---|---|---|---|
-| `D1` | Engineering Drawing | None (MDSP Base) | [[D1.0 Course Overview]] |
-| `D2A` | Computer-Aided Drafting | `D1` Engineering Drawing | [[D2A.0 Course Overview]] |
-| `D2B` | Workshop Theory and Practice | `D1` Engineering Drawing | [[D2B.0 Course Overview]] |
-| `D3A` | Machine Shop Theory | `D2B` Workshop Theory and Practice | [[D3A.0 Course Overview]] |
-| `D3B` | Mechanics of Deformable Bodies | `M3B` Statics of Rigid Bodies | [[D3B.0 Course Overview]] |
-| `D3C` | Vibration Engineering | `M4B` Dynamics, `M3A` Diff Eq | [[D3C.0 Course Overview]] |
-| `D3D` | Materials Science and Engineering for ME | `M1C` Chemistry for Engineers | [[D3D.0 Course Overview]] |
-| `D4A` | Machine Elements | `D3B` Mechanics of Deformable Bodies | [[D4A.0 Course Overview]] |
-| `D4B` | Manufacturing and Industrial Processes | `D3D` Materials Science | [[D4B.0 Course Overview]] |
-| `D5A` | Machine Design 1 | `D4A` Machine Elements, `D3B` Mechanics of Deformable Bodies | [[D5A.0 Course Overview]] |
-| `D5B` | Mechatronics Engineering | `M4C` Basic Electronics, `P5A` Control Engineering | [[D5B.0 Course Overview]] |
-| `D6` | Machine Design 2 | `D5A` Machine Design 1 | [[D6.0 Course Overview]] |
+> **Topic Web (2026-12-06):** Prerequisites and study order are no longer tracked by per-group subject ladders. Every pack lists its own `needs:` across all subjects, and the unified order lives in [[Topic Web Roadmap]].
+
+| Subject | Overview |
+|---|---|
+| Engineering Drawing | [[Engineering Drawing Overview]] |
+| Computer-Aided Drafting | [[Computer-Aided Drafting Overview]] |
+| Workshop Theory and Practice | [[Workshop Theory and Practice Overview]] |
+| Machine Shop Theory | [[Machine Shop Theory Overview]] |
+| Mechanics of Deformable Bodies | [[Mechanics of Deformable Bodies Overview]] |
+| Vibration Engineering | [[Vibration Engineering Overview]] |
+| Materials Science and Engineering for ME | [[Materials Science and Engineering Overview]] |
+| Machine Elements | [[Machine Elements Overview]] |
+| Manufacturing and Industrial Processes | [[Manufacturing and Industrial Processes Overview]] |
+| Machine Design 1 | [[Machine Design 1 Overview]] |
+| Mechatronics Engineering | [[Mechatronics Engineering Overview]] |
+| Machine Design 2 | [[Machine Design 2 Overview]] |
 
 > **Cross-pipeline note:** *Statics of Rigid Bodies* and *Dynamics of Rigid Bodies* sit in `MESL ROADMAP.md` (§9–§10) as prerequisite engineering mechanics; continuous process-plant unit operations sit in `PIPE ROADMAP.md` (§11.7–§11.8).
 

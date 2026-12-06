@@ -40,7 +40,7 @@ needs:
 
 **How to read this pack.** Every section builds from one physical or geometric element: a thin strip ($dA$), slice ($dV$), arc segment ($ds$), work increment ($dW$), or force strip ($dF$). Sections 1, 2, and 6 carry the heaviest Philippine ME board calculation frequency, while Sections 4 and 5 require strict unit discipline ($\text{N/m}^3$ vs. $\text{kg/m}^3$, $\text{lb/ft}^3$ vs. $\text{ft-tons}$, and stretch $x$ vs. total spring length $L$).
 
-**Assumed background.** Definite integration, $u$-substitution, and integration by parts (Calculus 2 Packs 1 and 2); explicit and implicit derivatives ([[Differentiation Fundamentals and Techniques]]); mensuration formulas for cones, spheres, triangles, and circles ([[M1A.4 Plane and Solid Geometry (Mensuration)]]); conic equations and point-to-line distance ([[M1A.5 Analytic Geometry]]); basic hydrostatics and spring work concepts ([[M2B.6 Fluid Mechanics (Physics Level)]], [[M2B.4 Work, Energy, Power, and Linear Momentum]], [[Centroids & moments of inertia]]).
+**Assumed background.** Definite integration, $u$-substitution, and integration by parts (Calculus 2 Packs 1 and 2); explicit and implicit derivatives ([[Differentiation Fundamentals and Techniques]]); mensuration formulas for cones, spheres, triangles, and circles ([[Plane and Solid Geometry (Mensuration)]]); conic equations and point-to-line distance ([[Analytic Geometry]]); basic hydrostatics and spring work concepts ([[Fluid Mechanics (Physics Level)]], [[Work, Energy, Power, and Linear Momentum]], [[Centroids & moments of inertia]]).
 
 ---
 

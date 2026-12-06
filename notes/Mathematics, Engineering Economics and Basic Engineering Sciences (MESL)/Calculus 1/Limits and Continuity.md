@@ -33,7 +33,7 @@ needs: []
 
 **How to read this pack.** Sections 1 and 2 define what a limit is. Sections 3 to 5 are the calculation sections and carry the board problem types. Section 6 uses limits to define continuity, which every derivative theorem later assumes. Use the 3-Minute Solving Guide before Appendix A when drilling timed problems.
 
-**Assumed background.** Algebraic factoring, rational expressions and radicals ([[M1A.1 Algebra and Equations]]); trigonometric identities and radian measure ([[M1A.3 Plane and Spherical Trigonometry]]); the definitions of $e$, $\ln x$ and the hyperbolic and inverse trigonometric functions are in the Mathematics course.
+**Assumed background.** Algebraic factoring, rational expressions and radicals ([[Algebra and Equations]]); trigonometric identities and radian measure ([[Plane and Spherical Trigonometry]]); the definitions of $e$, $\ln x$ and the hyperbolic and inverse trigonometric functions are in the Mathematics course.
 
 ---
 

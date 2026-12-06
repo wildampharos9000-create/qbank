@@ -36,7 +36,7 @@ needs:
 
 **How to read this pack.** Sections 1 through 4 teach the algebraic and trigonometric machinery that reduces unfamiliar integrands to standard table forms. Section 5 covers limits at infinity or discontinuities, parameter differentiation, non-elementary special functions, and numerical quadrature when closed-form antiderivatives do not exist or take too long. Use the 3-Minute Solving Guide before Appendix A for timed exam execution.
 
-**Assumed background.** Partial fraction algebra ([[M1A.1 Algebra and Equations]]); trigonometric, inverse trigonometric, and hyperbolic identities ([[M1A.3 Plane and Spherical Trigonometry]]); derivative rules and inverse-trig differentiation ([[Differentiation Fundamentals and Techniques]]); differentials and L'Hôpital's rule for indeterminate forms in improper limits ([[Differentials, Newton-Raphson and Indeterminate Forms]]).
+**Assumed background.** Partial fraction algebra ([[Algebra and Equations]]); trigonometric, inverse trigonometric, and hyperbolic identities ([[Plane and Spherical Trigonometry]]); derivative rules and inverse-trig differentiation ([[Differentiation Fundamentals and Techniques]]); differentials and L'Hôpital's rule for indeterminate forms in improper limits ([[Differentials, Newton-Raphson and Indeterminate Forms]]).
 
 ---
 

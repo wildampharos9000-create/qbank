@@ -35,7 +35,7 @@ needs:
 
 **How to read this pack.** Section 1 connects limits from [[Limits and Continuity]] to slopes and rates of change. Sections 2 through 5 teach every differentiation rule tested on the board, ordered from polynomials to transcendental and parametric forms. Use the 3-Minute Solving Guide before Appendix A for timed calculation practice.
 
-**Assumed background.** Limit laws and indeterminate $0/0$ algebra ([[Limits and Continuity]]); factoring, rationalizing, and exponent/logarithm laws ([[M1A.1 Algebra and Equations]]); radian measure and trigonometric identities ([[M1A.3 Plane and Spherical Trigonometry]]); line slopes ([[M1A.5 Analytic Geometry]]).
+**Assumed background.** Limit laws and indeterminate $0/0$ algebra ([[Limits and Continuity]]); factoring, rationalizing, and exponent/logarithm laws ([[Algebra and Equations]]); radian measure and trigonometric identities ([[Plane and Spherical Trigonometry]]); line slopes ([[Analytic Geometry]]).
 
 ---
 

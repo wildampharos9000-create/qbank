@@ -35,7 +35,7 @@ needs:
 
 **How to read this pack.** Sections 1 through 3 carry the heaviest board calculation load (tangent/normal equations, orthogonal curves, and radius of curvature). Section 4 connects curvature to evolutes, involutes, and envelopes, which appear both as conceptual MCQs and as algebraic locus problems. Section 5 establishes the five existence theorems that justify curve sketching (Pack 4) and L'Hôpital's rule (Pack 5).
 
-**Assumed background.** Limit evaluation and continuity on closed intervals ([[Limits and Continuity]]); explicit, implicit, and parametric differentiation and second derivatives ([[Differentiation Fundamentals and Techniques]]); slopes, point-slope lines, and conic sections ([[M1A.5 Analytic Geometry]]); radian measure and trigonometric identities ([[M1A.3 Plane and Spherical Trigonometry]]).
+**Assumed background.** Limit evaluation and continuity on closed intervals ([[Limits and Continuity]]); explicit, implicit, and parametric differentiation and second derivatives ([[Differentiation Fundamentals and Techniques]]); slopes, point-slope lines, and conic sections ([[Analytic Geometry]]); radian measure and trigonometric identities ([[Plane and Spherical Trigonometry]]).
 
 ---
 

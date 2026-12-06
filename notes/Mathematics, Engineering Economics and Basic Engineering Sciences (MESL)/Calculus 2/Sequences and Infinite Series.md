@@ -40,7 +40,7 @@ needs:
 
 **How to read this pack.** Sections 1 through 3 build the test hierarchy for numerical series (constant terms). Sections 4 and 5 extend series to functions of $x$, covering intervals of convergence, Taylor approximations with error bounds, and series integration. Read the 3-Minute Solving Guide before Appendix A when drilling timed problems.
 
-**Assumed background.** Limits at infinity and Squeeze Theorem ([[Limits and Continuity]]); higher-order derivatives ([[Differentiation Fundamentals and Techniques]]); L'Hôpital's rule and indeterminate forms ([[Differentials, Newton-Raphson and Indeterminate Forms]]); partial fraction decomposition and binomial theorem for positive integers ([[M1A.1 Algebra and Equations]]); finite arithmetic, geometric, and harmonic progressions ([[M1A.2 Sequences, Series, and Progressions]]).
+**Assumed background.** Limits at infinity and Squeeze Theorem ([[Limits and Continuity]]); higher-order derivatives ([[Differentiation Fundamentals and Techniques]]); L'Hôpital's rule and indeterminate forms ([[Differentials, Newton-Raphson and Indeterminate Forms]]); partial fraction decomposition and binomial theorem for positive integers ([[Algebra and Equations]]); finite arithmetic, geometric, and harmonic progressions ([[Sequences, Series, and Progressions]]).
 
 ---
 
@@ -48,7 +48,7 @@ needs:
 
 ### 1.1 Infinite sequences, Squeeze Theorem, and monotonicity
 
-An **infinite sequence** is a function whose domain is the set of positive integers $\{1, 2, 3, \dots\}$ (or $\{0, 1, 2, \dots\}$), written $\{a_n\}_{n=1}^\infty = (a_1, a_2, a_3, \dots)$ *(Capote & Mandawe p. 178; [[M1A.2 Sequences, Series, and Progressions]])*. Unlike a series, a sequence asks where the individual terms $a_n$ go as $n$ grows without bound, not what happens when those terms are added together.
+An **infinite sequence** is a function whose domain is the set of positive integers $\{1, 2, 3, \dots\}$ (or $\{0, 1, 2, \dots\}$), written $\{a_n\}_{n=1}^\infty = (a_1, a_2, a_3, \dots)$ *(Capote & Mandawe p. 178; [[Sequences, Series, and Progressions]])*. Unlike a series, a sequence asks where the individual terms $a_n$ go as $n$ grows without bound, not what happens when those terms are added together.
 
 > [!info] Limit and Convergence of a Sequence
 > A sequence $\{a_n\}$ **converges** to a finite real number $L$, written $\lim_{n \to \infty} a_n = L$, if for every $\varepsilon > 0$ there exists an integer $N$ such that $|a_n - L| < \varepsilon$ whenever $n > N$.
@@ -125,7 +125,7 @@ Because an infinite addition cannot be executed directly, its value is defined a
 Changing, adding, or dropping a **finite** number of terms at the beginning of a series changes the numerical value of the sum $S$ (if convergent), but never changes whether the series converges or diverges. Shifting the starting index (for example, from $n = 0$ to $n = 1$ or $n = 2$) leaves convergence status untouched.
 
 > [!warning] Philippine MESL Board Convention vs. Rigorous Calculus
-> As noted in [[M1A.2 Sequences, Series, and Progressions]], older Philippine MESL conceptual MCQs sometimes label a sequence whose "succeeding term is greater than the preceding term" a *divergent series*, and one whose "succeeding term is lesser than the preceding term" a *convergent series*. That rule fails mathematically on the harmonic series $\sum 1/n$ (terms decrease, yet the sum diverges to $\infty$). Use the strict $\lim_{N \to \infty} S_N$ definition and the tests in Sections 2–3 for every calculus series problem.[^board-conv-def]
+> As noted in [[Sequences, Series, and Progressions]], older Philippine MESL conceptual MCQs sometimes label a sequence whose "succeeding term is greater than the preceding term" a *divergent series*, and one whose "succeeding term is lesser than the preceding term" a *convergent series*. That rule fails mathematically on the harmonic series $\sum 1/n$ (terms decrease, yet the sum diverges to $\infty$). Use the strict $\lim_{N \to \infty} S_N$ definition and the tests in Sections 2–3 for every calculus series problem.[^board-conv-def]
 
 ---
 
@@ -145,7 +145,7 @@ If $|r| \ge 1$, the geometric series diverges because $a r^n$ does not approach 
 
 #### Telescoping series
 
-A **telescoping series** is one whose partial sums cancel pairwise in adjacent terms after algebraic rewriting, most often via partial fraction decomposition *(see [[M1A.1 Algebra and Equations]])* or logarithmic identities. Write $a_n = b_n - b_{n+k}$, expand $S_N$ explicitly until the cancellation pattern is clear, and take $\lim_{N \to \infty} S_N$. Do not blindly assume only the first and last terms survive; when the index step is $k = 2$ (as in $\frac{1}{n} - \frac{1}{n+2}$), **two** terms survive at the front and **two** at the tail.
+A **telescoping series** is one whose partial sums cancel pairwise in adjacent terms after algebraic rewriting, most often via partial fraction decomposition *(see [[Algebra and Equations]])* or logarithmic identities. Write $a_n = b_n - b_{n+k}$, expand $S_N$ explicitly until the cancellation pattern is clear, and take $\lim_{N \to \infty} S_N$. Do not blindly assume only the first and last terms survive; when the index step is $k = 2$ (as in $\frac{1}{n} - \frac{1}{n+2}$), **two** terms survive at the front and **two** at the tail.
 
 #### Harmonic series and p-series
 
@@ -647,7 +647,7 @@ Notice the $n = 0$ case of Taylor's Theorem is the Mean Value Theorem ($f(x) - f
 
 ### 5.3 The Binomial Series
 
-When $k$ is a positive integer, $(1 + x)^k$ expands into a finite polynomial *(see [[M1A.1 Algebra and Equations]])*. Newton generalized that expansion to arbitrary real exponents $k$ (negative integers, fractions, irrationals) as an infinite Maclaurin series.
+When $k$ is a positive integer, $(1 + x)^k$ expands into a finite polynomial *(see [[Algebra and Equations]])*. Newton generalized that expansion to arbitrary real exponents $k$ (negative integers, fractions, irrationals) as an infinite Maclaurin series.
 
 > [!info] Binomial Series for Any Real Exponent $k$
 > For any real number $k$ and $|x| < 1$:
@@ -864,7 +864,7 @@ Philippine board formula manuals tabulate several of these non-elementary series
 | DAY 13 Integral Calculus 2, Lecture Problems | PDF pp. 1–2 | not used here (volumes, surface area, Pappus, moments of inertia, work, fluid force; no series items) |
 | Standard collegiate calculus theory (Roadmap 6.5) | sequence theorems, Integral/Comparison/AST/Ratio/Root tests, power series, Lagrange remainder, Binomial series, limits & series integration | Sections 1–5; Examples 1–10; Self-checks 1–7; Solving Guide |
 
-[^board-conv-def]: Older Philippine MESL review banks classify a sequence where each succeeding term is smaller than the preceding term as a "convergent series" and one where each succeeding term is larger as a "divergent series" (see [[M1A.2 Sequences, Series, and Progressions]]). Mathematically, term monotonicity does not determine convergence because $\sum 1/n$ has strictly decreasing terms yet diverges to $+\infty$.
+[^board-conv-def]: Older Philippine MESL review banks classify a sequence where each succeeding term is smaller than the preceding term as a "convergent series" and one where each succeeding term is larger as a "divergent series" (see [[Sequences, Series, and Progressions]]). Mathematically, term monotonicity does not determine convergence because $\sum 1/n$ has strictly decreasing terms yet diverges to $+\infty$.
 [^capote-r-lt-1]: Capote & Mandawe (book p. 266, PDF p. 144) prints the convergence condition for both the infinite geometric series $\frac{a}{1 - r}$ and the infinite arithmetic-geometric series $\frac{a}{1 - r} + \frac{rd}{(1 - r)^2}$ as `where ; r < 1`. The required condition is $|r| < 1$ ($-1 < r < 1$); for example, $r = -2$ satisfies $r < 1$ yet causes $\sum a(-2)^n$ to diverge. *(Capote & Mandawe p. 266)*
 [^capote-erf-prefactor]: Capote & Mandawe (book p. 268, PDF p. 145) defines the Error Function as $E = \frac{2}{\sqrt{\pi}} \int_0^a e^{-x^2}\,dx$ on the left side, then prints $\frac{2}{\pi}\left[a - \frac{a^3}{3\cdot 1!} + \frac{a^5}{5\cdot 2!} - \frac{a^7}{7\cdot 3!} + \cdots\right]$ on the right side (dropping the square root in the denominator). Integrating $e^{-x^2} = 1 - x^2 + \frac{x^4}{2!} - \frac{x^6}{3!} + \cdots$ and keeping the $\frac{2}{\sqrt{\pi}}$ factor gives $\operatorname{erf}(0.5) \approx 0.52050$, whereas the misprinted $\frac{2}{\pi}$ gives $0.29366$. *(Capote & Mandawe p. 268)*
 [^capote-ei-ci]: Capote & Mandawe (book pp. 269–270, PDF p. 146) prints `-0.5770` (p. 269) and `-0.577` (p. 270) for the negative Euler-Mascheroni constant $-\gamma$ ($\gamma \approx 0.57721566$), and defines $\text{CI} = +\int_a^\infty \frac{\cos x}{x}\,dx$ (whereas the standard cosine integral $\operatorname{Ci}(a) = -\int_a^\infty \frac{\cos x}{x}\,dx$ carries the opposite sign and matches $\gamma + \ln a - \frac{a^2}{2\cdot 2!} + \cdots$). *(Capote & Mandawe pp. 269–270)*

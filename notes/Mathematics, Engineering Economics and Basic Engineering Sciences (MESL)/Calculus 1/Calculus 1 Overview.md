@@ -50,8 +50,8 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- Algebra, trigonometry, analytic geometry, and polar and parametric graphing come from [[M1A.0 Course Overview|General Mathematics]].
+- Algebra, trigonometry, analytic geometry, and polar and parametric graphing come from [[General Mathematics Overview|General Mathematics]].
 - Antiderivatives, the Fundamental Theorem, integration techniques and Taylor series are [[Calculus 2 Overview|Calculus 2]]. L'Hopital's rule is taught here without Taylor series.
-- Newton-Raphson is introduced here; error analysis and the full numerical-methods set are [[M4A.0 Course Overview|Advanced Engineering Mathematics]], as are space curves and torsion.
+- Newton-Raphson is introduced here; error analysis and the full numerical-methods set are [[Advanced Engineering Mathematics Overview|Advanced Engineering Mathematics]], as are space curves and torsion.
 
 Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 5).

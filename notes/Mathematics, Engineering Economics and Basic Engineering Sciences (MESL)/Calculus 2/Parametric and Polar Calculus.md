@@ -37,7 +37,7 @@ needs:
 
 **How to read this pack.** Sections 1 and 3 cover differentiation and tangent geometry (the direct bridge from [[Differentiation Fundamentals and Techniques]] and [[Differential Geometry of Plane Curves and Foundational Theorems]]). Sections 2, 4, and 5 carry the integral calculus load: parametric integrals, polar areas inside one or between two curves, and arc lengths and surfaces of revolution. Use the 3-Minute Solving Guide before Appendix A to drill setup decisions under time pressure.
 
-**Assumed background.** Polar coordinate conversions ($x = r\cos\theta$, $y = r\sin\theta$), standard polar curves (circles, cardioids, limaçons, rose curves, lemniscates), and cycloid equations ([[M1A.5 Analytic Geometry]]); double-angle, half-angle, and power-reducing trigonometric identities ([[M1A.3 Plane and Spherical Trigonometry]]); parametric derivatives and L'Hôpital's rule ([[Differentiation Fundamentals and Techniques]]); curvature and Pappus's First Theorem ([[Differential Geometry of Plane Curves and Foundational Theorems]]).
+**Assumed background.** Polar coordinate conversions ($x = r\cos\theta$, $y = r\sin\theta$), standard polar curves (circles, cardioids, limaçons, rose curves, lemniscates), and cycloid equations ([[Analytic Geometry]]); double-angle, half-angle, and power-reducing trigonometric identities ([[Plane and Spherical Trigonometry]]); parametric derivatives and L'Hôpital's rule ([[Differentiation Fundamentals and Techniques]]); curvature and Pappus's First Theorem ([[Differential Geometry of Plane Curves and Foundational Theorems]]).
 
 ---
 

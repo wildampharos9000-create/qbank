@@ -51,8 +51,8 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- Needs from [[M1A.0 Course Overview|General Mathematics]]: partial fractions, trigonometric identities, hyperbolic and inverse trigonometric definitions, cylindrical and spherical coordinates.
+- Needs from [[General Mathematics Overview|General Mathematics]]: partial fractions, trigonometric identities, hyperbolic and inverse trigonometric definitions, cylindrical and spherical coordinates.
 - Needs from [[Calculus 1 Overview|Calculus 1]]: all derivative rules, parametric differentiation and partial derivatives.
-- Hands on to [[Differential Equations Overview|Differential Equations]] (Gamma function for Laplace transforms, Bessel work) and [[M4A.0 Course Overview|Advanced Engineering Mathematics]] (general numerical methods, line, surface and flux integrals).
+- Hands on to [[Differential Equations Overview|Differential Equations]] (Gamma function for Laplace transforms, Bessel work) and [[Advanced Engineering Mathematics Overview|Advanced Engineering Mathematics]] (general numerical methods, line, surface and flux integrals).
 
 Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 6).

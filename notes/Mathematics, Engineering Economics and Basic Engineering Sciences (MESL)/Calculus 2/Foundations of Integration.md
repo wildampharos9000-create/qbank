@@ -38,7 +38,7 @@ needs:
 
 **How to read this pack.** Sections 1 and 2 reverse the derivative table from [[Differentiation Fundamentals and Techniques]] and cover every elementary integration item in DAY 12. Section 3 builds the definite integral from finite sums before Section 4 connects summation to antiderivatives via the Fundamental Theorem of Calculus. Section 5 teaches $u$-substitution and symmetry shortcuts, which resolve nearly half of all timed board integrals.
 
-**Assumed background.** Algebraic factoring, rational exponents, and logarithm laws ([[M1A.1 Algebra and Equations]]); Pythagorean and half-angle trigonometric identities ([[M1A.3 Plane and Spherical Trigonometry]]); derivative rules for algebraic, trigonometric, exponential, inverse trigonometric, and hyperbolic functions ([[Differentiation Fundamentals and Techniques]]); continuity and the Mean Value Theorem for derivatives ([[Differential Geometry of Plane Curves and Foundational Theorems]]); differentials $du = g'(x)\,dx$ ([[Differentials, Newton-Raphson and Indeterminate Forms]]).
+**Assumed background.** Algebraic factoring, rational exponents, and logarithm laws ([[Algebra and Equations]]); Pythagorean and half-angle trigonometric identities ([[Plane and Spherical Trigonometry]]); derivative rules for algebraic, trigonometric, exponential, inverse trigonometric, and hyperbolic functions ([[Differentiation Fundamentals and Techniques]]); continuity and the Mean Value Theorem for derivatives ([[Differential Geometry of Plane Curves and Foundational Theorems]]); differentials $du = g'(x)\,dx$ ([[Differentials, Newton-Raphson and Indeterminate Forms]]).
 
 ---
 
