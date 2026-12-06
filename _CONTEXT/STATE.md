@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-06 22:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-06 22:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,23 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261206-220031** (built 2026-12-06T14:00:31.983Z, minShell 2, 1780 files); note: Synced from the PC
+- web/manifest.json version **20261206-223038** (built 2026-12-06T14:30:38.515Z, minShell 2, 1780 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-06 22:02
-- phone-edits.json from 2026-12-06 22:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-06 22:34
+- phone-edits.json from 2026-12-06 22:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-06 22:05): 6682 questions found, 659 already in the bank, 6015 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-06 22:35): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 152 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- changed `tools/build-data.js` (md5 92ec35533b6fa49bebb79a64393cc196, was ab45db94; file time 2026-12-06 21:50)
-- changed `web/js/reskin.js` (md5 ce2323bb775b0373f95a31e53ff7a82e, was db6fcd68; file time 2026-12-06 21:50)
-- changed `web/js/store.js` (md5 3814ba49dc0eb1b310eae11b6ae909b5, was ae25acb2; file time 2026-12-06 21:50)
-- changed `web/js/ui.js` (md5 ab01c57129fcd9194e0b82b5e5ecd702, was de22c5d0; file time 2026-12-06 21:50)
-- changed `web/js/views.js` (md5 aa9b1ce63e5a50c24771387e7ba69e3c, was 0eb2b427; file time 2026-12-06 21:50)
-- app published as version 20261206-220031 (was 20261206-213027); note: Synced from the PC
+- changed `tools/test-ui.js` (md5 df8ae535ebb28f2b74cb4a776883891b, was 64ea7123; file time 2026-12-06 22:16)
+- app published as version 20261206-223038 (was 20261206-220031); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -95,7 +91,7 @@
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
 | tools/test-logic.js | 154d61239ec2a5ad6b3d12c88f63dc47 | 2026-11-26 23:49 |
-| tools/test-ui.js | 64ea7123e8b4b797bcd4dab521b9a98f | 2026-11-28 04:44 |
+| tools/test-ui.js | df8ae535ebb28f2b74cb4a776883891b | 2026-12-06 22:16 |
 | tools/topic_brief.py | a667edac6d10e11931aad10d67bc9dbf | 2026-11-26 23:10 |
 | tools/topic_web.py | 5cd4521f1fa8d10274d69c044148b2b4 | 2026-12-06 21:38 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |

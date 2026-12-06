@@ -60,7 +60,7 @@ when asked for. The old primer, article-page and Wikipedia-lead prose is retired
 If it is genuinely ambiguous and expensive, ask once; otherwise pick and say
 which. Compressing N days into fewer is reorganizing, never deleting.
 
-## The content standard (John, 2026-11-14, every pack from now on)
+## The content standard (John, 2026-11-14; updated 2026-12-06)
 
 Two layers in every section:
 
@@ -69,10 +69,32 @@ Two layers in every section:
    value range, a board-fixed convention, a one-line rule. Use `> [!tip] Quick
    fact` (one fact per box, or a short list of related facts). They come on top
    of the callouts already in use; they never replace the teaching prose.
-2. **In-depth discussion and worked examples, in the manner of Agulan, Mallare,
-   Cengel and Boles, Khurmi and Gupta.** The mechanism explained through
-   physics, derivations where the board needs them, every worked example in
-   full.
+2. **In-depth discussion and worked examples, using the Axler + Physical-First
+   approach** (with the engineering depth of Agulan, Mallare, Cengel and Boles,
+   Khurmi and Gupta):
+   - **Meaning before mechanics (Axler style):** Explain what an object, law, or
+     idea *does* and *why* it must be true from basic definitions or physics
+     before introducing plug-and-chug formulas. Avoid "magic rabbit" equations
+     that appear without motivation.
+   - **Physical-first opener for applied / hardware subjects (Machine Design,
+     PIPE, Power Plant, HVAC, Manufacturing, Shop Practice):** Never assume the
+     reader has seen or handled the part in person. Before the textbook
+     definition or formula, give a tight 2 to 4 sentence physical picture:
+     (a) what the part looks like and what it touches, (b) where it lives in a
+     real machine, and (c) what job it does and what happens without it (or how
+     it physically breaks).
+   - **Attach the "why" to practical engineering details:** Keep every concrete
+     detail from the sources (materials used, standard proportions, tolerances,
+     maintenance features, typical values, applications), and tie each detail to
+     its engineering reason (e.g., why a key is mild steel: so it shears first
+     like a mechanical fuse and protects the shaft; why a Woodruff key fits
+     tapered shafts: it tilts in its curved seat).
+   - **Formulas as translations:** Present each working equation as the direct
+     math translation of the physical behavior or failure mode just explained,
+     followed by board-exam traps, units, and full worked examples.
+   - **Keep the buildup tight:** Clarify the concept or part in a few crisp
+     paragraphs (plus a diagram), then move cleanly into the equations and
+     problems so board-review speed is never lost.
 
 **Diagrams are required, not optional** (John, 2026-11-15, after the Machine
 Design packs came out with almost none). Every diagram in the lesson that
