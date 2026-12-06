@@ -36,7 +36,7 @@ tags:
 
 **How to read this pack.** Sections 1 through 3 treat macroscopic thermal properties and heat flow, while Sections 4 and 5 build molecular kinetic theory and the thermodynamic laws. Work through the nine worked examples sequentially to master sign conventions and unit checks before drilling the **Board-Exam Solving Guide (Under 3 Minutes)**.
 
-**Assumed background.** [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers 1]] and [[M2B.1 Units, Dimensions, Conversions, and Measurement]] supply unit chains and mechanical energy foundations; hydrostatics and fluid pressure continue in [[M2B.6 Fluid Mechanics (Physics Level)]]; engineering property tables and vapor power cycles continue in [[P1.0 Course Overview|Thermodynamics 1]]; multi-mode heat exchangers continue in [[P3A.1 Conduction, Convection, Radiation and Heat Exchangers]]; and thermochemical sign conventions are compared in [[M1C.3 Energy, Thermochemistry, and Chemical Thermodynamics]].
+**Assumed background.** [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers 1]] and [[M2B.1 Units, Dimensions, Conversions, and Measurement]] supply unit chains and mechanical energy foundations; hydrostatics and fluid pressure continue in [[M2B.6 Fluid Mechanics (Physics Level)]]; engineering property tables and vapor power cycles continue in [[Thermodynamics 1 Overview|Thermodynamics 1]]; multi-mode heat exchangers continue in [[Conduction, Convection, Radiation and Heat Exchangers]]; and thermochemical sign conventions are compared in [[M1C.3 Energy, Thermochemistry, and Chemical Thermodynamics]].
 
 ---
 
@@ -257,7 +257,7 @@ Unlike most substances, water's solid-liquid fusion curve has a **negative slope
 
 ## 3. Heat transfer mechanisms (physics level)
 
-Heat flows spontaneously from higher to lower temperature through three distinct physical mechanisms. Full multi-dimensional heat exchangers and correlations are covered in [[P3A.1 Conduction, Convection, Radiation and Heat Exchangers]]; here we establish the three governing rate laws used on physics-level board problems.
+Heat flows spontaneously from higher to lower temperature through three distinct physical mechanisms. Full multi-dimensional heat exchangers and correlations are covered in [[Conduction, Convection, Radiation and Heat Exchangers]]; here we establish the three governing rate laws used on physics-level board problems.
 
 ### 3.1 Conduction and thermal resistance networks
 
@@ -597,7 +597,7 @@ Special closed-form entropy relations used on board exams:
   $$\Delta S = m c_v \ln\!\left(\frac{T_2}{T_1}\right) + m R \ln\!\left(\frac{V_2}{V_1}\right) = m c_p \ln\!\left(\frac{T_2}{T_1}\right) - m R \ln\!\left(\frac{P_2}{P_1}\right)$$
   *(Note: the simplified form $\Delta S = m c \ln(T_2/T_1)$ applies only when $V$ is constant with $c_v$, or when $P$ is constant with $c_p$.)*[^capote-entropy-third]
 
-**Third Law of Thermodynamics:** The entropy of a **pure crystalline substance** approaches zero as absolute temperature approaches zero ($S \to 0$ as $T \to 0\ \text{K}$). *(Capote & Mandawe, p. 411)*[^capote-entropy-third] For extended cycle work and steam tables, proceed to [[P1.0 Course Overview|Thermodynamics 1]].
+**Third Law of Thermodynamics:** The entropy of a **pure crystalline substance** approaches zero as absolute temperature approaches zero ($S \to 0$ as $T \to 0\ \text{K}$). *(Capote & Mandawe, p. 411)*[^capote-entropy-third] For extended cycle work and steam tables, proceed to [[Thermodynamics 1 Overview|Thermodynamics 1]].
 
 > [!example] Worked Example 9. Entropy Change in Thermal Mixing and Ideal-Gas Compression
 > *(Board-format entropy example)*
@@ -765,7 +765,7 @@ Special closed-form entropy relations used on board exams:
 | pp. 20–21 | Latent heats ($L_f, L_v$), critical temperature and triple point of water | Section 2.1–2.2; Figure 2; Worked Example 3; footnote |
 | p. 24 | Thermal conductivity conversion, Stefan-Boltzmann $\sigma$, blackbody emissivity $\varepsilon$ | Sections 3.1, 3.3; Worked Examples 4, 5 |
 | p. 32 | Steel linear thermal expansion $\alpha$ (mislabelled thermal conductivity); aluminum $E$ | Section 1.2; Worked Example 2; Appendix B; footnote |
-| p. 35 | Empirical steam enthalpy $h_f, h_g$ and $t_{\text{sat}}$ approximations (unit typo noted) | Appendix B; footnote (full steam tables in [[P1.0 Course Overview|Thermodynamics 1]]) |
+| p. 35 | Empirical steam enthalpy $h_f, h_g$ and $t_{\text{sat}}$ approximations (unit typo noted) | Appendix B; footnote (full steam tables in [[Thermodynamics 1 Overview|Thermodynamics 1]]) |
 
 ### Source 3: `Conversions.pdf` (p. 2)
 

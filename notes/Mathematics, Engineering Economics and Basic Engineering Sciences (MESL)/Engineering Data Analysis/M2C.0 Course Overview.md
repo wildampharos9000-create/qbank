@@ -15,7 +15,7 @@ Statistical methods for engineering: probability theory, discrete and continuous
 | | |
 |---|---|
 | Units | Lec 3 units |
-| Prerequisites | [[M1B.0 Course Overview\|Calculus 1]] |
+| Prerequisites | [[Calculus 1 Overview\|Calculus 1]] |
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs

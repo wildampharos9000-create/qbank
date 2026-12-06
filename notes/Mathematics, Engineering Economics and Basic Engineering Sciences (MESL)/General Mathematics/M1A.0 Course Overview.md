@@ -53,8 +53,8 @@ Each pack's Board-Exam Solving Guide gives the three-minute route for its proble
 
 ## Related courses and boundaries
 Topics that start here and continue in another course:
-- Inverse trigonometric and hyperbolic functions are defined here; their derivatives are in [[M1B.0 Course Overview|Calculus 1]] and their integrals in [[M2A.0 Course Overview|Calculus 2]].
-- Partial fractions are the algebra; their use in integration is Calculus 2 and in inverse Laplace transforms is [[M3A.0 Course Overview|Differential Equations]].
+- Inverse trigonometric and hyperbolic functions are defined here; their derivatives are in [[Calculus 1 Overview|Calculus 1]] and their integrals in [[Calculus 2 Overview|Calculus 2]].
+- Partial fractions are the algebra; their use in integration is Calculus 2 and in inverse Laplace transforms is [[Differential Equations Overview|Differential Equations]].
 - Polar and parametric curves are graphed here; their derivatives are in Calculus 1, their areas and lengths in Calculus 2.
 - Quadric surfaces and cylindrical and spherical coordinates are set up here; triple integrals in them are Calculus 2.
 - Systems of equations and small determinants are here; matrix theory and eigenvalues are [[M4A.0 Course Overview|Advanced Engineering Mathematics]], as is complex analysis.

@@ -12,20 +12,20 @@ Each group has its own prerequisite-based ladder starting from the base subject 
 ## 1st Year - 1st Semester
 
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/General Mathematics/M1A.0 Course Overview|General Mathematics]] (MESL)
-- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/M1B.0 Course Overview|Calculus 1]] (MESL)
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 1/Calculus 1 Overview|Calculus 1]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Chemistry for Engineers/M1C.0 Course Overview|Chemistry for Engineers]] (MESL)
 
 ## 1st Year - 2nd Semester
 
-- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 2/M2A.0 Course Overview|Calculus 2]] (MESL)
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Calculus 2/Calculus 2 Overview|Calculus 2]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers]] (MESL — unified Physics 1 + 2)
 - [[Machine Design, Materials and Shop Practice (MDSP)/Engineering Drawing/D1.0 Course Overview|Engineering Drawing]] (MDSP)
 - [[Machine Design, Materials and Shop Practice (MDSP)/Computer-Aided Drafting/D2A.0 Course Overview|Computer-Aided Drafting]] (MDSP)
 
 ## 2nd Year - 1st Semester
 
-- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Differential Equations/M3A.0 Course Overview|Differential Equations]] (MESL)
-- [[P1.0 Course Overview|Thermodynamics 1]] (PIPE)
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Differential Equations/Differential Equations Overview|Differential Equations]] (MESL)
+- [[Thermodynamics 1 Overview|Thermodynamics 1]] (PIPE)
 
 ## 2nd Year - 2nd Semester
 
@@ -44,8 +44,8 @@ Each group has its own prerequisite-based ladder starting from the base subject 
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/DC and AC Machinery/M4D.0 Course Overview|DC and AC Machinery]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Dynamics of Rigid Bodies/M4B.0 Course Overview|Dynamics of Rigid Bodies]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Economics/M5B.0 Course Overview|Engineering Economics]] (MESL)
-- [[P2B.0 Course Overview|Fluid Mechanics]] (PIPE)
-- [[P3A.0 Course Overview|Heat Transfer]] (PIPE)
+- [[Fluid Mechanics Overview|Fluid Mechanics]] (PIPE)
+- [[Heat Transfer Overview|Heat Transfer]] (PIPE)
 - [[Machine Design, Materials and Shop Practice (MDSP)/Machine Shop Theory/D3A.0 Course Overview|Machine Shop Theory]] (MDSP)
 - [[D3B.0 Course Overview|Mechanics of Deformable Bodies]] (MDSP)
 - [[Machine Design, Materials and Shop Practice (MDSP)/Vibration Engineering/D3C.0 Course Overview|Vibration Engineering]] (MDSP)

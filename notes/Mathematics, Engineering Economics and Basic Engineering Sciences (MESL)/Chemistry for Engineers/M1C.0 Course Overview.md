@@ -53,7 +53,7 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- First Law sign conventions (chemistry against mechanical engineering): [[P1.0 Course Overview|Thermodynamics 1]].
+- First Law sign conventions (chemistry against mechanical engineering): [[Thermodynamics 1 Overview|Thermodynamics 1]].
 - Fuel analyses, coal ranks and full Orsat flue-gas calculations: [[P3B.1 Fuels and Their Properties]] and [[P3B.2 Combustion and Flue Gas Analysis]].
 - Nuclear plant hardware and steam generators: [[P4C.13 Non-conventional and Nuclear Power Plants]] and [[P4C.3 Steam Generators (Boilers)]].
 

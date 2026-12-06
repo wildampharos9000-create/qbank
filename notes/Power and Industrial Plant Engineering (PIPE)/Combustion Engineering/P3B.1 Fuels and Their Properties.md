@@ -57,7 +57,7 @@ semester: 3rd Year - 2nd Semester
 
 **How to read this pack.** Sections 1 to 5 are description and vocabulary; the board draws a large share of its fuel questions from the definitions and tables in them, so they deserve slow reading. Section 6 is the calculation part of the topic: heating values and the formulas used to estimate them. The gravity relations of Section 4.2 are needed again in Section 6.4 and in the diesel plant problems of [[P4C.8 Diesel Power Plants]].
 
-**Assumed background.** Atomic and molar masses (C 12, H 1, O 16, N 14, S 32); the ideal-gas equation; the latent heat of water from the steam tables ([[P1.3 Properties of Pure Compressible Substances]]).
+**Assumed background.** Atomic and molar masses (C 12, H 1, O 16, N 14, S 32); the ideal-gas equation; the latent heat of water from the steam tables ([[Properties of Pure Compressible Substances]]).
 
 ---
 

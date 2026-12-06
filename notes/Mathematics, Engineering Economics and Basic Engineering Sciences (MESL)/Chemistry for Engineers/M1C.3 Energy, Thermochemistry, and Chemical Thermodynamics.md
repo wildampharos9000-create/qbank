@@ -34,7 +34,7 @@ tags:
 
 **How to read this pack.** Sections 1 and 2 set up the energy variables and sign conventions; read Section 1 carefully if you already took Engineering Thermodynamics, because the sign on work flips. Sections 3 through 5 are computational and build toward the eight worked examples. Use the **Board-Exam Solving Guide (Under 3 Minutes)** after finishing Section 6 to consolidate calculation speed.
 
-**Assumed background.** Mole conversions, balanced chemical equations, limiting reactants, ideal gas behavior, and solution molarity from [[M1C.2 Chemical Equations, Stoichiometry, Gases, and Solutions]]; course scope from [[P1.0 Course Overview]].
+**Assumed background.** Mole conversions, balanced chemical equations, limiting reactants, ideal gas behavior, and solution molarity from [[M1C.2 Chemical Equations, Stoichiometry, Gases, and Solutions]]; course scope from [[Thermodynamics 1 Overview]].
 
 ---
 

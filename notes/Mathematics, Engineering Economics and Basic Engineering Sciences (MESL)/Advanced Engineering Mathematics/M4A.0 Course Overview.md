@@ -15,7 +15,7 @@ Advanced mathematical topics for mechanical engineering applications: Fourier se
 | | |
 |---|---|
 | Units | Lec 3 units |
-| Prerequisites | [[M3A.0 Course Overview\|Differential Equations]] |
+| Prerequisites | [[Differential Equations Overview\|Differential Equations]] |
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## How the course is organized
@@ -45,7 +45,7 @@ The question bank holds about 279 cards for this course. Bank topics, largest fi
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 
 ## Related courses and boundaries
-- Already covered earlier and not repeated: determinants and complex number forms ([[M1A.0 Course Overview|General Mathematics]]), partial derivatives ([[M1B.0 Course Overview|Calculus 1]]), multiple integrals ([[M2A.0 Course Overview|Calculus 2]]), Laplace transforms and numerical ODE methods ([[M3A.0 Course Overview|Differential Equations]]).
+- Already covered earlier and not repeated: determinants and complex number forms ([[M1A.0 Course Overview|General Mathematics]]), partial derivatives ([[Calculus 1 Overview|Calculus 1]]), multiple integrals ([[Calculus 2 Overview|Calculus 2]]), Laplace transforms and numerical ODE methods ([[Differential Equations Overview|Differential Equations]]).
 - The CHED description names matrices, vectors and complex numbers; the roadmap places them in 8.1, 8.2 and 8.5.
 
 Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 8).

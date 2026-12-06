@@ -16,7 +16,7 @@ Unified calculus-based engineering physics: units, dimensions, and conversions; 
 | | |
 |---|---|
 | Units | Lec 3 units, Lab 1 unit *(CHED CMO No. 97, Series of 2017, unified Physics for Engineers)* |
-| Prerequisites | [[M1B.0 Course Overview\|Calculus 1 (Corequisite: Calculus 2)]] |
+| Prerequisites | [[Calculus 1 Overview\|Calculus 1 (Corequisite: Calculus 2)]] |
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## How the course is organized
@@ -62,7 +62,7 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- Fluid mechanics continues at engineering level in [[P2B.0 Course Overview|Fluid Mechanics]]; heat and the laws of thermodynamics continue in [[P1.0 Course Overview|Thermodynamics 1]] and [[P3A.0 Course Overview|Heat Transfer]].
+- Fluid mechanics continues at engineering level in [[Fluid Mechanics Overview|Fluid Mechanics]]; heat and the laws of thermodynamics continue in [[Thermodynamics 1 Overview|Thermodynamics 1]] and [[Heat Transfer Overview|Heat Transfer]].
 - Statics and dynamics of rigid bodies continue in [[M3B.0 Course Overview|Statics of Rigid Bodies]] and [[M4B.0 Course Overview|Dynamics of Rigid Bodies]].
 
 Full roadmap: `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\MESL ROADMAP.md` (section 8).

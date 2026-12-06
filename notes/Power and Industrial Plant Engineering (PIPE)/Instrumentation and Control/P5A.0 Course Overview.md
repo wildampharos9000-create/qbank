@@ -15,7 +15,7 @@ Fundamentals of automatic control: mathematical modeling of physical systems, La
 | | |
 |---|---|
 | Units | Lec 3 units |
-| Prerequisites | [[M3A.0 Course Overview\|Differential Equations]], [[M4A.0 Course Overview\|Advanced Mathematics for ME]] |
+| Prerequisites | [[Differential Equations Overview\|Differential Equations]], [[M4A.0 Course Overview\|Advanced Mathematics for ME]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## Reading packs

@@ -78,7 +78,7 @@ The same lessons also feed packs in other courses. Read these alongside this cou
 | --- | --- |
 | Rankine, reheat and regenerative cycle analysis | [[P2A.3 Vapor and Combined Power Cycles]] |
 | Otto, Diesel, Dual and Brayton cycle analysis | [[P2A.2 Gas Power Cycles]] |
-| Steam properties and steam tables | [[P1.3 Properties of Pure Compressible Substances]] |
+| Steam properties and steam tables | [[Properties of Pure Compressible Substances]] |
 | Fuels, combustion and flue-gas analysis | [[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]] |
 | Fans and blowers | [[P3C.2 Fans and Blowers]] |
 | Piping, valves and steam traps | [[P5B.1 Piping Systems]] |

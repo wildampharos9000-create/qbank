@@ -41,7 +41,7 @@ semester: 4th Year - 1st Semester
 
 **How to read this pack.** Sections 1 to 4 are description. Section 5 is the calculation, and it uses only three ideas the reader already has from the steam plant: the **throttling process** ($h$ constant), the **quality** of a wet mixture, and the **isentropic expansion** in the turbine followed by a turbine efficiency. The one new step is the bookkeeping, because most of the water that comes up the well never reaches the turbine.
 
-**Assumed background.** The steam tables and interpolation, quality, and the Rankine-cycle turbine and condenser ([[P2A.3 Vapor and Combined Power Cycles]]); the throttling process and the compressed-liquid table ([[P1.3 Properties of Pure Compressible Substances]]); the condenser heat balance ([[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]]).
+**Assumed background.** The steam tables and interpolation, quality, and the Rankine-cycle turbine and condenser ([[P2A.3 Vapor and Combined Power Cycles]]); the throttling process and the compressed-liquid table ([[Properties of Pure Compressible Substances]]); the condenser heat balance ([[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]]).
 
 **Short study route.** Day 1 of Geothermal and Combined Cycle - 2 Day Study Pack covers this note in four sittings, works the five problems on the class basis ($h_1 = h_f$ at $T_1$), and adds a timed three-problem drill. The class answers are compared with the worked examples below in §5.8.
 

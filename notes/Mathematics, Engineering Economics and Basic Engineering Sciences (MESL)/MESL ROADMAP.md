@@ -7,12 +7,12 @@ Curated topic-by-topic spine for all **18 MESL board-exam subjects** (Philippine
 | Code | Subject | Prerequisites | Overview |
 |---|---|---|---|
 | `M1A` | General Mathematics | None (Base) | [[M1A.0 Course Overview]] |
-| `M1B` | Calculus 1 | None (Base) | [[M1B.0 Course Overview]] |
+| `M1B` | Calculus 1 | None (Base) | [[Calculus 1 Overview]] |
 | `M1C` | Chemistry for Engineers | None (Base) | [[M1C.0 Course Overview]] |
-| `M2A` | Calculus 2 | `M1B` Calculus 1 | [[M2A.0 Course Overview]] |
+| `M2A` | Calculus 2 | `M1B` Calculus 1 | [[Calculus 2 Overview]] |
 | `M2B` | Physics for Engineers | `M1B` Calculus 1 (Coreq: `M2A`) | [[M2B.0 Course Overview]] |
 | `M2C` | Engineering Data Analysis | `M1B` Calculus 1 | [[M2C.0 Course Overview]] |
-| `M3A` | Differential Equations | `M2A` Calculus 2 | [[M3A.0 Course Overview]] |
+| `M3A` | Differential Equations | `M2A` Calculus 2 | [[Differential Equations Overview]] |
 | `M3B` | Statics of Rigid Bodies | `M2B` Physics for Engineers | [[M3B.0 Course Overview]] |
 | `M3C` | Basic Electrical Engineering | `M2B` Physics for Engineers | [[M3C.0 Course Overview]] |
 | `M4A` | Advanced Mathematics for ME | `M3A` Differential Equations | [[M4A.0 Course Overview]] |

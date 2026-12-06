@@ -19,7 +19,7 @@ semester: 2nd Year - 1st Semester
 
 # Pure substances & steam properties
 
-Subject area: [[P1.0 Course Overview|Thermodynamics 1]]
+Subject area: [[Thermodynamics 1 Overview|Thermodynamics 1]]
 Questions: **193**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

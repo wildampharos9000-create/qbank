@@ -63,7 +63,7 @@ semester: 4th Year - 1st Semester
 | Draught fans and chimney | [[P4C.6 Draft Systems and Chimneys]], [[P3C.2 Fans and Blowers]] |
 | Coal, combustion, flue gas | [[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]] |
 
-**Assumed background.** The simple Rankine cycle and the open feedwater heater ([[P2A.3 Vapor and Combined Power Cycles]]); saturation temperature and pressure from the steam tables ([[P1.3 Properties of Pure Compressible Substances]]); $\dot Q = \dot m c_p \Delta T$ for a liquid stream.
+**Assumed background.** The simple Rankine cycle and the open feedwater heater ([[P2A.3 Vapor and Combined Power Cycles]]); saturation temperature and pressure from the steam tables ([[Properties of Pure Compressible Substances]]); $\dot Q = \dot m c_p \Delta T$ for a liquid stream.
 
 ---
 

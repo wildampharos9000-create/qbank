@@ -31,7 +31,7 @@ tags:
 
 **How to read this pack.** Sections 1 and 2 develop the virtual-work equation $\delta U = 0$, which finds unknown forces, couple moments, or equilibrium angles in pin-connected mechanisms without dismembering the links. Sections 3 and 4 reformulate equilibrium through scalar potential energy $V(q)$ when only conservative forces act, which also classifies whether the equilibrium is stable, unstable, or neutral. Use the 3-Minute Solving Guide before Appendix A when drilling timed problems.
 
-**Assumed background.** Derivatives of trigonometric and algebraic functions from [[M1B.2 Differentiation Fundamentals and Techniques]]; triangle trigonometry from [[M1A.3 Plane and Spherical Trigonometry]]; work, Hooke's law, and potential energy concepts from [[M2B.4 Work, Energy, Power, and Linear Momentum]]; and rigid-body static equilibrium conditions ($\sum \mathbf{F} = \mathbf{0}$, $\sum \mathbf{M}_O = \mathbf{0}$) from [[M2B.5 Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]].
+**Assumed background.** Derivatives of trigonometric and algebraic functions from [[Differentiation Fundamentals and Techniques]]; triangle trigonometry from [[M1A.3 Plane and Spherical Trigonometry]]; work, Hooke's law, and potential energy concepts from [[M2B.4 Work, Energy, Power, and Linear Momentum]]; and rigid-body static equilibrium conditions ($\sum \mathbf{F} = \mathbf{0}$, $\sum \mathbf{M}_O = \mathbf{0}$) from [[M2B.5 Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]].
 
 ---
 

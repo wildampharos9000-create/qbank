@@ -57,7 +57,7 @@ semester: 3rd Year - 2nd Semester
 
 **How to read this pack.** Sections 1 to 3 give the chemistry every later section uses. Sections 4 and 5 are the air requirement, first for fuels known by their analysis, then for fuels known by their formula; Section 7 runs the same balances backwards, from the measured flue gas. Worked Examples 1, 5 and 6 follow one coal from its ultimate analysis to its flue gas, and connect with the boiler heat balance of [[P4C.3 Steam Generators (Boilers)]].
 
-**Assumed background.** Moles and molar mass; the ideal-gas equation and Dalton's law of partial pressures; saturation pressure from the steam tables ([[P1.3 Properties of Pure Compressible Substances]]); heating values ([[P3B.1 Fuels and Their Properties]]).
+**Assumed background.** Moles and molar mass; the ideal-gas equation and Dalton's law of partial pressures; saturation pressure from the steam tables ([[Properties of Pure Compressible Substances]]); heating values ([[P3B.1 Fuels and Their Properties]]).
 
 ---
 

@@ -16,7 +16,7 @@ Design, analysis, and management of renewable energy and conservation systems (p
 | | |
 |---|---|
 | Units | Lec 3 units |
-| Prerequisites | [[P2A.0 Course Overview\|Thermodynamics 2]], [[P3A.0 Course Overview\|Heat Transfer]] |
+| Prerequisites | [[P2A.0 Course Overview\|Thermodynamics 2]], [[Heat Transfer Overview\|Heat Transfer]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized

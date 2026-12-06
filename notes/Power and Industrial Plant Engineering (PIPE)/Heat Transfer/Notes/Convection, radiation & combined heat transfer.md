@@ -17,7 +17,7 @@ semester: 3rd Year - 1st Semester
 
 # Convection, radiation & combined heat transfer
 
-Subject area: [[P3A.0 Course Overview|Heat Transfer]]
+Subject area: [[Heat Transfer Overview|Heat Transfer]]
 Questions: **93**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

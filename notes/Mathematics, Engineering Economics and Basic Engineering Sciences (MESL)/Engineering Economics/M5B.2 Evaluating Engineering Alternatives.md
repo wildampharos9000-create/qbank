@@ -466,7 +466,7 @@ The **rate of return** answers a different question from PW: not "how much is th
 > *(Blank & Tarquin Ch. 7; Sullivan et al. Ch. 7)*
 
 > [!note] Two uses of the term
-> Mandawe also defines the rate of return as **net profit over total investment** *(Capote & Mandawe p. 334)*, a ratio with no time value in it. A stem that gives an annual profit and no life asks for the ratio (P2 million profit on P8 million fixed capital plus P1.5 million working capital is $2/9.5=21.05\%$; working capital counts in the investment, and depreciation is not subtracted again when the profit is already net of it). A stem with a life, a salvage value and cash flows asks for the IRR.
+> Mandawe also defines the rate of return as **net profit over total investment** *(Capote & Mandawe p. 334)*, a ratio with no time value in it. A stem that gives an annual profit and no life asks for the ratio (P2 million profit on P8 million fixed capital plus [[Energy, Work, Heat, and the First Law for Closed Systems]] million working capital is $2/9.5=21.05\%$; working capital counts in the investment, and depreciation is not subtracted again when the profit is already net of it). A stem with a life, a salvage value and cash flows asks for the IRR.
 
 ### 7.1 Single uniform series: look up the factor
 

@@ -50,7 +50,7 @@ semester: 4th Year - 1st Semester
 
 **How to read this pack.** Section 1 places the prime mover in the plant. Section 2 is the nozzle, which is where the turbine's energy conversion begins. Section 3 is the turbine: description, then blading, then performance. Section 4 is the steam engine. Each performance section states the formulas first and then works the handout's problems in full.
 
-**Assumed background.** Steady-flow energy equation for a nozzle and a turbine ([[P1.6 First Law for Open Systems (Control Volumes)]]); isentropic expansion and isentropic efficiency ([[P1.8 Entropy]]); the Rankine cycle and its engine efficiency ([[P2A.3 Vapor and Combined Power Cycles]]).
+**Assumed background.** Steady-flow energy equation for a nozzle and a turbine ([[First Law for Open Systems (Control Volumes)]]); isentropic expansion and isentropic efficiency ([[Entropy]]); the Rankine cycle and its engine efficiency ([[P2A.3 Vapor and Combined Power Cycles]]).
 
 ---
 

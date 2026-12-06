@@ -52,7 +52,7 @@ semester: 3rd Year - 2nd Semester
 
 **How to read this pack.** Sections 1 to 6 are theory: they explain **why** a rotor adds or removes energy and where each term of the head comes from. Sections 7 to 11 are the calculation half and carry nearly every numerical board problem on this topic: scale a machine with the affinity laws, compute a specific speed, size a station from a specific speed, scale an NPSH from model to prototype. The three-minute routes are in the Board-Exam Solving Guide.
 
-**Assumed background.** Bernoulli's equation in head form and the continuity equation ([[P2B.1 Fluid Statics, Flow and Pipe Losses]]), the pump heads and power of [[P3C.1 Pumps]], and vector addition. The plant side of the hydraulic turbine is in [[P4C.10 Hydroelectric Power Plants]] and the steam turbine in [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]].
+**Assumed background.** Bernoulli's equation in head form and the continuity equation ([[Fluid Statics, Flow and Pipe Losses]]), the pump heads and power of [[P3C.1 Pumps]], and vector addition. The plant side of the hydraulic turbine is in [[P4C.10 Hydroelectric Power Plants]] and the steam turbine in [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]].
 
 ---
 

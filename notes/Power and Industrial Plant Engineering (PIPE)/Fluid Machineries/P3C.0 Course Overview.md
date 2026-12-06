@@ -17,7 +17,7 @@ Theory, performance, and selection of turbomachinery and fluid power machines: c
 | | |
 |---|---|
 | Units | Lec 3 units, Lab 1 unit |
-| Prerequisites | [[P2B.0 Course Overview\|Fluid Mechanics]] |
+| Prerequisites | [[Fluid Mechanics Overview\|Fluid Mechanics]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
@@ -54,4 +54,4 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-Builds on [[P2B.0 Course Overview|Fluid Mechanics]]. Plant use of pumps and fans is in [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]] and [[P4C.6 Draft Systems and Chimneys]].
+Builds on [[Fluid Mechanics Overview|Fluid Mechanics]]. Plant use of pumps and fans is in [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]] and [[P4C.6 Draft Systems and Chimneys]].

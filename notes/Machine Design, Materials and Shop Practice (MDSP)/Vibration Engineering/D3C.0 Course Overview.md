@@ -15,7 +15,7 @@ Theory and application of mechanical vibrations: free vibration of single-degree
 | | |
 |---|---|
 | Units | Lec 3 units |
-| Prerequisites | [[M4B.0 Course Overview\|Dynamics of Rigid Bodies]], [[M3A.0 Course Overview\|Differential Equations]] |
+| Prerequisites | [[M4B.0 Course Overview\|Dynamics of Rigid Bodies]], [[Differential Equations Overview\|Differential Equations]] |
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs

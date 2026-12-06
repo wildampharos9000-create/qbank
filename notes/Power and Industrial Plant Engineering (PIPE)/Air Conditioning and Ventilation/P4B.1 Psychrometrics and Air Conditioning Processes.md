@@ -43,7 +43,7 @@ semester: 4th Year - 1st Semester
 
 **How to read this pack.** Nearly every board item in this lesson is one of five balances: **mass of dry air**, **mass of water**, **energy** ($h$ in kJ/kg dry air), **sensible heat** ($m c_p \Delta t$) and, for towers, **water heat equals air heat**. Learn the five balances in Sections 3, 4 and 6 and the rest is reading the question.
 
-**Assumed background.** Ideal-gas mixtures and steam tables from [[P1.0 Course Overview|Thermodynamics 1]], and the vapor-compression cycle from [[P3D.1 Vapor Compression Refrigeration]] (see [[P4B.0 Course Overview]]). The question-bank note is [[Psychrometrics]].
+**Assumed background.** Ideal-gas mixtures and steam tables from [[Thermodynamics 1 Overview|Thermodynamics 1]], and the vapor-compression cycle from [[P3D.1 Vapor Compression Refrigeration]] (see [[P4B.0 Course Overview]]). The question-bank note is [[Psychrometrics]].
 
 ## 1. Moist air and its properties
 

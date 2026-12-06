@@ -50,7 +50,7 @@ semester: 4th Year - 1st Semester
 
 **How to read this pack.** Sections 1 to 5 are description and vocabulary; the board draws many of its boiler questions from them, so read the tables slowly. Section 6 takes the fourteen performance quantities in order, each with its formula, and works the handout's rating problems. Section 7 is the energy balance, with the two long worked examples of the topic: an indirect-method audit and a complete heat balance on a stoker-fired boiler.
 
-**Assumed background.** The boiler's place in the plant ([[P4C.2 Steam Power Plant Layout, Circuits and Components]]); steam-table lookups and interpolation ([[P1.3 Properties of Pure Compressible Substances]]); heating value and the combustion of carbon and hydrogen ([[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]]).
+**Assumed background.** The boiler's place in the plant ([[P4C.2 Steam Power Plant Layout, Circuits and Components]]); steam-table lookups and interpolation ([[Properties of Pure Compressible Substances]]); heating value and the combustion of carbon and hydrogen ([[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]]).
 
 ---
 

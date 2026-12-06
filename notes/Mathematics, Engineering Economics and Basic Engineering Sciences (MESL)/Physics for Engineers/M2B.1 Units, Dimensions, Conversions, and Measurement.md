@@ -33,7 +33,7 @@ tags:
 
 **How to read this pack.** Sections 1 through 3 build the structural rules for units, dimensions, and measurement precision. Sections 4 and 5 apply those rules to mechanics, fluids, and thermal engineering calculations. Use the **Board-Exam Solving Guide** before Appendix A to drill fast recognition under exam time limits.
 
-**Assumed background.** [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers 1]] sets the mechanics sequence; vector operations continue in [[M2B.2 Vectors and Kinematics]], fluid statics and flow in [[M2B.6 Fluid Mechanics (Physics Level)]] and [[P2B.0 Course Overview|Fluid Mechanics]], and thermodynamic cycles in [[M2B.8 Heat, Kinetic Theory, and Thermodynamics (Physics Level)]] and [[P1.0 Course Overview|Thermodynamics 1]].
+**Assumed background.** [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Physics for Engineers/M2B.0 Course Overview|Physics for Engineers 1]] sets the mechanics sequence; vector operations continue in [[M2B.2 Vectors and Kinematics]], fluid statics and flow in [[M2B.6 Fluid Mechanics (Physics Level)]] and [[Fluid Mechanics Overview|Fluid Mechanics]], and thermodynamic cycles in [[M2B.8 Heat, Kinetic Theory, and Thermodynamics (Physics Level)]] and [[Thermodynamics 1 Overview|Thermodynamics 1]].
 
 ---
 

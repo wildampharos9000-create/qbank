@@ -47,7 +47,7 @@ tags:
 
 **How to read this pack.** Sections 1 and 2 are description and vocabulary. From Section 3 on, every section follows the same pattern: the relation, why it holds, then examples with each calculation step on its own line. Every later problem in this course is a combination of three moves: **put the cash flows on a time axis**, **make the interest period and the payment period agree**, and **move every amount to one date with the right factor**. Sections 7 and 8 state those moves explicitly; Sections 9 to 11 add the series factors that shorten the work.
 
-**Assumed background.** Powers, roots and logarithms ([[M1B.1 Limits and Continuity]] for the limit $(1+r/m)^m\to e^r$ used in Section 6) and the geometric series (used to derive the annuity factors in Section 9).
+**Assumed background.** Powers, roots and logarithms ([[Limits and Continuity]] for the limit $(1+r/m)^m\to e^r$ used in Section 6) and the geometric series (used to derive the annuity factors in Section 9).
 
 ---
 

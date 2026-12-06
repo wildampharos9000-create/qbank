@@ -6,10 +6,10 @@ Curated topic-by-topic spine for all **12 PIPE board-exam subjects** (Philippine
 
 | Code | Subject | Prerequisites | Overview |
 |---|---|---|---|
-| `P1` | Thermodynamics 1 | `M2B` Physics 1, `M2A` Calculus 2 (PIPE Base) | [[P1.0 Course Overview]] |
+| `P1` | Thermodynamics 1 | `M2B` Physics 1, `M2A` Calculus 2 (PIPE Base) | [[Thermodynamics 1 Overview]] |
 | `P2A` | Thermodynamics 2 | `P1` Thermodynamics 1 | [[P2A.0 Course Overview]] |
-| `P2B` | Fluid Mechanics | `P1` Thermodynamics 1, `M2B` Physics 1 | [[P2B.0 Course Overview]] |
-| `P3A` | Heat Transfer | `P2B` Fluid Mechanics, `P1` Thermodynamics 1 | [[P3A.0 Course Overview]] |
+| `P2B` | Fluid Mechanics | `P1` Thermodynamics 1, `M2B` Physics 1 | [[Fluid Mechanics Overview]] |
+| `P3A` | Heat Transfer | `P2B` Fluid Mechanics, `P1` Thermodynamics 1 | [[Heat Transfer Overview]] |
 | `P3B` | Combustion Engineering | `P2A` Thermodynamics 2, `M1C` Chemistry | [[P3B.0 Course Overview]] |
 | `P3C` | Fluid Machineries | `P2B` Fluid Mechanics | [[P3C.0 Course Overview]] |
 | `P3D` | Refrigeration Systems | `P2A` Thermodynamics 2 | [[P3D.0 Course Overview]] |

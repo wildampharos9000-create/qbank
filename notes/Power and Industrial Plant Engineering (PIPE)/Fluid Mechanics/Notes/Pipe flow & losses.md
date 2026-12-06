@@ -19,7 +19,7 @@ semester: 3rd Year - 1st Semester
 
 # Pipe flow & losses
 
-Subject area: [[P2B.0 Course Overview|Fluid Mechanics]]
+Subject area: [[Fluid Mechanics Overview|Fluid Mechanics]]
 Questions: **59**
 
 Refs are workbook / sheet / item numbers (spreadsheet row = item + 1).

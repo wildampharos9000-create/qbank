@@ -50,7 +50,7 @@ semester: 4th Year - 1st Semester
 
 **How to read this pack.** The condenser, the cooling tower and the feed pump close the Rankine loop: the condenser turns the turbine exhaust back into water, the cooling tower rejects the heat the condenser collected, and the feed pump returns the water to the boiler. Sections 1 to 4 are the condenser, Section 5 the cooling tower, Section 6 the feedwater loop and the feed pump. The first description of each component, and the condenser efficiency and cooling tower range and approach, are in [[P4C.2 Steam Power Plant Layout, Circuits and Components]]; this pack does the quantitative work.
 
-**Assumed background.** Saturation pressure and temperature from the steam tables; Dalton's law of partial pressures and the psychrometric properties of moist air ([[P1.3 Properties of Pure Compressible Substances]]); pump work $v\,\Delta P$ ([[P2A.3 Vapor and Combined Power Cycles]]).
+**Assumed background.** Saturation pressure and temperature from the steam tables; Dalton's law of partial pressures and the psychrometric properties of moist air ([[Properties of Pure Compressible Substances]]); pump work $v\,\Delta P$ ([[P2A.3 Vapor and Combined Power Cycles]]).
 
 ---
 

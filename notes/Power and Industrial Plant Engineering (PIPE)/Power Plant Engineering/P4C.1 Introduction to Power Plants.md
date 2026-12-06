@@ -46,11 +46,11 @@ semester: 4th Year - 1st Semester
 > - **Board-level quantities for each plant type:** hydraulic power $P=\rho g Q H\eta$, wind power $P=\tfrac12\rho A V^3 C_p$ and the Betz limit, tidal barrage energy $E=\tfrac12\rho g A h^2$, the OTEC Carnot ceiling, and combined-cycle efficiency.
 > - **Comparison of plant types:** cost structure, start-up time, efficiency range, and load duty (base, intermediate, peak).
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 1.0 Introduction to Power Plant* (NEUST ME 414, 31 slides) and its *Problem Solving* handout; Engr. Darren Efren D.C. Mallare, *01 Introduction to Power Plant Engineering v1.3*, slides 1 to 24. Slides 21 to 26 of the Agulan deck (thermodynamics review) were filed into [[P1.3 Properties of Pure Compressible Substances]], slide 27 (laws of thermodynamics) into the Thermodynamics 1 note for each law, and slides 28 to 31 (vapor power cycles) into [[P2A.3 Vapor and Combined Power Cycles]].
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 1.0 Introduction to Power Plant* (NEUST ME 414, 31 slides) and its *Problem Solving* handout; Engr. Darren Efren D.C. Mallare, *01 Introduction to Power Plant Engineering v1.3*, slides 1 to 24. Slides 21 to 26 of the Agulan deck (thermodynamics review) were filed into [[Properties of Pure Compressible Substances]], slide 27 (laws of thermodynamics) into the Thermodynamics 1 note for each law, and slides 28 to 31 (vapor power cycles) into [[P2A.3 Vapor and Combined Power Cycles]].
 
 **How to read this pack.** Sections 1 to 3 are vocabulary: read them once, carefully, because the board asks definition questions on exactly these words. Section 4 walks through every plant type; for each one it gives the source description, then the one or two relations the board computes with. Section 5 compares the types side by side. The worked examples in Section 4 are board-type items built on those relations, since the lesson itself carries no computation for this topic.
 
-**Assumed background.** First law for a control volume, the Carnot efficiency $\eta_C = 1 - T_L/T_H$ with absolute temperatures, and potential and kinetic energy of a fluid stream ([[P1.6 First Law for Open Systems (Control Volumes)]], [[P1.7 The Second Law of Thermodynamics]]).
+**Assumed background.** First law for a control volume, the Carnot efficiency $\eta_C = 1 - T_L/T_H$ with absolute temperatures, and potential and kinetic energy of a fluid stream ([[First Law for Open Systems (Control Volumes)]], [[The Second Law of Thermodynamics]]).
 
 ---
 
@@ -117,7 +117,7 @@ The deck lists six forms. They are listed here with the plant device that handle
 > [!info] Thermal energy
 > **Thermal energy** is the energy associated with the **random microscopic motion** of atoms and molecules: the kinetic and potential energy of that motion.
 >
-> In thermodynamic language this is the sensible and latent part of **internal energy** $U$. It becomes **heat** only while it is crossing a boundary because of a temperature difference ([[P1.5 Energy, Work, Heat, and the First Law for Closed Systems]]).
+> In thermodynamic language this is the sensible and latent part of **internal energy** $U$. It becomes **heat** only while it is crossing a boundary because of a temperature difference ([[Energy, Work, Heat, and the First Law for Closed Systems]]).
 > *(Agulan L1.0, slide 5)*
 
 > [!info] Chemical energy
@@ -530,7 +530,7 @@ Biomass counts as renewable only when the harvested material is regrown, so that
 > **Binary cycle:** lower-temperature geothermal fluid heats a secondary working fluid with a lower boiling point (an **organic Rankine cycle**) in a heat exchanger; the geothermal fluid never touches the turbine.
 > *(Agulan L1.0, slide 20; Mallare Deck 1, slide 19)*
 
-The Philippines is one of the world's largest geothermal producers, with fields at Tiwi (Albay), Mak-Ban (Laguna and Batangas), Tongonan (Leyte) and Palinpinon (Negros Oriental). The flash process is a throttling process ($h$ constant) followed by separation, so its analysis uses exactly the steam-table skills of [[P1.3 Properties of Pure Compressible Substances]].
+The Philippines is one of the world's largest geothermal producers, with fields at Tiwi (Albay), Mak-Ban (Laguna and Batangas), Tongonan (Leyte) and Palinpinon (Negros Oriental). The flash process is a throttling process ($h$ constant) followed by separation, so its analysis uses exactly the steam-table skills of [[Properties of Pure Compressible Substances]].
 
 ---
 
@@ -642,8 +642,8 @@ The board asks comparison questions in words: which plant has the lowest running
 | 18 | OTEC power plant | 4.10 |
 | 19 | Biomass power plant | 4.11 |
 | 20 | Geothermal power plant | 4.12 |
-| 21-26 | Review of thermodynamic principles | [[P1.3 Properties of Pure Compressible Substances]] (lecture additions section) |
-| 27 | Laws of thermodynamics | [[P1.2 Temperature and the Zeroth Law]], [[P1.5 Energy, Work, Heat, and the First Law for Closed Systems]], [[P1.7 The Second Law of Thermodynamics]], [[P1.8 Entropy]] |
+| 21-26 | Review of thermodynamic principles | [[Properties of Pure Compressible Substances]] (lecture additions section) |
+| 27 | Laws of thermodynamics | [[Temperature and the Zeroth Law]], [[Energy, Work, Heat, and the First Law for Closed Systems]], [[The Second Law of Thermodynamics]], [[Entropy]] |
 | 28-31 | Vapor power cycles | [[P2A.3 Vapor and Combined Power Cycles]] |
 
 **Agulan, Lesson 1.0 Problem Solving handout (12 pp.)**
@@ -651,7 +651,7 @@ The board asks comparison questions in words: which plant has the lowest running
 | Pages | Content | Where it landed |
 |---|---|---|
 | 1-2 | Objectives, introduction, classification, sources and types of energy | Sections 1 to 4 |
-| 2-4 | Review of thermodynamic principles | [[P1.3 Properties of Pure Compressible Substances]] |
+| 2-4 | Review of thermodynamic principles | [[Properties of Pure Compressible Substances]] |
 | 4-12 | Vapor power cycles and problems | [[P2A.3 Vapor and Combined Power Cycles]] |
 
 **Mallare, 01 Introduction to Power Plant Engineering v1.3, slides 1-24**
