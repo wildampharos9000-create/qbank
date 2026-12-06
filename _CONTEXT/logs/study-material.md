@@ -311,3 +311,12 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - Updated `D4B.0 Course Overview.md` and rebuilt `WRITING-LADDER.md` (`42` courses, `24` with packs).
 - Fixed a footnote colon placement in `D4B.5` (`:[^plastic-formula]`) caught by `test-ui.js`.
 - **Closing checks:** `qbank_lint.py` (0 HARD violations, 185 tracked warnings), `build-data.js` (24,537 questions, 152 reading packs, 1,678 WebP figures, 39 drills, 11 reviewer notes), `test-logic.js` (ALL PASS), `test-ui.js` (all 8 `D4B` packs clean with 0 math errors, 0 red, 0 missing figures, 0 raw markers; only the 2 known pre-existing failures remain).
+
+
+## 2026-12-06 (Antigravity): Topic Web trial (Calculus 1 -> Calculus 2 -> Differential Equations -> Thermodynamics 1 -> Fluid Mechanics -> Heat Transfer)
+- Built `QBank App\tools\rename_packs.py` (dry-run + `--apply` with `_Archive\topic-web-rename-*` backups and `QBank App\topic-web\renames.json`) and `QBank App\tools\topic_web.py` (reads pack `needs:` frontmatter and `QBANK\TOPIC WEB.md`, writes `READINGS\Topic Web Roadmap.md` and `QBank App\topic-web\order.json`).
+- Ran the trial on 6 courses: renamed 36 coded files (`M1B`, `M2A`, `M3A`, `P1`, `P2B`, `P3A`) to plain topic names / `<Course> Overview.md`, updated links across 90 files, added `needs:` to all 30 trial packs, and added 9 planned `Differential Equations` topics to `QBANK\TOPIC WEB.md`.
+- Generated `READINGS\Topic Web Roadmap.md`: 39 topics placed across 9 levels, 0 missing needs, 0 loops.
+- Updated `build-data.js`, `store.js`, `views.js`, `ui.js`, and `reskin.js` to sort packs by `topic-web/order.json` and migrate saved reading places, recents, and pins via `renames.json`.
+- **Closing checks:** `build-data.js` (exit 0: 24,537 questions, 205 primers), `qbank_lint.py` (0 HARD violations), `test-logic.js` (ALL PASS), `test-ui.js` (only the 2 known pre-existing failures).
+
