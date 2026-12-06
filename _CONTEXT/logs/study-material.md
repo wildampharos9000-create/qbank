@@ -304,3 +304,10 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
   - PR #24 (Materials Science): Filed `D3D.3`, `D3D.4`, `D3D.5` and 57 PNG figures (`4.3-*`..`4.5-*`) into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, and updated `D3D.0 Course Overview.md`.
   - PR #15 (`STUDY-ROADMAP.md`) abandoned per John; PR #22 superseded by #24.
 - **Closing checks:** `writing_ladder.py` (42 courses, 23 with packs), `qbank_lint.py` (0 HARD violations, 185 tracked warnings), `build-data.js` (24,537 questions, 144 packs, 1,629 WebP figures, 39 drills, 11 reviewer notes), `test-logic.js` (ALL PASS), `test-ui.js` (only the 2 known data-only failures: `Calculus 2` row and `P1.3` KaTeX). John will run `SYNC.bat` himself.
+
+
+## 2026-12-06 (Antigravity): Manufacturing and Industrial Processes (`D4B.1`–`D4B.8`)
+- Wrote all 8 reading packs for `Manufacturing and Industrial Processes` (`D4B.1` through `D4B.8`) in `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Manufacturing and Industrial Processes\` per `MDSP ROADMAP.md` §7.1–7.8 and `topic-brief-mfg.md` (321 bank cards), with 49 Python-generated PNG figures (`d4b-1-*` to `d4b-8-*` in `Images/`), Python-verified worked examples (`solve_d4b_1.py` to `solve_d4b_8.py` in scratch), 3-Minute Solving Guides, folded Self-checks, and Appendices A–C.
+- Updated `D4B.0 Course Overview.md` and rebuilt `WRITING-LADDER.md` (`42` courses, `24` with packs).
+- Fixed a footnote colon placement in `D4B.5` (`:[^plastic-formula]`) caught by `test-ui.js`.
+- **Closing checks:** `qbank_lint.py` (0 HARD violations, 185 tracked warnings), `build-data.js` (24,537 questions, 152 reading packs, 1,678 WebP figures, 39 drills, 11 reviewer notes), `test-logic.js` (ALL PASS), `test-ui.js` (all 8 `D4B` packs clean with 0 math errors, 0 red, 0 missing figures, 0 raw markers; only the 2 known pre-existing failures remain).
