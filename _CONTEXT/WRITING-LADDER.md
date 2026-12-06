@@ -1,6 +1,4 @@
-> **SUPERSEDED (2026-12-06):** Replaced by the unified Topic Web (`READINGS\Topic Web Roadmap.md`, rebuilt by `QBank App\tools\topic_web.py`) with plain pack titles (`<Title>.md`, `<Course> Overview.md`) and `needs:` front matter. Do not use `M`/`P`/`D` or `N.x` prefixes on new packs.
-
-# Writing ladder (superseded)
+# Writing ladder
 
 Order of writing: reading packs, course by course, in the order of the curriculum (1st Year 1st Semester first). Reviewers wait until next semester. Rebuilt by `QBank App\tools\writing_ladder.py`; do not edit by hand.
 
@@ -46,12 +44,12 @@ A course is **next** when it is the first one in this order with no reading pack
 | 36 | Year 4, semester 1 | Mechatronics Engineering (ME Elective 2) | 0 | 0 | 0 | 0 | no pack yet |
 | 37 | Year 4, semester 1 | Power Plant Design with Renewable Energy | 1860 | 15 | 15 | 16 | 15 pack(s) written |
 | 38 | Year 4, semester 2 | Basic Occupational Safety and Health | 87 | 0 | 0 | 0 | no pack yet |
-| 39 | Year 4, semester 2 | Industrial Plant Engineering | 511 | 2 | 1 | 1 | 2 pack(s) written |
+| 39 | Year 4, semester 2 | Industrial Plant Engineering | 511 | 9 | 8 | 8 | 9 pack(s) written |
 | 40 | Year 4, semester 2 | ME Laws, Ethics, Codes and Standards (ME Laws, Ethics, Contract, Codes and Standards) | 175 | 0 | 0 | 0 | no pack yet |
 | 41 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 42 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 8 | 0 | 0 | 8 pack(s) written |
 
-Written packs: 152; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 159; lesson drills: 46; reviewers (on hold): 11.
 
 ## Next course: Engineering Drawing (Year 1, semester 2)
 

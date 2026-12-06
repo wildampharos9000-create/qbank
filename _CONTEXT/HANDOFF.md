@@ -4,8 +4,8 @@ This is the single live context, status, open-items, and handoff document for Jo
 
 ## 1. Session Lock and Links
 
-- **Who is working now:** Antigravity (Gemini 4 Hydrogen) (started 2026-12-06 23:45)
-- **Last updated:** 2026-12-06 by Antigravity (Gemini 4 Hydrogen)
+- **Who is working now:** nobody
+- **Last updated:** 2026-12-07 by Antigravity (Gemini 4 Hydrogen)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
   - `wildampharos9000-create/qbank` (private, main project, branch `main`)
@@ -49,7 +49,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
   - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
   - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics); reading packs use plain topic titles and `needs:` links in the universal Topic Web (2026-12-06, replacing `M`/`P`/`D` ladder codes).
 - **Study vault and phone app:**
-  - `READINGS\` on the PC now holds **152 reading packs** across **24 of 42 courses** (plus **1,678 WebP figures**, **39 lesson drills** with 1,521 items in `QBank App\study\`, and **11 reviewer notes**).
+  - `READINGS\` on the PC now holds **159 reading packs** across **24 of 42 courses** (plus **1,716 WebP figures**, **46 lesson drills** in `QBank App\study\`, and **11 reviewer notes**).
   - `PC-PENDING` (`39` Claude cloud packs, `566` figures, `8` Course Overviews) and remote PRs **#21** (`reading-pack-builder` skill fix), **#23** (Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6` + 5 figures), and **#24** (Materials Science `D3D.3`–`D3D.5` + 57 figures + `D3D.0` overview) are all merged and filed into `READINGS\`.
   - `build-data.js`, `qbank_lint.py` (0 hard violations), `test-logic.js` (ALL PASS), and `test-ui.js` (only the 2 known data-only failures) all ran cleanly after filing. John will run `SYNC.bat` himself to push to the phone app.
   - **Skipped/superseded remote PRs:** PR **#22** (superseded by #24; ready to close on GitHub) and PR **#15** (`STUDY-ROADMAP.md`, abandoned per John on 2026-12-06).
@@ -109,7 +109,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 
 ### Step 4: Resume Priority Prerequisite Track (Remaining Order)
 1. ~~**Manufacturing and Industrial Processes**~~ (Done 2026-12-06: `D4B.1`–`D4B.8`, 49 PNG figures, `D4B.0` overview, all checks clean)
-2. **Industrial Plant Engineering** (`PIPE ROADMAP` 11.1, 11.3 to 11.8 + lesson drills)
+2. ~~**Industrial Plant Engineering**~~ (Done 2026-12-07: 7 reading packs for `PIPE ROADMAP` §11.1, §11.3–§11.8 + 38 PNG figures + 7 lesson drills + Markdown copies, overview & topic web updated, all checks clean)
 3. **Power Plant Design with Renewable Energy** (13 remaining lesson-text drills and formula lists: 9.1–9.10, 9.13–9.15)
 4. **Machine Design 1** (`14.3`–`14.7` Khurmi additions/Solving Guides, 4 missing-figure sections, arithmetic second-check)
 5. Remaining topics down `READINGS\Topic Web Roadmap.md` (`## Next to write`, rebuilt by `QBank App\tools\topic_web.py`; plain topic titles, `needs:` in front matter, Appendix A formula sheet in each pack, and drills only for MD1, MD2, PPE, IPE).

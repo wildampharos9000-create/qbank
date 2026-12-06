@@ -1,0 +1,505 @@
+{
+  "id": "ipe-process-industries",
+  "title": "Major Process Industries and Industrial Plants",
+  "lesson": "PIPE Roadmap 11.8 Major Process Industries",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Major Process Industries and Industrial Plants",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IPF1",
+          "type": "recall",
+          "ask": "Cement dry raw-meal-to-clinker ratio from raw meal loss on ignition (LOI)",
+          "reveal": "$m_{\\text{raw}}/m_{\\text{clinker}} = 1/(1 - \\text{LOI})$, where $\\text{LOI}$ is the decimal mass fraction lost on calcination"
+        },
+        {
+          "id": "IPF2",
+          "type": "recall",
+          "ask": "Finished cement output from clinker rate and gypsum mass fraction on cement",
+          "reveal": "$\\dot m_{\\text{cement}} = \\dot m_{\\text{clinker}}/(1 - x_g)$, where $x_g$ is gypsum fraction of total cement (typically $0.03\\text{--}0.05$)"
+        },
+        {
+          "id": "IPF3",
+          "type": "recall",
+          "ask": "Kiln or furnace fuel mass rate from specific energy consumption (SEC)",
+          "reveal": "$\\dot m_f = (\\dot m_{\\text{prod}} \\cdot \\text{SEC})/\\text{LHV}$ (consistent mass units)"
+        },
+        {
+          "id": "IPF4",
+          "type": "recall",
+          "ask": "Stoichiometric iron mass fraction in pure hematite ($\\text{Fe}_2\\text{O}_3$)",
+          "reveal": "$w_{\\text{Fe}} = 2(55.845)/159.69 = 0.69945$ ($69.95\\ \\%$ Fe)"
+        },
+        {
+          "id": "IPF5",
+          "type": "recall",
+          "ask": "Multiple-effect evaporator dissolved-solids conservation and exhaust steam demand",
+          "reveal": "$\\dot m_{\\text{in}} x_{\\text{in}} = \\dot m_{\\text{out}} x_{\\text{out}}$ and $\\dot m_{\\text{steam}} = (\\dot m_{\\text{in}} - \\dot m_{\\text{out}})/E$, where $E$ is steam economy"
+        },
+        {
+          "id": "IPF6",
+          "type": "recall",
+          "ask": "Bagasse or black liquor recovery boiler steam generation rate",
+          "reveal": "$\\dot m_s = (\\dot m_f \\cdot \\text{HHV} \\cdot \\eta_b)/(h_{\\text{steam}} - h_f)$"
+        },
+        {
+          "id": "IPF7",
+          "type": "recall",
+          "ask": "Pulp air-dry metric ton (ADt) to oven-dry metric ton (ODt) conversion",
+          "reveal": "$1\\ \\text{ADt} = 0.90\\ \\text{ODt}$ ($10\\ \\%$ moisture standard)"
+        },
+        {
+          "id": "IPF8",
+          "type": "recall",
+          "ask": "Dryer bone-dry weight (BDW) conservation and water evaporated",
+          "reveal": "$\\text{BDW} = \\dot m_{\\text{in}}(1 - \\text{MC}_{\\text{in}}) = \\dot m_{\\text{out}}(1 - \\text{MC}_{\\text{out}})$; $\\dot m_{\\text{evap}} = \\dot m_{\\text{in}} - \\dot m_{\\text{out}}$"
+        },
+        {
+          "id": "IPF9",
+          "type": "recall",
+          "ask": "Moisture regain (dry basis) from wet-basis moisture content",
+          "reveal": "$R = \\dfrac{m_w}{\\text{BDW}} = \\dfrac{\\text{MC}_{\\text{wb}}}{1 - \\text{MC}_{\\text{wb}}}$"
+        },
+        {
+          "id": "IPF10",
+          "type": "recall",
+          "ask": "Dryer air mass flow and steam-coil heater duty",
+          "reveal": "$\\dot m_{\\text{da}} = \\dot m_{\\text{evap}}/(W_3 - W_2)$; $\\dot Q_{\\text{heater}} = \\dot m_{\\text{da}}(h_2 - h_1)$"
+        },
+        {
+          "id": "IPF11",
+          "type": "recall",
+          "ask": "Crude oil specific gravity at $15.6\\ ^\\circ\\text{C}$ from API gravity and barrel conversion",
+          "reveal": "$SG_{15.6} = \\dfrac{141.5}{131.5 + {}^\\circ\\text{API}}$; $1\\ \\text{bbl} = 0.158987\\ \\text{m}^3$"
+        },
+        {
+          "id": "IPF12",
+          "type": "recall",
+          "ask": "Cryogenic ASU dry-air mass feed rate and $s$-stage compressor ideal power",
+          "reveal": "$\\dot m_{\\text{air}} = \\dfrac{\\dot m_{\\text{O}_2,\\text{pure}}}{0.2314\\,\\eta_{\\text{rec}}}$; $\\dot W_{\\text{ideal}} = \\dfrac{s n \\dot m_{\\text{air}} R T_1}{n-1}\\left[(P_2/P_1)^{(n-1)/(sn)} - 1\\right]$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IP1",
+          "type": "numeric",
+          "vars": {
+            "clinker_tpd": { "pick": [3000, 2400, 3600, 4200] },
+            "loi": { "pick": [35.5, 34.0, 36.5, 37.0] },
+            "sec": { "pick": [3150, 3050, 3250, 3350] },
+            "lhv": { "pick": [27500, 26000, 28500] },
+            "gyp": { "pick": [5.0, 4.0, 4.5] },
+            "grind_kwh": { "pick": [36, 34, 38, 40] }
+          },
+          "calc": {
+            "clinker_tph": "clinker_tpd / 24",
+            "raw_ratio": "1 / (1 - loi / 100)",
+            "raw_tph": "clinker_tph * raw_ratio",
+            "coal_tph": "clinker_tph * sec / lhv",
+            "cem_tph": "clinker_tph / (1 - gyp / 100)",
+            "mill_mw": "cem_tph * grind_kwh / 1000"
+          },
+          "ensure": ["raw_tph > clinker_tph", "mill_mw > 1"],
+          "stem": "A dry-process rotary cement kiln with a precalciner produces {{clinker_tpd}} t/day of clinker from dry raw meal having {{loi}}% loss on ignition (LOI). Specific thermal energy consumption is {{sec}} kJ/kg clinker, fired with coal of LHV = {{lhv}} kJ/kg. Finish grinding blends {{gyp}}% gypsum by mass of total cement and requires {{grind_kwh}} kWh/t cement.",
+          "parts": [
+            {
+              "ask": "Find the required dry raw meal feed rate (t/h).",
+              "hint": "m_raw = m_clinker / (1 - LOI), with tpd / 24 = t/h",
+              "work": "$\\dot m_{\\text{clinker}} = {{clinker_tpd}}/24 = {{clinker_tph:2}}$ t/h; $\\dot m_{\\text{raw}} = {{clinker_tph:2}}/(1 - {{loi}}/100) = {{raw_tph:2}}$ t/h",
+              "answers": [ { "label": "m_raw", "value": "raw_tph", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the coal firing rate (t/h).",
+              "hint": "m_coal = m_clinker * SEC / LHV",
+              "work": "$\\dot m_{\\text{coal}} = {{clinker_tph:2}} \\times {{sec}} / {{lhv}} = {{coal_tph:3}}$ t/h",
+              "answers": [ { "label": "m_coal", "value": "coal_tph", "unit": "t/h", "dp": 3 } ]
+            },
+            {
+              "ask": "Find the finish-mill electrical power (MW).",
+              "hint": "m_cement = m_clinker / (1 - x_g); P = m_cement * kWh/t / 1000",
+              "work": "$\\dot m_{\\text{cement}} = {{clinker_tph:2}}/(1 - {{gyp}}/100) = {{cem_tph:2}}$ t/h; $P_{\\text{mill}} = {{cem_tph:2}} \\times {{grind_kwh}} / 1000 = {{mill_mw:3}}$ MW",
+              "answers": [ { "label": "P_mill", "value": "mill_mw", "unit": "MW", "dp": 3 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP2",
+          "type": "numeric",
+          "vars": {
+            "hm_tpd": { "pick": [2400, 3000, 3600] },
+            "fe_hm": { "pick": [94.0, 93.5, 94.5] },
+            "fe_rec": { "pick": [98.0, 97.5, 98.5] },
+            "fe2o3_ore": { "pick": [88.0, 85.0, 90.0] },
+            "c_in": { "pick": [4.20, 4.00, 4.40] },
+            "c_out": { "pick": [0.05, 0.08, 0.10] },
+            "si_in": { "pick": [0.80, 0.60, 1.00] },
+            "f_co": { "pick": [90, 85, 88] }
+          },
+          "calc": {
+            "hm_tph": "hm_tpd / 24",
+            "fe_ore": "(fe2o3_ore / 100) * (111.69 / 159.69)",
+            "ore_tph": "hm_tph * (fe_hm / 100) / ((fe_rec / 100) * fe_ore)",
+            "dc_kg": "(c_in - c_out) * 10",
+            "si_kg": "si_in * 10",
+            "n_o2": "(dc_kg / 12.011) * (0.5 * (f_co / 100) + (1 - f_co / 100)) + (si_kg / 28.085)",
+            "v_o2_nm3": "n_o2 * 22.414 / 0.995"
+          },
+          "ensure": ["ore_tph > hm_tph", "v_o2_nm3 > 30"],
+          "stem": "A blast furnace produces {{hm_tpd}} t/day of hot metal containing {{fe_hm}}% Fe with {{fe_rec}}% iron recovery from ore containing {{fe2o3_ore}}% Fe2O3 (M_Fe = 55.845, M_O = 16.00). In the BOF, 99.5% pure O2 gas oxidizes hot metal from {{c_in}}% C down to {{c_out}}% C ({{f_co}}% to CO, balance to CO2) and oxidizes {{si_in}}% Si to SiO2 (M_C = 12.011, M_Si = 28.085, V_m = 22.414 Nm3/kmol).",
+          "parts": [
+            {
+              "ask": "Find the iron ore feed rate required (t/h).",
+              "hint": "w_Fe,ore = (%Fe2O3)*(111.69/159.69); m_ore = m_HM * w_Fe,HM / (eta_rec * w_Fe,ore)",
+              "work": "$w_{\\text{Fe,ore}} = ({{fe2o3_ore}}/100)(111.69/159.69) = {{fe_ore:4}}$; $\\dot m_{\\text{ore}} = {{hm_tph:2}} \\times ({{fe_hm}}/100) / (({{fe_rec}}/100) \\times {{fe_ore:4}}) = {{ore_tph:2}}$ t/h",
+              "answers": [ { "label": "m_ore", "value": "ore_tph", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the stoichiometric 99.5% O2 gas volume required per metric ton of hot metal (Nm3/t HM).",
+              "hint": "0.5 kmol O2 per kmol C to CO, 1.0 per kmol C to CO2, 1.0 per kmol Si to SiO2; divide by 0.995 purity",
+              "work": "$n_{\\text{O}_2} = ({{dc_kg:2}}/12.011)(0.5 \\times {{f_co}}/100 + 1 - {{f_co}}/100) + ({{si_kg:2}}/28.085) = {{n_o2:4}}$ kmol; $V = {{n_o2:4}} \\times 22.414 / 0.995 = {{v_o2_nm3:2}}$ Nm3/t HM",
+              "answers": [ { "label": "V_O2", "value": "v_o2_nm3", "unit": "Nm3/t", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP3",
+          "type": "numeric",
+          "vars": {
+            "cane_tcd": { "pick": [6000, 4800, 7200, 8400] },
+            "juice_pct": { "pick": [102, 100, 105] },
+            "brix_in": { "pick": [14.0, 13.5, 14.5] },
+            "brix_out": { "pick": [65.0, 62.0, 64.0] },
+            "econ": { "pick": [3.6, 3.5, 3.8] },
+            "bag_pct": { "pick": [28.0, 27.0, 29.0] },
+            "bag_hhv": { "pick": [9200, 8800, 9500] },
+            "eta_b": { "pick": [72, 70, 74] },
+            "dh_s": { "pick": [2817.97, 2780.0, 2850.0] }
+          },
+          "calc": {
+            "cane_tph": "cane_tcd / 24",
+            "m_juice": "cane_tph * juice_pct / 100",
+            "m_syrup": "m_juice * brix_in / brix_out",
+            "m_evap": "m_juice - m_syrup",
+            "m_exh": "m_evap / econ",
+            "m_bag": "cane_tph * bag_pct / 100",
+            "m_hp": "m_bag * bag_hhv * (eta_b / 100) / dh_s"
+          },
+          "ensure": ["m_hp > m_exh", "m_evap > 0"],
+          "stem": "A cane sugar central crushes {{cane_tcd}} t cane/day and extracts {{juice_pct}}% mixed juice on cane at {{brix_in}} deg Brix. A quadruple-effect evaporator (steam economy {{econ}}) concentrates the juice to {{brix_out}} deg Brix syrup. Wet bagasse ({{bag_pct}}% on cane, HHV = {{bag_hhv}} kJ/kg) fires a boiler at {{eta_b}}% efficiency with steam enthalpy rise dh = {{dh_s}} kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the water evaporated in the quadruple-effect evaporator (t/h).",
+              "hint": "m_syrup = m_juice * (Brix_in / Brix_out); m_evap = m_juice - m_syrup",
+              "work": "$\\dot m_{\\text{juice}} = {{m_juice:2}}$ t/h; $\\dot m_{\\text{syrup}} = {{m_juice:2}}({{brix_in}}/{{brix_out}}) = {{m_syrup:2}}$ t/h; $\\dot m_{\\text{evap}} = {{m_evap:2}}$ t/h",
+              "answers": [ { "label": "m_evap", "value": "m_evap", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the exhaust steam flow supplied to the first effect (t/h).",
+              "hint": "m_exh = m_evap / steam economy",
+              "work": "$\\dot m_{\\text{exh}} = {{m_evap:2}} / {{econ}} = {{m_exh:2}}$ t/h",
+              "answers": [ { "label": "m_exh", "value": "m_exh", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the high-pressure steam generated by the bagasse boiler (t/h).",
+              "hint": "m_HP = m_bag * HHV * eta_b / dh",
+              "work": "$\\dot m_{\\text{bag}} = {{m_bag:2}}$ t/h; $\\dot m_{\\text{HP}} = {{m_bag:2}} \\times {{bag_hhv}} \\times ({{eta_b}}/100) / {{dh_s}} = {{m_hp:2}}$ t/h",
+              "answers": [ { "label": "m_HP", "value": "m_hp", "unit": "t/h", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP4",
+          "type": "numeric",
+          "vars": {
+            "pulp_adt": { "pick": [800, 600, 1000, 1200] },
+            "yield_od": { "pick": [47.0, 46.0, 48.0, 50.0] },
+            "bls_adt": { "pick": [1.55, 1.45, 1.60, 1.65] },
+            "s_in": { "pick": [15.0, 14.0, 16.0] },
+            "s_out": { "pick": [72.0, 70.0, 75.0] },
+            "bl_hhv": { "pick": [14200, 13800, 14500] },
+            "eta_r": { "pick": [66.0, 64.0, 68.0] },
+            "dh_k": { "pick": [2773.74, 2750.0, 2800.0] }
+          },
+          "calc": {
+            "wood_od": "(pulp_adt * 0.90) / (yield_od / 100)",
+            "m_bls": "(pulp_adt * bls_adt) / 24",
+            "m_evap_bl": "m_bls * (100 / s_in - 100 / s_out)",
+            "m_steam_rec": "m_bls * bl_hhv * (eta_r / 100) / dh_k"
+          },
+          "ensure": ["m_evap_bl > 50", "m_steam_rec > 50"],
+          "stem": "A Kraft pulp mill produces {{pulp_adt}} ADt/day of pulp (1 ADt = 0.90 ODt) at {{yield_od}}% oven-dry wood yield. Weak black liquor leaves washers at {{s_in}}% dry solids ({{bls_adt}} t dry BLS/ADt) and is concentrated to {{s_out}}% dry solids before firing in a recovery boiler (dry BLS HHV = {{bl_hhv}} kJ/kg, boiler efficiency = {{eta_r}}%, steam enthalpy rise dh = {{dh_k}} kJ/kg).",
+          "parts": [
+            {
+              "ask": "Find the oven-dry wood chip input required (ODt/day).",
+              "hint": "Convert ADt to ODt (* 0.90), then divide by oven-dry yield",
+              "work": "$\\dot m_{\\text{OD wood}} = ({{pulp_adt}} \\times 0.90)/({{yield_od}}/100) = {{wood_od:2}}$ ODt/day",
+              "answers": [ { "label": "m_wood", "value": "wood_od", "unit": "ODt/d", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the water evaporated in the black liquor evaporators (t/h).",
+              "hint": "m_evap = m_BLS * (1/x_in - 1/x_out)",
+              "work": "$\\dot m_{\\text{BLS}} = {{m_bls:2}}$ t/h; $\\dot m_{\\text{evap}} = {{m_bls:2}}(100/{{s_in}} - 100/{{s_out}}) = {{m_evap_bl:2}}$ t/h",
+              "answers": [ { "label": "m_evap", "value": "m_evap_bl", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the high-pressure steam generated by the recovery boiler (t/h).",
+              "hint": "m_steam = m_BLS * HHV * eta_r / dh",
+              "work": "$\\dot m_{\\text{steam}} = {{m_bls:2}} \\times {{bl_hhv}} \\times ({{eta_r}}/100) / {{dh_k}} = {{m_steam_rec:2}}$ t/h",
+              "answers": [ { "label": "m_steam", "value": "m_steam_rec", "unit": "t/h", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP5",
+          "type": "numeric",
+          "vars": {
+            "m_wet": { "pick": [2500, 2000, 3000, 3500] },
+            "mc_in": { "pick": [24.0, 22.0, 26.0] },
+            "mc_out": { "pick": [14.0, 13.0, 13.5] },
+            "w2": { "pick": [0.014, 0.012, 0.015] },
+            "w3": { "pick": [0.025, 0.024, 0.026] },
+            "dh_air": { "pick": [29.0, 26.0, 32.0] }
+          },
+          "calc": {
+            "bdw": "m_wet * (1 - mc_in / 100)",
+            "m_prod": "bdw / (1 - mc_out / 100)",
+            "m_evap": "m_wet - m_prod",
+            "m_da_kgs": "(m_evap / (w3 - w2)) / 3600",
+            "q_heat": "m_da_kgs * dh_air"
+          },
+          "ensure": ["w3 > w2 + 0.005", "m_evap > 50"],
+          "stem": "A continuous paddy tower dryer receives {{m_wet}} kg/h of wet grain at {{mc_in}}% moisture (wet basis) and discharges grain at {{mc_out}}% moisture (wet basis). Heating air enters the chamber at W2 = {{w2}} kg/kg da after gaining dh_air = {{dh_air}} kJ/kg da in a steam coil, and exhausts at W3 = {{w3}} kg/kg da.",
+          "parts": [
+            {
+              "ask": "Find the dried grain output (kg/h) and water evaporated (kg/h).",
+              "hint": "Conserve bone-dry weight: BDW = m_in*(1 - MC_in); m_out = BDW/(1 - MC_out)",
+              "work": "$\\text{BDW} = {{bdw:2}}$ kg/h; $\\dot m_{\\text{out}} = {{bdw:2}}/(1 - {{mc_out}}/100) = {{m_prod:2}}$ kg/h; $\\dot m_{\\text{evap}} = {{m_wet}} - {{m_prod:2}} = {{m_evap:2}}$ kg/h",
+              "answers": [
+                { "label": "m_out", "value": "m_prod", "unit": "kg/h", "dp": 2 },
+                { "label": "m_evap", "value": "m_evap", "unit": "kg/h", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the steam-coil heater duty (kW).",
+              "hint": "m_da = m_evap / (W3 - W2) in kg/s; Q = m_da * dh_air",
+              "work": "$\\dot m_{\\text{da}} = {{m_da_kgs:3}}$ kg/s; $\\dot Q_{\\text{heater}} = {{m_da_kgs:3}} \\times {{dh_air}} = {{q_heat:2}}$ kW",
+              "answers": [ { "label": "Q_heater", "value": "q_heat", "unit": "kW", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP6",
+          "type": "numeric",
+          "vars": {
+            "glass_tpd": { "pick": [400, 350, 500, 600] },
+            "q_melt_kg": { "pick": [1850, 1800, 1900] },
+            "q_wall": { "pick": [3500, 3200, 4000] },
+            "lhv_g": { "pick": [41000, 40500, 42000] },
+            "afr": { "pick": [15.2, 15.0, 15.5] },
+            "t_fg": { "pick": [1450, 1420, 1480] },
+            "t_pre": { "pick": [1100, 1050, 1150] }
+          },
+          "calc": {
+            "m_glass_kgs": "glass_tpd * 1000 / 86400",
+            "q_chamber": "m_glass_kgs * q_melt_kg + q_wall",
+            "q_av_a": "lhv_g - (1 + afr) * 1.25 * (t_fg - 25)",
+            "q_av_b": "q_av_a + afr * 1.10 * (t_pre - 25)",
+            "mf_a": "q_chamber / q_av_a",
+            "mf_b": "q_chamber / q_av_b",
+            "sav_pct": "(mf_a - mf_b) / mf_a * 100"
+          },
+          "ensure": ["q_av_a > 5000", "sav_pct > 30"],
+          "stem": "A float-glass melter pulls {{glass_tpd}} t/day of glass absorbing {{q_melt_kg}} kJ/kg, with {{q_wall}} kW chamber wall losses. Fuel oil (LHV = {{lhv_g}} kJ/kg, AFR = {{afr}} kg air/kg fuel) leaves flue gas at {{t_fg}} C (cp_fg = 1.25 kJ/kg-K, ambient 25 C). Regenerators preheat air to {{t_pre}} C (cp_air = 1.10 kJ/kg-K).",
+          "parts": [
+            {
+              "ask": "Find the fuel firing rate with regenerative air preheat (kg/s).",
+              "hint": "q_avail,B = LHV - (1+AFR)*cp_fg*(T_fg-25) + AFR*cp_air*(T_pre-25); m_f = Q_chamber / q_avail,B",
+              "work": "$\\dot Q_{\\text{chamber}} = {{q_chamber:1}}$ kW; $q_{\\text{avail,B}} = {{q_av_b:1}}$ kJ/kg; $\\dot m_{f,B} = {{q_chamber:1}} / {{q_av_b:1}} = {{mf_b:4}}$ kg/s",
+              "answers": [ { "label": "m_fuel,B", "value": "mf_b", "unit": "kg/s", "dp": 4 } ]
+            },
+            {
+              "ask": "Find the percentage fuel saving compared to firing with unheated 25 C air (%).",
+              "hint": "% saving = (m_f,A - m_f,B) / m_f,A * 100%",
+              "work": "$\\dot m_{f,A} = {{mf_a:4}}$ kg/s; $\\text{Saving} = ({{mf_a:4}} - {{mf_b:4}})/{{mf_a:4}} \\times 100 = {{sav_pct:2}}$%",
+              "answers": [ { "label": "Saving", "value": "sav_pct", "unit": "%", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "IP7",
+          "type": "numeric",
+          "vars": {
+            "bbl_d": { "pick": [50000, 40000, 60000, 80000] },
+            "api": { "pick": [34.0, 32.0, 36.0, 38.0] },
+            "res_pct": { "pick": [40.0, 38.0, 42.0] },
+            "o2_tpd": { "pick": [600, 500, 750] },
+            "o2_pur": { "pick": [99.5, 99.6] },
+            "o2_rec": { "pick": [95.0, 94.0, 96.0] },
+            "p2": { "pick": [580, 550, 600] }
+          },
+          "calc": {
+            "sg": "141.5 / (131.5 + api)",
+            "m_crude_tph": "bbl_d * 0.158987 * sg / 24",
+            "m_res_tph": "m_crude_tph * res_pct / 100",
+            "m_air_kgs": "(o2_tpd * (o2_pur / 100) / ((o2_rec / 100) * 0.2314)) * 1000 / 86400",
+            "p_mac_mw": "(3 * 1.4 * m_air_kgs * 0.287 * 298.15 / 0.4 * ((p2 / 101.325)^(0.4 / 4.2) - 1) / 0.82) / 1000"
+          },
+          "ensure": ["m_crude_tph > 100", "p_mac_mw > 1"],
+          "stem": "(a) A refinery processes {{bbl_d}} bbl/day of {{api}} deg API crude oil (15.6 C) that yields {{res_pct}}% atmospheric residue by mass. (b) A cryogenic ASU supplies {{o2_tpd}} t/day of {{o2_pur}}% pure O2 (by mass) at {{o2_rec}}% O2 recovery from air (23.14% O2 by mass). Its 3-stage MAC (perfect intercooling to 25 C, n = 1.4, eta_c = 82%, R = 0.287 kJ/kg-K) compresses air from 101.325 kPa to {{p2}} kPa.",
+          "parts": [
+            {
+              "ask": "Find the atmospheric residue mass flow rate sent to vacuum distillation (t/h).",
+              "hint": "SG = 141.5/(131.5 + API); m_crude = bbl/d * 0.158987 * SG / 24",
+              "work": "$SG = {{sg:4}}$; $\\dot m_{\\text{crude}} = {{m_crude_tph:2}}$ t/h; $\\dot m_{\\text{res}} = {{m_crude_tph:2}} \\times ({{res_pct}}/100) = {{m_res_tph:2}}$ t/h",
+              "answers": [ { "label": "m_res", "value": "m_res_tph", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the dry-air feed rate (kg/s) and MAC shaft power (MW).",
+              "hint": "m_air = m_O2,pure / (eta_rec * 0.2314); use 3-stage compressor power / 0.82",
+              "work": "$\\dot m_{\\text{air}} = {{m_air_kgs:2}}$ kg/s; $P_{\\text{shaft}} = {{p_mac_mw:2}}$ MW",
+              "answers": [
+                { "label": "m_air", "value": "m_air_kgs", "unit": "kg/s", "dp": 2 },
+                { "label": "P_MAC", "value": "p_mac_mw", "unit": "MW", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IPT1",
+          "type": "recall",
+          "ask": "Calcination vs. clinkerization (cement)",
+          "reveal": "Calcination is endothermic decomposition of CaCO3 to CaO + CO2 at 800-900 C (mostly in the precalciner); clinkerization is sintering at 1,400-1,450 C in the rotary kiln to form C3S/C2S."
+        },
+        {
+          "id": "IPT2",
+          "type": "recall",
+          "ask": "Tertiary air (cement plant)",
+          "reveal": "Preheated air (~800 C) ducted directly from the reciprocating grate cooler to the precalciner burners so it bypasses the rotary kiln."
+        },
+        {
+          "id": "IPT3",
+          "type": "recall",
+          "ask": "Hot metal vs. Direct Reduced Iron (DRI)",
+          "reveal": "Hot metal is molten iron (~4.2% C) tapped from a blast furnace; DRI (sponge iron) is solid-state reduced iron pellets made using H2/CO syngas at 850-950 C for EAF charging."
+        },
+        {
+          "id": "IPT4",
+          "type": "recall",
+          "ask": "Basic Oxygen Furnace (BOF) vs. Electric Arc Furnace (EAF)",
+          "reveal": "BOF refines molten hot metal exothermically by blowing 99.5% O2 through a lance (zero external fuel); EAF melts cold steel scrap and DRI using high-current graphite electrodes."
+        },
+        {
+          "id": "IPT5",
+          "type": "recall",
+          "ask": "Degrees Brix and apparent purity (sugar)",
+          "reveal": "Degrees Brix is the mass percentage of apparent dissolved solids in juice/syrup; apparent purity is the ratio of sucrose (pol) to Brix."
+        },
+        {
+          "id": "IPT6",
+          "type": "recall",
+          "ask": "Compound imbibition and bagasse",
+          "reveal": "Imbibition sprays hot water ahead of the last sugar mill and recirculates thin juice backward to leach sucrose; bagasse is the fibrous cane residue (~50% moisture) burned in CHP boilers."
+        },
+        {
+          "id": "IPT7",
+          "type": "recall",
+          "ask": "Affination (raw sugar refining)",
+          "reveal": "Mingling raw sugar crystals with warm syrup and centrifuging to wash off the outer molasses film before melting and decolorizing."
+        },
+        {
+          "id": "IPT8",
+          "type": "recall",
+          "ask": "White liquor, weak black liquor, and green liquor (Kraft pulping)",
+          "reveal": "White liquor (NaOH + Na2S) cooks wood chips; weak black liquor (spent liquor + dissolved lignin) washes off pulp; green liquor is dissolved recovery-boiler smelt (Na2CO3 + Na2S) before causticizing."
+        },
+        {
+          "id": "IPT9",
+          "type": "recall",
+          "ask": "Fourdrinier vs. twin-wire paper machine",
+          "reveal": "Fourdrinier drains diluted fiber stock downward through one horizontal moving wire; a twin-wire former sandwiches the stock jet between two converging wires for faster two-sided dewatering."
+        },
+        {
+          "id": "IPT10",
+          "type": "recall",
+          "ask": "Bone-dry weight (BDW) vs. regain (drying)",
+          "reveal": "BDW is constant solids mass after removing all moisture; regain is moisture mass divided by BDW, whereas moisture content is moisture mass divided by gross wet mass."
+        },
+        {
+          "id": "IPT11",
+          "type": "recall",
+          "ask": "Annealing lehr vs. float tin bath (glass)",
+          "reveal": "The molten tin bath (under N2/H2 gas) flattens molten glass ribbon at 1,050-600 C; the annealing lehr cools glass slowly through 550-480 C to relieve thermal stress."
+        },
+        {
+          "id": "IPT12",
+          "type": "recall",
+          "ask": "Linde double-column cryogenic ASU",
+          "reveal": "A thermally linked HP column (~5.5 bar) and LP column (~1.3 bar) sharing a reboiler-condenser that separates liquid air into O2 (-183.0 C), Ar (-185.9 C), and N2 (-195.8 C)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IPC1",
+          "type": "recall",
+          "ask": "Why does dry-process cement production consume roughly 3,100 kJ/kg clinker compared to 5,500 kJ/kg in a wet kiln?",
+          "reveal": "Dry feed avoids evaporating 30-40% slurry water inside the kiln, and multi-stage suspension preheaters plus precalciners transfer heat rapidly to suspended dust."
+        },
+        {
+          "id": "IPC2",
+          "type": "recall",
+          "ask": "Why is clinker quenched rapidly on a grate cooler instead of cooled slowly?",
+          "reveal": "Rapid cooling freezes reactive alite (C3S) crystals so they do not revert to C2S + CaO, while recovering heat into secondary and tertiary combustion air."
+        },
+        {
+          "id": "IPC3",
+          "type": "recall",
+          "ask": "What three distinct jobs does metallurgical coke perform inside an iron blast furnace?",
+          "reveal": "It supplies combustion heat, generates reducing CO gas, and provides a strong porous bed supporting the ore burden where iron and slag melt."
+        },
+        {
+          "id": "IPC4",
+          "type": "recall",
+          "ask": "Why do sugar mills use a 4- or 5-effect evaporator under vacuum instead of a single open pan?",
+          "reveal": "Reusing vapor from each effect as heating steam in the next multiplies steam economy to 3.5-4.5, and vacuum lowers boiling temperature to prevent sucrose caramelization."
+        },
+        {
+          "id": "IPC5",
+          "type": "recall",
+          "ask": "Why must Kraft black liquor be concentrated from 15% to over 70% solids before entering the recovery boiler?",
+          "reveal": "Liquor at 15% solids is 85% water and will not burn; removing water in evaporators lets dissolved lignin burn autogenously on the char bed and prevents smelt-water explosions."
+        },
+        {
+          "id": "IPC6",
+          "type": "recall",
+          "ask": "Why is subtracting wet-basis moisture percentages (e.g., 24% - 14%) wrong in dryer calculations?",
+          "reveal": "Wet-basis percentage divides water by total wet mass, which shrinks as water evaporates; only bone-dry solids mass stays constant across the dryer."
+        },
+        {
+          "id": "IPC7",
+          "type": "recall",
+          "ask": "How does a regenerative checker-brick glass furnace cut fuel use by roughly 50% compared to cold-air firing?",
+          "reveal": "Exhaust gas at ~1,450 C stores heat in brick chambers that alternate every 15-20 min to preheat incoming combustion air to ~1,100 C and return flue enthalpy to the melter."
+        },
+        {
+          "id": "IPC8",
+          "type": "recall",
+          "ask": "Why does a refinery use a vacuum distillation column (3-6 kPa abs) after the atmospheric column?",
+          "reveal": "Heating atmospheric residue above ~380 C at 1 atm causes thermal cracking and tube coking; vacuum lowers hydrocarbon boiling points so VGO distills below cracking temperature."
+        }
+      ]
+    }
+  ]
+}

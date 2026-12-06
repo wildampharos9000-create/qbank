@@ -330,3 +330,15 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - **Closing checks:** `build-data.js` (24,537 questions, 205 primers, 152 reading packs), `qbank_lint.py` (0 HARD violations), `test-logic.js` (ALL PASS), `test-ui.js` (updated pack-order/pin/geothermal tests pass; only the 2 known pre-existing failures remain).
 
 
+
+## 2026-12-07 (Antigravity): Industrial Plant Engineering reading packs (§11.1, §11.3–§11.8) & lesson drills
+- Written in `READINGS\Power and Industrial Plant Engineering (PIPE)\Industrial Plant Engineering\` via 7 parallel `study-writer` subagents (Axler + Physical-First + Capote & Mandawe Quick Facts):
+  - `Plant Site Selection, Layout, and Building Utilities.md` (8,943 words; 5 figures `ipe-layout-01`..`05`; 5 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-plant-layout.drill.json`, 34 items).
+  - `Compressed Air and Industrial Gas Systems.md` (9,673 words; 6 figures `ipe-air-01`..`06`; 4 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-plant-air.drill.json`, 35 items).
+  - `Industrial Water Supply, Fire Protection, and Wastewater.md` (12,495 words; 4 figures `ipe-water-01`..`04`; 6 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-water-fire.drill.json`, 34 items).
+  - `Material Handling Systems.md` (8,441 words; 4 figures `ipe-mh-01`..`04`; 6 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-material-handling.drill.json`, 35 items).
+  - `Industrial Energy Management and Maintenance Engineering.md` (10,509 words; 5 figures `ipe-energy-01`..`05`; 6 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-energy-maintenance.drill.json`, 34 items).
+  - `Unit Operations and Industrial Process Equipment.md` (12,400 words; 7 figures `ipe-unitops-01`..`07`; 8 Python-verified examples including Capote & Mandawe dryers, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-unit-operations.drill.json`, 37 items).
+  - `Major Process Industries and Industrial Plants.md` (15,583 words; 7 figures `ipe-plants-01`..`07`; 7 Python-verified examples, 7 self-checks, Solving Guide, Appendices A–C; drill `ipe-process-industries.drill.json`, 39 items).
+- Updated `Industrial Plant Engineering Overview.md` and rebuilt `READINGS\Topic Web Roadmap.md` (`210` topics across `20` levels, `0` missing needs, `0` loops) and `QBANK\_CONTEXT\WRITING-LADDER.md`.
+- **Closing checks:** `pack_lint.py` (0 errors, 0 warnings on all 7 packs), `declaude_lint.py` (targeted edits applied to all 7), `drill_check.js` (all 7 drills x 300 draws pass), `drill_to_md.py --all --check` (all up to date), `qbank_lint.py` (0 HARD violations, 185 tracked warnings), `build-data.js` (PASS), `test-logic.js` (PASS), `test-ui.js` (PASS).

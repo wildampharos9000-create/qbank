@@ -1,0 +1,736 @@
+{
+  "id": "ipe-water-fire",
+  "title": "Industrial Water Supply, Fire Protection, and Wastewater",
+  "lesson": "PIPE Roadmap 11.4 Industrial Water Supply, Fire Protection, and Wastewater",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Industrial Water Supply, Fire Protection, and Wastewater",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IWFF1",
+          "type": "recall",
+          "ask": "Total dynamic head and pump power chain (water, brake, motor input)",
+          "reveal": "$H = (Z_d - Z_s) + \\dfrac{P_d - P_s}{\\gamma} + \\dfrac{V_d^2 - V_s^2}{2g} + h_f$; $P_w = \\gamma Q H$ ($\\text{kW}$ with $\\gamma = 9.81\\text{ kN/m}^3$, $Q$ in $\\text{m}^3/\\text{s}$), $P_b = P_w / \\eta_p$, $P_{\\text{in}} = P_b / \\eta_m$"
+        },
+        {
+          "id": "IWFF2",
+          "type": "recall",
+          "ask": "Hydropneumatic tank total volume by Boyle's law (with pre-charge $P_{\\text{pre}}$)",
+          "reveal": "$V_t = \\dfrac{V_d}{\\dfrac{P_{\\text{pre,abs}}}{P_{\\min,\\text{abs}}} - \\dfrac{P_{\\text{pre,abs}}}{P_{\\max,\\text{abs}}}}$ where $V_d = Q\\,t_{\\text{run}}$ and all pressures are absolute ($P_{\\text{abs}} = P_{\\text{gauge}} + P_{\\text{atm}}$)"
+        },
+        {
+          "id": "IWFF3",
+          "type": "recall",
+          "ask": "Philippine Mechanical Engineering Code pneumatic tank design pressure rating",
+          "reveal": "$P_{\\text{design}} = 2 \\times P_{\\max,\\text{gauge}}$ (twice the maximum total dynamic pressure required)"
+        },
+        {
+          "id": "IWFF4",
+          "type": "recall",
+          "ask": "Gross storage tank volume from active storage and dead-storage fraction $f_{\\text{dead}}$",
+          "reveal": "$V_{\\text{gross}} = \\dfrac{V_{\\text{active}}}{1 - f_{\\text{dead}}}$, with $V_{\\text{dead}} = V_{\\text{gross}} - V_{\\text{active}}$"
+        },
+        {
+          "id": "IWFF5",
+          "type": "recall",
+          "ask": "NFPA 13 and NFPA 22 fire water reserve tank effective volume",
+          "reveal": "$V_{\\text{reserve}} = (Q_{\\text{sprink}} + Q_{\\text{hose}})\\,t_{\\text{duration}}$, where $Q_{\\text{sprink}} \\ge \\text{density} \\times \\text{remote area}$"
+        },
+        {
+          "id": "IWFF6",
+          "type": "recall",
+          "ask": "NFPA 20 fire pump three-point characteristic curve bounds",
+          "reveal": "Churn ($0\\%$ flow): $H_{\\text{churn}} \\le 1.40\\,H_{\\text{rated}}$; Rated ($100\\%$ flow): $1.00\\,H_{\\text{rated}}$; Overload ($150\\%$ flow): $H_{150\\%} \\ge 0.65\\,H_{\\text{rated}}$"
+        },
+        {
+          "id": "IWFF7",
+          "type": "recall",
+          "ask": "Hazen-Williams friction loss in SI and in NFPA 13 English units",
+          "reveal": "SI: $h_f = \\dfrac{10.67\\,L\\,Q^{1.852}}{C^{1.852}\\,D^{4.87}}$ ($\\text{m}$, $Q$ in $\\text{m}^3/\\text{s}$); NFPA 13: $p = \\dfrac{4.52\\,Q^{1.85}}{C^{1.85}\\,d^{4.87}}$ ($\\text{psi/ft}$, $Q$ in $\\text{gpm}$, $d$ in $\\text{in.}$)"
+        },
+        {
+          "id": "IWFF8",
+          "type": "recall",
+          "ask": "Rational Method peak storm runoff (SI in hectares and US customary)",
+          "reveal": "$Q = 0.278\\,C\\,i\\,A_{\\text{km}^2} = 0.00278\\,C\\,i\\,A_{\\text{ha}}$ ($\\text{m}^3/\\text{s}$ with $i$ in $\\text{mm/h}$); US: $Q = C\\,i\\,A_{\\text{acre}}$ ($\\text{ft}^3/\\text{s}$ with $i$ in $\\text{in./h}$)"
+        },
+        {
+          "id": "IWFF9",
+          "type": "recall",
+          "ask": "API 421 oil-water separator Stokes rise velocity and required plan area",
+          "reveal": "$v_t = \\dfrac{g\\,d^2(\\rho_w - \\rho_o)}{18\\,\\mu_w}$ ($d = 0.015\\text{ cm} = 150\\ \\mu\\text{m}$); $A_h = F\\dfrac{Q}{v_t}$ with $v_h \\le \\min(15\\,v_t,\\; 0.914\\text{ m/min})$, $L \\ge 5B$, $d_s/B = 0.3\\text{ to }0.5$"
+        },
+        {
+          "id": "IWFF10",
+          "type": "recall",
+          "ask": "Grit chamber cross-section and daily effluent chlorination chemical mass",
+          "reveal": "$A_c = Q / v_h$ with $v_h \\approx 0.30\\text{ m/s}$ ($1\\text{ ft/s}$); $\\dot{m}_{\\text{Cl}_2} = \\dfrac{Q_{\\text{m}^3/\\text{d}} \\times \\text{dose (ppm)}}{1,000}$ ($\\text{kg/day}$), divided by available $\\text{Cl}_2$ fraction"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IWF1",
+          "type": "numeric",
+          "vars": {
+            "Q_Lpm": {
+              "pick": [
+                90,
+                120,
+                150,
+                180
+              ]
+            },
+            "t_run": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "P_min_g": {
+              "pick": [
+                240,
+                280,
+                320
+              ]
+            },
+            "span": {
+              "pick": [
+                120,
+                140,
+                160
+              ]
+            },
+            "P_pre_drop": {
+              "pick": [
+                15,
+                20
+              ]
+            }
+          },
+          "calc": {
+            "Vd": "Q_Lpm * t_run",
+            "P_max_g": "P_min_g + span",
+            "P_pre_g": "P_min_g - P_pre_drop",
+            "P_min_a": "P_min_g + 101.325",
+            "P_max_a": "P_max_g + 101.325",
+            "P_pre_a": "P_pre_g + 101.325",
+            "df": "P_pre_a / P_min_a - P_pre_a / P_max_a",
+            "Vt": "Vd / df",
+            "P_pme": "2 * P_max_g"
+          },
+          "ensure": [
+            "df > 0.12",
+            "Vt < 5000"
+          ],
+          "stem": "A booster pump rated at {{Q_Lpm}} L/min discharges into a bladder-type hydropneumatic tank with a minimum pump run time of {{t_run}} min. The pressure switch cuts in at {{P_min_g}} kPa(g) and cuts out at {{P_max_g}} kPa(g), and the bladder is pre-charged to {{P_pre_g}} kPa(g). Take atmospheric pressure as 101.325 kPa.",
+          "parts": [
+            {
+              "ask": "Find the required drawdown volume $V_d$.",
+              "hint": "$V_d = Q \\cdot t_{\\text{run}}$",
+              "work": "$V_d = {{Q_Lpm}} \\times {{t_run}} = {{Vd:1}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V_d",
+                  "value": "Vd",
+                  "unit": "L",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the total tank volume $V_t$ by Boyle's law.",
+              "hint": "Convert all pressures to absolute ($+101.325$ kPa), then $V_t = V_d / (P_{\\text{pre,abs}}/P_{\\min,\\text{abs}} - P_{\\text{pre,abs}}/P_{\\max,\\text{abs}})$.",
+              "work": "$\\text{DF} = \\dfrac{{{P_pre_a:3}}}{{{P_min_a:3}}} - \\dfrac{{{P_pre_a:3}}}{{{P_max_a:3}}} = {{df:5}}$, so $V_t = \\dfrac{{{Vd:1}}}{{{df:5}}} = {{Vt:1}}\\text{ L}$",
+              "answers": [
+                {
+                  "label": "V_t",
+                  "value": "Vt",
+                  "unit": "L",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the pneumatic tank design pressure rating under the Philippine Mechanical Engineering Code rule.",
+              "hint": "$P_{\\text{design}} = 2 \\times P_{\\max,\\text{gauge}}$",
+              "work": "$P_{\\text{design}} = 2 \\times {{P_max_g}} = {{P_pme:1}}\\text{ kPa(g)}$",
+              "answers": [
+                {
+                  "label": "P_design",
+                  "value": "P_pme",
+                  "unit": "kPa(g)",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IWF2",
+          "type": "numeric",
+          "vars": {
+            "pop": {
+              "pick": [
+                300,
+                400,
+                500,
+                600
+              ]
+            },
+            "per_cap": {
+              "pick": [
+                180,
+                200,
+                250
+              ]
+            },
+            "V_proc": {
+              "pick": [
+                100,
+                140,
+                180
+              ]
+            },
+            "dead_pct": {
+              "pick": [
+                10,
+                15,
+                20
+              ]
+            },
+            "t_pump": {
+              "pick": [
+                6,
+                8,
+                10
+              ]
+            },
+            "H_lift": {
+              "pick": [
+                36,
+                42,
+                48
+              ]
+            },
+            "H_tank": {
+              "pick": [
+                15,
+                18,
+                22
+              ]
+            },
+            "hf": {
+              "pick": [
+                5.0,
+                6.5,
+                8.0
+              ]
+            },
+            "eta_p": {
+              "pick": [
+                0.7,
+                0.72,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "V_day": "pop * per_cap / 1000 + V_proc",
+            "V_active": "V_day * 0.5",
+            "V_gross": "V_active / (1 - dead_pct / 100)",
+            "Q_m3s": "V_day / (t_pump * 3600)",
+            "TDH": "H_lift + H_tank + hf",
+            "Pw": "9.81 * Q_m3s * TDH",
+            "Pb": "Pw / eta_p"
+          },
+          "ensure": [
+            "V_gross > 40",
+            "Pb > 1"
+          ],
+          "stem": "An industrial plant employs {{pop}} personnel at {{per_cap}} L/(person·day) and uses {{V_proc}} m³/day of process water. An overhead tank holds 12 h of active total plant demand plus {{dead_pct}}% of gross tank volume as dead storage below the outlet invert. A deep-well turbine pump refills the daily demand in {{t_pump}} h against a {{H_lift}} m well lift, {{H_tank}} m tank height above grade, and {{hf}} m friction loss, with pump efficiency {{eta_p}}.",
+          "parts": [
+            {
+              "ask": "Find the gross overhead tank volume $V_{\\text{gross}}$.",
+              "hint": "$V_{\\text{active}} = 0.5\\,V_{\\text{day}}$ and $V_{\\text{gross}} = V_{\\text{active}} / (1 - f_{\\text{dead}})$.",
+              "work": "$V_{\\text{day}} = {{V_day:1}}\\text{ m}^3/\\text{day}$, $V_{\\text{active}} = {{V_active:1}}\\text{ m}^3$, $V_{\\text{gross}} = \\dfrac{{{V_active:1}}}{1 - {{dead_pct}}/100} = {{V_gross:2}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "V_gross",
+                  "value": "V_gross",
+                  "unit": "m³",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the deep-well pump shaft brake power $P_b$.",
+              "hint": "$Q = V_{\\text{day}}/(t_{\\text{pump}}\\cdot 3600)$, $P_w = 9.81 Q (\\text{TDH})$, $P_b = P_w / \\eta_p$.",
+              "work": "$Q = {{Q_m3s:5}}\\text{ m}^3/\\text{s}$, $\\text{TDH} = {{TDH:1}}\\text{ m}$, $P_w = {{Pw:3}}\\text{ kW}$, $P_b = \\dfrac{{{Pw:3}}}{{{eta_p}}} = {{Pb:2}}\\text{ kW}$",
+              "answers": [
+                {
+                  "label": "P_b",
+                  "value": "Pb",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IWF3",
+          "type": "numeric",
+          "vars": {
+            "overage": {
+              "pick": [
+                20,
+                40,
+                60
+              ]
+            },
+            "dur": {
+              "pick": [
+                60,
+                90
+              ]
+            },
+            "Q_rated": {
+              "pick": [
+                750,
+                1000
+              ]
+            },
+            "H_rated": {
+              "pick": [
+                90,
+                100,
+                110
+              ]
+            }
+          },
+          "calc": {
+            "Q_sprink_min": "0.20 * 1500",
+            "Q_sprink_act": "Q_sprink_min + overage",
+            "Q_total": "Q_sprink_act + 250",
+            "V_gal": "Q_total * dur",
+            "V_m3": "V_gal * 0.00378541",
+            "P_churn_max": "1.40 * H_rated",
+            "P_over_min": "0.65 * H_rated"
+          },
+          "ensure": [
+            "Q_total < Q_rated",
+            "P_churn_max <= 175"
+          ],
+          "stem": "An Ordinary Hazard Group 2 warehouse (NFPA 13 minimum density 0.20 gpm/ft² over 1,500 ft², hose allowance 250 gpm) has a balanced sprinkler demand {{overage}} gpm above the theoretical minimum. Required duration is {{dur}} min, and a {{Q_rated}} gpm at {{H_rated}} psi fire pump is selected.",
+          "parts": [
+            {
+              "ask": "Find the minimum effective fire water reserve tank volume in cubic meters.",
+              "hint": "$V_{\\text{reserve}} = (Q_{\\text{sprink,act}} + Q_{\\text{hose}}) \\cdot t_{\\text{duration}}$; multiply gallons by $0.00378541$ for $\\text{m}^3$.",
+              "work": "$Q_{\\text{total}} = {{Q_sprink_act:0}} + 250 = {{Q_total:0}}\\text{ gpm}$; $V = {{V_gal:0}}\\text{ gal} = {{V_m3:1}}\\text{ m}^3$",
+              "answers": [
+                {
+                  "label": "V_reserve",
+                  "value": "V_m3",
+                  "unit": "m³",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the NFPA 20 maximum allowable churn pressure and minimum pressure at 150% rated flow.",
+              "hint": "Churn $\\le 1.40 H_{\\text{rated}}$; overload ($150\\%$ flow) $\\ge 0.65 H_{\\text{rated}}$.",
+              "work": "$P_{\\text{churn,max}} = 1.40({{H_rated}}) = {{P_churn_max:1}}\\text{ psi}$; $P_{150\\%,\\min} = 0.65({{H_rated}}) = {{P_over_min:1}}\\text{ psi}$",
+              "answers": [
+                {
+                  "label": "P_churn_max",
+                  "value": "P_churn_max",
+                  "unit": "psi",
+                  "dp": 1
+                },
+                {
+                  "label": "P_150_min",
+                  "value": "P_over_min",
+                  "unit": "psi",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IWF4",
+          "type": "numeric",
+          "vars": {
+            "Q_gpm": {
+              "pick": [
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "L_m": {
+              "pick": [
+                80,
+                100,
+                120,
+                150
+              ]
+            },
+            "D_mm": {
+              "pick": [
+                102.3,
+                128.2,
+                154.1
+              ]
+            },
+            "C": {
+              "pick": [
+                100,
+                120,
+                140
+              ]
+            }
+          },
+          "calc": {
+            "Q_m3s": "Q_gpm * 0.003785411784 / 60",
+            "D_m": "D_mm / 1000",
+            "hf": "10.67 * L_m * (Q_m3s ^ 1.852) / ((C ^ 1.852) * (D_m ^ 4.87))",
+            "dp_kpa": "9.81 * hf"
+          },
+          "ensure": [
+            "hf > 0.5",
+            "hf < 60"
+          ],
+          "stem": "A steel fire main of internal diameter {{D_mm}} mm and equivalent length {{L_m}} m carries {{Q_gpm}} gpm of water with Hazen-Williams coefficient $C = {{C}}$.",
+          "parts": [
+            {
+              "ask": "Find the friction head loss $h_f$ using the SI Hazen-Williams equation.",
+              "hint": "Convert gpm to $\\text{m}^3/\\text{s}$ ($\\times 0.00378541 / 60$) and use $h_f = 10.67 L Q^{1.852} / (C^{1.852} D^{4.87})$.",
+              "work": "$Q = {{Q_m3s:5}}\\text{ m}^3/\\text{s}$; $h_f = \\dfrac{10.67({{L_m}})({{Q_m3s:5}})^{1.852}}{{{C}}^{1.852}({{D_m:4}})^{4.87}} = {{hf:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "h_f",
+                  "value": "hf",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the friction pressure drop $\\Delta p$ in kPa.",
+              "hint": "$\\Delta p = \\gamma h_f = 9.81 h_f$",
+              "work": "$\\Delta p = 9.81 \\times {{hf:2}} = {{dp_kpa:1}}\\text{ kPa}$",
+              "answers": [
+                {
+                  "label": "Δp",
+                  "value": "dp_kpa",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IWF5",
+          "type": "numeric",
+          "vars": {
+            "A_ha": {
+              "pick": [
+                1.8,
+                2.4,
+                3.0
+              ]
+            },
+            "f_pav": {
+              "pick": [
+                0.5,
+                0.6,
+                0.7
+              ]
+            },
+            "i_mmh": {
+              "pick": [
+                90,
+                110,
+                130
+              ]
+            },
+            "Q_oil_Lps": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "SG_o": {
+              "pick": [
+                0.84,
+                0.86,
+                0.88
+              ]
+            },
+            "F_turb": {
+              "pick": [
+                1.25,
+                1.35,
+                1.45
+              ]
+            }
+          },
+          "calc": {
+            "C_comp": "f_pav * 0.85 + (1 - f_pav) * 0.30",
+            "Q_storm_Lps": "C_comp * (i_mmh / 3600000) * (A_ha * 10000) * 1000",
+            "vt_ms": "9.81 * (0.00015 ^ 2) * (1000 - SG_o * 1000) / (18 * 0.000890)",
+            "vt_mmin": "vt_ms * 60",
+            "Q_oil_m3min": "Q_oil_Lps * 60 / 1000",
+            "Ah": "F_turb * Q_oil_m3min / vt_mmin"
+          },
+          "ensure": [
+            "vt_mmin > 0.05",
+            "Ah > 5"
+          ],
+          "stem": "An industrial site of {{A_ha}} ha ({{f_pav}} paved fraction at $C=0.85$, remainder landscaped at $C=0.30$) receives design rainfall intensity {{i_mmh}} mm/h. Separately, a washdown bay discharges {{Q_oil_Lps}} L/s of oily wastewater ($\\rho_w = 1000$ kg/m³, $\\mu_w = 0.000890$ Pa·s, oil $SG = {{SG_o}}$) to an API 421 separator sized for 0.015 cm globules with turbulence factor $F = {{F_turb}}$.",
+          "parts": [
+            {
+              "ask": "Find the peak stormwater runoff rate by the Rational Method.",
+              "hint": "$C_{\\text{comp}} = f_{\\text{pav}}(0.85) + (1-f_{\\text{pav}})(0.30)$; $Q = C_{\\text{comp}} i A$ with $i$ in $\\text{m/s}$ and $A$ in $\\text{m}^2$.",
+              "work": "$C_{\\text{comp}} = {{C_comp:3}}$; $Q_{\\text{storm}} = {{Q_storm_Lps:1}}\\text{ L/s}$",
+              "answers": [
+                {
+                  "label": "Q_storm",
+                  "value": "Q_storm_Lps",
+                  "unit": "L/s",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the Stokes rise velocity $v_t$ (m/min) and required API separator plan area $A_h$ (m²).",
+              "hint": "$v_t = g d^2 (\\rho_w - \\rho_o)/(18\\mu_w)$ with $d = 1.5\\times 10^{-4}\\text{ m}$; $A_h = F Q / v_t$.",
+              "work": "$v_t = {{vt_mmin:4}}\\text{ m/min}$; $A_h = {{F_turb}} \\times \\dfrac{{{Q_oil_m3min:2}}}{{{vt_mmin:4}}} = {{Ah:2}}\\text{ m}^2$",
+              "answers": [
+                {
+                  "label": "v_t",
+                  "value": "vt_mmin",
+                  "unit": "m/min",
+                  "dp": 4
+                },
+                {
+                  "label": "A_h",
+                  "value": "Ah",
+                  "unit": "m²",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IWF6",
+          "type": "numeric",
+          "vars": {
+            "Q_grit": {
+              "pick": [
+                0.12,
+                0.18,
+                0.24
+              ]
+            },
+            "d_grit": {
+              "pick": [
+                0.6,
+                0.75,
+                0.9
+              ]
+            },
+            "Q_eff": {
+              "pick": [
+                1500,
+                2500,
+                3500
+              ]
+            },
+            "dose": {
+              "pick": [
+                8,
+                12,
+                16
+              ]
+            },
+            "pct_avail": {
+              "pick": [
+                65,
+                70
+              ]
+            }
+          },
+          "calc": {
+            "W_grit": "Q_grit / (0.30 * d_grit)",
+            "m_Cl2": "Q_eff * dose / 1000",
+            "m_hypo": "m_Cl2 / (pct_avail / 100)"
+          },
+          "ensure": [
+            "W_grit > 0.3",
+            "m_hypo > 5"
+          ],
+          "stem": "A rectangular grit chamber handles {{Q_grit}} m³/s at a design horizontal velocity of 0.30 m/s (1 ft/s) and liquid depth {{d_grit}} m. Downstream, {{Q_eff}} m³/day of treated effluent is chlorinated at {{dose}} ppm using {{pct_avail}}% available-chlorine calcium hypochlorite.",
+          "parts": [
+            {
+              "ask": "Find the required grit chamber width $W$.",
+              "hint": "$W = Q / (v_h \\cdot d)$",
+              "work": "$W = \\dfrac{{{Q_grit}}}{(0.30)({{d_grit}})} = {{W_grit:2}}\\text{ m}$",
+              "answers": [
+                {
+                  "label": "W",
+                  "value": "W_grit",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required daily mass of commercial calcium hypochlorite.",
+              "hint": "$\\dot{m}_{\\text{Cl}_2} = Q_{\\text{eff}}\\cdot\\text{ppm}/1000$; divide by available chlorine fraction.",
+              "work": "$\\dot{m}_{\\text{Cl}_2} = {{m_Cl2:1}}\\text{ kg/day}$; $\\dot{m}_{\\text{hypo}} = \\dfrac{{{m_Cl2:1}}}{{{pct_avail}}/100} = {{m_hypo:2}}\\text{ kg/day}$",
+              "answers": [
+                {
+                  "label": "m_hypo",
+                  "value": "m_hypo",
+                  "unit": "kg/day",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IWFT1",
+          "type": "recall",
+          "ask": "Aquifer",
+          "reveal": "A water-bearing subsurface stratum of permeable sand, rock, or gravel that yields usable water to wells or springs."
+        },
+        {
+          "id": "IWFT2",
+          "type": "recall",
+          "ask": "Piezometric surface",
+          "reveal": "The imaginary surface defined by the static water levels standing in a group of artesian wells tapping the same confined aquifer."
+        },
+        {
+          "id": "IWFT3",
+          "type": "recall",
+          "ask": "Dead storage",
+          "reveal": "The lowest portion of a storage basin or reservoir lying below the outlet invert, from which water cannot be drawn during normal operation."
+        },
+        {
+          "id": "IWFT4",
+          "type": "recall",
+          "ask": "Wet pit",
+          "reveal": "A timber, concrete, or masonry enclosure with a screened inlet kept partially filled with water by a pond, lake, or stream that acts as a pump suction sump."
+        },
+        {
+          "id": "IWFT5",
+          "type": "recall",
+          "ask": "Jackson candle turbidimeter",
+          "reveal": "A visual turbidity instrument that reads water turbidity directly in ppm (Jackson turbidity units)."
+        },
+        {
+          "id": "IWFT6",
+          "type": "recall",
+          "ask": "Pre-action vs. deluge sprinkler system (NFPA 13)",
+          "reveal": "Pre-action holds air behind a valve and needs both a detector signal and a fused sprinkler head before releasing water; deluge uses open heads and floods the entire zone at once when detection trips."
+        },
+        {
+          "id": "IWFT7",
+          "type": "recall",
+          "ask": "Standpipe Classes I, II, and III (NFPA 14)",
+          "reveal": "Class I has 2.5 in. (65 mm) outlets for fire department use; Class II has 1.5 in. (40 mm) hose stations for building occupants; Class III supplies both 2.5 in. and 1.5 in. connections."
+        },
+        {
+          "id": "IWFT8",
+          "type": "recall",
+          "ask": "Jockey pump (NFPA 20)",
+          "reveal": "A small pressure-maintenance pump that compensates for minor piping leaks so the main fire pump does not start unnecessarily."
+        },
+        {
+          "id": "IWFT9",
+          "type": "recall",
+          "ask": "Relative stability (sewage)",
+          "reveal": "The ratio of oxygen available (dissolved oxygen, nitrites, nitrates) to the total oxygen required for complete stabilization of sewage."
+        },
+        {
+          "id": "IWFT10",
+          "type": "recall",
+          "ask": "Saprophytic bacteria",
+          "reveal": "Non-pathogenic bacteria that make up most of the microorganisms in sewage and break down dead organic matter."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IWFC1",
+          "type": "recall",
+          "ask": "Why are shallow-well surface pumps limited to about 25 ft (7.6 m) suction lift while deep-well turbine pumps reach 300 ft (305 m)?",
+          "reveal": "A surface pump relies on atmospheric pressure (10.33 m water) to push water up to the eye, so vapor pressure and friction trigger cavitation above ~7.6 m; a deep-well turbine submerges its impellers below the pumping water level."
+        },
+        {
+          "id": "IWFC2",
+          "type": "recall",
+          "ask": "What error occurs if gauge pressures instead of absolute pressures are plugged into Boyle's law for hydropneumatic tank sizing?",
+          "reveal": "The calculated drawdown factor is artificially too high and gives an undersized tank volume that causes rapid pump short-cycling."
+        },
+        {
+          "id": "IWFC3",
+          "type": "recall",
+          "ask": "Name a chemical characteristic of water often misclassified as physical, and which industry has the highest process water consumption.",
+          "reveal": "Hardness (calcium and magnesium ions) is a chemical characteristic (whereas turbidity, color, and solids are physical); paper mills have the highest process water consumption among foundry, automobile, aluminum, and paper industries."
+        },
+        {
+          "id": "IWFC4",
+          "type": "recall",
+          "ask": "Under RA 9514 (replacing PD 1185), when do business occupancy buildings require full automatic sprinklers, and what is the max sprinkler pressure zone limit?",
+          "reveal": "Business occupancy buildings 15 m or more in height require full automatic sprinkler protection, and sprinkler/standpipe pressure zones must cap head or outlet pressure at 175 psi."
+        },
+        {
+          "id": "IWFC5",
+          "type": "recall",
+          "ask": "Where are CO2 extinguishing systems prohibited, and what replaced Halon 1301?",
+          "reveal": "Total-flooding CO2 systems must never be installed in areas normally occupied by persons (asphyxiation hazard); Halon 1301 (CBrF3) was phased out under the Montreal Protocol and replaced by clean agents such as HFC-227ea and FK-5-1-12."
+        },
+        {
+          "id": "IWFC6",
+          "type": "recall",
+          "ask": "Why does API 421 cap horizontal velocity in an oil-water separator at min(15 v_t, 0.914 m/min)?",
+          "reveal": "Higher horizontal velocities generate turbulent shear eddies that scour risen oil droplets back into the effluent stream."
+        },
+        {
+          "id": "IWFC7",
+          "type": "recall",
+          "ask": "Why is a grit chamber sized for a maximum horizontal velocity near 1 ft/s (0.30 m/s)?",
+          "reveal": "At 1 ft/s, heavy inorganic sand and grit settle out while lighter organic solids stay suspended and travel forward to biological treatment."
+        },
+        {
+          "id": "IWFC8",
+          "type": "recall",
+          "ask": "Name the chemical commonly used to speed sewage sedimentation, the purpose of intermittent sand filters, the main gas from anaerobic sludge digestion, and the typical sewage chlorine dose.",
+          "reveal": "Lime speeds sedimentation; intermittent sand filters oxidize putrescible organic matter; anaerobic sludge digester gas is mainly methane (CH4, 65–70%); satisfactory sewage chlorination typically takes 0–25 ppm."
+        }
+      ]
+    }
+  ]
+}

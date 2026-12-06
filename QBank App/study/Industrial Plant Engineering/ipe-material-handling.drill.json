@@ -1,0 +1,414 @@
+{
+  "id": "ipe-material-handling",
+  "title": "Material Handling Systems",
+  "lesson": "PIPE 11.5 Material Handling Systems",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Material Handling Systems",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "MHF1",
+          "type": "recall",
+          "ask": "Belt conveyor volumetric and mass capacity (TPH)",
+          "reveal": "$Q_v = 3600\\,A\\,v$ (m³/h) and $\\dot{m} = 3.6\\,\\rho\\,A\\,v = \\rho Q_v / 1000$ (metric tons/h), with $A$ in m², $v$ in m/s, $\\rho$ in kg/m³"
+        },
+        {
+          "id": "MHF2",
+          "type": "recall",
+          "ask": "Belt conveyor total effective pull $T_e$ (Labra / CEMA components)",
+          "reveal": "$T_e = P_1 + P_2 + P_3 = m_{\\text{mat}} g H + f L g (m_{\\text{mat}} + m_{\\text{parts}})$, summing material lift, material friction, and loaded + empty conveyor-part friction"
+        },
+        {
+          "id": "MHF3",
+          "type": "recall",
+          "ask": "Belt conveyor wrap tension ratio, tight-side tension, and drive motor power",
+          "reveal": "$T_1 / T_2 = e^{\\mu\\theta}$ (with $\\theta$ in radians), $T_2 = T_e / (e^{\\mu\\theta} - 1)$, $T_1 = T_2 + T_e$, $P_{\\text{shaft}} = T_e v$, $P_{\\text{motor}} = P_{\\text{shaft}} / \\eta_{\\text{drive}}$"
+        },
+        {
+          "id": "MHF4",
+          "type": "recall",
+          "ask": "Screw (auger) conveyor volumetric capacity",
+          "reveal": "$Q_v = 60\\,\\dfrac{\\pi}{4}(D^2 - d^2)\\,p\\,N\\,\\phi$ (m³/h), where $D$ is flight OD, $d$ is pipe OD, $p$ is pitch, $N$ is rpm, and $\\phi$ is trough loading (fill) factor"
+        },
+        {
+          "id": "MHF5",
+          "type": "recall",
+          "ask": "Bucket elevator roller-chain sprocket speed ratio and linear chain speed",
+          "reveal": "$N_1 T_1 = N_2 T_2$; linear chain speed $v = p\\,T\\,N / 12$ (fpm with $p$ in inches, $N$ in rpm) or $v = p\\,T\\,N / 60$ (m/s with $p$ in m)"
+        },
+        {
+          "id": "MHF6",
+          "type": "recall",
+          "ask": "Crane or hoist lifting power",
+          "reveal": "$P = \\dfrac{W\\,h}{t} = W\\,v$; divide ft·lb/s by $550$ for hp, or use $m g h / t$ in watts"
+        },
+        {
+          "id": "MHF7",
+          "type": "recall",
+          "ask": "Elevator uniform acceleration from rest and dynamic cable tension",
+          "reveal": "$a = \\dfrac{v_2^2 - v_1^2}{2S}$; accelerating upward, $F_t = \\left(1 + \\dfrac{a}{g}\\right)(W_L + W_r) + F_b$ (or $T = m(g + a)$ neglecting rope weight and bending)"
+        },
+        {
+          "id": "MHF8",
+          "type": "recall",
+          "ask": "Elevator rated load from net inside platform area $A$ (PSME / ASME A17.1)",
+          "reveal": "For $A \\le 4.65\\text{ m}^2$: $W = 35.10 A^2 + 326.224 A$ (kg). For $A > 4.65\\text{ m}^2$: $W = 2.458 A^2 + 611.36 A - 621.4$ (kg)."
+        },
+        {
+          "id": "MHF9",
+          "type": "recall",
+          "ask": "Building occupancy and minimum elevator count (PSME Code)",
+          "reveal": "Occupants $= A_F / 9.3$ ($A_F$ = floor area above 1st floor in m²); required elevators $= \\lceil\\text{No. of persons} / 220\\rceil$"
+        },
+        {
+          "id": "MHF10",
+          "type": "recall",
+          "ask": "Wire rope rule-of-thumb breaking strength and bending stress",
+          "reveal": "Breaking strength $\\text{B.S.} \\approx D_{\\text{mm}}^2 / 20$ (metric tons, $D$ in mm); bending stress $\\sigma_b = E_r (d_w / d_s)$ with $E_r \\approx 12\\times 10^6$ psi and $F_u = 76{,}000\\,d_r^2$ lb"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "MH1",
+          "type": "numeric",
+          "vars": {
+            "A": { "pick": [0.065, 0.050, 0.080] },
+            "v": { "pick": [2.2, 1.8, 2.5] },
+            "rho": { "pick": [850, 800, 900] },
+            "L": { "pick": [120, 100, 150] },
+            "H": { "pick": [12, 10, 15] },
+            "mp": { "pick": [38, 32, 42] },
+            "f": { "pick": [0.025, 0.022, 0.030] },
+            "th": { "pick": [210, 200, 220] },
+            "mu": { "pick": [0.35, 0.30, 0.40] },
+            "eta": { "pick": [0.85, 0.88, 0.82] }
+          },
+          "calc": {
+            "Qv": "3600 * A * v",
+            "tph": "3.6 * rho * A * v",
+            "mmat": "rho * A",
+            "Te": "mmat * 9.81 * H + f * L * 9.81 * (mmat + mp)",
+            "er": "exp(mu * th * pi / 180)",
+            "T1": "Te * er / (er - 1)",
+            "Pmot": "(Te * v / 1000) / eta"
+          },
+          "ensure": [ "tph > 100", "Te > 1000" ],
+          "stem": "An inclined troughed belt conveyor has horizontal length {{L}} m and vertical lift {{H}} m. The material cross-sectional area is {{A}} m², belt speed is {{v}} m/s, and bulk density is {{rho}} kg/m³. Moving belt and idler mass is {{mp}} kg/m and rolling friction factor is {{f}}. At the head drive pulley, wrap angle is {{th}}°, friction coefficient is {{mu}}, and drive efficiency is {{eta}}.",
+          "parts": [
+            {
+              "ask": "Find the conveyor mass capacity in metric tons per hour (t/h).",
+              "hint": "$\\dot{m} = 3.6\\,\\rho\\,A\\,v$",
+              "work": "$\\dot{m} = 3.6({{rho}})({{A}})({{v}}) = {{tph:2}}$ t/h",
+              "answers": [ { "label": "Capacity", "value": "tph", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the effective belt tension $T_e$ in kN.",
+              "hint": "$T_e = m_{\\text{mat}} g H + f L g (m_{\\text{mat}} + m_{\\text{parts}})$, with $m_{\\text{mat}} = \\rho A$",
+              "work": "$m_{\\text{mat}} = ({{rho}})({{A}}) = {{mmat:2}}$ kg/m; $T_e = ({{mmat:2}})(9.81)({{H}}) + ({{f}})({{L}})(9.81)({{mmat:2}} + {{mp}}) = {{Te:1}}$ N",
+              "answers": [ { "label": "T_e", "value": "Te/1000", "unit": "kN", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the tight-side tension $T_1$ (kN) and required drive motor power (kW).",
+              "hint": "$T_1 = T_e\\dfrac{e^{\\mu\\theta}}{e^{\\mu\\theta} - 1}$ and $P_{\\text{motor}} = \\dfrac{T_e v}{1000\\,\\eta}$",
+              "work": "$e^{\\mu\\theta} = {{er:4}}$; $T_1 = {{T1:1}}$ N; $P_{\\text{motor}} = {{Pmot:2}}$ kW",
+              "answers": [
+                { "label": "T_1", "value": "T1/1000", "unit": "kN", "dp": 2 },
+                { "label": "P_motor", "value": "Pmot", "unit": "kW", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MH2",
+          "type": "numeric",
+          "vars": {
+            "p": { "pick": [1.75, 1.50, 2.00] },
+            "N1": { "pick": [120, 140, 150] },
+            "T1": { "pick": [11, 13, 15] },
+            "N2": { "pick": [38, 42, 45] }
+          },
+          "calc": {
+            "T2_raw": "T1 * N1 / N2",
+            "T2": "round(T2_raw, 0)",
+            "v_fpm": "p * T1 * N1 / 12"
+          },
+          "ensure": [ "T2 > 20", "T2 < 80" ],
+          "stem": "A roller chain and sprocket drives a vertical centrifugal-discharge bucket elevator. The chain pitch is {{p}} in. The driving sprocket has {{T1}} teeth and turns at {{N1}} rpm, while the driven head sprocket turns at {{N2}} rpm.",
+          "parts": [
+            {
+              "ask": "Determine the required integer number of teeth on the driven sprocket.",
+              "hint": "$N_1 T_1 = N_2 T_2$",
+              "work": "$T_2 = \\dfrac{({{T1}})({{N1}})}{{{N2}}} = {{T2_raw:2}} \\approx {{T2:0}}$ teeth",
+              "answers": [ { "label": "T_2", "value": "T2", "unit": "teeth", "dp": 0 } ]
+            },
+            {
+              "ask": "Find the linear roller-chain speed in ft/min.",
+              "hint": "$v = p\\,T_1\\,N_1 / 12$",
+              "work": "$v = \\dfrac{({{p}})({{T1}})({{N1}})}{12} = {{v_fpm:2}}$ fpm",
+              "answers": [ { "label": "v", "value": "v_fpm", "unit": "fpm", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "MH3",
+          "type": "numeric",
+          "vars": {
+            "D": { "pick": [0.30, 0.25, 0.35] },
+            "d": { "pick": [0.075, 0.060, 0.089] },
+            "p": { "pick": [0.30, 0.25, 0.35] },
+            "N": { "pick": [60, 50, 75] },
+            "phi": { "pick": [0.30, 0.35, 0.40] },
+            "rho": { "pick": [750, 700, 800] },
+            "L": { "pick": [18, 15, 24] },
+            "Fm": { "pick": [0.8, 1.0, 1.2] }
+          },
+          "calc": {
+            "Qv": "60 * (pi / 4) * (D^2 - d^2) * p * N * phi",
+            "tph": "Qv * rho / 1000",
+            "mdot": "tph * 1000 / 3600",
+            "Pmat": "mdot * 9.81 * L * Fm / 1000"
+          },
+          "ensure": [ "D > d * 2", "tph > 5" ],
+          "stem": "A horizontal screw (auger) conveyor of length {{L}} m has flight diameter {{D}} m, pipe shaft diameter {{d}} m, and pitch {{p}} m. It turns at {{N}} rpm with a trough fill factor of {{phi}} carrying grain of bulk density {{rho}} kg/m³ (material factor $F_m = {{Fm}}$).",
+          "parts": [
+            {
+              "ask": "Find the mass capacity in metric tons per hour (t/h).",
+              "hint": "$Q_v = 60\\,\\frac{\\pi}{4}(D^2 - d^2)p N \\phi$ and $\\dot{m} = \\rho Q_v / 1000$",
+              "work": "$Q_v = {{Qv:2}}$ m³/h; $\\dot{m} = {{tph:2}}$ t/h",
+              "answers": [ { "label": "Capacity", "value": "tph", "unit": "t/h", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the material friction power $P_m$ in kW.",
+              "hint": "$P_m = \\dot{m}_{\\text{kg/s}}\\,g\\,L\\,F_m / 1000$",
+              "work": "$\\dot{m} = {{mdot:3}}$ kg/s; $P_m = ({{mdot:3}})(9.81)({{L}})({{Fm}})/1000 = {{Pmat:3}}$ kW",
+              "answers": [ { "label": "P_m", "value": "Pmat", "unit": "kW", "dp": 3 } ]
+            }
+          ]
+        },
+        {
+          "id": "MH4",
+          "type": "numeric",
+          "vars": {
+            "W": { "pick": [300, 450, 600, 880] },
+            "h": { "pick": [10, 12, 15, 20] },
+            "t": { "pick": [12, 10, 15, 16] }
+          },
+          "calc": {
+            "Php": "W * h / (t * 550)"
+          },
+          "ensure": [ "Php > 0.1" ],
+          "stem": "A casting weighing {{W}} lb is lifted vertically {{h}} ft in {{t}} s by an overhead traveling bridge crane.",
+          "parts": [
+            {
+              "ask": "What hoisting horsepower is developed at the hook?",
+              "hint": "$P = W\\,h / (550\\,t)$",
+              "work": "$P = \\dfrac{({{W}})({{h}})}{({{t}})(550)} = {{Php:2}}$ hp",
+              "answers": [ { "label": "Power", "value": "Php", "unit": "hp", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "MH5",
+          "type": "numeric",
+          "vars": {
+            "v": { "pick": [5.0, 4.0, 6.0] },
+            "S": { "pick": [10.68, 8.00, 12.50] },
+            "m": { "pick": [2000, 2500, 3000] }
+          },
+          "calc": {
+            "a": "v^2 / (2 * S)",
+            "Tdyn": "m * (9.81 + a) / 1000"
+          },
+          "ensure": [ "a > 0.5", "a < 3.0" ],
+          "stem": "A construction elevator rises 366 m at an operating speed of {{v}} m/s and reaches full speed from rest in {{S}} m. When loaded, its total mass is {{m}} kg.",
+          "parts": [
+            {
+              "ask": "Determine the uniform acceleration of the elevator in m/s².",
+              "hint": "$a = v^2 / (2S)$",
+              "work": "$a = \\dfrac{{{v}}^2}{2({{S}})} = {{a:2}}$ m/s²",
+              "answers": [ { "label": "a", "value": "a", "unit": "m/s²", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the dynamic hoisting cable tension during upward acceleration in kN (neglecting rope mass and bending).",
+              "hint": "$T = m(g + a)$",
+              "work": "$T = ({{m}})(9.81 + {{a:3}})/1000 = {{Tdyn:2}}$ kN",
+              "answers": [ { "label": "T", "value": "Tdyn", "unit": "kN", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "MH6",
+          "type": "numeric",
+          "vars": {
+            "As": { "pick": [4.0, 3.0, 3.5, 4.5] },
+            "Al": { "pick": [10.0, 8.0, 12.0, 15.0] }
+          },
+          "calc": {
+            "Ws": "35.10 * As^2 + 326.224 * As",
+            "Wl": "2.458 * Al^2 + 611.36 * Al - 621.4"
+          },
+          "ensure": [ "Ws > 500", "Wl > 2000" ],
+          "stem": "Use the PSME Code elevator platform-area formulas for maximum rated load.",
+          "parts": [
+            {
+              "ask": "Find the maximum rated load (kg) for a car with net inside platform area $A = {{As}}$ m² ($\\le 4.65$ m²).",
+              "hint": "$W = 35.10 A^2 + 326.224 A$",
+              "work": "$W = 35.10({{As}})^2 + 326.224({{As}}) = {{Ws:1}}$ kg",
+              "answers": [ { "label": "W_small", "value": "Ws", "unit": "kg", "dp": 1 } ]
+            },
+            {
+              "ask": "Find the maximum rated load (kg) for a freight/large car with net inside platform area $A = {{Al}}$ m² ($> 4.65$ m²).",
+              "hint": "$W = 2.458 A^2 + 611.36 A - 621.4$",
+              "work": "$W = 2.458({{Al}})^2 + 611.36({{Al}}) - 621.4 = {{Wl:1}}$ kg",
+              "answers": [ { "label": "W_large", "value": "Wl", "unit": "kg", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "MH7",
+          "type": "numeric",
+          "vars": {
+            "occ": { "pick": [860, 620, 1050, 1280] }
+          },
+          "calc": {
+            "raw": "occ / 220",
+            "nelev": "round(raw + 0.4999, 0)"
+          },
+          "ensure": [ "nelev >= 2" ],
+          "stem": "A multi-storey building has {{occ}} occupants above the first floor.",
+          "parts": [
+            {
+              "ask": "How many elevators are required by the PSME Code rule (220 persons per elevator, rounded up)?",
+              "hint": "$N_{\\text{elev}} = \\lceil \\text{No. of persons} / 220 \\rceil$",
+              "work": "$\\dfrac{{{occ}}}{220} = {{raw:2}} \\rightarrow {{nelev:0}}$ elevators",
+              "answers": [ { "label": "Elevators", "value": "nelev", "unit": "elevators", "dp": 0 } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "MHT1",
+          "type": "recall",
+          "ask": "Belt conveyor take-up (gravity vs. screw)",
+          "reveal": "Adjustable pulley assembly that maintains slack-side tension $T_2$ and absorbs belt stretch; gravity take-up holds constant tension automatically, while screw take-up is manually adjusted on short belts."
+        },
+        {
+          "id": "MHT2",
+          "type": "recall",
+          "ask": "Flight / scraper conveyor",
+          "reveal": "Series of metal flights attached at intervals to a chain dragging material along a trough; low first cost but high power consumption and abrasive wear."
+        },
+        {
+          "id": "MHT3",
+          "type": "recall",
+          "ask": "Pivoted bucket carrier",
+          "reveal": "Conveyor whose buckets are supported on rollers and stay upright until tripped, so it can both lift vertically and convey horizontally (coal, copra, grains)."
+        },
+        {
+          "id": "MHT4",
+          "type": "recall",
+          "ask": "Dilute-phase vs. dense-phase pneumatic conveying",
+          "reveal": "Dilute phase uses high gas velocity ($15\\text{--}35\\text{ m/s}$) and low solids-to-air ratio ($<15$) in suspension; dense phase uses low velocity ($2\\text{--}10\\text{ m/s}$), high pressure, and high solids loading ($>20$) in plugs for fragile or abrasive solids."
+        },
+        {
+          "id": "MHT5",
+          "type": "recall",
+          "ask": "Overhead traveling (EOT) bridge crane vs. gantry crane",
+          "reveal": "An EOT crane runs on parallel elevated building runways and serves the bay between them; a gantry crane is similar except its bridge is supported on two or more movable ground legs."
+        },
+        {
+          "id": "MHT6",
+          "type": "recall",
+          "ask": "Jib crane vs. boom",
+          "reveal": "A jib is a horizontal swinging arm supporting a trolley hoist at fixed inclination; a boom is an inclined arm that luffs (changes its angle with the horizontal)."
+        },
+        {
+          "id": "MHT7",
+          "type": "recall",
+          "ask": "Crawler crane vs. derrick crane",
+          "reveal": "A crawler crane is a boom-type mobile crane mounted on endless tracks or treads; a derrick crane is a stationary hoisting crane with mast and boom (ship loading, construction) without a hoistway or guided car."
+        },
+        {
+          "id": "MHT8",
+          "type": "recall",
+          "ask": "Buffer vs. bumper (cranes and elevators)",
+          "reveal": "A buffer is an energy-absorbing cushioning device that stops a descending car or counterweight beyond its lowest limit of travel (or cushions crane end impact); a bumper is a rigid stop at the limit of crane travel."
+        },
+        {
+          "id": "MHT9",
+          "type": "recall",
+          "ask": "Cab vs. cage (cranes) and trolley",
+          "reveal": "A cab houses the operator, hoisting mechanism, and controls; a cage houses the operator and controls only. A trolley is the carriage holding the hoist that travels along an overhead beam or bridge."
+        },
+        {
+          "id": "MHT10",
+          "type": "recall",
+          "ask": "Traction elevator vs. winding-drum elevator",
+          "reveal": "A traction elevator drives the car and counterweight by friction between parallel wire ropes and a grooved driving sheave; a drum elevator anchors the ropes directly to a grooved winding drum."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "MHC1",
+          "type": "recall",
+          "ask": "What are the Philippine OSHS height thresholds for guarding screw conveyors?",
+          "reveal": "At 2,100 mm or less above the floor/working level, cover completely with substantial lids; at 600 mm or less above the floor (or below floor), guard with standard railings or substantial covers/gratings."
+        },
+        {
+          "id": "MHC2",
+          "type": "recall",
+          "ask": "What are the minimum hoisting rope count and minimum rope diameter for traction vs. drum elevators?",
+          "reveal": "Minimum 3 hoisting ropes for traction elevators and 2 for drum-type elevators; minimum diameter for hoisting and counterweight ropes is 9.5 mm (3/8 in) under ASME A17.1."
+        },
+        {
+          "id": "MHC3",
+          "type": "recall",
+          "ask": "What is the ASME A17.1 minimum factor of safety for passenger elevator suspension ropes at 1,500 fpm (and at 50, 350, 450 fpm)?",
+          "reveal": "11.90 at 1,500 fpm (and 1,400+ fpm); 7.60 at 50 fpm; 9.50 at 350 fpm; 10.00 at 450 fpm."
+        },
+        {
+          "id": "MHC4",
+          "type": "recall",
+          "ask": "What are the building code hoistway grouping and 24-hour service rules for elevators?",
+          "reveal": "When 4 or more elevators serve the same part of a building, place them in not less than 2 hoistways with a maximum of 4 elevators per hoistway; apartments/condominiums of 5 storeys or more keep at least 1 passenger elevator on 24-hour constant service (PD 1096)."
+        },
+        {
+          "id": "MHC5",
+          "type": "recall",
+          "ask": "What are the ASME B30.5 crane hand signals for Stop and Two-Hand Hoist?",
+          "reveal": "Stop: one arm extended, palm down, hold position rigidly. Two-hand hoist: hold both arms horizontally at sides, fully extended, and move upward and return."
+        },
+        {
+          "id": "MHC6",
+          "type": "recall",
+          "ask": "What must be legibly marked on every hoist load block, and how often are crane brakes inspected?",
+          "reveal": "Every hoist or load block must be legibly marked with its rated load capacity; mechanically and electrically operated brakes must be inspected periodically."
+        },
+        {
+          "id": "MHC7",
+          "type": "recall",
+          "ask": "What are the maximum inclination angle and maximum rated speed of an escalator?",
+          "reveal": "Maximum inclination 30° from the horizontal; maximum rated speed 38 m/min (125 fpm) measured along the inclination."
+        },
+        {
+          "id": "MHC8",
+          "type": "recall",
+          "ask": "Why does a centrifugal-discharge bucket elevator run faster than a continuous-discharge elevator?",
+          "reveal": "Centrifugal discharge relies on centrifugal force at the head pulley to fling material clear of spaced buckets into the chute; continuous discharge runs slowly so close-spaced triangular buckets pour gently over the back of the preceding bucket."
+        }
+      ]
+    }
+  ]
+}

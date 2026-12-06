@@ -1,0 +1,417 @@
+{
+  "id": "ipe-plant-layout",
+  "title": "Plant Site Selection, Layout, and Building Utilities",
+  "lesson": "PIPE Roadmap 11.1 Plant Site Selection, Layout, and Building Utilities",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Plant Site Selection, Layout, and Building Utilities",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IPLF1",
+          "type": "recall",
+          "ask": "Weighted factor-rating site score",
+          "reveal": "$S_j = \\sum_{i=1}^{m} w_i R_{ij}$, where $\\sum w_i = 1$"
+        },
+        {
+          "id": "IPLF2",
+          "type": "recall",
+          "ask": "Locational cost-volume total cost and crossover volume",
+          "reveal": "$TC_j = F_j + v_j Q$; crossover $Q^*_{AB} = \\dfrac{F_B - F_A}{v_A - v_B}$"
+        },
+        {
+          "id": "IPLF3",
+          "type": "recall",
+          "ask": "Center-of-gravity location coordinates",
+          "reveal": "$\\bar{x} = \\dfrac{\\sum d_{ix} Q_i}{\\sum Q_i},\\quad \\bar{y} = \\dfrac{\\sum d_{iy} Q_i}{\\sum Q_i}$"
+        },
+        {
+          "id": "IPLF4",
+          "type": "recall",
+          "ask": "Rectilinear distance and load-distance layout score",
+          "reveal": "$d_{ij} = |x_i - x_j| + |y_i - y_j|$; $LD = \\sum_i \\sum_j W_{ij} d_{ij}$"
+        },
+        {
+          "id": "IPLF5",
+          "type": "recall",
+          "ask": "Effective overhead crane hook-coverage span",
+          "reveal": "$W_{\\text{eff}} = W_{\\text{bay}} - 2 c_{\\text{hook}}$ (symmetric hook approaches)"
+        },
+        {
+          "id": "IPLF6",
+          "type": "recall",
+          "ask": "Equipment bay depth with shell-and-tube bundle pulling",
+          "reveal": "$D_{\\text{bay}} = c_{\\text{rear}} + L_{\\text{shell}} + (L_{\\text{tube}} + c_{\\text{buf}})$"
+        },
+        {
+          "id": "IPLF7",
+          "type": "recall",
+          "ask": "Screened water intake gross area and clogged through-screen velocity",
+          "reveal": "$A_{\\text{gross}} = \\dfrac{Q}{v_a}$; $v_{\\text{thru}} = \\dfrac{Q}{A_{\\text{gross}}\\,\\varepsilon_{\\text{open}}(1 - f_{\\text{clog}})}$"
+        },
+        {
+          "id": "IPLF8",
+          "type": "recall",
+          "ask": "Well drawdown",
+          "reveal": "$DD = \\text{PWL} - \\text{SWL}$ (pumping water level minus static water level)"
+        },
+        {
+          "id": "IPLF9",
+          "type": "recall",
+          "ask": "Hydropneumatic tank volume (precharged vs. unprecharged)",
+          "reveal": "Precharged: $V_{\\text{tank}} = \\dfrac{V_w P_2}{P_2 - P_1}$; unprecharged: $V_{\\text{tank}} = \\dfrac{V_w P_1 P_2}{P_0(P_2 - P_1)}$ (all $P$ absolute)"
+        },
+        {
+          "id": "IPLF10",
+          "type": "recall",
+          "ask": "PSME Code pneumatic tank design pressure",
+          "reveal": "$P_{\\text{design}} = 2 \\times \\text{TDP}_{\\max}$ (twice the maximum total dynamic pressure)"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IPLN1",
+          "type": "numeric",
+          "vars": {
+            "r1": { "pick": [80, 85, 90, 95] },
+            "r2": { "pick": [72, 78, 84, 88] },
+            "r3": { "pick": [80, 85, 88, 92] },
+            "r4": { "pick": [65, 70, 75, 80] },
+            "r5": { "pick": [68, 72, 76, 82] }
+          },
+          "calc": {
+            "S": "0.30*r1 + 0.25*r2 + 0.20*r3 + 0.15*r4 + 0.10*r5"
+          },
+          "ensure": ["S > 60", "S < 100"],
+          "stem": "A candidate plant site is rated out of 100 on five factors: Utilities & Water ({{r1}}, weight 0.30), Logistics ({{r2}}, weight 0.25), Zoning & Flood Safety ({{r3}}, weight 0.20), Skilled Labor ({{r4}}, weight 0.15), and Effluent & Land Cost ({{r5}}, weight 0.10).",
+          "parts": [
+            {
+              "ask": "Compute the weighted factor-rating score.",
+              "hint": "$S = \\sum w_i R_i$",
+              "work": "$S = 0.30({{r1}}) + 0.25({{r2}}) + 0.20({{r3}}) + 0.15({{r4}}) + 0.10({{r5}}) = {{S:2}}$",
+              "answers": [
+                { "label": "S", "value": "S", "unit": "pts", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPLN2",
+          "type": "numeric",
+          "vars": {
+            "F1": { "pick": [1200000, 1500000, 1800000] },
+            "F2": { "pick": [2400000, 2700000, 3000000] },
+            "v1": { "pick": [75, 80, 85] },
+            "v2": { "pick": [50, 55, 60] },
+            "Q":  { "pick": [40000, 45000, 50000] }
+          },
+          "calc": {
+            "Qstar": "(F2 - F1) / (v1 - v2)",
+            "TC1": "F1 + v1 * Q",
+            "TC2": "F2 + v2 * Q",
+            "TCmin": "min(TC1, TC2)"
+          },
+          "ensure": ["F2 > F1", "v1 > v2", "Qstar > 10000"],
+          "stem": "Site 1 has an annual fixed cost of PHP {{F1}} and variable cost of PHP {{v1}}/unit. Site 2 has an annual fixed cost of PHP {{F2}} and variable cost of PHP {{v2}}/unit. Expected output is {{Q}} units/yr.",
+          "parts": [
+            {
+              "ask": "Find the breakeven crossover volume between Site 1 and Site 2.",
+              "hint": "$Q^* = (F_2 - F_1)/(v_1 - v_2)$",
+              "work": "$Q^* = ({{F2}} - {{F1}})/({{v1}} - {{v2}}) = {{Qstar:0}}$ units/yr",
+              "answers": [
+                { "label": "Q*", "value": "Qstar", "unit": "units/yr", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Find the lower annual total cost at {{Q}} units/yr.",
+              "hint": "$TC = F + vQ$ for each site; take the minimum.",
+              "work": "$TC_1 = {{TC1:0}}$ PHP; $TC_2 = {{TC2:0}}$ PHP; lower = {{TCmin:0}} PHP/yr",
+              "answers": [
+                { "label": "TC_min", "value": "TCmin", "unit": "PHP/yr", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPLN3",
+          "type": "numeric",
+          "vars": {
+            "dx":  { "pick": [10, 12, 14] },
+            "dy":  { "pick": [8, 10, 12] },
+            "wRM": { "pick": [30, 35, 40] },
+            "wRA": { "pick": [5, 10, 15] },
+            "wMA": { "pick": [40, 45, 50] },
+            "wMS": { "pick": [5, 8] },
+            "wAM": { "pick": [5, 10] },
+            "wAS": { "pick": [35, 40, 45] }
+          },
+          "calc": {
+            "diag": "dx + dy",
+            "LD1": "wRM*diag + wRA*dx + wMA*dy + wMS*dx + wAM*dy + wAS*diag",
+            "LD2": "wRM*dx + wRA*diag + wMA*dy + wMS*diag + wAM*dy + wAS*dx",
+            "sav": "LD1 - LD2"
+          },
+          "ensure": ["sav > 0"],
+          "stem": "Four departments (R, M, A, S) occupy a 2 x 2 grid with bay pitches {{dx}} m horizontally and {{dy}} m vertically. Daily rectilinear trips are R->M: {{wRM}}, R->A: {{wRA}}, M->A: {{wMA}}, M->S: {{wMS}}, A->M: {{wAM}}, A->S: {{wAS}}. Layout 1 puts R(NW), A(NE), S(SW), M(SE); Layout 2 puts R(NW), M(NE), A(SE), S(SW).",
+          "parts": [
+            {
+              "ask": "Compute the total load-distance for Layout 1.",
+              "hint": "Adjacent horizontal = {{dx}} m, vertical = {{dy}} m, diagonal = {{dx}} + {{dy}} m.",
+              "work": "$LD_1 = {{wRM}}({{diag}}) + {{wRA}}({{dx}}) + {{wMA}}({{dy}}) + {{wMS}}({{dx}}) + {{wAM}}({{dy}}) + {{wAS}}({{diag}}) = {{LD1:0}}$ trip-m/day",
+              "answers": [
+                { "label": "LD_1", "value": "LD1", "unit": "trip-m/day", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Compute the daily travel savings achieved by switching to Layout 2.",
+              "hint": "Compute $LD_2$ and subtract from $LD_1$.",
+              "work": "$LD_2 = {{LD2:0}}$ trip-m/day; savings $= {{LD1:0}} - {{LD2:0}} = {{sav:0}}$ trip-m/day",
+              "answers": [
+                { "label": "Savings", "value": "sav", "unit": "trip-m/day", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPLN4",
+          "type": "numeric",
+          "vars": {
+            "Wbay":  { "pick": [12.0, 14.0, 16.0] },
+            "chook": { "pick": [0.80, 0.90, 1.00] },
+            "crear": { "pick": [1.00, 1.20] },
+            "Ls":    { "pick": [4.20, 4.80, 5.40] },
+            "Ltube": { "pick": [3.60, 4.20, 4.80] },
+            "cbuf":  { "pick": [0.60, 0.80] },
+            "heq":   { "pick": [2.20, 2.40, 2.60] },
+            "hclr":  { "pick": [0.50, 0.60] },
+            "hsling":{ "pick": [1.00, 1.10, 1.20] },
+            "hhoist":{ "pick": [1.30, 1.40] },
+            "hgird": { "pick": [0.75, 0.80, 0.90] }
+          },
+          "calc": {
+            "Dbay": "crear + Ls + Ltube + cbuf",
+            "Weff": "Wbay - 2 * chook",
+            "Abay": "Wbay * Dbay",
+            "Htruss": "heq + hclr + hsling + hhoist + hgird"
+          },
+          "ensure": ["Ltube < Ls", "Htruss - heq >= 2.13"],
+          "stem": "A utility bay ({{Wbay}} m wide) houses heat exchangers of shell length {{Ls}} m and tube length {{Ltube}} m with {{crear}} m rear wall clearance and {{cbuf}} m tube-pulling buffer. An EOT crane has symmetric hook approach {{chook}} m, girder depth {{hgird}} m, hoist headroom {{hhoist}} m, sling height {{hsling}} m, and lift clearance {{hclr}} m over a {{heq}} m tall boiler.",
+          "parts": [
+            {
+              "ask": "Find the required bay depth and total floor area.",
+              "hint": "$D_{\\text{bay}} = c_{\\text{rear}} + L_s + L_{\\text{tube}} + c_{\\text{buf}}$",
+              "work": "$D_{\\text{bay}} = {{crear}} + {{Ls}} + {{Ltube}} + {{cbuf}} = {{Dbay:2}}$ m; $A = {{Wbay}} \\times {{Dbay:2}} = {{Abay:1}}$ m²",
+              "answers": [
+                { "label": "D_bay", "value": "Dbay", "unit": "m", "dp": 2 },
+                { "label": "A_bay", "value": "Abay", "unit": "m²", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the effective crane hook span and minimum roof truss height.",
+              "hint": "$W_{\\text{eff}} = W_{\\text{bay}} - 2 c_{\\text{hook}}$; $H_{\\text{truss}}$ sums the vertical stack.",
+              "work": "$W_{\\text{eff}} = {{Wbay}} - 2({{chook}}) = {{Weff:2}}$ m; $H_{\\text{truss}} = {{Htruss:2}}$ m",
+              "answers": [
+                { "label": "W_eff", "value": "Weff", "unit": "m", "dp": 2 },
+                { "label": "H_truss", "value": "Htruss", "unit": "m", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPLN5",
+          "type": "numeric",
+          "vars": {
+            "Q":     { "pick": [1.20, 1.50, 1.80, 2.20] },
+            "va":    { "pick": [0.20, 0.25] },
+            "dsub":  { "pick": [2.00, 2.40, 2.50] },
+            "eps":   { "pick": [0.68, 0.72, 0.75] },
+            "fclog": { "pick": [0.15, 0.20, 0.25] }
+          },
+          "calc": {
+            "Agross": "Q / va",
+            "B": "Agross / dsub",
+            "vthru": "Q / (Agross * eps * (1 - fclog))"
+          },
+          "ensure": ["vthru <= 0.65"],
+          "stem": "A screened surface water intake supplies {{Q}} m³/s to a concrete wet pit at a design approach velocity of {{va}} m/s and low-water submerged screen height {{dsub}} m. The traveling screen has clean open-area ratio {{eps}} and a design clogging allowance of {{fclog}} (fraction).",
+          "parts": [
+            {
+              "ask": "Find the required gross screen width.",
+              "hint": "$A_{\\text{gross}} = Q/v_a$, then $B = A_{\\text{gross}}/d_{\\text{sub}}$",
+              "work": "$A_{\\text{gross}} = {{Q}}/{{va}} = {{Agross:2}}$ m²; $B = {{Agross:2}}/{{dsub}} = {{B:2}}$ m",
+              "answers": [
+                { "label": "B", "value": "B", "unit": "m", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the clogged through-screen velocity.",
+              "hint": "$v_{\\text{thru}} = Q / [A_{\\text{gross}}\\,\\varepsilon\\,(1 - f_{\\text{clog}})]$",
+              "work": "$v_{\\text{thru}} = {{Q}} / ({{Agross:2}} \\times {{eps}} \\times (1 - {{fclog}})) = {{vthru:3}}$ m/s",
+              "answers": [
+                { "label": "v_thru", "value": "vthru", "unit": "m/s", "dp": 3 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPLN6",
+          "type": "numeric",
+          "vars": {
+            "Vw":  { "pick": [300, 450, 600] },
+            "P1g": { "pick": [240, 280, 310] },
+            "dP":  { "pick": [120, 140, 160] }
+          },
+          "calc": {
+            "P2g": "P1g + dP",
+            "P1": "P1g + 101.325",
+            "P2": "P2g + 101.325",
+            "Vpre": "Vw * P2 / (P2 - P1)",
+            "Pdes": "2 * P2g"
+          },
+          "ensure": ["Vpre > Vw"],
+          "stem": "A building hydropneumatic booster system uses a precharged diaphragm tank delivering {{Vw}} L per cycle between cut-in gauge pressure {{P1g}} kPa and cut-out (max TDP) gauge pressure {{P2g}} kPa ($P_{\\text{atm}} = 101.325$ kPa).",
+          "parts": [
+            {
+              "ask": "Compute the required precharged tank volume in liters.",
+              "hint": "Convert gauge pressures to absolute first: $V_{\\text{tank}} = V_w P_2 / (P_2 - P_1)$",
+              "work": "$P_1 = {{P1:3}}$ kPa, $P_2 = {{P2:3}}$ kPa; $V_{\\text{tank}} = {{Vw}}({{P2:3}})/({{dP}}) = {{Vpre:1}}$ L",
+              "answers": [
+                { "label": "V_tank", "value": "Vpre", "unit": "L", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the minimum PSME Code design pressure of the pneumatic vessel (kPa gauge).",
+              "hint": "$P_{\\text{design}} = 2 \\times \\text{TDP}_{\\max}$",
+              "work": "$P_{\\text{design}} = 2 \\times {{P2g:0}} = {{Pdes:0}}$ kPa gauge",
+              "answers": [
+                { "label": "P_design", "value": "Pdes", "unit": "kPa gauge", "dp": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IPLT1",
+          "type": "recall",
+          "ask": "Wet pit",
+          "reveal": "A timber, concrete, or masonry enclosure with a screened inlet kept partially filled with water by an open body of water such as a pond, lake, or stream."
+        },
+        {
+          "id": "IPLT2",
+          "type": "recall",
+          "ask": "Trash rack",
+          "reveal": "A grid or screen composed of parallel steel bars installed at a water intake to catch floating debris such as leaves, branches, and logs."
+        },
+        {
+          "id": "IPLT3",
+          "type": "recall",
+          "ask": "Aquifer",
+          "reveal": "An underground geological formation containing sufficient saturated permeable material to yield significant quantities of water."
+        },
+        {
+          "id": "IPLT4",
+          "type": "recall",
+          "ask": "Specific yield",
+          "reveal": "The volume of water that drains freely under gravity from a unit volume of a saturated aquifer."
+        },
+        {
+          "id": "IPLT5",
+          "type": "recall",
+          "ask": "Drawdown (well pumping)",
+          "reveal": "The vertical difference between the pumping water level (PWL) and the static water level (SWL)."
+        },
+        {
+          "id": "IPLT6",
+          "type": "recall",
+          "ask": "Process (functional) layout",
+          "reveal": "A plant layout that groups machines performing similar functions (lathe, milling, welding bays) for low-to-medium volume, high-variety production."
+        },
+        {
+          "id": "IPLT7",
+          "type": "recall",
+          "ask": "Cellular (Group Technology) layout",
+          "reveal": "A layout that groups dissimilar machines into compact cells dedicated to part families sharing similar geometry or routing."
+        },
+        {
+          "id": "IPLT8",
+          "type": "recall",
+          "ask": "Muther's REL chart",
+          "reveal": "An activity relationship matrix in Systematic Layout Planning rating pairwise department closeness on the A-E-I-O-U-X scale with reason codes."
+        },
+        {
+          "id": "IPLT9",
+          "type": "recall",
+          "ask": "Overhead crane hook approach",
+          "reveal": "The minimum horizontal distance from the crane runway wall or rail centerline to the closest position the hoist hook can reach."
+        },
+        {
+          "id": "IPLT10",
+          "type": "recall",
+          "ask": "Microscreening (wastewater)",
+          "reveal": "Fine mechanical screening used in waste treatment to remove suspended algae from stabilization pond effluents."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IPLC1",
+          "type": "recall",
+          "ask": "Where do weight-losing vs. weight-gaining plants locate relative to raw materials and markets?",
+          "reveal": "Weight-losing plants (ore smelting, cane sugar, clinker) locate near raw materials; weight-gaining or fragile-product plants (bottling, ice) locate near markets."
+        },
+        {
+          "id": "IPLC2",
+          "type": "recall",
+          "ask": "What are the five ASME standard flow-process-chart symbols?",
+          "reveal": "Circle (Operation), Arrow (Transportation), Square (Inspection), D-shape (Delay), Inverted triangle (Storage)."
+        },
+        {
+          "id": "IPLC3",
+          "type": "recall",
+          "ask": "In Muther's REL chart, what does an X rating require?",
+          "reveal": "Strict physical separation between two departments due to noise, heat, fumes, vibration, or fire/contamination hazard."
+        },
+        {
+          "id": "IPLC4",
+          "type": "recall",
+          "ask": "State the PSME Code exit-door, wall, and ceiling clearances for boiler rooms.",
+          "reveal": "At least 2 separate exit doors; boiler at least 1.0 m from any wall (or 3.0 m outside a non-fire-resistive building); 2,130 mm from boiler top to ceiling; 915 mm from highest valve stem to ceiling."
+        },
+        {
+          "id": "IPLC5",
+          "type": "recall",
+          "ask": "State the PSME Code floor-to-ceiling height for industrial workrooms and minimum height for refrigerant piping crossing a passageway.",
+          "reveal": "Workrooms (machine/maintenance shop) at least 3,000 mm floor-to-ceiling; refrigerant piping crossing an open passageway at least 2.2 m above floor."
+        },
+        {
+          "id": "IPLC6",
+          "type": "recall",
+          "ask": "State the PSME Code isolation gap and anchor-bolt pipe sleeve proportions for machine foundations.",
+          "reveal": "25 mm perimeter isolation gap from floor slabs or building footings; pipe sleeve ID >= 3 times bolt diameter and sleeve length >= 18 times bolt diameter."
+        },
+        {
+          "id": "IPLC7",
+          "type": "recall",
+          "ask": "What are the PSME Code rules for elevator hoistway grouping and escalator limits?",
+          "reveal": "Four or more elevators serving the same zone require at least 2 hoistways (max 4 per hoistway); escalators have angle <= 30 deg, width 560 mm to 1.20 m, rated speed <= 38 m/min."
+        },
+        {
+          "id": "IPLC8",
+          "type": "recall",
+          "ask": "Why are steam-line Y-strainers mounted on their sides, and what is the maximum opening on building drain strainer plates?",
+          "reveal": "Steam strainers sit on their sides so condensate drains without pooling and causing water hammer; drain strainer plates allow no opening larger than 1/2 in (12.7 mm) in least dimension for ratproofing."
+        }
+      ]
+    }
+  ]
+}

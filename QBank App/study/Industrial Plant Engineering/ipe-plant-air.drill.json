@@ -1,0 +1,464 @@
+{
+  "id": "ipe-plant-air",
+  "title": "Compressed Air and Industrial Gas Systems",
+  "lesson": "PIPE 11.3 Compressed Air and Industrial Gas Systems",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Compressed Air and Industrial Gas Systems",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "IPA_F1",
+          "type": "recall",
+          "ask": "Site intake FAD from standard air demand",
+          "reveal": "$Q_{\\text{site}} = Q_{\\text{std}}\\left(\\dfrac{P_{\\text{std}}}{P_1}\\right)\\left(\\dfrac{T_1}{T_{\\text{std}}}\\right)$, with absolute pressures and temperatures"
+        },
+        {
+          "id": "IPA_F2",
+          "type": "recall",
+          "ask": "Plant compressed-air design demand with load, simultaneity, leak, and expansion factors",
+          "reveal": "$Q_{\\text{design}} = \\left(\\sum N_i Q_i LF_i\\right) u_{\\text{sim}} (1 + f_{\\text{leak}})(1 + f_{\\text{exp}})$"
+        },
+        {
+          "id": "IPA_F3",
+          "type": "recall",
+          "ask": "Air receiver storage volume for a given hold time and pressure drop",
+          "reveal": "$V = \\dfrac{Q_{\\text{net}}\\,P_{\\text{atm}}\\,t}{P_{\\max} - P_{\\min}}$ ($Q_{\\text{net}}$ in free air rate, consistent time and pressure units)"
+        },
+        {
+          "id": "IPA_F4",
+          "type": "recall",
+          "ask": "Receiver pump-up (charging) time between two pressures",
+          "reveal": "$t_{\\text{pump}} = \\dfrac{V\\,(P_2 - P_1)}{Q_{\\text{FAD}}\\,P_{\\text{atm}}}$"
+        },
+        {
+          "id": "IPA_F5",
+          "type": "recall",
+          "ask": "ASME Section VIII Div. 1 (UG-27) cylindrical shell thickness",
+          "reveal": "$t = \\dfrac{P\\,R}{S\\,E - 0.6\\,P} + C$, where $R$ is inside radius and $E$ is longitudinal weld joint efficiency"
+        },
+        {
+          "id": "IPA_F6",
+          "type": "recall",
+          "ask": "Elementary thin-wall hoop stress shortcut for a cylindrical air receiver",
+          "reveal": "$t = \\dfrac{P\\,D}{2\\,S}$ (or $\\dfrac{P\\,D}{2\\,S\\,E} + C$)"
+        },
+        {
+          "id": "IPA_F7",
+          "type": "recall",
+          "ask": "Industrial air and gas piping minimum wall thickness (up to 232 °C)",
+          "reveal": "$t_m = \\dfrac{P\\,D_o}{2\\,S + 0.8\\,P} + C$, with nominal wall $t = \\tfrac{8}{7}t_m$ for $12.5\\%$ mill tolerance"
+        },
+        {
+          "id": "IPA_F8",
+          "type": "recall",
+          "ask": "Humidity ratio of moist air from vapor partial pressure",
+          "reveal": "$\\omega = 0.622\\,\\dfrac{P_v}{P - P_v}$, where $P_v = \\phi\\,P_{\\text{sat}}(T)$"
+        },
+        {
+          "id": "IPA_F9",
+          "type": "recall",
+          "ask": "Condensate mass removed in an aftercooler and moisture separator",
+          "reveal": "$\\dot{m}_{\\text{cond}} = \\dot{m}_a\\,(\\omega_1 - \\omega_2)$, with $\\dot{m}_a = \\dfrac{(P_1 - P_{v1})Q_1}{R_a T_1}$"
+        },
+        {
+          "id": "IPA_F10",
+          "type": "recall",
+          "ask": "Choked orifice air leak mass flow rate ($P_{\\text{atm}}/P_{\\text{abs}} < 0.5283$)",
+          "reveal": "$\\dot{m}_{\\text{leak}} = C_d\\,A\\,P_{\\text{abs}}\\sqrt{\\dfrac{k}{R\\,T_{\\text{line}}}\\left(\\dfrac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}$"
+        },
+        {
+          "id": "IPA_F11",
+          "type": "recall",
+          "ask": "Board rule of thumb for compressor power reduction from cooler intake air",
+          "reveal": "$1\\%$ power reduction for every $3\\ ^\\circ\\text{C}$ ($5\\ ^\\circ\\text{F}$) drop in inlet air temperature at fixed mass flow"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "IPA_P1",
+          "type": "numeric",
+          "vars": {
+            "N1": { "pick": [6, 8, 10] },
+            "Q1": { "pick": [0.45, 0.50] },
+            "LF1": { "pick": [0.35, 0.40] },
+            "N2": { "pick": [3, 4] },
+            "Q2": { "pick": [0.85, 0.90] },
+            "LF2": { "pick": [0.60, 0.55] },
+            "N3": { "pick": [2, 3] },
+            "Q3": { "pick": [0.60, 0.70] },
+            "LF3": { "pick": [0.80, 0.75] },
+            "u": { "pick": [0.85, 0.80] },
+            "fleak": { "pick": [0.10, 0.12] },
+            "fexp": { "pick": [0.15, 0.20] },
+            "Psite": { "pick": [98.0, 95.0, 100.0] },
+            "Tsite_c": { "pick": [35, 32, 38] }
+          },
+          "calc": {
+            "Qlf": "N1*Q1*LF1 + N2*Q2*LF2 + N3*Q3*LF3",
+            "Qstd": "Qlf*u*(1+fleak)*(1+fexp)",
+            "Qsite": "Qstd*(101.325/Psite)*((Tsite_c+273.15)/293.15)"
+          },
+          "ensure": [
+            "Qsite > Qstd",
+            "Qsite < 15"
+          ],
+          "stem": "A shop operates {{N1}} impact wrenches ({{Q1}} m³/min FAD, LF = {{LF1}}), {{N2}} rotary grinders ({{Q2}} m³/min FAD, LF = {{LF2}}), and {{N3}} clamping stations ({{Q3}} m³/min FAD, LF = {{LF3}}), all rated at standard conditions (101.325 kPa, 20 °C). Apply a simultaneity factor of {{u}}, leakage allowance of {{fleak}}, and expansion margin of {{fexp}}. Site intake air is at {{Psite}} kPa and {{Tsite_c}} °C.",
+          "parts": [
+            {
+              "ask": "Find the sum of the load-factored demands in m³/min.",
+              "hint": "$\\sum N_i Q_i LF_i$",
+              "work": "$\\sum N_i Q_i LF_i = {{N1}}({{Q1}})({{LF1}}) + {{N2}}({{Q2}})({{LF2}}) + {{N3}}({{Q3}})({{LF3}}) = {{Qlf:3}}$ m³/min",
+              "answers": [
+                { "label": "Q_LF", "value": "Qlf", "unit": "m³/min", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Find the design demand at standard conditions in m³/min FAD.",
+              "hint": "$Q_{\\text{std}} = Q_{\\text{LF}}\\,u_{\\text{sim}}(1+f_{\\text{leak}})(1+f_{\\text{exp}})$",
+              "work": "$Q_{\\text{std}} = {{Qlf:3}}({{u}})(1+{{fleak}})(1+{{fexp}}) = {{Qstd:3}}$ m³/min",
+              "answers": [
+                { "label": "Q_std", "value": "Qstd", "unit": "m³/min", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Find the required compressor site intake capacity in m³/min FAD.",
+              "hint": "$Q_{\\text{site}} = Q_{\\text{std}}(101.325/P_{\\text{site}})(T_{\\text{site}}/293.15)$",
+              "work": "$Q_{\\text{site}} = {{Qstd:3}}(101.325/{{Psite}})(({{Tsite_c}}+273.15)/293.15) = {{Qsite:3}}$ m³/min",
+              "answers": [
+                { "label": "Q_site", "value": "Qsite", "unit": "m³/min", "dp": 3 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPA_P2",
+          "type": "numeric",
+          "vars": {
+            "Qnet": { "pick": [9.0, 6.0, 12.0, 15.0] },
+            "t": { "pick": [1.5, 1.0, 2.0] },
+            "Pmax": { "pick": [750, 800, 850] },
+            "Pmin": { "pick": [650, 700] },
+            "Patm": { "pick": [101.325, 100.0] }
+          },
+          "calc": {
+            "dP": "Pmax - Pmin",
+            "Vrec": "Qnet * Patm * t / dP"
+          },
+          "ensure": [
+            "dP >= 50",
+            "Vrec > 2",
+            "Vrec < 40"
+          ],
+          "stem": "An air receiver must supply a net free-air drawdown of {{Qnet}} m³/min FAD for {{t}} min while receiver gauge pressure drops from {{Pmax}} kPa(g) to {{Pmin}} kPa(g). Take atmospheric pressure as {{Patm}} kPa and assume isothermal receiver air.",
+          "parts": [
+            {
+              "ask": "Find the required air receiver volume in m³.",
+              "hint": "$V = \\dfrac{Q_{\\text{net}}\\,P_{\\text{atm}}\\,t}{P_{\\max} - P_{\\min}}$",
+              "work": "$\\Delta P = {{Pmax}} - {{Pmin}} = {{dP:1}}$ kPa; $V = ({{Qnet}})({{Patm}})({{t}})/{{dP:1}} = {{Vrec:2}}$ m³",
+              "answers": [
+                { "label": "V", "value": "Vrec", "unit": "m³", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPA_P3",
+          "type": "numeric",
+          "vars": {
+            "Di": { "pick": [1500, 1200, 1800] },
+            "P": { "pick": [0.85, 0.75, 1.00, 1.20] },
+            "S": { "pick": [138, 110, 120] },
+            "E": { "pick": [0.85, 1.00, 0.70] },
+            "C": { "pick": [1.5, 2.0, 3.0] }
+          },
+          "calc": {
+            "R": "Di / 2",
+            "t_asme": "P * R / (S * E - 0.6 * P) + C",
+            "t_thin": "P * Di / (2 * S * E) + C"
+          },
+          "ensure": [
+            "P < 0.385 * S * E",
+            "t_asme > 3"
+          ],
+          "stem": "A vertical cylindrical air receiver has an inside diameter of {{Di}} mm, internal design pressure of {{P}} MPa, allowable plate stress of {{S}} MPa, longitudinal weld joint efficiency of {{E}}, and corrosion allowance of {{C}} mm.",
+          "parts": [
+            {
+              "ask": "Find the minimum required shell thickness by ASME Section VIII Div. 1 (UG-27) in mm.",
+              "hint": "$t = \\dfrac{P R}{S E - 0.6 P} + C$, with $R = D_i/2$",
+              "work": "$R = {{R:0}}$ mm; $t = \\dfrac{({{P}})({{R:0}})}{({{S}})({{E}}) - 0.6({{P}})} + {{C}} = {{t_asme:2}}$ mm",
+              "answers": [
+                { "label": "t_ASME", "value": "t_asme", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the corresponding thickness using the thin-wall hoop formula with $E$ and $C$ in mm.",
+              "hint": "$t = \\dfrac{P D_i}{2 S E} + C$",
+              "work": "$t_{\\text{thin}} = \\dfrac{({{P}})({{Di}})}{2({{S}})({{E}})} + {{C}} = {{t_thin:2}}$ mm",
+              "answers": [
+                { "label": "t_thin", "value": "t_thin", "unit": "mm", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPA_P4",
+          "type": "numeric",
+          "vars": {
+            "Vtank": { "pick": [22, 15, 25] },
+            "Pg1": { "pick": [19, 15, 10] },
+            "Pg2": { "pick": [30, 28, 25] },
+            "Qfad": { "pick": [4.306, 5.0, 6.0] },
+            "Patm": { "pick": [1.01, 1.01325] }
+          },
+          "calc": {
+            "dP": "Pg2 - Pg1",
+            "dVfree": "Vtank * dP / Patm",
+            "t_min": "dVfree / Qfad"
+          },
+          "ensure": [
+            "dP >= 5",
+            "t_min > 5"
+          ],
+          "stem": "A compressor delivering {{Qfad}} m³/min of free air charges a {{Vtank}} m³ air reservoir from {{Pg1}} bar(g) to {{Pg2}} bar(g) at constant temperature, with atmospheric pressure {{Patm}} bar.",
+          "parts": [
+            {
+              "ask": "Find the free-air volume required to raise the tank pressure in m³.",
+              "hint": "$\\Delta V_{\\text{free}} = V\\,\\dfrac{P_2 - P_1}{P_{\\text{atm}}}$",
+              "work": "$\\Delta V_{\\text{free}} = ({{Vtank}})({{Pg2}} - {{Pg1}})/{{Patm}} = {{dVfree:2}}$ m³",
+              "answers": [
+                { "label": "ΔV_free", "value": "dVfree", "unit": "m³", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the pump-up time in minutes.",
+              "hint": "$t = \\Delta V_{\\text{free}} / Q_{\\text{FAD}}$",
+              "work": "$t = {{dVfree:2}} / {{Qfad}} = {{t_min:2}}$ min",
+              "answers": [
+                { "label": "t", "value": "t_min", "unit": "min", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPA_P5",
+          "type": "numeric",
+          "vars": {
+            "Q1": { "pick": [15.0, 12.0, 20.0] },
+            "RH1": { "pick": [0.80, 0.75, 0.85] },
+            "P2": { "pick": [800, 700, 900] },
+            "P1": { "pick": [101.325] },
+            "T1c": { "pick": [32] },
+            "Psat1": { "pick": [4.758] },
+            "Psat2": { "pick": [5.627] }
+          },
+          "calc": {
+            "Pv1": "RH1 * Psat1",
+            "Pa1": "P1 - Pv1",
+            "mda": "Pa1 * Q1 / (0.287 * (T1c + 273.15))",
+            "w1": "0.622 * Pv1 / (P1 - Pv1)",
+            "w2": "0.622 * Psat2 / (P2 - Psat2)",
+            "mcond_hr": "mda * (w1 - w2) * 60"
+          },
+          "ensure": [
+            "w1 > w2",
+            "mcond_hr > 5"
+          ],
+          "stem": "An air compressor takes in {{Q1}} m³/min of ambient air at {{P1}} kPa, {{T1c}} °C ($P_{\\text{sat}} = {{Psat1}}$ kPa), and {{RH1}} relative humidity (as a fraction). It compresses the air to {{P2}} kPa abs and cools it in an aftercooler to 35 °C ($P_{\\text{sat}} = {{Psat2}}$ kPa) where it leaves saturated. Take $R_a = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$.",
+          "parts": [
+            {
+              "ask": "Find the dry air mass flow rate in kg/min.",
+              "hint": "$\\dot{m}_a = \\dfrac{(P_1 - \\phi_1 P_{\\text{sat},1})Q_1}{R_a T_1}$",
+              "work": "$P_{v1} = {{Pv1:3}}$ kPa; $\\dot{m}_a = \\dfrac{({{Pa1:3}})({{Q1}})}{0.287(305.15)} = {{mda:3}}$ kg/min",
+              "answers": [
+                { "label": "ṁ_a", "value": "mda", "unit": "kg/min", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Find the rate of moisture condensed in the aftercooler in kg/h.",
+              "hint": "$\\dot{m}_{\\text{cond}} = \\dot{m}_a(\\omega_1 - \\omega_2) \\times 60$",
+              "work": "$\\omega_1 = {{w1:5}}$, $\\omega_2 = {{w2:5}}$; $\\dot{m}_{\\text{cond}} = {{mda:3}}({{w1:5}} - {{w2:5}})(60) = {{mcond_hr:2}}$ kg/h",
+              "answers": [
+                { "label": "ṁ_cond", "value": "mcond_hr", "unit": "kg/h", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IPA_P6",
+          "type": "numeric",
+          "vars": {
+            "d_mm": { "pick": [3.0, 2.0, 4.0, 5.0] },
+            "Pg": { "pick": [700, 600, 800] },
+            "Cd": { "pick": [0.65, 0.61] },
+            "sp_kw": { "pick": [6.5, 6.0, 7.0] },
+            "hrs": { "pick": [6000, 5000, 8000] },
+            "rate": { "pick": [10.5, 9.5, 11.0] }
+          },
+          "calc": {
+            "Pabs": "(Pg + 101.325) * 1000",
+            "A": "pi / 4 * (d_mm / 1000)^2",
+            "m_leak": "Cd * A * Pabs * sqrt((1.4 / (287 * 303.15)) * (2 / 2.4)^6)",
+            "rho_atm": "101325 / (287 * 298.15)",
+            "Q_leak": "m_leak / rho_atm * 60",
+            "Pwaste": "Q_leak * sp_kw",
+            "cost": "Pwaste * hrs * rate"
+          },
+          "ensure": [
+            "Q_leak > 0.1",
+            "cost > 10000"
+          ],
+          "stem": "A compressed-air leak equivalent to a {{d_mm}} mm diameter orifice ($C_d = {{Cd}}$) discharges from a {{Pg}} kPa(g) header at 30 °C to ambient air ($101.325$ kPa, $25$ °C). Compressor specific power is {{sp_kw}} kW per m³/min FAD, operating {{hrs}} h/yr at PHP {{rate}}/kWh.",
+          "parts": [
+            {
+              "ask": "Find the free-air leak rate in m³/min FAD.",
+              "hint": "Choked flow ($k=1.4$, $R=287$ J/kg·K); divide $\\dot{m}_{\\text{leak}}$ by $\\rho_{\\text{atm}}$",
+              "work": "$\\dot{m}_{\\text{leak}} = {{m_leak:5}}$ kg/s; $Q_{\\text{leak}} = ({{m_leak:5}}/{{rho_atm:4}})(60) = {{Q_leak:3}}$ m³/min",
+              "answers": [
+                { "label": "Q_leak", "value": "Q_leak", "unit": "m³/min", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Find the wasted compressor power in kW.",
+              "hint": "$P_{\\text{waste}} = Q_{\\text{leak}} \\times \\text{specific power}$",
+              "work": "$P_{\\text{waste}} = {{Q_leak:3}} \\times {{sp_kw}} = {{Pwaste:2}}$ kW",
+              "answers": [
+                { "label": "P_waste", "value": "Pwaste", "unit": "kW", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the annual electricity cost of the leak in PHP/yr.",
+              "hint": "$\\text{Cost} = P_{\\text{waste}} \\times \\text{hours} \\times \\text{rate}$",
+              "work": "$\\text{Cost} = {{Pwaste:2}}({{hrs}})({{rate}}) = {{cost:0}}$ PHP/yr",
+              "answers": [
+                { "label": "Cost", "value": "cost", "unit": "PHP/yr", "dp": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "IPA_T1",
+          "type": "recall",
+          "ask": "Free Air Delivered (FAD)",
+          "reveal": "The actual volume flow rate delivered by a compressor, converted to the ambient pressure and temperature at the compressor intake."
+        },
+        {
+          "id": "IPA_T2",
+          "type": "recall",
+          "ask": "Load factor vs. simultaneity (diversity) factor in plant air demand",
+          "reveal": "Load factor is the fraction of cycle time one tool draws air; simultaneity factor ($\\le 1$) is the fraction of load-factored tools running together at peak plant demand."
+        },
+        {
+          "id": "IPA_T3",
+          "type": "recall",
+          "ask": "Unloader",
+          "reveal": "A compressor control device that relieves cylinder pressure during startup or holds intake valves open / closes the inlet at $P_{\\max}$ so the compressor idles without stopping the motor."
+        },
+        {
+          "id": "IPA_T4",
+          "type": "recall",
+          "ask": "Aftercooler",
+          "reveal": "A heat exchanger downstream of the final compressor stage that cools hot compressed air near ambient temperature primarily to condense out moisture."
+        },
+        {
+          "id": "IPA_T5",
+          "type": "recall",
+          "ask": "Pressure Dew Point (PDP)",
+          "reveal": "The temperature at which compressed air becomes saturated and begins to condense liquid water at its operating line pressure."
+        },
+        {
+          "id": "IPA_T6",
+          "type": "recall",
+          "ask": "Desiccant (regenerative) dryer",
+          "reveal": "A twin-tower dryer using solid adsorbents (activated alumina, silica gel, or molecular sieve) to reach $-40\\ ^\\circ\\text{C}$ to $-70\\ ^\\circ\\text{C}$ PDP while alternating drying and regeneration."
+        },
+        {
+          "id": "IPA_T7",
+          "type": "recall",
+          "ask": "Coalescing filter vs. activated carbon filter",
+          "reveal": "A coalescing filter merges sub-micron oil and water aerosols into droplets that drain; an activated carbon filter adsorbs hydrocarbon oil vapor."
+        },
+        {
+          "id": "IPA_T8",
+          "type": "recall",
+          "ask": "ISO 8573-1:2010 class notation [Solid : Water : Oil]",
+          "reveal": "International air purity standard ranking Solid particle counts/mass, Water pressure dew point (Class 4 = $+3\\ ^\\circ\\text{C}$, Class 2 = $-40\\ ^\\circ\\text{C}$, Class 1 = $-70\\ ^\\circ\\text{C}$), and Total Oil."
+        },
+        {
+          "id": "IPA_T9",
+          "type": "recall",
+          "ask": "Ring-main header",
+          "reveal": "A closed-loop distribution main feeding branches from two directions, cutting pressure drop up to 75% and allowing sectional valve isolation."
+        },
+        {
+          "id": "IPA_T10",
+          "type": "recall",
+          "ask": "Condensate drip leg and top-takeoff gooseneck",
+          "reveal": "A sloped header (1:100 in flow direction) feeds tools from a top-mounted $180^\\circ$ gooseneck while gravity drains water into full-diameter bottom drip legs with strainers and auto traps."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "IPA_Q1",
+          "type": "recall",
+          "ask": "What pressure are plant air headers kept at to serve 70 to 90 psig pneumatic tools?",
+          "reveal": "**110 to 130 psig** so that tools still receive 70 to 90 psig after dryer, filter, header, and hose pressure losses."
+        },
+        {
+          "id": "IPA_Q2",
+          "type": "recall",
+          "ask": "What two mandatory fittings must every compressed air receiver have?",
+          "reveal": "A **safety (pressure relief) valve** set at or below MAWP (with no shutoff between vessel and valve) and a **bottom drain valve** for condensed water and oil."
+        },
+        {
+          "id": "IPA_Q3",
+          "type": "recall",
+          "ask": "Why can a refrigerated air dryer not produce a Pressure Dew Point below +2 to +3 °C?",
+          "reveal": "Water freezes at $0\\ ^\\circ\\text{C}$, so cooling below $+2\\text{ to }+3\\ ^\\circ\\text{C}$ forms ice inside the evaporator heat exchanger and blocks airflow."
+        },
+        {
+          "id": "IPA_Q4",
+          "type": "recall",
+          "ask": "Why does compressing humid air cause water to condense in the aftercooler even though compressor discharge temperature is high?",
+          "reveal": "$P_{\\text{sat}}(T)$ depends only on temperature, not total pressure; compressing raises water partial pressure roughly by the pressure ratio, so once the aftercooler cools the air back near ambient, $P_v$ exceeds $P_{\\text{sat}}(T_2)$."
+        },
+        {
+          "id": "IPA_Q5",
+          "type": "recall",
+          "ask": "Give the pipe color codes for compressed air, gases, acetylene, ammonia, and fire lines under Philippine board conventions.",
+          "reveal": "Air: **light blue**; general gases: **yellow ochre**; acetylene: **orange** (PD 1096); ammonia: **yellow** (new PSME Code); fire fighting: **safety red**."
+        },
+        {
+          "id": "IPA_Q6",
+          "type": "recall",
+          "ask": "Why are unalloyed copper and brass banned in acetylene and ammonia piping, and oil banned in oxygen piping?",
+          "reveal": "Acetylene forms explosive **copper acetylide** with $>62\\%$ Cu; moist ammonia corrodes copper/brass; oil autoignites violently in pure pressurized oxygen."
+        },
+        {
+          "id": "IPA_Q7",
+          "type": "recall",
+          "ask": "What modern instrument locates compressed air leaks in noisy plants, and why does it work?",
+          "reveal": "An **ultrasonic (acoustic) leak detector**, which picks up high-frequency ($\\sim 40\\text{ kHz}$) turbulence from choked orifice leaks above audible factory noise."
+        },
+        {
+          "id": "IPA_Q8",
+          "type": "recall",
+          "ask": "How much does compressor power drop for each 3 °C reduction in intake air temperature?",
+          "reveal": "**1 percent** per $3\\ ^\\circ\\text{C}$ ($5\\ ^\\circ\\text{F}$) drop at a fixed mass flow rate, because cooler intake air is denser."
+        }
+      ]
+    }
+  ]
+}
