@@ -282,3 +282,22 @@ All 6 Thermodynamics 2 packs (`P2A.2` to `P2A.7`) were already written (`P2A.1` 
 Checks: `pack_lint.py --vault` passes with **0 errors, 0 warnings** on `P2A.2`, `P2A.3`, and `P2A.6` (matching `P2A.4`, `P2A.5`, and `P2A.7`). No drill (Thermodynamics 2 is not a drill subject).
 
 To file on the PC: copy the 3 updated packs and 5 new figures from `_CONTEXT/cloud-results/packs-thermo2-finish/Thermodynamics 2/` into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`, then run `writing_ladder.py`, lint, build, and tests.
+
+## Job 19: Materials Science packs D3D.3 to D3D.5 (cloud, 2026-12-02, done)
+
+Branch `antigravity/materials-science-packs`. Folder `packs-materials-science/Materials Science and Engineering/` (completing the set alongside D3D.1 and D3D.2 from PR 17; 57 new figures for D3D.3 to D3D.5 in `Images/`, 87 total in the folder), plus `OVERVIEW-ROWS.md` for `D3D.0 Course Overview.md`.
+
+Packs finished (MDSP ROADMAP 4.3 to 4.5, Mode B):
+- `D3D.3 Mechanical Properties, Dislocations and Strengthening.md` (10,245 words, 21 figures `4.3-01` to `4.3-21`, 14 Python-verified worked examples in `_work/d3d3/solve.py`).
+- `D3D.4 Phase Diagrams, Phase Transformations and Heat Treatment.md` (11,935 words, 16 figures `4.4-01` to `4.4-16`, 13 Python-verified worked examples in `_work/d3d4/solve/s01.py`).
+- `D3D.5 Engineering Materials and Corrosion.md` (11,947 words, 20 figures `4.5-01` to `4.5-20`, 11 Python-verified worked examples in `_work/d3d5/solve.py`).
+
+Sources: Mode B (no materials science textbook text on Drive). Standard texts (Callister & Rethwisch, Askeland, Smith & Hashemi, Faires, ASM Handbook) are cited by chapter title only; Appendix C of each pack notes that page numbers were not checked in the cloud.
+
+Checks: `pack_lint.py` shows only the accepted `no slide/page citations found` error on each of D3D.3 to D3D.5 (0 image, math, or footnote warnings; only the 2 cross-course links to `M1C.0` and `D3B.2` when linted against `packs-materials-science`, which exist in `notes/`). `declaude_lint.py` targeted edits applied; 0 em dashes in all three packs.
+
+Bank notes recorded in `packs-materials-science/_work/card-findings.md` (not edited in `bank/`):
+- `MD|MD Terms Refresher|54` (mild steel UTS > UCS), `MD|MD Elements & MCQ|922` (Curie temperature 723 deg C vs 768-770 deg C), `MD|MD Elements & MCQ|969, 970, 808, 912` (decimal vs percent transcription), `MD|Pang Malakasang MD Elements 08|4` (white cast iron tensile/compressive strength swapped) and `3` (cementite iron keyed as malleable instead of white cast iron), `MD|MD Elements & MCQ|1007` (graphite keyed as best conductor), `MD|MDSP IBONG|887` (`Ax7XXX` typo).
+
+To file on the PC: copy D3D.3 to D3D.5 and `Images/4.3-*`, `4.4-*`, `4.5-*` into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, apply `OVERVIEW-ROWS.md` to `D3D.0 Course Overview.md`, run `writing_ladder.py`, then lint, build and tests. No drill (not a drill subject).
+>>>>>>> origin/antigravity/materials-science-packs
