@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-06 21:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-06 21:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,19 +9,20 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261206-210039** (built 2026-12-06T13:00:39.012Z, minShell 2, 1731 files); note: Synced from the PC
+- web/manifest.json version **20261206-213027** (built 2026-12-06T13:30:27.348Z, minShell 2, 1780 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-06 21:00
-- phone-edits.json from 2026-12-06 21:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-06 21:32
+- phone-edits.json from 2026-12-06 21:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-06 21:05): 6682 questions found, 659 already in the bank, 6015 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-06 21:35): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 152 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261206-210039 (was 20261206-204017); note: Synced from the PC
-- vault reading packs: 144 -> 152
+- added `tools/rename_packs.py` (md5 9a3bec91fef732891b9e4e3c4dadbeef)
+- added `tools/topic_web.py` (md5 5cd4521f1fa8d10274d69c044148b2b4)
+- app published as version 20261206-213027 (was 20261206-210039); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -82,6 +83,7 @@
 | tools/read-reviewers.ps1 | 7b544ce57ffec812b69db30bc7879ee3 | 2026-11-15 02:16 |
 | tools/reextract.py | 9bb94c3f15862c7ca2b6025816ba84fc | 2026-08-09 04:36 |
 | tools/rename-to-me-review.ps1 | 5e069b1073c7abe3fe34880c3f7822b7 | 2026-11-24 16:18 |
+| tools/rename_packs.py | 9a3bec91fef732891b9e4e3c4dadbeef | 2026-12-06 21:38 |
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
@@ -92,6 +94,7 @@
 | tools/test-logic.js | 154d61239ec2a5ad6b3d12c88f63dc47 | 2026-11-26 23:49 |
 | tools/test-ui.js | 64ea7123e8b4b797bcd4dab521b9a98f | 2026-11-28 04:44 |
 | tools/topic_brief.py | a667edac6d10e11931aad10d67bc9dbf | 2026-11-26 23:10 |
+| tools/topic_web.py | 5cd4521f1fa8d10274d69c044148b2b4 | 2026-12-06 21:38 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | a928d92e4841571c7ad83b5286e202cc | 2026-11-26 23:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |

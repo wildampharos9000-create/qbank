@@ -1986,3 +1986,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-12-06 21:15
 - app published as version 20261206-210039 (was 20261206-204017); note: Synced from the PC
 - vault reading packs: 144 -> 152
+
+## 2026-12-06 21:45
+- added `tools/rename_packs.py` (md5 9a3bec91fef732891b9e4e3c4dadbeef)
+- added `tools/topic_web.py` (md5 5cd4521f1fa8d10274d69c044148b2b4)
+- app published as version 20261206-213027 (was 20261206-210039); note: Synced from the PC
