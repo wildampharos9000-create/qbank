@@ -19,23 +19,23 @@ A course is **next** when it is the first one in this order with no reading pack
 | 11 | Year 2, semester 2 | Basic Electrical Engineering | 86 | 0 | 0 | 0 | no pack yet |
 | 12 | Year 2, semester 2 | Computer Fundamentals and Programming | 5 | 0 | 0 | 0 | no pack yet |
 | 13 | Year 2, semester 2 | Engineering Data Analysis | 503 | 0 | 0 | 0 | no pack yet |
-| 14 | Year 2, semester 2 | Engineering Management | 232 | 0 | 0 | 0 | no pack yet |
+| 14 | Year 2, semester 2 | Engineering Management | 232 | 5 | 0 | 0 | 5 pack(s) written |
 | 15 | Year 2, semester 2 | Statics of Rigid Bodies | 276 | 8 | 0 | 0 | 8 pack(s) written |
-| 16 | Year 2, semester 2 | Thermodynamics 2 | 404 | 3 | 0 | 0 | 3 pack(s) written |
+| 16 | Year 2, semester 2 | Thermodynamics 2 | 404 | 5 | 0 | 0 | 5 pack(s) written |
 | 17 | Year 2, semester 2 | Workshop Theory and Practice | 140 | 0 | 0 | 0 | no pack yet |
 | 18 | Year 3, semester 1 | Basic Electronics | 31 | 0 | 0 | 0 | no pack yet |
 | 19 | Year 3, semester 1 | DC and AC Machinery (DC & AC Machinery) | 68 | 0 | 0 | 0 | no pack yet |
 | 20 | Year 3, semester 1 | Dynamics of Rigid Bodies | 730 | 0 | 0 | 0 | no pack yet |
-| 21 | Year 3, semester 1 | Engineering Economics | 1014 | 0 | 0 | 0 | no pack yet |
-| 22 | Year 3, semester 1 | Fluid Mechanics | 764 | 1 | 0 | 0 | 1 pack(s) written |
+| 21 | Year 3, semester 1 | Engineering Economics | 1014 | 5 | 0 | 0 | 5 pack(s) written |
+| 22 | Year 3, semester 1 | Fluid Mechanics | 764 | 8 | 0 | 0 | 8 pack(s) written |
 | 23 | Year 3, semester 1 | Heat Transfer | 421 | 1 | 0 | 0 | 1 pack(s) written |
 | 24 | Year 3, semester 1 | Machine Shop Theory | 829 | 0 | 0 | 0 | no pack yet |
-| 25 | Year 3, semester 1 | Mechanics of Deformable Bodies | 881 | 1 | 0 | 0 | 1 pack(s) written |
+| 25 | Year 3, semester 1 | Mechanics of Deformable Bodies | 881 | 9 | 0 | 0 | 9 pack(s) written |
 | 26 | Year 3, semester 1 | Vibration Engineering | 35 | 0 | 0 | 0 | no pack yet |
 | 27 | Year 3, semester 2 | Combustion Engineering | 488 | 2 | 0 | 0 | 2 pack(s) written |
-| 28 | Year 3, semester 2 | Fluid Machineries | 663 | 2 | 0 | 0 | 2 pack(s) written |
-| 29 | Year 3, semester 2 | Machine Elements | 207 | 0 | 0 | 0 | no pack yet |
-| 30 | Year 3, semester 2 | Materials Science and Engineering for ME (Materials Science & Engineering for ME) | 1103 | 0 | 0 | 0 | no pack yet |
+| 28 | Year 3, semester 2 | Fluid Machineries | 663 | 6 | 0 | 0 | 6 pack(s) written |
+| 29 | Year 3, semester 2 | Machine Elements | 207 | 5 | 0 | 0 | 5 pack(s) written |
+| 30 | Year 3, semester 2 | Materials Science and Engineering for ME (Materials Science & Engineering for ME) | 1103 | 5 | 0 | 0 | 5 pack(s) written |
 | 31 | Year 3, semester 2 | Refrigeration Systems (Refrigeration System) | 1383 | 2 | 0 | 0 | 2 pack(s) written |
 | 32 | Year 3, semester 2 | Renewable Energy and Energy Management (ME Elective 1) | 0 | 0 | 0 | 0 | no pack yet |
 | 33 | Year 4, semester 1 | Air-conditioning and Ventilation Systems (Airconditioning and Ventilation System) | 599 | 1 | 0 | 0 | 1 pack(s) written |
@@ -49,7 +49,7 @@ A course is **next** when it is the first one in this order with no reading pack
 | 41 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
 | 42 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
 
-Written packs: 103; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 144; lesson drills: 39; reviewers (on hold): 11.
 
 ## Next course: Engineering Drawing (Year 1, semester 2)
 

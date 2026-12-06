@@ -294,3 +294,13 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - John asked to stop after one pack. The P2A.4 (refrigeration) and P2A.6 (compressible flow) writers were stopped. Their partial work was moved out of the vault to `_Archive\Old work files\scripts-2026-11-28-thermo2-partial\` (P2A.6: an unchecked full draft, 14,570 words, plus 13 figures; P2A.4: 11 figures). Their work folders `scripts-2026-11-29-thermo2-P2A.4` and `-P2A.6` hold the extracted text and solver scripts. P2A.7 was not started.
 - Updated `P2A.0 Course Overview.md` (pack table, organization, exergy pointer to P1.8) and rebuilt `WRITING-LADDER.md`. Added "Chart-reading workflow" to `CONTENT-TYPES.md`.
 - Checks: qbank_lint PASS, build-data (103 packs, 1,012 figures), test-logic ALL PASS, test-ui: P2A.5 clean; 2 old known failures remain (Calculus 2 row marked as article; P1.3 KaTeX string).
+
+
+## 2026-12-06 (Antigravity): Applied `PC-PENDING` and merged remote PRs #21, #23, #24
+- **Applied `PC-PENDING`:** Staged 39 Claude cloud reading packs (+ 566 figures and 8 Course Overviews) applied to `READINGS\` via `APPLY-CLOUD-FILES.bat` (`605` files added, old copies archived).
+- **Merged & filed PRs #21, #23, #24:**
+  - PR #21: `QBank App\skills\reading-pack-builder\SKILL.md` YAML frontmatter fix.
+  - PR #23 (Thermodynamics 2): Filed updated `P2A.2`, `P2A.3`, `P2A.6` and 5 PNG figures (`2.2-11`, `2.2-12`, `2.3-37`, `2.3-38`, `2.6-16`) into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\` (archived replaced files to `_Archive\Replaced-by-PR23-24-2026-12-06\`). Checked `_Archive\Old work files\`; `2026-11-27` folders only held topic briefs, no partial pack drafts to merge back.
+  - PR #24 (Materials Science): Filed `D3D.3`, `D3D.4`, `D3D.5` and 57 PNG figures (`4.3-*`..`4.5-*`) into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, and updated `D3D.0 Course Overview.md`.
+  - PR #15 (`STUDY-ROADMAP.md`) abandoned per John; PR #22 superseded by #24.
+- **Closing checks:** `writing_ladder.py` (42 courses, 23 with packs), `qbank_lint.py` (0 HARD violations, 185 tracked warnings), `build-data.js` (24,537 questions, 144 packs, 1,629 WebP figures, 39 drills, 11 reviewer notes), `test-logic.js` (ALL PASS), `test-ui.js` (only the 2 known data-only failures: `Calculus 2` row and `P1.3` KaTeX). John will run `SYNC.bat` himself.

@@ -5,7 +5,7 @@ This is the single live context, status, open-items, and handoff document for Jo
 ## 1. Session Lock and Links
 
 - **Who is working now:** nobody
-- **Last updated:** 2026-12-06 by Antigravity (Gemini 4 Neon)
+- **Last updated:** 2026-12-06 by Antigravity (Gemini 4 Hydrogen)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
   - `wildampharos9000-create/qbank` (private, main project, branch `main`)
@@ -49,10 +49,10 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
   - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
   - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics), with `M`/`P`/`D` prerequisite ladder codes.
 - **Study vault and phone app:**
-  - PC `READINGS` currently holds **102 reading packs** across 19 of 42 courses (and 39 lesson drills in `QBank App\study\`).
-  - **39 Claude cloud reading packs** (+ 566 figures and 8 updated Course Overviews across 8 courses) are staged in `QBANK\_CONTEXT\PC-PENDING\` waiting to be applied to `READINGS\` via `QBank App\APPLY-CLOUD-FILES.bat`.
-  - Note on today's sync: when the PC came back online on `2026-12-06 11:50`, the scheduled "QBank Sync" pushed commits `5b60c131` and `28ccc289`, which temporarily removed the 39 cloud packs from GitHub `app/` and `notes/` because `READINGS\` on the PC did not have them yet. Nothing was lost; all 39 packs remain safely in `PC-PENDING\` and `cloud-results\`, and applying `PC-PENDING` restores them on the next sync.
-  - **Unmerged Antigravity remote work:** 3 finished Materials Science packs (`D3D.3` to `D3D.5`, 57 figures) and 3 polished Thermodynamics 2 packs (`P2A.2`, `P2A.3`, `P2A.6`, 5 figures) are waiting in open GitHub PRs #23 and #24.
+  - `READINGS\` on the PC now holds **144 reading packs** across **23 of 42 courses** (plus **1,629 WebP figures**, **39 lesson drills** with 1,521 items in `QBank App\study\`, and **11 reviewer notes**).
+  - `PC-PENDING` (`39` Claude cloud packs, `566` figures, `8` Course Overviews) and remote PRs **#21** (`reading-pack-builder` skill fix), **#23** (Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6` + 5 figures), and **#24** (Materials Science `D3D.3`–`D3D.5` + 57 figures + `D3D.0` overview) are all merged and filed into `READINGS\`.
+  - `build-data.js`, `qbank_lint.py` (0 hard violations), `test-logic.js` (ALL PASS), and `test-ui.js` (only the 2 known data-only failures) all ran cleanly after filing. John will run `SYNC.bat` himself to push to the phone app.
+  - **Skipped/superseded remote PRs:** PR **#22** (superseded by #24; ready to close on GitHub) and PR **#15** (`STUDY-ROADMAP.md`, abandoned per John on 2026-12-06).
 - **Native Android app (`qbank-aistudio`):** Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` are complete. Next is Phase 10a (bank problem cards as keypad drill items), then 10b to 10d, coded by Google AI Studio. Its bundled data predates the 39 cloud packs (refresh with `tools/sync_from_qbank.py` when John wants).
 - **Local Git checkout (`QBANK`):** Repaired on `2026-12-06`. Google Drive had created duplicate conflict ref files inside `.git\refs\` (`main (1)`, `main(1)`, `remotes/origin/main (1)`, `remotes/origin/main(1)`), causing local `main` to sit on an orphan commit chain and `git-save.ps1` to fail every 30 minutes. The conflict refs were archived to `_Archive\Git-conflict-refs-2026-12-06\`, the old orphan head was saved on branch `backup/local-orphan-2026-12-06`, and local `main` was cleanly reset onto `origin/main` (`28ccc289`).
 
@@ -74,7 +74,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 | PR | Branch | Status | Summary |
 |---|---|---|---|
 | **#8–#14** | `claude/project-thread-snoq7y` | Merged | Wrote reading packs and figures into `_CONTEXT/cloud-results/`: Thermodynamics 2 (`P2A.4`, `P2A.6`, `P2A.7`), Fluid Mechanics (`P2B.2`–`P2B.8`), Fluid Machineries (`P3C.3`–`P3C.6`), Mechanics of Deformable Bodies (`D3B.2`–`D3B.9`), Machine Elements (`D4A.1`–`D4A.5`), Engineering Economics (`M5B.1`–`M5B.5`), Engineering Management (`M6.1`–`M6.5`). |
-| **#15** | `claude/project-thread-a7r8jt` | **OPEN** | Adds `_CONTEXT/cloud-results/study-roadmap/STUDY-ROADMAP.md` (`build.py`, `render.py`): full curriculum subtopic checklist and prerequisite chain. Optional merge. |
+| **#15** | `claude/project-thread-a7r8jt` | **ABANDONED** | Adds `_CONTEXT/cloud-results/study-roadmap/STUDY-ROADMAP.md` (`build.py`, `render.py`). Abandoned per John (2026-12-06). |
 | **#16** | `claude/project-thread-snoq7y` | Merged | Saved Materials Science `D3D.1`–`D3D.2` finished + `D3D.3`–`D3D.5` partial scratch drafts and findings when John paused the run on 2026-11-30 11:00 UTC. |
 | **#17** | `claude/project-thread-snoq7y` | Merged | Filed all 39 completed cloud packs (566 figures, 8 overviews) into GitHub `notes/` and `app/` (version `20261130-234822`). |
 | **#18** | `claude/project-thread-xrmyky` | Merged | Wrote the complete Claude to Antigravity handover in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (and Drive copy). |
@@ -90,10 +90,10 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 
 | PR | Branch (Commit) | Status | Contents & Checks | Action on PC |
 |---|---|---|---|---|
-| **#21** | `antigravity/handover-setup-2026-12-02` (`bbec444c`) | **OPEN** | Fixes YAML frontmatter syntax error in `QBank App/skills/reading-pack-builder/SKILL.md` (unquoted colon in `description`), verifies cloud toolchain, and notes `agents-antigravity/*.md` PC tool-name mismatch in Cloud. | **Merge** into `main` |
-| **#22** | `antigravity/materials-science-d3d3-d3d5` (`89375719`) | **OPEN** | Earlier Antigravity remote draft of `D3D.3`–`D3D.5` (2,534 insertions). | **Close without merging** (superseded by PR #24) |
-| **#23** | `antigravity/thermo2-finish` (`516fbd1c`) | **OPEN** | Finishes missing items on Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6`: adds Solving Guides, quick-fact callouts, and 5 PNG figures (`2.2-11`, `2.2-12`, `2.3-37`, `2.3-38`, `2.6-16`) in `_CONTEXT/cloud-results/packs-thermo2-finish/`. `pack_lint.py` passes with 0 errors, 0 warnings. | **Merge** and copy updated packs + 5 PNGs to `READINGS\...\Thermodynamics 2\` |
-| **#24** | `antigravity/materials-science-packs` (`9cfd2100`) | **OPEN** | Completes Materials Science `D3D.3` (10,245 words, 21 figs), `D3D.4` (11,935 words, 16 figs), `D3D.5` (11,947 words, 20 figs) in `_CONTEXT/cloud-results/packs-materials-science/` with Python solver scripts, `OVERVIEW-ROWS.md`, and bank findings (`_work/card-findings.md`). `pack_lint.py` shows only the accepted Mode B `no slide/page citations found` error. | **Merge** and copy `D3D.3`–`D3D.5` + 57 PNGs (`4.3-*`..`4.5-*`) + overview rows into `READINGS\...\Materials Science and Engineering\` |
+| **#21** | `antigravity/handover-setup-2026-12-02` (`bbec444c`) | **MERGED** | Fixes YAML frontmatter syntax error in `QBank App/skills/reading-pack-builder/SKILL.md` (unquoted colon in `description`), verifies cloud toolchain, and notes `agents-antigravity/*.md` PC tool-name mismatch in Cloud. | Merged into `main` (2026-12-06) |
+| **#22** | `antigravity/materials-science-d3d3-d3d5` (`89375719`) | **SUPERSEDED** | Earlier Antigravity remote draft of `D3D.3`–`D3D.5` (2,534 insertions). | Close without merging on GitHub (superseded by #24) |
+| **#23** | `antigravity/thermo2-finish` (`516fbd1c`) | **MERGED** | Finishes missing items on Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6`: adds Solving Guides, quick-fact callouts, and 5 PNG figures (`2.2-11`, `2.2-12`, `2.3-37`, `2.3-38`, `2.6-16`) in `_CONTEXT/cloud-results/packs-thermo2-finish/`. | Merged and filed into `READINGS\...\Thermodynamics 2\` (2026-12-06) |
+| **#24** | `antigravity/materials-science-packs` (`9cfd2100`) | **MERGED** | Completes Materials Science `D3D.3` (10,245 words, 21 figs), `D3D.4` (11,935 words, 16 figs), `D3D.5` (11,947 words, 20 figs) in `_CONTEXT/cloud-results/packs-materials-science/` with Python solver scripts, `OVERVIEW-ROWS.md`, and bank findings (`_work/card-findings.md`). | Merged and filed `D3D.3`–`D3D.5` + 57 PNGs + `D3D.0` rows into `READINGS\...\Materials Science and Engineering\` (2026-12-06) |
 
 *Note on remote Antigravity edits unable to push:* Any remote Antigravity conversation edits that were not pushed to a GitHub branch remain only in their respective remote chat transcripts and are not in the `qbank` repository. Only the four branches above (`#21`–`#24`) reached GitHub.
 
@@ -101,38 +101,11 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 
 ## 5. Immediate Next Steps on PC (Exact Order)
 
-### Step 1: Apply `PC-PENDING` (39 Claude cloud packs + 566 figures + 8 Course Overviews)
-Staged in `QBANK\_CONTEXT\PC-PENDING\ME REVIEW\` with SHA-256 verification in `MANIFEST.json`:
-
-| Course folder (under `Desktop\ME REVIEW\READINGS\`) | New packs | New figures (`Images\`) | Replaced overview |
-|---|---|---|---|
-| `PIPE\Thermodynamics 2\` | `P2A.4`, `P2A.6`, `P2A.7` | 39 | `P2A.0 Course Overview.md` |
-| `PIPE\Fluid Mechanics\` | `P2B.2` to `P2B.8` | 95 | `P2B.0 Course Overview.md` |
-| `PIPE\Fluid Machineries\` | `P3C.3` to `P3C.6` | 43 | `P3C.0 Course Overview.md` |
-| `MDSP\Mechanics of Deformable Bodies\` | `D3B.2` to `D3B.9` | 111 | `D3B.0 Course Overview.md` |
-| `MDSP\Machine Elements\` | `D4A.1` to `D4A.5` | 75 | `D4A.0 Course Overview.md` |
-| `MDSP\Materials Science and Engineering\` | `D3D.1`, `D3D.2` | 30 | `D3D.0 Course Overview.md` |
-| `MESL\Engineering Economics\` | `M5B.1` to `M5B.5` | 79 | `M5B.0 Course Overview.md` |
-| `MESL\Engineering Management\` | `M6.1` to `M6.5` | 94 | `M6.0 Course Overview.md` |
-
-How to run:
-1. Close Excel and Obsidian. (Optionally pause the "QBank Sync" scheduled task while applying.)
-2. Check first: `py "QBANK\QBank App\tools\apply_pc_pending.py"`
-3. Apply: `py "QBANK\QBank App\tools\apply_pc_pending.py" --apply` (or double-click `QBANK\QBank App\APPLY-CLOUD-FILES.bat`). It moves replaced files and `READINGS\_cloud-packs-2026-11-30\` to `_Archive\PC-PENDING replaced <date>\`, writes `_CONTEXT\PC-PENDING\APPLIED.md`, and rebuilds `WRITING-LADDER.md`.
-
-### Step 2: Merge and File Open Remote PRs (#21, #23, #24; close #22; optional #15)
-1. Merge PR #21 (`antigravity/handover-setup-2026-12-02`), PR #23 (`antigravity/thermo2-finish`), and PR #24 (`antigravity/materials-science-packs`) on GitHub, then `git -C QBANK pull`. Close PR #22 (`antigravity/materials-science-d3d3-d3d5`) as superseded by #24. Optionally merge PR #15 (`STUDY-ROADMAP.md`).
-2. Copy updated `P2A.2`, `P2A.3`, `P2A.6` and 5 PNGs from `_CONTEXT\cloud-results\packs-thermo2-finish\Thermodynamics 2\` into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`.
-3. Copy `D3D.3`–`D3D.5` and 57 PNGs (`4.3-*` to `4.5-*`) from `_CONTEXT\cloud-results\packs-materials-science\Materials Science and Engineering\` into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, and apply `OVERVIEW-ROWS.md` to `D3D.0 Course Overview.md`.
-4. Also compare cloud `P2A.4` and `P2A.6` against the PC's partial 2026-11-28 drafts in `_Archive\Old work files\scripts-2026-11-28-thermo2-partial\` and keep any stronger sections (do not copy unchecked numbers from the old `P2A.6` draft).
-
-### Step 3: Closing Check and Phone Sync
-1. Run:
-   - `py "QBANK\QBank App\tools\writing_ladder.py"`
-   - `py "QBANK\QBank App\tools\qbank_lint.py" "QBANK"` (must show 0 HARD violations)
-   - In `QBANK\QBank App`: `node tools\build-data.js`, `node tools\test-logic.js`, `buildtools\node\node.exe --experimental-require-module tools\test-ui.js`
-2. Ask John before running `QBANK\QBank App\SYNC.bat` (or re-enabling "QBank Sync").
-3. Log the work in `_CONTEXT\logs\study-material.md`, update this file, tick completed boxes on Notion, and save with `git-save.ps1`.
+### Step 1–3: `PC-PENDING`, Remote PRs (#21, #23, #24), and Closing Checks (Done 2026-12-06; John syncing phone)
+- `PC-PENDING` applied (`605` files, `8` overviews).
+- PRs #21, #23, and #24 merged into `main` and filed into `READINGS\` (`P2A.2`, `P2A.3`, `P2A.6` + 5 PNGs; `D3D.3`–`D3D.5` + 57 PNGs + `D3D.0` overview). Old `P2A.2`, `P2A.3`, `P2A.6` archived to `_Archive\Replaced-by-PR23-24-2026-12-06\`. PR #15 abandoned per John; PR #22 can be closed on GitHub.
+- `writing_ladder.py` (42 courses, 23 with packs), `qbank_lint.py` (0 hard violations), `build-data.js` (24,537 questions, 144 packs, 1,629 WebP figures), `test-logic.js` (ALL PASS), and `test-ui.js` (only the 2 known data-only failures) all ran cleanly.
+- **Pending user action:** John will run `QBANK\QBank App\SYNC.bat` himself to push the rebuilt data and packs to the phone app.
 
 ### Step 4: Resume Priority Prerequisite Track (Remaining Order)
 1. **Manufacturing and Industrial Processes** (prerequisite for Industrial Plant Engineering)
