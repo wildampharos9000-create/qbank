@@ -269,3 +269,16 @@ Branch: `antigravity/handover-setup-2026-12-02`.
 - Verified cloud toolchain (`python3`, `matplotlib`, `scipy`, `CoolProp`, `pymupdf`, `openpyxl`, `PIL`, `node` v22.23.5), Google Drive read-only access to `ME REVIEW`, `bank/*.json` (39 files, 24,537 cards), and `node tools/test-logic.js` against published `app/www/data` (ALL TESTS PASSED).
 - Cloud note on helpers: `QBank App/agents-antigravity/*.md` files list PC tool names (`read_file`, `write_file`, `edit_file`, `search_web`), which Antigravity Cloud rejects (`no tool converter registered for read_file`). Left untouched so PC Antigravity is not affected; cloud sessions can define runtime helpers with `define_subagent` when needed.
 
+## Thermodynamics 2 reading packs: missing items finished (cloud, 2026-12-02, done)
+
+Branch `antigravity/thermo2-finish`. Folder `packs-thermo2-finish/Thermodynamics 2/` (updated `P2A.2`, `P2A.3`, `P2A.6` and 5 new PNG figures in `Images/`).
+
+All 6 Thermodynamics 2 packs (`P2A.2` to `P2A.7`) were already written (`P2A.1` Exergy is covered in `P1.8 Entropy`). What was missing on the existing packs:
+
+- `P2A.2 Gas Power Cycles.md`: added `Board-Exam Solving Guide (Under 3 Minutes)` (5 patterns grounded in the 298 bank cards), 5 `> [!tip] Quick fact` callouts, 2 missing figures (`2.2-11-reciprocating-geometry.png` in Section 1.1, `2.2-12-octane-cetane-scales.png` in Section 7), and cleaned the Section 1 comma-clause header.
+- `P2A.3 Vapor and Combined Power Cycles.md`: added `Board-Exam Solving Guide (Under 3 Minutes)` (4 patterns grounded in the 101 bank cards), 4 `> [!tip] Quick fact` callouts, 2 missing figures (`2.3-37-carnot-vs-rankine-ts.png` in Section 2, `2.3-38-combined-brayton-rankine.png` in Section 9.3), and tightened Trap 1 cadence.
+- `P2A.6 Introductory Compressible Flow.md`: added the missing Section 10 figure (`2.6-16-plant-compressible-map.png`).
+
+Checks: `pack_lint.py --vault` passes with **0 errors, 0 warnings** on `P2A.2`, `P2A.3`, and `P2A.6` (matching `P2A.4`, `P2A.5`, and `P2A.7`). No drill (Thermodynamics 2 is not a drill subject).
+
+To file on the PC: copy the 3 updated packs and 5 new figures from `_CONTEXT/cloud-results/packs-thermo2-finish/Thermodynamics 2/` into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`, then run `writing_ladder.py`, lint, build, and tests.
