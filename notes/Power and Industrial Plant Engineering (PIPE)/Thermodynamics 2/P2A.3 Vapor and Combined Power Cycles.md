@@ -55,7 +55,7 @@ semester: 2nd Year - 2nd Semester
 
 **Steam-table values.** All property values below are IAPWS-IF97 values at the grid points of the standard SI steam tables (saturated water by temperature and by pressure; superheated vapor), rounded as the printed tables round them. A printed table from another edition may differ in the last digit. Where a state falls between table entries, the bracketing rows and the interpolation factor are shown. Values that differ from the lecture decks by more than table rounding are flagged with a footnote.
 
-**Assumed background.** Steady-flow energy equation, the pure-substance vocabulary of [[P1.3 Properties of Pure Compressible Substances]], entropy and the Carnot efficiency ([[P1.7 The Second Law of Thermodynamics]], [[P1.8 Entropy]]).
+**Assumed background.** Steady-flow energy equation, the pure-substance vocabulary of [[Properties of Pure Compressible Substances]], entropy and the Carnot efficiency ([[The Second Law of Thermodynamics]], [[Entropy]]).
 
 ---
 

@@ -16,7 +16,7 @@ Applied thermodynamics: gas power cycles (Otto, Diesel, Brayton/Joule, Stirling)
 
 | | |
 |---|---|
-| Prerequisites | [[P1.0 Course Overview\|Thermodynamics 1]] |
+| Prerequisites | [[Thermodynamics 1 Overview\|Thermodynamics 1]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
@@ -24,7 +24,7 @@ Applied thermodynamics: the cycles that later courses turn into real plants, and
 
 1. **Power cycles (P2A.2, P2A.3):** air-standard gas cycles, then Rankine and its improvements.
 2. **Gas mixtures and moist air (P2A.5):** ideal-gas mixtures, then psychrometrics and air-conditioning processes.
-3. **Refrigeration (P2A.4)**, **compressible flow (P2A.6)** and **property relations (P2A.7)**. Exergy is taught in Thermodynamics 1, [[P1.8 Entropy]].
+3. **Refrigeration (P2A.4)**, **compressible flow (P2A.6)** and **property relations (P2A.7)**. Exergy is taught in Thermodynamics 1, [[Entropy]].
 
 ## Reading packs, in study order
 Each pack reads top to bottom and ends with self-checks, Appendix A (formula sheet), Appendix B (board traps) and Appendix C (source index). Figures are in `Images/`.

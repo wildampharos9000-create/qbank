@@ -56,7 +56,7 @@ semester: 2nd Year - 2nd Semester
 
 **Constants used unless a problem states otherwise:** air $c_p = 1.005$ kJ/kg·K, $c_v = 0.718$ kJ/kg·K, $R = 0.287$ kJ/kg·K, $k = 1.4$. (Some Philippine reviewers use $c_p = 1.0062$ and $c_v = 0.7186$; the answers move only in the third significant figure.)
 
-**Assumed background.** Ideal-gas processes, especially the isentropic relations $Pv^k = C$, $T_2/T_1 = (P_2/P_1)^{(k-1)/k} = (v_1/v_2)^{k-1}$ ([[P1.4 Equations of State; Ideal and Real Gases]], [[P1.5 Energy, Work, Heat, and the First Law for Closed Systems]]).
+**Assumed background.** Ideal-gas processes, especially the isentropic relations $Pv^k = C$, $T_2/T_1 = (P_2/P_1)^{(k-1)/k} = (v_1/v_2)^{k-1}$ ([[Equations of State; Ideal and Real Gases]], [[Energy, Work, Heat, and the First Law for Closed Systems]]).
 
 ---
 

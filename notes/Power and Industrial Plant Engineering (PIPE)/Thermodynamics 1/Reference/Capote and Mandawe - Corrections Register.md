@@ -10,7 +10,7 @@ semester: 2nd Year - 1st Semester
 ---
 
 > [!info] How to use this
-> The body text distributed across [[P1.1 Introduction, Systems, and Basic Concepts]] through [[P1.8 Entropy]] is the **corrected** reading of the Capote & Mandawe Chapter 1A reviewer. Where the printed page differed from it, the fix is recorded inline as a callout at the point of change, and logged here in page order. Property values used to test the book's worked examples were recomputed from the IAPWS-97 formulation for water and steam; defined conversion constants (kgf, litre-atmosphere, standard atmosphere) were taken at their definitional values.
+> The body text distributed across [[Introduction, Systems, and Basic Concepts]] through [[Entropy]] is the **corrected** reading of the Capote & Mandawe Chapter 1A reviewer. Where the printed page differed from it, the fix is recorded inline as a callout at the point of change, and logged here in page order. Property values used to test the book's worked examples were recomputed from the IAPWS-97 formulation for water and steam; defined conversion constants (kgf, litre-atmosphere, standard atmosphere) were taken at their definitional values.
 
 ## Corrections register
 
@@ -106,19 +106,19 @@ semester: 2nd Year - 1st Semester
 
 | Figure | Source page | Subject | Now in |
 |---|---|---|---|
-| 1 | 5 | Energy balance on a system (first law) | [[P1.6 First Law for Open Systems (Control Volumes)]] |
-| 2, 3 | 9 | Isometric process, ideal gas, P–V and T–S | [[P1.5 Energy, Work, Heat, and the First Law for Closed Systems]] |
+| 1 | 5 | Energy balance on a system (first law) | [[First Law for Open Systems (Control Volumes)]] |
+| 2, 3 | 9 | Isometric process, ideal gas, P–V and T–S | [[Energy, Work, Heat, and the First Law for Closed Systems]] |
 | 4, 5 | 11 | Isobaric process, ideal gas, P–V and T–S | 1.5 |
 | 6, 7 | 12 | Isothermal process, ideal gas, P–V and T–S | 1.5 |
 | 8, 9 | 14 | Isentropic process, ideal gas, P–V and T–S | 1.5 |
 | 10, 11 | 15 | Polytropic process, ideal gas, P–V and T–S | 1.5 |
-| 12, 13 | 17 | P–V and T–S diagrams of a pure substance | [[P1.3 Properties of Pure Compressible Substances]] |
+| 12, 13 | 17 | P–V and T–S diagrams of a pure substance | [[Properties of Pure Compressible Substances]] |
 | 14 | 21 | Isometric process, pure substance | 1.5 |
 | 15 | 22 | Isobaric process, pure substance | 1.5 |
 | 16 | 23 | Isothermal process, pure substance | 1.5 |
 | 17 | 23 | Isentropic process, pure substance | 1.5 |
 | 18 | 24 | Throttling process, P–V, T–S and h–S, with quality relations | 1.5 |
 | 19 | 25 | Polytropic process, pure substance | 1.5 |
-| 20 | 26 | Carnot cycle, schematic with P–V and T–S | [[P1.7 The Second Law of Thermodynamics]] |
+| 20 | 26 | Carnot cycle, schematic with P–V and T–S | [[The Second Law of Thermodynamics]] |
 
 *Image files now live in the shared `Images/` folder at the Thermodynamics 1 root.*

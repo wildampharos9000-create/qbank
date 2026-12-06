@@ -41,7 +41,7 @@ semester: 2nd Year - 2nd Semester
 
 **How to read this pack.** Sections 1 and 2 are derivation tools and carry little arithmetic. The board uses three results from this chapter far more than the rest: the **Clapeyron-Clausius equation** (Section 3.3), the **Joule-Thomson coefficient** and the fact that throttling is a constant-enthalpy process (Section 5), and **$c_p-c_v$** (Section 4.4). The remaining relations are the machinery that proves them. Sections 3.3, 4.4 and 5 are the ones to master first; the Maxwell relations and departure charts appear mainly as short theory questions.
 
-**Assumed background.** Saturated-water and refrigerant tables ([[P1.3 Properties of Pure Compressible Substances]]), the ideal-gas equation and compressibility factor ([[P1.4 Equations of State; Ideal and Real Gases]]), throttling as a steady-flow device ([[P1.6 First Law for Open Systems (Control Volumes)]]), and the $T\,ds$ relations ([[P1.8 Entropy]]).
+**Assumed background.** Saturated-water and refrigerant tables ([[Properties of Pure Compressible Substances]]), the ideal-gas equation and compressibility factor ([[Equations of State; Ideal and Real Gases]]), throttling as a steady-flow device ([[First Law for Open Systems (Control Volumes)]]), and the $T\,ds$ relations ([[Entropy]]).
 
 **Property basis.** Water and R-134a values are from CoolProp (IAPWS-95 for water). They agree with Cengel's Tables A-4 to A-6 to the digits printed, except where a footnote says otherwise. Temperatures in the text layer of the source lost their minus signs; the signs here were restored by recomputing each example.
 
