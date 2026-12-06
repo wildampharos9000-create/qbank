@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-07 04:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-07 05:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,18 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261207-043038** (built 2026-12-06T20:30:38.018Z, minShell 2, 1818 files); note: Synced from the PC
+- web/manifest.json version **20261207-050035** (built 2026-12-06T21:00:35.720Z, minShell 2, 1818 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-07 04:31
-- phone-edits.json from 2026-12-07 04:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-07 05:00
+- phone-edits.json from 2026-12-07 05:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-07 04:35): 6682 questions found, 659 already in the bank, 6015 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-07 05:05): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 159 reading packs, 11 reviewers, 46 drills
 
 ## Changes seen at this run
-- app published as version 20261207-043038 (was 20261207-040042); note: Synced from the PC
+- app published as version 20261207-050035 (was 20261207-043038); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
