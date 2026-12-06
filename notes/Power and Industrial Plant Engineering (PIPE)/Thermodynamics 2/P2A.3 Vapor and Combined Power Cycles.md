@@ -299,9 +299,18 @@ A Carnot cycle run inside the vapor dome looks attractive: heat is added at cons
 
 The **Rankine cycle** fixes the first two defects directly. It **condenses the steam completely**, so the pump handles only liquid and its work is about 1 % of the turbine work. It **superheats** before the turbine, which raises the average heat-addition temperature and dries the exhaust. What it gives up is isothermal heat addition, which is why its efficiency is lower than Carnot between the same extreme temperatures, and why reheat and regeneration were invented.
 
+> [!tip] Quick fact
+> **Three Carnot vapor defects:** (1) wet two-phase compression causes pump cavitation, (2) saturated-vapor turbine inlet produces excessive exhaust moisture, and (3) water's critical temperature ($374\ ^\circ\text{C}$) caps the isothermal boiler temperature.
+
+![[2.3-37-carnot-vs-rankine-ts.png|520]]
+*Comparison on $T$–$s$ coordinates between the impractical Carnot vapor cycle (left) and the ideal Rankine cycle with complete condensation and superheating (right).*
+
 ---
 
 ## 3. The simple (ideal) Rankine cycle
+
+> [!tip] Quick fact
+> **Rankine pump work** is roughly **1 % of turbine work** ($w_P \approx v_f \Delta P$), because compressing liquid water takes about a thousandth of the specific volume of vapor compression.
 
 > [!info] Rankine cycle
 > The **Rankine cycle** is the ideal cycle used as the standard of comparison for steam power plants. It uses a condensable working fluid (water) that changes phase completely in each loop, and circulates the same fluid through four components in a closed loop.
@@ -650,6 +659,9 @@ Read the tables together. **Lower condenser pressure** and **higher boiler press
 ---
 
 ## 4. The reheat cycle
+
+> [!tip] Quick fact
+> **Primary purpose of reheat:** dry the turbine exhaust (keep moisture below 10 to 12 % to prevent blade erosion). Higher net work and thermal efficiency are secondary gains.
 
 ### 4.1 What problem reheat solves
 
@@ -1635,6 +1647,12 @@ $\eta_{CC} = \dfrac{30\,000 + 14\,776}{93\,750} = 0.478$
 > [!success] Answer
 > $\boxed{\dot m_s = 12.4\ \text{kg/s},\quad \dot W_S = 14.8\ \text{MW},\quad \eta_{CC} = 47.8\ \%}$, against 32 % for the gas turbine alone. The ideal steam cycle's exhaust quality of 0.788 would need reheat or a lower superheat pressure in a real plant.
 
+> [!tip] Quick fact
+> **Combined-cycle efficiency upper bound:** $\eta_{CC} = \eta_G + \eta_S - \eta_G \eta_S$ when all gas-turbine exhaust heat enters the steam cycle; actual plants with stack losses still exceed **55 to 60 %**.
+
+![[2.3-38-combined-brayton-rankine.png|520]]
+*Combined Brayton–Rankine power plant schematic with heat recovery steam generator (left) and coupled $T$–$s$ diagram showing the topping gas cycle and bottoming steam cycle (right).*
+
 ---
 
 ## 10. Self-checks
@@ -1693,6 +1711,52 @@ $\eta_{CC} = \dfrac{30\,000 + 14\,776}{93\,750} = 0.478$
 
 ---
 
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+**Pattern 1. Simple ideal and actual Rankine cycle**
+
+- **Spot it:** "Rankine", boiler pressure $P_1$ and temperature $T_1$, condenser pressure $P_2$, optionally turbine/pump efficiencies $\eta_T, \eta_P$.
+- **3-Minute Steps:**
+  1. Fix turbine inlet state 1 ($P_1, T_1$): read $h_1, s_1$ from superheated steam tables.
+  2. Fix condenser state 3 (saturated liquid at $P_2$): read $h_3 = h_f$, $v_3 = v_f$, $s_f, s_{fg}, h_{fg}$.
+  3. Pump exit state 4: $w_{P,s} = v_3(P_1 - P_2)$ (kPa $\cdot$ m³/kg = kJ/kg); if $\eta_P$ is given, $w_P = w_{P,s}/\eta_P$, then $h_4 = h_3 + w_P$.
+  4. Turbine exhaust state 2: test $s_1$ against $s_g(P_2)$. If $s_1 \le s_g$, compute $x_2 = (s_1 - s_f)/s_{fg}$ and $h_{2s} = h_f + x_2 h_{fg}$; if $s_1 > s_g$, interpolate in the superheated table at $P_2$. Apply $\eta_T$ if given: $h_{2a} = h_1 - \eta_T(h_1 - h_{2s})$.
+  5. Cycle metrics: $w_T = h_1 - h_2$, $w_{\text{net}} = w_T - w_P$, $q_A = h_1 - h_4$, $e_{th} = w_{\text{net}}/q_A$.
+- **Traps and conventions:** Never apply $x = (s - s_f)/s_{fg}$ when $s > s_g$; never use compressed-liquid tables for $w_P$ when $v_f \Delta P$ is available; convert gauge condenser vacuum to absolute pressure before table lookup.
+- **Sanity check:** Rankine pump work is roughly $1\ \%$ of turbine work, and simple Rankine efficiency is typically $28\ \%$ to $38\ \%$.
+
+**Pattern 2. Reheat Rankine cycle**
+
+- **Spot it:** "reheat", high-pressure turbine exhaust pressure $P_2$, reheater exit temperature $T_3$ (at $P_3 = P_2$).
+- **3-Minute Steps:**
+  1. First expansion 1 to 2: $s_2 = s_1$ at $P_2$ gives $h_2$ (often slightly superheated).
+  2. Reheat 2 to 3: read $h_3, s_3$ at $(P_2, T_3)$.
+  3. Second expansion 3 to 4: $s_4 = s_3$ at $P_{\text{cond}}$ gives $x_4$ and $h_4$.
+  4. Total work and heat: $w_T = (h_1 - h_2) + (h_3 - h_4)$, $q_A = (h_1 - h_6) + (h_3 - h_2)$ (where $h_6 = h_5 + v_5 \Delta P$).
+- **Traps and conventions:** Include the reheater heat $(h_3 - h_2)$ in $q_A$; do not reuse $s_1$ for the second expansion (use $s_3$).
+- **Sanity check:** Reheat always raises exhaust quality $x_4$ (target $\ge 0.88$) and net work per kilogram.
+
+**Pattern 3. Regenerative Rankine cycle (open and closed feedwater heaters)**
+
+- **Spot it:** "bleed", "extraction", "open feedwater heater (OFWH)" or "closed feedwater heater (CFWH)", fraction $m$ or $y$.
+- **3-Minute Steps:**
+  1. Find all enthalpies along the uninterrupted turbine expansion using the **same** $s_1$ (unless reheat intervenes), plus saturated-liquid states at each heater pressure.
+  2. Solve heater energy balances **from highest pressure to lowest**: for an OFWH, $\dot m_{\text{in}} h_{\text{in}} = \dot m_{\text{out}} h_{\text{out}}$ gives $y_k$ directly.
+  3. For a CFWH, check whether drains are **cascaded backward** (throttled to the lower heater/condenser) or **pumped forward** (mixed into feedwater downstream).
+  4. Compute $w_T$, $w_P$, and $q_A$ weighting every segment by the actual mass fraction flowing through it; verify $q_A - q_R = w_T - w_P$.
+- **Traps and conventions:** An extraction upstream of a reheater leaves $(1 - m)$ flowing through the reheater; an extraction downstream carries factor $1$; every OFWH requires its own pump.
+- **Sanity check:** Each extraction fraction $y_k$ is typically $0.05$ to $0.25$, and their sum stays well below $0.5$.
+
+**Pattern 4. Cogeneration and combined gas-vapor cycle**
+
+- **Spot it:** "back-pressure turbine", "process steam", "utilization factor $\varepsilon_u$", or "HRSG" / "combined cycle".
+- **3-Minute Steps:**
+  1. Cogeneration: $\varepsilon_u = (\dot W_{\text{net}} + \dot Q_p)/\dot Q_{\text{in}}$; an ideal back-pressure plant with no condenser gives $\varepsilon_u = 1.0$.
+  2. Combined cycle: balance the HRSG to get steam flow, $\dot m_s = \dot m_g c_p (T_{g,\text{in}} - T_{\text{stack}})/(h_{\text{steam}} - h_{\text{feed}})$.
+  3. Overall efficiency: $\eta_{CC} = (\dot W_G + \dot W_S)/\dot Q_{\text{in},G}$, bounded above by $\eta_G + \eta_S - \eta_G \eta_S$.
+- **Traps and conventions:** Process heat $\dot Q_p$ uses the latent/sensible drop to saturated liquid at process pressure; combined-cycle fuel input $\dot Q_{\text{in},G}$ comes from $\dot W_G / \eta_G$ (unless duct firing is specified).
+- **Sanity check:** Combined-cycle efficiency must exceed both $\eta_G$ and $\eta_S$ individually, typically reaching $45\ \%$ to $60\ \%$.
+
 ## Appendix A. Formula sheet
 
 **Fixing states**
@@ -1742,7 +1806,7 @@ HRSG: $\dot m_g c_p(T_{g,\text{in}} - T_{\text{stack}}) = \dot m_s(h_{\text{stea
 
 ## Appendix B. Board traps
 
-1. **Quality formula on a superheated state.** Test $s$ against $s_g$ first. A quality of 1.01 is the warning; 0.999 is the dangerous case because it looks plausible.
+1. **Quality formula on a superheated state.** Test $s$ against $s_g$ first, because a quality of 1.01 is an obvious warning while 0.999 looks plausible.
 2. **A mass fraction on the wrong term.** Each term carries the mass actually flowing through that component. Check $Q_A - Q_R = W_T - W_P$ every time.
 3. **The reheat coefficient.** Extraction upstream of the reheater: $(1 - m)$. Downstream: 1.
 4. **Multi-heater fractions solved in the wrong order.** Highest-pressure heater first.
