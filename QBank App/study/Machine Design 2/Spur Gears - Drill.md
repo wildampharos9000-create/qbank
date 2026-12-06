@@ -6,7 +6,7 @@ area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
 semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 28 Spur Gears"
-companion: "[[D6.12 Spur Gears]]"
+companion: "[[Spur Gears]]"
 board-subject: MD
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[D6.12 Spur Gears]].
+> - Read first: [[Spur Gears]].
 
 ## Formulas from memory
 

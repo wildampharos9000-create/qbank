@@ -22,7 +22,7 @@ semester: 4th Year - 1st Semester
 > - Muff coupling design
 > - Flange coupling design
 
-Full treatment, derivations and every worked step: [[D5A.4 Keys and Couplings]].
+Full treatment, derivations and every worked step: [[Keys and Couplings]].
 
 ## 1. Terms
 

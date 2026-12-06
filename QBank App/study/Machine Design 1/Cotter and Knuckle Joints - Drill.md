@@ -6,7 +6,7 @@ area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
 semester: 4th Year - 1st Semester
 topic: "Khurmi Ch. 12 Cotter and Knuckle Joints"
-companion: "[[D5A.9 Cotter and Knuckle Joints]]"
+companion: "[[Cotter and Knuckle Joints]]"
 board-subject: MD
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[D5A.9 Cotter and Knuckle Joints]].
+> - Read first: [[Cotter and Knuckle Joints]].
 
 ## Formulas from memory
 

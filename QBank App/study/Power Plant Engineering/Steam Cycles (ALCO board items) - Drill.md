@@ -6,7 +6,7 @@ area: Power and Industrial Plant Engineering
 subject: Power Plant Engineering
 semester: 4th Year - 1st Semester
 topic: "ALCO Steam Cycles 1 to 33"
-companion: "[[P4C.2 Steam Power Plant Layout, Circuits and Components]]"
+companion: "[[Steam Power Plant Layout, Circuits and Components]]"
 board-subject: PIPE
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[P4C.2 Steam Power Plant Layout, Circuits and Components]].
+> - Read first: [[Steam Power Plant Layout, Circuits and Components]].
 
 ## Formulas from memory
 

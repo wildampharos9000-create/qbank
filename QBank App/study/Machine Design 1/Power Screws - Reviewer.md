@@ -21,7 +21,7 @@ semester: 4th Year - 1st Semester
 > - Collar friction
 > - Power and efficiency
 
-Full treatment, derivations and every worked step: [[D5A.6 Power Screws]].
+Full treatment, derivations and every worked step: [[Power Screws]].
 
 ## 1. Terms
 

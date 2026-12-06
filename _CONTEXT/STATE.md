@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-06 21:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-06 22:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,20 +9,23 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261206-213027** (built 2026-12-06T13:30:27.348Z, minShell 2, 1780 files); note: Synced from the PC
+- web/manifest.json version **20261206-220031** (built 2026-12-06T14:00:31.983Z, minShell 2, 1780 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-06 21:32
-- phone-edits.json from 2026-12-06 21:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-06 22:02
+- phone-edits.json from 2026-12-06 22:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-06 21:35): 6682 questions found, 659 already in the bank, 6015 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-06 22:05): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
 - study vault: 152 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- added `tools/rename_packs.py` (md5 9a3bec91fef732891b9e4e3c4dadbeef)
-- added `tools/topic_web.py` (md5 5cd4521f1fa8d10274d69c044148b2b4)
-- app published as version 20261206-213027 (was 20261206-210039); note: Synced from the PC
+- changed `tools/build-data.js` (md5 92ec35533b6fa49bebb79a64393cc196, was ab45db94; file time 2026-12-06 21:50)
+- changed `web/js/reskin.js` (md5 ce2323bb775b0373f95a31e53ff7a82e, was db6fcd68; file time 2026-12-06 21:50)
+- changed `web/js/store.js` (md5 3814ba49dc0eb1b310eae11b6ae909b5, was ae25acb2; file time 2026-12-06 21:50)
+- changed `web/js/ui.js` (md5 ab01c57129fcd9194e0b82b5e5ecd702, was de22c5d0; file time 2026-12-06 21:50)
+- changed `web/js/views.js` (md5 aa9b1ce63e5a50c24771387e7ba69e3c, was 0eb2b427; file time 2026-12-06 21:50)
+- app published as version 20261206-220031 (was 20261206-213027); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -47,7 +50,7 @@
 | tools/apply_pc_pending.py | 209161cfd057c88027e3adb93d26a1da | 2026-12-06 20:14 |
 | tools/bank_search.py | 4379d5ec19420759e3416141e9023e52 | 2026-11-26 23:49 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
-| tools/build-data.js | ab45db943cfc614dd41e1287d6baa679 | 2026-11-27 23:15 |
+| tools/build-data.js | 92ec35533b6fa49bebb79a64393cc196 | 2026-12-06 21:50 |
 | tools/build-master.py | a2d3c0ec8daa0fd6e85ea3b26278acff | 2026-11-26 23:49 |
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
 | tools/classify.py | 8bec254b7d6723d80d17a106f723ee42 | 2026-11-26 23:49 |
@@ -106,13 +109,13 @@
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-12-06 20:14 |
 | web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-12-06 20:14 |
 | web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-12-06 20:14 |
-| web/js/reskin.js | db6fcd685c941aca1d24cff14a3cf4cb | 2026-12-06 20:14 |
+| web/js/reskin.js | ce2323bb775b0373f95a31e53ff7a82e | 2026-12-06 21:50 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-12-06 20:14 |
-| web/js/store.js | ae25acb2261b2008353b584d998a8265 | 2026-12-06 20:14 |
+| web/js/store.js | 3814ba49dc0eb1b310eae11b6ae909b5 | 2026-12-06 21:50 |
 | web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-12-06 20:14 |
-| web/js/ui.js | de22c5d077c153b99c7cda127a25494d | 2026-12-06 20:14 |
+| web/js/ui.js | ab01c57129fcd9194e0b82b5e5ecd702 | 2026-12-06 21:50 |
 | web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-12-06 20:14 |
-| web/js/views.js | 0eb2b427696c0e8169a307dd7eaab8c4 | 2026-12-06 20:14 |
+| web/js/views.js | aa9b1ce63e5a50c24771387e7ba69e3c | 2026-12-06 21:50 |
 | web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-12-06 20:14 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-12-06 20:14 |
 | web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-12-06 20:14 |
