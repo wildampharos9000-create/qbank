@@ -1146,7 +1146,7 @@ When a closed system or fluid stream changes between two arbitrary states (neith
 | Ch. 7 §7-12 | 367–373 (394–400) | Isentropic efficiencies of turbines, compressors, pumps, nozzles, Ex. 7-14–7-16 | Section 6 (Worked Examples 13–15) |
 | Ch. 7 §7-13 | 373–385 (400–412) | Entropy balance for closed systems & control volumes, Ex. 7-17–7-21 | Section 7 (Worked Examples 16–20) |
 | Ch. 7 Special Topic, Summary, Problems | 386–420 (413–447) | Compressed air cost reduction & chapter review problems | Cross-referenced in Solving Guide; cost problems reserved for Plant Engineering |
-| Ch. 8 §8-1 | 421–425 (448–452) | Dead state, exergy of KE/PE and heat, Ex. 8-1, 8-2 | Section 8.1 (Worked Example 21; Ex. 8-1 wind turbine in [[P4C.0 Course Overview]]) |
+| Ch. 8 §8-1 | 421–425 (448–452) | Dead state, exergy of KE/PE and heat, Ex. 8-1, 8-2 | Section 8.1 (Worked Example 21; Ex. 8-1 wind turbine in [[Power Plant Engineering Overview]]) |
 | Ch. 8 §8-2 | 425–430 (452–457) | Surroundings work, reversible work, irreversibility, Ex. 8-3, 8-4, 8-5 | Section 8.2 (Worked Examples 22, 23) |
 | Ch. 8 §8-3 | 430–433 (457–460) | Second-Law efficiency $\eta_{II}$, Ex. 8-6 | Section 8.3 (Worked Example 24) |
 | Ch. 8 §8-4 | 433–438 (460–465) | Nonflow exergy $\phi$ & flow exergy $\psi$, Ex. 8-7, 8-8 | Section 8.4 (Worked Examples 25, 26) |

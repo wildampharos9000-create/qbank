@@ -16,7 +16,7 @@ Fundamental thermodynamic concepts: systems, properties, and state; zeroth and f
 
 | | |
 |---|---|
-| Prerequisites | [[M2B.0 Course Overview\|Physics for Engineers 1]], [[Calculus 2 Overview\|Calculus 2]] |
+| Prerequisites | [[Physics for Engineers Overview\|Physics for Engineers 1]], [[Calculus 2 Overview\|Calculus 2]] |
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## How the course is organized
@@ -59,8 +59,8 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 Each pack's Board-Exam Solving Guide gives the three-minute route for its problem types.
 
 ## Related courses and boundaries
-- Cycles (gas, vapor, refrigeration) continue in [[P2A.0 Course Overview|Thermodynamics 2]].
-- Physics-level heat and thermodynamics come first in [[M2B.8 Heat, Kinetic Theory, and Thermodynamics (Physics Level)]].
+- Cycles (gas, vapor, refrigeration) continue in [[Thermodynamics 2 Overview|Thermodynamics 2]].
+- Physics-level heat and thermodynamics come first in [[Heat, Kinetic Theory, and Thermodynamics (Physics Level)]].
 - A corrections register for the Capote and Mandawe book is in `Reference\Capote and Mandawe - Corrections Register.md`.
 
 Full roadmap: `READINGS\Power and Industrial Plant Engineering (PIPE)\PIPE ROADMAP.md` (sections 1.1 to 1.6).

@@ -51,7 +51,7 @@ needs:
 
 **How to read this pack.** Sections 1 to 4 build the physical model of phase change and the geometry of property diagrams. Section 5 turns that geometry into steam-table arithmetic across eleven fully verified worked examples. Use the Board-Exam Solving Guide right after Section 6 when practicing timed problems.
 
-**Assumed background.** Thermodynamic systems, state postulate (two independent intensive properties fix a simple compressible state), and pressure conventions in [[Introduction, Systems, and Basic Concepts]]; temperature scales and thermal equilibrium in [[Temperature and the Zeroth Law]]. First-law energy balances appear in [[Energy, Work, Heat, and the First Law for Closed Systems]], entropy and $T$–$s$ calculations in [[Entropy]], and full steam plant cycles in [[P2A.3 Vapor and Combined Power Cycles]].
+**Assumed background.** Thermodynamic systems, state postulate (two independent intensive properties fix a simple compressible state), and pressure conventions in [[Introduction, Systems, and Basic Concepts]]; temperature scales and thermal equilibrium in [[Temperature and the Zeroth Law]]. First-law energy balances appear in [[Energy, Work, Heat, and the First Law for Closed Systems]], entropy and $T$–$s$ calculations in [[Entropy]], and full steam plant cycles in [[Vapor and Combined Power Cycles]].
 
 ![[thermo-03-saturation-dome.png|480]]
 *Roadmap of pure-substance states on a temperature–volume saturation dome: compressed liquid on the left, saturated liquid ($f$) and saturated vapor ($g$) bounding the wet mixture, the critical point at the peak, and superheated vapor on the right.*
@@ -81,7 +81,7 @@ A **two-phase or multi-phase mixture** of a pure substance remains a pure substa
 > [!info] Vapor power cycle
 > A **vapor power cycle** is a power-generating cycle that uses steam (or another condensable vapor) as the working substance, alternately vaporizing and condensing it.
 >
-> Heat is added **externally** in the steam generator rather than inside working cylinders as in an internal combustion engine.[^vpc] The basic vapor power cycle is the Rankine cycle, developed in [[P2A.3 Vapor and Combined Power Cycles]].
+> Heat is added **externally** in the steam generator rather than inside working cylinders as in an internal combustion engine.[^vpc] The basic vapor power cycle is the Rankine cycle, developed in [[Vapor and Combined Power Cycles]].
 >
 > Example: coal-fired, geothermal, biomass, or nuclear steam power plants.
 >
@@ -412,7 +412,7 @@ When the solid phase is added to $P$–$v$ or $T$–$v$ coordinates, the horizon
 
 ### 4.2 $P$–$v$ and $T$–$s$ diagrams in power plant practice
 
-In vapor power and refrigeration calculations, the **$T$–$s$ diagram** replaces specific volume with specific entropy $s$ as the horizontal axis, making heat addition and isentropic expansion easy to read visually (developed further in [[Entropy]] and [[P2A.3 Vapor and Combined Power Cycles]]). The reviewer diagrams below show the standard $P$–$v$ and $T$–$s$ region layouts side by side. *(Capote & Mandawe, p. 17)*
+In vapor power and refrigeration calculations, the **$T$–$s$ diagram** replaces specific volume with specific entropy $s$ as the horizontal axis, making heat addition and isentropic expansion easy to read visually (developed further in [[Entropy]] and [[Vapor and Combined Power Cycles]]). The reviewer diagrams below show the standard $P$–$v$ and $T$–$s$ region layouts side by side. *(Capote & Mandawe, p. 17)*
 
 ![[ppe-ch01a-thermo-fig-12.png|480]]
 *$P$–$v$ diagram of a pure substance from Capote & Mandawe (Ch. 1A, p. 17, Fig. 12): compressed liquid left of the saturated liquid line, wet region inside the dome, superheated vapor to the right, and supercritical region above the critical point.*

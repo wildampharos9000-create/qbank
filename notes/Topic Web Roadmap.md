@@ -9,19 +9,33 @@ Every topic placed after the topics it needs. Built by `QBank App\tools\topic_we
 
 Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.
 
-Placed: 39 topics (30 with a pack, 9 planned). Packs not placed yet (no `needs:`): 122.
+Placed: 203 topics (152 with a pack, 51 planned). Packs not placed yet (no `needs:`): 0.
 
 ## Next to write
 
 Planned topics whose needs all have packs:
 
+- **Computer fundamentals** (Computer Fundamentals and Programming)
+- **ME laws, codes & professional practice** (ME Laws, Ethics, Codes and Standards)
+- **Electrical fundamentals & circuits** (Basic Electrical Engineering)
+- **Probability & statistics** (Engineering Data Analysis)
+- **Advanced math: matrices, vectors & complex numbers** (Advanced Mathematics for ME)
+- **Engineering drawing & standards** (Engineering Drawing)
 - **ODE Fundamentals and Qualitative Analysis** (Differential Equations)
+- **Kinematics of particles** (Dynamics of Rigid Bodies)
+- **Energy resources & Philippine framework** (Renewable Energy and Energy Management)
+- **Energy management & auditing** (Renewable Energy and Energy Management)
 
 ## Level 0
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
 | [[Limits and Continuity]] | Calculus 1 | MESL | nothing | yes |
+| [[Matter, Atomic Structure, Periodicity, and Chemical Bonding]] | Chemistry for Engineers | MESL | nothing | yes |
+| Computer fundamentals | Computer Fundamentals and Programming | MESL | nothing | planned |
+| [[Foundations of Engineering Management]] | Engineering Management | MESL | nothing | yes |
+| [[Algebra and Equations]] | General Mathematics | MESL | nothing | yes |
+| ME laws, codes & professional practice | ME Laws, Ethics, Codes and Standards | MESL | nothing | planned |
 | [[Introduction, Systems, and Basic Concepts]] | Thermodynamics 1 | PIPE | nothing | yes |
 
 ## Level 1
@@ -29,6 +43,15 @@ Planned topics whose needs all have packs:
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
 | [[Differentiation Fundamentals and Techniques]] | Calculus 1 | MESL | [[Limits and Continuity]] | yes |
+| [[Chemical Equations, Stoichiometry, Gases, and Solutions]] | Chemistry for Engineers | MESL | [[Matter, Atomic Structure, Periodicity, and Chemical Bonding]], [[Algebra and Equations]] | yes |
+| [[Hydrocarbons, Engineering Materials, and Fuels]] | Chemistry for Engineers | MESL | [[Matter, Atomic Structure, Periodicity, and Chemical Bonding]] | yes |
+| [[Nuclear Chemistry and Radiochemistry]] | Chemistry for Engineers | MESL | [[Matter, Atomic Structure, Periodicity, and Chemical Bonding]], [[Algebra and Equations]] | yes |
+| Programming, data structures & engineering computing | Computer Fundamentals and Programming | MESL | Computer fundamentals, [[Algebra and Equations]] | planned |
+| [[Organizing, Staffing and Leading]] | Engineering Management | MESL | [[Foundations of Engineering Management]] | yes |
+| [[Plane and Spherical Trigonometry]] | General Mathematics | MESL | [[Algebra and Equations]] | yes |
+| [[Sequences, Series, and Progressions]] | General Mathematics | MESL | [[Algebra and Equations]] | yes |
+| RA 8495, contracts & international codes | ME Laws, Ethics, Codes and Standards | MESL | ME laws, codes & professional practice | planned |
+| [[Units, Dimensions, Conversions, and Measurement]] | Physics for Engineers | MESL | [[Algebra and Equations]] | yes |
 | [[Fluid Properties and Fundamentals]] | Fluid Mechanics | PIPE | [[Introduction, Systems, and Basic Concepts]] | yes |
 | [[Temperature and the Zeroth Law]] | Thermodynamics 1 | PIPE | [[Introduction, Systems, and Basic Concepts]] | yes |
 
@@ -36,10 +59,18 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| Electrical fundamentals & circuits | Basic Electrical Engineering | MESL | [[Algebra and Equations]], [[Units, Dimensions, Conversions, and Measurement]] | planned |
 | [[Curve Sketching, Rates and Optimization]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
 | [[Differential Geometry of Plane Curves and Foundational Theorems]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
 | [[Differentials, Newton-Raphson and Indeterminate Forms]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
 | [[Partial Differentiation]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
+| [[Energy, Thermochemistry, and Chemical Thermodynamics]] | Chemistry for Engineers | MESL | [[Chemical Equations, Stoichiometry, Gases, and Solutions]] | yes |
+| Probability & statistics | Engineering Data Analysis | MESL | [[Algebra and Equations]], [[Sequences, Series, and Progressions]] | planned |
+| [[Time Value of Money, Interest and Cash Flow Equivalence]] | Engineering Economics | MESL | [[Algebra and Equations]], [[Sequences, Series, and Progressions]] | yes |
+| [[Analytic Geometry]] | General Mathematics | MESL | [[Algebra and Equations]], [[Plane and Spherical Trigonometry]] | yes |
+| [[Plane and Solid Geometry (Mensuration)]] | General Mathematics | MESL | [[Algebra and Equations]], [[Plane and Spherical Trigonometry]] | yes |
+| [[Vectors and Kinematics]] | Physics for Engineers | MESL | [[Units, Dimensions, Conversions, and Measurement]], [[Plane and Spherical Trigonometry]], [[Differentiation Fundamentals and Techniques]] | yes |
+| Advanced math: matrices, vectors & complex numbers | Advanced Mathematics for ME | Other | [[Algebra and Equations]], [[Plane and Spherical Trigonometry]] | planned |
 | [[Dimensional Analysis and Similitude]] | Fluid Mechanics | PIPE | [[Fluid Properties and Fundamentals]] | yes |
 | [[Properties of Pure Compressible Substances]] | Thermodynamics 1 | PIPE | [[Temperature and the Zeroth Law]] | yes |
 
@@ -47,17 +78,39 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| Engineering drawing & standards | Engineering Drawing | MDSP | [[Plane and Solid Geometry (Mensuration)]] | planned |
+| [[Mechanisms, Linkages and Mobility]] | Machine Elements | MDSP | [[Vectors and Kinematics]], [[Plane and Solid Geometry (Mensuration)]] | yes |
+| [[Atomic Structure, Bonding and Crystallography]] | Materials Science and Engineering | MDSP | [[Matter, Atomic Structure, Periodicity, and Chemical Bonding]], [[Plane and Solid Geometry (Mensuration)]] | yes |
+| Electronics & instrumentation devices | Basic Electronics | MESL | Electrical fundamentals & circuits | planned |
 | [[Foundations of Integration]] | Calculus 2 | MESL | [[Differentiation Fundamentals and Techniques]], [[Differentials, Newton-Raphson and Indeterminate Forms]] | yes |
+| [[Chemical Kinetics, Equilibrium, and Acid-Base Chemistry]] | Chemistry for Engineers | MESL | [[Chemical Equations, Stoichiometry, Gases, and Solutions]], [[Energy, Thermochemistry, and Chemical Thermodynamics]] | yes |
+| [[Evaluating Engineering Alternatives]] | Engineering Economics | MESL | [[Time Value of Money, Interest and Cash Flow Equivalence]] | yes |
+| [[Newton's Laws of Motion and Particle Dynamics]] | Physics for Engineers | MESL | [[Vectors and Kinematics]] | yes |
+| [[Force Vectors and Particle Equilibrium]] | Statics of Rigid Bodies | MESL | [[Vectors and Kinematics]], [[Plane and Spherical Trigonometry]] | yes |
 | [[Equations of State; Ideal and Real Gases]] | Thermodynamics 1 | PIPE | [[Properties of Pure Compressible Substances]] | yes |
 
 ## Level 4
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| 2D CAD fundamentals | Computer-Aided Drafting | MDSP | Engineering drawing & standards | planned |
+| Projections, sections & working drawings | Engineering Drawing | MDSP | Engineering drawing & standards | planned |
+| [[Imperfections and Diffusion in Solids]] | Materials Science and Engineering | MDSP | [[Atomic Structure, Bonding and Crystallography]], [[Energy, Thermochemistry, and Chemical Thermodynamics]] | yes |
+| Mechatronic architecture & interfacing | Mechatronics Engineering | MDSP | Electronics & instrumentation devices, Programming, data structures & engineering computing | planned |
+| Hand tools & bench work | Workshop Theory and Practice | MDSP | Engineering drawing & standards | planned |
 | [[Parametric and Polar Calculus]] | Calculus 2 | MESL | [[Differentiation Fundamentals and Techniques]], [[Foundations of Integration]] | yes |
 | [[Sequences and Infinite Series]] | Calculus 2 | MESL | [[Limits and Continuity]], [[Differentials, Newton-Raphson and Indeterminate Forms]], [[Foundations of Integration]] | yes |
 | [[Techniques of Integration]] | Calculus 2 | MESL | [[Foundations of Integration]] | yes |
+| [[Electrochemistry and Corrosion]] | Chemistry for Engineers | MESL | [[Chemical Kinetics, Equilibrium, and Acid-Base Chemistry]] | yes |
+| [[Water and Environmental Chemistry]] | Chemistry for Engineers | MESL | [[Chemical Kinetics, Equilibrium, and Acid-Base Chemistry]] | yes |
 | ODE Fundamentals and Qualitative Analysis | Differential Equations | MESL | [[Differentiation Fundamentals and Techniques]], [[Foundations of Integration]] | planned |
+| Kinematics of particles | Dynamics of Rigid Bodies | MESL | [[Vectors and Kinematics]], [[Differentiation Fundamentals and Techniques]], [[Foundations of Integration]] | planned |
+| Statistical inference, regression & DOE | Engineering Data Analysis | MESL | Probability & statistics, [[Foundations of Integration]] | planned |
+| [[Depreciation, Depletion and Taxes]] | Engineering Economics | MESL | [[Evaluating Engineering Alternatives]] | yes |
+| [[Decision Making and Planning]] | Engineering Management | MESL | [[Foundations of Engineering Management]], [[Evaluating Engineering Alternatives]] | yes |
+| [[Oscillations, Mechanical Waves, and Sound]] | Physics for Engineers | MESL | [[Newton's Laws of Motion and Particle Dynamics]], [[Plane and Spherical Trigonometry]] | yes |
+| [[Work, Energy, Power, and Linear Momentum]] | Physics for Engineers | MESL | [[Newton's Laws of Motion and Particle Dynamics]], [[Foundations of Integration]] | yes |
+| [[Force System Resultants]] | Statics of Rigid Bodies | MESL | [[Force Vectors and Particle Equilibrium]] | yes |
 | [[Fluid Statics]] | Fluid Mechanics | PIPE | [[Fluid Properties and Fundamentals]], [[Foundations of Integration]] | yes |
 | [[Energy, Work, Heat, and the First Law for Closed Systems]] | Thermodynamics 1 | PIPE | [[Properties of Pure Compressible Substances]], [[Equations of State; Ideal and Real Gases]], [[Foundations of Integration]] | yes |
 
@@ -65,18 +118,40 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| 3D parametric & assembly modeling | Computer-Aided Drafting | MDSP | Projections, sections & working drawings, 2D CAD fundamentals | planned |
+| [[Position, Velocity and Acceleration Analysis]] | Machine Elements | MDSP | [[Mechanisms, Linkages and Mobility]], Kinematics of particles | yes |
+| Measuring tools & metrology | Machine Shop Theory | MDSP | Hand tools & bench work, [[Units, Dimensions, Conversions, and Measurement]] | planned |
+| Digital logic, microcontrollers & PLCs | Mechatronics Engineering | MDSP | Mechatronic architecture & interfacing | planned |
+| Sensors, encoders & signal conditioning | Mechatronics Engineering | MDSP | Mechatronic architecture & interfacing | planned |
 | [[Applications of Integration]] | Calculus 2 | MESL | [[Foundations of Integration]], [[Techniques of Integration]] | yes |
 | First-Order ODEs | Differential Equations | MESL | ODE Fundamentals and Qualitative Analysis, [[Techniques of Integration]], [[Partial Differentiation]] | planned |
 | Numerical Methods for ODEs | Differential Equations | MESL | ODE Fundamentals and Qualitative Analysis, [[Differentials, Newton-Raphson and Indeterminate Forms]] | planned |
+| Kinetics, work-energy & momentum | Dynamics of Rigid Bodies | MESL | Kinematics of particles, [[Newton's Laws of Motion and Particle Dynamics]], [[Work, Energy, Power, and Linear Momentum]] | planned |
+| [[Financial Accounting and Capital Financing]] | Engineering Economics | MESL | [[Time Value of Money, Interest and Cash Flow Equivalence]], [[Depreciation, Depletion and Taxes]] | yes |
+| [[Replacement, Breakeven and Risk]] | Engineering Economics | MESL | [[Evaluating Engineering Alternatives]], [[Depreciation, Depletion and Taxes]] | yes |
+| [[Controlling and Project Management]] | Engineering Management | MESL | [[Decision Making and Planning]], [[Organizing, Staffing and Leading]] | yes |
+| [[Heat, Kinetic Theory, and Thermodynamics (Physics Level)]] | Physics for Engineers | MESL | [[Work, Energy, Power, and Linear Momentum]] | yes |
+| [[Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]] | Physics for Engineers | MESL | [[Work, Energy, Power, and Linear Momentum]] | yes |
+| [[Equilibrium of Rigid Bodies]] | Statics of Rigid Bodies | MESL | [[Force System Resultants]] | yes |
 | [[First Law for Open Systems (Control Volumes)]] | Thermodynamics 1 | PIPE | [[Energy, Work, Heat, and the First Law for Closed Systems]] | yes |
 
 ## Level 6
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| [[Cams and Followers]] | Machine Elements | MDSP | [[Position, Velocity and Acceleration Analysis]], [[Differentiation Fundamentals and Techniques]] | yes |
+| [[Gears and Gear Trains]] | Machine Elements | MDSP | [[Position, Velocity and Acceleration Analysis]], [[Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]] | yes |
+| Tolerances, fits & standards | Machine Shop Theory | MDSP | Measuring tools & metrology | planned |
 | [[Multiple Integrals]] | Calculus 2 | MESL | [[Partial Differentiation]], [[Applications of Integration]] | yes |
+| DC & AC machinery | DC and AC Machinery | MESL | Electrical fundamentals & circuits, [[Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]] | planned |
 | Applications of First-Order ODEs | Differential Equations | MESL | First-Order ODEs | planned |
 | Higher-Order Linear ODEs | Differential Equations | MESL | First-Order ODEs | planned |
+| [[Managing Engineering Operations and Innovation]] | Engineering Management | MESL | [[Controlling and Project Management]] | yes |
+| [[Fluid Mechanics (Physics Level)]] | Physics for Engineers | MESL | [[Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]] | yes |
+| [[Dry Friction and Applications]] | Statics of Rigid Bodies | MESL | [[Equilibrium of Rigid Bodies]] | yes |
+| [[Internal Forces, Beams, and Cables]] | Statics of Rigid Bodies | MESL | [[Equilibrium of Rigid Bodies]], [[Foundations of Integration]] | yes |
+| [[Principle of Virtual Work and Stability]] | Statics of Rigid Bodies | MESL | [[Equilibrium of Rigid Bodies]], [[Differentials, Newton-Raphson and Indeterminate Forms]] | yes |
+| [[Structural Analysis (Trusses, Frames, and Machines)]] | Statics of Rigid Bodies | MESL | [[Equilibrium of Rigid Bodies]] | yes |
 | [[Fluid Kinematics, Bernoulli, Energy and Momentum]] | Fluid Mechanics | PIPE | [[Fluid Statics]], [[First Law for Open Systems (Control Volumes)]], [[Partial Differentiation]] | yes |
 | [[The Second Law of Thermodynamics]] | Thermodynamics 1 | PIPE | [[First Law for Open Systems (Control Volumes)]] | yes |
 
@@ -84,10 +159,17 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| Specialized CAD & GD&T | Computer-Aided Drafting | MDSP | 3D parametric & assembly modeling, Tolerances, fits & standards | planned |
+| [[Stress, Strain and Mechanical Properties]] | Mechanics of Deformable Bodies | MDSP | [[Equilibrium of Rigid Bodies]], [[Internal Forces, Beams, and Cables]] | yes |
+| Actuators, power electronics & drives | Mechatronics Engineering | MDSP | DC & AC machinery, Electronics & instrumentation devices | planned |
+| Power transmission & distribution | DC and AC Machinery | MESL | DC & AC machinery | planned |
 | Applications of Higher-Order ODEs | Differential Equations | MESL | Higher-Order Linear ODEs | planned |
 | Laplace Transforms | Differential Equations | MESL | [[Techniques of Integration]], Higher-Order Linear ODEs | planned |
 | Series Solutions and Special Functions | Differential Equations | MESL | [[Sequences and Infinite Series]], Higher-Order Linear ODEs | planned |
 | Systems of ODEs | Differential Equations | MESL | Higher-Order Linear ODEs | planned |
+| [[Centroids, Center of Gravity, and Moments of Inertia]] | Statics of Rigid Bodies | MESL | [[Applications of Integration]], [[Multiple Integrals]], [[Force System Resultants]] | yes |
+| Fourier analysis, PDEs & numerical methods | Advanced Mathematics for ME | Other | Higher-Order Linear ODEs, Advanced math: matrices, vectors & complex numbers | planned |
+| [[Turbomachinery Fundamentals]] | Fluid Machineries | PIPE | [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Dimensional Analysis and Similitude]] | yes |
 | [[External Flow, Boundary Layers, Drag and Lift]] | Fluid Mechanics | PIPE | [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Dimensional Analysis and Similitude]] | yes |
 | [[Pipe Flow, Losses and Networks]] | Fluid Mechanics | PIPE | [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Dimensional Analysis and Similitude]] | yes |
 | [[Entropy]] | Thermodynamics 1 | PIPE | [[The Second Law of Thermodynamics]], [[Foundations of Integration]] | yes |
@@ -96,32 +178,154 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| [[Mechanical Properties, Dislocations and Strengthening]] | Materials Science and Engineering | MDSP | [[Imperfections and Diffusion in Solids]], [[Stress, Strain and Mechanical Properties]] | yes |
+| [[Axial Loading]] | Mechanics of Deformable Bodies | MDSP | [[Stress, Strain and Mechanical Properties]] | yes |
+| [[Bending]] | Mechanics of Deformable Bodies | MDSP | [[Internal Forces, Beams, and Cables]], [[Centroids, Center of Gravity, and Moments of Inertia]], [[Stress, Strain and Mechanical Properties]] | yes |
+| [[Torsion]] | Mechanics of Deformable Bodies | MDSP | [[Stress, Strain and Mechanical Properties]], [[Centroids, Center of Gravity, and Moments of Inertia]] | yes |
+| Rotation & rigid-body dynamics | Dynamics of Rigid Bodies | MESL | Kinetics, work-energy & momentum, [[Centroids, Center of Gravity, and Moments of Inertia]] | planned |
+| Control systems | Control Engineering | Other | Laplace Transforms, Electrical fundamentals & circuits | planned |
+| [[Fans and Blowers]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Pipe Flow, Losses and Networks]] | yes |
+| [[Pumps]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Pipe Flow, Losses and Networks]] | yes |
 | [[Fluid Statics, Flow and Pipe Losses]] | Fluid Mechanics | PIPE | [[Fluid Statics]], [[Pipe Flow, Losses and Networks]] | yes |
 | [[Open Channel Flow and Flow Measurement]] | Fluid Mechanics | PIPE | [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Pipe Flow, Losses and Networks]] | yes |
 | [[Conduction, Convection, Radiation and Heat Exchangers]] | Heat Transfer | PIPE | [[First Law for Open Systems (Control Volumes)]], [[Pipe Flow, Losses and Networks]], [[External Flow, Boundary Layers, Drag and Lift]], First-Order ODEs | yes |
+| Energy storage & grid integration | Renewable Energy and Energy Management | PIPE | Power transmission & distribution, [[Electrochemistry and Corrosion]] | planned |
 | [[Thermodynamic Properties and Processes of Gases and Vapors]] | Thermodynamics 1 | PIPE | [[Equations of State; Ideal and Real Gases]], [[Energy, Work, Heat, and the First Law for Closed Systems]], [[Entropy]] | yes |
+| [[Introductory Compressible Flow]] | Thermodynamics 2 | PIPE | [[First Law for Open Systems (Control Volumes)]], [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Entropy]] | yes |
+| [[Thermodynamic Property Relations]] | Thermodynamics 2 | PIPE | [[Entropy]], [[Partial Differentiation]] | yes |
+| [[Vapor and Combined Power Cycles]] | Thermodynamics 2 | PIPE | [[Properties of Pure Compressible Substances]], [[Entropy]] | yes |
 
-## Not placed yet
+## Level 9
 
-Packs with no `needs:` list yet, by course:
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Force Analysis, Balancing and Flywheels]] | Machine Elements | MDSP | [[Position, Velocity and Acceleration Analysis]], Rotation & rigid-body dynamics | yes |
+| Machine tools & operations | Machine Shop Theory | MDSP | Tolerances, fits & standards, [[Mechanical Properties, Dislocations and Strengthening]] | planned |
+| [[Bulk Deformation and Metal Forming]] | Manufacturing and Industrial Processes | MDSP | [[Mechanical Properties, Dislocations and Strengthening]] | yes |
+| [[Phase Diagrams, Phase Transformations and Heat Treatment]] | Materials Science and Engineering | MDSP | [[Imperfections and Diffusion in Solids]], [[Mechanical Properties, Dislocations and Strengthening]] | yes |
+| [[Deflection of Beams]] | Mechanics of Deformable Bodies | MDSP | [[Bending]], [[Foundations of Integration]], [[Techniques of Integration]] | yes |
+| [[Transverse Shear]] | Mechanics of Deformable Bodies | MDSP | [[Bending]] | yes |
+| Robotics kinematics, dynamics & control | Mechatronics Engineering | MDSP | [[Position, Velocity and Acceleration Analysis]], Control systems, Actuators, power electronics & drives | planned |
+| Vibrations | Vibration Engineering | MDSP | Rotation & rigid-body dynamics, Applications of Higher-Order ODEs | planned |
+| Modeling, stability & PID controllers | Control Engineering | Other | Control systems, Systems of ODEs | planned |
+| [[Psychrometrics and Air Conditioning Processes]] | Air-conditioning and Ventilation Systems | PIPE | [[Equations of State; Ideal and Real Gases]], [[First Law for Open Systems (Control Volumes)]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Fuels and Their Properties]] | Combustion Engineering | PIPE | [[Hydrocarbons, Engineering Materials, and Fuels]], [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
+| [[Compressors]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
+| [[Hydraulic Turbines]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Open Channel Flow and Flow Measurement]] | yes |
+| [[Positive Displacement Pumps]] | Fluid Machineries | PIPE | [[Pumps]] | yes |
+| [[Gas Power Cycles]] | Thermodynamics 2 | PIPE | [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
+| [[Refrigeration and Heat Pump Cycles]] | Thermodynamics 2 | PIPE | [[The Second Law of Thermodynamics]], [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
 
-- **Air-conditioning and Ventilation Systems**: [[P4B.1 Psychrometrics and Air Conditioning Processes]]
-- **Chemistry for Engineers**: [[M1C.1 Matter, Atomic Structure, Periodicity, and Chemical Bonding]], [[M1C.2 Chemical Equations, Stoichiometry, Gases, and Solutions]], [[M1C.3 Energy, Thermochemistry, and Chemical Thermodynamics]], [[M1C.4 Chemical Kinetics, Equilibrium, and Acid-Base Chemistry]], [[M1C.5 Electrochemistry and Corrosion]], [[M1C.6 Nuclear Chemistry and Radiochemistry]], [[M1C.7 Hydrocarbons, Engineering Materials, and Fuels]], [[M1C.8 Water and Environmental Chemistry]]
-- **Combustion Engineering**: [[P3B.1 Fuels and Their Properties]], [[P3B.2 Combustion and Flue Gas Analysis]]
-- **Engineering Economics**: [[M5B.1 Time Value of Money, Interest and Cash Flow Equivalence]], [[M5B.2 Evaluating Engineering Alternatives]], [[M5B.3 Depreciation, Depletion and Taxes]], [[M5B.4 Replacement, Breakeven and Risk]], [[M5B.5 Financial Accounting and Capital Financing]]
-- **Engineering Management**: [[M6.1 Foundations of Engineering Management]], [[M6.2 Decision Making and Planning]], [[M6.3 Organizing, Staffing and Leading]], [[M6.4 Controlling and Project Management]], [[M6.5 Managing Engineering Operations and Innovation]]
-- **Fluid Machineries**: [[P3C.1 Pumps]], [[P3C.2 Fans and Blowers]], [[P3C.3 Turbomachinery Fundamentals]], [[P3C.4 Positive Displacement Pumps]], [[P3C.5 Hydraulic Turbines]], [[P3C.6 Compressors]]
-- **General Mathematics**: [[M1A.1 Algebra and Equations]], [[M1A.2 Sequences, Series, and Progressions]], [[M1A.3 Plane and Spherical Trigonometry]], [[M1A.4 Plane and Solid Geometry (Mensuration)]], [[M1A.5 Analytic Geometry]]
-- **Industrial Plant Engineering**: [[P5B.1 Piping Systems]], [[P5B.2 Air Compressors]]
-- **Machine Design 1**: [[D5A.1 Introduction to Machine Design]], [[D5A.2 Tolerances and Manufacturing Allowances]], [[D5A.3 Shaft Design]], [[D5A.4 Keys and Couplings]], [[D5A.5 Screws and Fasteners]], [[D5A.6 Power Screws]], [[D5A.7 Mechanical Springs]], [[D5A.8 Variable Stresses and Fatigue]], [[D5A.9 Cotter and Knuckle Joints]]
-- **Machine Design 2**: [[D6.1 Pressure Vessels]], [[D6.2 Riveted Joints]], [[D6.3 Welded Joints]], [[D6.4 Levers]], [[D6.5 Flat Belt Drives and Pulleys]], [[D6.6 V-belt, Rope and Chain Drives]], [[D6.7 Flywheels]], [[D6.8 Clutches]], [[D6.9 Brakes]], [[D6.10 Sliding Contact Bearings]], [[D6.11 Rolling Contact Bearings]], [[D6.12 Spur Gears]], [[D6.13 Helical, Bevel and Worm Gears]], [[D6.14 Internal Combustion Engine Parts]]
-- **Machine Elements**: [[D4A.1 Mechanisms, Linkages and Mobility]], [[D4A.2 Position, Velocity and Acceleration Analysis]], [[D4A.3 Cams and Followers]], [[D4A.4 Gears and Gear Trains]], [[D4A.5 Force Analysis, Balancing and Flywheels]]
-- **Manufacturing and Industrial Processes**: [[D4B.1 Production Systems and Process Selection]], [[D4B.2 Metal Casting Processes]], [[D4B.3 Bulk Deformation and Metal Forming]], [[D4B.4 Sheet Metal Forming Processes]], [[D4B.5 Powder Metallurgy, Polymer, and Composite Processing]], [[D4B.6 Advanced Joining and Welding Processes]], [[D4B.7 Non-Traditional Machining and Additive Manufacturing]], [[D4B.8 Surface Engineering, Automation, and Quality Systems]]
-- **Materials Science and Engineering**: [[D3D.1 Atomic Structure, Bonding and Crystallography]], [[D3D.2 Imperfections and Diffusion in Solids]], [[D3D.3 Mechanical Properties, Dislocations and Strengthening]], [[D3D.4 Phase Diagrams, Phase Transformations and Heat Treatment]], [[D3D.5 Engineering Materials and Corrosion]]
-- **Mechanics of Deformable Bodies**: [[D3B.1 Columns and Struts]], [[D3B.2 Stress, Strain and Mechanical Properties]], [[D3B.3 Axial Loading]], [[D3B.4 Torsion]], [[D3B.5 Bending]], [[D3B.6 Transverse Shear]], [[D3B.7 Combined Loadings and Thin-Walled Pressure Vessels]], [[D3B.8 Stress and Strain Transformation]], [[D3B.9 Deflection of Beams]]
-- **Physics for Engineers**: [[M2B.1 Units, Dimensions, Conversions, and Measurement]], [[M2B.2 Vectors and Kinematics]], [[M2B.3 Newton's Laws of Motion and Particle Dynamics]], [[M2B.4 Work, Energy, Power, and Linear Momentum]], [[M2B.5 Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]], [[M2B.6 Fluid Mechanics (Physics Level)]], [[M2B.7 Oscillations, Mechanical Waves, and Sound]], [[M2B.8 Heat, Kinetic Theory, and Thermodynamics (Physics Level)]]
-- **Power Plant Design with Renewable Energy**: [[P4C.1 Introduction to Power Plants]], [[P4C.2 Steam Power Plant Layout, Circuits and Components]], [[P4C.3 Steam Generators (Boilers)]], [[P4C.4 Steam Prime Movers (Nozzles, Turbines and Engines)]], [[P4C.5 Condensers, Cooling Towers and Feedwater Pumps]], [[P4C.6 Draft Systems and Chimneys]], [[P4C.7 Variable Load Problems]], [[P4C.8 Diesel Power Plants]], [[P4C.9 Gas Turbine Power Plants]], [[P4C.10 Hydroelectric Power Plants]], [[P4C.11 Geothermal Power Plants]], [[P4C.12 Combined Cycle Power Plants]], [[P4C.13 Non-conventional and Nuclear Power Plants]], [[P4C.14 Power Plant Economics]], [[P4C.15 Machine Foundations]]
-- **Refrigeration Systems**: [[P3D.1 Vapor Compression Refrigeration]], [[P3D.2 Multi-Stage, Cascade, and Absorption Refrigeration]]
-- **Statics of Rigid Bodies**: [[M3B.1 Force Vectors and Particle Equilibrium]], [[M3B.2 Force System Resultants]], [[M3B.3 Equilibrium of Rigid Bodies]], [[M3B.4 Structural Analysis (Trusses, Frames, and Machines)]], [[M3B.5 Internal Forces, Beams, and Cables]], [[M3B.6 Dry Friction and Applications]], [[M3B.7 Centroids, Center of Gravity, and Moments of Inertia]], [[M3B.8 Principle of Virtual Work and Stability]]
-- **Thermodynamics 2**: [[P2A.2 Gas Power Cycles]], [[P2A.3 Vapor and Combined Power Cycles]], [[P2A.4 Refrigeration and Heat Pump Cycles]], [[P2A.6 Introductory Compressible Flow]], [[P2A.7 Thermodynamic Property Relations]]
+## Level 10
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Advanced Joining and Welding Processes]] | Manufacturing and Industrial Processes | MDSP | [[Phase Diagrams, Phase Transformations and Heat Treatment]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Metal Casting Processes]] | Manufacturing and Industrial Processes | MDSP | [[Phase Diagrams, Phase Transformations and Heat Treatment]], [[Fluid Properties and Fundamentals]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Sheet Metal Forming Processes]] | Manufacturing and Industrial Processes | MDSP | [[Bulk Deformation and Metal Forming]] | yes |
+| [[Engineering Materials and Corrosion]] | Materials Science and Engineering | MDSP | [[Phase Diagrams, Phase Transformations and Heat Treatment]], [[Electrochemistry and Corrosion]] | yes |
+| [[Columns and Struts]] | Mechanics of Deformable Bodies | MDSP | [[Axial Loading]], [[Deflection of Beams]] | yes |
+| [[Combined Loadings and Thin-Walled Pressure Vessels]] | Mechanics of Deformable Bodies | MDSP | [[Axial Loading]], [[Torsion]], [[Bending]], [[Transverse Shear]] | yes |
+| SDOF, MDOF, continuous & diagnostics | Vibration Engineering | MDSP | Vibrations, Advanced math: matrices, vectors & complex numbers | planned |
+| [[Combustion and Flue Gas Analysis]] | Combustion Engineering | PIPE | [[Fuels and Their Properties]], [[Chemical Equations, Stoichiometry, Gases, and Solutions]], [[First Law for Open Systems (Control Volumes)]] | yes |
+| [[Hydroelectric Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Hydraulic Turbines]], [[Open Channel Flow and Flow Measurement]] | yes |
+| [[Introduction to Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Vapor and Combined Power Cycles]], [[Gas Power Cycles]] | yes |
+| [[Machine Foundations]] | Power Plant Design with Renewable Energy | PIPE | Vibrations, [[Centroids, Center of Gravity, and Moments of Inertia]] | yes |
+| [[Vapor Compression Refrigeration]] | Refrigeration Systems | PIPE | [[Refrigeration and Heat Pump Cycles]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+
+## Level 11
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Welded Joints]] | Machine Design 2 | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Advanced Joining and Welding Processes]] | yes |
+| [[Powder Metallurgy, Polymer, and Composite Processing]] | Manufacturing and Industrial Processes | MDSP | [[Engineering Materials and Corrosion]] | yes |
+| [[Production Systems and Process Selection]] | Manufacturing and Industrial Processes | MDSP | [[Engineering Materials and Corrosion]] | yes |
+| [[Stress and Strain Transformation]] | Mechanics of Deformable Bodies | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Plane and Spherical Trigonometry]] | yes |
+| [[Diesel Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Gas Power Cycles]], [[Combustion and Flue Gas Analysis]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Draft Systems and Chimneys]] | Power Plant Design with Renewable Energy | PIPE | [[Combustion and Flue Gas Analysis]], [[Fans and Blowers]] | yes |
+| [[Gas Turbine Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Gas Power Cycles]], [[Compressors]], [[Combustion and Flue Gas Analysis]] | yes |
+| [[Variable Load Problems]] | Power Plant Design with Renewable Energy | PIPE | [[Introduction to Power Plants]] | yes |
+| [[Multi-Stage, Cascade, and Absorption Refrigeration]] | Refrigeration Systems | PIPE | [[Vapor Compression Refrigeration]] | yes |
+| Energy resources & Philippine framework | Renewable Energy and Energy Management | PIPE | [[Introduction to Power Plants]] | planned |
+
+## Level 12
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Introduction to Machine Design]] | Machine Design 1 | MDSP | [[Stress and Strain Transformation]], [[Engineering Materials and Corrosion]] | yes |
+| [[Tolerances and Manufacturing Allowances]] | Machine Design 1 | MDSP | Tolerances, fits & standards, [[Production Systems and Process Selection]] | yes |
+| [[Non-Traditional Machining and Additive Manufacturing]] | Manufacturing and Industrial Processes | MDSP | [[Production Systems and Process Selection]], Machine tools & operations | yes |
+| [[Surface Engineering, Automation, and Quality Systems]] | Manufacturing and Industrial Processes | MDSP | [[Production Systems and Process Selection]], Probability & statistics | yes |
+| [[Power Plant Economics]] | Power Plant Design with Renewable Energy | PIPE | [[Variable Load Problems]], [[Evaluating Engineering Alternatives]], [[Depreciation, Depletion and Taxes]] | yes |
+| Solar energy engineering | Renewable Energy and Energy Management | PIPE | Energy resources & Philippine framework, [[Conduction, Convection, Radiation and Heat Exchangers]] | planned |
+| Wind energy engineering | Renewable Energy and Energy Management | PIPE | Energy resources & Philippine framework, [[External Flow, Boundary Layers, Drag and Lift]] | planned |
+
+## Level 13
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Cotter and Knuckle Joints]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]], [[Transverse Shear]] | yes |
+| [[Screws and Fasteners]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]], [[Axial Loading]] | yes |
+| [[Variable Stresses and Fatigue]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]] | yes |
+| [[Flywheels]] | Machine Design 2 | MDSP | [[Force Analysis, Balancing and Flywheels]], [[Introduction to Machine Design]] | yes |
+| [[Levers]] | Machine Design 2 | MDSP | [[Bending]], [[Introduction to Machine Design]] | yes |
+| [[Pressure Vessels]] | Machine Design 2 | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Introduction to Machine Design]] | yes |
+| Energy management & auditing | Renewable Energy and Energy Management | PIPE | [[Power Plant Economics]], [[Vapor Compression Refrigeration]], [[Psychrometrics and Air Conditioning Processes]] | planned |
+
+## Level 14
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Mechanical Springs]] | Machine Design 1 | MDSP | [[Variable Stresses and Fatigue]], [[Torsion]] | yes |
+| [[Power Screws]] | Machine Design 1 | MDSP | [[Screws and Fasteners]], [[Dry Friction and Applications]] | yes |
+| [[Shaft Design]] | Machine Design 1 | MDSP | [[Variable Stresses and Fatigue]], [[Torsion]], [[Bending]] | yes |
+| [[Riveted Joints]] | Machine Design 2 | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Screws and Fasteners]] | yes |
+| [[Spur Gears]] | Machine Design 2 | MDSP | [[Gears and Gear Trains]], [[Variable Stresses and Fatigue]] | yes |
+| [[Piping Systems]] | Industrial Plant Engineering | PIPE | [[Pipe Flow, Losses and Networks]], [[Pressure Vessels]] | yes |
+
+## Level 15
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Keys and Couplings]] | Machine Design 1 | MDSP | [[Shaft Design]] | yes |
+| [[Clutches]] | Machine Design 2 | MDSP | [[Dry Friction and Applications]], [[Shaft Design]] | yes |
+| [[Flat Belt Drives and Pulleys]] | Machine Design 2 | MDSP | [[Dry Friction and Applications]], [[Shaft Design]] | yes |
+| [[Helical, Bevel and Worm Gears]] | Machine Design 2 | MDSP | [[Spur Gears]] | yes |
+| [[Rolling Contact Bearings]] | Machine Design 2 | MDSP | [[Variable Stresses and Fatigue]], [[Shaft Design]] | yes |
+| [[Sliding Contact Bearings]] | Machine Design 2 | MDSP | [[Fluid Properties and Fundamentals]], [[Shaft Design]] | yes |
+| Fire protection & industrial safety | Basic Occupational Safety and Health | MESL | [[Combustion and Flue Gas Analysis]], [[Piping Systems]] | planned |
+| [[Air Compressors]] | Industrial Plant Engineering | PIPE | [[Compressors]], [[Piping Systems]] | yes |
+| [[Steam Power Plant Layout, Circuits and Components]] | Power Plant Design with Renewable Energy | PIPE | [[Introduction to Power Plants]], [[Piping Systems]] | yes |
+
+## Level 16
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Brakes]] | Machine Design 2 | MDSP | [[Clutches]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Internal Combustion Engine Parts]] | Machine Design 2 | MDSP | [[Shaft Design]], [[Gas Power Cycles]], [[Sliding Contact Bearings]] | yes |
+| [[V-belt, Rope and Chain Drives]] | Machine Design 2 | MDSP | [[Flat Belt Drives and Pulleys]] | yes |
+| OSH legislation, HIRAC & industrial hygiene | Basic Occupational Safety and Health | MESL | Fire protection & industrial safety | planned |
+| [[Combined Cycle Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Gas Turbine Power Plants]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
+| [[Non-conventional and Nuclear Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Nuclear Chemistry and Radiochemistry]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
+| [[Steam Generators (Boilers)]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Power Plant Layout, Circuits and Components]], [[Combustion and Flue Gas Analysis]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+
+## Level 17
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Steam Prime Movers (Nozzles, Turbines and Engines)]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Generators (Boilers)]], [[Introductory Compressible Flow]] | yes |
+| Nuclear energy & advanced reactors | Renewable Energy and Energy Management | PIPE | [[Non-conventional and Nuclear Power Plants]] | planned |
+
+## Level 18
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Condensers, Cooling Towers and Feedwater Pumps]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Prime Movers (Nozzles, Turbines and Engines)]], [[Psychrometrics and Air Conditioning Processes]], [[Pumps]] | yes |
+| [[Geothermal Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Vapor and Combined Power Cycles]], [[Steam Prime Movers (Nozzles, Turbines and Engines)]] | yes |
+
+## Level 19
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| Micro-hydro, geothermal, biomass & ocean energy | Renewable Energy and Energy Management | PIPE | [[Hydroelectric Power Plants]], [[Geothermal Power Plants]], [[Combustion and Flue Gas Analysis]] | planned |
 
