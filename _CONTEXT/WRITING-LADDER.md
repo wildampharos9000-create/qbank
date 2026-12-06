@@ -47,9 +47,9 @@ A course is **next** when it is the first one in this order with no reading pack
 | 39 | Year 4, semester 2 | Industrial Plant Engineering | 511 | 2 | 1 | 1 | 2 pack(s) written |
 | 40 | Year 4, semester 2 | ME Laws, Ethics, Codes and Standards (ME Laws, Ethics, Contract, Codes and Standards) | 175 | 0 | 0 | 0 | no pack yet |
 | 41 | Year 4, semester 2 | Machine Design 2 | 2276 | 14 | 14 | 14 | 14 pack(s) written |
-| 42 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 0 | 0 | 0 | no pack yet |
+| 42 | Year 4, semester 2 | Manufacturing and Industrial Processes (Manufacturing and Industrial Process with Plant Visits) | 321 | 8 | 0 | 0 | 8 pack(s) written |
 
-Written packs: 144; lesson drills: 39; reviewers (on hold): 11.
+Written packs: 152; lesson drills: 39; reviewers (on hold): 11.
 
 ## Next course: Engineering Drawing (Year 1, semester 2)
 

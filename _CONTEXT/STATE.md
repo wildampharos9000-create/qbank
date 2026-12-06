@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-06 20:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-06 21:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,55 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261129-020027** (built 2026-11-28T18:00:27.796Z, minShell 2, 1103 files); note: Synced from the PC
+- web/manifest.json version **20261206-210039** (built 2026-12-06T13:00:39.012Z, minShell 2, 1731 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-06 20:00
-- phone-edits.json from 2026-12-06 20:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-06 21:00
+- phone-edits.json from 2026-12-06 21:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-06 20:05): 6682 questions found, 659 already in the bank, 6015 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-06 21:05): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
-- study vault: 102 reading packs, 11 reviewers, 39 drills
+- study vault: 152 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- added `APPLY-CLOUD-FILES.bat` (md5 ed20b69aa01ee4b60378a30d3a4026d8)
-- added `web/js/app.js` (md5 30fd821f07000a8122e5dda6a2e63b6a)
-- added `web/js/db.js` (md5 b19aaf897ce02123d6b26561f1cccac5)
-- added `web/js/drill.js` (md5 ee732a4fd16d5375e2b5227c40af08b3)
-- added `web/js/parser.js` (md5 68ff767158412eb69f8874134560c371)
-- added `web/js/reskin.js` (md5 db6fcd685c941aca1d24cff14a3cf4cb)
-- added `web/js/sr.js` (md5 6f795b9c03c18db0ca217813568785a0)
-- added `web/js/store.js` (md5 ae25acb2261b2008353b584d998a8265)
-- added `web/js/sync.js` (md5 21d3d8ddf02dfd7abfaab2748529e144)
-- added `web/js/ui.js` (md5 de22c5d077c153b99c7cda127a25494d)
-- added `web/js/update.js` (md5 2af10058951adc852d2cc5fcd8dcf552)
-- added `web/js/views.js` (md5 0eb2b427696c0e8169a307dd7eaab8c4)
-- added `web/lib/katex/fonts/KaTeX_AMS-Regular.woff2` (md5 66c678209ce93b6e2b583f02ce41529e)
-- added `web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2` (md5 a9e9b0953b078cd40f5e19ef4face6fc)
-- added `web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2` (md5 08d95d99bf4a2b2dc7a876653857f154)
-- added `web/lib/katex/fonts/KaTeX_Fraktur-Bold.woff2` (md5 796f3797cdf36fcaea18c3070a608378)
-- added `web/lib/katex/fonts/KaTeX_Fraktur-Regular.woff2` (md5 f9e6a99f4a543b7d6cad1efb6cf1e4b1)
-- added `web/lib/katex/fonts/KaTeX_Main-Bold.woff2` (md5 a9382e25bcf75d856718fcef54d7acdb)
-- added `web/lib/katex/fonts/KaTeX_Main-BoldItalic.woff2` (md5 d873734390c716d6e18ff3f71ac6eb8b)
-- added `web/lib/katex/fonts/KaTeX_Main-Italic.woff2` (md5 652970624cde999882102fa2b6a8871f)
-- added `web/lib/katex/fonts/KaTeX_Main-Regular.woff2` (md5 f8a7f19f45060f7a177314855b8c7aa3)
-- added `web/lib/katex/fonts/KaTeX_Math-BoldItalic.woff2` (md5 1320454d951ec809a7dbccb4f23fccf0)
-- added `web/lib/katex/fonts/KaTeX_Math-Italic.woff2` (md5 d8b7a801bd87b324efcbae7394119c24)
-- added `web/lib/katex/fonts/KaTeX_SansSerif-Bold.woff2` (md5 ad546b4719bcf690a3604944b90b7e42)
-- added `web/lib/katex/fonts/KaTeX_SansSerif-Italic.woff2` (md5 e934cbc86e2d59ceaf04102c43dc0b50)
-- added `web/lib/katex/fonts/KaTeX_SansSerif-Regular.woff2` (md5 1ac3ed6ebe34e473519ca1da86f7a384)
-- added `web/lib/katex/fonts/KaTeX_Script-Regular.woff2` (md5 1b3161eb8cc67462d6e8c2fb96c68507)
-- added `web/lib/katex/fonts/KaTeX_Size1-Regular.woff2` (md5 82ef26dc680ba60d884e051c73d9a42d)
-- added `web/lib/katex/fonts/KaTeX_Size2-Regular.woff2` (md5 95a1da914c20455a07b7c9e2dcf2836d)
-- added `web/lib/katex/fonts/KaTeX_Size3-Regular.woff2` (md5 9108a400f4787cffdcc3a3b813401e6a)
-- added `web/lib/katex/fonts/KaTeX_Size4-Regular.woff2` (md5 61522cd3d9043622e235ab57762754f2)
-- added `web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2` (md5 b8b8393d2e65fcebda5fa99fa3264f41)
-- added `web/lib/katex/katex.min.css` (md5 d0d6077daa8d0c3b3aa3a5dca49e8031)
-- added `web/lib/katex/katex.min.js` (md5 f4e1ebdc2d32cfb3d40663302c96c4ff)
-- added `web/lib/marked.min.js` (md5 c69e14e81a788e7ad92a8a1dc817db8a)
-- added `web/lib/xlsx.full.min.js` (md5 31e9848e80e1ddf43c5aa31009cd2b7b)
-- vault reviewers: 0 -> 11
-- vault drills: 1 -> 39
+- app published as version 20261206-210039 (was 20261206-204017); note: Synced from the PC
+- vault reading packs: 144 -> 152
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |

@@ -1978,3 +1978,11 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - added `web/lib/xlsx.full.min.js` (md5 31e9848e80e1ddf43c5aa31009cd2b7b)
 - vault reviewers: 0 -> 11
 - vault drills: 1 -> 39
+
+## 2026-12-06 20:45
+- app published as version 20261206-204017 (was 20261129-020027); note: 
+- vault reading packs: 102 -> 144
+
+## 2026-12-06 21:15
+- app published as version 20261206-210039 (was 20261206-204017); note: Synced from the PC
+- vault reading packs: 144 -> 152
