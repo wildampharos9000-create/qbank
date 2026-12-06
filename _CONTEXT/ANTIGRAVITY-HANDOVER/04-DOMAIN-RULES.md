@@ -57,7 +57,7 @@ Settled open questions (2026-11-25): inferred distractors for identical options 
 ## Reading packs (Phase 3c, the current writing phase)
 
 - Reading packs only until next semester; reviewers and standalone formula sheets are on hold. One-night packs are skipped entirely (not written, checked, linted or listed).
-- Order: curriculum order from `WRITING-LADDER.md`, but John's **Priority Prerequisite Track** (2026-11-27) comes first: Power Plant, Industrial Plant, Machine Design 1 and 2, and all their prerequisites (order in `05-CURRENT-STATE.md`).
+- Order: unified Topic Web order from `READINGS\Topic Web Roadmap.md` (`## Next to write`, rebuilt by `tools\topic_web.py`), using plain topic titles and `needs:` in YAML front matter (no `M`/`P`/`D` codes, per 2026-12-06 decision). John's **Priority Prerequisite Track** (2026-11-27) still gets drills/priority: Power Plant, Industrial Plant, Machine Design 1 and 2.
 - A pack is a study runway: a reader who missed the lecture reads it and can answer the problem set. Professor register, no gimmick headers, never self-aware about how it was made or about the project.
 - Before drafting: `tools\topic_brief.py` (bank patterns, unit traps, flagged cards), and a Gemini first draft (`gemini_draft.py`) where a source can be read.
 - Mode A (textbook-anchored: keep the book's chapter spine, layer board quick facts, conventions and traps on top) or Mode B (fragment-assembled from handouts, slides, codes, review problems). New content types get added to `_CONTEXT\CONTENT-TYPES.md`.

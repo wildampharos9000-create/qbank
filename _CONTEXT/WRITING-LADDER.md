@@ -1,4 +1,6 @@
-# Writing ladder
+> **SUPERSEDED (2026-12-06):** Replaced by the unified Topic Web (`READINGS\Topic Web Roadmap.md`, rebuilt by `QBank App\tools\topic_web.py`) with plain pack titles (`<Title>.md`, `<Course> Overview.md`) and `needs:` front matter. Do not use `M`/`P`/`D` or `N.x` prefixes on new packs.
+
+# Writing ladder (superseded)
 
 Order of writing: reading packs, course by course, in the order of the curriculum (1st Year 1st Semester first). Reviewers wait until next semester. Rebuilt by `QBank App\tools\writing_ladder.py`; do not edit by hand.
 

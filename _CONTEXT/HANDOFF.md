@@ -4,7 +4,7 @@ This is the single live context, status, open-items, and handoff document for Jo
 
 ## 1. Session Lock and Links
 
-- **Who is working now:** nobody
+- **Who is working now:** Antigravity (Gemini 4 Hydrogen) (started 2026-12-06 23:45)
 - **Last updated:** 2026-12-06 by Antigravity (Gemini 4 Hydrogen)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
@@ -21,7 +21,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 | Folder / File | Purpose |
 |---|---|
 | `QBANK\` | Git checkout of `qbank` (`main` branch). Holds `MASTER Question Bank.xlsx` (PC-only, not in Git), `TOPIC OUTLINE.md`, `TOPIC RULES.json`, `QBank App\` (web/Android app, scripts, skills, subagents, `study\` drills/reviewers, `backups\`), `Reports\`, `docs\archive-context\`, and `_CONTEXT\`. |
-| `READINGS\` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`). Flat course layout: `<Code>.0 Course Overview.md` + `<Code>.<n> <Title>.md` packs + `Images\`. Drills and reviewers live in `QBank App\study\<course>\`, never in `READINGS`. |
+| `READINGS\` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`). Flat course layout: `<Course> Overview.md` + plain-title `<Title>.md` packs (with `needs:` front matter, no `M`/`P`/`D` codes) + `Images\`. `Topic Web Roadmap.md` sits at the root of `READINGS\`. Drills and reviewers live in `QBank App\study\<course>\`, never in `READINGS`. |
 | `SOURCES\` | Outside Git (linked to Google Drive by John): `INBOX\`, `To extract\`, `DONE\`, `Reference\`. Holds Gemini maps and the 4 book `PLAN.md` files under `To extract\_READ\gemini\`. |
 | `TUTORS\` | Tutor context files (`MATH TUTOR`, `MD TUTOR`, `PIPE TUTOR`). |
 | `_Archive\` | Retired/old files moved here instead of deleting (workbook backups beyond newest 10, old scripts, `LOOKSFAM`, replaced files). |
@@ -32,7 +32,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 |---|---|
 | `HANDOFF.md` | This file: single canonical context, state, open items, next steps, and turn-taking lock. |
 | `STATE.md` | Auto-rewritten by `QBank App\tools\context.py` at every sync (bank counts, app version, file md5s). Never edit by hand. |
-| `WRITING-LADDER.md` | Auto-rewritten by `QBank App\tools\writing_ladder.py` (curriculum order of all 42 courses, pack/drill counts). |
+| `TOPIC WEB.md` (in `QBANK\`) | Planned topics for unwritten courses with their `needs:` lists; feeds `QBank App\tools\topic_web.py` -> `READINGS\Topic Web Roadmap.md` (replaces `WRITING-LADDER.md`, which is superseded as of 2026-12-06). |
 | `DECISIONS.md` | Standing technical decisions and domain rules (dated entries; newer wins). |
 | `CONTENT-TYPES.md`, `ROADMAP-ENGINEERING-MATH.md` | Active writing guides for reading packs. |
 | `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
@@ -47,7 +47,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 - **Question bank (`MASTER Question Bank.xlsx`):** **24,537 cards** across 154 sheets, last saved `2026-11-27 19:01`.
   - By group: `MD 7,451`, `MESL 7,939`, `PIPE 9,147`.
   - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
-  - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics), with `M`/`P`/`D` prerequisite ladder codes.
+  - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics); reading packs use plain topic titles and `needs:` links in the universal Topic Web (2026-12-06, replacing `M`/`P`/`D` ladder codes).
 - **Study vault and phone app:**
   - `READINGS\` on the PC now holds **152 reading packs** across **24 of 42 courses** (plus **1,678 WebP figures**, **39 lesson drills** with 1,521 items in `QBank App\study\`, and **11 reviewer notes**).
   - `PC-PENDING` (`39` Claude cloud packs, `566` figures, `8` Course Overviews) and remote PRs **#21** (`reading-pack-builder` skill fix), **#23** (Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6` + 5 figures), and **#24** (Materials Science `D3D.3`–`D3D.5` + 57 figures + `D3D.0` overview) are all merged and filed into `READINGS\`.
@@ -112,7 +112,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 2. **Industrial Plant Engineering** (`PIPE ROADMAP` 11.1, 11.3 to 11.8 + lesson drills)
 3. **Power Plant Design with Renewable Energy** (13 remaining lesson-text drills and formula lists: 9.1–9.10, 9.13–9.15)
 4. **Machine Design 1** (`14.3`–`14.7` Khurmi additions/Solving Guides, 4 missing-figure sections, arithmetic second-check)
-5. Remaining courses down `WRITING-LADDER.md` (with `topic_brief.py`, `study-writer`, Appendix A formula sheet in each pack, and drills only for MD1, MD2, PPE, IPE).
+5. Remaining topics down `READINGS\Topic Web Roadmap.md` (`## Next to write`, rebuilt by `QBank App\tools\topic_web.py`; plain topic titles, `needs:` in front matter, Appendix A formula sheet in each pack, and drills only for MD1, MD2, PPE, IPE).
 
 ---
 
@@ -156,8 +156,9 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - **Workbook safety:** Only the main session writes `MASTER Question Bank.xlsx` (one tool at a time, Excel closed, via `add_cards.py`, `apply_verdicts.py`, or `apply_tags.py`).
 
 ### Notes for the other tool
+- **2026-12-06 (Antigravity):** **Topic Web replaced `M`/`P`/`D` ladder codes and `WRITING-LADDER.md`.** All 152 packs and 42 Course Overviews in `READINGS\` now use plain titles (`<Title>.md`, `<Course> Overview.md`) and `needs:` front matter; `READINGS\Topic Web Roadmap.md` (203 topics, 20 levels) is rebuilt by `QBank App\tools\topic_web.py` from pack `needs:` and `QBANK\TOPIC WEB.md`. Archived all 40 legacy `Notes\` topic-index folders to `_Archive\Notes-topic-indexes-2026-12-06`. **Claude Code:** please update `QBank App\agents\study-writer.md` to reference `READINGS\Topic Web Roadmap.md` and plain pack titles instead of `WRITING-LADDER.md`.
 - **2026-12-06 (Antigravity):** Updated `reading-pack-builder\SKILL.md` (and synced to `.claude\skills`) with John's new **Axler + Physical-First** writing approach: teach meaning/behavior before formulas, open every hardware/machine part with a short physical picture (what it looks like, where it lives, what job it does, how it breaks), and tie materials/proportions/practical details to *why*. Also logged the standing rule in `DECISIONS.md` and queued a retrofit pass for all 152 previously written packs after the current writing run finishes.
 - **2026-12-06 (Antigravity):** Repaired the local `QBANK` Git checkout after Google Drive created duplicate ref files in `.git\refs\` (orphan local `main` saved on `backup/local-orphan-2026-12-06`; local `main` reset cleanly onto `origin/main`). Unified all context, status, and handoff Markdown files into this single canonical `QBANK\_CONTEXT\HANDOFF.md` and archived superseded files (`START-HERE.md`, `OPEN.md`, `README.md`, workflow/batch/prompt docs, `PC-PENDING-APPLY.md`, and 2026-12-01 Drive copies) to `QBANK\docs\archive-context\`. Updated `Desktop\ME REVIEW\AGENTS.md`, `QBANK\_CONTEXT\PC-PENDING\ME REVIEW\AGENTS.md`, and `QBANK\_CONTEXT\PC-PENDING\MANIFEST.json` to match.
 - **2026-12-01 (Claude, cloud):** Antigravity is taking over the project. Read `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` once, then `06-HOW-TO-WORK-LIKE-CLAUDE.md`.
 - **2026-11-26 (Antigravity):** 8 native Antigravity subagents in `QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `sync-antigravity-config.ps1`) and `.agents\skills.json`.
-- **2026-11-24 (Claude Code):** Vault course folders are flat (`N.0 Course Overview`, `N.1`, `N.2`, no `Reading Packs` folder). Drills and reviewers live in `QBank App\study\<course>\`, never `READINGS\`. Primers are retired.
+- **2026-11-24 (Claude Code):** Vault course folders are flat (no `Reading Packs` folder; since 2026-12-06, `<Course> Overview.md` and plain-title `<Title>.md` packs with no `M`/`P`/`D` codes). Drills and reviewers live in `QBank App\study\<course>\`, never `READINGS\`. Primers are retired.

@@ -62,8 +62,8 @@ What `.gitignore` keeps off GitHub: `publish-token.txt`, `gemini-key.txt`, any `
 ## The vault (READINGS)
 
 - Four group folders: `Power and Industrial Plant Engineering (PIPE)`, `Machine Design, Materials and Shop Practice (MDSP)`, `Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)`, plus `Other Subjects` (undergrad courses outside the board groups). Each board group folder has its `<GROUP> ROADMAP.md` (the soft spine of topics).
-- Each course folder is flat: `<Code>.0 Course Overview.md` first, then packs `<Code>.1 <Title>.md`, `<Code>.2 ...`, then `Images\`. No `Reading Packs\` subfolder.
-- Codes come from the prerequisite ladder (2026-11-27): `M` = MESL, `P` = PIPE, `D` = MDSP, numbered from the base subject upward (`P1` Thermodynamics 1, `P2A` Thermodynamics 2, `P2B` Fluid Mechanics, `D5A` Machine Design 1, `D6` Machine Design 2, `P4C` Power Plant, `P5B` Industrial Plant, and so on). Every filename is unique across Obsidian, Notion and the app.
+- Each course folder is flat: `<Course> Overview.md` first, then plain-title packs `<Title>.md` (no `M`/`P`/`D` codes, per 2026-12-06 Topic Web decision), then `Images\`. No `Reading Packs\` or `Notes\` subfolder.
+- Every pack lists its prerequisites across all subjects in YAML `needs:` (`[[...]]`, or `needs: []`). `QBank App\tools\topic_web.py` builds the single universal `READINGS\Topic Web Roadmap.md` and `QBank App\topic-web\order.json` from pack `needs:` and `QBANK\TOPIC WEB.md` (planned topics). Every filename is unique across Obsidian, Notion and the app.
 - Course Overviews are overviews only (fixed layout, rule of 2026-11-28; no formulas or worked examples).
 - Every note has frontmatter `area`, `subject`, `semester`, `board-subject`, `type`. Packs have `type: reading-pack`.
 - Reviewers, `.drill.json` drills and their Markdown copies live in `QBANK\QBank App\study\<course>\`, never in the vault.
@@ -108,7 +108,7 @@ When John says "qbank" he means the `qbank` repository and its app, never `qbank
 | `OPEN.md` | Live to-dos only. Closed items go to the logs. |
 | `STATE.md` | Counts and versions, rewritten by `tools\context.py` at every save. Never edit by hand. |
 | `logs\` | `app.md`, `extraction.md`, `tools.md`, `study-material.md`, `auto-changes.md`: the history. |
-| `WRITING-LADDER.md` | Which course gets packs next (rebuilt by `tools\writing_ladder.py`). |
+| `READINGS\Topic Web Roadmap.md` | Unified study/writing order across all topics (rebuilt by `tools\topic_web.py`; replaces `WRITING-LADDER.md`). |
 | `CONTENT-TYPES.md` | Writing modes A and B and the open list of content types for packs. |
 | `cloud-results\` | Everything cloud threads produced, one folder per job, with `REPORT.md` as the index. |
 | `claude-project-setup\` | The Claude cloud project's instructions (`PROJECT-INSTRUCTIONS.md`) and setup guide. |
