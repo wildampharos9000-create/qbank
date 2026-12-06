@@ -1,152 +1,188 @@
-# HANDOFF: where the last session stopped
+# QBank Canonical Project Context, Status, and Handoff
 
-Claude Code and Antigravity take turns on this project (rules in `Desktop\ME REVIEW\AGENTS.md` and `CLAUDE.md`). Whoever works keeps this file current, so the other can continue without the chat. Rewrite the sections below; do not let them grow into a log (history goes to `logs\`).
+This is the single live context, status, open-items, and handoff document for John's Mechanical Engineering board-exam study vault and QBank project. Claude Code and Antigravity take turns on it using the rules in `Desktop\ME REVIEW\AGENTS.md` and `Desktop\ME REVIEW\CLAUDE.md`. Keep this file current at the end of every session; move historical details into `QBANK\_CONTEXT\logs\`.
 
-**Who is working now:** nobody
-**Roadmap for John (tick boxes here when a task is done):** Notion page "QBank Roadmap (where we are)" https://app.notion.com/p/4236a668464681f2962df94bee6e39e2
-**Last updated:** 2026-12-01 by Claude (cloud): full handover to Antigravity written in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (John's request). The 2026-11-29 entries below are older than the cloud run; read `ANTIGRAVITY-HANDOVER/05-CURRENT-STATE.md` for the state as of 2026-12-01.
+## 1. Session Lock and Links
 
-**PC away 2026-11-29 to 2026-12-05:** the PC is with someone else and offline (no wifi). John works only through cloud sessions (Claude at claude.ai/code, Antigravity's "QBANK REMOTE" project; cloud rules in `QBANK/AGENTS.md`). Cloud work arrives as pull requests and `_CONTEXT/cloud-results/`; the first PC session after Dec 5 merges them, writes cards to the workbook and syncs. The Drive copy of ME REVIEW (5 TB account, Computers > My Laptop > Desktop) is John's live backup: read-only for every tool. Plan: `_CONTEXT/AWAY-WEEK-2026-11-28-transcript.md`.
+- **Who is working now:** nobody
+- **Last updated:** 2026-12-06 by Antigravity (Gemini 4 Neon)
+- **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
+- **GitHub repositories:**
+  - `wildampharos9000-create/qbank` (private, main project, branch `main`)
+  - `wildampharos9000-create/qbank-aistudio` (slim 374-file copy for Google AI Studio Android native app work)
+- **Archived context files:** `QBANK\docs\archive-context\` (all superseded status, workflow, prompt, and Drive-copy files moved on 2026-12-06; see its `README.md`)
 
-## Where things stopped
-**FIRST ON THE PC (until `_CONTEXT\PC-PENDING\APPLIED.md` exists): follow `QBANK\PC-PENDING-APPLY.md`.** It puts the cloud's 39 reading packs, their figures, 8 Course Overviews and the new `Desktop\ME REVIEW\AGENTS.md` in place (`QBank App\APPLY-CLOUD-FILES.bat`; old copies to `_Archive`), before the next sync.
+---
 
-**2026-12-01 (Claude, cloud): handover to Antigravity.** John asked for a complete handover so Antigravity can carry on the way Claude works. It is in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (start with its `README.md`): how to work like Claude, current state, architecture, every script and scheduled job, skills and helpers with porting steps, domain rules, Claude's exported memory, and new text for the PC-only `Desktop\ME REVIEW\AGENTS.md`. A copy is on Google Drive in `ME REVIEW\ANTIGRAVITY-HANDOVER (copy of GitHub, 2026-12-01)`.
+## 2. Workspace Map and Active Reference Files
 
-**2026-11-29 to 2026-11-30 (Claude, cloud run while the PC was away):** 39 reading packs written and merged (PRs 8 to 17): Thermodynamics 2 P2A.4, P2A.6, P2A.7; Fluid Mechanics P2B.2 to P2B.8; Fluid Machineries P3C.3 to P3C.6; Mechanics of Deformable Bodies D3B.2 to D3B.9; Machine Elements D4A.1 to D4A.5; Engineering Economics M5B.1 to M5B.5; Engineering Management M6.1 to M6.5; Materials Science D3D.1, D3D.2. PR 17 filed them into GitHub `notes/` and the phone app (version 20261130-234822). **Before the next PC sync, copy them from GitHub `notes/` into `READINGS`**, or the PC build drops them from the app. Materials Science D3D.3 to D3D.5 are partly done in `_CONTEXT/cloud-results/packs-materials-science/` (paused by John 2026-11-30 11:00 UTC). Details: `cloud-results/REPORT.md` Jobs 12 to 18 and the Notion cloud Handoff page.
+Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 
-**2026-11-29 (Claude Code): Thermodynamics 2 pack P2A.5 done, then paused (John asked for one pack only).** `P2A.5 Non-Reacting Gas Mixtures and Psychrometrics.md` (12,557 words, 11 figures) is in the vault and in `P2A.0 Course Overview.md`; lint, build and tests pass (2 old known test-ui failures). Log: `logs\study-material.md`.
+| Folder / File | Purpose |
+|---|---|
+| `QBANK\` | Git checkout of `qbank` (`main` branch). Holds `MASTER Question Bank.xlsx` (PC-only, not in Git), `TOPIC OUTLINE.md`, `TOPIC RULES.json`, `QBank App\` (web/Android app, scripts, skills, subagents, `study\` drills/reviewers, `backups\`), `Reports\`, `docs\archive-context\`, and `_CONTEXT\`. |
+| `READINGS\` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`). Flat course layout: `<Code>.0 Course Overview.md` + `<Code>.<n> <Title>.md` packs + `Images\`. Drills and reviewers live in `QBank App\study\<course>\`, never in `READINGS`. |
+| `SOURCES\` | Outside Git (linked to Google Drive by John): `INBOX\`, `To extract\`, `DONE\`, `Reference\`. Holds Gemini maps and the 4 book `PLAN.md` files under `To extract\_READ\gemini\`. |
+| `TUTORS\` | Tutor context files (`MATH TUTOR`, `MD TUTOR`, `PIPE TUTOR`). |
+| `_Archive\` | Retired/old files moved here instead of deleting (workbook backups beyond newest 10, old scripts, `LOOKSFAM`, replaced files). |
 
-**2026-11-28 (Claude Code): all 42 Course Overviews rewritten as true overviews.** One layout for every `<Code>.0 Course Overview.md` (rule in `DECISIONS.md` 2026-11-28; details in `logs\study-material.md`). Nothing moved into packs (no overview held lesson content); no renames (the `.0` numbering was already in place). Originals in `_Archive\Course Overviews before rewrite 2026-11-28\`. Waiting on John's look in Obsidian. Other Subjects overviews untouched.
+### Active Files in `QBANK\_CONTEXT\` (only these remain live)
 
-**2026-11-28 (Antigravity, recorded by Claude Code): 2027 Material Expressive reskin is live.**
-- Promoted the reskin from `QBank App/reskin-preview/` into the live app (`web/css/reskin.css`, `web/js/reskin.js`, `web/index.html`), then fixed 7 bugs John found: missing drill problem text, blank Cards screen after switching tabs, card tags that would not scroll, a separate fraction key on the drill keypad, oversized formula rows, and the Library `Lesson Reviewers` layout. Details: `logs/app.md`, entries of 2026-11-28.
-- Already on the phone: the scheduled QBank Sync published it (the app copy on GitHub matches `web/`), although Antigravity's log says it was waiting for John's go-ahead.
-- Checked by Claude Code 2026-11-28: build and `test-logic.js` pass. Antigravity reported 2 old data-only failures in `test-ui.js`: `Calculus 2` now has packs instead of an article page, and pack `P1.3` has a bad KaTeX string (`20\,^\circ\text{C}`). Both still to fix.
-- Nothing half-done: the workbook is unchanged since 2026-11-27 19:01, and READINGS has no edits after the M/P/D renumbering.
+| File / Folder | Role |
+|---|---|
+| `HANDOFF.md` | This file: single canonical context, state, open items, next steps, and turn-taking lock. |
+| `STATE.md` | Auto-rewritten by `QBank App\tools\context.py` at every sync (bank counts, app version, file md5s). Never edit by hand. |
+| `WRITING-LADDER.md` | Auto-rewritten by `QBank App\tools\writing_ladder.py` (curriculum order of all 42 courses, pack/drill counts). |
+| `DECISIONS.md` | Standing technical decisions and domain rules (dated entries; newer wins). |
+| `CONTENT-TYPES.md`, `ROADMAP-ENGINEERING-MATH.md` | Active writing guides for reading packs. |
+| `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
+| `ANTIGRAVITY-HANDOVER\` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
+| `PC-PENDING\` | Staged 612 cloud files + `MANIFEST.json` waiting for `QBank App\APPLY-CLOUD-FILES.bat`. |
+| `cloud-results\` | Cloud deliverables (`REPORT.md`, `packs-*\`, verdict batches, `drill-recheck`, `bank-audit`). |
 
-**2026-11-27 14:55 (Thermodynamics 1 reading packs � complete):**
-- **Thermodynamics 1 reading packs (8 concept notes `1.1`�`1.8` upgraded to full reading packs, 102,994 words total, alongside existing `1.9`):** Upgraded all 8 packs in `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 1\` (`subject: Thermodynamics 1`, Mode A on �engel & Boles 8e Ch. 1�8, layered with `PIPE ROADMAP.md` �1.1��1.6, Capote & Mandawe, Agulan L1.0, and 1,718 bank cards via `topic_brief.py`):
-  - `1.1 Introduction, Systems, and Basic Concepts.md` (11,897 words, 17 figures)
-  - `1.2 Temperature and the Zeroth Law.md` (8,014 words, 5 figures)
-  - `1.3 Properties of Pure Compressible Substances.md` (12,552 words, 9 figures)
-  - `1.4 Equations of State; Ideal and Real Gases.md` (13,009 words, 5 figures)
-  - `1.5 Energy, Work, Heat, and the First Law for Closed Systems.md` (15,165 words, 23 figures)
-  - `1.6 First Law for Open Systems (Control Volumes).md` (12,690 words, 7 figures)
-  - `1.7 The Second Law of Thermodynamics.md` (12,243 words, 7 figures)
-  - `1.8 Entropy.md` (17,424 words, 8 figures)
-  Updated `Thermodynamics 1\1.0 Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (102 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied. No `.drill.json` created (drills paused for Thermo 1).
-- **Checks:** `build-data.js` and `test-logic.js` pass. Not synced to the phone yet (ask John before running `SYNC.bat`).
-**2026-11-27 14:02 (Statics of Rigid Bodies reading packs � complete):**
-- **Statics of Rigid Bodies reading packs (8 packs, 39 figures, 89,470 words):** Wrote all 8 packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Statics of Rigid Bodies\` (`subject: Statics of Rigid Bodies`, Mode A on Hibbeler *Engineering Mechanics: Statics* 14e Ch. 1�11, layered with `MESL ROADMAP.md` �9.1�9.8, Capote & Mandawe Ch. 13 pp. 337�355, DAY 19 Lecture & Take-Home PDFs, and 276 bank cards via `topic_brief.py`):
-  - `1. Force Vectors and Particle Equilibrium.md` (11,643 words, 5 figures `stat-1-01`..`stat-1-05`)
-  - `2. Force System Resultants.md` (12,444 words, 5 figures `stat-2-01`..`stat-2-05`)
-  - `3. Equilibrium of Rigid Bodies.md` (9,967 words, 5 figures `stat-3-01`..`stat-3-05`)
-  - `4. Structural Analysis (Trusses, Frames, and Machines).md` (8,692 words, 5 figures `stat-4-01`..`stat-4-05`)
-  - `5. Internal Forces, Beams, and Cables.md` (10,928 words, 5 figures `stat-5-01`..`stat-5-05`)
-  - `6. Dry Friction and Applications.md` (11,921 words, 5 figures `stat-6-01`..`stat-6-05`)
-  - `7. Centroids, Center of Gravity, and Moments of Inertia.md` (13,983 words, 5 figures `stat-7-01`..`stat-7-05`)
-  - `8. Principle of Virtual Work and Stability.md` (9,892 words, 4 figures `stat-8-01`..`stat-8-04`)
-  Updated `Statics of Rigid Bodies\Course Overview.md` (`Reading packs` table + `Roadmap scope`) and rebuilt `WRITING-LADDER.md` (94 packs across 19/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `declaude_lint.py` targeted edits applied.
-- **Checks:** `build-data.js` (24,537 questions, 94 reading packs, 922 WebP figures, 0 failed) and `test-logic.js` (ALL PASS) pass. Not synced to the phone yet (ask John before running `SYNC.bat`).
-**2026-11-27 03:20 (Calculus 2 packs + 20-subject card polish � complete):**
-- **Calculus 2 reading packs (6 packs, 31 figures, 80,264 words):** Wrote all 6 packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\Calculus 2\` (`subject: Calculus 2`, `ROADMAP-ENGINEERING-MATH.md` �6.1�6.6, Capote & Mandawe Ch. 8, DAY 12 & DAY 13 Lecture/Take-Home PDFs, AERC Day 18�19, `Math_3.pdf`, 318 bank cards):
-  - `1. Foundations of Integration.md` (12,397 words, 5 figures `c2-1-01`..`c2-1-05`)
-  - `2. Techniques of Integration.md` (13,834 words, 5 figures `c2-2-01`..`c2-2-05`)
-  - `3. Applications of Integration.md` (15,950 words, 6 figures `c2-3-01`..`c2-3-06`)
-  - `4. Parametric and Polar Calculus.md` (12,104 words, 5 figures `c2-4-01`..`c2-4-05`)
-  - `5. Sequences and Infinite Series.md` (13,306 words, 5 figures `c2-5-01`..`c2-5-05`)
-  - `6. Multiple Integrals.md` (12,673 words, 5 figures `c2-6-01`..`c2-6-05`)
-  Updated `Calculus 2\Course Overview.md` and rebuilt `WRITING-LADDER.md` (86 packs across 18/42 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 6 packs; `declaude_lint.py` targeted edits applied.
-- **20-subject card polish (PPE, IPE, MD1, MD2 + full prerequisite closure):** Audited & polished all 292 audit-flagged and `UNKNOWN` cards across 7 disjoint `pick.py` worksheets (`verify-a1`..`a3`, `verify-b1`..`b4` -> `apply_verdicts.py --apply`), plus 259 `�C`/`�F` style fixes (`verify-deg`), plus 1,009 blank `Sub-subtopic` tags filled (`fill_subsubtopics.py`, preserving all 119 phone-locked cards; 125 blank left). Audit warnings across the 20 subjects dropped **277 -> 72** (`STEM_TRUNC_SOFT` 165->0, `BASIS_NO_GRADE` 17->0, `OPTION_BLEED` 11->0, `FEW_OPTIONS` 4->0, `STEM_TAIL_IN_ANSWER` 4->0; 7 `UNKNOWN` recovered to `CONFIRMED`; 1 spliced card quarantined: `PIPE|PIPE Bank 1-2399|3062`).
-- **Checks:** `outline_sync.py --folder QBANK` (0 missing), `qbank_lint.py` PASS (24,537 rows: 23,874 CONFIRMED, 642 UNCHECKED, 21 UNKNOWN; 0 HARD violations), `build-data.js` (24,537 questions, 86 packs, 883 WebP figures, 0 failed), and `test-logic.js` (ALL PASS) all pass. Scripts/worksheets archived in `_Archive\Old work files\scripts-2026-11-27-calc2-and-card-polish\`. Not synced to the phone yet (ask John before running `SYNC.bat`).
-**2026-11-26 23:50 (4-level taxonomy upgrade � complete):** Upgraded `TOPIC OUTLINE.md` (42 areas / 144 topics / 476 subtopics / 1,331 sub-subtopics), `MASTER Question Bank.xlsx` (added `Sub-subtopic` column right after `Subtopic` on `Questions` and `_QUARANTINE`; populated 23,131 of 24,538 cards = 94.3% with 1�5 `;`-separated sub-subtopics while preserving all 2,269 `locked.json` phone edits; filled 36 blank Geothermal subtopics; backup in `QBank App\backups\master-pre-4level-20261126.xlsx` and `backups\pre-4level-20261126\`), PC tools (`outline_sync.py`, `build-data.js`, `apply_card_edits.py`, `qbank_audit.py`, `classify.py`, `bank_search.py`, `build-master.py`), skills (`add_cards.py`, `to_cards.py`, `review.py`, `apply_tags.py`, `SKILL.md`s, synced to Claude & Antigravity), QBank app (`parser.js`, `store.js`, `cards.js`, `views.js`, `drill.js`, `app.css`), and tests (`test-logic.js`, `test-ui.js`). All checks passed (`qbank_lint.py` 0 HARD violations; `review.py check` only the 8 pre-existing phone-locked blank-topic cards; `build-data.js` 24,538 questions / 1,331 sub-subtopics; `test-logic.js` ALL PASS; `test-ui.js` ALL PASS). Standing rules added to `DECISIONS.md` (`4-level taxonomy with multi-value Sub-subtopic`; `auto-expand TOPIC OUTLINE.md without waiting`). Not synced to the phone yet (ask John before running `SYNC.bat`).
-**2026-11-26 20:52 (Physics for Engineers 1):** Wrote all **8 Physics for Engineers 1 reading packs** in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\Physics 1\` (`subject: Physics for Engineers 1`) along the `MESL ROADMAP.md` Section 11 (`11.1`�`11.7`) spine, layered with *Capote & Mandawe* Chapters 13, 15, and 16 (verified from page renders), `Conversions.pdf`, `ES CONSTANTS & CONVERSIONS.pdf`, `LESSON-13_MECHANICS.pdf`, `LESSON-14_PHYSICS.pdf`, and the 122 bank cards (`topic_brief.py`):
-- `1. Units, Dimensions, Conversions, and Measurement.md` (11,763 words, 5 figures `phys1-1-01`..`phys1-1-05`)
-- `2. Vectors and Kinematics.md` (12,099 words, 5 figures `phys1-2-01`..`phys1-2-05`)
-- `3. Newton's Laws of Motion and Particle Dynamics.md` (9,891 words, 5 figures `phys1-3-01`..`phys1-3-05`)
-- `4. Work, Energy, Power, and Linear Momentum.md` (11,537 words, 5 figures `phys1-4-01`..`phys1-4-05`)
-- `5. Rotational Motion, Static Equilibrium, Elasticity, and Gravitation.md` (12,938 words, 5 figures `phys1-5-01`..`phys1-5-05`)
-- `6. Fluid Mechanics (Physics Level).md` (12,868 words, 5 figures `phys1-6-01`..`phys1-6-05`)
-- `7. Oscillations, Mechanical Waves, and Sound.md` (12,971 words, 5 figures `phys1-7-01`..`phys1-7-05`)
-- `8. Heat, Kinetic Theory, and Thermodynamics (Physics Level).md` (13,532 words, 5 figures `phys1-8-01`..`phys1-8-05`)
-Updated `Physics 1\Course Overview.md`, added `solvingGuide` to all 8 `QBank App\drillbank\units-*.json` files, archived helper scripts to `_Archive\Old work files\scripts-2026-11-26-physics1\`, and rebuilt `WRITING-LADDER.md` (80 packs across 17/40 courses � all Year 1 Semester 1 courses complete). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `build-data.js` (80 packs, 852 WebP figures, 0 failed) and `test-logic.js` (ALL TESTS PASSED) pass; `test-ui.js` passed all 8 Physics 1 packs (0 math/red/missing-figure errors; 1 pre-existing failure: `Calculus 1 row is marked as an article`). Next on `WRITING-LADDER.md`: **Calculus 2** (Year 1, semester 2), on its own new thread. Not synced to the phone yet.
+---
 
-**2026-11-26 19:38 (Chemistry for Engineers):** Wrote all **8 Chemistry for Engineers reading packs** in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\Chemistry for Engineers\` along the `MESL ROADMAP.md` Section 10 (`10.1`�`10.7`) spine, layered with *Capote & Mandawe* Chapter 17 (book pp. 477�509, visually extracted from PDF pp. 250�266), *Capote & Mandawe IPE* Ch. 11 (RA 8749 context), and the 198 bank cards' topic/trap coverage (`topic_brief.py`):
-- `1. Matter, Atomic Structure, Periodicity, and Chemical Bonding.md` (10,158 words, 5 figures `chem-1-01`..`chem-1-05`)
-- `2. Chemical Equations, Stoichiometry, Gases, and Solutions.md` (10,704 words, 5 figures `chem-2-01`..`chem-2-05`)
-- `3. Energy, Thermochemistry, and Chemical Thermodynamics.md` (8,766 words, 5 figures `chem-3-01`..`chem-3-05`)
-- `4. Chemical Kinetics, Equilibrium, and Acid-Base Chemistry.md` (10,753 words, 5 figures `chem-4-01`..`chem-4-05`)
-- `5. Electrochemistry and Corrosion.md` (11,971 words, 5 figures `chem-5-01`..`chem-5-05`)
-- `6. Nuclear Chemistry and Radiochemistry.md` (10,405 words, 4 figures `chem-6-01`..`chem-6-04`)
-- `7. Hydrocarbons, Engineering Materials, and Fuels.md` (9,681 words, 4 figures `chem-7-01`..`chem-7-04`)
-- `8. Water and Environmental Chemistry.md` (11,966 words, 4 figures `chem-8-01`..`chem-8-04`)
-Updated `Chemistry for Engineers\Course Overview.md` and rebuilt `WRITING-LADDER.md` (72 packs across 16/40 courses). `pack_lint.py --vault READINGS` passed with **0 errors, 0 warnings** on all 8 packs; `build-data.js` (72 packs, 812 WebP figures, 0 failed) and `test-logic.js` pass (`test-ui.js` passed all 8 Chemistry packs with 0 math/red/missing-figure errors; 2 pre-existing failures: `Calculus 1 row is marked as an article` and transient `Back from a Recents entry returns to Today`). Next on `WRITING-LADDER.md`: **Physics for Engineers 1** (Year 1, semester 1), on its own new thread. Not synced to the phone yet.
+## 3. Current State Snapshot (2026-12-06)
 
-**2026-11-26 18:35 (Calculus 1 roadmap):** John gave `ROADMAP-ENGINEERING-MATH.md` (in `_CONTEXT`) as the spine for Mathematics (General Mathematics folder), Calculus 1, Calculus 2, Differential Equations and Advanced Engineering Mathematics. Done: a "Roadmap scope" section appended to all 5 Course Overviews (topic splits between subjects), a DECISIONS entry, and **all 6 Calculus 1 packs**: **Pack 1 `1. Limits and Continuity`**, **Pack 2 `2. Differentiation Fundamentals and Techniques`**, **Pack 3 `3. Differential Geometry of Plane Curves and Foundational Theorems`**, **Pack 4 `4. Curve Sketching, Rates and Optimization`**, **Pack 5 `5. Differentials, Newton-Raphson and Indeterminate Forms`**, and **Pack 6 `6. Partial Differentiation`** (5 figures `c1-6-01`..`c1-6-05`, 11 Python-verified worked examples across 11,505 words, `pack_lint.py` 0 errors / 0 warnings, `WRITING-LADDER.md` at 64 packs across 15/40 courses). Note: `test-ui.js` has 1 expected failure (`Calculus 1 row is marked as an article`) because Calculus 1 now has 6 packs instead of 0.
+- **Question bank (`MASTER Question Bank.xlsx`):** **24,537 cards** across 154 sheets, last saved `2026-11-27 19:01`.
+  - By group: `MD 7,451`, `MESL 7,939`, `PIPE 9,147`.
+  - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
+  - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics), with `M`/`P`/`D` prerequisite ladder codes.
+- **Study vault and phone app:**
+  - PC `READINGS` currently holds **102 reading packs** across 19 of 42 courses (and 39 lesson drills in `QBank App\study\`).
+  - **39 Claude cloud reading packs** (+ 566 figures and 8 updated Course Overviews across 8 courses) are staged in `QBANK\_CONTEXT\PC-PENDING\` waiting to be applied to `READINGS\` via `QBank App\APPLY-CLOUD-FILES.bat`.
+  - Note on today's sync: when the PC came back online on `2026-12-06 11:50`, the scheduled "QBank Sync" pushed commits `5b60c131` and `28ccc289`, which temporarily removed the 39 cloud packs from GitHub `app/` and `notes/` because `READINGS\` on the PC did not have them yet. Nothing was lost; all 39 packs remain safely in `PC-PENDING\` and `cloud-results\`, and applying `PC-PENDING` restores them on the next sync.
+  - **Unmerged Antigravity remote work:** 3 finished Materials Science packs (`D3D.3` to `D3D.5`, 57 figures) and 3 polished Thermodynamics 2 packs (`P2A.2`, `P2A.3`, `P2A.6`, 5 figures) are waiting in open GitHub PRs #23 and #24.
+- **Native Android app (`qbank-aistudio`):** Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` are complete. Next is Phase 10a (bank problem cards as keypad drill items), then 10b to 10d, coded by Google AI Studio. Its bundled data predates the 39 cloud packs (refresh with `tools/sync_from_qbank.py` when John wants).
+- **Local Git checkout (`QBANK`):** Repaired on `2026-12-06`. Google Drive had created duplicate conflict ref files inside `.git\refs\` (`main (1)`, `main(1)`, `remotes/origin/main (1)`, `remotes/origin/main(1)`), causing local `main` to sit on an orphan commit chain and `git-save.ps1` to fail every 30 minutes. The conflict refs were archived to `_Archive\Git-conflict-refs-2026-12-06\`, the old orphan head was saved on branch `backup/local-orphan-2026-12-06`, and local `main` was cleanly reset onto `origin/main` (`28ccc289`).
 
-Read this section first; it is written so a fresh session needs no chat history.
+---
 
-**2026-11-26 (General Mathematics packs):** Antigravity wrote all 5 General Mathematics reading packs in `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences\General Mathematics\` from Capote & Mandawe *Complete Engineering Mathematics & Sciences* (pp. 12�92, `gemini_draft.py` + direct PyMuPDF renders) and the 5 `topic_brief.py` scans (3,042 bank cards): `1. Algebra and Equations.md` (12,877 words, 27 verified examples, 3 figs), `2. Sequences, Series, and Progressions.md` (6,661 words, 4 figs), `3. Plane and Spherical Trigonometry.md` (11 verified examples, 3 figs), `4. Plane and Solid Geometry (Mensuration).md` (10,817 words, 9 verified examples, 3 figs), and `5. Analytic Geometry.md` (9,142 words, 3 figs). Updated `General Mathematics\Course Overview.md` and rebuilt `WRITING-LADDER.md` (58 packs across 14/40 courses; next: Calculus 1). `pack_lint.py` passed with 0 errors on all 5 packs; `build-data.js` (58 packs, 741 WebP figures, 16 converted, 0 failed) and `test-logic.js` pass. Not synced to the phone yet.
+## 4. Complete Timeline of Work Done So Far
 
-**2026-11-26 (Antigravity custom subagents & skills):** Set up 8 native Antigravity custom subagents in `QBANK\QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `QBank App\tools\sync-antigravity-config.ps1`) with 3 model tiers (`flash_lite`: `qbank-runner`, `qbank-sorter`; `flash`: `qbank-textbook`, `qbank-mapper`, `qbank-coder`, `study-writer`; `pro`: `qbank-extractor`, `qbank-checker`) and nested delegation (`invoke_subagent`, `Workspace="inherit"`, never write workbook), plus `.agents\skills.json` auto-discovering all 7 skills from `QBank App\skills\`. Both direct (`qbank-runner`) and nested (`qbank-coder` -> `qbank-runner`) smoke tests passed. Claude's `QBank App\agents\` was not modified.
+### A. PC Work Through 2026-11-29 Morning
+- **Workflow and pipeline:** Workflow batches W1 to W6 completed (2026-11-19). Pipeline Run 1 Phase 1 (inventory), Phase 2 (139 confirmed, 1 parked), Phase 3a (topic map), and Phase 3b (card extraction batches 1 to 37) all completed. Waves A and B (tooling, Gemini-first scripts, skills, `finish_batch.py`) completed.
+- **Cloud verdicts applied (2026-11-26):** Applied `key-check-v2`, `text-fix` (174 cards), `unchecked-pass` batches 1 to 7 (489+ cards examined, closing the first pass over all UNCHECKED cards), and `sample-check` (200-card audit showing ~1.6% error rate).
+- **Drill recheck (2026-11-26):** Antigravity independently checked all 219 drill problems (`units-*` and `md1-*`) in Python: 0 arithmetic mismatches, 12 range/variety fixes applied.
+- **Antigravity setup (2026-11-26):** Configured 8 native Antigravity custom subagents (`QBank App\agents-antigravity\` synced to `.agents\agents\`) and auto-discovered 7 skills (`.agents\skills.json`).
+- **Taxonomy and card polish (2026-11-26 to 2026-11-27):** Curated 42 board-exam subjects (18 MESL, 12 PIPE, 12 MDSP), upgraded `TOPIC OUTLINE.md`, `MASTER Question Bank.xlsx`, PC tools, skills, and the app to 4 levels (`Sub-subtopic` added), introduced `M`/`P`/`D` prerequisite ladder numbering, and completed the 20-subject card polish pass (audit warnings dropped `277 -> 72`, 259 temperature signs cleaned, 1,009 `Sub-subtopic` cells filled).
+- **App reskin and Course Overviews (2026-11-28):** Antigravity promoted the 2027 Material Expressive reskin into `QBank App\web\` and fixed 7 reported bugs (already live on the phone). Claude Code rewrote all 42 board Course Overviews into one standard layout (originals in `_Archive\Course Overviews before rewrite 2026-11-28\`).
+- **PC-written reading packs (through 2026-11-29):** Filed Khurmi MD1/MD2 packs (`14.8`–`14.9`, `15.1`–`15.14`), PIPE ALCO packs + follow-ups (`7.2`), General Mathematics (5 packs), Calculus 1 (6), Chemistry for Engineers (8), Physics for Engineers (8), Calculus 2 (6), Statics of Rigid Bodies (8), Thermodynamics 1 (8 upgraded packs `1.1`–`1.8` alongside `1.9`), and Thermodynamics 2 (`P2A.5`).
 
-**2026-11-26 (ALCO packs filed):** Antigravity filed the cloud PIPE ALCO work from `QBANK\_CONTEXT\cloud-results\packs-alco\` (kept intact): 7 new numbered packs (`1.9`, `3.1`, `4.1`, `6.1`, `7.1`, `8.1`, `10.2`) with 37 PNG images; renamed unnumbered `Course Overview.md` files to `3.0`, `4.0`, `7.0`, `8.0` and updated `1.0`, `6.0`, `10.0`, `ME BOARDS - Master Topic Index.md`, and 17 `Notes\*.md` backlinks; hand-merged all 13 additions files into `5.1`, `5.2`, `6.2`, `9.2`-`9.4`, `9.6`-`9.11`, and `9.15`; copied all 11 ALCO `.drill.json` files to `QBank App\study\` (`Power Plant Engineering`, `Industrial Plant Engineering`) with 6 stale `"reviewer"` fields fixed, verified via `drill_check.js` (11/11), and regenerated `- Drill.md` via `drill_to_md.py --all`. Rebuilt `WRITING-LADDER.md` (51 packs across 12/40 courses, 39 lesson drills, 11 reviewers; next: General Mathematics). `pack_lint.py` (0 errors on all 20 packs), `build-data.js` (51 packs, 710 WebP figures, 39 drills / 1521 items), `test-logic.js`, and `test-ui.js` (423/423 pass standalone) all pass. See `logs\study-material.md` and `OPEN.md` for remaining ALCO follow-ups.
+### B. Claude Remote Project PRs on GitHub (2026-11-29 to 2026-12-01, while PC was away)
 
-**2026-11-26 (drill-recheck):** Antigravity completed the second check of all 219 drill problems (`units-*` and `md1-*`, 208 generated + 11 fixed) in `QBANK\_CONTEXT\cloud-results\drill-recheck\` (`page-1`..`page-4` `calc.py` + `findings.md`, compiled in `summary.md`). **0 arithmetic mismatches**; applied 12 range/variety fixes across 7 `drillbank\*.json` files (the other 4 already had `ensure` guards). `render.js` (`219 problems; 0 failed draws`, 0 with `distinct300 < 10`), `test-logic.js`, and `test-ui.js` all pass. Not synced to the phone yet.
+| PR | Branch | Status | Summary |
+|---|---|---|---|
+| **#8–#14** | `claude/project-thread-snoq7y` | Merged | Wrote reading packs and figures into `_CONTEXT/cloud-results/`: Thermodynamics 2 (`P2A.4`, `P2A.6`, `P2A.7`), Fluid Mechanics (`P2B.2`–`P2B.8`), Fluid Machineries (`P3C.3`–`P3C.6`), Mechanics of Deformable Bodies (`D3B.2`–`D3B.9`), Machine Elements (`D4A.1`–`D4A.5`), Engineering Economics (`M5B.1`–`M5B.5`), Engineering Management (`M6.1`–`M6.5`). |
+| **#15** | `claude/project-thread-a7r8jt` | **OPEN** | Adds `_CONTEXT/cloud-results/study-roadmap/STUDY-ROADMAP.md` (`build.py`, `render.py`): full curriculum subtopic checklist and prerequisite chain. Optional merge. |
+| **#16** | `claude/project-thread-snoq7y` | Merged | Saved Materials Science `D3D.1`–`D3D.2` finished + `D3D.3`–`D3D.5` partial scratch drafts and findings when John paused the run on 2026-11-30 11:00 UTC. |
+| **#17** | `claude/project-thread-snoq7y` | Merged | Filed all 39 completed cloud packs (566 figures, 8 overviews) into GitHub `notes/` and `app/` (version `20261130-234822`). |
+| **#18** | `claude/project-thread-xrmyky` | Merged | Wrote the complete Claude to Antigravity handover in `_CONTEXT/ANTIGRAVITY-HANDOVER/` (and Drive copy). |
+| **#19–#20** | `claude/project-thread-xrmyky` | Merged | Packaged the 39 cloud packs, 566 figures, 8 Course Overviews, and new `AGENTS.md` into `_CONTEXT/PC-PENDING/` with `MANIFEST.json`, `QBank App/APPLY-CLOUD-FILES.bat`, and `QBank App/tools/apply_pc_pending.py`. |
 
-**2026-11-26 (UI preview):** Built an isolated 2027 Material 3 Expressive + Pinterest fluid reskin sandbox in `QBank App\reskin-preview\` (served on `http://localhost:8082/` via `QBank App\PREVIEW-RESKIN.bat` / `tools\preview-reskin.ps1`). `QBank App\web\` is completely untouched so `SYNC.bat` / `QBank Sync` will not push it to the phone until John asks to promote it.
+### C. Claude Code Complete Handoff to Antigravity (2026-12-01)
+- John handed primary project ownership from Claude Code to Antigravity on 2026-12-01.
+- Claude Code's full handover manuals remain in `QBANK\_CONTEXT\ANTIGRAVITY-HANDOVER\` (`01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`).
+- Both tools follow the same turn-taking lock (`Who is working now` in this file) and never edit `MASTER Question Bank.xlsx` concurrently.
 
-**2026-11-26 (latest data):** every cloud verdict file is in the workbook (Antigravity applied them; log `extraction.md`). Claude Code then put 3 weakly sourced cards back to UNCHECKED (PIPE Bank 2081, Refresher Set 7 #6, Refresher Set 9 #45; John decides) and filed the 16 Khurmi packs (MD1 14.8-14.9, MD2 15.1-15.14) with images and drills; Antigravity has now also filed the ALCO packs and drills. Closing checks pass. Not synced to the phone yet: ask John before running the sync.
+### D. Antigravity Remote Conversations and Unmerged PRs (2026-12-02 to 2026-12-06)
+Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to `MASTER Question Bank.xlsx`, or copy files into PC `READINGS\`. Four completed remote jobs are waiting as open GitHub PRs:
 
-**Done in the last two days (all recorded in `logs\` and `DECISIONS.md`):**
-- **2026-11-26 cloud-verdicts pass finished:** Merged PR #7 (`1mgz2s`) and checked out `unchecked-pass/batch-3` (`e94b4c2`). Applied `key-check-v2` (steps 1 & 2; 1 quarantined), `text-fix` (174), `unchecked-pass` batches 1�7 (9, 1, 1, 56+1, 16, 10, 26), `sample-check` (3), and cleared redundant `Correction` on `PIPE|Ref Prob|99`. Bank is now **24,538 cards** (23,871 CONFIRMED, 639 UNCHECKED, 28 UNKNOWN). Updated `test-logic.js` and `test-ui.js` for the 28 `UNKNOWN` cards; `qbank_lint.py` (0 hard violations), `build-data.js`, `test-logic.js`, and `test-ui.js` all pass.
-- Phase 3b card extraction is finished (batches 1-37, `PHASE3B-BATCHES.md`). Batch 38 (Cengel and Boles solution manual, 2,041 pages) was never started; it is not needed before Phase 3c.
-- Wave A (bank tools) and **Wave B** (before Phase 3c) are done and tested: `SUGGESTIONS-2026-11-24.md`, `DECISIONS.md` section "Wave B", `logs\tools.md` entries of 2026-11-24 and 2026-11-25. In short: `reading-pack-builder` was slimmed (day mode, subject page, note tree, drill format and the poppler commands moved to its `references\`), `study-writer` no longer preloads `reviewer-builder`, extractor jobs are 30-50 pages with 2-3 helpers, `tools\sync-claude-config.ps1` copies skills and helpers to `C:\Users\mqrkd\.claude\` (`-DryRun`, `-Zip`).
-- John's Phase 3c writing rules are wired into `reading-pack-builder`, `study-writer` and `qbank-textbook`, and live in `_CONTEXT\CONTENT-TYPES.md` and `DECISIONS.md`. In brief: Mode A (textbook-anchored) or Mode B (fragment-assembled); textbook/modern standard wins on physics, math and tables, Philippine laws and PRC definitions win on codes, real convention splits are always flagged (prose, Solving Guide, Appendix B); every quantitative pack has `## Board-Exam Solving Guide (Under 3 Minutes)` and mirrors it into `drillbank\<id>.json` `solvingGuide`; formula sheets stay inside the pack as Appendix A; lesson drills only for Machine Design 1, Machine Design 2, Power Plant Engineering and Industrial Plant Engineering. Run `tools\topic_brief.py` before drafting.
-- The four sampled books are **fully mapped by Gemini, spot-checked by `qbank-textbook` helpers, and each has a `PLAN.md`** next to its `MAP.md` in `SOURCES\To extract\_READ\gemini\<book>\`:
-  - `MACHINE DESIGN BOOK` (Khurmi, 1,251 pp): 29 writer jobs, all Mode A; this is the spine for Machine Design 1 and 2. Gemini label corrections are at the top of its plan. 2 optional extractor jobs (see Decision below).
-  - `Machine Design Reviewer` (104 pp): 16 writer jobs, Mode B (layers onto Khurmi).
-  - `MD Elements 09.pptx` (329 pp, flashcard glossary): 5 writer jobs, Mode B (materials glossary core, gear terms).
-  - `PIPE ALCO BOOK` (225 pp, problems and solutions only): 20 writer jobs (17 stand-alone packs), Mode B; Power Plant and Industrial Plant Engineering material. Its pages 161-198 still need a look by the writer.
-  - Gemini page-kind labels are unreliable for PIPE ALCO and parts of Khurmi; trust the corrections in each `PLAN.md`, not `MAP.md`.
-- Khurmi map note: some 20-page pieces came back short from Gemini and were counted as done by `gemini_parse.py`. Workaround (also in `logs\tools.md`): move the piece file aside and rerun with `--pages-per-call 10 --pages A-B`, then run once without `--pages` to rebuild `MAP.md`. Set-aside files: `MACHINE DESIGN BOOK\chunks\_partial-2026-11-25\`.
+| PR | Branch (Commit) | Status | Contents & Checks | Action on PC |
+|---|---|---|---|---|
+| **#21** | `antigravity/handover-setup-2026-12-02` (`bbec444c`) | **OPEN** | Fixes YAML frontmatter syntax error in `QBank App/skills/reading-pack-builder/SKILL.md` (unquoted colon in `description`), verifies cloud toolchain, and notes `agents-antigravity/*.md` PC tool-name mismatch in Cloud. | **Merge** into `main` |
+| **#22** | `antigravity/materials-science-d3d3-d3d5` (`89375719`) | **OPEN** | Earlier Antigravity remote draft of `D3D.3`–`D3D.5` (2,534 insertions). | **Close without merging** (superseded by PR #24) |
+| **#23** | `antigravity/thermo2-finish` (`516fbd1c`) | **OPEN** | Finishes missing items on Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6`: adds Solving Guides, quick-fact callouts, and 5 PNG figures (`2.2-11`, `2.2-12`, `2.3-37`, `2.3-38`, `2.6-16`) in `_CONTEXT/cloud-results/packs-thermo2-finish/`. `pack_lint.py` passes with 0 errors, 0 warnings. | **Merge** and copy updated packs + 5 PNGs to `READINGS\...\Thermodynamics 2\` |
+| **#24** | `antigravity/materials-science-packs` (`9cfd2100`) | **OPEN** | Completes Materials Science `D3D.3` (10,245 words, 21 figs), `D3D.4` (11,935 words, 16 figs), `D3D.5` (11,947 words, 20 figs) in `_CONTEXT/cloud-results/packs-materials-science/` with Python solver scripts, `OVERVIEW-ROWS.md`, and bank findings (`_work/card-findings.md`). `pack_lint.py` shows only the accepted Mode B `no slide/page citations found` error. | **Merge** and copy `D3D.3`–`D3D.5` + 57 PNGs (`4.3-*`..`4.5-*`) + overview rows into `READINGS\...\Materials Science and Engineering\` |
 
-## Half-done (finish or undo this before starting anything else)
-- **Thermodynamics 2, 3 packs left (paused 2026-11-29 on John's request):** P2A.4 Refrigeration and Heat Pump Cycles, P2A.6 Introductory Compressible Flow, P2A.7 Thermodynamic Property Relations (roadmap 2.3, 2.5, 2.6; Cengel & Boles Ch. 11, 17, 12). Partial work to reuse: `_Archive\Old work files\scripts-2026-11-28-thermo2-partial\` (P2A.6: a full but UNCHECKED draft, 14,570 words, and 13 figures; P2A.4: 11 figures), plus the work folders `scripts-2026-11-29-thermo2-P2A.4` and `-P2A.6` (Cengel/Arora text, solver scripts) and `scripts-2026-11-27-thermo2-2.7` (Ch. 12 text and page renders). The P2A.6 draft needs lint, number checks and declauding before it goes back into the vault. After that: update `P2A.0 Course Overview.md`, run `writing_ladder.py`, tick Thermodynamics 2 on Notion.
-- Nothing is running and nothing is half-written. No background jobs, no helpers, no unapplied card files.
-- Saved and synced on 2026-11-25: `git-save.ps1` pushed the project files to GitHub, and the full sync (`QBank App\tools\sync.ps1`, the script `SYNC.bat` runs) finished OK (24,539 questions, manifest 20261125-173440; it said "only the build time changed; nothing uploaded", so the phone already had the Solving Guide button from an earlier sync). The "QBank Save Work" and "QBank Sync" jobs keep doing this every 30 minutes. Tip: `SYNC.bat` ends with `pause`, so in Code run `powershell -NoProfile -ExecutionPolicy Bypass -File "QBank App\tools\sync.ps1"` instead. Ask John before syncing.
+*Note on remote Antigravity edits unable to push:* Any remote Antigravity conversation edits that were not pushed to a GitHub branch remain only in their respective remote chat transcripts and are not in the `qbank` repository. Only the four branches above (`#21`–`#24`) reached GitHub.
 
-## Files that exist only on this PC (not in Git, not on GitHub)
-- Everything under `Desktop\ME REVIEW\SOURCES\`: the source books and decks, the Gemini reading output (`SOURCES\To extract\_READ\gemini\<book>\`: `MAP.md`, `map.json`, `chunks\`, `questions.json`) and the four book **`PLAN.md`** files. They are lost if this PC fails, unless John has linked `SOURCES` to Google Drive (he does that himself; ask him if it matters). The Git checkout is only `QBANK\`.
-- Also outside Git: `_Archive\Old work files\scripts-*` (batch work files and `disagree.txt` lists), the workbook backups in `QBank App\backups`, and `QBANK\MASTER Question Bank.xlsx` itself (the app data in `QBANK` is rebuilt from it by the sync).
-- Rule for a new session: do not assume a fresh clone or a worktree has these files. Work in the `main` checkout on this PC, and if a plan or map is needed, read it from `SOURCES\To extract\_READ\gemini\` there.
+---
 
-## Decision waiting on John
-- Run the 2 optional Khurmi extractor jobs? About 650 chapter-end exercises with printed answers (E1: p45, about 320 items; E2: p50, about 330 items, in the Khurmi `PLAN.md`); the bank is thin on Khurmi topics; do the objective MCQs first. Textbook rule: only exercises with printed answers become cards; Khurmi's worked examples go into the packs, never into cards. If John says yes: one `qbank-extractor` per job, 30-50 pages each, 2-3 at a time, one result applied at a time with `finish_batch.py`.
+## 5. Immediate Next Steps on PC (Exact Order)
 
-## Next step
-1. **Priority Prerequisite Track (John's 2026-11-27 request � PPE, IPE, MD1, MD2 + all prerequisites):**
-   - **Next:** finish **Thermodynamics 2** (P2A.4, P2A.6, P2A.7; see Half-done). Then **Fluid Mechanics**: keep `P2B.1` and add `P2B.2`-`P2B.8`, one per PIPE ROADMAP 3.1-3.7, Mode A on Hibbeler *Fluid Mechanics in SI Units* 2e (`SOURCES\INBOX\Reference Books\`). Then **Fluid Machineries**: `P3C.3` Turbomachinery Fundamentals, `P3C.4` Positive Displacement Pumps, `P3C.5` Hydraulic Turbines, `P3C.6` Compressors (Hibbeler Ch. 14, Capote IPE, ALCO; link `P4C.10` and `P5B.2`).
-   - **Remaining order:** `Thermodynamics 2` (`2.4`�`2.6`) -> `Fluid Mechanics` (�3.1�3.7) -> `Fluid Machineries` (turbomachinery, PD pumps, hydro turbines, compressors) -> `Mechanics of Deformable Bodies` (�3.1�3.8) -> `Machine Elements` -> `Engineering Economics` -> `Engineering Management` -> `Materials Science and Engineering for ME` -> `Manufacturing and Industrial Processes` -> `Industrial Plant Engineering` (�11.1, �11.3�11.8 + drills) -> `Power Plant Design with Renewable Energy` (13 remaining lesson drills) -> `Machine Design 1` (`14.3`�`14.7` Khurmi/Solving Guide polish).
-   - For any course: run `topic_brief.py`, use `study-writer` helpers (one per lesson), each pack ends with Appendix A, drills only for the 4 drill courses, then `py QBank App\tools\writing_ladder.py`.
-2. In between: `verification` on remaining non-closure UNCHECKED/flagged cards (`OPEN.md`), optional leftovers in `OPEN.md`.
-3. Keep the routine: log entry in `logs\`, trim `OPEN.md`, update this file, `START-HERE.md`, and Notion roadmap before stopping.
+### Step 1: Apply `PC-PENDING` (39 Claude cloud packs + 566 figures + 8 Course Overviews)
+Staged in `QBANK\_CONTEXT\PC-PENDING\ME REVIEW\` with SHA-256 verification in `MANIFEST.json`:
 
-## Setup for a new Claude session or Project (what carries over, what does not)
-- The files carry over: this folder, `Desktop\ME REVIEW\CLAUDE.md`, the skills (`C:\Users\mqrkd\.claude\skills\`, master copies in `QBank App\skills\`) and the helpers (`C:\Users\mqrkd\.claude\agents\`, master copies in `QBank App\agents\`). If a skill or helper looks out of date, run `powershell -ExecutionPolicy Bypass -File "QBank App\tools\sync-claude-config.ps1"`.
-- Chat memory does not carry over. The standing rules are in `DECISIONS.md`; John's progress rule is: during long jobs report overall progress as a bare percentage in 10% steps. John is not a developer: explain in plain words.
-- Master workbook rules: one tool at a time, always from the `main` checkout, back it up first (`QBank App\backups`), and only the main session writes it.
-- Tell John when a thread's work is done so he starts a new thread. Never open `publish-token.txt` or `gemini-key.txt`.
-- Claude Projects (Beta) setup files live in `QBANK\_CONTEXT\claude-project-setup\`: `SETUP-GUIDE.md` (step-by-step), `PROJECT-INSTRUCTIONS.md` (paste into Project Instructions), and `PROJECT-REFERENCE.md` (optional static upload).
+| Course folder (under `Desktop\ME REVIEW\READINGS\`) | New packs | New figures (`Images\`) | Replaced overview |
+|---|---|---|---|
+| `PIPE\Thermodynamics 2\` | `P2A.4`, `P2A.6`, `P2A.7` | 39 | `P2A.0 Course Overview.md` |
+| `PIPE\Fluid Mechanics\` | `P2B.2` to `P2B.8` | 95 | `P2B.0 Course Overview.md` |
+| `PIPE\Fluid Machineries\` | `P3C.3` to `P3C.6` | 43 | `P3C.0 Course Overview.md` |
+| `MDSP\Mechanics of Deformable Bodies\` | `D3B.2` to `D3B.9` | 111 | `D3B.0 Course Overview.md` |
+| `MDSP\Machine Elements\` | `D4A.1` to `D4A.5` | 75 | `D4A.0 Course Overview.md` |
+| `MDSP\Materials Science and Engineering\` | `D3D.1`, `D3D.2` | 30 | `D3D.0 Course Overview.md` |
+| `MESL\Engineering Economics\` | `M5B.1` to `M5B.5` | 79 | `M5B.0 Course Overview.md` |
+| `MESL\Engineering Management\` | `M6.1` to `M6.5` | 94 | `M6.0 Course Overview.md` |
 
+How to run:
+1. Close Excel and Obsidian. (Optionally pause the "QBank Sync" scheduled task while applying.)
+2. Check first: `py "QBANK\QBank App\tools\apply_pc_pending.py"`
+3. Apply: `py "QBANK\QBank App\tools\apply_pc_pending.py" --apply` (or double-click `QBANK\QBank App\APPLY-CLOUD-FILES.bat`). It moves replaced files and `READINGS\_cloud-packs-2026-11-30\` to `_Archive\PC-PENDING replaced <date>\`, writes `_CONTEXT\PC-PENDING\APPLIED.md`, and rebuilds `WRITING-LADDER.md`.
 
-## Notes for the other tool
-- 2026-12-01: (Claude, cloud) Antigravity is taking over the project. Read `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` once, then `06-HOW-TO-WORK-LIKE-CLAUDE.md`. On the PC, paste the text in `ANTIGRAVITY-HANDOVER/PC-RULEBOOK-UPDATES.md` into `Desktop\ME REVIEW\AGENTS.md`. The old skill-swap to-do (verification rename) is finished and removed from this list; nothing is left for John to do about it.
-- 2026-11-26: (Antigravity) Antigravity now has its own 8 native custom subagents in `QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `sync-antigravity-config.ps1`) and `.agents\skills.json`; Claude's `QBank App\agents\` was not modified.
-- 2026-11-24: (Claude Code) the vault course folders are flat now: `N.0 Course Overview` first, packs `N.1`, `N.2` ... straight in the course folder, no `Reading Packs` folder. Reviewers, drills (`.drill.json`) and drill copies go to `QBANK\QBank App\study\<course>\`, never into READINGS (John's rule; in DECISIONS.md and AGENTS-relevant skills).
-- 2026-11-24: `QBank App\skills\question-extraction\scripts\queue.py` and `QBank App\skills\card-builder\scripts\add_cards.py` were updated and copied to `C:\Users\mqrkd\.claude\skills\`. `QBank App/.cache/` was added to `QBANK\.gitignore`.
-- 2026-11-24: (Claude Code) the two standing rules from the approved suggestions (opposite-word guard, targeted declauding edits) were saved to Claude memory and DECISIONS.md already has them; note cleared.
-- 2026-11-24: the vault is now `READINGS` (was `PROJECT`), tutors are in `TUTORS`, and the workspace folder is `Desktop\ME REVIEW`. Primers are retired: never write new ones.
-- 2026-11-24: Antigravity's biology and medical plugins were moved out to `C:\Users\mqrkd\.gemini\plugins-removed-2026-11-24`.
-- 2026-11-24: (Claude Code) John's Phase 3c rules and progress-update rule were saved to Claude memory and are in `DECISIONS.md`; those notes are cleared.
+### Step 2: Merge and File Open Remote PRs (#21, #23, #24; close #22; optional #15)
+1. Merge PR #21 (`antigravity/handover-setup-2026-12-02`), PR #23 (`antigravity/thermo2-finish`), and PR #24 (`antigravity/materials-science-packs`) on GitHub, then `git -C QBANK pull`. Close PR #22 (`antigravity/materials-science-d3d3-d3d5`) as superseded by #24. Optionally merge PR #15 (`STUDY-ROADMAP.md`).
+2. Copy updated `P2A.2`, `P2A.3`, `P2A.6` and 5 PNGs from `_CONTEXT\cloud-results\packs-thermo2-finish\Thermodynamics 2\` into `READINGS\Power and Industrial Plant Engineering (PIPE)\Thermodynamics 2\`.
+3. Copy `D3D.3`–`D3D.5` and 57 PNGs (`4.3-*` to `4.5-*`) from `_CONTEXT\cloud-results\packs-materials-science\Materials Science and Engineering\` into `READINGS\Machine Design, Materials and Shop Practice (MDSP)\Materials Science and Engineering\`, and apply `OVERVIEW-ROWS.md` to `D3D.0 Course Overview.md`.
+4. Also compare cloud `P2A.4` and `P2A.6` against the PC's partial 2026-11-28 drafts in `_Archive\Old work files\scripts-2026-11-28-thermo2-partial\` and keep any stronger sections (do not copy unchecked numbers from the old `P2A.6` draft).
+
+### Step 3: Closing Check and Phone Sync
+1. Run:
+   - `py "QBANK\QBank App\tools\writing_ladder.py"`
+   - `py "QBANK\QBank App\tools\qbank_lint.py" "QBANK"` (must show 0 HARD violations)
+   - In `QBANK\QBank App`: `node tools\build-data.js`, `node tools\test-logic.js`, `buildtools\node\node.exe --experimental-require-module tools\test-ui.js`
+2. Ask John before running `QBANK\QBank App\SYNC.bat` (or re-enabling "QBank Sync").
+3. Log the work in `_CONTEXT\logs\study-material.md`, update this file, tick completed boxes on Notion, and save with `git-save.ps1`.
+
+### Step 4: Resume Priority Prerequisite Track (Remaining Order)
+1. **Manufacturing and Industrial Processes** (prerequisite for Industrial Plant Engineering)
+2. **Industrial Plant Engineering** (`PIPE ROADMAP` 11.1, 11.3 to 11.8 + lesson drills)
+3. **Power Plant Design with Renewable Energy** (13 remaining lesson-text drills and formula lists: 9.1–9.10, 9.13–9.15)
+4. **Machine Design 1** (`14.3`–`14.7` Khurmi additions/Solving Guides, 4 missing-figure sections, arithmetic second-check)
+5. Remaining courses down `WRITING-LADDER.md` (with `topic_brief.py`, `study-writer`, Appendix A formula sheet in each pack, and drills only for MD1, MD2, PPE, IPE).
+
+---
+
+## 6. Open Items, Card Findings, and Known Small Problems
+
+### Bank Verification and Tagging Follow-Ups
+- **642 UNCHECKED cards:** Every UNCHECKED card was examined once in `unchecked-pass` batches 1 to 7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not found online.
+- **21 UNKNOWN cards:** Marked `[stem incomplete]` / `[question defect]`; not worked by default.
+- **3 weak-source cards held back for John (2026-11-26):** `PIPE Bank 1-2399 #2081` (key D to B, console AC has no cooling tower), `Refresher Set 7 #6`, `Refresher Set 9 #45` (assumed standard steel constants). Confirm or leave.
+- **Findings from cloud reading-pack jobs (unapplied to workbook; see `cloud-results\REPORT.md` Jobs 15–18 and `packs-materials-science\_work\card-findings.md`):**
+  - `Day Problems 1849`: bond yield keyed 4.375%, yield to maturity is 5.49%.
+  - `MESL Elements 1268`: minimum incorporators keyed 5 (old Corporation Code); RA 11232 allows 2.
+  - `PIPE Bank 2746`: stem fused from two questions.
+  - `Engineering Management.json` index 30 (speed of sound): stem missing "except" for key D.
+  - 19 `PIPE Bank 1-2399` cards misfiled under Management (`20, 445, 476, 563, 570, 573, 643, 696, 1238, 1270, 1323, 1567, 2094, 2362, 2367, 2745, 2746, 3288, 3429`) -> `topic-tagging`.
+  - 13 "twist drill" shop cards filed under Torsion -> `topic-tagging`.
+  - Materials Science findings in `packs-materials-science\_work\card-findings.md`: `MD Terms Refresher #54`, `MD Elements & MCQ #922, #969, #970, #808, #912, #1007`, `Pang Malakasang MD Elements 08 #3, #4`, `MDSP IBONG #887`.
+- **Older bank items:** `AERC Day Exams 2 #107` misfiled (Thread forms -> Sheet-metal & press work); `Feb 2022 Board Exam 51` and `PIPE Problems 4 #26` need a source; 8 phone-edited cards from 2026-11-12 have an area but no topic (leave unless John says); remaining `oC` cards outside the 20 polished subjects.
+
+### Known Small Problems and Housekeeping
+- **`test-ui.js` 2 old data-only failures:** `Calculus 2` row expected as an article (now has 6 packs); pack `P1.3` has a bad KaTeX string (`20\,^\circ\text{C}`).
+- **Chapter-only citations (from cloud jobs with missing/oversized PDFs):** Fluid Mechanics (189 MB Hibbeler PDF unreadable in cloud), Machine Elements `D4A.1`–`D4A.3`, Engineering Management, and Materials Science (`D3D.1`–`D3D.5`). Add page numbers on the PC when textbooks are on hand.
+- **Machine Design 1:** 4 sections lack a figure (`14.3` sections 2, 9, 12; `14.7` section 9); arithmetic not independently second-checked.
+- **Housekeeping:** `OJT` in `READINGS\Other Subjects` lacks a `semester` property; 9 `Other Subjects` overviews are unnumbered; loose notes in `QBank App\` (`CURRICULUM CROSS-REFERENCE.md`, `PHASE-2-DATA-MODEL-PLAN.md`, `GEMINI-SETUP.md`, unused `TOPIC RULES.json`); frozen test repo `QBank-clone` (2026-11-18) to refresh or retire; `QBANK\.git` should stay excluded from Google Drive sync if possible so Drive conflict refs do not reappear.
+
+---
+
+## 7. Waiting on John (Do Not Chase; Mention Only When Relevant)
+
+- Phone feedback on the Library, Drill, and card browser screens (batches B, C, D).
+- Decision on running the 2 optional Khurmi exercise extractor jobs (~650 chapter-end exercises with printed answers in `MACHINE DESIGN BOOK\PLAN.md`; Notion Roadmap marks this "AI decides").
+- Decision on the 3 weak-source cards held at UNCHECKED (`PIPE Bank 1-2399 #2081`, `Refresher Set 7 #6`, `Refresher Set 9 #45`).
+- Open `Desktop\ME REVIEW\READINGS` as the Obsidian vault (and relink `SOURCES` in Google Drive if desired).
+
+---
+
+## 8. PC-Only Files, Turn-Taking Rules, and Notes for the Other Tool
+
+- **Files only on this PC (not in Git):** Everything under `Desktop\ME REVIEW\SOURCES\` (source books, Gemini maps, 4 book `PLAN.md` files), `QBANK\MASTER Question Bank.xlsx`, `QBank App\backups\`, `_Archive\`, `publish-token.txt`, `gemini-key.txt`. Always work on the `main` checkout of `QBANK`, never a worktree.
+- **Workbook safety:** Only the main session writes `MASTER Question Bank.xlsx` (one tool at a time, Excel closed, via `add_cards.py`, `apply_verdicts.py`, or `apply_tags.py`).
+
+### Notes for the other tool
+- **2026-12-06 (Antigravity):** Repaired the local `QBANK` Git checkout after Google Drive created duplicate ref files in `.git\refs\` (orphan local `main` saved on `backup/local-orphan-2026-12-06`; local `main` reset cleanly onto `origin/main`). Unified all context, status, and handoff Markdown files into this single canonical `QBANK\_CONTEXT\HANDOFF.md` and archived superseded files (`START-HERE.md`, `OPEN.md`, `README.md`, workflow/batch/prompt docs, `PC-PENDING-APPLY.md`, and 2026-12-01 Drive copies) to `QBANK\docs\archive-context\`. Updated `Desktop\ME REVIEW\AGENTS.md`, `QBANK\_CONTEXT\PC-PENDING\ME REVIEW\AGENTS.md`, and `QBANK\_CONTEXT\PC-PENDING\MANIFEST.json` to match.
+- **2026-12-01 (Claude, cloud):** Antigravity is taking over the project. Read `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` once, then `06-HOW-TO-WORK-LIKE-CLAUDE.md`.
+- **2026-11-26 (Antigravity):** 8 native Antigravity subagents in `QBank App\agents-antigravity\` (synced to `Desktop\ME REVIEW\.agents\agents\` via `sync-antigravity-config.ps1`) and `.agents\skills.json`.
+- **2026-11-24 (Claude Code):** Vault course folders are flat (`N.0 Course Overview`, `N.1`, `N.2`, no `Reading Packs` folder). Drills and reviewers live in `QBank App\study\<course>\`, never `READINGS\`. Primers are retired.

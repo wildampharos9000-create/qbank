@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-11-29 03:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-06 20:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-11-27 19:01
@@ -9,23 +9,60 @@
 - newest backup: `backups\master-pre-classify-20261127-033102.xlsx` (96 backups kept)
 
 ## App
-- web/manifest.json version **20261129-030032** (built 2026-11-28T19:00:32.162Z, minShell 2, 1114 files); note: Synced from the PC
+- web/manifest.json version **20261129-020027** (built 2026-11-28T18:00:27.796Z, minShell 2, 1103 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-11-29 03:01
-- phone-edits.json from 2026-11-29 03:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-06 20:00
+- phone-edits.json from 2026-12-06 20:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-11-29 03:05): 6682 questions found, 660 already in the bank, 6014 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-06 20:05): 6682 questions found, 659 already in the bank, 6015 new
 - card classifier last run 2026-11-27 19:02; nothing applied
-- study vault: 103 reading packs, 11 reviewers, 39 drills
+- study vault: 102 reading packs, 11 reviewers, 39 drills
 
 ## Changes seen at this run
-- app published as version 20261129-030032 (was 20261129-023029); note: Synced from the PC
-- vault reading packs: 102 -> 103
+- added `APPLY-CLOUD-FILES.bat` (md5 ed20b69aa01ee4b60378a30d3a4026d8)
+- added `web/js/app.js` (md5 30fd821f07000a8122e5dda6a2e63b6a)
+- added `web/js/db.js` (md5 b19aaf897ce02123d6b26561f1cccac5)
+- added `web/js/drill.js` (md5 ee732a4fd16d5375e2b5227c40af08b3)
+- added `web/js/parser.js` (md5 68ff767158412eb69f8874134560c371)
+- added `web/js/reskin.js` (md5 db6fcd685c941aca1d24cff14a3cf4cb)
+- added `web/js/sr.js` (md5 6f795b9c03c18db0ca217813568785a0)
+- added `web/js/store.js` (md5 ae25acb2261b2008353b584d998a8265)
+- added `web/js/sync.js` (md5 21d3d8ddf02dfd7abfaab2748529e144)
+- added `web/js/ui.js` (md5 de22c5d077c153b99c7cda127a25494d)
+- added `web/js/update.js` (md5 2af10058951adc852d2cc5fcd8dcf552)
+- added `web/js/views.js` (md5 0eb2b427696c0e8169a307dd7eaab8c4)
+- added `web/lib/katex/fonts/KaTeX_AMS-Regular.woff2` (md5 66c678209ce93b6e2b583f02ce41529e)
+- added `web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2` (md5 a9e9b0953b078cd40f5e19ef4face6fc)
+- added `web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2` (md5 08d95d99bf4a2b2dc7a876653857f154)
+- added `web/lib/katex/fonts/KaTeX_Fraktur-Bold.woff2` (md5 796f3797cdf36fcaea18c3070a608378)
+- added `web/lib/katex/fonts/KaTeX_Fraktur-Regular.woff2` (md5 f9e6a99f4a543b7d6cad1efb6cf1e4b1)
+- added `web/lib/katex/fonts/KaTeX_Main-Bold.woff2` (md5 a9382e25bcf75d856718fcef54d7acdb)
+- added `web/lib/katex/fonts/KaTeX_Main-BoldItalic.woff2` (md5 d873734390c716d6e18ff3f71ac6eb8b)
+- added `web/lib/katex/fonts/KaTeX_Main-Italic.woff2` (md5 652970624cde999882102fa2b6a8871f)
+- added `web/lib/katex/fonts/KaTeX_Main-Regular.woff2` (md5 f8a7f19f45060f7a177314855b8c7aa3)
+- added `web/lib/katex/fonts/KaTeX_Math-BoldItalic.woff2` (md5 1320454d951ec809a7dbccb4f23fccf0)
+- added `web/lib/katex/fonts/KaTeX_Math-Italic.woff2` (md5 d8b7a801bd87b324efcbae7394119c24)
+- added `web/lib/katex/fonts/KaTeX_SansSerif-Bold.woff2` (md5 ad546b4719bcf690a3604944b90b7e42)
+- added `web/lib/katex/fonts/KaTeX_SansSerif-Italic.woff2` (md5 e934cbc86e2d59ceaf04102c43dc0b50)
+- added `web/lib/katex/fonts/KaTeX_SansSerif-Regular.woff2` (md5 1ac3ed6ebe34e473519ca1da86f7a384)
+- added `web/lib/katex/fonts/KaTeX_Script-Regular.woff2` (md5 1b3161eb8cc67462d6e8c2fb96c68507)
+- added `web/lib/katex/fonts/KaTeX_Size1-Regular.woff2` (md5 82ef26dc680ba60d884e051c73d9a42d)
+- added `web/lib/katex/fonts/KaTeX_Size2-Regular.woff2` (md5 95a1da914c20455a07b7c9e2dcf2836d)
+- added `web/lib/katex/fonts/KaTeX_Size3-Regular.woff2` (md5 9108a400f4787cffdcc3a3b813401e6a)
+- added `web/lib/katex/fonts/KaTeX_Size4-Regular.woff2` (md5 61522cd3d9043622e235ab57762754f2)
+- added `web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2` (md5 b8b8393d2e65fcebda5fa99fa3264f41)
+- added `web/lib/katex/katex.min.css` (md5 d0d6077daa8d0c3b3aa3a5dca49e8031)
+- added `web/lib/katex/katex.min.js` (md5 f4e1ebdc2d32cfb3d40663302c96c4ff)
+- added `web/lib/marked.min.js` (md5 c69e14e81a788e7ad92a8a1dc817db8a)
+- added `web/lib/xlsx.full.min.js` (md5 31e9848e80e1ddf43c5aa31009cd2b7b)
+- vault reviewers: 0 -> 11
+- vault drills: 1 -> 39
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
 |---|---|---|
+| APPLY-CLOUD-FILES.bat | ed20b69aa01ee4b60378a30d3a4026d8 | 2026-12-06 20:14 |
 | APPLY-EDITS.bat | 98d51636dad781091947e44b5f052a88 | 2026-07-23 22:20 |
 | BUILD-APK.bat | 677d9ffe14854fd9b515f4b6c334d8e6 | 2026-11-12 08:17 |
 | CLASSIFY-CARDS.bat | f90e0a4592a039ec6dab235c57fc36e5 | 2026-11-12 18:45 |
@@ -42,6 +79,7 @@
 | package.json | 4e71be859337e0ddf99100249cbc4529 | 2026-11-15 03:45 |
 | tools/apply-edits.py | 2d3c2d5ad837d991500a76689126e41b | 2026-07-23 22:42 |
 | tools/apply_card_edits.py | dd20840774770b5c6cf802c42f3dfbc9 | 2026-11-26 23:49 |
+| tools/apply_pc_pending.py | 209161cfd057c88027e3adb93d26a1da | 2026-12-06 20:14 |
 | tools/bank_search.py | 4379d5ec19420759e3416141e9023e52 | 2026-11-26 23:49 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
 | tools/build-data.js | ab45db943cfc614dd41e1287d6baa679 | 2026-11-27 23:15 |
@@ -93,42 +131,42 @@
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | tools/writing_ladder.py | a928d92e4841571c7ad83b5286e202cc | 2026-11-26 23:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
-| web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-11-26 23:49 |
-| web/css/reskin.css | 1ff781101612a16d32893a6bf6359e36 | 2026-11-28 04:33 |
+| web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-12-06 20:14 |
+| web/css/reskin.css | 1ff781101612a16d32893a6bf6359e36 | 2026-12-06 20:14 |
 | web/index.html | 4c2d47fca71fd80fb5dd22d891daff21 | 2026-11-27 23:15 |
-| web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-11-13 19:56 |
-| web/js/cards.js | 055e41917bd4a6b5a3642d1515f3446c | 2026-11-26 23:49 |
-| web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-11-15 10:07 |
-| web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-11-28 04:33 |
-| web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-11-26 23:49 |
-| web/js/reskin.js | db6fcd685c941aca1d24cff14a3cf4cb | 2026-11-28 04:39 |
-| web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-11-08 09:11 |
-| web/js/store.js | ae25acb2261b2008353b584d998a8265 | 2026-11-26 23:49 |
-| web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-11-14 19:41 |
-| web/js/ui.js | de22c5d077c153b99c7cda127a25494d | 2026-11-28 04:33 |
-| web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-11-08 09:11 |
-| web/js/views.js | 0eb2b427696c0e8169a307dd7eaab8c4 | 2026-11-27 23:15 |
-| web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Fraktur-Bold.woff2 | 796f3797cdf36fcaea18c3070a608378 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Fraktur-Regular.woff2 | f9e6a99f4a543b7d6cad1efb6cf1e4b1 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Main-Bold.woff2 | a9382e25bcf75d856718fcef54d7acdb | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Main-BoldItalic.woff2 | d873734390c716d6e18ff3f71ac6eb8b | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Main-Italic.woff2 | 652970624cde999882102fa2b6a8871f | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Main-Regular.woff2 | f8a7f19f45060f7a177314855b8c7aa3 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Math-BoldItalic.woff2 | 1320454d951ec809a7dbccb4f23fccf0 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Math-Italic.woff2 | d8b7a801bd87b324efcbae7394119c24 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_SansSerif-Bold.woff2 | ad546b4719bcf690a3604944b90b7e42 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_SansSerif-Italic.woff2 | e934cbc86e2d59ceaf04102c43dc0b50 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_SansSerif-Regular.woff2 | 1ac3ed6ebe34e473519ca1da86f7a384 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Script-Regular.woff2 | 1b3161eb8cc67462d6e8c2fb96c68507 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Size1-Regular.woff2 | 82ef26dc680ba60d884e051c73d9a42d | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Size2-Regular.woff2 | 95a1da914c20455a07b7c9e2dcf2836d | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Size3-Regular.woff2 | 9108a400f4787cffdcc3a3b813401e6a | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Size4-Regular.woff2 | 61522cd3d9043622e235ab57762754f2 | 2026-07-19 01:35 |
-| web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2 | b8b8393d2e65fcebda5fa99fa3264f41 | 2026-07-19 01:35 |
-| web/lib/katex/katex.min.css | d0d6077daa8d0c3b3aa3a5dca49e8031 | 2026-07-19 01:35 |
-| web/lib/katex/katex.min.js | f4e1ebdc2d32cfb3d40663302c96c4ff | 2026-07-19 01:35 |
-| web/lib/marked.min.js | c69e14e81a788e7ad92a8a1dc817db8a | 2026-07-16 22:27 |
-| web/lib/xlsx.full.min.js | 31e9848e80e1ddf43c5aa31009cd2b7b | 2026-07-16 22:27 |
+| web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-12-06 20:14 |
+| web/js/cards.js | 055e41917bd4a6b5a3642d1515f3446c | 2026-12-06 20:14 |
+| web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-12-06 20:14 |
+| web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-12-06 20:14 |
+| web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-12-06 20:14 |
+| web/js/reskin.js | db6fcd685c941aca1d24cff14a3cf4cb | 2026-12-06 20:14 |
+| web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-12-06 20:14 |
+| web/js/store.js | ae25acb2261b2008353b584d998a8265 | 2026-12-06 20:14 |
+| web/js/sync.js | 21d3d8ddf02dfd7abfaab2748529e144 | 2026-12-06 20:14 |
+| web/js/ui.js | de22c5d077c153b99c7cda127a25494d | 2026-12-06 20:14 |
+| web/js/update.js | 2af10058951adc852d2cc5fcd8dcf552 | 2026-12-06 20:14 |
+| web/js/views.js | 0eb2b427696c0e8169a307dd7eaab8c4 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_AMS-Regular.woff2 | 66c678209ce93b6e2b583f02ce41529e | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | a9e9b0953b078cd40f5e19ef4face6fc | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 08d95d99bf4a2b2dc7a876653857f154 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Fraktur-Bold.woff2 | 796f3797cdf36fcaea18c3070a608378 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Fraktur-Regular.woff2 | f9e6a99f4a543b7d6cad1efb6cf1e4b1 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Main-Bold.woff2 | a9382e25bcf75d856718fcef54d7acdb | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Main-BoldItalic.woff2 | d873734390c716d6e18ff3f71ac6eb8b | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Main-Italic.woff2 | 652970624cde999882102fa2b6a8871f | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Main-Regular.woff2 | f8a7f19f45060f7a177314855b8c7aa3 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Math-BoldItalic.woff2 | 1320454d951ec809a7dbccb4f23fccf0 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Math-Italic.woff2 | d8b7a801bd87b324efcbae7394119c24 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_SansSerif-Bold.woff2 | ad546b4719bcf690a3604944b90b7e42 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_SansSerif-Italic.woff2 | e934cbc86e2d59ceaf04102c43dc0b50 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_SansSerif-Regular.woff2 | 1ac3ed6ebe34e473519ca1da86f7a384 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Script-Regular.woff2 | 1b3161eb8cc67462d6e8c2fb96c68507 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Size1-Regular.woff2 | 82ef26dc680ba60d884e051c73d9a42d | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Size2-Regular.woff2 | 95a1da914c20455a07b7c9e2dcf2836d | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Size3-Regular.woff2 | 9108a400f4787cffdcc3a3b813401e6a | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Size4-Regular.woff2 | 61522cd3d9043622e235ab57762754f2 | 2026-12-06 20:14 |
+| web/lib/katex/fonts/KaTeX_Typewriter-Regular.woff2 | b8b8393d2e65fcebda5fa99fa3264f41 | 2026-12-06 20:14 |
+| web/lib/katex/katex.min.css | d0d6077daa8d0c3b3aa3a5dca49e8031 | 2026-12-06 20:14 |
+| web/lib/katex/katex.min.js | f4e1ebdc2d32cfb3d40663302c96c4ff | 2026-12-06 20:14 |
+| web/lib/marked.min.js | c69e14e81a788e7ad92a8a1dc817db8a | 2026-12-06 20:14 |
+| web/lib/xlsx.full.min.js | 31e9848e80e1ddf43c5aa31009cd2b7b | 2026-12-06 20:14 |
