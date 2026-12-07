@@ -1,0 +1,364 @@
+{
+  "id": "cfp-computer-fundamentals",
+  "title": "Computer fundamentals",
+  "lesson": "Computer fundamentals",
+  "subject": "Computer Fundamentals and Programming",
+  "reviewer": "Computer fundamentals",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "CFF1",
+          "type": "recall",
+          "ask": "Clock cycle time from clock frequency $f$",
+          "reveal": "$T_{\\text{cycle}} = 1 / f$"
+        },
+        {
+          "id": "CFF2",
+          "type": "recall",
+          "ask": "CPU execution time from instruction count, CPI, and clock frequency",
+          "reveal": "$T_{\\text{exec}} = \\text{IC} \\times \\text{CPI} / f$"
+        },
+        {
+          "id": "CFF3",
+          "type": "recall",
+          "ask": "Processor throughput in MIPS",
+          "reveal": "$\\text{MIPS} = \\text{IC} / (T_{\\text{exec}} \\times 10^6) = f / (\\text{CPI} \\times 10^6)$"
+        },
+        {
+          "id": "CFF4",
+          "type": "recall",
+          "ask": "Maximum byte-addressable memory for an $n$-bit address bus",
+          "reveal": "$M_{\\max} = 2^n\\ \\text{bytes}$"
+        },
+        {
+          "id": "CFF5",
+          "type": "recall",
+          "ask": "Effective memory access time (sequential cache lookup)",
+          "reveal": "$T_{\\text{eff}} = h\\,t_c + (1 - h)(t_c + t_m) = t_c + (1 - h)\\,t_m$"
+        },
+        {
+          "id": "CFF6",
+          "type": "recall",
+          "ask": "Decimal value of a positional numeral in base $r$",
+          "reveal": "$N_r = \\sum_{i=-k}^{m-1} d_i\\,r^i$"
+        },
+        {
+          "id": "CFF7",
+          "type": "recall",
+          "ask": "Signed integer range for $n$-bit two's complement",
+          "reveal": "$-2^{n-1} \\text{ to } +(2^{n-1} - 1)$ (8-bit: $-128$ to $+127$)"
+        },
+        {
+          "id": "CFF8",
+          "type": "recall",
+          "ask": "IEEE 754 normalized floating-point value",
+          "reveal": "$V = (-1)^S \\times (1.F)_2 \\times 2^{E - \\text{bias}}$ (single bias $= 127$; double bias $= 1023$)"
+        },
+        {
+          "id": "CFF9",
+          "type": "recall",
+          "ask": "De Morgan's two theorems",
+          "reveal": "$\\overline{A \\cdot B} = \\overline{A} + \\overline{B}$ and $\\overline{A + B} = \\overline{A} \\cdot \\overline{B}$"
+        },
+        {
+          "id": "CFF10",
+          "type": "recall",
+          "ask": "Binary-to-decimal storage conversion factor (GB to GiB)",
+          "reveal": "$C_{\\text{GiB}} = C_{\\text{GB}} \\times 10^9 / 2^{30}$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "CFP1",
+          "type": "numeric",
+          "vars": {
+            "f_ghz": { "pick": [1.6, 2.0, 2.4, 2.5, 3.2] },
+            "ic_m": { "min": 2, "max": 8, "step": 1 },
+            "cpi": { "pick": [1.5, 2.0, 2.5, 3.0] }
+          },
+          "calc": {
+            "T_ns": "1 / f_ghz",
+            "T_ms": "(ic_m * cpi) / f_ghz",
+            "mips": "(f_ghz * 1000) / cpi"
+          },
+          "ensure": ["T_ms > 0.5", "mips >= 400"],
+          "stem": "An industrial controller runs at $f = {{f_ghz:1}}$ GHz. A routine executes $\\text{IC} = {{ic_m}} \\times 10^6$ instructions with an average $\\text{CPI} = {{cpi:1}}$ cycles/instruction.",
+          "parts": [
+            {
+              "ask": "Find the clock cycle time in nanoseconds.",
+              "hint": "$T_{\\text{cycle}} = 1 / f$, with $1 / (1\\ \\text{GHz}) = 1\\ \\text{ns}$.",
+              "work": "$T_{\\text{cycle}} = 1 / ({{f_ghz:1}} \\times 10^9\\ \\text{Hz}) = {{T_ns:3}}\\ \\text{ns}$",
+              "answers": [
+                { "label": "T_cycle", "value": "T_ns", "unit": "ns", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Find the program execution time in milliseconds.",
+              "hint": "$T_{\\text{exec}} = (\\text{IC} \\times \\text{CPI}) / f$.",
+              "work": "$T_{\\text{exec}} = ({{ic_m}} \\times 10^6 \\times {{cpi:1}}) / ({{f_ghz:1}} \\times 10^9) = {{T_ms:2}}\\ \\text{ms}$",
+              "answers": [
+                { "label": "T_exec", "value": "T_ms", "unit": "ms", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the throughput in MIPS.",
+              "hint": "$\\text{MIPS} = f / (\\text{CPI} \\times 10^6)$.",
+              "work": "$\\text{MIPS} = ({{f_ghz:1}} \\times 10^3) / {{cpi:1}} = {{mips:1}}\\ \\text{MIPS}$",
+              "answers": [
+                { "label": "MIPS", "value": "mips", "unit": "MIPS", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP2",
+          "type": "numeric",
+          "vars": {
+            "n": { "pick": [22, 24, 25, 26, 28] }
+          },
+          "calc": {
+            "mib": "2^(n - 20)"
+          },
+          "ensure": ["mib >= 4"],
+          "stem": "A byte-addressable microcontroller has an $n = {{n}}$-bit address bus.",
+          "parts": [
+            {
+              "ask": "Find its maximum addressable memory in MiB ($1\\ \\text{MiB} = 2^{20}\\ \\text{bytes}$).",
+              "hint": "$M_{\\max} = 2^n / 2^{20} = 2^{n-20}\\ \\text{MiB}$.",
+              "work": "$M_{\\max} = 2^{ {{n}} - 20 } = {{mib:0}}\\ \\text{MiB}$",
+              "answers": [
+                { "label": "M_max", "value": "mib", "unit": "MiB", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP3",
+          "type": "numeric",
+          "vars": {
+            "h_pct": { "min": 85, "max": 96, "step": 1 },
+            "tc": { "pick": [2, 3, 4, 5] },
+            "tm": { "min": 40, "max": 80, "step": 10 }
+          },
+          "calc": {
+            "h": "h_pct / 100",
+            "teff": "tc + (1 - h) * tm"
+          },
+          "ensure": ["teff > tc", "teff < tm"],
+          "stem": "A processor cache has an access time of $t_c = {{tc}}$ ns, a main DRAM access time of $t_m = {{tm}}$ ns, and a hit ratio of ${{h_pct}}\\%$. Assume sequential (hierarchical) lookup.",
+          "parts": [
+            {
+              "ask": "Find the effective memory access time $T_{\\text{eff}}$.",
+              "hint": "$T_{\\text{eff}} = h\\,t_c + (1 - h)(t_c + t_m) = t_c + (1 - h)\\,t_m$.",
+              "work": "$T_{\\text{eff}} = {{tc}} + (1 - {{h:2}})({{tm}}) = {{teff:2}}\\ \\text{ns}$",
+              "answers": [
+                { "label": "T_eff", "value": "teff", "unit": "ns", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP4",
+          "type": "numeric",
+          "vars": {
+            "gb": { "pick": [250, 500, 750, 1000, 2000] }
+          },
+          "calc": {
+            "gib": "(gb * 1e9) / (2^30)"
+          },
+          "ensure": ["gib > 100"],
+          "stem": "A solid-state drive is marketed with an SI decimal capacity of ${{gb}}$ GB ($1\\ \\text{GB} = 10^9\\ \\text{bytes}$).",
+          "parts": [
+            {
+              "ask": "Find the capacity reported in binary gibibytes (GiB), where $1\\ \\text{GiB} = 2^{30}\\ \\text{bytes}$.",
+              "hint": "$C_{\\text{GiB}} = (C_{\\text{GB}} \\times 10^9) / 2^{30}$.",
+              "work": "$C_{\\text{GiB}} = ({{gb}} \\times 10^9) / 1{,}073{,}741{,}824 = {{gib:2}}\\ \\text{GiB}$",
+              "answers": [
+                { "label": "C_GiB", "value": "gib", "unit": "GiB", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP5",
+          "type": "numeric",
+          "vars": {
+            "d2": { "min": 1, "max": 9, "step": 1 },
+            "d1": { "pick": [10, 11] },
+            "d0": { "min": 1, "max": 9, "step": 1 }
+          },
+          "calc": {
+            "dec": "d2 * 144 + d1 * 12 + d0"
+          },
+          "ensure": ["dec > 150"],
+          "stem": "A three-digit duodecimal (base-12) integer has digits $d_2 = {{d2}}$, $d_1 = {{d1}}$ (where $10 = \\text{A}$, $11 = \\text{B}$), and $d_0 = {{d0}}$.",
+          "parts": [
+            {
+              "ask": "Convert this duodecimal number to base 10.",
+              "hint": "$N_{10} = d_2(12^2) + d_1(12^1) + d_0(12^0)$.",
+              "work": "$N_{10} = {{d2}}(144) + {{d1}}(12) + {{d0}} = {{dec:0}}$",
+              "answers": [
+                { "label": "N_10", "value": "dec", "unit": "", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CFP6",
+          "type": "numeric",
+          "vars": {
+            "e": { "min": -5, "max": 12, "step": 1 },
+            "N": { "min": 4, "max": 12, "step": 1 }
+          },
+          "calc": {
+            "E_biased": "e + 127",
+            "checks": "N + 1"
+          },
+          "ensure": ["E_biased > 100", "E_biased < 200"],
+          "stem": "(a) A normalized IEEE 754 single-precision floating-point number has true binary exponent $e = {{e}}$. (b) A pre-test `while` loop executes its body ${{N}}$ times before terminating.",
+          "parts": [
+            {
+              "ask": "Find the stored 8-bit biased exponent $E$ (decimal value) for IEEE 754 single precision.",
+              "hint": "$E = e + 127$ for 32-bit single precision.",
+              "work": "$E = {{e}} + 127 = {{E_biased:0}}$",
+              "answers": [
+                { "label": "E", "value": "E_biased", "unit": "", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Find how many times the `while` loop decision condition is evaluated.",
+              "hint": "A pre-test loop evaluates once per iteration plus one final `False` check to exit.",
+              "work": "$\\text{Evaluations} = {{N}} + 1 = {{checks:0}}$",
+              "answers": [
+                { "label": "Evaluations", "value": "checks", "unit": "", "dp": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "CFT1",
+          "type": "recall",
+          "ask": "Volatile memory",
+          "reveal": "Memory whose stored contents are lost when operating power is removed (e.g., SRAM, DRAM, CPU registers)."
+        },
+        {
+          "id": "CFT2",
+          "type": "recall",
+          "ask": "Non-volatile memory",
+          "reveal": "Memory that retains its stored data even after operating power is removed (e.g., ROM, EEPROM, Flash, SSD, HDD)."
+        },
+        {
+          "id": "CFT3",
+          "type": "recall",
+          "ask": "Von Neumann architecture",
+          "reveal": "Computer organization in which program instructions and data share a single main memory and common system bus."
+        },
+        {
+          "id": "CFT4",
+          "type": "recall",
+          "ask": "Duodecimal",
+          "reveal": "A positional place-value number system with base (radix) 12."
+        },
+        {
+          "id": "CFT5",
+          "type": "recall",
+          "ask": "Algorithm",
+          "reveal": "A finite, ordered, unambiguous sequence of step-by-step instructions for carrying out a desired procedure to solve a problem."
+        },
+        {
+          "id": "CFT6",
+          "type": "recall",
+          "ask": "ALGOL",
+          "reveal": "A high-level programming language designed to express mathematical and scientific problems in an English-like, machine-independent notation."
+        },
+        {
+          "id": "CFT7",
+          "type": "recall",
+          "ask": "Compiler",
+          "reveal": "A translator that converts an entire high-level source program into a standalone machine-code executable before execution."
+        },
+        {
+          "id": "CFT8",
+          "type": "recall",
+          "ask": "Interpreter",
+          "reveal": "A translator that reads and executes a high-level program one statement at a time without producing a standalone machine-code binary."
+        },
+        {
+          "id": "CFT9",
+          "type": "recall",
+          "ask": "Universal logic gates",
+          "reveal": "NAND and NOR, because any Boolean function (NOT, AND, OR, XOR) can be constructed using only NAND gates or only NOR gates."
+        },
+        {
+          "id": "CFT10",
+          "type": "recall",
+          "ask": "Two's complement",
+          "reveal": "Signed binary representation formed by inverting all bits and adding 1 ($2^n - |x|$); has one zero and lets one adder perform both addition and subtraction."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "CFQ1",
+          "type": "recall",
+          "ask": "Why does doubling CPU ALU clock speed not always double program speed in a Von Neumann machine?",
+          "reveal": "Instructions and data share a single memory bus (the Von Neumann bottleneck), so bus bandwidth caps execution speed."
+        },
+        {
+          "id": "CFQ2",
+          "type": "recall",
+          "ask": "Why is SRAM faster than DRAM, and why is DRAM used for main memory instead of SRAM?",
+          "reveal": "SRAM uses 6-transistor latches that need no refresh, whereas DRAM uses 1 transistor and 1 leaking capacitor that must be refreshed—making DRAM slower but far denser and cheaper."
+        },
+        {
+          "id": "CFQ3",
+          "type": "recall",
+          "ask": "When does signed overflow happen in two's complement addition?",
+          "reveal": "Only when adding two same-sign numbers produces a result of the opposite sign (MSB flips); a discarded carry-out past the MSB is not overflow."
+        },
+        {
+          "id": "CFQ4",
+          "type": "recall",
+          "ask": "Why does a 500 GB SSD display as about 465.66 GB in Windows?",
+          "reveal": "Drive makers use SI decimal gigabytes ($10^9$ bytes), while Windows reports binary gibibytes ($2^{30}$ bytes) under the label GB."
+        },
+        {
+          "id": "CFQ5",
+          "type": "recall",
+          "ask": "What order must be used when reading remainders and carries during decimal-to-base-$r$ conversion?",
+          "reveal": "Integer division remainders are read bottom-to-top (MSB last); fractional multiplication carries are read top-to-bottom."
+        },
+        {
+          "id": "CFQ6",
+          "type": "recall",
+          "ask": "What column ordering is required on a Karnaugh map, and why?",
+          "reveal": "Gray code (00, 01, 11, 10) so that physically adjacent cells differ by exactly one variable."
+        },
+        {
+          "id": "CFQ7",
+          "type": "recall",
+          "ask": "What three control structures suffice to build any computable algorithm?",
+          "reveal": "Sequence, selection (branching), and iteration (looping), by the Bohm-Jacopini theorem."
+        },
+        {
+          "id": "CFQ8",
+          "type": "recall",
+          "ask": "Which ISO 5807 flowchart shapes represent Start/Stop, Process, Input/Output, and Decision?",
+          "reveal": "Oval (Terminator), Rectangle (Process), Parallelogram (Input/Output), and Diamond (Decision)."
+        }
+      ]
+    }
+  ]
+}

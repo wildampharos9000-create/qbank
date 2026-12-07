@@ -349,3 +349,11 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - **Gemini Skills updated (`https://gemini.google.com/customize/skills`):** Replaced outdated PIPE-only `reading-pack-builder` with the 2026-12-06 master (`35,753` chars), and installed `declauding` (`23,701` chars) and `study-writer` (`6,966` chars).
 - **Drafts checked in `05-DRAFTS\`:** 10 folders already contain drafted `.md` packs and `.webp` figures (`Machine Design 1\Introduction to Machine Design (raw).md`: `13,140` words, `pack_lint.py` 0 errors / 0 warnings; `md1-intro.drill.json`: `drill_check.js` 89 items / 300 draws all good). `Computer fundamentals` only had `.gdoc` output (mangled Obsidian callouts/YAML on `gdocs readonly pull`) and is queued for clean raw `.md` rewrite.
 - **Wave 0 & Gemini Cloud Schedule:** Launched Wave 0 in Gemini `Task` mode (`Hand tools & bench work` at `/app/f48db26f53997de0`, `First-Order ODEs` at `/app/830c9fc6ec6f08b1`). Scheduled 23 `Once` tasks inside `https://gemini.google.com/scheduled` (`Wave 1` Dec 7 8:00 AM x7, `Wave 2` Dec 7 2:00 PM x7, `Wave 3` Dec 7 8:00 PM x7 finishing all priority-4 prerequisites, `Wave 4` Dec 8 2:00 AM x2), then paused per John with 17 tasks (`Wave 4` x5, `Wave 5` x7, `Wave 6` x5) remaining `PENDING` in `QUEUE.md`.
+
+## 2026-12-07 (Antigravity): Reviewed and filed 46 Gemini reading-pack drafts from `05-DRAFTS`
+- **Action:** Ran a 6-worker sharded `reading-pack-review` swarm + `finalizer` on all 46 draft folders in `h:\My Drive\GEMINI-READING-PACKS-BUNDLE\05-DRAFTS\`.
+- **Fixes & Checks:** Ran `pack_lint.py` and `declaude_lint.py` on all 46 packs (fixed page-citation errors, embedded unused `.webp` figures, removed 1 em dash in YAML), ran `drill_check.js` on `cfp-computer-fundamentals.drill.json` (34 items, 300 draws PASS) and `md1-intro.drill.json` (89 items, 300 draws PASS), and filed all 46 packs + `.webp` figures into `READINGS\` and drills into `QBANK\QBank App\study\`.
+- **Closing Suite:**
+  - `topic_web.py`: PASS (211 topics placed on 20 levels; 0 unplaced packs, 0 missing needs, 0 loops).
+  - `qbank_lint.py`: PASS (24,537 rows scanned; 0 HARD violations; 185 tracked warnings).
+  - `build-data.js`: PASS (204 reading packs, 2,020 WebP figures, 47 drills / 1,824 items, 24,537 questions, 257 primers written to `web/data/`).

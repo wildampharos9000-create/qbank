@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-intro
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
-semester: 4th Year - 1st Semester
 topic: "Lesson 01 Introduction to Machine Design"
-companion: "[[Introduction to Machine Design - Reviewer]]"
-board-subject: MD
+companion: "[[Introduction to Machine Design]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Introduction to Machine Design - Reviewer]].
+> - Read first: [[Introduction to Machine Design]].
 
 ## Formulas from memory
 
@@ -92,6 +89,30 @@ tags:
 
 > [!question]- INF24. Cyclic stress: Alternating stress
 > $\sigma_a = (\sigma_{max} - \sigma_{min})/2$
+
+> [!question]- INF25. Static failure theories: Absolute maximum shear stress (3D)
+> $\tau_{\max,\text{abs}} = (\sigma_A - \sigma_C)/2$, where $\sigma_A \ge \sigma_B \ge \sigma_C$ (include $\sigma_3 = 0$ in plane stress)
+
+> [!question]- INF26. Static failure theories: Tresca (Guest's / MSST) criterion and pure shear limit
+> $\sigma_A - \sigma_C = S_y / N$; pure shear $S_{ys} = 0.500\,S_y$
+
+> [!question]- INF27. Static failure theories: von Mises (Distortion Energy) stress in plane stress and pure shear limit
+> $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{\sigma^2 + 3\tau^2} = S_y/N$; pure shear $S_{ys} = S_y/\sqrt{3} \approx 0.577\,S_y$
+
+> [!question]- INF28. Static failure theories: Rankine (Maximum Normal Stress) criterion for brittle shafts
+> $\sigma_{\max} = \tfrac{1}{2}\left(\sigma + \sqrt{\sigma^2 + 4\tau^2}\right) = S_{ut}/N$
+
+> [!question]- INF29. Static failure theories: Brittle Coulomb-Mohr criterion (fourth quadrant)
+> $\dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_C}{S_{uc}} = \dfrac{1}{N}$ for $\sigma_A \ge 0 \ge \sigma_C$
+
+> [!question]- INF30. Static failure theories: Saint-Venant's maximum principal strain criterion
+> $\sigma_1 - \nu(\sigma_2 + \sigma_3) = S_y / N$
+
+> [!question]- INF31. Fracture mechanics: Mode I stress intensity factor and safety factor
+> $K_I = \beta\,\sigma\sqrt{\pi a}$; $n_f = K_{Ic}/K_I$ ($a$ = half-length for central crack, full length for edge crack)
+
+> [!question]- INF32. Fracture mechanics: Critical crack length $a_c$
+> $a_c = \dfrac{1}{\pi}\left(\dfrac{K_{Ic}}{\beta\,\sigma}\right)^2$ (total critical central crack is $2a_c$)
 
 
 ## Problems with fresh numbers
@@ -260,6 +281,99 @@ A weight of 600 N falls 50 mm onto the collar of a vertical steel bar 2 m long w
 >
 > **Answer:** $\sigma' = 143.4$ MPa
 
+### IN7
+
+A closed thin-walled ductile tube carries internal pressure and torque, giving plane-stress principal stresses $\sigma_1 = 90$ MPa and $\sigma_2 = 20$ MPa ($\sigma_3 = 0$). The tensile yield strength is $S_y = 280$ MPa.
+
+> [!question]- Part 1. Find the factor of safety using Tresca's maximum shear stress theory.
+> **Hint**
+>
+> Include $\sigma_3 = 0$: $\sigma_A = \sigma_1$, $\sigma_C = 0$, so $N = S_y / (\sigma_1 - 0)$.
+>
+> **Work**
+>
+> $N_{\text{Tresca}} = 280 / (90 - 0) = 3.11$
+>
+> **Answer:** $N_{Tresca} = 3.111$
+
+> [!question]- Part 2. Find the von Mises equivalent stress and factor of safety.
+> **Hint**
+>
+> $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2}$; $N = S_y / \sigma'$.
+>
+> **Work**
+>
+> $\sigma' = \sqrt{ 90^2 - (90)(20) + 20^2 } = 81.85$ MPa; $N_{\text{vM}} = 280 / 81.85 = 3.42$
+>
+> **Answer:** $\sigma' = 81.85$ MPa; $N_{vM} = 3.421$
+
+### IN8
+
+A gray cast-iron element ($S_{ut} = 220$ MPa, $S_{uc} = 540$ MPa) carries $\sigma_x = 80$ MPa, $\sigma_y = -40$ MPa, and $\tau_{xy} = 25$ MPa.
+
+> [!question]- Part 1. Find the maximum principal tensile stress $\sigma_1$ and minimum principal stress $\sigma_3$.
+> **Hint**
+>
+> $\sigma_{1,3} = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$.
+>
+> **Work**
+>
+> $\sigma_{\text{avg}} = 20.00$ MPa, $R = 65.00$ MPa; $\sigma_1 = 85.00$ MPa, $\sigma_3 = -45.00$ MPa
+>
+> **Answer:** $\sigma_1 = 85.00$ MPa; $\sigma_3 = -45.00$ MPa
+
+> [!question]- Part 2. Find the factor of safety by Rankine's theory and by Brittle Coulomb-Mohr.
+> **Hint**
+>
+> Rankine: $S_{ut}/\sigma_1$; BCM: $1/N = \sigma_1/S_{ut} - \sigma_3/S_{uc}$.
+>
+> **Work**
+>
+> $N_{\text{Rankine}} = 220 / 85.00 = 2.59$; $N_{\text{BCM}} = 1 / (85.00/220 - (-45.00)/540) = 2.13$
+>
+> **Answer:** $N_{Rankine} = 2.588$; $N_{BCM} = 2.129$
+
+### IN9
+
+A ductile steel pin with tensile yield strength $S_y = 360$ MPa is designed with a factor of safety $N = 3.0$ under pure shear.
+
+> [!question]- Part 1. Find the allowable shear stress by Tresca and by Distortion Energy (von Mises).
+> **Hint**
+>
+> Tresca: $0.500\,S_y / N$; Distortion Energy: $(S_y/\sqrt{3})/N \approx 0.577\,S_y/N$.
+>
+> **Work**
+>
+> Tresca: $0.5(360)/3.0 = 60.0$ MPa; Distortion Energy: $(360/\sqrt{3})/3.0 = 69.3$ MPa
+>
+> **Answer:** $\tau_{Tresca} = 60.00$ MPa; $\tau_{DE} = 69.28$ MPa
+
+### IN10
+
+A wide steel plate ($\beta = 1.0$) with fracture toughness $K_{Ic} = 75$ $\text{MPa}\sqrt{\text{m}}$ has a central through-crack of total length $2a = 12$ mm under a uniform tensile stress of $\sigma = 220$ MPa.
+
+> [!question]- Part 1. Find the Mode I stress intensity factor $K_I$ and the fracture safety factor $n_f$.
+> **Hint**
+>
+> Convert half-crack length $a = (2a)/2$ to metres; $K_I = \beta\sigma\sqrt{\pi a}$.
+>
+> **Work**
+>
+> $a = 0.0060$ m; $K_I = 220\sqrt{\pi(0.0060)} = 30.20$ $\text{MPa}\sqrt{\text{m}}$; $n_f = 75/30.20 = 2.48$
+>
+> **Answer:** $K_I = 30.20$ MPa√m; $n_f = 2.483$
+
+> [!question]- Part 2. Find the critical total crack length $2a_c$ in millimetres.
+> **Hint**
+>
+> $a_c = (1/\pi)(K_{Ic}/(\beta\sigma))^2$ in metres; double for $2a_c$.
+>
+> **Work**
+>
+> $a_c = (1/\pi)(75/220)^2 = 36.99$ mm; $2a_c = 73.99$ mm
+>
+> **Answer:** $2a_c = 73.99$ mm
+
 
 ## Terms
 
@@ -401,6 +515,24 @@ A weight of 600 N falls 50 mm onto the collar of a vertical steel bar 2 m long w
 > [!question]- INT30. Define or state: Anisotropy.
 > A material is **isotropic** when its properties are the same in every direction (steel) and **anisotropic** when they depend on direction. Composites are very strong along the fibres and weak across them.
 
+> [!question]- INT31. Tresca (Guest's) theory
+> Maximum shear stress theory for ductile materials: yielding begins when $\tau_{\max,\text{abs}} = S_y/2$ (pure shear limit $0.500\,S_y$).
+
+> [!question]- INT32. von Mises (Distortion Energy) theory
+> Yielding begins when the distortion strain energy reaches that at uniaxial yield; mathematically identical to the octahedral shear stress theory (pure shear limit $0.577\,S_y$).
+
+> [!question]- INT33. Rankine's theory
+> Maximum normal stress theory for brittle materials: fracture begins when the largest principal normal stress reaches $S_{ut}$ (tension) or $S_{uc}$ (compression).
+
+> [!question]- INT34. Saint-Venant's theory
+> Maximum principal strain theory: failure occurs when the maximum principal strain reaches the uniaxial yield strain $S_y/E$.
+
+> [!question]- INT35. Octahedral plane
+> A plane cutting across a corner of a principal stress element at equal angles to the three principal axes so that eight such planes form an octahedron.
+
+> [!question]- INT36. Mode I fracture toughness $K_{Ic}$
+> Material property giving the critical value of the Mode I (opening) stress intensity factor $K_I = \beta\sigma\sqrt{\pi a}$ at which rapid brittle crack propagation begins.
+
 
 ## Theory check
 
@@ -427,3 +559,12 @@ A weight of 600 N falls 50 mm onto the collar of a vertical steel bar 2 m long w
 
 > [!question]- INC8. A material has $E = 200\ \text{GPa}$ and $\nu = 0.30$. Find $G$ and $K$.
 > $G = E/[2(1 + \nu)] = 200/2.6 = 76.9\ \text{GPa}$. $K = E/[3(1 - 2\nu)] = 200/1.2 = 166.7\ \text{GPa}$.
+
+> [!question]- INC9. A ductile plate in plane stress has $\sigma_1 = 90$ MPa and $\sigma_2 = 50$ MPa. Why does Tresca give the same safety factor as if $\sigma_2$ were zero?
+> Because $\sigma_3 = 0$, the ordered principal stresses are $90, 50, 0$ MPa, so $\sigma_A - \sigma_C = 90 - 0 = 90$ MPa regardless of $\sigma_2$.
+
+> [!question]- INC10. Between Tresca and von Mises, which predicts a smaller required shaft diameter for a ductile steel shaft under combined bending and torsion?
+> von Mises predicts the smaller diameter because $\sqrt{\sigma^2 + 3\tau^2} \le \sqrt{\sigma^2 + 4\tau^2}$ and its pure shear limit is $0.577\,S_y$ vs. $0.500\,S_y$ for Tresca.
+
+> [!question]- INC11. If a central crack in a wide tension plate doubles in length from $2a$ to $4a$, by what factor does $K_I$ increase?
+> By $\sqrt{2} \approx 1.414$, because $K_I = \beta\sigma\sqrt{\pi a}$ scales with $\sqrt{a}$.
