@@ -10,6 +10,7 @@ subtopic:
   - Torsion and bending
   - Fatigue and cyclic stress
   - Engineering materials
+  - Static failure theories and fracture mechanics
 concepts:
   - normal, shear and bearing stress
   - factor of safety and working stress
@@ -19,9 +20,14 @@ concepts:
   - shafts in series and parallel
   - mean and alternating stress
   - SAE/AISI steel designation
+  - Tresca (maximum shear stress) and von Mises (distortion energy) theories
+  - Rankine (maximum normal stress) and Coulomb-Mohr brittle theories
+  - linear elastic fracture mechanics (stress intensity factor and critical crack length)
 sources:
   - "Mallare, Lesson 01 Introduction to Machine Design v1.5, slides 1-53"
   - "Mallare, Lesson 01 Lecture Notes Examples, Problems 1-5"
+  - "Budynas & Nisbett, Shigley's Mechanical Engineering Design (11th ed.), Ch. 5 Failures Resulting from Static Loading, cited by chapter"
+  - "Khurmi & Gupta, A Textbook of Machine Design, Ch. 5 Theories of Failure, cited by chapter"
 status: unread
 board-subject: MD
 tags:
@@ -41,6 +47,8 @@ needs:
 > - **Section 8** treats fatigue: the endurance limit and how a cyclic stress is split into a mean and an alternating part.
 > - **Section 9** is the materials survey: ferrous metals and the SAE/AISI numbering, heat treatment, non-ferrous metals, polymers, composites and ceramics.
 > - **Section 10** works all five lecture problems in full.
+> - **Lecture additions** cover static failure theories for ductile and brittle materials (Tresca, von Mises, Rankine, Coulomb-Mohr, Saint-Venant), linear elastic fracture mechanics (Mode I stress intensity and critical crack length), and Worked Examples 6 to 9.
+> - **Board-Exam Solving Guide (Under 3 Minutes)** maps the six recurring board problem setups to fast calculator sequences.
 
 **Sources.** Mallare, *Introduction to Machine Design* v1.5, 53 slides, cited as *(Mallare L01, slide n)*; the lecture-notes example file, cited as *(Mallare L01 Examples, Problem n)*.
 
@@ -897,6 +905,235 @@ The sleeve carries two thirds of the torque although its modulus is half that of
 > [!tip] Quick fact
 > Punching shears the wall of the slug, area $\pi d t$, not the punch face $\pi d^2/4$. The punch stress exceeds the plate's shear strength whenever $t > d/4$.
 
+## Lecture additions: Machine Design 1 Static Failure Theories and Fracture Mechanics
+
+Uniaxial tension tests give a single yield strength $S_y$ or ultimate strength $S_u$, whereas machine parts carry combined normal and shear stresses in two or three dimensions. **Static failure theories** translate a multiaxial stress state into one equivalent number that can be compared directly against $S_y$ (for ductile materials) or $S_u$ (for brittle materials). *(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+### Principal stresses and absolute maximum shear stress
+
+Every plane-stress state $(\sigma_x, \sigma_y, \tau_{xy})$ can be rotated to principal planes where **the shear stress is zero**. The two in-plane principal stresses and the in-plane maximum shear stress (radius of Mohr's circle) are:
+
+$$\sigma_{1,2} = \frac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}, \qquad R = \tau_{\max,\text{in-plane}} = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$$
+
+For a shaft or beam carrying one normal stress $\sigma$ (bending or axial) and torsional shear $\tau$ (so $\sigma_y = 0$), these simplify to:
+
+$$\sigma_{1,2} = \frac{\sigma}{2} \pm \frac{1}{2}\sqrt{\sigma^2 + 4\tau^2}, \qquad \tau_{\max} = \frac{1}{2}\sqrt{\sigma^2 + 4\tau^2}$$
+
+In three dimensions, order the three principal stresses $\sigma_A \ge \sigma_B \ge \sigma_C$ (for plane stress, include $\sigma_3 = 0$ in the ordered list). The **absolute maximum shear stress** is always half the difference between the algebraically largest and smallest principal stresses:
+
+$$\tau_{\max,\text{abs}} = \frac{\sigma_A - \sigma_C}{2}$$
+
+> [!tip] Quick fact
+> Principal stresses act on planes of zero shear stress. In plane stress, do not forget the third principal stress $\sigma_3 = 0$: when $\sigma_1$ and $\sigma_2$ have the same sign, the absolute maximum shear stress is $\max(|\sigma_1|, |\sigma_2|)/2$, not $|\sigma_1 - \sigma_2|/2$.
+
+### Static failure theories for ductile materials
+
+A material is classed as **ductile** when its fracture strain in tension exceeds about $0.05$ ($5\ \%$) and its yield strengths in tension and compression are roughly equal ($S_{yt} \approx S_{yc} = S_y$). Failure is defined as the onset of yielding. *(Budynas & Nisbett, Ch. 5)*
+
+> [!info] Maximum shear stress theory (Tresca / Guest's theory)
+> Yielding begins when the absolute maximum shear stress in the part reaches the maximum shear stress at yielding in a simple tension test ($S_y/2$).
+>
+> Formula: $\tau_{\max,\text{abs}} = \dfrac{\sigma_A - \sigma_C}{2} = \dfrac{S_y}{2N}$, or $\sigma_A - \sigma_C = \dfrac{S_y}{N}$
+>
+> Pure shear yield strength: $S_{ys} = 0.50\,S_y$
+>
+> *(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+> [!info] Distortion energy theory (von Mises / octahedral shear stress theory)
+> Yielding begins when the shear distortion strain energy per unit volume reaches that at yielding in simple tension. The **octahedral shear stress theory** yields the exact same equation.
+>
+> Formula (plane stress): $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2} = \dfrac{S_y}{N}$
+>
+> Formula (bending/axial $\sigma$ + torsion $\tau$): $\sigma' = \sqrt{\sigma^2 + 3\tau^2} = \dfrac{S_y}{N}$
+>
+> Pure shear yield strength: $S_{ys} = \dfrac{S_y}{\sqrt{3}} \approx 0.577\,S_y$
+>
+> *(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+> [!tip] Quick fact
+> **Tresca (Guest's) theory** is always more conservative than **von Mises (Distortion Energy)** for ductile metals: in pure shear, Tresca predicts $S_{ys} = 0.500\,S_y$ whereas von Mises predicts $S_{ys} = 0.577\,S_y$ (about $15.5\ \%$ higher).
+
+For ductile materials whose compressive yield strength differs from their tensile yield strength ($S_{yt} \ne S_{yc}$), the **Ductile Coulomb-Mohr theory** uses:
+
+$$\frac{\sigma_A}{S_{yt}} - \frac{\sigma_C}{S_{yc}} = \frac{1}{N} \qquad (\sigma_A \ge 0 \ge \sigma_C)$$
+
+### Static failure theories for brittle materials
+
+A material is classed as **brittle** when its fracture strain is under $0.05$ ($5\ \%$), such as gray cast iron and ceramics. Brittle parts fracture without appreciable yielding, so the failure strength is the ultimate strength ($S_{ut}$ in tension, $S_{uc}$ in compression, typically with $S_{uc} \gg S_{ut}$). *(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+> [!info] Maximum normal stress theory (Rankine's theory)
+> Fracture occurs when the largest principal tensile stress reaches $S_{ut}$ or the largest principal compressive stress reaches $S_{uc}$.
+>
+> Formula: $\sigma_1 = \dfrac{S_{ut}}{N}$ (tension) or $|\sigma_3| = \dfrac{S_{uc}}{N}$ (compression)
+>
+> For combined normal stress $\sigma$ and shear $\tau$: $\sigma_{\max} = \dfrac{\sigma}{2} + \dfrac{1}{2}\sqrt{\sigma^2 + 4\tau^2}$
+>
+> *(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+> [!info] Brittle Coulomb-Mohr theory (BCM)
+> Accounts for unequal tensile and compressive strengths ($S_{uc} > S_{ut}$) in the fourth quadrant ($\sigma_A \ge 0 \ge \sigma_C$), where Rankine is non-conservative against test data.
+>
+> Formula (fourth quadrant): $\dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_C}{S_{uc}} = \dfrac{1}{N}$
+>
+> First quadrant ($\sigma_A \ge \sigma_B \ge 0$): $\sigma_A = S_{ut}/N$. Third quadrant ($0 \ge \sigma_B \ge \sigma_C$): $\sigma_C = -S_{uc}/N$.
+>
+> *(Budynas & Nisbett, Ch. 5)*
+
+The **Modified Mohr theory** follows Rankine until $|\sigma_C| > S_{ut}$ in the fourth quadrant, giving closer agreement with cast-iron data while staying slightly less conservative than Brittle Coulomb-Mohr. One additional historical criterion tested in board definitions is **Saint-Venant's maximum principal strain theory**, which predicts failure when the largest principal strain $\varepsilon_1 = [\sigma_1 - \nu(\sigma_2 + \sigma_3)]/E$ reaches the uniaxial yield strain $S_y/E$. *(Khurmi & Gupta, Ch. 5)*
+
+![[14.1-18-static-failure-envelopes.webp|480]]
+*Plane-stress static failure envelopes normalized by $S_y$: Tresca hexagon (conservative ductile), von Mises ellipse (accurate ductile), and Rankine square (symmetric brittle reference), with the pure-shear intersections at $0.500\,S_y$ and $0.577\,S_y$. Computed from governing equations (Budynas & Nisbett, Ch. 5).*
+
+| Theory | Alternate names | Material class | Pure shear limit | Typical use |
+|---|---|---|---|---|
+| **Maximum shear stress** | Tresca, Guest's theory | Ductile | $0.500\,S_y$ | Conservative ductile design, ASME shafting |
+| **Distortion energy** | von Mises, Octahedral shear stress | Ductile | $0.577\,S_y$ | Best match to ductile test data |
+| **Ductile Coulomb-Mohr** | Internal friction (ductile) | Ductile ($S_{yt} \ne S_{yc}$) | $S_{yt}S_{yc}/(S_{yt}+S_{yc})$ | Uneven tension/compression ductile alloys |
+| **Maximum normal stress** | Rankine's theory | Brittle | $S_{ut}$ | Brittle shafts and members (first/third quadrant) |
+| **Brittle Coulomb-Mohr** | Internal friction (brittle) | Brittle ($S_{uc} > S_{ut}$) | $S_{ut}S_{uc}/(S_{ut}+S_{uc})$ | Cast iron under combined tension and compression |
+| **Maximum principal strain** | Saint-Venant's theory | Brittle (historical) | $S_y/(1+\nu)$ | Board terminology and thick-cylinder strain checks |
+
+*(Budynas & Nisbett, Ch. 5; Khurmi & Gupta, Ch. 5)*
+
+### Linear elastic fracture mechanics (LEFM)
+
+A part with a sharp crack can fracture suddenly at nominal stresses well below $S_y$. **Linear elastic fracture mechanics** characterizes the stress field at a crack tip through the **stress intensity factor** $K$ rather than a geometric stress concentration factor $K_t$. *(Budynas & Nisbett, Ch. 5)*
+
+Three independent loading modes act on a crack: **Mode I (opening / tensile)** pulls the crack faces apart perpendicular to the crack plane and is the most critical mode in design; **Mode II (sliding / in-plane shear)** slides the faces in the plane of the crack; **Mode III (tearing / out-of-plane shear)** shears the faces parallel to the crack front.
+
+> [!info] Mode I stress intensity factor and fracture toughness
+> The **Mode I stress intensity factor** $K_I$ measures the intensity of the elastic stress field near the tip of a sharp crack under tensile opening load. Rapid brittle fracture occurs when $K_I$ reaches the material's plane-strain **fracture toughness** $K_{Ic}$.
+>
+> Formula: $K_I = \beta\,\sigma\sqrt{\pi a}$, safety factor $n_f = \dfrac{K_{Ic}}{K_I}$, critical crack length $a_c = \dfrac{1}{\pi}\left(\dfrac{K_{Ic}}{\beta\,\sigma}\right)^2$
+>
+> Units: $K_I$ and $K_{Ic}$ in $\text{MPa}\sqrt{\text{m}}$ ($\text{ksi}\sqrt{\text{in}}$); $a$ in m (in); $\sigma$ in MPa (ksi).
+>
+> Geometry factor $\beta$: $\beta = 1.0$ for a central crack of total length $2a$ in a wide plate; $\beta \approx 1.12$ for an edge crack of length $a$ in a wide plate.
+>
+> *(Budynas & Nisbett, Ch. 5)*
+
+> [!tip] Quick fact
+> In $K_I = \beta\sigma\sqrt{\pi a}$, **$a$ is the half-length** for a central internal crack (total length $2a$) and the **full length** for an edge crack, always converted to metres when $K_{Ic}$ is in $\text{MPa}\sqrt{\text{m}}$.
+
+### Worked examples: static failure theories and fracture mechanics
+
+> [!example] Worked Example 6. Ductile plane-stress elements (Tresca vs. von Mises)
+> **(a)** A closed thin-walled cylindrical tube carries internal pressure and torque, producing principal stresses $\sigma_1 = 80$ MPa and $\sigma_2 = 20$ MPa (with $\sigma_3 = 0$). The material yield strength is $S_y = 240$ MPa. Find the factor of safety by both Tresca and von Mises theories.
+> **(b)** A ductile steel shaft element ($S_y = 360$ MPa) carries a bending normal stress $\sigma_x = 120$ MPa ($\sigma_y = 0$) and a torsional shear stress $\tau_{xy} = 70$ MPa. Find the factor of safety by Tresca and by von Mises. *(Budynas & Nisbett, Ch. 5)*
+>
+> **Basis.** Plane stress ($\sigma_3 = 0$), ductile isotropic material ($S_{yt} = S_{yc} = S_y$).
+>
+> **Part (a): Ordered principal stresses and Tresca**
+>
+> $\sigma_A = 80\ \text{MPa}, \quad \sigma_B = 20\ \text{MPa}, \quad \sigma_C = 0\ \text{MPa}$
+>
+> $\tau_{\max,\text{abs}} = \dfrac{\sigma_A - \sigma_C}{2} = \dfrac{80 - 0}{2} = 40.00\ \text{MPa}$
+>
+> $N_{\text{Tresca}} = \dfrac{S_y}{\sigma_A - \sigma_C} = \dfrac{240\ \text{MPa}}{80\ \text{MPa} - 0\ \text{MPa}} = 3.00$
+>
+> **Part (a): von Mises**
+>
+> $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{80^2 - (80)(20) + 20^2} = \sqrt{6400 - 1600 + 400} = 72.11\ \text{MPa}$
+>
+> $N_{\text{vM}} = \dfrac{S_y}{\sigma'} = \dfrac{240\ \text{MPa}}{72.11\ \text{MPa}} = 3.33$
+>
+> **Part (b): Principal stresses and Tresca**
+>
+> $\sigma_{\text{avg}} = \dfrac{120 + 0}{2} = 60.00\ \text{MPa}$
+>
+> $R = \sqrt{\left(\dfrac{120 - 0}{2}\right)^2 + 70^2} = \sqrt{3600 + 4900} = 92.20\ \text{MPa}$
+>
+> $\sigma_1 = 60.00 + 92.20 = 152.20\ \text{MPa}, \qquad \sigma_2 = 60.00 - 92.20 = -32.20\ \text{MPa}, \qquad \sigma_3 = 0$
+>
+> Since $\sigma_1 > 0 > \sigma_2$, $\sigma_A = 152.20$ MPa and $\sigma_C = -32.20$ MPa.
+>
+> $N_{\text{Tresca}} = \dfrac{S_y}{\sigma_A - \sigma_C} = \dfrac{360\ \text{MPa}}{152.20 - (-32.20)\ \text{MPa}} = \dfrac{360}{184.39} = 1.95$
+>
+> **Part (b): von Mises**
+>
+> $\sigma' = \sqrt{\sigma_x^2 + 3\tau_{xy}^2} = \sqrt{120^2 + 3(70)^2} = \sqrt{14{,}400 + 14{,}700} = 170.59\ \text{MPa}$
+>
+> $N_{\text{vM}} = \dfrac{S_y}{\sigma'} = \dfrac{360\ \text{MPa}}{170.59\ \text{MPa}} = 2.11$
+>
+> > [!success] Answer
+> > **(a)** $N_{\text{Tresca}} = 3.00$, $N_{\text{vM}} = 3.33$. **(b)** $N_{\text{Tresca}} = 1.95$, $N_{\text{vM}} = 2.11$.
+>
+> In part (a), omitting $\sigma_3 = 0$ gives $240/(80 - 20) = 4.00$. That result overstates safety by $33\ \%$.
+
+> [!example] Worked Example 7. Brittle member under combined tension, compression and shear
+> A gray cast-iron machine frame element ($S_{ut} = 180$ MPa, $S_{uc} = 540$ MPa) is subjected to $\sigma_x = +65$ MPa, $\sigma_y = -40$ MPa, and $\tau_{xy} = 32$ MPa. Determine the principal stresses and the factor of safety using (a) Rankine's maximum normal stress theory and (b) the Brittle Coulomb-Mohr theory. *(Budynas & Nisbett, Ch. 5)*
+>
+> **Basis.** Plane stress ($\sigma_3 = 0$), brittle material with $S_{uc} > S_{ut}$.
+>
+> **Principal stresses**
+>
+> $\sigma_{\text{avg}} = \dfrac{\sigma_x + \sigma_y}{2} = \dfrac{65 + (-40)}{2} = 12.50\ \text{MPa}$
+>
+> $R = \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = \sqrt{\left(\dfrac{65 - (-40)}{2}\right)^2 + 32^2} = \sqrt{52.5^2 + 32^2} = 61.48\ \text{MPa}$
+>
+> $\sigma_A = 12.50 + 61.48 = +73.98\ \text{MPa}, \qquad \sigma_B = 0, \qquad \sigma_C = 12.50 - 61.48 = -48.98\ \text{MPa}$
+>
+> **(a) Rankine's maximum normal stress theory**
+>
+> $N_{\text{tension}} = \dfrac{S_{ut}}{\sigma_A} = \dfrac{180\ \text{MPa}}{73.98\ \text{MPa}} = 2.43$
+>
+> $N_{\text{comp}} = \dfrac{S_{uc}}{|\sigma_C|} = \dfrac{540\ \text{MPa}}{48.98\ \text{MPa}} = 11.02$
+>
+> The smaller value governs: $N_{\text{Rankine}} = 2.43$.
+>
+> **(b) Brittle Coulomb-Mohr theory (fourth quadrant, $\sigma_A > 0 > \sigma_C$)**
+>
+> $\dfrac{1}{N_{\text{BCM}}} = \dfrac{\sigma_A}{S_{ut}} - \dfrac{\sigma_C}{S_{uc}} = \dfrac{73.98\ \text{MPa}}{180\ \text{MPa}} - \dfrac{-48.98\ \text{MPa}}{540\ \text{MPa}} = 0.4110 + 0.0907 = 0.5017$
+>
+> $N_{\text{BCM}} = \dfrac{1}{0.5017} = 1.99$
+>
+> > [!success] Answer
+> > $\sigma_1 = +73.98\ \text{MPa}$, $\sigma_3 = -48.98\ \text{MPa}$; $N_{\text{Rankine}} = 2.43$; $N_{\text{BCM}} = 1.99$.
+
+> [!example] Worked Example 8. Allowable pure shear stress by Tresca and Distortion Energy
+> A steel pin connecting a shaft and sleeve has a tensile yield strength of $S_y = 510$ MPa and is designed with a factor of safety $N = 2.5$ under pure shear. Find the allowable shear stress using (a) Tresca's theory and (b) the Distortion Energy theory. *(Budynas & Nisbett, Ch. 5)*
+>
+> **Basis.** Pure shear loading ($\sigma_1 = -\sigma_2 = \tau$, $\sigma_3 = 0$), ductile steel.
+>
+> **(a) Tresca (maximum shear stress theory)**
+>
+> $S_{ys} = 0.50\,S_y = 0.50(510\ \text{MPa}) = 255.0\ \text{MPa}$
+>
+> $\tau_{\text{allow}} = \dfrac{S_{ys}}{N} = \dfrac{255.0\ \text{MPa}}{2.5} = 102.0\ \text{MPa}$
+>
+> **(b) Distortion energy theory (von Mises)**
+>
+> $S_{ys} = \dfrac{S_y}{\sqrt{3}} = 0.57735(510\ \text{MPa}) = 294.45\ \text{MPa}$
+>
+> $\tau_{\text{allow}} = \dfrac{S_{ys}}{N} = \dfrac{294.45\ \text{MPa}}{2.5} = 117.8\ \text{MPa}$ (using $0.577\,S_y$ gives $117.7\ \text{MPa}$)
+>
+> > [!success] Answer
+> > **(a)** $\tau_{\text{allow}} = 102.0\ \text{MPa}$ (Tresca); **(b)** $\tau_{\text{allow}} = 117.8\ \text{MPa}$ (Distortion Energy).
+
+> [!example] Worked Example 9. Mode I stress intensity factor and critical crack length
+> A wide steel plate ($\beta = 1.0$) with a plane-strain fracture toughness of $K_{Ic} = 55\ \text{MPa}\sqrt{\text{m}}$ contains a central through-thickness crack of total length $2a = 16$ mm. The plate carries a uniform nominal tensile stress of $\sigma = 220$ MPa perpendicular to the crack. Find (a) the Mode I stress intensity factor $K_I$, (b) the fracture safety factor $n_f$, and (c) the critical total crack length $2a_c$ at which sudden brittle fracture occurs. *(Budynas & Nisbett, Ch. 5)*
+>
+> **Basis.** Mode I linear elastic fracture mechanics; central crack has half-length $a = (2a)/2$.
+>
+> **(a) Stress intensity factor $K_I$**
+>
+> $a = \dfrac{16\ \text{mm}}{2} = 8\ \text{mm} = 0.0080\ \text{m}$
+>
+> $K_I = \beta\,\sigma\sqrt{\pi a} = (1.0)(220\ \text{MPa})\sqrt{\pi(0.0080\ \text{m})} = 220 \times 0.15853 = 34.88\ \text{MPa}\sqrt{\text{m}}$
+>
+> **(b) Fracture safety factor $n_f$**
+>
+> $n_f = \dfrac{K_{Ic}}{K_I} = \dfrac{55\ \text{MPa}\sqrt{\text{m}}}{34.88\ \text{MPa}\sqrt{\text{m}}} = 1.58$
+>
+> **(c) Critical crack length**
+>
+> $a_c = \dfrac{1}{\pi}\left(\dfrac{K_{Ic}}{\beta\,\sigma}\right)^2 = \dfrac{1}{\pi}\left(\dfrac{55\ \text{MPa}\sqrt{\text{m}}}{(1.0)(220\ \text{MPa})}\right)^2 = \dfrac{0.25^2}{\pi} = 0.01989\ \text{m} = 19.89\ \text{mm}$
+>
+> $2a_c = 2(19.89\ \text{mm}) = 39.79\ \text{mm}$
+>
+> > [!success] Answer
+> > **(a)** $K_I = 34.88\ \text{MPa}\sqrt{\text{m}}$; **(b)** $n_f = 1.58$; **(c)** $2a_c = 39.8\ \text{mm}$ ($a_c = 19.9\ \text{mm}$).
+
 ## 11. Self-checks
 
 > [!question]- 1. A bolt in a lap joint carries 30 kN in single shear. The bolt is 20 mm in diameter and the plates are 12 mm thick. Which is larger, the shear stress in the bolt or the bearing stress on the plate?
@@ -930,6 +1167,78 @@ The sleeve carries two thirds of the torque although its modulus is half that of
 > [!question]- 8. A material has $E = 200\ \text{GPa}$ and $\nu = 0.30$. Find $G$ and $K$.
 > > [!success]- Answer
 > > $G = E/[2(1 + \nu)] = 200/2.6 = 76.9\ \text{GPa}$. $K = E/[3(1 - 2\nu)] = 200/1.2 = 166.7\ \text{GPa}$.
+
+
+> [!question]- 9. A ductile plate is in plane stress with $\sigma_1 = 90$ MPa and $\sigma_2 = 50$ MPa. Why does Tresca give the same safety factor as if $\sigma_2$ were zero?
+> > [!success]- Answer
+> > Because the third principal stress is $\sigma_3 = 0$, the ordered principal stresses are $90, 50, 0$ MPa. Tresca uses $\sigma_A - \sigma_C = 90 - 0 = 90$ MPa, so the intermediate stress $\sigma_2 = 50$ MPa drops out.
+
+> [!question]- 10. A shaft carries bending stress $\sigma$ and torsional shear $\tau$. Which theory gives the lower required diameter for a ductile steel shaft: Tresca or von Mises?
+> > [!success]- Answer
+> > **von Mises** gives the smaller required diameter. Under pure shear it allows $0.577\,S_y$ compared with $0.500\,S_y$ for Tresca, so for any combined $\sigma$ and $\tau$ the von Mises equivalent stress $\sqrt{\sigma^2 + 3\tau^2}$ is less than or equal to the Tresca equivalent stress $\sqrt{\sigma^2 + 4\tau^2}$.
+
+> [!question]- 11. If a central crack in a wide tension plate doubles in length from $2a$ to $4a$, by what factor does the Mode I stress intensity factor $K_I$ increase?
+> > [!success]- Answer
+> > By $\sqrt{2} \approx 1.414$, because $K_I = \beta\sigma\sqrt{\pi a}$ scales with the square root of the crack length.
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Punching shear vs. punch compression and bearing stress
+- **Spot it:** "punch a hole / square in a plate of thickness $t$", "ultimate shear strength $\tau_u$", or "bearing stress on pin/plate".
+- **3-Minute Steps:**
+  1. Compute the sheared perimeter area: $A_s = \pi d t$ (round hole) or $A_s = 4 s t$ (square hole of side $s$).
+  2. Find punching force: $F = \tau_u A_s$ (N, with $\tau_u$ in MPa and $A_s$ in mm$^2$).
+  3. If asked for compressive stress on the punch: $\sigma_c = F / A_{\text{face}}$, where $A_{\text{face}} = \pi d^2/4$ (round) or $s^2$ (square).
+  4. For bearing stress on a pin: $\sigma_b = F / (d\,t)$ using the projected rectangle.
+- **Traps & conventions:** Do not use $\pi d^2/4$ as the sheared area. If punch energy $U$ is given (e.g., $U = F_{\text{avg}} t$ or $U = \tfrac{1}{2} F_{\max} t$), read whether the problem treats force as constant or triangular over thickness $t$.
+- **Sanity check:** For a round hole with $d > 4t$, the punch compressive stress $\sigma_c = 4\tau_u t/d$ is smaller than $\tau_u$.
+
+### Pattern 2: Thermal stress (fully restrained vs. partial gap)
+- **Spot it:** "bar heated from $T_1$ to $T_2$", "fixed walls", "clearance / gap", "$\alpha$ and $E$".
+- **3-Minute Steps:**
+  1. Compute free expansion: $\delta_T = \alpha L \Delta T$.
+  2. Subtract any initial gap: $\delta_{\text{restrained}} = \delta_T - \text{gap}$ (if $\delta_T \le \text{gap}$, stress is zero).
+  3. Find thermal stress: $\sigma = E(\delta_{\text{restrained}} / L)$. For zero gap, jump straight to $\sigma = E\alpha\Delta T$.
+- **Traps & conventions:** Keep $\delta_T$, gap, and $L$ in the same length unit (mm). Heating against fixed walls produces **compression**; cooling produces **tension**.
+- **Sanity check:** Steel ($E \approx 200$ GPa, $\alpha \approx 12 \times 10^{-6}/^\circ\text{C}$) develops about $2.4$ MPa per °C when fully restrained.
+
+### Pattern 3: Impact loading and suddenly applied load
+- **Spot it:** "weight dropped from height $h$", "collar on rod", or "load applied suddenly" ($h = 0$).
+- **3-Minute Steps:**
+  1. Compute static stress $\sigma_{\text{st}} = W/A$ and static deflection $\delta_{\text{st}} = WL/(AE)$.
+  2. Compute the impact factor: $\text{IF} = 1 + \sqrt{1 + 2h/\delta_{\text{st}}}$.
+  3. Multiply: $\sigma' = \sigma_{\text{st}} \times \text{IF}$. For a suddenly applied load ($h = 0$), $\text{IF} = 2$ immediately.
+- **Traps & conventions:** Convert $h$ and $\delta_{\text{st}}$ to the same unit (mm). Because $\delta_{\text{st}}$ is tiny (fractions of a mm), even a small drop height gives a large impact factor.
+- **Sanity check:** $\text{IF}$ must always be $\ge 2$ for any drop height $h \ge 0$.
+
+### Pattern 4: Composite shafts in series vs. parallel
+- **Spot it:** "two shafts coupled end-to-end" (series) or "concentric sleeve / coaxial shaft bonded at ends" (parallel).
+- **3-Minute Steps:**
+  1. **Series:** Same torque $T$ in both sections; total twist $\theta = \theta_1 + \theta_2 = \sum T L_i / (J_i G_i)$.
+  2. **Parallel:** Same twist $\theta_1 = \theta_2$; torques add $T = T_1 + T_2$. Solve the ratio $T_1/T_2 = (J_1 G_1 / L_1) / (J_2 G_2 / L_2)$ to split $T$.
+  3. Compute max shear stress in each component: $\tau_i = T_i r_i / J_i$.
+- **Traps & conventions:** Remember $J_{\text{solid}} = \pi d^4/32$ and $J_{\text{hollow}} = \pi(d_o^4 - d_i^4)/32$. Angle of twist $\theta$ is in radians; multiply by $180/\pi$ for degrees.
+- **Sanity check:** In parallel shafts of equal length, the stiffer ($JG$) shaft carries the larger share of torque.
+
+### Pattern 5: Static failure theories (Tresca, von Mises, Rankine, Coulomb-Mohr)
+- **Spot it:** "factor of safety", "ductile / brittle", "Tresca / Guest / maximum shear", "von Mises / distortion energy / octahedral", "Rankine / maximum normal stress", or principal stresses given.
+- **3-Minute Steps:**
+  1. If $(\sigma_x, \sigma_y, \tau_{xy})$ are given, find principal stresses $\sigma_{1,2} = \sigma_{\text{avg}} \pm R$ and include $\sigma_3 = 0$ for plane stress. Order them $\sigma_A \ge \sigma_B \ge \sigma_C$.
+  2. **Ductile + Tresca:** $N = S_y / (\sigma_A - \sigma_C)$. In pure shear: $S_{ys} = 0.50\,S_y$.
+  3. **Ductile + von Mises:** $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2}$ (or $\sqrt{\sigma^2 + 3\tau^2}$ for bending + torsion), then $N = S_y / \sigma'$. In pure shear: $S_{ys} = 0.577\,S_y$.
+  4. **Brittle + Rankine:** $N = \min(S_{ut}/\sigma_A,\ S_{uc}/|\sigma_C|)$. For combined tension and shear: $\sigma_{\max} = \tfrac{1}{2}(\sigma + \sqrt{\sigma^2 + 4\tau^2})$.
+  5. **Brittle + Coulomb-Mohr (fourth quadrant):** $1/N = \sigma_A/S_{ut} - \sigma_C/S_{uc}$.
+- **Traps & conventions:** Never drop $\sigma_3 = 0$ when $\sigma_1$ and $\sigma_2$ have the same sign under Tresca. In Brittle Coulomb-Mohr, $\sigma_C$ is negative, so $-\sigma_C/S_{uc}$ adds to $\sigma_A/S_{ut}$.
+- **Sanity check:** For any ductile stress state, $N_{\text{Tresca}} \le N_{\text{vM}} \le 1.155\,N_{\text{Tresca}}$.
+
+### Pattern 6: Mode I fracture toughness (LEFM)
+- **Spot it:** "crack length $2a$ or $a$", "fracture toughness $K_{Ic}$", "stress intensity factor $K_I$", "critical crack length".
+- **3-Minute Steps:**
+  1. Identify $a$: half-length for a central crack, full length for an edge crack; convert $a$ to metres (if $K_{Ic}$ is in $\text{MPa}\sqrt{\text{m}}$).
+  2. Compute $K_I = \beta \sigma \sqrt{\pi a}$ and $n_f = K_{Ic}/K_I$.
+  3. For critical crack size: $a_c = (1/\pi)(K_{Ic}/(\beta\sigma))^2$; double it for a central crack ($2a_c$).
+- **Traps & conventions:** Mixing mm and m inside $\sqrt{\pi a}$ causes a $\sqrt{1000} \approx 31.6\times$ error.
+- **Sanity check:** Typical structural steels have $K_{Ic}$ between $30$ and $150\ \text{MPa}\sqrt{\text{m}}$; critical crack lengths at working stresses are usually a few millimetres to tens of millimetres.
 
 ## Appendix A. Formula sheet
 
@@ -982,6 +1291,19 @@ The sleeve carries two thirds of the torque although its modulus is half that of
 | Mean stress | $\sigma_m = (\sigma_{max} + \sigma_{min})/2$ |
 | Alternating stress | $\sigma_a = (\sigma_{max} - \sigma_{min})/2$ |
 
+**Static failure theories and fracture mechanics**
+
+| Quantity | Formula |
+|---|---|
+| Principal stresses (2D) | $\sigma_{1,2} = \dfrac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\dfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$ |
+| Absolute max shear stress (3D) | $\tau_{\max,\text{abs}} = (\sigma_A - \sigma_C)/2$, with $\sigma_A \ge \sigma_B \ge \sigma_C$ |
+| Tresca (MSST, ductile) | $\sigma_A - \sigma_C = S_y/N$; pure shear $S_{ys} = 0.500\,S_y$ |
+| von Mises (DET, ductile) | $\sigma' = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{\sigma^2 + 3\tau^2} = S_y/N$; pure shear $S_{ys} = 0.577\,S_y$ |
+| Rankine (MNST, brittle) | $\sigma_1 = S_{ut}/N$ or $|\sigma_3| = S_{uc}/N$; shaft $\sigma_{\max} = \tfrac{1}{2}(\sigma + \sqrt{\sigma^2 + 4\tau^2})$ |
+| Brittle Coulomb-Mohr (4th quad.) | $\sigma_A/S_{ut} - \sigma_C/S_{uc} = 1/N$ ($\sigma_A \ge 0 \ge \sigma_C$) |
+| Saint-Venant (max strain) | $\sigma_1 - \nu(\sigma_2 + \sigma_3) = S_y/N$ |
+| Mode I stress intensity factor | $K_I = \beta\,\sigma\sqrt{\pi a}$; $n_f = K_{Ic}/K_I$; $a_c = (1/\pi)[K_{Ic}/(\beta\sigma)]^2$ |
+
 ## Appendix B. Board traps
 
 1. **Shear area in punching is $\pi d t$**, the wall of the slug, not the face of the punch $\pi d^2/4$.
@@ -1000,6 +1322,11 @@ The sleeve carries two thirds of the torque although its modulus is half that of
 14. **Resilience is energy to yield; toughness is energy to fracture.**
 15. **Brass is copper-zinc; bronze is copper-tin.**
 16. **Hardness resists indentation; toughness absorbs energy.** A hard material is usually not tough.
+17. **Never omit $\sigma_3 = 0$ in plane-stress Tresca checks.** When $\sigma_1$ and $\sigma_2$ have the same sign, $\tau_{\max,\text{abs}} = \max(|\sigma_1|, |\sigma_2|)/2$.
+18. **Pure shear yield limit depends on the theory:** Tresca uses $S_{ys} = 0.500\,S_y$; von Mises (Distortion Energy / Octahedral Shear) uses $S_{ys} = 0.577\,S_y$.
+19. **Match the failure theory to the material:** Tresca and von Mises belong to ductile materials ($S_y$); Rankine and Brittle Coulomb-Mohr belong to brittle materials ($S_{ut}, S_{uc}$).
+20. **Sign in Brittle Coulomb-Mohr:** because $\sigma_C < 0$ in the fourth quadrant, $-\sigma_C/S_{uc}$ is positive and adds to $\sigma_A/S_{ut}$.
+21. **Crack length $a$ in $K_I = \beta\sigma\sqrt{\pi a}$:** use half-length for a central crack, full length for an edge crack, and convert millimetres to metres when $K_{Ic}$ is in $\text{MPa}\sqrt{\text{m}}$.
 
 ## Appendix C. Source index
 
@@ -1062,6 +1389,19 @@ The sleeve carries two thirds of the torque although its modulus is half that of
 | 3 | Elastic constants | Worked Example 3 |
 | 4 | Composite shaft in parallel | Worked Example 4 |
 | 5 | Superimposed cyclic and static stress | Worked Example 5 |
+
+**Additional textbook references (Static Failure Theories and Fracture Mechanics)**
+
+| Reference | Content | Section |
+|---|---|---|
+| Budynas & Nisbett, *Shigley's Mechanical Engineering Design* (11th ed.), Ch. 5 | Principal stresses, Tresca, von Mises, Coulomb-Mohr, Rankine, LEFM ($K_I, K_{Ic}, a_c$) | Lecture additions, Worked Examples 6 to 9 |
+| Khurmi & Gupta, *A Textbook of Machine Design*, Ch. 5 | Theories of failure (Guest, Rankine, Saint-Venant, Hencky-von Mises) | Lecture additions |
+
+**Added figure specification**
+
+| File | Basis | Placement |
+|---|---|---|
+| `14.1-18-static-failure-envelopes.webp` | Normalized plane-stress yield/fracture loci ($\sigma_1/S_y$ vs. $\sigma_2/S_y$): von Mises ellipse, Tresca hexagon, Rankine square, and pure-shear line $\sigma_2 = -\sigma_1$ marking $0.500\,S_y$ and $0.577\,S_y$ | Lecture additions (Static failure theories) |
 
 [^carbon-ranges]: The lecture gives two sets of limits. The text of slide 33 uses below 0.3 % for low-carbon and 0.6 to 1.5 % for high-carbon and tool steel, and does not give a range for medium-carbon steel. The classification chart pictured on the same slide uses 0.05 to 0.25 % (low), 0.25 to 0.55 % (medium) and 0.55 to 1.0 % (high). Both are in common use; the boundaries are conventions, not physical limits. The table here follows the slide text and places medium-carbon steel in the gap between its two stated ranges. *(Mallare L01, slide 33)*
 
