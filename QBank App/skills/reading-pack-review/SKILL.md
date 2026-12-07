@@ -5,7 +5,7 @@ description: "Verify and finalize drafted reading packs (from Gemini 05-DRAFTS o
 
 # Reading Pack Review
 
-Use this skill to inspect, test, repair, and file reading-pack drafts (for example from `H:\My Drive\GEMINI-READING-PACKS-BUNDLE\05-DRAFTS\`) into `READINGS\`.
+Use this skill to inspect, **fix and fill every gap found**, test, and file reading-pack drafts (for example from `H:\My Drive\GEMINI-READING-PACKS-BUNDLE\05-DRAFTS\`) into `READINGS\`. Never stop at a literal check or report: implement every fix directly before finishing.
 
 ## 1. Pre-check the draft folder
 
