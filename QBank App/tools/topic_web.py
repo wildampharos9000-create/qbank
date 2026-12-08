@@ -47,7 +47,7 @@ GROUPS = {"MESL": "MESL", "PIPE": "PIPE", "MD": "MDSP", "MDSP": "MDSP"}
 
 
 def key(name):
-    return CODE.sub("", name.strip()).lower()
+    return CODE.sub("", name.strip()).replace(":", "-").lower()
 
 
 def split_fm(text):
