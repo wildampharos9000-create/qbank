@@ -871,6 +871,26 @@ where $\bar v = R_u T/P$ is the molar volume at the reference state of the cubic
 
 ---
 
+## 8. Solving Guide
+
+Sort fuel-property problems into one of four patterns before calculating:
+
+1. **Basis conversion (as-received, dry, dry ash-free):**
+   - Check which basis is given and which basis the question asks for.
+   - Divide every other constituent by $(1 - M)$ to move from as-received to dry, or by $(1 - M - A)$ to move to dry ash-free (where $M$ and $A$ are mass fractions).
+2. **Liquid fuel gravity and temperature correction:**
+   - Convert between $°\text{API}$ (or $°\text{Bé}$) and $SG_{15.6}$ first using $°\text{API} = \dfrac{141.5}{SG_{15.6}} - 131.5$.
+   - Use $SG_{15.6}$ in the ASME or Bureau of Standards heating-value formulas; apply $SG_t = SG_{15.6}[1 - 0.00072(t - 15.6)]$ only when converting a measured tank volume at temperature $t$ into mass.
+3. **Heating value (HHV and LHV):**
+   - From ultimate analysis of coal: use Dulong's formula $Q_h = 33{,}820C + 144{,}212(H - O/8) + 9{,}304S$ (kJ/kg).
+   - From petroleum gravity: use ASME $Q_h = 41{,}130 + 139.6(°\text{API})$ or Bureau of Standards $Q_h = 51{,}716 - 8{,}793.8(SG)^2$.
+   - To get lower heating value, subtract the latent heat of the water formed and moisture present: $Q_L = Q_h - 2442(9H + M)$ (kJ/kg).
+4. **Calorimeters and gas mixtures:**
+   - Bomb calorimeter gives constant-volume HHV from $(m_w + E)c_w\Delta T/m_{\text{sample}}$; remember to include the water equivalent $E$ of the calorimeter.
+   - Gas mixtures: sum molar heating values $\bar Q = \sum y_i M_i Q_i$ (kJ/kmol), then divide by $\bar v = R_u T / P$ to get $\text{kJ/m}^3$ at the given $T$ and $P$.
+
+---
+
 ## Appendix A. Formula sheet
 
 | Quantity | Formula | Units |

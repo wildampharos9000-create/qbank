@@ -432,6 +432,23 @@ The draft calculations, the ID fan that makes up a chimney's shortfall, and the 
 
 ---
 
+## 8. Solving Guide
+
+Sort fan and blower problems into one of three patterns:
+
+1. **Heads and power from duct/manometer readings:**
+   - Convert all manometer readings $h_w$ into metres of water first, then into metres of air using $h_s = (\gamma_w/\gamma_a)\,h_w$ (keep consistent units: $1000/1.2 = 833.3$ for standard air).
+   - Compute outlet velocity $V_o = Q/A_o$ and velocity head $h_v = V_o^2/(2g)$.
+   - Total head is $h = h_s + h_v$ (or use the Bernoulli form across inlet and outlet when inlet and outlet velocities differ).
+   - Compute air power $P_{\text{air}} = \gamma_a Q h$ (in kW when $\gamma_a = 0.011772\ \text{kN/m}^3$) and brake power $P_{\text{brake}} = P_{\text{air}}/e_m$. Check whether the problem gives mechanical efficiency $e_m$ or static efficiency $e_s = e_m(h_s/h)$.
+2. **Changing speed, diameter, or gas density (fan laws):**
+   - For the same fan ($D$ fixed): $Q_2/Q_1 = N_2/N_1$, $\Delta P_2/\Delta P_1 = (\rho_2/\rho_1)(N_2/N_1)^2$, and $P_2/P_1 = (\rho_2/\rho_1)(N_2/N_1)^3$.
+   - When temperature or pressure changes, update air density $\rho = P/(RT)$ first before applying the pressure and power laws.
+3. **Exhausters and draft systems:**
+   - Keep gauge pressure signs: inlet suction is negative ($P_1 < 0$) and discharge is positive ($P_2 > 0$), so $P_2 - P_1$ adds their magnitudes.
+
+---
+
 ## Appendix A. Formula sheet
 
 | Quantity | Formula | Units |

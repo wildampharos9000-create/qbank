@@ -1043,6 +1043,28 @@ In the Philippines, the emission standards for stationary sources such as power 
 
 ---
 
+## 13. Solving Guide
+
+When a combustion problem lands on the board, sort it into one of four patterns before picking an equation:
+
+1. **Solid or liquid fuel with ultimate analysis ($C, H, O, N, S$):**
+   - Check whether the analysis is given on an as-received, dry, or ash-free basis; convert $C, H, O, S$ to mass fractions per kg of fuel as fired.
+   - Use $W_{ta} = 11.5C + 34.5(H - O/8) + 4.3S$ for theoretical air, then $W_{aa} = W_{ta}(1 + \%\text{EA}/100)$ for actual air.
+   - If only $Q_h$ is given without an ultimate analysis, estimate $W_{ta} = Q_h/3117$ (with $Q_h$ in kJ/kg).
+2. **Hydrocarbon or gaseous fuel ($\text{C}_n\text{H}_m$ or gas mixture):**
+   - Balance on 1 kmol of fuel: $\text{C}_n\text{H}_m + a(\text{O}_2 + 3.76\text{N}_2) \rightarrow n\text{CO}_2 + \tfrac{m}{2}\text{H}_2\text{O} + 3.76a\text{N}_2$, where $a = n + m/4$.
+   - Multiply by $(1 + \%\text{EA}/100)$ if excess air is stated; convert moles to mass using $M_{\text{air}} = 28.97$ (or $32a + 28 \times 3.76a$ for air mass) and $12n + m$ for fuel mass.
+   - For gaseous fuels at the same $T$ and $P$, mole ratios equal volume ratios.
+3. **Orsat / dry flue gas analysis ($\text{CO}_2, \text{CO}, \text{O}_2, \text{N}_2$ in % by volume):**
+   - Use $W_{aa} = 3.056\,\dfrac{C\,\text{N}_2}{\text{CO}_2 + \text{CO}}$ (with $C$ in kg/kg) for actual air, or the carbon-balance formula for dry flue gas $W_{dg}$.
+   - Use the $\text{O}_2$-based excess-air formula $\dfrac{\text{O}_2 - \text{CO}/2}{0.264\text{N}_2 - (\text{O}_2 - \text{CO}/2)} \times 100\%$ whenever $\text{N}_2$ and $\text{O}_2$ are given.
+   - Watch for unburned carbon in refuse: subtract refuse carbon from $C$ to get burned carbon $C_b$ before using carbon-balance formulas.
+4. **Dew point or adiabatic flame temperature:**
+   - For dew point, find the mole fraction of water vapor $y_{\text{H}_2\text{O}}$ in the *wet* products, multiply by total mixture pressure $P$ to get $P_v$, and read $T_{\text{sat}}(P_v)$ from the steam table.
+   - For adiabatic flame temperature, equate total product enthalpy to total reactant enthalpy (including $\bar h_f^\circ$) and iterate $T_{\text{ad}}$ from gas tables.
+
+---
+
 ## Appendix A. Formula sheet
 
 | Quantity | Formula | Units |
