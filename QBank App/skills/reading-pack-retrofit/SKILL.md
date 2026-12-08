@@ -58,6 +58,6 @@ py "QBANK\QBank App\skills\reading-pack-builder\scripts\pack_lint.py" "<pack.md>
 py "QBANK\QBank App\skills\declauding\scripts\declaude_lint.py" "<pack.md>"
 py "QBANK\QBank App\tools\topic_web.py"
 & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\build-data.js"
-& "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tests\test-logic.js"
-& "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tests\test-ui.js"
+& "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\test-logic.js"
+& "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\test-ui.js"
 ```

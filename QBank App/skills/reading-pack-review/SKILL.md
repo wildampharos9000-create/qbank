@@ -69,7 +69,7 @@ Check each item by reading the pack:
    py "QBANK\QBank App\tools\topic_web.py"
    py "QBANK\QBank App\tools\qbank_lint.py"
    & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\build-data.js"
-   & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tests\test-logic.js"
-   & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tests\test-ui.js"
+   & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\test-logic.js"
+   & "QBANK\QBank App\buildtools\node\node.exe" "QBANK\QBank App\tools\test-ui.js"
    ```
    Verify `topic_web.py` reports 0 missing needs and 0 loops, and all tests pass.
