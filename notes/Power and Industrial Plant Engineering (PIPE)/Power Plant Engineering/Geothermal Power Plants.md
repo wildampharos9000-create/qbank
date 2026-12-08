@@ -20,6 +20,7 @@ sources:
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 11 Geothermal Power Plant: pp. 499-502"
   - "Mallare, 07 Geothermal Power Plant (36 slides, worked solutions to problems 1-5)"
   - "ALCO PIPE problem-and-solution book, Geothermal Power Plant Nos. 1 to 8 (PDF pp. 78 to 80; printed pp. 149 to 153)"
+  - "PIPE Reviewer, Day 8: Geothermal Power Plant, pp. 27 to 36 (worked examples 1 and 2)"
 status: unread
 board-subject: PIPE
 tags:
@@ -27,33 +28,38 @@ tags:
   - Geothermal-power-plants
 semester: 4th Year - 1st Semester
 needs:
+  - "[[Introduction to Power Plants]]"
+  - "[[Properties of Pure Compressible Substances]]"
   - "[[Vapor and Combined Power Cycles]]"
   - "[[Steam Prime Movers (Nozzles, Turbines and Engines)]]"
+  - "[[Condensers, Cooling Towers and Feedwater Pumps]]"
 ---
 
 # Geothermal Power Plants
 
 > [!abstract] Overview
 > - **Geothermal energy and the geothermal plant:** definitions, the field terms the board uses (steam- and liquid-dominated fields, well-bore product, magma, fumarole), the four sources of geothermal energy, and the working principle.
-> - **Types of plant:** dry steam, single flash, double flash, single flash with pumped wells, binary, and combined flash/binary.
+> - **Types of plant:** dry steam, single flash, double flash, single flash with pumped wells, binary, and combined flash-binary plants.
 > - **Components, advantages and disadvantages,** and the geothermal plants of the Philippines.
 > - **Performance of the single-flash plant:** throttling and the steam fraction, turbine and generator output, condenser heat and cooling water, and the plant efficiency; the energy balance of the binary plant.
 > - **Worked examples:** all five problems of the Lesson 7.0 handout.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 7.0 Geothermal Power Plant* (NEUST ME 414, 28 slides; cited as Agulan L7.0) and its *Problem Solving* handout (8 pages, problems 1 to 5; cited as Agulan L7.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 11 *Geothermal Power Plant*, pp. 499 to 502 (cited as Capote & Mandawe); Engr. Darren Efren D.C. Mallare, *07 Geothermal Power Plant* (NEUST ME 414, 36 slides with the class solutions to problems 1 to 5; cited as Mallare Deck 7). The plant is introduced among the other types in [[Introduction to Power Plants#4.12 Geothermal power plant|9.1, Section 4.12]].
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 7.0 Geothermal Power Plant* (NEUST ME 414, 28 slides; cited as Agulan L7.0) and its *Problem Solving* handout (8 pages, problems 1 to 5; cited as Agulan L7.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 11 *Geothermal Power Plant*, pp. 499 to 502 (cited as Capote & Mandawe); Engr. Darren Efren D.C. Mallare, *07 Geothermal Power Plant* (NEUST ME 414, 36 slides with the class solutions to problems 1 to 5; cited as Mallare Deck 7). The plant is introduced among the other power plant types in [[Introduction to Power Plants]]. *(PIPE Reviewer, Day 8, pp. 27 to 36 also supplies two additional single-flash examples.)*
 
-**How to read this pack.** Sections 1 to 4 are description. Section 5 is the calculation, and it uses only three ideas the reader already has from the steam plant: the **throttling process** ($h$ constant), the **quality** of a wet mixture, and the **isentropic expansion** in the turbine followed by a turbine efficiency. The one new step is the bookkeeping, because most of the water that comes up the well never reaches the turbine.
+**How to read this pack.** Sections 1 to 4 are description. Section 5 is the calculation, and it uses only three ideas the reader already has from the steam plant: the **throttling process** ($h$ constant), the **quality** of a wet mixture, and the **isentropic expansion** in the turbine followed by a turbine efficiency. The one new step is the bookkeeping, because most of the water that comes up the well stays in the separator and returns underground rather than entering the turbine.
 
-**Assumed background.** The steam tables and interpolation, quality, and the Rankine-cycle turbine and condenser ([[Vapor and Combined Power Cycles]]); the throttling process and the compressed-liquid table ([[Properties of Pure Compressible Substances]]); the condenser heat balance ([[Condensers, Cooling Towers and Feedwater Pumps]]).
+**Assumed background.** Steam tables, interpolation, quality, and the Rankine-cycle turbine and condenser ([[Vapor and Combined Power Cycles]]); the throttling process and the compressed-liquid table ([[Properties of Pure Compressible Substances]]); turbine stages and efficiencies ([[Steam Prime Movers (Nozzles, Turbines and Engines)]]); and the condenser heat balance ([[Condensers, Cooling Towers and Feedwater Pumps]]).
 
-**Short study route.** Day 1 of Geothermal and Combined Cycle - 2 Day Study Pack covers this note in four sittings, works the five problems on the class basis ($h_1 = h_f$ at $T_1$), and adds a timed three-problem drill. The class answers are compared with the worked examples below in §5.8.
+**Class basis note.** Section 5.8 compares the compressed-liquid worked examples in Section 5.7 against the class answer key (Mallare Deck 7), which takes $h_1 = h_f$ at $T_1$.
 
 ---
 
 ## 1. Geothermal energy and the geothermal power plant
 
+Steel production casings cemented 1.6 to 3.2 km into volcanic rock bring pressurized hot water or steam up to a wellhead manifold, where valves and separators route the vapor to a steam turbine and return the cooler brine underground through reinjection wells. Unlike a coal or oil station, a geothermal plant has no boiler or furnace; the Earth's crust supplies the heat directly, and the plant's main hardware challenge is separating corrosive mineral-laden water and non-condensable gases before they damage the turbine blades.
+
 > [!info] Geothermal energy
-> **Geothermal energy** is the heat of the Earth's interior *(Agulan L7.0, slide 4)*; heat energy occurring naturally within the earth. The word joins *geo*, earth, and *thermal*, concerning heat *(Capote & Mandawe p. 499)*.
+> **Geothermal energy** is the heat of the Earth's interior *(Agulan L7.0, slide 4)*; heat energy occurring naturally within the earth. The word joins *geo*, earth, and *thermal*, which means heat *(Capote & Mandawe p. 499)*.
 >
 > Most geothermal resources are in regions of **active volcanism**. Hot springs, geysers, pools of boiling mud and fumaroles are the most easily exploited sources. The most useful resources are **hot water and steam trapped in subsurface formations**, at temperatures of about **80 to 350 °C**; water and steam hotter than **180 °C** are the most easily used for power generation and supply most existing geothermal plants *(Agulan L7.0, slide 4; Agulan L7.0 PS, p. 1)*.
 
@@ -91,8 +97,8 @@ $$\text{Hot water / steam (heat energy)} \rightarrow \text{steam turbine (mechan
 4. The exhaust steam is condensed, and the cooling water is cooled in a **cooling tower**.
 5. The cooled water and the separated brine are pumped back into the earth through **injection (reinjection) wells** to begin the process again.
 
-![[9.11-01-working-principle.png|560]]
-*Working principle: hot water from the production well (1), steam to the turbine (2, 3), cooling tower (4), injection well (5). Agulan L7.0, slide 8.*
+![[geothermal-01-working-principle.webp|560]]
+*Working principle: hot water from the production well (1), steam to the turbine (2, 3), cooling tower (4), and injection well (5). Agulan L7.0, slide 8.*
 
 **Geothermal plants in the Philippines** *(Agulan L7.0, slide 21; Capote & Mandawe p. 502)*:
 
@@ -115,6 +121,9 @@ The Mallare deck (slide 8, citing the Philippine DOE) adds the size of each **co
 
 For a test item built on the lesson, use the lesson column.
 
+> [!tip] Quick fact
+> Most commercial geothermal power plants tap hydrothermal reservoirs hotter than **180 °C**; **hydrothermal fluids** are the only geothermal source currently used on a wide commercial scale.
+
 ---
 
 ## 2. Types of geothermal plants
@@ -125,29 +134,38 @@ The type of plant follows from what the well produces. Dry steam can go straight
 
 ### 2.1 Dry (superheated) steam plant
 
+In a vapor-dominated field, the production well discharges dry or slightly superheated steam straight out of the wellhead pipe. The steam passes through a cylindrical rock catcher (a simple screen or centrifugal trap that stops grit and rock chips from eroding the first-stage nozzles) and enters the steam turbine directly before condensing in a surface or direct-contact condenser.
+
 > [!info] Dry or superheated steam plant
 > The geothermal source is **vapor-dominated**, characterized by dry or superheated steam, and the **steam runs the turbine directly** *(Agulan L7.0, slide 10; Capote & Mandawe p. 500)*. The simplest and oldest type; a rock catcher removes solid particles before the turbine.
 
-![[9.11-02-dry-steam-plant.png|520]]
-*Dry steam plant: steam from the production well through a rock catcher to the turbine, condenser, cooling tower and injection well. Agulan L7.0, slide 11.*
+![[geothermal-02-dry-steam-plant.webp|520]]
+*Dry steam plant: steam from the production well through a rock catcher to the turbine, condenser, cooling tower, and injection well. Agulan L7.0, slide 11.*
 
 > [!tip] Quick fact
 > Dry steam plant: vapor-dominated field. Flash and binary plants: liquid-dominated fields.
 
 ### 2.2 Single-flash (separated steam) plant
 
+Most geothermal wells tap liquid-dominated reservoirs where water sits under high hydrostatic pressure and cannot boil until it rises and passes through a surface throttling valve. Downstream of the valve, the two-phase jet enters a vertical cylindrical cyclone separator that spins the heavy liquid brine to the wall (draining it to reinjection) while dry saturated steam rises out the top pipe to the turbine.
+
 > [!info] Single-flash plant
 > The geothermal source is **liquid-dominated** (hot water, or a mixture of steam and hot water). The fluid is throttled and passed through a **steam separator**; the **steam goes to the turbine** and the separated **hot water is reinjected** *(Agulan L7.0, slide 12; Capote & Mandawe p. 500)*. The commonest type.
 
-![[9.11-03-single-flash-plant.png|560]]
+![[geothermal-03-single-flash-plant.webp|560]]
 *Single-flash plant: separator between the production well and the turbine; the separated hot water goes to the injection well. Agulan L7.0, slide 13.*
 
+> [!tip] Quick fact
+> Single-flash is the most common geothermal plant type; roughly 70 to 90 % of the well water leaves the separator as hot brine rather than steam.
+
 ### 2.3 Double-flash plant
+
+In a single-flash plant, the brine draining from the bottom of the high-pressure separator is still saturated liquid at roughly 150 to 200 °C and carries substantial thermal energy. A double-flash plant pipes that hot brine through a second throttling valve into a lower-pressure flasher tank, generating extra low-pressure steam that feeds an intermediate admission port on a dual-pressure turbine.
 
 > [!info] Double-flash (separated steam / hot-water-flashed) plant
 > A **flasher** is placed at the hot-water end of the steam separator. The separated water is flashed again at a lower pressure to extract the steam that the separator did not; that low-pressure steam is admitted to the **turbine's low-pressure side** *(Agulan L7.0, slide 14; Capote & Mandawe p. 500)*. The second flash raises the steam obtained from each kilogram of well water, typically by 15 to 25 % in output for the same wells.
 
-![[9.11-04-double-flash-plant.png|560]]
+![[geothermal-04-double-flash-plant.webp|560]]
 *Double-flash plant: high-pressure separator and turbine, low-pressure separator (flasher) feeding the low-pressure turbine. Agulan L7.0, slide 15.*
 
 > [!tip] Quick fact
@@ -155,18 +173,25 @@ The type of plant follows from what the well produces. Dry steam can go straight
 
 ### 2.4 Single-flash plant with pumped wells
 
+When reservoir pressure is too low to push hot water up to the surface, flashing starts inside the underground well casing, which causes dissolved silica and calcium carbonate to precipitate and choke the bore. Installing a submerged multi-stage centrifugal pump deep inside the production well keeps the water pressurized as a single liquid phase all the way to the surface flash tank.
+
 > [!info] Single-flash plant with pumped wells
 > A single-flash plant in which **down-hole pumps** in the production wells lift the water, for **better steam recovery** *(Agulan L7.0, slide 16; Capote & Mandawe p. 501)*. The pump keeps the water under pressure up the well so that it does not flash (and deposit scale) in the well bore; it is used where the reservoir pressure is too low for the well to flow freely.
 
-![[9.11-09-single-flash-with-pumped-well.png|480]]
+![[geothermal-09-single-flash-with-pumped-well.webp|480]]
 *Single-flash plant with a down-hole pump in the production well. Capote & Mandawe p. 501.*
+
+> [!tip] Quick fact
+> Down-hole pumps keep the brine pressurized inside the wellbore so it does not flash and deposit mineral scale before reaching the surface.
 
 ### 2.5 Binary plant
 
-> [!info] Binary geothermal plant
-> A plant with **two working fluids**. The geothermal fluid passes through a **heat exchanger that serves as the boiler** of a closed Rankine cycle using a secondary working fluid, and is then reinjected; the secondary fluid expands through the turbine, is condensed and pumped back to the heat exchanger *(Agulan L7.0, slide 17; Capote & Mandawe p. 501)*.[^binary-fluid] The secondary fluid is a low-boiling organic fluid such as isobutane or pentane, so that a **moderate-temperature resource** (roughly 100 to 180 °C), which would give very little flash steam, can still boil it at a useful pressure.
+For moderate-temperature reservoirs between 80 and 180 °C, flashing the water yields too little steam at too low a pressure to run a steam turbine economically. Instead, a down-hole pump pushes the pressurized brine through the tube side of a shell-and-tube heat exchanger to boil a low-boiling organic fluid (such as isobutane or pentane) in a completely sealed Rankine loop, then returns the cooled brine straight to the injection well.
 
-![[9.11-05-binary-plant.png|560]]
+> [!info] Binary geothermal plant
+> A plant with **two working fluids**. The geothermal fluid passes through a **heat exchanger that is the boiler** of a closed Rankine cycle using a secondary working fluid, and is then reinjected; the secondary fluid expands through the turbine, is condensed and pumped back to the heat exchanger *(Agulan L7.0, slide 17; Capote & Mandawe p. 501)*.[^binary-fluid] The secondary fluid is a low-boiling organic fluid such as isobutane or pentane, so that a **moderate-temperature resource** (roughly 100 to 180 °C), which would give very little flash steam, can still boil it at a useful pressure.
+
+![[geothermal-05-binary-plant.webp|560]]
 *Binary plant: hot water from the production well through the heat exchanger and back to the injection well; the secondary fluid (vapor) drives the turbine in a closed loop. Agulan L7.0, slide 18.*
 
 > [!tip] Quick fact
@@ -174,11 +199,16 @@ The type of plant follows from what the well produces. Dry steam can go straight
 
 ### 2.6 Combined flash/binary plant
 
+Even after a single-flash separator sends steam to a steam turbine, the rejected brine (and, in back-pressure units, the turbine exhaust steam) still leaves at over 150 °C. A combined flash/binary plant routes that hot brine through a binary heat exchanger before reinjection so the plant extracts additional electrical work from the same well flow.
+
 > [!info] Combined flash/binary plant
 > A single-flash plant combined with a binary cycle: the heat of the **hot separated brine**, or of the **exhaust steam of a back-pressure steam turbine**, is transferred to a secondary binary fluid *(Agulan L7.0, slide 19)*. The binary cycle recovers heat that a single-flash plant would reinject or reject.
 
-![[9.11-06-combined-flash-binary-plant.png|480]]
+![[geothermal-06-combined-flash-binary-plant.webp|480]]
 *Combined flash/binary plant: separator (2), steam turbine (3 to 5), and a binary loop (1b to 4b) heated by the separated brine (4). Agulan L7.0, slide 20.*
+
+> [!tip] Quick fact
+> A combined flash/binary plant recovers heat from the hot separated brine (or back-pressure exhaust) that a single-flash plant would otherwise reinject.
 
 **The types compared**
 
@@ -197,6 +227,8 @@ The type of plant follows from what the well produces. Dry steam can go straight
 
 *(Agulan L7.0, slides 22 to 24; Agulan L7.0 PS, p. 5)*
 
+A geothermal plant replaces the fossil-fuel boiler and ash-handling yard with subsurface wells, pressure-reducing valves, and corrosion-resistant separation vessels. Because geothermal steam carries non-condensable gases (CO₂ and H₂S) and dissolved silica, the turbine casing, condenser vacuum pumps, and cooling tower require larger gas-extraction capacity and tighter material selection than a conventional steam plant.
+
 The essential components are:
 
 1. **Well and separator:** the **production well** brings the geothermal fluid up; the **separator** divides the flashed mixture into steam, which goes to the turbine, and water (brine), which goes to reinjection. The **reinjection well** returns brine and condensate to the reservoir.
@@ -205,8 +237,11 @@ The essential components are:
 4. **Condenser:** direct-contact (jet) or surface condenser, usually served by a cooling tower. Geothermal steam carries non-condensable gases (mainly CO₂ and H₂S), so the condenser has large gas-extraction equipment.
 5. **Generator.**
 
-![[9.11-07-main-components.png|520]]
-*Main components: production well, heat exchanger, turbine, alternator, transformer, condenser and cooling tower. Agulan L7.0, slide 24.*
+![[geothermal-07-main-components.webp|520]]
+*Main components: production well, heat exchanger, turbine, alternator, transformer, condenser, and cooling tower. Agulan L7.0, slide 24.*
+
+> [!tip] Quick fact
+> Geothermal condensers need oversized vacuum and gas-extraction equipment (steam-jet ejectors or vacuum pumps) because geothermal steam contains non-condensable gases (CO₂ and H₂S) that would otherwise destroy condenser vacuum.
 
 ---
 
@@ -216,19 +251,20 @@ The essential components are:
 
 **Advantages**
 
-1. More environmentally friendly than conventional fuels.
-2. A renewable source of energy.
-3. **Sustainable and always available**, unlike wind and solar.
-4. **Reliable:** the output can be predicted with a high degree of accuracy, so the plant serves as **base load**.
-5. **No fuel is required.**
-6. Pollution far lower than that of fossil fuels.
+1. Geothermal plants are renewable and produce far lower emissions than conventional fossil-fuel stations.
+2. **Continuous availability:** output does not depend on weather or daylight, unlike wind and solar installations.
+3. **High reliability for base load:** reservoir output is steady and predictable, so geothermal stations run as **base-load** plants.
+4. **Zero fuel purchase:** the Earth supplies the thermal energy directly, so the plant has no fuel transport or combustion costs.
 
 **Disadvantages**
 
-1. **Location-specific:** the largest single disadvantage.
-2. Gases (CO₂, H₂S) are released during drilling and operation.
-3. Risk of triggering (small) earthquakes.
-4. The fluid has to be **reinjected** into the reservoir, and the extraction managed, so that the reservoir is not depleted faster than it recharges.
+1. **Location-specific:** viable reservoirs exist only in active volcanic or tectonic belts, which is the largest single siting constraint.
+2. **Non-condensable gas release:** drilling and plant operation can release CO₂ and toxic H₂S unless abated.
+3. **Induced seismicity:** high-pressure fluid injection and withdrawal carry a risk of triggering small earthquakes.
+4. **Reservoir management:** operators must **reinjection-manage** the spent brine so that extraction does not deplete pressure or cool the production zone faster than natural recharge.
+
+![[geothermal-11-plant-selection-by-temperature.webp|520]]
+*Plant type selection by geothermal reservoir temperature and fluid phase: binary cycles below 180 °C, flash plants above 180 °C, and dry steam for vapor-dominated fields.*
 
 > [!tip] Quick fact
 > Geothermal plants are **base-load** plants.
@@ -237,9 +273,11 @@ The essential components are:
 
 ## 5. Performance of the single-flash plant
 
+Thermodynamic bookkeeping in a single-flash plant splits one mass stream into two: the entire ground-water flow $\dot m_g$ rises from the well, flashes across the throttle valve into a wet mixture, and separates into a smaller steam flow $\dot m_s$ that drives the turbine and a larger brine flow $\dot m_b$ that returns underground. Tracking which mass flow rate applies at each component prevents the most common board-exam error in geothermal calculations.
+
 ### 5.1 The state points
 
-![[9.11-08-single-flash-schematic-state-points.png|560]]
+![[geothermal-08-single-flash-schematic-state-points.webp|560]]
 *Single-flash plant with its state points: pressurized ground water in the production well (1), after the throttle valve (2), saturated steam to the turbine (3), turbine exhaust (4), condensate (5), separated water to reinjection (6). Capote & Mandawe p. 499; the handout uses the same numbering (Agulan L7.0 PS, p. 6).*
 
 | State | Where | Condition |
@@ -251,12 +289,12 @@ The essential components are:
 | 5 | Condensate | Saturated liquid at the condenser pressure |
 | 6 | Separated water | Saturated liquid at the flash pressure; brine flow $\dot m_b$ |
 
-![[9.11-10-single-flash-ts-worked-example.png|520]]
+![[geothermal-10-single-flash-ts-worked-example.webp|520]]
 *The single-flash plant on T–s, drawn from the states of Worked Example 1: throttling 1–2 (dashed, irreversible), separation 2 into 6 and 3, isentropic expansion 3–4s and actual expansion 3–4′, condensation 4′–5. Computed with IAPWS-IF97.*
 
 > [!tip] Quick fact
 > - Pressurized ground water is compressed liquid; if only $T$ is given, take $h \approx h_f$ at $T$.
-> - The turbine inlet is saturated vapor at the **separator** pressure, not the well pressure.
+> - The turbine inlet is saturated vapor at the **separator** pressure rather than the well pressure.
 
 ### 5.2 Throttling and the steam fraction (process 1–2)
 
@@ -273,7 +311,7 @@ $$\dot m_s = x_2\,\dot m_g, \qquad \dot m_b = (1 - x_2)\,\dot m_g$$
 **The flash pressure is a compromise.** A lower flash pressure makes more steam per kilogram of well water ($x_2$ rises), but each kilogram of that steam then does less work in the turbine, since $h_3 - h_4$ falls with the inlet pressure. The output per kilogram of well water, $x_2(h_3 - h_4)$, has a maximum at an intermediate flash pressure, roughly where the flash temperature is midway between the well temperature and the condenser temperature.
 
 > [!tip] Quick fact
-> - Throttling keeps $h$ constant, not $s$. The quality after throttling is the steam fraction of the ground water, not of the turbine flow.
+> - Throttling keeps $h$ constant rather than $s$. The quality after throttling is the steam fraction of the ground water rather than of the turbine flow.
 > - When the tank enthalpies are given, $x = \dfrac{h_1 - h_f}{h_g - h_f}$ and $\dot m_s = x\,\dot m_g$ *(ALCO, Geothermal No. 2)*.
 
 ### 5.3 Turbine and generator (process 3–4)
@@ -301,6 +339,9 @@ $$Q_R = \dot m_s (h_4 - h_5) = \dot m_w c_{pw}(t_{w2} - t_{w1}) \quad\Rightarrow
 
 In the actual cycle $h_4$ is the actual exhaust enthalpy $h_4'$. In a **direct-contact** condenser the cooling water mixes with the condensate, so the balance is written as a mixing balance, $\dot m_s h_4 + \dot m_w h_{w1} = (\dot m_s + \dot m_w) h_5$.
 
+> [!tip] Quick fact
+> Use $Q_R = \dot m_s(h_4' - h_5)$ with the **actual** exhaust enthalpy $h_4'$ (not isentropic $h_4$) when sizing condenser cooling water.
+
 ### 5.5 Plant efficiency
 
 The handout and the reviewer measure the geothermal plant against the enthalpy of all the ground water drawn from the well *(Agulan L7.0 PS, p. 7; Capote & Mandawe p. 502)*:
@@ -310,7 +351,7 @@ $$e_{th} = \frac{\dot m_s (h_3 - h_4)}{\dot m_g h_1} \ \text{(ideal)}, \qquad e_
 and the overall plant efficiency on the electrical output is $EP/(\dot m_g h_1)$. The enthalpy $h_1$ is measured from the steam-table reference state (liquid at 0.01 °C), so the figure is a **convention of the calculation**, not a limit set by physics. It comes out at about 10 %, because most of the heat drawn up the well returns underground in the reinjected brine and because the heat is supplied at a modest temperature. There is no fuel cost, so this low efficiency does not carry the economic penalty it would in a fuel-fired plant.
 
 > [!tip] Quick fact
-> - Plant efficiency by convention uses $\dot m_g h_1$: all the well water, including what is reinjected.
+> - Plant efficiency by convention uses $\dot m_g h_1$, which accounts for the total well-water flow alongside the reinjected brine.
 > - In ALCO items, overall efficiency is output divided by $\dot m_g h_1$ (e.g. 15.4 % in No. 4 and 7.3 % in No. 6 for a 20 MPa, 300 °C well).
 
 ### 5.6 The binary plant
@@ -320,6 +361,9 @@ In a binary plant the geothermal water gives up heat to the secondary fluid in t
 $$\dot m_{geo}(h_{in} - h_{out})_{water} = \dot m_{wf}(h_1 - h_4)_{wf}$$
 
 The secondary fluid then runs a closed Rankine cycle: turbine work $\dot m_{wf}(h_1 - h_2)$, pump work $\dot m_{wf}(h_4 - h_3)$, and, with an air-cooled condenser, fan power drawn from the turbine output. The thermal efficiency of the binary cycle is its net power over the heat from the geothermal water.
+
+> [!tip] Quick fact
+> In a binary cycle, the geothermal water energy drop $\dot m_{\text{geo}}(h_{\text{in}} - h_{\text{out}})$ equals the organic fluid energy rise $\dot m_{\text{wf}}(h_1 - h_4)$ across the heat exchanger.
 
 ### 5.7 Worked examples
 
@@ -447,7 +491,7 @@ The secondary fluid then runs a closed Rankine cycle: turbine work $\dot m_{wf}(
 > > [!success] Answer
 > > $n = 4.03$: **4 wells** supply 99.2 % of the requirement, so a fifth is needed for the full 16,000 kW. The class solution (§5.8) gives 3.98, so **4 wells**.
 >
-> The result sits on the boundary, and the property basis decides the rounding. With the well water taken as saturated liquid at 280 °C ($h_1 = 1236.67$ kJ/kg), $x_2 = 0.2075$ and $n = 3.99$, i.e. 4 wells. A board item built on that approximation expects **4**; the strict answer with the compressed-liquid table is 5.
+> The result sits on the boundary, and the property choice determines the rounding. With the well water taken as saturated liquid at 280 °C ($h_1 = 1236.67$ kJ/kg), $x_2 = 0.2075$ and $n = 3.99$, i.e. 4 wells. A board item built on that approximation expects **4**; the strict answer with the compressed-liquid table is 5.
 
 > [!example] Worked Example 3. Well-water flow for a 50 MW single-flash plant (Sample Problem 3)
 > A liquid-dominated geothermal plant with a single flash separator receives water at 204 °C. The separator pressure is 1.04 MPa. A direct-contact condenser operates at 0.034 MPa. The turbine has a polytropic efficiency of 0.75. For a cycle output of 50 MW, what is the mass flow rate of the well water? *(Agulan L7.0 PS, p. 8)*
@@ -643,6 +687,45 @@ The secondary fluid then runs a closed Rankine cycle: turbine work $\dot m_{wf}(
 > > [!success] Answer
 > > No. 3: 46.0 kg/s. No. 5: exactly 4 wells (choice A). In No. 5 the 16,000 kW is the **generator** output, so it is divided by both efficiencies.
 
+> [!example] Worked Example 10. Number of production wells from electrical output (PIPE Reviewer Day 8, Example 1)
+> An 18,000 kW geothermal plant has a generator efficiency of 90 % and a turbine efficiency of 80 %. If the quality after throttling is 20 % and each well discharges 400,000 kg/h, determine the number of wells required when the actual enthalpy drop across the turbine is 500 kJ/kg *(PIPE Reviewer, Day 8, p. 35)*.
+>
+> **Basis.** Given $\Delta h = 500\ \text{kJ/kg}$ is the ideal enthalpy drop when $\eta_T$ is applied in the chain $EP = \dot m_s \Delta h\,\eta_T\,\eta_g$ (board-exam convention).
+>
+> **1. Steam flow rate to the turbine**
+> $$\dot m_s = \frac{EP}{\eta_g\,\eta_T\,\Delta h} = \frac{18{,}000\ \text{kW}}{(0.90)(0.80)(500\ \text{kJ/kg})} = 50.00\ \text{kg/s}$$
+>
+> **2. Total ground-water flow rate**
+> $$\dot m_g = \frac{\dot m_s}{x_2} = \frac{50.00\ \text{kg/s}}{0.20} = 250.0\ \text{kg/s} = (250.0)(3600) = 900{,}000\ \text{kg/h}$$
+>
+> **3. Number of wells**
+> $$N = \frac{\dot m_g}{\dot m_{\text{well}}} = \frac{900{,}000\ \text{kg/h}}{400{,}000\ \text{kg/h per well}} = 2.25\ \text{wells}$$
+>
+> > [!success] Answer
+> > $N = 2.25\ \text{wells}$ (**2 wells** in the reviewer key, which rounds to the nearest integer; physically, **3 wells** are needed if 2 wells at 400,000 kg/h each cannot meet 900,000 kg/h).
+
+> [!example] Worked Example 11. Well-water flow for a 50 MW plant at 205 °C and 1 MPa (PIPE Reviewer Day 8, Example 2)
+> A liquid-dominated geothermal plant with a single-flash separator receives water at 205 °C. The separator pressure is 1 MPa. A direct-contact condenser operates at 0.040 MPa. The turbine has a polytropic (isentropic) efficiency of 0.75. For a cycle output of 50 MW, find the mass flow rate of the well water in kg/s *(PIPE Reviewer, Day 8, p. 36)*.
+>
+> **Basis.** $h_1 \approx h_f$ at 205 °C; IAPWS-IF97 steam properties.
+>
+> **1. Well-water enthalpy and flash steam fraction (process 1–2)**
+> At $T_1 = 205\ ^\circ\text{C}$: $h_1 = h_f = 874.99\ \text{kJ/kg}$.
+> At $P_2 = 1.0\ \text{MPa}$: $h_{f2} = 762.68\ \text{kJ/kg}$, $h_3 = h_{g2} = 2777.12\ \text{kJ/kg}$, $s_3 = s_{g2} = 6.5850\ \text{kJ/(kg}\cdot\text{K)}$.
+> $$x_2 = \frac{h_1 - h_{f2}}{h_{g2} - h_{f2}} = \frac{874.99 - 762.68}{2777.12 - 762.68} = 0.05575$$
+>
+> **2. Isentropic turbine exhaust (state 4s at 0.040 MPa)**
+> At $P_4 = 0.040\ \text{MPa}$: $s_{f4} = 1.0261\ \text{kJ/(kg}\cdot\text{K)}$, $s_{fg4} = 6.6430\ \text{kJ/(kg}\cdot\text{K)}$, $h_{f4} = 317.62\ \text{kJ/kg}$, $h_{fg4} = 2318.4\ \text{kJ/kg}$.
+> $$x_{4s} = \frac{s_3 - s_{f4}}{s_{fg4}} = \frac{6.5850 - 1.0261}{6.6430} = 0.8368$$
+> $$h_{4s} = 317.62 + 0.8368(2318.4) = 2257.73\ \text{kJ/kg}$$
+>
+> **3. Steam flow and well-water flow**
+> $$\dot m_s = \frac{W_T'}{\eta_T (h_3 - h_{4s})} = \frac{50{,}000\ \text{kW}}{0.75(2777.12 - 2257.73)\ \text{kJ/kg}} = 128.36\ \text{kg/s}$$
+> $$\dot m_g = \frac{\dot m_s}{x_2} = \frac{128.36\ \text{kg/s}}{0.05575} = 2302.2\ \text{kg/s}$$
+>
+> > [!success] Answer
+> > $\dot m_g = 2302.2\ \text{kg/s}$ (matches the printed answer of 2302.1 kg/s).
+
 ### 5.8 Class answer key (Mallare Deck 7)
 
 The class solutions take the well water as **saturated liquid at its temperature**, $h_1 = h_f$ at $T_1$, and do not use the well pressure. The worked examples above read $h_1$ from the compressed-liquid table, which is stricter. The two bases give slightly different answers, and in Problem 2 a different rounding of the number of wells.
@@ -663,7 +746,7 @@ The class solutions take the well water as **saturated liquid at its temperature
 
 *Problem 3 already used $h_f$ at 204 °C, so the two IF97 columns agree; the deck's 2441 kg/s comes from its slightly lower $x_2 = 0.04993$. Problem 5 in the deck also shows an alternative with $c_p = 4.31$ kJ/kg·°C for the geothermal water ($Q_{in} = 38{,}790$ kW, $\dot m_{iso} = 81.08$ kg/s), which gives the same 10.16 % efficiency.*
 
-**For ME 414 tests, use the class basis** unless the problem asks for the compressed-liquid state. The full class-basis solutions, line by line, are in Day 1, Sitting 3 of Geothermal and Combined Cycle - 2 Day Study Pack.
+**For ME 414 tests, use the class basis** unless the problem asks for the compressed-liquid state. Use the class basis ($h_1 = h_f$ at $T_1$) unless the problem specifies the compressed-liquid pressure.
 
 ---
 
@@ -687,7 +770,7 @@ The class solutions take the well water as **saturated liquid at its temperature
 
 > [!question]- 5. What distinguishes a double-flash plant from a single-flash plant, and where does the extra steam go?
 > > [!success]- Answer
-> > The separated water of the first (high-pressure) separator is throttled again in a flasher to a lower pressure, releasing more steam. That low-pressure steam is admitted to the low-pressure side of the turbine (or a separate LP turbine), while the high-pressure steam enters at the inlet.
+> > The separated water of the first (high-pressure) separator is throttled again in a flasher to a lower pressure, which releases additional steam. That low-pressure steam is admitted to the low-pressure side of the turbine (or a separate LP turbine), while the high-pressure steam enters at the inlet.
 
 > [!question]- 6. Why is a geothermal plant used for base load even though its efficiency is only about 10 %?
 > > [!success]- Answer
@@ -696,6 +779,63 @@ The class solutions take the well water as **saturated liquid at its temperature
 > [!question]- 7. In Worked Example 1, how much brine is reinjected from the separator, and at what temperature?
 > > [!success]- Answer
 > > $\dot m_b = (1 - 0.33251)(416.667) = 278.12\ \text{kg/s}$, as saturated liquid at 1.75 MPa, 205.7 °C.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Single-flash steam fraction and electrical output
+
+**Spot it.** Given wellhead temperature $T_1$ (and sometimes well pressure $P_1$), separator/flash pressure $P_2$, condenser pressure $P_4$, and well-water flow $\dot m_g$ (or target $EP$).
+
+**3-Minute Steps.**
+  1. Read $h_1 \approx h_f(T_1)$ (or compressed-liquid table at $P_1, T_1$ if asked).
+  2. At $P_2$, read $h_{f2}$, $h_{fg2}$, $h_3 = h_{g2}$, and $s_3 = s_{g2}$. Compute $x_2 = (h_1 - h_{f2})/h_{fg2}$ and $\dot m_s = x_2\,\dot m_g$.
+  3. At $P_4$, find $x_{4s} = (s_3 - s_{f4})/s_{fg4}$ and $h_{4s} = h_{f4} + x_{4s}h_{fg4}$.
+  4. Compute $EP = \dot m_s (h_3 - h_{4s})\,e_t\,e_m\,e_g$ (or solve backward for $\dot m_s$ and $\dot m_g = \dot m_s/x_2$).
+
+**Traps & conventions.** Convert vacuum readings ($P_4 = P_{\text{atm}} - P_{\text{vac}}$) before entering the table; never use $P_1$ as the turbine inlet pressure.
+
+**Sanity check.** $x_2$ is typically $0.05$ to $0.35$, and $x_{4s}$ is typically $0.75$ to $0.88$.
+
+### Pattern 2: Number of production wells and overall plant efficiency
+
+**Spot it.** Given plant output $EP$ (or $W_T$), $\Delta h$ (or steam states), single-well discharge $\dot m_{\text{well}}$, or overall efficiency $\eta_o$.
+
+**3-Minute Steps.**
+  1. Back-calculate steam flow $\dot m_s = EP / (e_g\,e_m\,e_t\,\Delta h_{\text{ideal}})$.
+  2. Divide by flash quality: $\dot m_g = \dot m_s / x_2$.
+  3. Number of wells $N = \dot m_g / \dot m_{\text{well}}$; overall efficiency $\eta_o = EP / (\dot m_g h_1)$.
+
+**Traps & conventions.** Check whether the problem gives turbine output or electrical output; round $N$ up if fractional unless the board key rounds to nearest integer.
+
+**Sanity check.** Overall geothermal plant efficiency is normally $7\%$ to $16\%$.
+
+### Pattern 3: Condenser cooling water requirement
+
+**Spot it.** Given turbine exhaust state (or $W_T$ and $h_3$), condenser pressure $P_5$, and cooling-water temperature rise $\Delta t_w$.
+
+**3-Minute Steps.**
+  1. Find actual exhaust enthalpy $h_4' = h_3 - W_T'/\dot m_s$ (or $h_4' = h_3 - e_t(h_3 - h_{4s})$).
+  2. Read condensate enthalpy $h_5 = h_f(P_5)$.
+  3. Surface condenser: $\dot m_w = \dot m_s(h_4' - h_5) / (c_{pw}\,\Delta t_w)$ with $c_{pw} = 4.187\ \text{kJ/(kg}\cdot\text{K)}$.
+
+**Traps & conventions.** Use actual $h_4'$ rather than isentropic $h_{4s}$, and divide by $1000\ \text{kg/m}^3$ if volumetric flow $\dot V_w$ in $\text{m}^3/\text{s}$ is asked.
+
+**Sanity check.** $\dot m_w$ is roughly 30 to 60 times $\dot m_s$.
+
+### Pattern 4: Binary cycle heat exchanger and net output
+
+**Spot it.** Geothermal water enters and leaves a heat exchanger without flashing ($T_{\text{in}}$, $T_{\text{out}}$) to boil an organic working fluid such as isobutane or pentane.
+
+**3-Minute Steps.**
+  1. Heat input from brine: $\dot Q_{\text{in}} = \dot m_{\text{geo}}(h_{\text{in}} - h_{\text{out}}) \approx \dot m_{\text{geo}} c_p (T_{\text{in}} - T_{\text{out}})$.
+  2. Organic mass flow: $\dot m_{\text{wf}} = \dot Q_{\text{in}} / (h_1 - h_4)_{\text{wf}}$.
+  3. Net power: $\dot W_{\text{net}} = \dot W_{\text{turb}} - \dot W_{\text{pump}} - \dot W_{\text{fan}}$, and $\eta_{\text{th}} = \dot W_{\text{net}} / \dot Q_{\text{in}}$.
+
+**Traps & conventions.** Keep brine and organic-fluid mass flows strictly separate; fan power (for air-cooled condensers) subtracts from net output.
+
+**Sanity check.** Binary cycle thermal efficiency is typically $8\%$ to $14\%$.
 
 ---
 
@@ -1020,7 +1160,7 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 | $c_{p,geo}$ | Specific heat of the geothermal water | kJ/kg·°C |
 | $\dot m_{wf}$ | Working-fluid mass flow | kg/s |
 | $h_1$ … $h_4$ | Working-fluid enthalpy at binary states 1 to 4 (given in the problem) | kJ/kg |
-| $W_T$, $W_P$, $W_{fan}$ | Turbine, pump, and fan power | kW |
+| $W_T$, $W_P$, $W_{fan}$ | Turbine shaft power, pump work, and fan power | kW |
 | $W_{net}$ | Net power | kW |
 | $e_{th}$ | Thermal efficiency of the binary cycle | – |
 
@@ -1038,7 +1178,7 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 ## Appendix B. Board traps
 
 1. **Throttling keeps $h$ constant,** not $s$; the flash is irreversible.
-2. **Quality after throttling is the steam fraction** of the ground water, not of the turbine flow.
+2. **Quality after throttling is the steam fraction** of the ground water, rather than of the turbine flow.
 3. **Pressurized ground water is compressed liquid;** if only $T$ is given, take $h \approx h_f$ at $T$.
 4. **Vacuum readings must be converted to absolute pressure** before entering the tables; for example, a 25 in Hg vacuum on a 30 in Hg barometer leaves 5 in Hg absolute ($5 \times 0.101325/29.92 = 0.01693$ MPa, *ALCO No. 9*).
 5. **The turbine inlet is saturated vapor at the separator pressure,** not the well pressure.
@@ -1048,7 +1188,7 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 9. **Dry steam plant: vapor-dominated field;** flash and binary plants: liquid-dominated fields.
 10. **Binary plants use a secondary (organic) fluid;** the geothermal water never touches the turbine.
 11. **Double flash sends the second-flash steam to the LP side** of the turbine.
-12. **Plant efficiency by convention uses $\dot m_g h_1$,** all the well water, including what is reinjected.
+12. **Plant efficiency by convention uses $\dot m_g h_1$,** all the well water, along with the reinjected brine.
 13. **Geothermal plants are base-load plants.**
 14. **The pressurized-water state is compressed liquid.** ALCO reads $h_1$ from the compressed-liquid table (1333.3 kJ/kg at 20 MPa, 300 °C) rather than $h_f$ at 300 °C (1344 kJ/kg); the difference moves $x_2$ from 0.251 to about 0.257.
 15. **Exact against rounded $x_2$.** ALCO No. 6 rounds $x_2 = 0.2508$ to 0.25, which moves the answer from 7.29 % to 7.26 %; the printed choice is 7.29 %.
@@ -1069,17 +1209,17 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 | 3 | Learning objectives | Overview |
 | 4 | Geothermal power plant; resources and temperatures | §1 |
 | 5 | Basic principle (energy conversion) | §1 |
-| 6 to 8 | Working principle (text and figures) | §1 (figure 9.11-01) |
+| 6 to 8 | Working principle (text and figures) | §1 (figure geothermal-01) |
 | 9 | Classification | §2 |
-| 10 to 11 | Dry or superheated steam | §2.1 (figure 9.11-02) |
-| 12 to 13 | Single flash | §2.2 (figure 9.11-03) |
-| 14 to 15 | Double flash | §2.3 (figure 9.11-04) |
+| 10 to 11 | Dry or superheated steam | §2.1 (figure geothermal-02) |
+| 12 to 13 | Single flash | §2.2 (figure geothermal-03) |
+| 14 to 15 | Double flash | §2.3 (figure geothermal-04) |
 | 16 | Single flash with pumped wells | §2.4 |
-| 17 to 18 | Binary plant | §2.5 (figure 9.11-05); footnote binary-fluid |
-| 19 to 20 | Combined flash/binary plant | §2.6 (figure 9.11-06) |
+| 17 to 18 | Binary plant | §2.5 (figure geothermal-05); footnote binary-fluid |
+| 19 to 20 | Combined flash/binary plant | §2.6 (figure geothermal-06) |
 | 21 | Geothermal plants in the Philippines | §1 (table); footnote makban |
-| 22 | Layout of a geothermal plant (figure) | §3; same components as figure 9.11-07, not reproduced |
-| 23 to 24 | Main components | §3 (figure 9.11-07) |
+| 22 | Layout of a geothermal plant (figure) | §3; same components as figure geothermal-07, not reproduced |
+| 23 to 24 | Main components | §3 (figure geothermal-07) |
 | 25 to 26 | Advantages and disadvantages | §4 |
 | 27 | Sample problems (title) | Not used; the problems are those of the handout |
 | 28 | Closing slide | Not used |
@@ -1114,9 +1254,9 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 
 | Page | Content | Placed in |
 |---|---|---|
-| 499 | Definitions; single-flash plant and T–s diagram; magma; well-bore product | §1 (footnote magma), §5.1 (figure 9.11-08) |
+| 499 | Definitions; single-flash plant and T–s diagram; magma; well-bore product | §1 (footnote magma), §5.1 (figure geothermal-08) |
 | 500 | Steam- and liquid-dominated fields; fumarole; dry steam, single-flash and double-flash plants | §1, §2.1 to 2.3 |
-| 501 | Pumped wells; binary plant; steam fraction; turbine output | §2.4 (figure 9.11-09), §2.5 (footnote binary-fluid), §5.2, §5.3 |
+| 501 | Pumped wells; binary plant; steam fraction; turbine output | §2.4 (figure geothermal-09), §2.5 (footnote binary-fluid), §5.2, §5.3 |
 | 502 | Generator output; heat rejected; plant efficiency; sources of geothermal energy; Philippine plants | §1, §5.3 to 5.5 |
 
 **ALCO PIPE problem-and-solution book, Geothermal Power Plant (printed pp. 149 to 153)**
@@ -1126,6 +1266,15 @@ $Q_{in} = \dot m_{geo} * c_{p,geo} * (t_{geo,in} - t_{geo,out})$ (alternative wh
 | 149 to 151 | Geothermal Power Plant Nos. 1 to 6 | §5.7 Worked Examples 6, 8, 9; §5.2 and §5.5 Quick facts; footnote gp6, gp2 |
 | 152 to 154 | Nos. 7 and 8 | §5.7 Worked Example 7; footnote gp78 |
 | 154 to 157 | Nos. 9 to 11 | Repeat Worked Examples 1 to 3 (No. 9 vacuum example in Appendix B, item 4) |
+
+**PIPE Reviewer, Day 8: Geothermal Power Plant (pp. 27 to 36)**
+
+| Pages | Content | Placed in |
+|---|---|---|
+| 27 to 30 | Geothermal definition; dry steam, flash steam, and binary steam descriptions | §1, §2.1 to §2.5 (confirms existing notes) |
+| 31 to 34 | Single-flash state points, T–s diagram, and governing equations | §5.1 to §5.5 (confirms existing equations) |
+| 35 | Example 1: 18,000 kW plant, 2 wells | §5.7 Worked Example 10 |
+| 36 | Example 2: 50 MW single-flash plant at 205 °C, 1 MPa, 0.040 MPa | §5.7 Worked Example 11 |
 
 ---
 

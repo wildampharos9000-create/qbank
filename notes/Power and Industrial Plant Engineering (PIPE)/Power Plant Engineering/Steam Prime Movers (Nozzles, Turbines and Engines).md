@@ -43,13 +43,13 @@ needs:
 
 > [!abstract] Overview
 > - **Steam prime movers:** the steam turbine and the steam engine, and why the turbine displaced the engine.
-> - **Steam nozzles:** types, the velocity and continuity relations, nozzle efficiency, and the critical pressure ratio.
-> - **Steam turbines:** working principle, classification, impulse and reaction blading, compounding, and the blade velocity diagram.
+> - **Steam nozzles:** nozzle profiles, velocity and continuity relations, nozzle efficiency, and the critical pressure ratio.
+> - **Steam turbines:** working principle, classification, impulse versus reaction blading, compounding, and blade velocity diagrams.
 > - **Turbine performance:** Capote & Mandawe's nine quantities, from ideal and actual work to the combined thermal and engine efficiencies, and the Willans line.
 > - **Steam engines:** terms, classification, volume displacement, indicated and brake power, and the four engine efficiencies.
-> - **Worked examples:** the eight prime-mover sample problems of the handout (nozzle, three turbine, blade, three engine problems), plus a turbine-generator efficiency example.
+> - **Worked examples & 3-minute guide:** the eight prime-mover sample problems of the handout, ALCO board items, plus a calculator-ready board-exam solving guide.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.2 Steam Prime Mover, Steam Condenser & Feedwater Pump* (NEUST ME 414, 43 slides), slides 1 to 25 and 38 to 39, and pages 6 to 10 and sample problems 5 to 12 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 8, pp. 453 to 456; Engr. Darren Efren D.C. Mallare, *02.5 Steam Power Plant Cont. v1.1*, slides 2 to 43 (cited as Mallare Deck 2.5). The condenser and feedwater pump slides of the same lesson are in [[Condensers, Cooling Towers and Feedwater Pumps]].
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.2 Steam Prime Mover, Steam Condenser & Feedwater Pump* (NEUST ME 414, 43 slides), slides 1 to 25 and 38 to 39, and pages 6 to 10 and sample problems 5 to 12 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 8, pp. 453 to 456; Engr. Darren Efren D.C. Mallare, *02.5 Steam Power Plant Cont. v1.1*, slides 2 to 43 (cited as Mallare Deck 2.5). Condenser and feedwater pump material from the same lesson sits in [[Condensers, Cooling Towers and Feedwater Pumps]].
 
 **How to read this pack.** Section 1 places the prime mover in the plant. Section 2 is the nozzle, which is where the turbine's energy conversion begins. Section 3 is the turbine: description, then blading, then performance. Section 4 is the steam engine. Each performance section states the formulas first and then works the handout's problems in full.
 
@@ -58,6 +58,8 @@ needs:
 ---
 
 ## 1. Steam prime movers
+
+High-pressure steam leaves the boiler main header and enters a prime mover bolted to an electric generator or a driven machine, where the steam expands down to condenser or atmospheric pressure before exhausting. In a steam power plant, this prime mover is either a high-speed rotating turbine or a low-speed reciprocating piston engine. Without a properly matched prime mover, boiler enthalpy cannot become shaft torque without severe throttling or exhaust losses.
 
 > [!info] Steam prime mover
 > A machine that originates mechanical motion using some natural source of energy, here the energy of steam. All heat engines are prime movers; the steam prime movers are the steam engine and the steam turbine *(Capote & Mandawe p. 453)*.
@@ -76,21 +78,30 @@ In a turbine the conversion of heat energy to work takes place in two stages *(A
 1. the available energy of the steam is converted into **kinetic energy**, in the nozzles;
 2. the kinetic energy is converted into **mechanical work**, on the moving blades.
 
+![[9.4-00-steam-prime-movers-overview.webp|620]]
+*Comparison of the two steam prime movers between boiler header and condenser: the steam turbine (nozzles plus moving blades) and the reciprocating steam engine (piston, cylinder, crosshead, and crank).*
+
+> [!tip] Quick fact
+> - **Two steam prime movers:** steam turbine (continuous rotation, 3000 or 3600 rpm for 50/60 Hz generators) and steam engine (positive-displacement reciprocating piston, typically under 100 to 250+ rpm).
+> - **Turbine energy conversion:** two steps, enthalpy to kinetic energy in stationary nozzles, then kinetic energy to shaft work on moving blades.
+
 ---
 
 ## 2. Steam nozzles
+
+Inside a steam turbine, a nozzle is a precision-machined metal passage cut into a stationary diaphragm or bolted into a nozzle block directly upstream of the first moving wheel. High-pressure steam enters at low pipe velocity and accelerates into a high-speed jet aimed at the rotor blades. Choosing the wrong passage profile chokes the mass flow or creates shock losses that waste available enthalpy drop before the steam reaches the blades.
 
 > [!info] Steam nozzle
 > A duct or passage of smoothly varying cross-sectional area that converts the heat energy (enthalpy) of steam into kinetic energy. Its shape is designed to make this conversion with the least loss. The cross-section may be circular, rectangular, elliptical or square *(Agulan L2.2, slide 8; Agulan L2.0 PS, p. 8)*.
 >
 > Nozzles are placed immediately before the moving blades, to produce the high-velocity jets that drive the rotor *(Mallare Deck 2.5, slide 4)*.
 
-![[9.4-02-nozzle-profiles.png|550]]
+![[9.4-02-nozzle-profiles.webp|550]]
 *Nozzle passage profiles. Agulan L2.2, slide 8.*
 
 **Applications of nozzles** *(Agulan L2.2, slide 9)*: steam and gas turbines; jet engines; rocket motors; flow measurement (flow nozzles); injectors for pumping water into boilers; and ejectors for removing air from condensers.
 
-![[9.4-04-steam-ejector-nozzle.png|550]]
+![[9.4-04-steam-ejector-nozzle.webp|550]]
 *A steam jet ejector: high-pressure steam expands through the motive nozzle, entrains the low-pressure gas or vapor, and the mixture is compressed in the converging-diverging diffuser. Mallare Deck 2.5, slide 4.*
 
 ### 2.1 Types of nozzles
@@ -103,10 +114,10 @@ In a turbine the conversion of heat energy to work takes place in two stages *(A
 | Divergent | Area increases continuously from entrance to exit | Accelerates flow that is already supersonic; decelerates subsonic flow (diffuser)[^divergent] |
 | Convergent-divergent (de Laval) | Area decreases to a throat, then increases to the exit | Back pressure below the critical pressure; accelerates the steam to supersonic velocity; widely used in steam turbines |
 
-![[9.4-03-nozzle-types.png|650]]
+![[9.4-03-nozzle-types.webp|650]]
 *A convergent and a divergent nozzle (top), and a convergent-divergent nozzle: high-pressure, low-velocity steam enters, the flow is subsonic in the convergent section, sonic at the throat, and supersonic in the divergent section. Agulan L2.2, slide 11.*
 
-In compressible flow a converging passage accelerates the flow only while it is subsonic, and the velocity at the narrowest section cannot exceed the local speed of sound. To go on accelerating below the pressure at which the flow becomes sonic, the passage has to widen: in supersonic flow, velocity rises as the area increases. The narrowest section of a convergent-divergent nozzle, where the flow is sonic, is the **throat**.
+As established in [[Introductory Compressible Flow]] (Section 9 covers supersaturation, the Wilson line, and steam critical pressure ratios), a converging passage accelerates the flow only while it is subsonic, and the velocity at the narrowest section cannot exceed the local speed of sound. To go on accelerating below the pressure at which the flow becomes sonic, the passage has to widen: in supersonic flow, velocity rises as the area increases. The narrowest section of a convergent-divergent nozzle, where the flow is sonic, is the **throat**.
 
 > [!tip] Quick fact
 > **Convergent nozzle** when the pressure ratio is above the critical ratio (0.577 saturated, 0.546 superheated); **convergent-divergent** below it. A nozzle chokes at the critical ratio.
@@ -223,12 +234,14 @@ In compressible flow a converging passage accelerates the flow only while it is 
 
 ## 3. Steam turbines
 
+A utility steam turbine is a heavy split steel casing enclosing a horizontal rotor shaft fitted with successive wheels of curved steel blades, bolted directly to a synchronous generator at the coupling end. Blade height increases sharply from the compact high-pressure inlet to the wide low-pressure exhaust because steam specific volume grows more than a hundredfold during expansion. Moisture droplets in the last wet stages erode blade leading edges if exhaust quality drops too far, which limits allowable stage moisture.
+
 > [!info] Steam turbine
 > A prime mover that converts the heat energy of steam into work on a revolving shaft, using the principles of fluid acceleration in jet and vane machinery *(Capote & Mandawe p. 453; Mallare Deck 2.5, slide 17)*. It converts part of the energy of the steam, evidenced by its high temperature and pressure, into mechanical power and in turn into electrical power *(Agulan L2.2, slide 4)*.
 
 **Working principle** *(Agulan L2.2, slides 4 to 5; Agulan L2.0 PS, p. 6)*. The steam from the boiler expands in a nozzle and leaves as a high-velocity jet. The jet strikes the moving blades (vanes or buckets) mounted on a disc on the shaft, and its direction of motion is changed. The change of momentum of the steam gives rise to a force on the blades, and the motive power of the turbine is the rate of change of momentum of the jet. The conversion of energy in the blades takes place by impulse, by reaction, or by both.
 
-![[9.4-01-steam-turbine-principle.jpg|600]]
+![[9.4-01-steam-turbine-principle.webp|600]]
 *A multistage steam turbine: the steam passes through successive rows of fixed and moving blades of increasing size, and the rotor drives the generator. Agulan L2.2, slide 6.*
 
 ### 3.1 Classification of steam turbines
@@ -252,13 +265,13 @@ In compressible flow a converging passage accelerates the flow only while it is 
 > [!info] Reaction turbine
 > The moving blades are shaped like airfoils, and the passages between them narrow from inlet to exit, so that they act as nozzles. As the steam passes through them its velocity relative to the blades increases and its pressure falls, just as in the fixed blades; the pressure falls in both the fixed and the moving blades. The steam leaving the moving blades as a jet exerts a reaction force on them, which adds to the turning moment on the rotor *(Agulan L2.2, slide 14)*.
 
-![[9.4-07-impulse-vs-reaction-schematic.png|550]]
+![[9.4-07-impulse-vs-reaction-schematic.webp|550]]
 *Impulse turbine (fixed nozzles, moving buckets) and reaction turbine (the moving blades are rotating nozzles), with the steam pressure and velocity through each. Mallare Deck 2.5, slide 17.*
 
-![[9.4-08-impulse-vs-reaction-pressure-velocity.png|450]]
+![[9.4-08-impulse-vs-reaction-pressure-velocity.webp|450]]
 *Pressure and velocity of the steam through the fixed and moving blades of an impulse and a reaction stage. Agulan L2.2, slide 15.*
 
-![[9.4-09-impulse-vs-reaction-blades.png|550]]
+![[9.4-09-impulse-vs-reaction-blades.webp|550]]
 *Impulse blades (symmetrical, bucket-shaped) and reaction blades (airfoil-shaped). Agulan L2.2, slide 16.*
 
 Comparison of impulse and reaction turbines *(Agulan L2.2, slides 17 to 18; Agulan L2.0 PS, p. 7)*:
@@ -293,13 +306,13 @@ Comparison of impulse and reaction turbines *(Agulan L2.2, slides 17 to 18; Agul
 | Pressure-velocity compounding | Several stages, each velocity compounded | Curtis-Rateau |
 | Reaction staging | Many rows of fixed and moving blades, each taking a small pressure drop | Parsons |
 
-![[9.4-05-impulse-turbine-de-laval.png|400]]
+![[9.4-05-impulse-turbine-de-laval.webp|400]]
 *Single-stage impulse (de Laval) turbine: the steam jets from the nozzles act on the buckets of one wheel. Mallare Deck 2, slide 13.*
 
-![[9.4-06-impulse-turbine-stages.png|400]]
+![[9.4-06-impulse-turbine-stages.webp|400]]
 *A multistage impulse turbine driving a generator, with the steam entering through the nozzle at the left. Mallare Deck 2.5, slide 4.*
 
-![[9.4-19-turbine-blades.jpg|450]]
+![[9.4-19-turbine-blades.webp|450]]
 *Moving blades of a turbine rotor. Mallare Deck 2, slide 13.*
 
 > [!tip] Quick fact
@@ -321,7 +334,7 @@ The work done on a moving blade comes from the change in the tangential (whirl) 
 >
 > Example: $\eta_b$ is greatest at $\rho = \tfrac12\cos\alpha_1$, where $\eta_{b,\max} = \cos^2\alpha_1$; for $\alpha_1 = 20°$, $\eta_{b,\max} = 0.883$ at $U = 0.470\,V_1$.
 
-![[9.4-10-velocity-triangles.png|650]]
+![[9.4-10-velocity-triangles.webp|650]]
 *Inlet and exit velocity triangles for the symmetrical impulse blade of Worked Example 2 (drawn to scale).*
 
 > [!example] Worked Example 2. Impulse blade (Sample Problem 9)
@@ -375,30 +388,30 @@ The work done on a moving blade comes from the change in the tangential (whirl) 
 > The blade speed is well below the optimum of $0.470 \times 1250 = 587\ \text{m/s}$, so the steam leaves with 42 % of its kinetic energy unused. A single wheel cannot run at the optimum with a jet of 1250 m/s, which is the reason for velocity compounding.
 
 > [!tip] Quick fact
-> Blade efficiency is highest at $U = \tfrac12 V_1\cos\alpha_1$, giving $\cos^2\alpha_1$.
+> Blade efficiency peaks at $U = \tfrac12 V_1\cos\alpha_1$, where $\eta_{b,\max} = \cos^2\alpha_1$.
 
 ### 3.4 Advantages of the steam turbine over the steam engine
 
 *(Agulan L2.2, slide 7; Agulan L2.0 PS, pp. 7 to 8)*
 
-1. It requires less space.
-2. It has no piston, piston rod, crosshead or other reciprocating links, so the mechanism is simple, and it is quiet and smooth in operation.
-3. Its overload capacity is large.
-4. It can be built for much greater capacities than the steam engine, from a few horsepower to the largest units in service.[^200k]
-5. No internal lubrication is needed (the steam does not touch lubricated surfaces), which reduces lubrication cost and keeps oil out of the condensate.
-6. Its steam consumption does not increase with years of service.
-7. It delivers power at a uniform rate, so no flywheel is needed.
-8. It can be designed for much higher speeds and a greater range of speed.
-9. Its thermodynamic efficiency is higher.
+1. **Compact footprint:** It requires far less floor space per kilowatt than a reciprocating unit of equal output.
+2. **Simple rotating mechanism:** Because it has no piston, piston rod, crosshead, or crank links, operation is quiet, balanced, and free of reciprocating inertia forces.
+3. **High overload capacity:** Opening bypass or overload nozzles lets the turbine carry sustained overloads without stalling.
+4. **Wide capacity range:** Units scale from a few horsepower in mechanical drives up to the largest central-station generators in service.[^200k]
+5. **Oil-free exhaust:** Steam never touches lubricated cylinder walls, so no internal cylinder lubrication is needed and oil does not foul the condensate or boiler tubes.
+6. **Sustained steam economy:** Without piston rings wearing against cylinder bores, steam consumption does not climb noticeably with years of service.
+7. **Uniform torque:** Continuous steam admission delivers smooth torque around the entire revolution, so the rotor needs no heavy flywheel.
+8. **High operating speed:** Turbines run directly at 3000 or 3600 rpm for 50 Hz or 60 Hz alternators without speed-increasing gears.
+9. **Higher thermodynamic efficiency:** Large pressure ratios down to low condenser vacuum are handled without excessive cylinder condensation losses.
 
 ### 3.5 Performance of steam turbines
 
-![[9.4-11-turbine-in-rankine-plant.png|600]]
+![[9.4-11-turbine-in-rankine-plant.webp|600]]
 *The turbine as a control volume in the steam plant: steam enters at state 1 ($P_1$, $T_1$), leaves at state 2 ($P_2$, $x_2$) to the condenser, and delivers $\dot W_{\text{turbine}}$. Agulan L2.2, slide 38.*
 
 **Notation** *(Capote & Mandawe pp. 453 to 454)*. $\dot m_s$ is the steam flow; $h_1$ the enthalpy entering; $h_2$ the enthalpy after **isentropic** expansion to the exhaust pressure; $h_{2a}$ the enthalpy after the **actual** expansion; $h_{f2}$ the enthalpy of saturated liquid at the exhaust pressure.
 
-![[9.4-12-hs-ideal-actual-expansion.png|450]]
+![[9.4-12-hs-ideal-actual-expansion.webp|450]]
 *Ideal (isentropic, 1 to 2) and actual (1 to 2a) expansion on the h-s diagram; the actual expansion ends at a higher enthalpy and entropy. Capote & Mandawe p. 455.*
 
 | No. | Quantity | Formula |
@@ -554,7 +567,7 @@ The table has two families. The **thermal** efficiencies (5, 6, 7) divide by $h_
 > [!tip] Quick fact (ALCO steam turbine balances and Willans line)
 > - **Turbine energy balance:** $\dot W = \dot m(h_1 - h_2) + \Delta KE - \dot Q_{loss}$. With an extraction, $\dot W = \dot m_1 h_1 - \dot m_2 h_2 - \dot m_3 h_3$.
 > - **Choose the boundary first.** If it includes the condenser, the cooling-water heat is in the balance and the exhaust enthalpy is not needed.
-> - **Willans line at a load:** substitute the load in kW, not the percent (ALCO Steam Turbine No. 8: 70 % of 6000 kW is 4200 kW, giving $5.5(4200) + 3000 = 26{,}100$ kg/h).
+> - **Willans line at a load:** substitute the load in kW, not the percent (ALCO Steam Turbine No. 8: 70 % of 6000 kW is 4200 kW, so $5.5(4200) + 3000 = 26{,}100$ kg/h).
 
 ### 3.6 The Willans line
 
@@ -567,7 +580,7 @@ The table has two families. The **thermal** efficiencies (5, 6, 7) divide by $h_
 >
 > Example: see Worked Example 6.
 
-![[9.4-13-willans-line.png|550]]
+![[9.4-13-willans-line.webp|550]]
 *Willans line of a large turbine: steam flow against load, with the no-load flow (350 t/h) and the extension of the line to the load axis (−130 MW), which represents the losses. Mallare Deck 2.5, slide 19.*
 
 The **steam rate** (steam consumption per kWh) is $\dot m_s/P = a + b/P$. It falls as the load rises, because the fixed no-load consumption $b$ is spread over more output; a throttle-governed turbine is least economical at light load.
@@ -598,7 +611,7 @@ The **steam rate** (steam consumption per kWh) is $\dot m_s/P = a + b/P$. It fal
 >
 > The steam rate at 60 % load is $19{,}200/3000 = 6.4\ \text{kg/kWh}$, against 6.0 at full load.
 
-![[9.4-14-willans-line-example.png|650]]
+![[9.4-14-willans-line-example.webp|650]]
 *Willans line of Worked Example 6, through (0, 3000) and passing (3000, 19 200). Mallare Deck 2.5, slide 43.*
 
 > [!tip] Quick fact
@@ -608,16 +621,18 @@ The **steam rate** (steam consumption per kWh) is $\dot m_s/P = a + b/P$. It fal
 
 ## 4. Steam engines
 
+A reciprocating steam engine consists of a heavy cast-iron cylinder bolted to a frame, a piston that seals against the cylinder bore, and a piston rod passing through a steam-tight stuffing box to a sliding crosshead. A connecting rod links the crosshead to the crankshaft, while a massive cast-iron flywheel stores rotational inertia to carry the crank smoothly past dead centers. Because the cylinder alternately heats during steam admission and cools during exhaust, cylinder condensation limits practical expansion ratios compared with a turbine.
+
 > [!info] Steam engine
 > A device that converts the heat of steam into work, generally by means of a positive-displacement piston and cylinder mechanism *(Capote & Mandawe p. 454)*. Steam from the boiler enters the cylinder and acts on the piston, which reciprocates; the heat energy of the steam is converted into mechanical work, which the crank delivers as shaft power. Hence the name **reciprocating steam engine** *(Agulan L2.2, slide 19; Agulan L2.0 PS, p. 9)*.
 
-![[9.4-15-steam-engine.jpg|550]]
+![[9.4-15-steam-engine.webp|550]]
 *Reciprocating steam engine: steam enters the cylinder through the valve, the piston drives the crank through the piston rod and connecting rod, and the exhaust leaves. Agulan L2.2, slide 20.*
 
-![[9.4-16-double-acting-engine.png|500]]
+![[9.4-16-double-acting-engine.webp|500]]
 *Double-acting engine: steam acts on both faces of the piston in turn. Mallare Deck 2.5, slide 13.*
 
-![[9.4-17-slide-valve-engine.png|500]]
+![[9.4-17-slide-valve-engine.webp|500]]
 *Steam engine with a slide valve in the steam chest, which admits steam to each end of the cylinder in turn and releases the exhaust. Mallare Deck 2.5, slide 13.*
 
 ### 4.1 Terms and instruments
@@ -654,7 +669,7 @@ The **steam rate** (steam consumption per kWh) is $\dot m_s/P = a + b/P$. It fal
 
 ### 4.3 Performance of steam engines
 
-![[9.4-18-capote-steam-engine.png|550]]
+![[9.4-18-capote-steam-engine.webp|550]]
 *Steam engine test arrangement: steam enters at $h_1$, the cylinder of bore $D$ and piston-rod diameter $d$ delivers indicated power, the exhaust at $h_2$ goes to the condenser and leaves as condensate at $h_{f2}$, and the brake on the flywheel measures the brake power. Capote & Mandawe p. 454.*
 
 *(Capote & Mandawe pp. 455 to 456; Mallare Deck 2.5, slides 14 to 16)*
@@ -911,7 +926,7 @@ $D$ = bore, $d$ = piston-rod diameter, $L$ = stroke, $N$ = speed (rev/s for $V_D
 
 ## 5. Self-checks
 
-> [!question]- 1. Dry saturated steam expands isentropically in a nozzle. Does it leave dry, wet or superheated, and why?
+> [!question]- 1. Dry saturated steam expands isentropically in a nozzle. Does it leave dry, wet, or superheated? Explain why.
 > > [!success]- Answer
 > > Wet. The saturated-vapor line of water slopes so that $s_g$ increases as the pressure falls; an isentropic expansion from a point on that line therefore moves to the left of it, into the wet region. In Worked Example 1 the quality falls from 1 to 0.744.
 
@@ -938,6 +953,59 @@ $D$ = bore, $d$ = piston-rod diameter, $L$ = stroke, $N$ = speed (rev/s for $V_D
 > [!question]- 7. Why is the displacement of a double-acting engine slightly less than twice that of the same engine single-acting?
 > > [!success]- Answer
 > > On the crank-end side the piston rod occupies part of the cylinder, so that face sweeps only the annular area $\tfrac{\pi}{4}(D^2 - d^2)$. The displacement per revolution is $\tfrac{\pi}{4}D^2L + \tfrac{\pi}{4}(D^2 - d^2)L$, which is less than $2\cdot\tfrac{\pi}{4}D^2L$ by $\tfrac{\pi}{4}d^2L$.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Steam nozzle sizing and exit state
+- **Spot it:** Gives inlet steam state ($P_1, T_1$ or $x_1$), mass flow $\dot m$, and exit/throat pressure; asks for nozzle type, throat or exit quality $x$, specific volume $v$, velocity $V$, or diameter $D$.
+- **3-Minute Steps:**
+  1. Check the pressure ratio $P_2/P_1$ against the critical ratio $P^*/P_1$ ($0.577$ for dry saturated steam, $0.546$ for superheated steam). Below critical requires a convergent-divergent nozzle; above critical uses a convergent nozzle.
+  2. Find inlet $h_1$ and $s_1$ from steam tables. Set $s_{2s} = s_1$ to get isentropic exit quality $x_2 = (s_1 - s_f)/s_{fg}$, then $h_2$ and $v_2$.
+  3. Apply nozzle efficiency if given: $h_2' = h_1 - \eta_n(h_1 - h_2)$. Compute $V_2 = \sqrt{2000(h_1 - h_2') + V_1^2}$.
+  4. Use continuity $A = \dot m v / V$ and $D = \sqrt{4A/\pi}$.
+- **Traps & conventions:** Convert $\dot m$ from kg/h to kg/s ($\div 3600$) and mmHg to kPa ($\times 101.325/760$). Never forget the $2000$ factor when $h$ is in kJ/kg.
+- **Sanity check:** Typical turbine nozzle exit velocities sit around $400$ to $1300\ \text{m/s}$, and throat diameters are usually a few centimetres.
+
+### Pattern 2: Impulse blade velocity triangle and blade efficiency
+- **Spot it:** Gives jet speed $V_1$, nozzle angle $\alpha_1$, blade speed $U$, and steam flow $\dot m$; asks for exit velocity $V_2$, blade power $P_b$, or blade efficiency $\eta_b$.
+- **3-Minute Steps:**
+  1. Compute inlet whirl and axial components: $V_{w1} = V_1\cos\alpha_1$, $V_{f1} = V_1\sin\alpha_1$.
+  2. Find relative velocity $V_{r1} = \sqrt{(V_{w1} - U)^2 + V_{f1}^2}$ and inlet blade angle $\beta_1 = \tan^{-1}[V_{f1}/(V_{w1} - U)]$.
+  3. For symmetrical frictionless blades ($\beta_2 = \beta_1$, $V_{r2} = V_{r1}$), exit whirl is $V_{w2} = V_{r2}\cos\beta_2 - U$ (backward), so $\Delta V_w = V_{w1} + V_{w2}$. (Shortcut: $\Delta V_w = 2(V_1\cos\alpha_1 - U)$.)
+  4. Compute $P_b = \dot m U \Delta V_w / 1000$ (kW) and $\eta_b = 2U\Delta V_w / V_1^2$.
+- **Traps & conventions:** Watch whether $V_{w2}$ points opposite to $U$ (add to $V_{w1}$) or in the same direction (subtract from $V_{w1}$). Convert $\dot m$ to kg/s and J/kg to kJ/kg.
+- **Sanity check:** Blade efficiency cannot exceed $\cos^2\alpha_1$ (about $88\ \%$ for $\alpha_1 = 20^\circ$).
+
+### Pattern 3: Turbine stage efficiency, energy balance, and extraction
+- **Spot it:** Gives inlet/exhaust states, stage or turbine efficiency $e_t$, generator efficiency $e_g$, radiation loss $\dot Q_{\text{loss}}$, or an extraction stream; asks for actual exhaust enthalpy $h_{2a}$, shaft/generator power, or thermal/engine efficiencies.
+- **3-Minute Steps:**
+  1. If $h_{2s}$ is not given, expand isentropically ($s_2 = s_1$) to find $h_2$.
+  2. Apply stage efficiency to the **isentropic** drop: $w_{ta} = e_s(h_1 - h_2)$ and $h_{2a} = h_1 - w_{ta}$.
+  3. For steady-flow power with $\Delta KE$ and heat loss: $\dot W = \dot m[(h_1 - h_2) + (V_1^2 - V_2^2)/2000] - \dot Q_{\text{loss}}$.
+  4. For extraction + condenser heat rejection given, draw the control volume around turbine + condenser: $\dot m_1 h_1 = \dot m_{\text{ext}} h_{\text{ext}} + \dot m_{\text{cond}} h_{f,\text{cond}} + \dot Q_{\text{cond}} + \dot Q_{\text{casing}} + \dot W$.
+- **Traps & conventions:** Never multiply $(h_1 - h_{2a})$ by $e_s$. Thermal efficiencies divide by $(h_1 - h_{f2})$; engine efficiencies divide by $(h_1 - h_2)$.
+- **Sanity check:** Actual exhaust enthalpy $h_{2a}$ and quality $x_{2a}$ are always higher than isentropic $h_2$ and $x_2$.
+
+### Pattern 4: Willans line and steam rate
+- **Spot it:** Gives rated kW, full-load steam rate (or steam flow), and no-load consumption (often as % of full-load flow), or gives a linear equation $\dot m_s = aL + b$ and asks for steam flow at part load.
+- **3-Minute Steps:**
+  1. Compute full-load flow $\dot m_{FL} = P_{FL} \times \text{steam rate}$ and no-load intercept $b = \dot m_0$.
+  2. Slope $a = (\dot m_{FL} - b)/P_{FL}$.
+  3. Substitute part load **in kW** ($L = \text{fraction} \times P_{FL}$) into $\dot m_s = aL + b$.
+- **Traps & conventions:** Never plug percent load (like `70` or `0.70`) into $L$; always convert to kW first.
+- **Sanity check:** Part-load steam rate ($\dot m_s / P$) is always higher than full-load steam rate because $b$ is spread over fewer kilowatts.
+
+### Pattern 5: Steam engine displacement, IHP/BHP, and four efficiencies
+- **Spot it:** Gives bore $D$, stroke $L$, speed $N$, IMEP $P_{mi}$, mechanical efficiency $e_m$, steam flow $\dot m_s$, and steam conditions; asks for IHP, BHP, or thermal/engine efficiencies.
+- **3-Minute Steps:**
+  1. Compute displacement $V_D = 2(\pi D^2/4)LN$ for double-acting (drop the $2$ for single-acting; subtract $\frac{\pi}{4}d^2LN$ if piston rod diameter $d$ is given), with $N$ in rev/s for m³/s.
+  2. $P_{\text{ind}} = P_{mi} V_D$ (kW when $P_{mi}$ in kPa) and $P_b = e_m P_{\text{ind}}$.
+  3. Find $h_1$, $h_2$ (isentropic at $s_2 = s_1$), and $h_{f2}$ at exhaust pressure.
+  4. Thermal: divide by $\dot m_s(h_1 - h_{f2})$. Engine: divide by $\dot m_s(h_1 - h_2)$.
+- **Traps & conventions:** Assume double-acting if unspecified on board problems. Watch $1\ \text{kgf/cm}^2 = 98.0665\ \text{kPa}$, $1\ \text{hp} = 0.7457\ \text{kW}$ ($0.746$ in ALCO), and $1\ \text{hp}\cdot\text{h} = 2544.4\ \text{Btu}$.
+- **Sanity check:** Engine efficiencies ($60\ \%$ to $80\ \%$) are roughly 4 to 5 times larger than thermal efficiencies ($12\ \%$ to $20\ \%$).
 
 ---
 
@@ -1008,13 +1076,13 @@ Constants: $1\ \text{hp} = 0.7457\ \text{kW}$; $1\ \text{PS (metric hp)} = 0.735
 1. **$h_2$ versus $h_{2a}$ versus $h_{f2}$.** $h_2$ is the isentropic exhaust enthalpy, $h_{2a}$ the actual one, and $h_{f2}$ the saturated liquid at the exhaust pressure. Thermal efficiencies divide by $h_1 - h_{f2}$; engine efficiencies by $h_1 - h_2$.
 2. **Apply an efficiency to the isentropic drop,** never to an actual drop.
 3. **Actual exhaust quality is higher** than isentropic exhaust quality.
-4. **Impulse turbine: constant pressure across the moving blades.** Reaction turbine: pressure falls across both fixed and moving blades.
+4. **Impulse versus reaction pressure drop.** An impulse stage drops pressure only in the fixed nozzles (constant pressure across the moving blades), whereas a reaction stage drops pressure across both the fixed and moving blades.
 5. **Parsons = 50 % reaction; de Laval = single-stage impulse; Curtis = velocity compounded; Rateau = pressure compounded.**
 6. **Convergent nozzle** when the pressure ratio is above the critical ratio (0.577 saturated, 0.546 superheated); **convergent-divergent** below it. A nozzle chokes at the critical ratio.
-7. **The 2000 in $V = \sqrt{2000\,\Delta h}$** comes from kJ to J and the factor $\tfrac12$.
+7. **The 2000 factor in $V = \sqrt{2000\,\Delta h}$.** Because enthalpy is in kJ/kg while kinetic energy $\tfrac12 V^2$ is in J/kg, multiplying $\Delta h$ by $2 \times 1000 = 2000$ keeps $V$ in m/s.
 8. **Double-acting engines** have the factor 2 in the displacement; mind the piston rod when its diameter is given.
 9. **Brake power by dynamometer, indicated power by indicator and planimeter.**
-10. **Horsepower units:** 0.7457 kW (mechanical) versus 0.7355 kW (metric).
+10. **Horsepower conversion constants.** One mechanical horsepower equals 0.7457 kW (often rounded to 0.746 kW in ALCO problems), whereas one metric horsepower (PS) equals 0.7355 kW.
 11. **Willans line has a positive intercept;** the steam rate is not constant with load.
 12. **Throttle governing varies the steam pressure; cut-off governing varies the admission period.**
 13. **Blade efficiency is highest at $U = \tfrac12 V_1\cos\alpha_1$,** giving $\cos^2\alpha_1$.
@@ -1106,7 +1174,7 @@ Constants: $1\ \text{hp} = 0.7457\ \text{kW}$; $1\ \text{PS (metric hp)} = 0.735
 
 ---
 
-[^divergent]: The lesson says the divergent nozzle "is used in a case where the back pressure is less than the critical pressure ratio," and the convergent nozzle where "the back pressure is equal to or greater than the critical pressure ratio." The comparison is between the ratio of back pressure to inlet pressure and the critical pressure ratio. A purely divergent passage cannot accelerate steam that enters it at low velocity: a divergent passage accelerates only flow that is already supersonic, as in the divergent part of a convergent-divergent nozzle, and with subsonic flow it acts as a diffuser. When the pressure ratio is below the critical ratio, the nozzle used is the convergent-divergent one.
+[^divergent]: The lesson says the divergent nozzle "is used in a case where the back pressure is less than the critical pressure ratio," and the convergent nozzle where "the back pressure is equal to or greater than the critical pressure ratio." The comparison is between the ratio of back pressure to inlet pressure and the critical pressure ratio. A purely divergent passage cannot accelerate steam that enters it at low velocity: a divergent passage accelerates only flow that is already supersonic, as in the divergent part of a convergent-divergent nozzle, and with subsonic flow it decelerates the stream as a diffuser. When the pressure ratio is below the critical ratio, the nozzle used is the convergent-divergent one.
 
 [^throat-ratio]: The given throat pressure, $0.459P_1$, is below the critical pressure ratio for steam initially dry and saturated (0.577, from $n = 1.135$). In steady flow the pressure at a nozzle throat cannot fall below the critical pressure, because the flow there is at most sonic; accordingly, the throat velocity found, 545 m/s, exceeds the sonic velocity of the steam at that state, about $\sqrt{nPv} = 456$ m/s. At the critical pressure, $0.577 \times 2700 = 1559$ kPa, the throat values are $x = 0.9507$, $v = 0.12117$ m³/kg, $V = 460.7$ m/s and $D = 26.0$ mm. The exit values do not depend on the throat pressure. The worked example follows the problem as stated.
 
@@ -1114,7 +1182,7 @@ Constants: $1\ \text{hp} = 0.7457\ \text{kW}$; $1\ \text{PS (metric hp)} = 0.735
 
 [^200k]: The slide gives the range as "a few horsepower to over 200,000 horsepower in single units," a figure from older texts. Single turbine-generator units now exceed 1700 MW, more than 2 million horsepower.
 
-[^capote-stage]: Capote & Mandawe print the stage-efficiency form as $W_{ta} = \dot m_s(h_1 - h_{2a})\,e_s$. Since $h_1 - h_{2a}$ is already the actual enthalpy drop, applying the efficiency to it would count the loss twice. The efficiency applies to the isentropic drop, $W_{ta} = \dot m_s(h_1 - h_2)\,e_s$, which is also the form of their item 3 and of Mallare Deck 2.5, slide 18.
+[^capote-stage]: Capote & Mandawe print the stage-efficiency form as $W_{ta} = \dot m_s(h_1 - h_{2a})\,e_s$. Because $h_1 - h_{2a}$ is already the actual enthalpy drop, multiplying it by $e_s$ would count the internal loss twice. The efficiency applies to the isentropic drop, $W_{ta} = \dot m_s(h_1 - h_2)\,e_s$, which is also the form of their item 3 and of Mallare Deck 2.5, slide 18.
 
 [^ps6-props]: The source solution uses $h_1 = 3530.90$ kJ/kg, $s_1 = 6.9486$ kJ/kg·K and $s_{fg} = 7.0765$ kJ/kg·K, values from a different steam table, and obtains 2413.29 kJ/kg, 1117.61 kJ/kg and 91.70 %. With the Table A-5 and A-6 values the results are 2414.35 kJ/kg, 1117.25 kJ/kg and 91.75 %.
 

@@ -27,6 +27,10 @@ sources:
   - "Mallare, 04 Diesel Power Plant Performance Analysis Problems (the same ten problems)"
   - "Superseded Variable Load and Diesel 1-Day Reading Pack, afternoon (carried over and corrected)"
   - "ALCO PIPE problem-and-solution book, Diesel Power Plant Nos. 1 to 51 (PDF pp. 83 to 97; printed pp. 158 to 187)"
+  - "Labra, Power Plant Engineering Reviewer, pp. 27-31"
+  - "AERC Day 15 Power Plant Engineering Handout, pp. 1-4"
+  - "PIPE Reviewer Lesson Day 8 (Diesel Power Plant), pp. 11-25"
+  - "PIPE Reviewer - Summarized, p. 23"
 status: unread
 board-subject: PIPE
 tags:
@@ -45,30 +49,32 @@ needs:
 # Diesel Power Plants
 
 > [!abstract] Overview
-> - **The diesel power plant:** definition, energy conversion, applications, and its place among the plant types.
-> - **The engine:** compression ignition, the four-stroke and two-stroke engines, engine types and parts.
-> - **The plant systems:** fuel, air intake and supercharging, exhaust, cooling, lubrication, starting, governing, and the generator.
+> - **The diesel power plant:** physical setup, energy conversion chain, and where diesel units fit in a grid.
+> - **The engine:** compression ignition, four-stroke and two-stroke operation, classification, and principal parts.
+> - **The plant systems:** fuel supply, air intake and supercharging, exhaust, cooling, lubrication, starting, governing, and the alternator.
 > - **Fuel injection and combustion:** injection systems, the phases of combustion, diesel knock, combustion chambers.
 > - **Advantages and disadvantages** of the diesel plant.
 > - **Performance:** heat supplied, air-fuel ratio, displacement, indicated, brake and friction power, mean effective pressures, the Morse test, the efficiencies, specific fuel consumption and heat rate.
 > - **Heat balance:** where the fuel energy goes, the closed cooling system, and the waste heat recovery boiler.
 > - **Operation at altitude:** what stays constant, and the correction of power for pressure and temperature.
-> - **Worked examples:** all ten problems of the Lesson 4.0 handout and the board problems of Capote & Mandawe.
+> - **Worked examples:** all ten problems of the Lesson 4.0 handout, Capote & Mandawe board problems, ALCO board items, and Day 8 motoring and gear-ratio problems.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 4.0 Diesel Power Plant* (NEUST ME 414, 31 slides; cited as Agulan L4.0) and its *Problem Solving* handout (10 pages, problems 1 to 10; cited as Agulan L4.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 4 *Diesel Power Plant*, pp. 303 to 324 (cited as Capote & Mandawe); Engr. Darren Efren D.C. Mallare, *04 Diesel Power Plant Performance Analysis Problems*, which works the same ten problems. The solutions of the superseded *Variable Load and Diesel Power Plants 1-Day Reading Pack* are carried over, with problems 1 and 5 corrected and problems 2, 3, 4 and 6 worked in full. The air-standard Diesel cycle is analysed in [[Gas Power Cycles]], and the heating value of fuel oil in [[Fuels and Their Properties]].
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 4.0 Diesel Power Plant* (NEUST ME 414, 31 slides; cited as Agulan L4.0) and its *Problem Solving* handout (10 pages, problems 1 to 10; cited as Agulan L4.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 4 *Diesel Power Plant*, pp. 303 to 324 (cited as Capote & Mandawe); Engr. Darren Efren D.C. Mallare, *04 Diesel Power Plant Performance Analysis Problems*, which works the same ten problems; ALCO PIPE problem book, Diesel Power Plant Nos. 1 to 51; Labra, *Power Plant Engineering* (pp. 27 to 31); AERC Day 15 handout (pp. 1 to 4); PIPE Reviewer Lesson Day 8 (pp. 11 to 25); and *PIPE Reviewer - Summarized* (p. 23). The air-standard Diesel cycle is analysed in [[Gas Power Cycles]], combustion stoichiometry and acid dew point in [[Combustion and Flue Gas Analysis]], heat exchanger balances in [[Conduction, Convection, Radiation and Heat Exchangers]], and fuel-oil heating values in [[Fuels and Their Properties]].
 
-**How to read this pack.** Sections 1 to 6 are description; the board takes many of its engine questions from the tables in Sections 3 to 5. Section 7 is the performance sheet, the core of the numerical problems: read it with the power flow of Figure 9.8-13 in view, since every efficiency, specific fuel consumption and heat rate is one level of that flow divided by another. Sections 8 and 9 add the heat balance and the altitude correction.
+**How to read this pack.** Sections 1 to 6 cover engine hardware, plant auxiliaries, injection, and combustion; board definition questions draw heavily from the tables in Sections 3 to 5. Section 7 is the performance core: keep Figure 9.8-13 in view because every efficiency, specific fuel consumption, and heat rate is a ratio of two levels in that cascade. Sections 8 and 9 cover the heat balance, waste heat recovery, and altitude derating.
 
-**Assumed background.** The Diesel cycle ([[Gas Power Cycles]]); heating value, API gravity and specific gravity of fuel oil ([[Fuels and Their Properties]]); the ideal-gas equation; the steam tables for the waste heat boiler.
+**Assumed background.** Air-standard Diesel cycle efficiency and cut-off ratio ([[Gas Power Cycles]]); theoretical air, air-fuel ratio, and exhaust acid dew point ([[Combustion and Flue Gas Analysis]]); sensible heat-exchanger energy balances ([[Conduction, Convection, Radiation and Heat Exchangers]]); heating value, API gravity, and specific gravity of fuel oil ([[Fuels and Their Properties]]); and steam tables for the waste heat boiler.
 
 ---
 
 ## 1. The diesel power plant
 
+Walk into a diesel power house and you see one or more heavy cast-iron or welded-steel engine-generator sets bolted onto isolated concrete foundations, surrounded by overhead fuel day tanks, intake air filters, insulated exhaust silencers, and shell-and-tube jacket-water coolers. Each engine shaft bolts directly to a synchronous alternator on a common skid or baseplate so reciprocating combustion torque turns straight into three-phase AC power without boilers, condensers, or large cooling reservoirs. Because the engine has no boiler water inventory to warm up, a diesel set can go from cold standstill to full load in a few minutes, which makes it the standard choice when an island grid or hospital cannot wait hours for steam.
+
 > [!info] Diesel power plant (diesel power station)
 > A generating station in which a diesel engine is used as the prime mover for the generation of electrical energy *(Agulan L4.0, slide 4; Agulan L4.0 PS, p. 1)*.
 >
-> Example: a plant of several medium-speed engine-generator sets burning heavy fuel oil, supplying an island grid.
+> Example: a plant of several medium-speed engine-generator sets burning heavy fuel oil to supply an island grid.
 
 The mechanical power that drives the alternator comes from the combustion of the fuel in the engine cylinders. Because diesel fuel is expensive, the diesel plant is not used for large-scale generation where cheaper alternatives exist; it is used for small-scale generation, and where no other source of power is readily available *(Agulan L4.0, slide 4)*.
 
@@ -76,29 +82,32 @@ The mechanical power that drives the alternator comes from the combustion of the
 
 $$\text{Chemical energy of the fuel} \rightarrow \text{heat energy} \rightarrow \text{mechanical energy (engine)} \rightarrow \text{electrical energy (generator)}$$
 
-![[9.8-10-engine-generator-schematic.png|600]]
+![[9.8-10-engine-generator-schematic.webp|600]]
 *Diesel engine-generator: air and fuel enter the engine, where the indicated power is developed; cooling water carries heat from the jackets; the exhaust gases leave to the atmosphere; the shaft drives the generator. Capote & Mandawe p. 303.*
 
 The design of a diesel electric plant includes the stationary diesel engine, the fuel system, the lubricating system, the cooling system, the intake and exhaust systems, the starting system and the governing system *(Capote & Mandawe p. 303)*.
 
-**Applications** *(Agulan L4.0, slide 26; Agulan L4.0 PS, p. 4)*:
+**Applications** *(Agulan L4.0, slide 26; Agulan L4.0 PS, p. 4; Labra p. 28)*:
 
-1. Standby supply for theatres, buildings and industries when the utility supply fails.
-2. Portable supply: small sets can be moved to wherever they are needed.
-3. Emergency supply.
-4. Peak-load supply for short periods ([[Variable Load Problems]]).
-5. Supply to remote places.
-6. Supply to areas of low load factor.
+- Standby and emergency supply for hospitals, commercial buildings, theatres, and factories when the utility feeder fails.
+- Peak-load and low-load-factor service, where diesel sets pick up short evening peaks without boiler standby losses ([[Variable Load Problems]]).
+- Mobile, remote, and black-start duty using skid-mounted or barge-mounted sets for off-grid islands, mines, and steam-plant startup auxiliaries.
 
-In the Philippines diesel plants supply most of the small island grids that are not connected to the main transmission system; the National Power Corporation's Small Power Utilities Group (NPC-SPUG) operates many of them. On the main grids, diesel and heavy-fuel-oil plants, including power barges, serve peaking and reserve duty.
+In the Philippines, diesel plants supply most off-grid island networks through the National Power Corporation Small Power Utilities Group (NPC-SPUG). On the main Luzon, Visayas, and Mindanao grids, diesel stations and power barges handle peaking and reserve duty.
+
+> [!tip] Quick fact
+> - Stationary diesel generating sets are widely applied from roughly 100 hp to 5000+ hp per unit, with multiple units paralleled for larger island grids *(Labra p. 28)*.
+> - Energy chain: chemical energy of fuel $\to$ thermal energy $\to$ mechanical shaft work $\to$ electrical energy *(Agulan L4.0, slide 5)*.
 
 ---
 
 ## 2. Working principle
 
+Inside each thick-walled cast-iron cylinder, a tight-fitting piston travels upward inside a water-cooled liner and squeezes a trapped charge of pure air into a clearance space only one-twelfth to one-twenty-second of its original volume. Compressing air that hard raises cylinder temperature to roughly 500 to 700 °C (well above diesel auto-ignition temperature) and pressure to 500 to 1000 psi *(Labra p. 31)*; if compression rings wear out or valves leak, the air never gets hot enough and the cylinder misfires or refuses to start cold. Because fuel enters only near top dead centre, the diesel engine cannot suffer pre-ignition during compression, which is why it safely runs at roughly double the compression ratio of a gasoline engine.
+
 The diesel engine is a **compression ignition (CI) engine**. Only air is drawn into the cylinder and compressed, to a high pressure and a temperature well above the ignition temperature of the fuel. Near the end of compression the fuel is injected as a very fine spray, at a controlled rate, and it ignites on contact with the hot air, so that no spark plug is needed; in the ideal cycle the combustion proceeds at constant pressure *(Agulan L4.0, slide 6; Agulan L4.0 PS, p. 1)*.[^air-spray] The burning gases expand and push the piston, which turns the crankshaft and flywheel; the engine is directly coupled to the generator; the exhaust gases leave through a silencer *(Agulan L4.0, slide 15; Agulan L4.0 PS, p. 1)*.
 
-![[9.8-02-compression-ignition-engine.png|480]]
+![[9.8-02-compression-ignition-engine.webp|480]]
 *A compression ignition engine: air enters through the intake, fuel is injected into the compressed air near top dead centre, and the gases leave through the exhaust; the dial shows the phases of intake, compression, fuel injection and combustion, and exhaust. Agulan L4.0, slide 9.*
 
 | | Compression ignition (diesel) engine | Spark ignition (gasoline) engine |
@@ -125,14 +134,14 @@ A four-stroke engine completes its cycle in four strokes of the piston, two revo
 | 3. Power (expansion) | Both closed | Fuel is injected as the piston nears top dead centre; the heat of compression ignites it; the burning gases push the piston down |
 | 4. Exhaust | Exhaust open, intake closed | The piston moves up and pushes the burned gases out |
 
-![[9.8-03-four-stroke-cycle.png|700]]
+![[9.8-03-four-stroke-cycle.webp|700]]
 *The four strokes of a four-stroke engine: intake, compression, ignition (power) and exhaust. Agulan L4.0, slide 10.[^si-figures]*
 
 ### 2.2 The two-stroke engine
 
 A two-stroke engine completes its cycle in two strokes, one revolution: every downward stroke is a power stroke. Near the bottom of the power stroke the exhaust ports (or valves) open, and the cylinder is swept of exhaust gas and filled with fresh air blown in through the scavenge ports, a process called **scavenging**. In small engines the air is compressed in the crankcase by the underside of the piston (crankcase scavenging); in large diesel engines it is supplied by a scavenge blower or the turbocharger *(Agulan L4.0, slide 11; Capote & Mandawe p. 307)*.
 
-![[9.8-04-two-stroke-cycle.png|650]]
+![[9.8-04-two-stroke-cycle.webp|650]]
 *The strokes of a two-stroke engine: compression, power and exhaust with scavenging through the ports. Agulan L4.0, slide 11.*
 
 | | Two-stroke engine | Four-stroke engine |
@@ -146,9 +155,15 @@ A two-stroke engine completes its cycle in two strokes, one revolution: every do
 
 *(Agulan L4.0, slides 10 to 12; Agulan L4.0 PS, pp. 2 to 3)*[^two-stroke-favored]
 
+> [!tip] Quick fact
+> - Four-stroke engine: 4 piston strokes = 2 crankshaft revolutions per power stroke ($N/2$ power strokes per second). Two-stroke engine: 2 piston strokes = 1 crankshaft revolution per power stroke ($N$ power strokes per second).
+> - Compression ratios in diesel engines typically run from 12:1 to 22:1 (board reviewers often quote an average range of 14:1 to 16:1; *Labra p. 31*).
+
 ---
 
 ## 3. Engine types and construction
+
+A stationary power-plant diesel engine is built far heavier than an automotive engine because it must run continuously at high cylinder pressures for tens of thousands of hours between overhauls. A rigid cast-iron bedplate and frame hold the crankshaft in alignment, while replaceable wet cylinder liners sit inside water jackets so worn bores can be swapped without scrapping the block. In medium- and high-speed sets, the piston skirt absorbs connecting-rod side thrust directly (**trunk-piston** design); in very large slow-speed two-stroke engines, a separate **crosshead** sliding on guides takes the side thrust so the piston rings seal cleanly and combustion soot stays out of the crankcase oil.
 
 **Classification of diesel engines**
 
@@ -182,16 +197,35 @@ A two-stroke engine completes its cycle in two strokes, one revolution: every do
 | Governor | Holds the speed constant by adjusting the fuel delivery (Section 4) |
 | Turbocharger and intercooler | Raise the density of the air supplied to the cylinders (Section 4) |
 
-![[9.8-08-marine-diesel-engine-parts.png|650]]
+![[9.8-08-marine-diesel-engine-parts.webp|650]]
 *A marine diesel engine and its systems, lettered: valves, rockers, camshaft, timing gear, injector, fuel pump, lift pump, fuel filters, heat exchanger, thermostat, piston, connecting rod, crankshaft, oil cooler, oil pump, fresh-water and raw-water pumps, bypass valve, oil filter, air blower. Agulan L4.0, slide 27.*
 
-![[9.8-05-diesel-generator-set.png|450]]
+![[9.8-05-diesel-generator-set.webp|450]]
 *A packaged diesel generator set: engine, generator and control panel on a common base frame. Agulan L4.0, slide 16.*
+
+**Plant instruments and test devices frequently tested on the board** *(Labra p. 31)*:
+
+| Device | What it measures or does |
+|---|---|
+| Engine indicator | Traces the actual cylinder pressure-volume ($P$-$V$) diagram (indicator card) |
+| Planimeter | Measures the enclosed area of the indicator card to find IMEP |
+| Dynamometer (Prony or hydraulic brake) | Measures shaft brake torque and brake power |
+| Tachometer | Measures engine rotational speed (rpm) |
+| Bridge gauge | Checks radial wear and alignment of crankshaft main bearings |
+| Thermocouple | Two dissimilar metal wires welded at one junction to measure exhaust or bearing temperature |
+| Purifier / centrifuge | Separates water and solid sludge from fuel oil and lubricating oil |
+| Unloader | Keeps starting-air compressor pressure constant by holding the suction valve open |
+
+> [!tip] Quick fact
+> - Trunk pistons are used in medium- and high-speed generating sets; crosshead engines are used in large low-speed two-stroke units to keep side thrust off the liner.
+> - Typical power-cylinder working temperature runs around 800 to 1000 °F (425 to 540 °C mean gas temperature range) and working pressure around 500 to 1000 psi *(Labra p. 31)*.
 
 ---
 ## 4. Plant layout and systems
 
-![[9.8-01-diesel-plant-layout.png|750]]
+A bare diesel engine cannot run for more than a few minutes on its own; it depends on seven auxiliary circuits piped around the engine room to feed clean fuel and air, reject roughly 60 % of the fuel heat, lubricate heavily loaded bearings, crank the flywheel at startup, and hold synchronous speed as plant load swings. If any one circuit fails (such as a clogged fuel filter, a tripped jacket-water pump, or a starved lube-oil gallery), the engine either shuts down on protective trip or seizes within seconds.
+
+![[9.8-01-diesel-plant-layout.webp|750]]
 *Layout of a diesel power plant: fuel day tank, pump and filter to the injectors; air filter and compressor (supercharger) to the air intake; exhaust through the silencer; generator on the engine shaft; jacket cooling water through the surge tank, water pump, heat exchanger and cooling tower; lubricating oil tank, pump, filter and oil cooler. Agulan L4.0, slide 13; Agulan L4.0 PS, p. 2.[^layout-condenser]*
 
 The essential components of a diesel power plant are the diesel engine and its fuel supply, air intake, exhaust, cooling, lubrication and starting systems, and the AC or DC generator *(Agulan L4.0, slide 14)*, to which Capote & Mandawe add the governing system *(p. 303)*.
@@ -200,7 +234,7 @@ The essential components of a diesel power plant are the diesel engine and its f
 
 The fuel supply system consists of the storage tank, strainers or filters, the fuel transfer pump, the day tank, heaters and connecting pipes *(Agulan L4.0, slide 18; Agulan L4.0 PS, p. 3)*. Fuel delivered by road, rail or sea is stored in the main storage tank. The transfer pump draws it through a strainer and delivers it to the **day tank**, which holds the fuel needed for about 24 hours of operation; overflow from the day tank returns to storage. From the day tank the fuel is filtered again and delivered by the fuel injection pump to the injectors.
 
-![[9.8-06-fuel-supply-system.png|480]]
+![[9.8-06-fuel-supply-system.webp|480]]
 *Fuel supply system: fuel storage tank supplied by road or rail, fuel filter or strainer, fuel transfer pump, day tank with overflow return, and the engine's fuel filter, fuel pump and injector. Agulan L4.0, slide 19.*
 
 Plants burning **heavy fuel oil** add heaters, to reduce the viscosity for pumping and atomization, and centrifugal **purifiers**, which separate the water and solids from the oil before it reaches the engine ([[Fuels and Their Properties]], Section 4.3).
@@ -218,7 +252,7 @@ The air intake system consists of air filters, the air tank, a compressor and co
 
 Almost all large generating engines are turbocharged and intercooled; supercharging raises the brake mean effective pressure, and therefore the output of an engine of given size, to two or three times that of a naturally aspirated engine.
 
-![[9.8-07-air-intake-and-starting-system.png|520]]
+![[9.8-07-air-intake-and-starting-system.webp|520]]
 *Air intake and starting: the air filter supplies combustion air to the engine; the air compressor charges the air tank, which supplies air for starting. Agulan L4.0, slide 21.*
 
 ### 4.3 Exhaust system
@@ -243,7 +277,7 @@ The starting system brings the engine from standstill to a speed at which firing
 |---|---|
 | By hand | Small engines |
 | Auxiliary engine | A small engine started by hand and geared to the main engine until it fires, then disengaged |
-| Electric motor and batteries | Small and medium sets; the motor is disengaged automatically as the engine picks up speed |
+| Electric motor and batteries | Small and medium sets; an overrunning clutch disengages the starter pinion as the engine picks up speed |
 | Compressed air | Large engines (above about 75 kW); air from storage tanks, charged by an air compressor, is admitted to the cylinders in firing order and turns the engine over |
 
 ### 4.7 Governing system
@@ -254,12 +288,19 @@ The governor holds the engine speed, and so the frequency of the generator, cons
 
 The generator converts the mechanical energy of the engine into electrical energy *(Agulan L4.0, slide 25)*. It is an alternator coupled directly to the engine shaft, with an exciter supplying the field current, and its speed is fixed by the frequency and the number of poles (Section 7.10).
 
-![[9.8-09-generator.png|600]]
+![[9.8-09-generator.webp|600]]
 *Generator: cut-away of an alternator and the arrangement of stator, rotor, exciter, rectifier and automatic voltage regulator (AVR). Agulan L4.0, slide 25.*
+
+> [!tip] Quick fact
+> - **Day tank:** holds roughly 24 hours of fuel inside the engine room, with an overflow line returning excess fuel to main storage *(Agulan L4.0, slide 18)*.
+> - **Starting air:** engines above roughly 75 kW are too heavy for electric cranking and use compressed air from receiver tanks admitted to cylinders in firing order *(Agulan L4.0, slide 17)*.
+> - **Supercharging** raises intake air density to reduce weight-to-power ratio and compensate for high-altitude air thinning; types are engine-driven blower, exhaust-driven turbocharger, and separately driven compressor *(Labra p. 31)*.
 
 ---
 
 ## 5. Fuel injection and combustion
+
+Because a diesel cylinder holds compressed air at 35 to 70 bar near top dead centre, the fuel injector must force liquid oil through microscopic nozzle orifices at several hundred to over 2000 bar so the jet breaks into a fine mist that evaporates and burns in a few milliseconds. If nozzle holes wear oversized or carbon deposits foul the spray cone, droplets grow too large to vaporize in time, causing black exhaust smoke, high exhaust temperatures, and carbon buildup on piston crowns.
 
 ### 5.1 Fuel injection
 
@@ -287,7 +328,7 @@ Combustion in a diesel engine takes place in four phases:
 | Controlled combustion | The fuel injected after ignition burns as it enters, at a rate controlled by the injection rate; the pressure stays roughly constant |
 | After-burning | Unburned fuel continues to burn during expansion |
 
-![[9.8-15-pressure-crank-angle-ignition-delay.png|650]]
+![[9.8-15-pressure-crank-angle-ignition-delay.webp|650]]
 *Cylinder pressure against crank angle, schematic: injection starts before TDC, combustion starts after the ignition delay, and the rapid, controlled and after-burning phases of the table above follow. Drawn for this pack.*
 
 > [!info] Diesel knock
@@ -295,10 +336,11 @@ Combustion in a diesel engine takes place in four phases:
 >
 > Example: a fuel of low cetane number, a cold engine, or a low compression temperature lengthens the delay and produces knock.
 
-**Diesel knock and spark-ignition knock have opposite causes.** In a diesel engine the remedy is to shorten the delay: a fuel of high cetane number, a higher compression ratio or intake temperature, and good turbulence. In a gasoline engine knock is the self-ignition of the end gas ahead of the flame, and the remedy is a fuel that resists self-ignition (high octane number) and a lower compression ratio. This is why a good diesel fuel is a poor gasoline ([[Fuels and Their Properties]], Section 4.3).
+**Diesel knock and spark-ignition knock have opposite causes.** To suppress diesel knock, shorten the ignition delay by using high-cetane fuel, raising compression ratio or intake-air temperature, and increasing chamber turbulence. In a gasoline engine, knock is auto-ignition of the end gas ahead of the flame front, so engineers counter it with high-octane fuel that resists self-ignition and a lower compression ratio. This is why a good diesel fuel makes a poor gasoline ([[Fuels and Their Properties]], Section 4.3).
 
 > [!tip] Quick fact
-> Diesel knock comes from a **long ignition delay**. The remedy is to shorten it: high cetane number, higher compression ratio or intake temperature, good turbulence.
+> - **Diesel knock** comes from a **long ignition delay**; shorten it with high cetane number, higher compression ratio or intake temperature, and strong turbulence.
+> - Early **air-injection** systems used compressed air at 600 to 1000 psi to blast fuel into the cylinder; all modern engines use **solid (airless) injection** *(Labra p. 31)*.
 
 **Combustion chambers.**
 
@@ -315,32 +357,32 @@ Indirect-injection engines tolerate poorer fuels and run more quietly, but lose 
 
 ## 6. Advantages and disadvantages
 
+Choosing between a diesel station, a steam plant, and a gas turbine comes down to fuel cost per kilowatt-hour, how fast the unit must start, and how large the load is. Diesel engines beat small steam turbines on thermal efficiency and startup speed because combustion happens directly inside the cylinder with no boiler warm-up, yet their reciprocating moving parts wear faster and liquid diesel fuel costs far more per gigajoule than coal.
+
+![[9.8-16-diesel-vs-steam-comparison.webp|720]]
+*Comparison of diesel, steam, and simple-cycle gas turbine power plants across typical full-load thermal efficiency, cold-start time, and plant capacity range. Synthesized from Agulan L4.0 (slides 28 to 29) and Capote & Mandawe (p. 303).*
+
 **Advantages of the diesel power plant** *(Agulan L4.0, slide 28; Agulan L4.0 PS, p. 3; Capote & Mandawe p. 303)*:
 
-1. The plant layout is simple.
-2. It can be located near the load centre.
-3. It starts quickly and picks up load in a short time; it needs no long warming up.
-4. Fuel handling is easy, and there is no ash disposal problem.
-5. It occupies little space.
-6. It needs little cooling water.
-7. Its overall efficiency is higher than that of a steam plant of the same size, and it is nearly uniform over a wide range of sizes.
-8. It responds to varying loads without difficulty.
-9. Its operation is easy and needs few operators.
-10. It has no standby losses: the fuel is burned only while the engine runs.
+- The plant layout stays compact because there is no boiler house, coal yard, or ash-handling equipment; units can sit close to the load centre and use far less cooling water than a steam station.
+- An engine starts from cold and picks up full load in minutes. It burns fuel only while generating and tracks variable loads easily.
+- Thermal efficiency stays higher than that of an equal-sized steam plant and remains nearly uniform across small and medium unit ratings.
+- Modular controls and straightforward fuel oil handling require fewer operators than a solid-fuel steam plant.
 
 **Disadvantages** *(Agulan L4.0, slide 29; Agulan L4.0 PS, p. 3)*:
 
-1. The capacity of a plant is limited.[^capacity-50]
-2. Diesel fuel costs much more than coal.[^capote-cheaper]
-3. Maintenance and lubrication costs are high.
-4. Noise is a serious problem.
-5. The life of the plant is short compared with that of a steam plant.
-6. Diesel engines are not rated for continuous overload.[^overload-25]
+- Individual engines are far smaller than utility steam turbines,[^capacity-50] and refined diesel oil costs much more per unit of heat than coal.[^capote-cheaper]
+- Reciprocating pistons, rings, and bearings demand frequent overhaul and lubricating oil makeup, while exhaust pulsations create heavy noise.
+- High cyclic mechanical and thermal stresses shorten engine life compared with a steam turbine, and diesel sets are not rated for continuous overload.[^overload-25]
+
+> [!tip] Quick fact
+> - Diesel plants win on **startup speed (minutes), zero standby loss, small water demand, and high part-load efficiency**.
+> - Diesel plants lose to coal steam plants on **fuel cost per kWh, maximum single-unit capacity, maintenance/lube cost, and noise**.
 
 ---
 ## 7. Performance of the diesel power plant
 
-![[9.8-13-engine-power-flow.png|750]]
+![[9.8-13-engine-power-flow.webp|750]]
 *Power flow through a diesel engine-generator, with typical full-load shares of the fuel energy: the fuel energy becomes indicated power in the cylinders (the rest leaving with the cooling water and the exhaust), brake power at the shaft (less the friction power), and electrical power at the generator terminals.*
 
 Every performance quantity belongs to one level of this flow, or is the ratio of two levels *(Agulan L4.0 PS, pp. 4 to 7; Capote & Mandawe pp. 304 to 321)*:
@@ -402,7 +444,8 @@ Diesel engines run with much more air than the theoretical (about 14.5 kg/kg for
 **Bore × stroke.** An engine described as "35 cm × 45 cm" has a bore (cylinder diameter) of 35 cm and a stroke of 45 cm; the bore always comes first.
 
 > [!tip] Quick fact
-> - Four-stroke: $N/2$; two-stroke: $N$ in the displacement; double-acting: multiply by 2.
+> - Four-stroke: $N/2$; two-stroke: $N$ in the displacement; double-acting (rod neglected): multiply by 2.
+> - Double-acting with piston rod diameter $d$ considered: $V_D = \dfrac{\pi}{4}D^2 L N n_c + \dfrac{\pi}{4}(D^2 - d^2) L N n_c$ *(AERC Day 15, p. 1)*.
 > - Bore first, then stroke in "D × L".
 
 ### 7.4 Indicated power and indicated mean effective pressure
@@ -414,7 +457,7 @@ Diesel engines run with much more air than the theoretical (about 14.5 kg/kg for
 >
 > Units: kPa with $A_c$ in mm², $L_c$ in mm and $S_c$ in kPa/mm.
 >
-> Example: card area 390 mm², length 70 mm, spring 80 kPa/mm: $p_{mi} = (390/70)(80) = 445.71\ \text{kPa}$ *(Capote & Mandawe p. 307)*.
+> Example: card area 390 mm², length 70 mm, and spring scale 80 kPa/mm give $p_{mi} = (390/70)(80) = 445.71\ \text{kPa}$ *(Capote & Mandawe p. 307)*.
 
 > [!info] Indicated power
 > The power developed by the gas on the pistons within the cylinders, so named because it is measured with an indicator *(Capote & Mandawe p. 306)*.
@@ -548,7 +591,8 @@ A naturally aspirated four-stroke engine fills its cylinders to roughly 80 to 90
 **A heat rate is only possible above 3600 kJ/kWh**, since 3600 kJ/kWh corresponds to 100 % efficiency. Good diesel generating sets reach combined heat rates of about 8000 to 9000 kJ/kWh (40 to 45 %).
 
 > [!tip] Quick fact
-> Heat rate = 3600 / efficiency, at the same level. Below 3600 kJ/kWh is impossible.
+> - SI heat rate: $\text{HR} = 3600 / e$ (kJ/kWh); below 3600 kJ/kWh is impossible.
+> - English heat rate: $\text{HR} = 2545 / e$ (Btu/hp·h) or $3412 / e$ (Btu/kWh) *(Labra p. 27; PIPE Reviewer - Summarized, p. 23)*.
 
 ### 7.10 Generator speed and mass balance
 
@@ -569,7 +613,7 @@ A naturally aspirated four-stroke engine fills its cylinders to roughly 80 to 90
 ### 7.11 Worked examples
 
 > [!example] Worked Example 1. Brake thermal efficiency from a fuel test (Sample Problem 1)
-> An engine on test developed 154 bhp steadily for 30 min, during which it consumed 15.34 kg of fuel. The same fuel, tested at 23.9 °C with a hydrometer calibrated at 15.6 °C, showed $SG = 0.905$. Calculate the thermal efficiency based on the brake power and $Q_h$ *(Agulan L4.0 PS, p. 9)*.
+> An engine on test developed 154 bhp steadily for 30 min and consumed 15.34 kg of fuel. The same fuel, tested at 23.9 °C with a hydrometer calibrated at 15.6 °C, showed $SG = 0.905$. Calculate the thermal efficiency based on the brake power and $Q_h$ *(Agulan L4.0 PS, p. 9)*.
 >
 > **Specific gravity at 15.6 °C.** The reading of 0.905 is the specific gravity at 23.9 °C:
 >
@@ -818,12 +862,60 @@ A naturally aspirated four-stroke engine fills its cylinders to roughly 80 to 90
 > > [!success] Answer
 > > P1.05 per kWh: choice A. The key's 198.196 gal comes from $SG$ rounded to 0.887 and 0.879, while the unrounded ratio gives 198.26 gal; the cost is P1.05 with either.
 
+> [!example] Worked Example 21. Speed reduction gear ratio for an alternator (PIPE Reviewer Day 8, p. 24)
+> A 500 kW diesel engine develops a torque of 2 kN·m. The engine drives an alternating-current generator with 8 poles producing current at 60 Hz. Find the speed ratio of the speed reduction gear *(PIPE Reviewer Day 8, p. 24)*.
+>
+> **Engine speed from torque and brake power**
+>
+> $N_{\text{eng}} = \dfrac{BP}{2\pi T} = \dfrac{500\ \text{kW}}{2\pi(2\ \text{kN}\cdot\text{m})} = 39.789\ \text{rev/s} = 2387.3\ \text{rpm}$
+>
+> **Generator synchronous speed**
+>
+> $N_{\text{gen}} = \dfrac{120f}{P} = \dfrac{120(60)}{8} = 900\ \text{rpm}$
+>
+> **Speed reduction ratio**
+>
+> $\text{Speed ratio} = \dfrac{N_{\text{eng}}}{N_{\text{gen}}} = \dfrac{2387.3\ \text{rpm}}{900\ \text{rpm}} = 2.65$
+>
+> > [!success] Answer
+> > Speed ratio $= 2.65$ (printed as 2.6 in the source).[^day8-gear]
+
+> [!example] Worked Example 22. Motoring friction test on a single-cylinder engine (PIPE Reviewer Day 8, p. 25)
+> During a trial of a four-stroke, single-cylinder engine, the load on the dynamometer is 20 kg at a radius of 50 cm and the speed is 3000 rpm. The bore and stroke are 20 cm and 30 cm. Fuel of calorific value 43 MJ/kg is supplied at 0.15 kg/min. After the test, fuel is cut off and an electric motor requires 5 kW to rotate the engine at the same speed. Determine the brake power, indicated power, mechanical efficiency, brake thermal efficiency, indicated thermal efficiency, BMEP, and IMEP *(PIPE Reviewer Day 8, p. 25)*.
+>
+> **Basis.** The motoring power at the same speed equals the friction power, $FP = 5\ \text{kW}$.
+>
+> **Brake power, indicated power, and mechanical efficiency**
+>
+> $T = (20\ \text{kg})(0.00981\ \text{kN/kg})(0.50\ \text{m}) = 0.0981\ \text{kN}\cdot\text{m}$
+>
+> $BP = 2\pi T N = 2\pi(0.0981)(3000/60) = 30.82\ \text{kW}$
+>
+> $IP = BP + FP = 30.82 + 5 = 35.82\ \text{kW}$
+>
+> $e_m = \dfrac{BP}{IP} = \dfrac{30.82}{35.82} = 86.04\ \%$
+>
+> **Thermal efficiencies**
+>
+> $Q_s = \dot m_f Q_h = \left(\dfrac{0.15\ \text{kg/min}}{60\ \text{s/min}}\right)(43{,}000\ \text{kJ/kg}) = 107.50\ \text{kW}$
+>
+> $e_{tb} = \dfrac{30.82}{107.50} = 28.67\ \%$; $\quad e_{ti} = \dfrac{35.82}{107.50} = 33.32\ \%$
+>
+> **Displacement and mean effective pressures** (four-stroke, single-cylinder)
+>
+> $V_D = \dfrac{\pi}{4}(0.20)^2(0.30)\left(\dfrac{3000}{120}\right)(1) = 0.23562\ \text{m}^3/\text{s}$
+>
+> $p_{mb} = \dfrac{30.82}{0.23562} = 130.8\ \text{kPa}$; $\quad p_{mi} = \dfrac{35.82}{0.23562} = 152.0\ \text{kPa}$
+>
+> > [!success] Answer
+> > $BP = 30.82\ \text{kW}$; $IP = 35.82\ \text{kW}$; $e_m = 86.04\ \%$; $e_{tb} = 28.67\ \%$; $e_{ti} = 33.32\ \%$; $p_{mb} = 130.8\ \text{kPa}$; $p_{mi} = 152.0\ \text{kPa}$.
+
 ---
 ## 8. Heat balance
 
 ### 8.1 Where the fuel energy goes
 
-The heat supplied by the fuel leaves the engine in four streams: the useful (brake) output, the heat carried off by the cooling water, the heat carried off by the exhaust gas, and the radiation, friction and unaccounted losses, which are found by difference *(Capote & Mandawe p. 321; Agulan L4.0 PS, p. 7)*.
+Energy entering with the fuel splits into four streams: shaft brake work, heat rejected to jacket cooling water, sensible enthalpy carried out by exhaust gas, and a remainder covering radiation, friction, and unaccounted losses found by difference *(Capote & Mandawe p. 321; Agulan L4.0 PS, p. 7)*.
 
 | Item | Heat (kW) | Percent of the heat supplied |
 |---|---|---|
@@ -845,7 +937,10 @@ The heat supplied by the fuel leaves the engine in four streams: the useful (bra
 | Radiation, friction and unaccounted losses | 10 % | 8 % |
 | Total | 100 % | 100 % |
 
-The friction work does not leave the engine as a separate stream: it becomes heat in the bearings, pistons and rings, and is carried away by the lubricating oil, the cooling water and radiation. The exhaust and cooling water, together more than half the heat supplied, are the streams that waste heat recovery aims at (Section 8.3).
+![[9.8-17-heat-balance-comparison.webp|650]]
+*Typical full-load energy distribution of a diesel (CI) engine compared with an Otto (SI) engine. Data from Capote & Mandawe (p. 322) and Labra (p. 29).*
+
+Friction work does not exit as an independent thermal stream: rubbing at bearings, piston skirts, and rings converts it into heat carried away by the lubricating oil cooler, jacket water, and casing radiation. Together, exhaust gas and cooling water account for over half of the fuel energy, which is why waste heat recovery targets them (Section 8.3).
 
 > [!example] Worked Example 10. Heat balance of an engine test
 > A diesel engine on test burns 125 kg/h of fuel of $Q_h = 44{,}000\ \text{kJ/kg}$ and delivers 520 kW brake power. The jacket cooling water flows at 5.5 kg/s and rises 20 °C in temperature. The air-fuel ratio is 25; the exhaust leaves at 420 °C with $c_{pg} = 1.05\ \text{kJ/kg·K}$, and the ambient air is at 30 °C. Draw up the heat balance.
@@ -885,14 +980,20 @@ The friction work does not leave the engine as a separate stream: it becomes hea
 
 ### 8.2 Closed cooling system
 
-![[9.8-11-closed-cooling-system.png|650]]
+In a closed cooling system, treated fresh water circulates in a sealed loop from the engine water jackets through a shell-and-tube heat exchanger and back to the engine, while a separate raw-water loop pulls heat from the other side of the exchanger and rejects it in a cooling tower. Keeping raw water out of the engine block prevents mineral scale from insulating hot cylinder heads and cracking them.
+
+![[9.8-11-closed-cooling-system.webp|650]]
 *Diesel engine with a closed cooling system: the jacket water circulates from the engine (A) through a heat exchanger and back (B); the raw water carries the heat from the heat exchanger to a cooling tower. Capote & Mandawe p. 322.*
 
 The heat given up by the jacket water in the heat exchanger is taken up by the raw water *(Capote & Mandawe p. 322)*:
 
 $$Q_{wj} = Q_w: \qquad \dot m_{wj}\,c_{pwj}\,\Delta T_{wj} = \dot m_w\,c_{pw}\,\Delta T_w, \qquad \dot m_{wj}\,\Delta T_{wj} = \dot m_w\,\Delta T_w$$
 
-the last form holding when both circuits carry water. For example, 8 kg/s of jacket water cooled from 80 to 70 °C needs 10 kg/s of raw water heated by 8 °C. The cooling tower that rejects the raw-water heat is treated in [[Condensers, Cooling Towers and Feedwater Pumps]].
+The simplified form holds when both circuits carry water with equal specific heat; for example, 8 kg/s of jacket water cooled from 80 to 70 °C needs 10 kg/s of raw water heated by 8 °C. Heat-exchanger sizing methods appear in [[Conduction, Convection, Radiation and Heat Exchangers]], and cooling-tower calculations in [[Condensers, Cooling Towers and Feedwater Pumps]].
+
+> [!tip] Quick fact
+> - Closed cooling water balance: $\dot m_{wj} \Delta T_{wj} = \dot m_w \Delta T_w$ (both streams liquid water).
+> - In English-unit cooling problems, $1\ \text{hp} = 42.4\ \text{Btu/min}$, $1\ \text{ft}^3 = 7.481\ \text{US gal}$, and $\rho_w = 62.4\ \text{lb/ft}^3$ *(ALCO Nos. 35, 45)*.
 
 > [!example] Worked Example 18. Jacket water in gallons per minute (ALCO, Diesel Power Plant Nos. 35 and 45, ME Board 1992 and 1997, pp. 175 to 176 and 183)
 > **No. 35.** An 8-cylinder, four-stroke engine, 400 mm × 600 mm, runs at 280 rpm with an indicated mean effective pressure of 130 psi. Fuel consumption is 0.6 lb/hp-hr on 19,100 Btu/lb. The jacket water carries away 25 % of the heat supplied, and the allowable rise is 40 °F. Find the jacket-water capacity in gpm.
@@ -916,8 +1017,10 @@ the last form holding when both circuits carry water. For example, 8 kg/s of jac
 
 ### 8.3 Waste heat recovery boiler
 
-![[9.8-12-waste-heat-recovery-boiler.png|650]]
-*Waste heat recovery boiler: the exhaust gas from the engine (A) passes through the boiler, entering at $t_{gi}$ and leaving at $t_{go}$, and raises steam; the jacket water (B) may serve as the boiler feed. Capote & Mandawe p. 322.*
+Exhaust gases leave a diesel manifold at 350 to 500 °C (and higher at full load), carrying roughly one-quarter of the fuel's heating value straight up the stack unless recovered. Routing that gas through a finned-tube **waste heat recovery boiler (WHRB)** boils pressurized water into process steam or preheats heavy fuel oil. This raises overall plant thermal utilization without burning extra fuel.
+
+![[9.8-12-waste-heat-recovery-boiler.webp|650]]
+*Waste heat recovery boiler: exhaust gas from the engine (A) enters at $t_{gi}$ and leaves at $t_{go}$ while raising steam; jacket water (B) can feed the boiler. Capote & Mandawe p. 322.*
 
 By an energy balance on the boiler, the heat given up by the gas equals the heat taken up by the water and steam *(Capote & Mandawe p. 323; Agulan L4.0 PS, p. 9)*:
 
@@ -954,7 +1057,7 @@ and the boiler efficiency, the heat in the steam over the heat given up by the g
 >
 > $\dot m_f = (0.23)(1119) = 257.4\ \text{kg/h}$; $\quad Q_g = \dfrac{257.4}{3600}(44{,}099) = 3152.7\ \text{kW}$
 >
-> **Heat balance.** Brake power, jacket water, friction and radiation, and the exhaust together account for all the fuel energy:
+> **Heat balance.** All four energy streams sum to the heat supplied:
 >
 > $Q_g = 0.30Q_g + 1119 + \text{exhaust} + 0.08Q_g$
 >
@@ -969,9 +1072,15 @@ and the boiler efficiency, the heat in the steam over the heat given up by the g
 > > [!success] Answer
 > > $\dot m_s = 439$ kg/h: choice A. The exhaust loss (26.5 % of the fuel energy) lies close to the typical 26 % of Appendix B, item 12.
 
+> [!tip] Quick fact
+> - Waste heat boiler balance: $\dot m_s (h_s - h_f) = e_{\text{boiler}}\,\dot m_g c_{pg}(t_{gi} - t_{go})$.
+> - Keep stack exit temperature $t_{go}$ above the exhaust acid dew point ([[Combustion and Flue Gas Analysis]]) to prevent sulfuric-acid tube corrosion.
+
 ---
 
 ## 9. Engine operation at altitude
+
+Move a naturally aspirated diesel generator from Manila (sea level) up to Baguio (about 1500 m elevation) and the pistons still sweep the same cylinder volume on every intake stroke, but each cubic metre of mountain air weighs roughly 15 % less. With fewer kilograms of oxygen trapped per stroke, the engine cannot burn its sea-level fuel charge cleanly without black smoke, so indicated power drops directly with air density while mechanical friction in the bearings and rings stays practically constant.
 
 An engine draws in a fixed **volume** of air per stroke. At altitude the air is thinner, so the mass of air, and with it the fuel that can be burned and the power, falls. The handout states the assumptions on which the altitude problems are solved, the **engine constants** *(Agulan L4.0 PS, p. 8)*:
 
@@ -995,13 +1104,13 @@ $$B = 29.92 - \frac{h}{1000}\ \text{in Hg}, \qquad T = 520 - \frac{3.6h}{1000}\ 
 >
 > Example: 1500 kW engine at 2800 ft, pressure effect alone: $B = 29.92 - 2.8 = 27.12\ \text{in Hg}$, $P = 1500(27.12/29.92) = 1359.6\ \text{kW}$ *(Capote & Mandawe p. 324)*.
 
-![[9.8-14-altitude-derating.png|600]]
+![[9.8-14-altitude-derating.webp|600]]
 *Power of a naturally aspirated engine at elevation, as a percentage of its sea-level power: pressure effect alone, pressure and temperature together, and the form printed in the handout and in Capote & Mandawe.*
 
 The temperature correction is small beside the pressure correction; the colder air at altitude partly offsets the lower pressure. A turbocharged engine loses less power with altitude than these relations predict, since its turbocharger speeds up in the thinner air, and manufacturers publish their own derating curves for it.
 
 > [!example] Worked Example 12. Power at altitude (Sample Problem 8)
-> Find the power that a 2.5 MW diesel engine can develop at an altitude of 1981.2 m, taking into consideration the pressure and temperature change *(Agulan L4.0 PS, p. 10)*.
+> Find the power that a 2.5 MW diesel engine can develop at an altitude of 1981.2 m when both barometric pressure and ambient temperature changes are included *(Agulan L4.0 PS, p. 10)*.
 >
 > $h = \dfrac{1981.2\ \text{m}}{0.3048\ \text{m/ft}} = 6500\ \text{ft}$
 >
@@ -1115,13 +1224,76 @@ The temperature correction is small beside the pressure correction; the colder a
 > > [!success]- Answer
 > > The diesel engine controls its load by the quantity of fuel injected; the air is not throttled, so the compression and expansion, and the pumping work, are nearly the same at all loads, and the leaner mixture at part load burns efficiently. A gasoline engine controls its load by throttling the air-fuel mixture, which adds pumping work and lowers the effective compression at part load.
 
-> [!question]- 6. An engine is moved from sea level to a high site. What stays constant, what falls, and what happens to the BSFC?
+> [!question]- 6. When an engine is moved from sea level to a high-altitude site, which quantities stay constant, which fall, and how does BSFC change?
 > > [!success]- Answer
 > > The friction power, the fuel mass and the volume of air stay constant (the engine constants); the air density, and with it the indicated power, falls. The brake power falls more than the density, since the friction power is unchanged, and the same fuel produces less brake power: the BSFC rises (Worked Example 14).
 
 > [!question]- 7. Where does the "friction" part of the heat balance actually go?
 > > [!success]- Answer
 > > Friction work becomes heat at the rubbing surfaces (piston rings, liners, bearings). It is carried away by the lubricating oil (and so, through the oil cooler, by the cooling water) and radiated from the engine surfaces. In the heat balance it is lumped with radiation and unaccounted losses, found by difference.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Power cascade and thermal efficiency
+**Spot it.** Givens include any combination of fuel flow $\dot m_f$, heating value $Q_h$, $IP$, $BP$, $EP$, $e_m$, $e_g$, heat rate, or SFC.
+**3-Minute Steps.**
+  1. Write the four-level chain: $Q_s = \dot m_f Q_h \xrightarrow{e_{ti}} IP \xrightarrow{e_m} BP \xrightarrow{e_g} EP$.
+  2. Convert fuel flow to $\text{kg/s}$ (divide $\text{kg/h}$ by 3600) so $Q_s$ is in kW; convert hp to kW using $1\ \text{hp} = 0.746\ \text{kW}$.
+  3. If an engine-driven exciter is stated, add $P_{\text{exciter}}$ to $EP/e_g$ to get total $BP$.
+  4. Use $\text{HR} = 3600/e$ (SI) and $\text{SFC} = \text{HR}/Q_h$ at the exact same power level (indicated, brake, or combined).
+**Traps & conventions.** Never divide by $e_m$ when going from $IP$ to $BP$ ($IP > BP > EP$). Keep thermal efficiency ($P/Q_s$) distinct from engine efficiency ($e_{\text{th}}/e_{\text{Diesel}}$).
+**Sanity check.** Combined thermal efficiency for a diesel generator sits near 30 to 45 %, so combined heat rate sits near 8000 to 12,000 kJ/kWh (never below 3600 kJ/kWh).
+
+### Pattern 2: Piston displacement ($V_D$) and mean effective pressure
+**Spot it.** Givens include bore $\times$ stroke ($D \times L$), cylinder count $n_c$, rpm $N$, two-stroke or four-stroke, indicator card area/length/spring scale, or dynamometer torque.
+**3-Minute Steps.**
+  1. Put $D$ and $L$ in metres (bore is always first) and $N$ in rev/s ($\text{rpm}/60$).
+  2. Compute $V_D = (\pi/4)D^2 L N_{\text{eff}} n_c n_p$, using $N_{\text{eff}} = N/2$ for four-stroke and $N_{\text{eff}} = N$ for two-stroke.
+  3. For double-acting engines with rod diameter $d$ given, compute head-end $V_{D,h}$ with $D^2$ and crank-end $V_{D,c}$ with $(D^2 - d^2)$ separately.
+  4. Link pressure to power via $IP = p_{mi}V_D$ and $BP = p_{mb}V_D = 2\pi T N$, with $p_{mi} = A_c S_c / L_c$.
+**Traps & conventions.** Forgetting the $/2$ on four-stroke engines doubles $V_D$ and halves MEP. Convert $\text{kgf/cm}^2$ to kPa with $98.0665$ and $\text{kgf}$ on a brake arm to kN with $0.00981$.
+**Sanity check.** Naturally aspirated BMEP is roughly 600 to 900 kPa; turbocharged BMEP is roughly 1200 to 2500 kPa.
+
+### Pattern 3: Morse test and motoring test for friction power
+**Spot it.** Multi-cylinder engine brake power or torque is given with all cylinders firing and with one cylinder cut out, or a motoring kW is given with fuel shut off.
+**3-Minute Steps.**
+  1. For a Morse test at constant speed: $IP_{(1)} = BP_{\text{all}} - BP_{\text{one cut}}$.
+  2. Sum all cylinder $IP$ values (or multiply by $n_c$ if identical) to get total $IP$, then $FP = IP - BP_{\text{all}}$.
+  3. For a motoring test: set $FP = P_{\text{motor}}$, then $IP = BP + FP$.
+  4. Compute $e_m = BP/IP$.
+**Traps & conventions.** Do not subtract $FP$ from $BP$; indicated power is always larger ($IP = BP + FP$).
+**Sanity check.** Mechanical efficiency at full load normally falls between 75 % and 90 %.
+
+### Pattern 4: Fuel gravity correction and barrel/gallon cost problems
+**Spot it.** Hydrometer reading at temperature $t \ne 15.6\ ^\circ\text{C}$, fuel rated in ${}^\circ\text{API}$, or consumption given in barrels/gallons per day or per kWh.
+**3-Minute Steps.**
+  1. Correct warm hydrometer reading to 15.6 °C: $SG_{15.6} = SG_t / [1 - 0.00072(t - 15.6)]$ (note ALCO keys use 0.0007).
+  2. Convert ${}^\circ\text{API} = 141.5/SG_{15.6} - 131.5$ and $Q_h = 41{,}130 + 139.6({}^\circ\text{API})$.
+  3. Convert volume using US measures: $1\ \text{bbl} = 42\ \text{US gal}$, $1\ \text{US gal} = 3.785\ \text{L}$, and $m_f = V_{\text{L}} \cdot SG$ (kg).
+  4. When fuel is priced at 15.6 °C but metered warm at $t$, shrink the billed volume by $V_{15.6} = V_t (SG_t / SG_{15.6})$.
+**Traps & conventions.** Never plug warm $SG_t$ straight into the API formula, and always use US gallons (3.785 L) rather than imperial gallons (4.546 L).
+**Sanity check.** Diesel fuel oil typically has $SG_{15.6} \approx 0.82$ to $0.92$ (22 to 40 ${}^\circ\text{API}$) and $Q_h \approx 44{,}000$ to $46{,}000\ \text{kJ/kg}$.
+
+### Pattern 5: Heat balance and waste heat recovery
+**Spot it.** Givens include cooling-water $\Delta t_w$, exhaust temperature $t_g$, air-fuel ratio, percent heat losses, or WHRB steam pressure and feedwater temperature.
+**3-Minute Steps.**
+  1. Find heat supplied $Q_s = \dot m_f Q_h$ (kW).
+  2. Compute exhaust gas mass flow $\dot m_g = (A/F + 1)\dot m_f$ and exhaust loss $\dot m_g c_{pg}(t_g - t_a)$.
+  3. For cooling flow, solve $\dot m_w = Q_{\text{cool}} / [c_w \Delta t_w]$ (in English units, $\dot V_w = [\dot m_w (\text{lb/min}) / 62.4] \times 7.481\ \text{gpm}$).
+  4. For a WHRB, look up $h_s$ and $h_f$ in the steam tables and solve $\dot m_s = Q_{\text{rec}} / (h_s - h_f)$.
+**Traps & conventions.** Jacket-water loss percentage is a fraction of **heat supplied $Q_s$**, not brake power. WHRB recovery percentage applies to the **exhaust loss** rather than the total fuel energy.
+**Sanity check.** Exhaust loss is roughly 25 to 30 % of $Q_s$, and cooling loss is roughly 25 to 32 % of $Q_s$.
+
+### Pattern 6: Engine operation at altitude
+**Spot it.** Sea-level rating moved to a higher elevation (m or ft) or lower barometric pressure ($P_2, T_2$).
+**3-Minute Steps.**
+  1. If $e_m$ and site $(P_2, T_2)$ are given (engine-constants method): find $IP_1 = BP_1/e_m$, lock $FP = IP_1 - BP_1$, scale $IP_2 = IP_1 (P_2/P_1)(T_1/T_2)$, then $BP_2 = IP_2 - FP$ (with $T$ in Kelvin).
+  2. If only elevation $h$ (convert m to ft by $/0.3048$) is given: compute $B = 29.92 - h/1000$ in Hg and $T = 520 - 3.6h/1000\ ^\circ\text{R}$.
+  3. Apply $P = P_s(B/29.92)$ for pressure effect alone, or $P = P_s(B/29.92)\sqrt{520/T}$ for standard pressure-and-temperature correction.
+**Traps & conventions.** Keep $FP$ constant so $BP_2 = IP_2 - FP$ (do not multiply $IP_2$ by sea-level $e_m$). Remember that some Philippine reviewers print $\sqrt{T/520}$ inverted; check both if choices cluster tightly.
+**Sanity check.** At 1500 to 2000 m, naturally aspirated power falls roughly 15 to 22 %, and BSFC rises because $\dot m_f$ stays constant while $BP$ drops.
 
 ---
 
@@ -1132,7 +1304,7 @@ The temperature correction is small beside the pressure correction; the colder a
 | Heat supplied | $Q_s = \dot m_f Q_h$ | kW |
 | Heating value of fuel oil | $Q_h = 41{,}130 + 139.6\,°\text{API}$; $Q_h = 51{,}716 - 8{,}793.8\,SG^2$ | kJ/kg |
 | Air-fuel ratio | $\dot m_a/\dot m_f$, $\dot m_a = P\dot V_a/(RT)$ | kg/kg |
-| Displacement | $V_D = \frac{\pi}{4}D^2 L N n_c n_p$; four-stroke: $N/2$ | m³/s |
+| Displacement | $V_D = \frac{\pi}{4}D^2 L N n_c n_p$; four-stroke: $N/2$; double-acting with rod $d$: $\frac{\pi}{4}[D^2+(D^2-d^2)]LNn_c$ | m³/s |
 | Piston speed | $2LN$ | m/s |
 | IMEP from the card | $p_{mi} = A_c S_c/L_c$ | kPa |
 | Indicated power | $IP = p_{mi}V_D$ | kW |
@@ -1146,8 +1318,8 @@ The temperature correction is small beside the pressure correction; the colder a
 | Diesel cycle efficiency | $e = 1 - \dfrac{1}{r_k^{k-1}}\left[\dfrac{r_c^k - 1}{k(r_c - 1)}\right]$ | |
 | Volumetric efficiency | $e_v = V_a/V_D$, $V_a = \dot m_a RT/P$ | |
 | Specific fuel consumption | $3600\,\dot m_f/(IP, BP\ \text{or}\ EP)$ | kg/kWh |
-| Heat rate | $3600\,\dot m_f Q_h/(\text{power}) = 3600/e$ | kJ/kWh |
-| Generator speed | $N = 120f/P$ | rpm |
+| Heat rate | $3600\,\dot m_f Q_h/(\text{power}) = 3600/e$ (SI); $2545/e$ (Btu/hp·h) | kJ/kWh |
+| Generator speed & gear ratio | $N_{\text{gen}} = 120f/P$; speed ratio $= N_{\text{eng}}/N_{\text{gen}}$ | rpm |
 | Mass balance | $\dot m_a + \dot m_f = \dot m_g$ | kg/s |
 | Cooling loss | $\dot m_w c_w(t_2 - t_1)$ | kW |
 | Exhaust loss | $\dot m_g c_{pg}(t_g - t_a)$ | kW |
@@ -1179,7 +1351,7 @@ Constants: 1 hp = 0.746 kW; 1 kgf/cm² = 98.0665 kPa; 1 kg on a brake arm = 0.00
 12. **Typical diesel heat balance: 34 % brake, 30 % cooling, 26 % exhaust, 10 % other.**
 13. **Synchronous speed $N = 120f/P$;** 60 Hz in the Philippines.
 14. **Pressure effect alone means $B/29.92$ and nothing else.** ALCO No. 25 asks for it and keys a temperature-only answer (Worked Example 20).
-15. **The choices in ALCO No. 9 carry mixed units** (m³/s and kg/s) for a displacement question. The worked value, 2.262 m³/s, is the volume swept by the power strokes per second, not an air flow.
+15. **The choices in ALCO No. 9 carry mixed units** (m³/s and kg/s) for a displacement question; the worked value, 2.262 m³/s, represents swept piston volume per second rather than mass air flow.
 16. **ALCO No. 6 prints 173.52 kW in both choice A and choice B;** the worked value is right (173.5 kW).
 17. **A gallon in ALCO is the US gallon of 3.785 L.** An imperial gallon (4.546 L) would change Nos. 20, 35, 39, 41 and 49.
 18. **Friction power stays constant** across load and altitude items (Nos. 8 and 36), so $BP_2 = IP_2 - FP$ and not $e_m IP_2$.
@@ -1252,9 +1424,9 @@ Constants: 1 hp = 0.746 kW; 1 kgf/cm² = 98.0665 kPa; 1 kg on a brake arm = 0.00
 | 322 | Typical heat balance; closed cooling system; waste heat recovery boiler | §8.1 to §8.3 (figures 9.8-11, 9.8-12) |
 | 323 to 324 | Waste heat boiler balance and efficiency; engine at high altitude | §8.3, §9; footnote alt-temp |
 
-**Mallare, 04 Diesel Power Plant Performance Analysis Problems** — the ten handout problems (Worked Examples 1 to 6 and 11 to 14); its bonus problem on the ideal Diesel cycle with variable specific heats belongs with [[Gas Power Cycles]].
+**Mallare, 04 Diesel Power Plant Performance Analysis Problems:** the ten handout problems (Worked Examples 1 to 6 and 11 to 14); its bonus problem on the ideal Diesel cycle with variable specific heats belongs with [[Gas Power Cycles]].
 
-**Superseded Variable Load and Diesel 1-Day Reading Pack (afternoon)** — problems 7 to 10 carried over; problems 1 and 5 corrected; problems 2, 3, 4 and 6 worked in full.
+**Superseded Variable Load and Diesel 1-Day Reading Pack (afternoon):** problems 7 to 10 carried over; problems 1 and 5 corrected; problems 2, 3, 4 and 6 worked in full.
 
 **ALCO PIPE problem-and-solution book, Diesel Power Plant (printed pp. 158 to 187)**
 
@@ -1263,6 +1435,20 @@ Constants: 1 hp = 0.746 kW; 1 kgf/cm² = 98.0665 kPa; 1 kg on a brake arm = 0.00
 | 158 to 176 | Diesel Power Plant Nos. 1 to 35 (selections: Nos. 1, 8, 10, 14, 20, 24 to 25, 29, 34 to 35) | §7.1, §7.4, §7.7, Appendix A Quick facts; §8.2 Worked Example 18 (No. 35); §9 Worked Example 20 (Nos. 24 to 25); No. 8 matches Worked Example 13 |
 | 175 to 183 | Nos. 36 to 47 | §7.11 Worked Examples 16 and 17 (Nos. 39, 41), Worked Example 15 (No. 44); §8.2 Worked Example 18 (No. 45); §8.3 Worked Example 19 (No. 38); Nos. 36, 37, 46, 47 match Worked Examples 14, 12, 7, 11 |
 | 184 to 187 | Nos. 48 to 51 | §7.1 Quick fact (No. 48); §7.11 note and footnote d49 (No. 49); Appendix A Quick fact (No. 50) |
+
+**Additional reviewer sources integrated in retrofit**
+
+| Source | Pages | Content | Placed in |
+|---|---|---|---|
+| Labra, *Power Plant Engineering* | 27 to 31 | Heat-rate shortcuts, plant capacity range, Diesel vs. Otto heat balance, instrumentation & terminology, supercharging, cylinder specs | §1, §2, §3, §4, §5, §7.9, §8.1 (Figure 9.8-17) |
+| AERC Day 15 Handout | 1 to 4 | Double-acting displacement with piston rod deduction, performance summary, altitude relations | §7.3, Appendix A |
+| PIPE Reviewer Lesson Day 8 | 11 to 25 | General layout, performance formulas, speed-reduction gear ratio example (p. 24), motoring friction test example (p. 25) | §7.11 (Worked Examples 21 to 22), footnote day8-gear |
+| *PIPE Reviewer - Summarized* | 23 | SI/English heat-rate shortcuts, SG temperature correction, power cascade | §7.9, Appendix A |
+
+**Figures in `Images/` (all `.webp`)**
+
+- Existing source figures converted to `.webp`: `9.8-01-diesel-plant-layout.webp` through `9.8-15-pressure-crank-angle-ignition-delay.webp`.
+- Added retrofit figures: `9.8-16-diesel-vs-steam-comparison.webp` (§6 plant comparison) and `9.8-17-heat-balance-comparison.webp` (§8.1 Diesel vs. Otto heat balance).
 
 ---
 
@@ -1309,3 +1495,5 @@ Constants: 1 hp = 0.746 kW; 1 kgf/cm² = 98.0665 kPa; 1 kg on a brake arm = 0.00
 [^d49]: With the stated 95 % the indicated power is $3000/(0.90 \times 0.95) = 3509$ kW and $e_{ti} = 53.7\ \%$, which is not among the choices (55, 60, 65, 70 %). The keyed 60 % (choice B) needs a mechanical efficiency of 85 %. If this appears on the board, the choices decide; the reasoning is the printed one.
 
 [^d25]: Section 9 explains why the handout form $\sqrt{T/520}$ is the inverse of the standard correction $\sqrt{520/T}$. The key's No. 25 goes further: it drops the pressure factor altogether, so its 982.8 kW is a number that no form of the correction gives. Choice B, 823 kW, is the nearest to the handout form (821.2 kW); the pressure-alone value 835.5 kW is the correct answer to the question as written.
+
+[^day8-gear]: PIPE Reviewer Lesson Day 8 (p. 24) prints the answer as 2.6; computing $N_{\text{eng}} = 500/[2\pi(2)] \times 60 = 2387.3\ \text{rpm}$ and dividing by $N_{\text{gen}} = 120(60)/8 = 900\ \text{rpm}$ gives 2.65.

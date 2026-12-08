@@ -9,19 +9,13 @@ Every topic placed after the topics it needs. Built by `QBank App\tools\topic_we
 
 Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.
 
-Placed: 211 topics (204 with a pack, 7 planned). Packs not placed yet (no `needs:`): 0.
+Placed: 211 topics (210 with a pack, 1 planned). Packs not placed yet (no `needs:`): 0.
 
 ## Next to write
 
 Planned topics whose needs all have packs:
 
 - **Advanced math: matrices, vectors & complex numbers** (Advanced Mathematics for ME)
-- **Energy storage & grid integration** (Renewable Energy and Energy Management)
-- **Robotics kinematics, dynamics & control** (Mechatronics Engineering)
-- **Modeling, stability & PID controllers** (Control Engineering)
-- **OSH legislation, HIRAC & industrial hygiene** (Basic Occupational Safety and Health)
-- **Nuclear energy & advanced reactors** (Renewable Energy and Energy Management)
-- **Micro-hydro, geothermal, biomass & ocean energy** (Renewable Energy and Energy Management)
 
 ## Level 0
 
@@ -187,7 +181,7 @@ Planned topics whose needs all have packs:
 | [[Fluid Statics, Flow and Pipe Losses]] | Fluid Mechanics | PIPE | [[Fluid Statics]], [[Pipe Flow, Losses and Networks]] | yes |
 | [[Open Channel Flow and Flow Measurement]] | Fluid Mechanics | PIPE | [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Pipe Flow, Losses and Networks]] | yes |
 | [[Conduction, Convection, Radiation and Heat Exchangers]] | Heat Transfer | PIPE | [[First Law for Open Systems (Control Volumes)]], [[Pipe Flow, Losses and Networks]], [[External Flow, Boundary Layers, Drag and Lift]], [[First-Order ODEs]] | yes |
-| Energy storage & grid integration | Renewable Energy and Energy Management | PIPE | [[Power transmission & distribution]], [[Electrochemistry and Corrosion]] | planned |
+| [[Energy storage & grid integration]] | Renewable Energy and Energy Management | PIPE | [[Power transmission & distribution]], [[Electrochemistry and Corrosion]] | yes |
 | [[Thermodynamic Properties and Processes of Gases and Vapors]] | Thermodynamics 1 | PIPE | [[Equations of State; Ideal and Real Gases]], [[Energy, Work, Heat, and the First Law for Closed Systems]], [[Entropy]] | yes |
 | [[Introductory Compressible Flow]] | Thermodynamics 2 | PIPE | [[First Law for Open Systems (Control Volumes)]], [[Fluid Kinematics, Bernoulli, Energy and Momentum]], [[Entropy]] | yes |
 | [[Thermodynamic Property Relations]] | Thermodynamics 2 | PIPE | [[Entropy]], [[Partial Differentiation]] | yes |
@@ -203,11 +197,11 @@ Planned topics whose needs all have packs:
 | [[Phase Diagrams, Phase Transformations and Heat Treatment]] | Materials Science and Engineering | MDSP | [[Imperfections and Diffusion in Solids]], [[Mechanical Properties, Dislocations and Strengthening]] | yes |
 | [[Deflection of Beams]] | Mechanics of Deformable Bodies | MDSP | [[Bending]], [[Foundations of Integration]], [[Techniques of Integration]] | yes |
 | [[Transverse Shear]] | Mechanics of Deformable Bodies | MDSP | [[Bending]] | yes |
-| Robotics kinematics, dynamics & control | Mechatronics Engineering | MDSP | [[Position, Velocity and Acceleration Analysis]], [[Control systems]], [[Actuators, power electronics & drives]] | planned |
+| [[Robotics kinematics, dynamics & control]] | Mechatronics Engineering | MDSP | [[Position, Velocity and Acceleration Analysis]], [[Control systems]], [[Actuators, power electronics & drives]] | yes |
 | [[Vibrations]] | Vibration Engineering | MDSP | [[Rotation & rigid-body dynamics]], [[Applications of Higher-Order ODEs]] | yes |
 | [[Psychrometrics and Air Conditioning Processes]] | Air-conditioning and Ventilation Systems | PIPE | [[Equations of State; Ideal and Real Gases]], [[First Law for Open Systems (Control Volumes)]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
 | [[Fuels and Their Properties]] | Combustion Engineering | PIPE | [[Hydrocarbons, Engineering Materials, and Fuels]], [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
-| Modeling, stability & PID controllers | Control Engineering | PIPE | [[Control systems]], [[Systems of ODEs]] | planned |
+| [[Modeling, stability & PID controllers]] | Control Engineering | PIPE | [[Control systems]], [[Systems of ODEs]] | yes |
 | [[Compressors]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Thermodynamic Properties and Processes of Gases and Vapors]] | yes |
 | [[Hydraulic Turbines]] | Fluid Machineries | PIPE | [[Turbomachinery Fundamentals]], [[Open Channel Flow and Flow Measurement]] | yes |
 | [[Positive Displacement Pumps]] | Fluid Machineries | PIPE | [[Pumps]] | yes |
@@ -305,7 +299,7 @@ Planned topics whose needs all have packs:
 | [[Brakes]] | Machine Design 2 | MDSP | [[Clutches]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
 | [[Internal Combustion Engine Parts]] | Machine Design 2 | MDSP | [[Shaft Design]], [[Gas Power Cycles]], [[Sliding Contact Bearings]] | yes |
 | [[V-belt, Rope and Chain Drives]] | Machine Design 2 | MDSP | [[Flat Belt Drives and Pulleys]] | yes |
-| OSH legislation, HIRAC & industrial hygiene | Basic Occupational Safety and Health | MESL | [[Fire protection & industrial safety]] | planned |
+| [[OSH legislation, HIRAC & industrial hygiene]] | Basic Occupational Safety and Health | MESL | [[Fire protection & industrial safety]] | yes |
 | [[Compressed Air and Industrial Gas Systems]] | Industrial Plant Engineering | PIPE | [[Air Compressors]], [[Piping Systems]] | yes |
 | [[Industrial Energy Management and Maintenance Engineering]] | Industrial Plant Engineering | PIPE | [[Piping Systems]], [[Steam Power Plant Layout, Circuits and Components]], [[Managing Engineering Operations and Innovation]] | yes |
 | [[Unit Operations and Industrial Process Equipment]] | Industrial Plant Engineering | PIPE | [[Fluid Properties and Fundamentals]], [[Pipe Flow, Losses and Networks]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
@@ -319,7 +313,7 @@ Planned topics whose needs all have packs:
 |---|---|---|---|---|
 | [[Major Process Industries and Industrial Plants]] | Industrial Plant Engineering | PIPE | [[Unit Operations and Industrial Process Equipment]], [[Steam Power Plant Layout, Circuits and Components]] | yes |
 | [[Steam Prime Movers (Nozzles, Turbines and Engines)]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Generators (Boilers)]], [[Introductory Compressible Flow]] | yes |
-| Nuclear energy & advanced reactors | Renewable Energy and Energy Management | PIPE | [[Non-conventional and Nuclear Power Plants]] | planned |
+| [[Nuclear energy & advanced reactors]] | Renewable Energy and Energy Management | PIPE | [[Non-conventional and Nuclear Power Plants]] | yes |
 
 ## Level 18
 
@@ -332,5 +326,5 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
-| Micro-hydro, geothermal, biomass & ocean energy | Renewable Energy and Energy Management | PIPE | [[Hydroelectric Power Plants]], [[Geothermal Power Plants]], [[Combustion and Flue Gas Analysis]] | planned |
+| [[Micro-hydro, geothermal, biomass & ocean energy]] | Renewable Energy and Energy Management | PIPE | [[Hydroelectric Power Plants]], [[Geothermal Power Plants]], [[Combustion and Flue Gas Analysis]] | yes |
 

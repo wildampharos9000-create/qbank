@@ -45,12 +45,12 @@ needs:
 # Steam Power Plant Layout, Circuits and Components
 
 > [!abstract] Overview
-> - **What a steam power plant does:** converts the chemical energy of a fuel into electrical energy through heat, steam, and shaft work, on a modified Rankine cycle.
+> - **What a steam power plant does:** converts fuel chemical energy into electrical energy through combustion heat, high-pressure steam, and turbine shaft work on a modified Rankine cycle.
 > - **Overall plant efficiency and heat rate:** the product of the stage efficiencies, and the fuel energy spent per kilowatt-hour.
 > - **Layout:** the typical plant layout, the general layout of a coal-fired unit with its 27 labelled parts, and the flow diagram.
 > - **The four main circuits:** coal and ash, air and flue gas, feedwater and steam, cooling water; what enters and leaves each and the order of equipment along each path.
 > - **The major components and their functions:** boiler, superheater and reheater, steam turbine, generator, condenser, cooling tower, boiler feed pump, draught system, economizer, air preheater, deaerator, feedwater heaters.
-> - **Board-level quantities met here:** generator speed $N = 120f/p$, condenser efficiency, cooling tower range and approach, coal and cooling-water flow estimates.
+> - **Board-level quantities met here:** generator speed $N = 120f/p$, condenser efficiency, cooling tower range and approach, and coal and cooling-water flow estimates.
 > - **Advantages and disadvantages** of the steam power plant against other plant types.
 
 **Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.0 Steam Power Plant* (NEUST ME 414, 37 slides) and pages 1 to 4 of its *Problem Solving* handout (cited as L2.0 PS); Engr. Darren Efren D.C. Mallare, *02 Steam Power Plant v1.1*, slides 2 to 23 (cited as Mallare Deck 2). The boiler-performance half of the Mallare deck (slides 25 to 59) and the boiler part of the L2.0 PS handout are in [[Steam Generators (Boilers)]].
@@ -66,7 +66,7 @@ needs:
 | Draught fans and chimney | [[Draft Systems and Chimneys]], [[Fans and Blowers]] |
 | Coal, combustion, flue gas | [[Fuels and Their Properties]], [[Combustion and Flue Gas Analysis]] |
 
-**Assumed background.** The simple Rankine cycle and the open feedwater heater ([[Vapor and Combined Power Cycles]]); saturation temperature and pressure from the steam tables ([[Properties of Pure Compressible Substances]]); $\dot Q = \dot m c_p \Delta T$ for a liquid stream.
+**Assumed background.** Prime movers, overall energy conversion efficiency $\eta_{\text{overall}}$, and plant-type duty comparisons ([[Introduction to Power Plants]]); steam distribution headers, pipe schedules, gate/globe/check/relief valves, steam traps, and pipe color codes ([[Piping Systems]]); the simple Rankine cycle and open feedwater heater ([[Vapor and Combined Power Cycles]]); saturation properties from the steam tables ([[Properties of Pure Compressible Substances]]); and $\dot Q = \dot m c_p \Delta T$ for a liquid stream.
 
 ---
 
@@ -81,14 +81,14 @@ needs:
 
 A steam power plant is built for one or both of two products *(Agulan L2.0, slide 5)*:
 
-1. **Electric power**, the utility case.
-2. **Process steam** for industries such as textiles, food manufacturing and paper mills. A plant that delivers both from the same steam is a cogeneration plant; its analysis is in [[Vapor and Combined Power Cycles]].
+1. **Electric power** for utility grid generation.
+2. **Process steam** for industries such as textiles, food manufacturing, and paper mills; a plant that delivers both electricity and process heat from the same steam is a cogeneration plant (analyzed in [[Vapor and Combined Power Cycles]]).
 
 ### 1.2 Working principle
 
-A steam power plant works on the **Rankine cycle**. Steam is raised in a boiler by burning fuel and drives a steam turbine; the turbine converts the heat energy of the steam into mechanical energy, and the generator converts that into electricity. The steam leaving the turbine is condensed in the condenser, and the condensate is returned to the boiler by the feed pump *(Agulan L2.0 PS, p. 2)*. The deck states the basis more precisely as the **modified Rankine cycle**, meaning the Rankine cycle with superheat, reheat and regenerative feedwater heating added *(Mallare Deck 2, slide 2)*.
+A steam power plant works on the **Rankine cycle**. Steam is raised in a boiler by burning fuel and drives a steam turbine; the turbine converts the heat energy of the steam into mechanical energy, and the generator converts that into electricity. The steam leaving the turbine is condensed in the condenser, and the condensate is returned to the boiler by the feed pump *(Agulan L2.0 PS, p. 2)*. More specifically, modern stations run on the **modified Rankine cycle**, which adds superheating, reheating, and regenerative feedwater heating to the simple Rankine cycle *(Mallare Deck 2, slide 2)*.
 
-![[9.2-02-principle-of-steam-power-plant.png|700]]
+![[9.2-02-principle-of-steam-power-plant.webp|700]]
 *Principle of the steam power plant: fuel supply, steam generation plant (boiler), electricity generation plant (turbine, generator, condenser) and cooling tower. Agulan L2.0, slide 6.*
 
 Reading the figure from left to right: fuel and air enter the furnace; the water in the tube coils is evaporated and the steam collects in the drum at the top of the boiler; the steam passes to the turbine, which turns the generator; the turbine exhaust is condensed in the condenser below the turbine, and the condensate is pumped back into the boiler tubes. The second loop on the right is the cooling water, pumped from the cooling tower basin through the condenser and back to the tower spray.
@@ -105,8 +105,8 @@ Energy passes through five forms in a fixed order, and each change of form is do
 | 4 | Mechanical energy of the shaft | Rotation of the rotor | Turbine shaft and coupling |
 | 5 | Electrical energy | Electromagnetic induction | Generator |
 
-![[9.2-01-energy-conversion-chain.png|450]]
-*Fuel, boiler, steam turbine, generator, electricity. Agulan L2.0 PS, p. 1.*
+![[9.2-01-energy-conversion-chain.webp|450]]
+*Energy conversion chain from fuel combustion in the boiler to electrical output at the generator terminals. Agulan L2.0 PS, p. 1.*
 
 $$\text{Fuel} + \text{Air} \xrightarrow{\text{furnace}} \text{Heat} \xrightarrow{\text{boiler}} \text{Steam} \xrightarrow{\text{turbine}} \text{Shaft work} \xrightarrow{\text{generator}} \text{Electricity}$$
 
@@ -133,7 +133,7 @@ Every stage loses part of the energy passed to it, so the fraction of the fuel e
 The cycle efficiency and the boiler efficiency are different ratios with different denominators, and board items trade on the similarity of the names. The cycle efficiency $w_{\text{net}}/q_A$ treats the heat that reaches the steam as the input and says nothing about the fuel; the boiler efficiency asks what fraction of the fuel energy reached the steam at all. The overall efficiency is the only one of the three whose denominator is the fuel.
 
 > [!example] Worked Example 1. Overall efficiency and heat rate
-> A coal-fired unit has a boiler efficiency of 88 %, an actual cycle thermal efficiency of 42 %, a turbine mechanical efficiency of 98 % and a generator efficiency of 98 %. The coal has a heating value of 25,000 kJ/kg. Find the overall efficiency, the heat rate, and the coal burned per kWh.
+> A coal-fired unit has a boiler efficiency of 88 %, an actual cycle thermal efficiency of 42 %, a turbine mechanical efficiency of 98 % and a generator efficiency of 98 %. The coal has a heating value of 25,000 kJ/kg. Find the overall efficiency, the plant heat rate, and the specific coal consumption per kWh.
 >
 > **Given:** $\eta_b = 0.88$, $\eta_{\text{cycle}} = 0.42$, $\eta_m = 0.98$, $\eta_g = 0.98$, $\text{HV} = 25{,}000\ \text{kJ/kg}$
 >
@@ -167,7 +167,7 @@ The cycle efficiency and the boiler efficiency are different ratios with differe
 > The boiler loses 12 % of the fuel energy and the cycle rejects 58 % of what remains to the condenser; the mechanical and generator losses together remove only about 4 % of the shaft work. The condenser, not the machinery, is where most of the fuel energy leaves the plant.
 
 > [!tip] Quick fact
-> Three efficiencies, three denominators. Cycle efficiency is based on the heat reaching the steam; boiler efficiency on the fuel energy, measuring only the boiler; overall efficiency on the fuel energy, measuring the whole plant.
+> Three efficiencies use two denominators: cycle efficiency divides by the heat reaching the steam, boiler efficiency divides by the fuel energy for the boiler alone, and overall efficiency divides by the fuel energy for the entire station.
 
 ---
 
@@ -175,16 +175,21 @@ The cycle efficiency and the boiler efficiency are different ratios with differe
 
 ### 2.1 Typical layout
 
-A steam power plant is a network of interconnected systems arranged to maximize heat transfer and minimize energy loss. The continuous feedwater and steam loop is supported by external inputs (fuel, air) and outputs (flue gas, cooling water, ash) *(Mallare Deck 2, slide 3)*.
+On a utility station site, the plant splits into three adjoining zones: a tall steel-framed boiler house on one side, an indoor turbine hall housing the turbine-generator shaft and condenser beneath it, and an outdoor cooling tower or river intake structure beside the yard. Heavy insulated steam mains carry high-pressure steam from the boiler roof to the turbine throttle, while large-diameter circulating-water pipes loop underground between the condenser and the cooling towers. If any single link in that layout (fuel feed, draught path, condensate return, or cooling water) plugs or trips, the unit loses load or trips offline.
 
-![[9.2-03-typical-plant-layout.png|750]]
-*Typical layout of a steam power plant: coal and ash handling (left), air preheater, economizer and superheater in the boiler gas path (top), turbine and generator (right), condenser, cooling tower, extraction pump, LP heater and boiler feed pump (bottom). Mallare Deck 2, slide 3; also Agulan L2.0 PS, p. 2.*
+A steam power plant arranges these interconnected systems to maximize heat transfer and minimize energy loss. The continuous feedwater and steam loop is supported by external inputs of fuel and air and outputs of flue gas, cooling water, and ash *(Mallare Deck 2, slide 3)*.
 
-The colours in this figure separate the streams: coal and ash red, flue gas green, steam and feedwater yellow, cooling water blue. The same four streams become the four circuits of Section 3.
+> [!tip] Quick fact
+> Every utility steam station is organized around four interacting streams: coal and ash, air and flue gas, feedwater and steam, and cooling water.
+
+![[9.2-03-typical-plant-layout.webp|750]]
+*Typical layout of a steam power plant showing coal and ash handling on the left, heat recovery exchangers in the boiler gas path at the top, the turbine-generator on the right, and the condenser, cooling tower, extraction pump, LP heater, and boiler feed pump below. Mallare Deck 2, slide 3; also Agulan L2.0 PS, p. 2.*
+
+The colours in this figure separate the four streams: red for coal and ash, green for flue gas, yellow for steam and feedwater, and blue for cooling water. The same four streams become the four circuits of Section 3.
 
 ### 2.2 General layout of a coal-fired power plant
 
-![[9.2-04-coal-fired-plant-general-layout.png|800]]
+![[9.2-04-coal-fired-plant-general-layout.webp|800]]
 *General layout of a coal-fired power plant. Agulan L2.0, slide 28.*
 
 The numbered parts in the figure, grouped by the circuit each belongs to:
@@ -221,15 +226,15 @@ The numbered parts in the figure, grouped by the circuit each belongs to:
 
 ### 2.3 Flow diagram
 
-![[9.2-05-thermal-plant-flow-diagram.png|700]]
+![[9.2-05-thermal-plant-flow-diagram.webp|700]]
 *Flow diagram of a coal-fired (thermal) power plant. Agulan L2.0, slide 29.*
 
 The flow diagram shows the same plant as blocks and arrows. Two details in it are worth locating. First, the electrical side: the alternator carries an **exciter** on its shaft, which supplies the DC field current, and the output passes through the transformer, circuit breakers (CB) and isolators to the **bus-bars** (R, Y, B phases). Second, the water side: a **condensate extraction pump** takes water from the condenser and a separate **feed water pump** delivers it through the **feed water heater** to the boiler, while a **water treatment chamber** supplies make-up water drawn from the river, the same river that supplies the circulating (cooling) water.
 
 ### 2.4 Division into four circuits
 
-![[9.2-06-four-circuit-layout.png|600]]
-*Layout of a steam (thermal) power plant, with the four circuits drawn in different line styles: coal and ash (heavy line), air and flue gas (dashed), water and steam (solid), cooling water (dash-dot). Agulan L2.0, slide 30.*
+![[9.2-06-four-circuit-layout.webp|600]]
+*Layout of a steam (thermal) power plant with the four circuits drawn in distinct line styles: heavy line for coal and ash, dashed for air and flue gas, solid for water and steam, and dash-dot for cooling water. Agulan L2.0, slide 30.*
 
 This is the figure to reproduce from memory. Every piece of equipment in the plant sits on one of the four lines, and two pieces sit where two lines meet: the **boiler**, where the flue gas line gives up its heat to the water and steam line, and the **condenser**, where the water and steam line gives up its heat to the cooling water line. The economizer and air preheater are further meeting points of the flue gas line with the feedwater line and the air line.
 
@@ -246,10 +251,15 @@ The plant is easier to hold as four loops than as one diagram. Each loop carries
 | Feedwater and steam | Water and steam | The working-fluid loop of the Rankine cycle | Make-up water only | Blowdown and leakage only |
 | Cooling water | Circulating water | Remove the latent heat of the exhaust steam in the condenser and hold the condenser vacuum | Make-up water (tower) or river, lake or sea water | Heat to the atmosphere or to the water body |
 
-![[9.2-07-four-circuits-overview.png|600]]
+![[9.2-07-four-circuits-overview.webp|600]]
 *The plant as four circuits. Mallare Deck 2, slide 5.*
 
 ### 3.1 Coal and ash circuit
+
+Outside the boiler house, an open coal yard feeds inclined belt conveyors that lift crushed coal into overhead bunkers inside the plant. From the bunkers, gravimetric feeders drop coal into pulverizing mills that grind it to talcum-powder fineness before primary air blows it into the furnace burners. Bottom ash drops into a water-filled hopper beneath the furnace, while fine fly ash travels with the gas stream until electrostatic precipitators or baghouses trap it before the stack.
+
+> [!tip] Quick fact
+> A 400 MW coal-fired plant burns roughly 5,000 to 6,000 tonnes of coal per day and produces ash at a rate that fills about 10 hectares per year to a depth of 6.5 m *(Agulan L2.0, slide 31)*.
 
 > [!info] Coal and ash circuit
 > The circuit that feeds the boiler with coal from storage and removes the ash produced by combustion to ash storage *(Agulan L2.0 PS, p. 2)*.
@@ -260,13 +270,13 @@ The plant is easier to hold as four loops than as one diagram. Each loop carries
 
 Coal is taken from the storage area (the stack) to the boiler by coal handling equipment such as belt conveyors and bucket elevators. It is pulverized and burned in the furnace, where the flame reaches roughly 1500 to 2000 °C. The ash collects in the ash pit and is removed by ash handling equipment such as belt and screw conveyors *(Agulan L2.0, slide 31)*.
 
-![[9.2-08-coal-and-ash-circuit-flowchart.png|450]]
+![[9.2-08-coal-and-ash-circuit-flowchart.webp|450]]
 *Fuel (coal) and ash circuit: coal delivery, unloading, preparation, transfer, storage, in-plant handling, boiler furnace, ash handling, ash storage. Mallare Deck 2, slide 6.*
 
-![[9.2-09-coal-storage-yard.jpg|450]]
+![[9.2-09-coal-storage-yard.webp|450]]
 *A coal storage yard with reclaiming equipment.*
 
-![[9.2-10-fly-ash-handling-system.png|500]]
+![[9.2-10-fly-ash-handling-system.webp|500]]
 *Ash removal: the submerged bottom ash conveyor below the furnace, and the fly ash collection hoppers, conveyor and storage silo. Mallare Deck 2, slide 6.*
 
 **Why the coal is pulverized.** A fine particle has a much larger surface area per unit mass, so it ignites and burns quickly while suspended in the air stream. Most of the ash from a well-pulverized coal is therefore carried out of the furnace as fly ash, and only a small fraction falls to the hopper as bottom ash. Unburned carbon left in either stream is a boiler loss, taken up in the boiler heat balance of [[Steam Generators (Boilers)]].
@@ -345,7 +355,7 @@ Both follow from an energy balance and a mass balance, as the next example shows
 
 The lesson describes the circuit in this order *(Agulan L2.0, slide 32)*:
 
-1. Air from the atmosphere is heated in the air preheater, taking its heat from the hot flue gases on their way to the chimney.
+1. Air from the atmosphere is heated in the air preheater by the hot flue gases on their way to the chimney.
 2. The hot air enters the boiler and supports the combustion of the fuel.
 3. The flue gases leave the furnace, pass around the boiler tubes and heat the water in them.
 4. The gases pass through a dust collector, which removes dust and solid particles.[^flue-order]
@@ -353,16 +363,16 @@ The lesson describes the circuit in this order *(Agulan L2.0, slide 32)*:
 
 The handout adds that the air is moved by the forced draught fan or the induced draught fan, that dust is removed from the air before it enters the furnace, and that the exhaust gases heat the incoming air in a heat exchanger before they are let off to the atmosphere *(Agulan L2.0 PS, p. 2)*.
 
-![[9.2-11-air-and-flue-gas-circuit.png|750]]
+![[9.2-11-air-and-flue-gas-circuit.webp|750]]
 *Air and flue gas path of a pulverized-coal unit: mill, burners, furnace, superheater and economizer banks, air preheater, precipitator, induced draught fan. Mallare Deck 2, slide 7.*
 
-![[9.2-12-air-and-flue-gas-block-diagram.png|450]]
+![[9.2-12-air-and-flue-gas-block-diagram.webp|450]]
 *Air and flue gas circuit as a block diagram: FD fan, air preheater, boiler, superheater, economiser, dust collector, ID fan, chimney.*
 
-![[9.2-13-balanced-draft-gas-path-with-esp.png|550]]
+![[9.2-13-balanced-draft-gas-path-with-esp.webp|550]]
 *Gas path of a balanced-draught unit with the ESP placed after the air preheater: FD fan, furnace, air preheater, ESP, ID fan, chimney. Agulan L2.0 PS, p. 14.*
 
-**The flue gas gives up its heat in stages.** Leaving the furnace at about 1000 to 1200 °C, the gas heats the superheater and reheater first, then the economizer, then the air preheater, and reaches the stack at about 120 to 180 °C. The order is set by the temperature each heat sink needs: superheated steam is the hottest fluid in the plant and needs the hottest gas; feedwater comes next; combustion air, entering at ambient temperature, can use the coolest gas still available. Whatever heat remains at the stack is the dry flue gas loss, usually the largest single loss in the boiler heat balance.
+**The flue gas gives up its heat in stages.** Leaving the furnace at about 1000 to 1200 °C, the gas heats the superheater and reheater first, then the economizer, then the air preheater, and reaches the stack at about 120 to 180 °C. The order is set by the temperature each heat sink needs: superheated steam is the hottest fluid in the plant and needs the hottest gas; feedwater comes next; combustion air enters at ambient temperature and can still absorb heat from the coolest gas before the stack. Whatever heat remains at the stack is the dry flue gas loss, usually the largest single loss in the boiler heat balance.
 
 > [!tip] Quick fact
 > - Gas path: furnace, superheater and reheater, economizer, air preheater, precipitator, ID fan, chimney.
@@ -379,7 +389,7 @@ The handout adds that the air is moved by the forced draught fan or the induced 
 
 The lesson traces the circuit as follows *(Agulan L2.0, slide 33)*:
 
-1. Superheated steam from the boiler enters the steam turbine. For a large modern unit the main steam is at roughly 540 to 600 °C and 16 to 30 MPa, depending on the class of boiler.[^steam-cond]
+1. Superheated steam from the boiler enters the steam turbine. For a large modern unit, main steam conditions run roughly 540 to 600 °C and 16 to 30 MPa according to boiler class.[^steam-cond]
 2. The steam expands in the turbine and turns the blades. After doing work, its pressure is low and it is wet.
 3. The wet steam is condensed completely in the condenser. The condensate, at 30 to 40 °C, collects in the **hot well**.
 4. Water from the hot well is pumped back to the boiler through the feedwater heaters and the economizer.
@@ -387,7 +397,7 @@ The lesson traces the circuit as follows *(Agulan L2.0, slide 33)*:
 
 The handout adds two points *(Agulan L2.0 PS, pp. 2 to 3)*: the condensate is forced through the **feed water heaters**, where it is heated by steam bled from different points of the turbine; and the steam and water lost by leakage and blowdown are replaced by **make-up water** from an external source, treated before it enters the cycle.
 
-![[9.2-14-feedwater-steam-circuit-and-ts.png|400]]
+![[9.2-14-feedwater-steam-circuit-and-ts.webp|400]]
 *Feedwater and steam circuit (boiler, HP and LP turbines, generator, condenser, feed pumps, feedwater heater) and its T-s diagram. Mallare Deck 2, slide 8.*
 
 This line is the heater train of a reheat-regenerative plant in the order the equipment stands: closed low-pressure heaters, the deaerator as the one open heater, the boiler feed pump immediately after it, closed high-pressure heaters, and the economizer last before the drum. The state-by-state analysis of the same loop, with extraction fractions and cases 1 to 4, is in [[Vapor and Combined Power Cycles]].
@@ -399,6 +409,11 @@ This line is the heater train of a reheat-regenerative plant in the order the eq
 > The **condensate (extraction) pump** lifts water from the hot well to the deaerator; the **boiler feed pump** delivers it from the deaerator to the boiler.
 
 ### 3.4 Cooling water circuit
+
+Beneath the low-pressure turbine sits a massive horizontal shell packed with thousands of small-diameter brass, cupronickel, or titanium tubes. Large circulating-water pumps push cold river, lake, or cooling-tower water through the inside of those tubes while turbine exhaust steam condenses on the outside of the tube bundle. Without continuous cooling-water flow, condenser pressure climbs within seconds, back-pressure rises on the last turbine blades, and the protection system trips the unit.
+
+> [!tip] Quick fact
+> Condenser cooling water rejects roughly 1.5 times the plant's electrical output as low-grade heat, requiring about 36 kg/s per MW generated (around 250 times the coal mass flow rate).
 
 > [!info] Cooling water circuit
 > The circuit that circulates cooling water through the condenser tubes to condense the turbine exhaust, and then rejects that heat to a river, lake or sea, or to the atmosphere through a cooling tower *(Mallare Deck 2, slide 9)*.
@@ -412,7 +427,7 @@ Plenty of water is needed to condense the exhaust steam, so the water is taken f
 | Once-through (open) | Water drawn from a river, lake or sea, passed once through the condenser, returned warmer | Sites on large water bodies, including most coastal plants |
 | Closed (recirculating) | Water cooled in a cooling tower or spray pond and reused; only evaporation, drift and blowdown are replaced | Inland sites with limited water |
 
-![[9.2-15-cooling-water-circuit.png|650]]
+![[9.2-15-cooling-water-circuit.webp|650]]
 *Cooling water circuit: LP steam condensed in the condenser, warm water sprayed over the packing of the tower, basin, make-up and blowdown. Mallare Deck 2, slide 9.*
 
 The circuit is described as maintaining the **vacuum** at the turbine exhaust, and that is its main job. The saturation pressure of the condensing steam is fixed by the temperature at which the condenser can reject heat. Cooler water gives a lower condensing temperature, a lower back pressure, and more work from every kilogram of steam. If the cooling water circuit fails, the condenser pressure rises and the turbine must be unloaded.
@@ -453,7 +468,7 @@ The circuit is described as maintaining the **vacuum** at the turbine exhaust, a
 > > [!success] Answer
 > > $\dot Q_R = 605.7\ \text{MW}$; $\dot m_{cw} = 14{,}470\ \text{kg/s}$ (about $14.5\ \text{m}^3/\text{s}$, or $1.25$ million m³ per day).
 >
-> The condenser rejects 1.5 times the electrical output, and the cooling water flow is about 36 kg/s for every megawatt generated, roughly 250 times the coal flow by mass. This is why a steam plant is sited on a river, lake or coast, and why a closed circuit with towers is needed where the water body is small.
+> The condenser rejects 1.5 times the electrical output, and the cooling water flow is about 36 kg/s for every megawatt generated, roughly 250 times the coal flow by mass. This large water demand explains why steam plants are sited beside rivers, lakes, or coasts, or use closed-loop cooling towers where natural water is scarce.
 
 ### 3.5 Steam cycle problems from the board
 
@@ -739,7 +754,7 @@ The lesson divides the equipment into main parts and heat recovery parts *(Agula
 | | Generator | Converts shaft work into electrical energy |
 | Heat recovery parts | Economizer | Heats feedwater with flue gas leaving the boiler |
 | | Air preheater | Heats combustion air with flue gas leaving the economizer |
-| | Deaerator | Removes dissolved gases from the feedwater; acts as the open feedwater heater |
+| | Deaerator | Removes dissolved gases from the feedwater; is the open feedwater heater |
 | Also listed in the handout | Superheater | Raises the steam above its saturation temperature |
 | | Feedwater heaters | Heat the feedwater with steam bled from the turbine |
 
@@ -752,7 +767,7 @@ The lesson divides the equipment into main parts and heat recovery parts *(Agula
 
 Radiant heat from the flame boils the water in the tubes that line the furnace walls (the water walls). The steam-water mixture rises to the steam drum, where the steam separates from the water, and the saturated steam passes on to the superheater *(Mallare Deck 2, slide 11)*.
 
-![[9.2-16-packaged-fire-tube-boiler.jpg|550]]
+![[9.2-16-packaged-fire-tube-boiler.webp|550]]
 *A packaged fire-tube boiler with its forced-draught burner (red, right) and flue outlet. Agulan L2.0, slide 9. Units of this kind supply process steam in factories; utility plants use water-tube boilers.*
 
 The two basic types differ in which fluid is inside the tubes *(Mallare Deck 2, slide 11)*:
@@ -764,14 +779,14 @@ The two basic types differ in which fluid is inside the tubes *(Mallare Deck 2, 
 | Pressure and capacity | Low pressure, small capacity | High pressure, large capacity |
 | Typical use | Older plants, small industrial and heating plants | All modern utility power plants |
 
-![[9.2-17-water-tube-vs-fire-tube.png|600]]
+![[9.2-17-water-tube-vs-fire-tube.webp|600]]
 *Water-tube boiler (left) and fire-tube boiler (right). Mallare Deck 2, slide 11.*
 
 The pressure limit of the fire-tube boiler comes from the shell. The hoop stress in a cylinder is $\sigma = PD/2t$, so a shell of large diameter needs a very thick wall to hold high pressure. A water-tube boiler puts the high-pressure fluid inside many small tubes, each of which holds the pressure with a thin wall, so it can reach the pressures a large turbine needs. Boiler classification and construction are covered in [[Steam Generators (Boilers)]].
 
 **Subcritical and supercritical boilers.** A **subcritical** boiler works below the critical pressure of water, 22.06 MPa. Heat addition at constant pressure crosses the vapor dome, with a constant-temperature boiling segment, and a drum separates the saturated steam from the water. A **supercritical** boiler works above the critical pressure. There is no liquid-vapor phase change: the fluid passes continuously from compressed liquid to superheated vapor, so there is nothing for a drum to separate, and supercritical boilers are once-through units without a drum.[^flash] Because the heat is added at a continuously rising temperature, the mean temperature of heat addition is higher, and a supercritical unit is a few percentage points more efficient than a subcritical one *(Mallare Deck 2, slide 11)*.
 
-![[9.2-18-subcritical-vs-supercritical-ts.png|550]]
+![[9.2-18-subcritical-vs-supercritical-ts.webp|550]]
 *Subcritical cycle (heat added across the vapor dome) and supercritical cycle (heat added above the critical point C, 374.1 °C). Mallare Deck 2, slide 11.*
 
 > [!tip] Quick fact
@@ -779,27 +794,40 @@ The pressure limit of the fire-tube boiler comes from the shell. The hoop stress
 
 ### 4.2 Superheater and reheater
 
+Hanging in the upper furnace and the first convective pass of the boiler are serpentined alloy-steel tube banks exposed to the hottest combustion gas. Wet or saturated steam leaving the boiler drum enters these thick-walled tubes, absorbs high-temperature heat at nearly constant pressure, and exits to the main steam header as dry superheated vapor. If steam flow stops while firing continues, the tube metal quickly overheats and creeps or ruptures because steam cools the tube wall far less effectively than boiling water.
+
+> [!tip] Quick fact
+> Superheating raises the mean temperature of heat addition and reduces moisture in the last turbine stages, so the LP blades avoid water-droplet erosion *(Agulan L2.0 PS, p. 3)*.
+
 > [!info] Superheater
 > A bank of tubes in the boiler gas path through which the saturated steam from the drum passes, and in which it is heated above its saturation temperature at nearly constant pressure.[^superheater]
 >
-> Superheating raises the mean temperature of heat addition and keeps the steam dry through most of the turbine, reducing moisture at the last stages *(Agulan L2.0 PS, p. 3)*.
+> Superheating raises the mean temperature of heat addition and keeps the steam dry through most of the turbine, so moisture at the last stages stays low *(Agulan L2.0 PS, p. 3)*.
 
 > [!info] Reheater
 > A second bank of tubes in the boiler gas path to which the steam is returned after partial expansion in the HP turbine. The steam is reheated, usually to about the main steam temperature, and then expands in the IP and LP turbines. Its thermodynamic effect is the reheat cycle of [[Vapor and Combined Power Cycles]].
 
+![[9.2-33-superheater-and-reheater-ts.webp|680]]
+*Superheater and reheater placement in the T-s cycle and along the boiler flue-gas path.*
+
 ### 4.3 Steam turbine
+
+Inside a heavy split-casing steel shell on the turbine floor, a forged alloy-steel rotor carries dozens of rings of precision-machined blades whose diameters grow larger from the high-pressure inlet to the low-pressure exhaust. High-pressure steam enters through governor control valves, accelerates through stationary nozzles, and pushes against the moving rotor blades to spin the shaft at 1800 or 3600 rpm. Blade-tip erosion from wet steam at the exhaust end and thermal distortion during rapid start-ups are the main mechanical limits on turbine life.
+
+> [!tip] Quick fact
+> Impulse turbines drop steam pressure only across the stationary nozzles; reaction turbines drop pressure across both stationary and moving blades *(Mallare Deck 2, slide 13)*.
 
 > [!info] Steam turbine
 > A rotary engine that converts the energy of a moving stream of steam into mechanical energy. Its basic element is a wheel or rotor with blades or buckets arranged on its circumference, shaped so that the moving steam exerts a tangential force that turns the wheel *(Agulan L2.0 PS, p. 3)*.
 >
 > Steam at high pressure and temperature is directed onto the turbine blades mounted on the shaft, and the shaft rotates. The steam then flows to the condenser, while the rotary power turns the generator *(Agulan L2.0, slide 10)*.
 
-![[9.2-19-steam-turbine-cutaway.jpg|650]]
-*Cutaway of a steam turbine casing, showing the blade rows on the rotor. Agulan L2.0, slide 11.*
+![[9.2-19-steam-turbine-cutaway.webp|650]]
+*Cutaway of a steam turbine casing with the blade rows mounted on the rotor. Agulan L2.0, slide 11.*
 
 The steam turbine replaced the reciprocating **steam engine** for power generation. In the engine, steam pressure pushes a piston back and forth in a cylinder, and a crankshaft turns the reciprocating motion into rotation. The engine works mainly on the pressure of the steam; it is bulky, heavy and speed-limited, and its efficiency is lower. The turbine first converts the enthalpy of the steam into kinetic energy in nozzles, and the high-velocity jets act on curved blades on the rotor, giving continuous high-speed rotation in a compact machine *(Mallare Deck 2, slide 12)*.
 
-![[9.2-20-steam-turbine-rotor.jpg|500]]
+![[9.2-20-steam-turbine-rotor.webp|500]]
 *A large steam turbine rotor with its blade rows, with a technician for scale. Mallare Deck 2, slide 12.*
 
 The two ways of extracting work from the steam *(Mallare Deck 2, slide 13)*:
@@ -820,7 +848,7 @@ High-pressure steam enters the HP turbine, is usually returned to the boiler for
 >
 > The turbine drives the magnetized rotor (field) inside the stationary stator windings, and the rotating magnetic field induces an alternating current in the stator by Faraday's law *(Mallare Deck 2, slide 14)*.
 
-![[9.2-21-generator-cutaway.jpg|650]]
+![[9.2-21-generator-cutaway.webp|650]]
 *Cutaway of a turbine-driven generator: rotor (field winding), stator core and windings, and the exciter end. Agulan L2.0, slide 21.*
 
 The frequency of the generated voltage is fixed by the speed of the rotor and its number of poles. Since the grid frequency is fixed, the speed of the turbine-generator shaft is fixed as well.
@@ -870,7 +898,7 @@ Generators are cooled according to size *(Mallare Deck 2, slide 14)*:
 | Hydrogen | Medium to large units | Hydrogen has about one fourteenth the density of air, so windage (gas friction) loss is lower, and about seven times the thermal conductivity, so heat removal is better |
 | Water (stator windings) | The largest units | Liquid cooling of the stator conductors is needed to carry the heat away; the rotor is still hydrogen-cooled |
 
-![[9.2-22-generator-installation.jpg|450]]
+![[9.2-22-generator-installation.webp|450]]
 *A large turbine generator installed on its foundation. Mallare Deck 2, slide 14.*
 
 The generator efficiency $\eta_g$ enters the combined turbine-generator efficiencies of [[Steam Prime Movers (Nozzles, Turbines and Engines)]].
@@ -891,7 +919,7 @@ The condenser serves two purposes *(Agulan L2.0, slide 16)*:
 
 When the exhaust steam condenses, its specific volume falls by a factor of more than ten thousand at typical condenser pressures. The condensation itself holds the shell at the low saturation pressure corresponding to the cooling-water temperature; air ejectors or vacuum pumps remove the air that leaks in and the non-condensable gases, which would otherwise accumulate and raise the pressure *(Mallare Deck 2, slide 15)*.
 
-![[9.2-23-surface-condenser.png|600]]
+![[9.2-23-surface-condenser.webp|600]]
 *Surface condenser: exhaust steam enters at the top, cooling water passes through the tube bundle between the water boxes, and the condensate leaves at the bottom. Agulan L2.0, slide 17.*
 
 | | Surface condenser | Jet condenser |
@@ -911,7 +939,7 @@ The surface condenser is a closed heat exchanger and the jet condenser is a dire
 >
 > Example: see Worked Example 5.
 
-The condenser efficiency is the effectiveness of the condenser as a heat exchanger. The vacuum efficiency, the heat balance and the sizing of the condenser are in [[Condensers, Cooling Towers and Feedwater Pumps]].
+The condenser efficiency is the effectiveness of the condenser as a heat exchanger. Vacuum efficiency, heat balance, and condenser sizing are covered in [[Condensers, Cooling Towers and Feedwater Pumps]].
 
 > [!tip] Quick fact
 > - The condenser's first purpose is a **low back pressure** (more turbine work); recovering pure condensate is the second.
@@ -926,7 +954,7 @@ The condenser efficiency is the effectiveness of the condenser as a heat exchang
 
 The tower is needed when the cooling water circuit is closed: the water that has condensed the steam is hot and must be cooled before it is used again *(Agulan L2.0, slide 18)*.
 
-![[9.2-24-cooling-towers.jpg|600]]
+![[9.2-24-cooling-towers.webp|600]]
 *A row of natural-draught hyperbolic cooling towers. Agulan L2.0, slide 19.*
 
 | | Natural draught | Mechanical draught |
@@ -998,10 +1026,15 @@ The tower is needed when the cooling water circuit is closed: the water that has
 
 ### 4.7 Boiler feed pump
 
+On the ground floor directly beneath the elevated deaerator tank sits a heavy multistage centrifugal pump built with a thick barrel casing and an electric motor or auxiliary steam turbine drive. It draws hot saturated water from the deaerator storage tank and boosts it past the high-pressure heaters to full boiler drum pressure to overcome both boiler pressure and piping friction. Because the suction water is near saturation, losing suction head causes flashing and cavitation inside the first impeller stage.
+
+> [!tip] Quick fact
+> The boiler feed pump takes suction from the deaerator and is normally the largest single auxiliary power consumer in a steam plant (roughly 1 to 2 % of turbine work in a subcritical unit).
+
 > [!info] Boiler feed pump
 > The pump that delivers the feedwater to the boiler at boiler pressure. The condensate from the condenser and the make-up water from the water treatment plant together form the total feedwater *(Agulan L2.0, slide 14)*. The feed pump takes the feedwater from the deaerator storage tank and delivers it, through the high-pressure heaters, to the boiler *(Agulan L2.0 PS, p. 4)*.
 
-![[9.2-25-boiler-feed-pump.jpg|450]]
+![[9.2-25-boiler-feed-pump.webp|450]]
 *A multistage centrifugal boiler feed pump with its drive motor. Agulan L2.0, slide 15.*
 
 Boiler feed pumps are almost always **multistage centrifugal pumps**. Each impeller adds head, and several stages in series build up the full boiler pressure. They are driven either by an electric motor (motor-driven, MDBFP) or by a small steam turbine of their own supplied with bled steam (turbine-driven, TDBFP) *(Mallare Deck 2, slide 17)*. A turbine drive avoids converting shaft work to electricity in the generator and back to shaft work in the motor, with the losses of both conversions, so large units usually use it.
@@ -1017,7 +1050,7 @@ A plant has two sets of pumps on the feedwater line, and the board distinguishes
 >
 > The forced draught (FD) fan supplies air from the atmosphere to the boiler at positive pressure; the induced draught (ID) fan, together with the chimney, draws the air and flue gas from the boiler and discharges them to the atmosphere *(Agulan L2.0, slide 12)*.
 
-![[9.2-26-draught-system-schematic.png|600]]
+![[9.2-26-draught-system-schematic.webp|600]]
 *Draught system: boiler, economiser, air preheater, fan and chimney along the gas path. Agulan L2.0, slide 13.*
 
 | Arrangement | Fans | Furnace pressure | Notes |
@@ -1036,6 +1069,11 @@ The balanced-draught setting is a safety measure. With the furnace slightly belo
 
 ### 4.9 Economizer
 
+Positioned in the cooler rear pass of the boiler downstream of the superheater and reheater, the economizer consists of horizontal banks of steel tubes carrying high-pressure feedwater upward while hot flue gas sweeps downward across the outside. It warms liquid feedwater close to saturation temperature before the water enters the boiler drum, cutting thermal shock at the drum and recovering heat that would otherwise exit the stack. If dissolved oxygen remains in the feedwater, internal pitting attacks these tubes first.
+
+> [!tip] Quick fact
+> Every 6 °C rise in feedwater temperature through the economizer improves boiler efficiency by roughly 1 % *(Mallare Deck 2, slide 21)*.
+
 > [!info] Economizer
 > A feedwater heater that takes its heat from the flue gases leaving the boiler *(Agulan L2.0, slide 22)*. It preheats the feedwater before it enters the boiler drum *(Agulan L2.0 PS, p. 3)*.
 >
@@ -1050,10 +1088,10 @@ The economizer lowers the flue gas temperature, and every degree taken out of th
 
 *(Mallare Deck 2, slide 21)*
 
-![[9.2-27-economizer-bare-tube.jpg|500]]
+![[9.2-27-economizer-bare-tube.webp|500]]
 *Bare-tube economizer coils. Mallare Deck 2, slide 21.*
 
-![[9.2-28-economizer-finned-tube.jpg|450]]
+![[9.2-28-economizer-finned-tube.webp|450]]
 *Finned-tube economizer section. Mallare Deck 2, slide 21.*
 
 The economizer and the regenerative feedwater heaters do the same thing at different points: both raise the feedwater temperature before it reaches the boiler. The heaters take the heat from steam bled out of the turbine; the economizer takes it from flue gas on its way to the stack. A real plant has both.
@@ -1074,10 +1112,10 @@ The air preheater recovers the last useful heat in the flue gas. Hot air speeds 
 
 *(Mallare Deck 2, slide 22)*
 
-![[9.2-29-air-preheater-recuperative.png|550]]
+![[9.2-29-air-preheater-recuperative.webp|550]]
 *Recuperative (tubular) air preheater: flue gas through the tubes, air across them, guided by baffles. Mallare Deck 2, slide 22.*
 
-![[9.2-30-air-preheater-regenerative.png|400]]
+![[9.2-30-air-preheater-regenerative.webp|400]]
 *Regenerative (rotary) air preheater: incoming hot gas and fresh air pass through opposite halves of the rotating matrix. Mallare Deck 2, slide 22.*
 
 **The acid dew point sets a limit.** Coal and oil contain sulfur, which burns to SO₂ and partly to SO₃. If a metal surface in the gas path, usually the cold end of the air preheater, falls below the acid dew point of the gas (roughly 120 to 150 °C for typical fuels), sulfuric acid condenses on it and corrodes it. This is why flue gas is not cooled to ambient temperature, even though the stack loss is the largest loss in the boiler.
@@ -1092,7 +1130,7 @@ The air preheater recovers the last useful heat in the flue gas. Hot air speeds 
 >
 > Deaerators are used wherever a boiler raises steam from feedwater, in power plants and throughout the process industries *(Agulan L2.0, slide 26)*.
 
-![[9.2-31-deaerator-cutaway.png|650]]
+![[9.2-31-deaerator-cutaway.webp|650]]
 *Deaerator: the heater (deaerating) section on top, where the feedwater meets the heating steam and the gases are vented, and the storage tank below, from which the boiler feed pumps draw. Agulan L2.0, slide 27.*
 
 The deaerator is an **open feedwater heater**. Steam bled from the turbine is mixed directly with the incoming condensate and heats it to the saturation temperature at the deaerator pressure. At that condition the dissolved gases leave the water and are vented from the top of the vessel.[^henry] The deaerator therefore does two jobs at once: it is one stage of regenerative feedwater heating, and it protects the boiler tubes from oxygen corrosion *(Mallare Deck 2, slide 23)*.
@@ -1104,26 +1142,42 @@ The deaerator is an **open feedwater heater**. Steam bled from the turbine is mi
 
 *(Mallare Deck 2, slide 23)*
 
-![[9.2-32-deaerator-tray-type.png|450]]
+![[9.2-32-deaerator-tray-type.webp|450]]
 *Tray-type deaerator: water enters at the top and falls over the trays; steam enters and rises; the non-condensable gases leave at the vent. Mallare Deck 2, slide 23.*
 
-In the cycle analysis of [[Vapor and Combined Power Cycles]], the open heater is assumed to deliver saturated liquid. For a deaerator this is the operating requirement, not merely a simplification, since the gases are released only when the water reaches saturation.
+In the cycle analysis of [[Vapor and Combined Power Cycles]], the open heater is assumed to deliver saturated liquid. For a deaerator, reaching saturation is a physical requirement rather than a modeling simplification, because dissolved gases escape only at saturation temperature.
 
 > [!tip] Quick fact
 > **The deaerator is the open feedwater heater**, and it stands immediately ahead of the boiler feed pump.
 
 ### 4.12 Feedwater heaters
 
+Arranged along the turbine hall floor in a cascade of increasing pressure, feedwater heaters are cylindrical steel shells that intercept steam bled partway through the turbine and use its latent heat to warm the returning condensate before it reaches the boiler. Low-pressure heaters sit between the condensate extraction pump and the deaerator, while thick-walled high-pressure heaters sit after the boiler feed pump. Without regenerative heaters, the boiler would have to burn extra fuel just to bring cold condensate up to saturation.
+
+> [!tip] Quick fact
+> Open feedwater heaters mix bled steam and feedwater at the same pressure (requiring a pump after each heater); closed heaters keep the two streams separated by tubes so one feed pump can serve several stages.
+
 > [!info] Feedwater heater
 > A heat exchanger that raises the temperature of the feedwater with steam extracted (bled) from various stages of the turbine. The condensate pump delivers the condensate through the low-pressure heaters; the feed pump delivers it through the high-pressure heaters *(Agulan L2.0 PS, p. 4)*.
 
 Feedwater heaters are either **open** (direct contact, the deaerator) or **closed** (shell-and-tube, with the bled steam condensing on the outside of the tubes). Heating the feedwater with bled steam raises the mean temperature of heat addition in the boiler and is the regenerative cycle; the mass balances and the heater arrangements are in [[Vapor and Combined Power Cycles]].
+
+![[9.2-34-open-vs-closed-feedwater-heater.webp|680]]
+*Comparison of an open (direct-contact) feedwater heater and a closed (shell-and-tube) feedwater heater.*
 
 ---
 
 ## 5. Advantages and disadvantages of the steam power plant
 
 *(Agulan L2.0, slides 35 to 36; Agulan L2.0 PS, p. 3)*
+
+When utilities decide how to meet continuous grid demand, a coal-fired steam plant trades lower fuel cost per kilowatt-hour and siting flexibility against heavy water demand, long start-up times, and stack emissions. Because boilers take hours to warm up without thermal shock, steam stations operate best as continuous base-load units rather than peaking plants.
+
+> [!tip] Quick fact
+> Steam plants dominate base-load duty where cheap solid fuel and abundant cooling water are available, whereas diesel and gas-turbine plants serve isolated grids or peak loads.
+
+![[9.2-35-steam-plant-tradeoffs.webp|640]]
+*Typical overall efficiency ranges and grid dispatch roles of steam power plants compared with other prime-mover plants.*
 
 | Advantages | Disadvantages |
 |---|---|
@@ -1169,7 +1223,7 @@ Feedwater heaters are either **open** (direct contact, the deaerator) or **close
 
 > [!question]- 5. Why is the jet condenser rarely used in power plants, when the deaerator, which also mixes steam and water directly, is standard?
 > > [!success]- Answer
-> > The deaerator mixes bled steam with condensate that is already boiler-quality water, so direct contact costs nothing in purity. A jet condenser mixes the turbine exhaust with raw cooling water, so the condensate is contaminated and cannot be returned to a high-pressure boiler without full treatment. The objection is to the purity of the water, not to direct contact.
+> > The deaerator mixes bled steam with condensate that is already boiler-quality water, so direct contact costs nothing in purity. A jet condenser mixes the turbine exhaust with raw cooling water, so the condensate is contaminated and cannot be returned to a high-pressure boiler without full treatment. Direct contact itself is acceptable in a deaerator; a jet condenser is avoided because raw cooling water contaminates the boiler feedwater.
 
 > [!question]- 6. A furnace designed for balanced draught is found running slightly above atmospheric pressure. What is the hazard, and what would you check first?
 > > [!success]- Answer
@@ -1177,7 +1231,54 @@ Feedwater heaters are either **open** (direct contact, the deaerator) or **close
 
 > [!question]- 7. Why is the air preheater the last heat exchanger in the gas path, and why is the flue gas not cooled to near ambient temperature in it?
 > > [!success]- Answer
-> > Each heat sink is matched to the gas temperature it needs. Superheated steam needs the hottest gas, feedwater the next, and combustion air, which enters at ambient temperature, can still take heat from gas that is too cool to heat the feedwater. The gas is not cooled much below about 120 to 150 °C because the cold end of the preheater would then fall below the acid dew point, and sulfuric acid would condense on it and corrode it.
+> > Each heat sink is matched to the gas temperature it needs. Superheated steam requires the highest gas temperature, feedwater takes intermediate-temperature gas, and ambient combustion air can still absorb heat from the coolest gas before the stack. The gas is not cooled much below about 120 to 150 °C because the cold end of the preheater would then fall below the acid dew point, and sulfuric acid would condense on it and corrode it.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Overall plant efficiency, heat rate, and daily fuel or ash mass
+- **Spot it:** Given stage efficiencies ($\eta_b$, $\eta_{\text{cycle}}$, $\eta_m$, $\eta_g$), electrical output $P_e$, and fuel heating value $\text{HV}$; asked for $\eta_o$, heat rate, or fuel/ash rate per day.
+- **3-Minute Steps:**
+  1. Multiply all series efficiencies: $\eta_o = \eta_b\,\eta_{\text{cycle}}\,\eta_m\,\eta_g$.
+  2. Compute heat rate: $\text{HR} = 3600 / \eta_o$ (kJ/kWh).
+  3. Find fuel heat input rate $\dot Q_f = P_e / \eta_o$ (kW), then mass rate $\dot m_f = \dot Q_f / \text{HV}$ (kg/s), and multiply by $86{,}400 / 1000 = 86.4$ for tonnes per day.
+- **Traps & conventions:** Never average efficiencies; always multiply them. Check whether $\eta_b$ already includes combustion efficiency.
+- **Sanity check:** Coal steam plants land between 28 % and 42 % overall efficiency (heat rate roughly 8,500 to 12,800 kJ/kWh).
+
+### Pattern 2: Condenser heat load, cooling-water flow, range, approach, and condenser efficiency
+- **Spot it:** Given plant output $P_e$, $\eta_o$ and $\eta_b$ (or steam flow $\dot m_s$ and exhaust enthalpy $h_2$), plus cooling-water temperatures $T_{cw,\text{in}}$, $T_{cw,\text{out}}$, and $T_{wb}$.
+- **3-Minute Steps:**
+  1. Find condenser heat rejection: either $\dot Q_R = \eta_b(P_e/\eta_o) - P_e$ (from plant balance) or $\dot Q_R = \dot m_s(h_2 - h_f)$.
+  2. Solve cooling-water flow: $\dot m_{cw} = \dot Q_R / (c_p\,\Delta T_{cw})$ with $c_p = 4.187\ \text{kJ/kg}\cdot\text{°C}$.
+  3. Evaluate tower and condenser metrics: $\text{Range} = T_{cw,\text{out}} - T_{cw,\text{in}}$, $\text{Approach} = T_{cw,\text{in}} - T_{wb}$, and $\eta_{\text{cond}} = (T_{cw,\text{out}} - T_{cw,\text{in}}) / (T_{\text{sat}} - T_{cw,\text{in}})$.
+- **Traps & conventions:** Approach uses the cold water leaving the tower ($T_{cw,\text{in}}$ to the condenser), minus wet-bulb temperature $T_{wb}$. Always look up $T_{\text{sat}}$ at the condenser absolute pressure.
+- **Sanity check:** $\dot Q_R$ is typically 1.3 to 1.6 times $P_e$, and $\dot m_{cw}$ is around 35 to 40 kg/s per MW generated.
+
+### Pattern 3: Generator synchronous speed and pole count
+- **Spot it:** Given grid frequency $f$ (60 Hz in the Philippines) and either speed $N$ (rpm) or number of poles $p$.
+- **3-Minute Steps:**
+  1. Use $N = 120f / p$ or solve for $p = 120f / N$.
+- **Traps & conventions:** Number of poles $p$ must always be an even integer (2, 4, 6, ...). Use 60 Hz for Philippine board problems unless 50 Hz is explicitly stated.
+- **Sanity check:** At 60 Hz, a 2-pole turbo-alternator turns at 3,600 rpm and a 4-pole unit at 1,800 rpm.
+
+### Pattern 4: Rankine and reheat cycle efficiency (ALCO board items)
+- **Spot it:** Given boiler/reheat/condenser pressures and temperatures, plus turbine stage efficiency $\eta_T$ if non-ideal.
+- **3-Minute Steps:**
+  1. Find isentropic exhaust quality $x = (s_{\text{in}} - s_f)/s_{fg}$ and enthalpy $h_s = h_f + x h_{fg}$ (or interpolate in superheat table for intermediate reheat pressure).
+  2. If $\eta_T < 1$, compute actual exit enthalpy $h_a = h_{\text{in}} - \eta_T(h_{\text{in}} - h_s)$ before computing reheat heat added.
+  3. Compute pump work $w_p = v_f(P_{\text{high}} - P_{\text{low}})$ (with $P$ in kPa for kJ/kg), then $\eta = (w_T - w_p) / q_A$.
+- **Traps & conventions:** When reheat has an actual HP stage efficiency $\eta_T$, the reheater receives steam at $h_{2a}$ (not $h_{2s}$), so $q_{\text{reheat}} = h_3 - h_{2a}$.
+- **Sanity check:** Ideal Rankine efficiencies land around 25 to 35 %; reheat cycles reach 35 to 42 %.
+
+### Pattern 5: Open feedwater heater bleed fraction and cogeneration efficiency
+- **Spot it:** Given turbine inlet, extraction (bleed) state $h_2$, condenser state $h_3$, and open FWH outlet $h_6$ (saturated liquid at bleed pressure); or process heat fraction in a back-pressure cogeneration unit.
+- **3-Minute Steps:**
+  1. For an open FWH: $h_5 = h_f(\text{cond}) + v_f(P_{\text{bleed}} - P_{\text{cond}})$, then bleed fraction $m = (h_6 - h_5) / (h_2 - h_5)$.
+  2. Compute total turbine work $w_T = (h_1 - h_2) + (1 - m)(h_2 - h_3)$ and heat added $q_A = h_1 - h_7$.
+  3. For cogeneration: $\eta_{\text{cog}} = (w_T + q_{\text{process}}) / q_{\text{fuel}}$, where $q_{\text{fuel}} = (h_1 - h_{\text{return}}) / \eta_b$.
+- **Traps & conventions:** In cogeneration problems, check whether process heat uses the actual turbine exhaust enthalpy $h_{2a}$ or the isentropic $h_{2s}$ (verify the problem's convention).
+- **Sanity check:** Single-heater bleed fraction $m$ is typically 0.15 to 0.25; cogeneration utilization $\eta_{\text{cog}}$ typically reaches 65 to 80 %.
 
 ---
 
@@ -1204,8 +1305,8 @@ Constants: $1\ \text{kWh} = 3600\ \text{kJ}$; $c_{p,\text{water}} = 4.187\ \text
 
 ## Appendix B. Board traps
 
-1. **Condensate pump and boiler feed pump are different pumps.** The condensate (extraction) pump lifts water from the hot well to the deaerator; the boiler feed pump delivers it from the deaerator to the boiler.
-2. **Three efficiencies, three denominators.** Cycle efficiency is based on the heat reaching the steam; boiler efficiency on the fuel energy, measuring only the boiler; overall efficiency on the fuel energy, measuring the whole plant. Only the overall efficiency gives the heat rate $3600/\eta_o$.
+1. **Condensate pump and boiler feed pump are separate machines:** the condensate extraction pump lifts water from the hot well to the deaerator, whereas the boiler feed pump delivers it from the deaerator to the boiler.
+2. **Three efficiencies use two denominators:** cycle efficiency divides by the heat reaching the steam, boiler efficiency divides by the fuel energy for the boiler alone, and overall efficiency divides by the fuel energy for the whole station (and only the overall efficiency gives the heat rate $3600/\eta_o$).
 3. **What each heat exchanger heats.** Economizer: feedwater, with flue gas. Air preheater: combustion air, with flue gas. Superheater: saturated steam from the drum. Reheater: steam returned from the HP turbine. Feedwater heaters: feedwater, with bled steam.
 4. **Order along the gas path:** furnace, superheater and reheater, economizer, air preheater, precipitator, ID fan, chimney. The air path: FD fan, air preheater, furnace.
 5. **Supercritical boilers have no drum.** Above 22.06 MPa there is no phase change to separate.
@@ -1315,7 +1416,15 @@ Constants: $1\ \text{kWh} = 3600\ \text{kJ}$; $c_{p,\text{water}} = 4.187\ \text
 
 ---
 
-[^bfp-label]: The figure labels part 7, the pump directly after the condenser, "boiler feed pump." In a plant with a deaerator, the pump that takes water from the condenser hot well is the condensate extraction pump; the boiler feed pump is downstream of the deaerator (part 12) and delivers to the boiler. The figure shows the feed train with a single pump.
+### Generated diagrams added during retrofit
+
+| Figure | Section | Description |
+|---|---|---|
+| `9.2-33-superheater-and-reheater-ts.webp` | §4.2 | T-s diagram and boiler flue-gas path order showing radiant/convective superheater and reheater |
+| `9.2-34-open-vs-closed-feedwater-heater.webp` | §4.12 | Comparison of open (direct-contact) and closed (shell-and-tube) feedwater heaters |
+| `9.2-35-steam-plant-tradeoffs.webp` | §5 | Overall efficiency ranges and grid dispatch roles of steam plants vs. competing prime movers |
+
+[^bfp-label]: The figure labels part 7, the pump directly after the condenser, "boiler feed pump." In a plant with a deaerator, the pump that takes water from the condenser hot well is the condensate extraction pump; the boiler feed pump is downstream of the deaerator (part 12) and delivers to the boiler. This diagram depicts the feed train with a single pump.
 
 [^flue-order]: The slide, following the textbook figure of slide 30, places the dust collector directly after the boiler, ahead of the economizer and the air preheater. That arrangement (a hot-side precipitator) exists, but in most pulverized-coal units the electrostatic precipitator or fabric filter stands after the air preheater, where the gas is cooler and smaller in volume, and ahead of the ID fan, which it protects from ash erosion. The gas path in the callout follows the usual modern order, which is also the order shown in the L2.0 PS handout (p. 14).
 
@@ -1329,7 +1438,7 @@ Constants: $1\ \text{kWh} = 3600\ \text{kJ}$; $c_{p,\text{water}} = 4.187\ \text
 
 [^aph-20]: The slide says "an increase in air temperature of 20 degrees can be achieved by this method." That understates what an air preheater does. The figure of 20 °C belongs to the usual rule that every 20 °C rise in combustion air temperature improves boiler efficiency by about 1 %. The air preheater of a utility boiler raises the air temperature by some 200 to 300 °C, to about 250 to 350 °C.
 
-[^henry]: The slide says that heating the water to its boiling point "lowers gas solubility to zero." A higher temperature does lower the solubility of oxygen and CO₂, but the gases leave the water because of Henry's law: the equilibrium concentration of a dissolved gas is proportional to the partial pressure of that gas above the liquid. At saturation the space above the water is almost pure steam, the partial pressures of O₂ and CO₂ there are close to zero, and the dissolved gases come out of solution and are vented. A well-operated deaerator brings the dissolved oxygen down to about 7 ppb (0.005 cm³/L), not to zero.
+[^henry]: The slide says that heating the water to its boiling point "lowers gas solubility to zero." A higher temperature does lower the solubility of oxygen and CO₂, but the gases leave the water because of Henry's law: the equilibrium concentration of a dissolved gas is proportional to the partial pressure of that gas above the liquid. At saturation the space above the water is almost pure steam, the partial pressures of O₂ and CO₂ there are close to zero, and the dissolved gases come out of solution and are vented. A well-operated deaerator reduces dissolved oxygen to about 7 ppb (0.005 cm³/L) rather than exact zero.
 
 [^initial-cost]: The slide says the initial cost is "less as compared to other generating plants." It is less than that of hydroelectric and nuclear plants of the same capacity, which is how the handout states it. Diesel and gas turbine plants cost less per kilowatt to build than a coal-fired steam plant.
 

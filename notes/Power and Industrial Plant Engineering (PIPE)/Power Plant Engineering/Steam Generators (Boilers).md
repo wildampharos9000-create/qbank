@@ -29,6 +29,8 @@ sources:
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 7 Steam Generator: pp. 419-424"
   - "Mallare, 02_Steam Power Plant v1.1: slides 25-59 (carried over from the superseded 3-Day and 5-Day packs)"
   - "ALCO, PIPE ALCO Book, Boilers Nos. 1 to 19 (PDF pp. 65 to 70, printed pp. 123 to 134)"
+  - "PIPE Reviewer, Day 7 Lesson (BOILERS): pp. 1-4"
+  - "PtPx 5 (Boilers problem set): pp. 4, 7-8"
 status: unread
 board-subject: PIPE
 tags:
@@ -43,22 +45,24 @@ needs:
 # Steam Generators (Boilers)
 
 > [!abstract] Overview
-> - **What a steam generator is,** what steam is used for, how a boiler works, and what a good boiler must do.
-> - **PSME Code definitions:** power boiler, heating boilers, miniature boiler, unfired pressure vessel, and the inspection and installation terms.
-> - **Parts of a steam generator:** pressure parts, setting, combustion equipment, auxiliaries, and the safety mountings.
-> - **Classification of boilers** by nine criteria, with the named types the board asks about: Lancashire, Cornish, locomotive, Scotch marine, Stirling, longitudinal and cross drum, and the high-pressure forced-circulation and once-through boilers.
-> - **Boiler performance:** heat supplied, heating surface, rated and developed boiler horsepower, percent rating, factor of evaporation, equivalent evaporation, boiler economy, and the four boiler efficiencies (Capote & Mandawe's fourteen items).
-> - **The boiler energy balance:** the direct and the indirect methods, the heat losses, and a complete heat balance on a test boiler.
+> - **Boiler fundamentals and requirements:** steam uses, working principle, plus the eight design requirements of a steam generator.
+> - **PSME Code definitions:** pressure and size thresholds for power and heating boilers, miniature boilers, unfired pressure vessels, and inspection terms.
+> - **Parts and fittings:** pressure surfaces, furnace setting, combustion equipment, safety mountings, and efficiency accessories.
+> - **Classification of boilers:** nine classification criteria and the named board types (Lancashire, Cornish, locomotive, Scotch marine, Stirling, longitudinal and cross drum, plus forced-circulation and once-through units).
+> - **Boiler performance:** Capote & Mandawe's fourteen performance quantities, from heating surface and boiler horsepower to factor of evaporation, economy, and the four boiler efficiencies.
+> - **Boiler energy balance and solving guide:** direct and indirect (heat-loss) methods, a complete stoker-fired heat balance, plus a 3-minute board-exam solving guide.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.1 Steam Boiler (Steam Generator)* (NEUST ME 414, 62 slides) and the boiler pages and sample problems 1 to 4 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 7, pp. 419 to 424; Engr. Darren Efren D.C. Mallare, *02 Steam Power Plant v1.1*, slides 25 to 59 (cited as Mallare Deck 2).
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.1 Steam Boiler (Steam Generator)* (NEUST ME 414, 62 slides) and the boiler pages and sample problems 1 to 4 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 7, pp. 419 to 424; Engr. Darren Efren D.C. Mallare, *02 Steam Power Plant v1.1*, slides 25 to 59 (cited as Mallare Deck 2); ALCO, *PIPE ALCO Book*, Boilers Nos. 1 to 19 (cited as ALCO); *PIPE Reviewer Day 7 Lesson*, pp. 1 to 4 (cited as PIPE Day 7); *PtPx 5*, pp. 4, 7 to 8 (cited as PtPx 5).
 
-**How to read this pack.** Sections 1 to 5 are description and vocabulary; the board draws many of its boiler questions from them, so read the tables slowly. Section 6 takes the fourteen performance quantities in order, each with its formula, and works the handout's rating problems. Section 7 is the energy balance, with the two long worked examples of the topic: an indirect-method audit and a complete heat balance on a stoker-fired boiler.
+**How to read this pack.** Sections 1 to 6 cover physical layout, PSME Code definitions, boiler hardware, and service life; the board draws many objective questions from these tables. Section 7 works through the fourteen performance quantities and rating problems. Section 8 covers the boiler energy balance, with an indirect-method audit and a complete stoker-fired heat balance. Use the Board-Exam Solving Guide before Appendix A for timed practice.
 
 **Assumed background.** The boiler's place in the plant ([[Steam Power Plant Layout, Circuits and Components]]); steam-table lookups and interpolation ([[Properties of Pure Compressible Substances]]); heating value and the combustion of carbon and hydrogen ([[Fuels and Their Properties]], [[Combustion and Flue Gas Analysis]]).
 
 ---
 
 ## 1. The steam generator
+
+In a steam power plant or industrial boiler room, a steam generator is a heavy steel-walled furnace lined with banks of water-filled tubes and topped by a thick cylindrical steam drum. Fuel burns inside the refractory-and-water-wall enclosure while feedwater enters at the economizer, absorbs heat across the metal walls, and leaves as pressurized saturated or superheated steam. If water circulation stalls or the water level drops below the heated tubes, the metal overheats within seconds and can rupture.
 
 > [!info] Steam generator (steam boiler)
 > An integrated assembly of several essential components whose function is to convert water into steam at a predetermined pressure and temperature *(Agulan L2.1, slide 4; Capote & Mandawe p. 419)*.
@@ -75,10 +79,18 @@ needs:
 
 **Working principle.** A steam generator is a closed vessel filled with water. Fuel, usually oil, natural gas or coal, is burned in a furnace and produces hot gases. The hot gases give up their heat to the water across the metal of the tubes and shell, and the water is converted into steam, which is led to the turbines or to the process equipment *(Agulan L2.1, slide 7)*.
 
-![[9.3-01-boiler-turbine-generator.jpg|650]]
+![[9.3-01-boiler-turbine-generator.webp|650]]
 *Steam boiler, turbine and generator. Agulan L2.1, slide 8.*
 
+> [!tip] Quick fact
+> A **hot-water boiler** supplies pressurized liquid for heating without phase change; a **steam boiler** vaporizes water at controlled pressure and temperature for power turbines or industrial process heat.
+
 ## 2. Requirements of a good boiler
+
+Every requirement in a boiler specification protects either the metal pressure boundary or the plant's fuel bill. Rapid water circulation sweeps steam bubbles off the hot tube wall before film boiling causes burnout, while keeping riveted or welded seams out of the direct flame prevents thermal-fatigue cracks. Access openings (handholes and manholes) plus soot-blower lanes let operators clear waterside scale and fireside ash before deposits insulate the tubes and drive up stack temperatures.
+
+![[9.3-22-boiler-requirements.webp|650]]
+*Eight requirements of a good steam boiler grouped by thermal, mechanical, and economic function. Based on Agulan L2.1, slide 9.*
 
 A boiler should fulfil the following requirements *(Agulan L2.1, slide 9; Agulan L2.0 PS, p. 4)*:
 
@@ -93,11 +105,19 @@ A boiler should fulfil the following requirements *(Agulan L2.1, slide 9; Agulan
 | 7 | No joints exposed to flame | Riveted or welded seams in the flame zone are points of failure |
 | 8 | Quick starting and loading | Raises steam quickly and follows changes in demand |
 
+> [!tip] Quick fact
+> Never expose riveted or welded shell seams directly to the furnace flame, and always keep handholes and mud drums accessible for removing hardness scale and sludge.
+
 ---
 
 ## 3. Definitions from the PSME Code
 
-The Philippine Mechanical Engineering Code defines the boiler terms used in licensing and inspection. The board asks them nearly word for word *(Agulan L2.1, slides 10 to 14; Capote & Mandawe pp. 419 to 420)*.
+When pressurized water in a boiler flashes to steam through a rupture, the stored energy scales sharply with both pressure and vessel volume. Because of that hazard, the Philippine Mechanical Engineering Code draws hard pressure, temperature, and dimensional boundaries across the four principal boiler and vessel classes.
+
+![[9.3-23-psme-code-boiler-classes.webp|650]]
+*PSME Code pressure, temperature, and size thresholds for power, heating, miniature, and unfired pressure vessels. Based on Agulan L2.1, slides 10 to 14.*
+
+The board asks these Code definitions nearly word for word *(Agulan L2.1, slides 10 to 14; Capote & Mandawe pp. 419 to 420)*.
 
 **Boilers by service and pressure**
 
@@ -142,7 +162,7 @@ The pressure limits are round numbers in U.S. units: 1.055 kg/cm² is 15 psi, 7.
 | ASME Boiler Construction Code | The boiler construction code of the American Society of Mechanical Engineers, with the amendments and interpretations approved by its Council |
 
 > [!warning] Board traps in the definitions
-> - A **power boiler** is defined by pressure (above 1.055 kg/cm² gage), not by whether it drives a turbine.
+> - A **power boiler** is defined solely by operating above 1.055 kg/cm² gage steam pressure, regardless of whether it drives a turbine or supplies process heat.
 > - **Reinstalled** means a new location but the same owner; **second-hand** means a change of both location and owner.
 > - A miniature boiler must be within **all** the limits; exceeding any one of them removes it from the class.
 
@@ -153,6 +173,8 @@ The pressure limits are round numbers in U.S. units: 1.055 kg/cm² is 15 psi, 7.
 ---
 
 ## 4. Parts of a steam generator
+
+A complete steam generator pairs a pressure-containing water-and-steam loop with an insulated furnace enclosure, fuel-burning equipment, and safety mountings bolted directly to the drum or shell. Feedwater enters through the economizer and drum, circulates through the furnace water walls and boiler tubes, and exits past the main stop valve. Safety valves, gage glasses, and fusible plugs guard against overpressure and low water.
 
 The lesson groups the parts by function *(Agulan L2.1, slides 15 to 17; Agulan L2.0 PS, pp. 5 to 6)*; Capote & Mandawe list the same items as boilers and accessories *(pp. 420 to 421)*.
 
@@ -183,15 +205,15 @@ The lesson groups the parts by function *(Agulan L2.1, slides 15 to 17; Agulan L
 > [!note] Mountings and accessories
 > Many texts divide the fittings of a boiler into two groups, and the board uses the distinction. **Mountings** are the fittings mounted on the boiler for its safe operation and control: safety valve, water level indicator (gage glass), pressure gage, fusible plug, blow-off valve, steam stop valve, feed check valve, and manholes. **Accessories** are the equipment added to raise the efficiency of the plant: economizer, superheater, air preheater, feed pump and injector. A boiler cannot be operated safely without its mountings; it can be operated, less efficiently, without its accessories.
 
-![[9.3-02-utility-boiler-layout.png|750]]
+![[9.3-02-utility-boiler-layout.webp|750]]
 *Layout of a pulverized-coal utility boiler: tube mills and burners in the wind box, furnace with risers and down comers, drum, radiant and convection superheaters (RSH, CSH), reheater, economiser, air preheater, electrostatic precipitator, ID fan and stack, with ash sluiced to disposal. Agulan L2.1, slide 59.*
 
 Reading the figure along the two streams:
 
 - **Water and steam.** Feedwater from the HP heaters enters the **economiser**, then the **drum**. Water flows down the unheated **down comers** to the bottom headers and rises through the **risers** (the furnace water walls), where it partly boils. The steam separates in the drum internals and passes through the radiant and convection superheaters and a **desuperheater** (a water spray that trims the final temperature) to the main stop valve and the HP turbine. Steam returning from the HP turbine is heated again in the **reheater** and goes to the IP turbine. Sludge is removed from the drum by **blowdown**.
-- **Air and gas.** The FD fan pushes air through the **air preheater**. Part of it (primary air) carries the coal from the tube mills to the burners; the rest (secondary air) enters around the burners through the wind box. The gas leaves the flame at about 1300 °C, is about 1150 °C at the furnace exit, falls to about 450 °C after the superheaters, reheater and economiser, and to about 160 °C after the air preheater. It then passes through the ESP and the ID fan to the stack. Bottom ash passes through a clinker grinder and, with the ESP ash, is sluiced away by the slurry pump.
+- **Air and gas.** The FD fan pushes air through the **air preheater**. Part of it (primary air) carries the coal from the tube mills to the burners; the rest (secondary air) enters around the burners through the wind box. The gas leaves the flame at about 1300 °C, is about 1150 °C at the furnace exit, falls to about 450 °C after the superheaters, reheater and economiser, and to about 160 °C after the air preheater. It then passes through the electrostatic precipitator (ESP) and the induced-draft (ID) fan to the stack. Bottom ash passes through a clinker grinder and, with the ESP ash, is sluiced away by the slurry pump.
 
-![[9.3-03-economizer-in-boiler-flue.jpg|500]]
+![[9.3-03-economizer-in-boiler-flue.webp|500]]
 *Economizer in the boiler flue: feedwater enters the coil at low temperature, flue gas passes over it on the way to the stack, and the heated feedwater goes to the boiler. Agulan L2.1, slide 5.*
 
 > [!tip] Quick fact
@@ -200,6 +222,8 @@ Reading the figure along the two streams:
 ---
 
 ## 5. Classification of boilers
+
+Boilers split along one fundamental structural choice: whether hot gas runs inside tubes submerged in a large pressurized shell (fire-tube) or water runs inside small-diameter tubes surrounded by hot gas (water-tube). Hoop stress in a large-diameter cylindrical shell limits fire-tube boilers to moderate pressures and capacities, whereas small-diameter water tubes contain high pressures with thinner walls and allow rapid natural or forced circulation.
 
 The lesson classifies boilers by nine criteria *(Agulan L2.1, slide 18)*; the handout adds the position of the furnace and of the principal axis *(Agulan L2.0 PS, p. 5)*.
 
@@ -215,7 +239,6 @@ The lesson classifies boilers by nine criteria *(Agulan L2.1, slide 18)*; the ha
 | 8 | Furnace | Single furnace; dual furnace |
 | 9 | Fuel | Gaseous; liquid; solid |
 
-Several slides in this part of the lesson were paraphrased from web sources by a text-rewriting tool and contain substituted words; the descriptions below are written from the standard descriptions of each type, and the lesson's figures are kept.[^paraphrase]
 
 ### 5.1 Water-tube and fire-tube boilers
 
@@ -225,10 +248,10 @@ Several slides in this part of the lesson were paraphrased from web sources by a
 > [!info] Fire-tube boiler
 > A boiler in which the hot products of combustion pass through the tubes, which are surrounded by water *(Agulan L2.1, slide 21; Capote & Mandawe p. 419)*.
 
-![[9.3-04-water-tube-hrsg.jpg|600]]
+![[9.3-04-water-tube-hrsg.webp|600]]
 *A water-tube boiler in the form of a heat recovery steam generator: gas from a gas turbine passes over the superheater, evaporator and economizer tube banks, with the steam drum above the evaporator. Agulan L2.1, slide 20.*
 
-![[9.3-05-fire-tube-boiler.jpg|550]]
+![[9.3-05-fire-tube-boiler.webp|550]]
 *Fire-tube boiler: the hot gases from the fire pass through the tubes, and the steam is raised in the water surrounding them. Agulan L2.1, slide 22.*
 
 | Feature | Fire-tube boiler | Water-tube boiler |
@@ -270,41 +293,41 @@ The pressure limit of the shell boiler follows from the hoop stress in a cylinde
 
 ### 5.2 Named boiler types
 
-![[9.3-06-electric-boiler.jpg|250]]
+![[9.3-06-electric-boiler.webp|250]]
 *Electric boiler. Agulan L2.1, slide 26.*
 
 **Electric boiler** *(Agulan L2.1, slide 25)*. Steam or hot water is generated with electricity, by resistance elements or by electrodes immersed in the water, instead of by burning fuel. There is no combustion, flue or chimney. Electric boilers are used in homes and small buildings for space heating and hot water, particularly where there is no gas supply, and where the electricity comes from low-carbon sources they reduce on-site emissions.
 
 **Burnham boilers** *(Agulan L2.1, slide 27)*. The slide lists three kinds: cast-iron or steel oil boilers, cast-iron gas boilers, and condensing gas boilers. These are residential and light-commercial heating boilers; the name is a manufacturer's brand, not a class of boiler.[^burnham]
 
-![[9.3-07-locomotive-boiler.png|550]]
+![[9.3-07-locomotive-boiler.webp|550]]
 *Locomotive boiler: firebox and grate at the rear, fire tubes through the barrel, superheater header, steam dome with regulator, and the exhaust up the chimney at the front. Agulan L2.1, slide 30.*
 
 > [!info] Locomotive boiler
 > A horizontal, multi-tubular, internally fired fire-tube boiler. The firebox, surrounded by water spaces, is at the rear; the gases pass forward through a large number of fire tubes in the cylindrical barrel to the smokebox and the short chimney at the front. The **draught is produced by the exhaust steam** of the engine cylinders, discharged through a blast pipe in the smokebox up the chimney, where it entrains the flue gases. A large grate area and heating surface give a high rate of steam generation for the size of the boiler *(Agulan L2.1, slide 29)*.[^locomotive]
 
-![[9.3-10-cornish-boiler.png|550]]
+![[9.3-10-cornish-boiler.webp|550]]
 *Cornish boiler: long horizontal shell with one flue tube; grate at the front of the flue; stop valve, manhole and safety valve on top; side view showing the external flues. Agulan L2.1, slide 36.*
 
 > [!info] Cornish boiler
 > A horizontal, internally fired shell boiler with **one** large flue tube running through the length of the shell, with the grate at its front end. The hot gases pass along the flue tube to the back, return to the front through the side flues formed by the brick setting, and pass once more to the back along the bottom flue to the chimney. The greatest heat transfer takes place in the flue tube, then in the side flues, and least in the bottom flue. It is one of the oldest forms of high-pressure boiler *(Agulan L2.1, slide 35)*.
 
-![[9.3-08-lancashire-boiler.png|550]]
+![[9.3-08-lancashire-boiler.webp|550]]
 *Lancashire boiler, cross-section: boiler shell, flue tube, side flues and bottom flue. Agulan L2.1, slide 32.*
 
 > [!info] Lancashire boiler
 > A horizontal, internally fired shell boiler like the Cornish, but with **two** large flue tubes, each with its own grate. The hot gases pass along the two flue tubes to the back, return to the front through the bottom flue, divide, and pass along the two side flues to the back and into the main flue and chimney. The lesson gives its pressure range as about 0.7 to 2 MPa and its efficiency as 65 to 70 %, and states that about 85 % of the heat is transferred in the flue tubes and about 15 % in the external flues *(Agulan L2.1, slide 31)*.
 
-![[9.3-09-three-pass-shell-boiler.png|550]]
+![[9.3-09-three-pass-shell-boiler.webp|550]]
 *Three-pass shell-and-tube (Scotch marine type) boiler: burner and furnace tube (first pass), rear reversal chamber, second-pass tubes, front flue box, third-pass tubes to the rear flue box. Agulan L2.1, slide 34.*
 
 > [!info] Shell-and-tube boiler (Scotch marine type)
 > A fire-tube (smoke-tube) boiler with a cylindrical shell containing a large furnace tube and banks of small fire tubes, all surrounded by water. The gases make two or three passes: through the furnace tube to a reversal chamber, then forward and back through the tube banks. Packaged shell boilers of this kind are the usual industrial boiler; the lesson gives capacities up to about 25 t/h of steam and pressures up to about 17.5 kg/cm² *(Agulan L2.1, slide 33)*.[^shell-tube]
 
-![[9.3-11-multi-tube-boiler.png|500]]
+![[9.3-11-multi-tube-boiler.webp|500]]
 *Multi-tube shell boiler: furnace tube with burner flame and banks of fire tubes in the water space. Agulan L2.1, slide 38.*
 
-**Multi-tube boilers** *(Agulan L2.1, slide 37)*. Shell boilers with many fire tubes, designed to burn a range of fuels, including municipal and agricultural wastes, biomass, fuel oil, coal and natural gas; they are known for robust construction, corrosion resistance and ease of installation.
+**Multi-tube boilers** *(Agulan L2.1, slide 37)*. Shell boilers with many fire tubes, designed to burn a range of fuels, including municipal and agricultural wastes, biomass, fuel oil, coal and natural gas; they offer sturdy construction, corrosion resistance, and straightforward installation.
 
 | Type | Tube type | Firing | Flue tubes or passes | Typical use |
 |---|---|---|---|---|
@@ -318,32 +341,32 @@ The pressure limit of the shell boiler follows from the hoop stress in a cylinde
 > - Cornish: one flue tube. Lancashire: two. Both are internally fired shell boilers.
 > - La Mont: forced circulation. Benson: once-through (drumless, supercritical). Loeffler: steam circulation. Velox: pressurized firing. Schmidt-Hartmann: indirect heating.
 
-### 5.3 Position of the boiler, drum arrangement and furnace
+### 5.3 Boiler orientation and drum layout
 
-**Horizontal, vertical and inclined boilers** *(Agulan L2.1, slide 39; Agulan L2.0 PS, p. 5)*. The class refers to the position of the principal axis. Most shell boilers are horizontal: they have a large water capacity, give a steady supply of steam, and have a long service life. Vertical boilers (a vertical shell with a firebox at the bottom) are small units for low outputs and limited floor space. Inclined boilers are water-tube boilers whose straight tubes slope upward toward the drum, which promotes circulation.
+**Horizontal, vertical and inclined boilers** *(Agulan L2.1, slide 39; Agulan L2.0 PS, p. 5)*. The class refers to the position of the principal axis. Most shell boilers are horizontal: their large water volume provides steady steam pressure and a long service life. Vertical boilers (a vertical shell with a firebox at the bottom) are small units for low outputs and limited floor space. Inclined boilers are water-tube boilers whose straight tubes slope upward toward the drum, which promotes circulation.
 
-![[9.3-12-horizontal-boiler.jpg|350]]
+![[9.3-12-horizontal-boiler.webp|350]]
 *Horizontal packaged boiler, cut away to show the furnace tube and fire tubes. Agulan L2.1, slide 40.*
 
 **Longitudinal-drum boiler** *(Agulan L2.1, slide 41)*. The original type of water-tube boiler. A single drum, with its axis along the length of the boiler, lies above the heat source, and a bank of inclined tubes connects its two ends. Cold water flows into the lower ends of the inclined tubes, is heated, and, as its density falls on boiling, the steam-water mixture rises back to the drum, where the steam separates. The lesson gives capacities of 2250 to 3600 kg/h.
 
-![[9.3-13-longitudinal-drum-boiler.png|450]]
+![[9.3-13-longitudinal-drum-boiler.webp|450]]
 *Longitudinal-drum boiler: upper drum with steam outlet and feedwater inlet, inclined water tubes, and baffles guiding the hot gas across the tubes. Agulan L2.1, slide 42.*
 
 **Cross-drum boiler** *(Agulan L2.1, slide 43)*. A variant in which the drum lies across the tube bank instead of along it. The temperature distribution is more uniform, and the arrangement allows a large number of tubes to be connected, but at high steam loads the upper tubes can run dry and fail. The lesson gives capacities from 700 to 240,000 kg/h.
 
-![[9.3-14-cross-drum-boiler.png|450]]
+![[9.3-14-cross-drum-boiler.webp|450]]
 *Cross-drum boiler: drum set across the inclined tube bank, with steam outlet and feedwater inlet. Agulan L2.1, slide 44.*
 
 **Stirling boiler** *(Agulan L2.1, slide 45)*. A water-tube boiler with nearly vertical, bent tubes connecting several steam drums at the top with a mud drum at the bottom. The usual arrangement has four drums, three above and one below, connected by three banks of tubes. Feedwater enters an upper drum, flows down to the mud drum, and rises through the tube banks nearest the fire as it is heated; the steam separates in the upper drums. Stirling boilers are large and are used as stationary boilers.
 
-![[9.3-15-stirling-boiler.png|450]]
+![[9.3-15-stirling-boiler.webp|450]]
 *Stirling boiler: three upper drums with the steam take-off, feedwater inlet and mud drum below, with the waste gases leaving to the stack. Agulan L2.1, slide 46.*
 
 > [!info] Internally and externally fired boilers
 > In an **internally fired** boiler the furnace and grate are enclosed within the boiler shell (Cornish, Lancashire, locomotive, Scotch marine). In an **externally fired** boiler the furnace and grate are outside the shell, in a separate brick or water-walled setting (water-tube boilers, and the horizontal return tubular boiler) *(Agulan L2.1, slide 47; Agulan L2.0 PS, p. 5)*.
 
-![[9.3-16-internally-vs-externally-fired.jpg|500]]
+![[9.3-16-internally-vs-externally-fired.webp|500]]
 *Internally fired (left) and externally fired (right) boilers. Agulan L2.1, slide 48.*
 
 ### 5.4 Steam pressure
@@ -352,7 +375,7 @@ The pressure limit of the shell boiler follows from the hoop stress in a cylinde
 
 **High-pressure boilers** *(Agulan L2.1, slide 49)* generate steam or hot water above the low-pressure limits, and include all power boilers. Industrial units raise steam at about 1 to 10 MPa for process work and cogeneration; utility boilers work at about 16 to 18 MPa (drum units) or above the critical pressure (once-through units), and are always of the water-tube type.[^high-pressure] The handout divides the range into low, medium and high pressure *(Agulan L2.0 PS, p. 5)*.
 
-![[9.3-18-low-pressure-boiler.jpg|350]]
+![[9.3-18-low-pressure-boiler.webp|350]]
 *A small low-pressure boiler. Agulan L2.1, slide 52.*
 
 ### 5.5 Water circulation
@@ -385,15 +408,15 @@ The high-pressure boiler types named in board questions:
 | Boiler | Circulation | Distinguishing feature |
 |---|---|---|
 | La Mont | Forced | A circulating pump takes water from the drum and forces it through the evaporator tubes; circulation ratio of about 8 to 10 |
-| Benson | Once-through | No drum; the feed pump forces the water through the tubes, in which it is heated, evaporated and superheated in one pass; can operate above the critical pressure |
+| Benson | Once-through | No drum; the feed pump forces the water through the tubes, where it passes continuously through economizer, evaporator, and superheater sections, enabling supercritical operation |
 | Loeffler | Forced (steam circulation) | The feedwater is evaporated in a drum by superheated steam blown into it, so no water, and none of its dissolved salts, passes through the heated tubes; a steam circulating pump returns the steam to the superheater |
 | Velox | Forced | Pressurized furnace; the flue gas flows at very high velocity, giving a very high heat transfer rate; the air compressor is driven by a gas turbine running on the exhaust gas |
 | Schmidt-Hartmann | Natural (two circuits) | A closed primary circuit of distilled water, heated in the furnace, evaporates the feedwater in a separate secondary drum; impure feedwater never enters the furnace tubes |
 
-![[9.3-17-la-mont-boiler.png|450]]
+![[9.3-17-la-mont-boiler.webp|450]]
 *La Mont boiler: feed pump, steam separating drum, circulating pump, distributing header, radiant evaporator, convective evaporator, superheater, economizer and air preheater. Agulan L2.1, slide 50.*
 
-### 5.6 Application, number of drums, furnace and fuel
+### 5.6 Application and fuel types
 
 *(Agulan L2.1, slides 54 to 57; Agulan L2.0 PS, p. 5)*
 
@@ -413,7 +436,15 @@ The high-pressure boiler types named in board questions:
 
 ## 6. Service life
 
+Boiler retirement is governed by pressure-part integrity rather than calendar age alone. On the waterside, calcium and magnesium hardness scale insulates tube walls and causes localized overheating, while dissolved oxygen pits the economizer and drum internals. On the fireside, fly-ash erosion, slagging, and cold-end sulfur corrosion steadily thin the tube walls.
+
+![[9.3-24-boiler-service-life-zones.webp|650]]
+*Primary degradation zones that limit steam boiler service life: waterside scaling and pitting, fireside erosion and acid corrosion, and cyclic thermal fatigue.*
+
 The lesson gives the average service life of an industrial boiler as fifteen years, extendable by timely annual maintenance *(Agulan L2.1, slide 58)*. Shell boilers are commonly kept in service 20 to 30 years or more, and utility boilers 30 to 40 years with replacement of pressure parts such as superheater and economizer tubes; a boiler is retired when repair of its pressure parts no longer pays or when it fails inspection.[^boiler-life]
+
+> [!tip] Quick fact
+> Well-maintained industrial shell boilers typically last **20 to 30 years**, and utility water-tube boilers last **30 to 40+ years** with periodic tube-section replacement; inspection of the pressure parts governs retirement.
 
 ---
 
@@ -421,12 +452,12 @@ The lesson gives the average service life of an industrial boiler as fifteen yea
 
 Capote & Mandawe set out the performance of a boiler as fourteen quantities *(pp. 421 to 424)*; Mallare Deck 2 presents the same list *(slides 25 to 30)*. All of them rest on one energy balance on the boiler as a control volume.
 
-![[9.3-19-boiler-energy-boundary.png|500]]
+![[9.3-19-boiler-energy-boundary.webp|500]]
 *The boiler as a control volume: fuel, feedwater, returning condensate and electricity (for auxiliaries) enter; steam (vapor), blowdown, flue gas and heat losses leave. Agulan L2.1, slide 60.*
 
 **Notation.** $\dot m_s$ steam generated (kg/h); $\dot m_f$ fuel burned (kg/h); $Q_h$ higher heating value of the fuel (kJ/kg); $h_s$ enthalpy of the steam leaving; $h_f$ enthalpy of the feedwater entering (kJ/kg). For compressed-liquid feedwater, $h_f$ is taken as the saturated-liquid enthalpy at the feedwater temperature.
 
-### 7.1 Heat supplied, heating surface and boiler horsepower
+### 7.1 Heat supplied and boiler horsepower
 
 > [!info] 1. Heat supplied by the fuel
 > The heat that the fuel would release on complete combustion, based on its higher heating value *(Capote & Mandawe p. 421; Mallare Deck 2, slide 25)*.
@@ -469,7 +500,7 @@ The coefficients describe which parts of an HRT boiler the gases actually touch.
 >
 > Formula: $\text{Percent rating} = \dfrac{\text{Developed Bo.hp}}{\text{Rated Bo.hp}} \times 100\ \%$
 >
-> Example: a percent rating above 100 % means the boiler is developing more than its rated output, which is common: the rated horsepower is a conservative sizing figure, not a limit.
+> Example: a percent rating above 100 % means the boiler is developing more than its rated output, which is common: the rated horsepower is a conservative sizing figure, rather than an upper limit.
 
 > [!info] 6. ASME evaporation units
 > The heat output of the boiler, the rate at which heat is transferred to the water and steam *(Capote & Mandawe p. 423; Mallare Deck 2, slide 27)*.
@@ -902,6 +933,42 @@ The four efficiencies share the numerator and differ in what they charge to the 
 | No. 17 (pp. 132 to 133) | 23.5 kg/s steam at 5 MPa and 400 °C, feed 145 °C, coal 2.75 kg/s of 25,102 kJ/kg | $23.5(3195.7 - 610.63)/(2.75 \times 25{,}102) = 88$ % | Overall: feedwater to superheated steam |
 | No. 19 (p. 134) | 401,430 kg in 4 h, 2750 kPa and 370 °C, feed 138 °C, 82.5 %, 32,200 kJ/kg | 9771 kg/h of coal | $h_s = 3166.9$, $h_f = 580.54$ |
 
+> [!example] Worked Example 8. Boiler efficiency from specific evaporation and FE (PIPE Day 7)
+> The heating value of fuel supplied in a boiler is 40,000 kJ/kg. If the factor of evaporation is 1.10 and the actual specific evaporation is 10 kg steam/kg fuel, find the boiler efficiency. *(PIPE Day 7, p. 4; PtPx 5, p. 4)*
+>
+> **Basis.** Direct efficiency relation in terms of actual specific evaporation ($\text{ASE} = \dot m_s / \dot m_f$) and factor of evaporation ($FE = (h_s - h_f)/2257$).
+>
+> **Boiler efficiency**
+> $\eta_b = \dfrac{\dot m_s(h_s - h_f)}{\dot m_f Q_h} = \dfrac{(\text{ASE})(FE \times 2257)}{Q_h}$
+> $\eta_b = \dfrac{(10)(1.10)(2257)}{40{,}000} = 0.620675$
+>
+> > [!success] Answer
+> > $\eta_b = 62.07\ \%$
+
+> [!example] Worked Example 9. Water rate and developed Bo.hp of an API fuel-oil auxiliary boiler (PIPE Day 7)
+> An auxiliary boiler produces steam at 0.80 MPa and 98 % dry from feedwater at 43 °C. The fuel calorific value equals that of a $25^\circ\text{API}$ fuel oil burned at 1.2 metric tons per day, at a boiler efficiency of 70 %. Using $h_f = 721\ \text{kJ/kg}$ and $h_{fg} = 2048\ \text{kJ/kg}$ at 800 kPa, find (a) the steam rate in kg/h and (b) the developed boiler horsepower. *(PIPE Day 7, p. 4; PtPx 5, p. 4)*[^day7-api]
+>
+> **Basis.** Cragoe higher heating value formula $Q_h = 41{,}130 + 139.6({}^\circ\text{API})\ \text{kJ/kg}$; feedwater enthalpy $h_{fw} = c_p t_{fw}$ with $c_p = 4.187\ \text{kJ/kg}\cdot\text{K}$ (steam-table $h_f(43\ ^\circ\text{C}) = 180.17\ \text{kJ/kg}$ gives the same 4-significant-figure result).
+>
+> **Step 1. Steam and feedwater enthalpies**
+> $h_s = h_f + x\,h_{fg} = 721 + 0.98(2048) = 2728.04\ \text{kJ/kg}$
+> $h_{fw} = 4.187(43) = 180.04\ \text{kJ/kg}$
+>
+> **Step 2. Fuel heating value and hourly fuel rate**
+> $Q_h = 41{,}130 + 139.6(25) = 44{,}620\ \text{kJ/kg}$
+> $\dot m_f = \dfrac{1.2\ \text{t/day} \times 1000\ \text{kg/t}}{24\ \text{h/day}} = 50.0\ \text{kg/h}$
+>
+> **Step 3. Steam water rate from boiler efficiency**
+> $\dot m_s = \dfrac{\eta_b\,\dot m_f\,Q_h}{h_s - h_{fw}}$
+> $\dot m_s = \dfrac{0.70(50.0)(44{,}620)}{2728.04 - 180.04} = 612.91\ \text{kg/h}$
+>
+> **Step 4. Developed boiler horsepower**
+> $\text{Developed Bo.hp} = \dfrac{\dot m_s(h_s - h_{fw})}{35{,}322} = \dfrac{0.70(50.0)(44{,}620)}{35{,}322} = 44.213\ \text{hp}$
+>
+> > [!success] Answer
+> > (a) $\dot m_s = 612.9\ \text{kg/h}$
+> > (b) $\text{Developed Bo.hp} = 44.21\ \text{hp}$
+
 > [!tip] Quick fact (ALCO boiler efficiency items)
 > - **Net efficiency:** subtract the auxiliary power from the heat output, with both in kW or both in kJ/h (1 kW = 3600 kJ/h).
 > - **Blowdown:** the feedwater flow is steam plus blowdown, and the blowdown carries its own enthalpy out.
@@ -911,13 +978,13 @@ The four efficiencies share the numerator and differ in what they charge to the 
 
 ## 8. The boiler energy balance
 
-### 8.1 Heat in, heat out
+### 8.1 Energy balance and audit methods
 
 A boiler energy audit accounts for every unit of the fuel's heat. It is the first law applied to the boiler as a control volume *(Mallare Deck 2, slide 32)*:
 
 $$\text{Heat supplied by the fuel} = \text{Heat absorbed by the water and steam} + \text{Heat losses}$$
 
-![[9.3-20-boiler-energy-flows.png|500]]
+![[9.3-20-boiler-energy-flows.webp|500]]
 *Energy flows of a boiler: fuel input (100 %), steam output, and the losses to flue gas, surface, blowdown and bottom ash. Mallare Deck 2, slide 32.*
 
 The boiler efficiency can be found in two ways *(Mallare Deck 2, slides 33 to 35)*:
@@ -928,9 +995,9 @@ The boiler efficiency can be found in two ways *(Mallare Deck 2, slides 33 to 35
 | Formula | $\eta_b = \dfrac{\dot m_s(h_s - h_f)}{\dot m_f\,\text{GCV}} \times 100$ | $\eta_b = 100 - (L_1 + L_2 + \dots + L_8)$ |
 | Data needed | Steam and fuel flows, steam and feedwater states, gross calorific value | Fuel analysis, flue gas analysis and temperature, ambient conditions, ash data, casing temperature |
 | Strength | Quick and simple | Shows where the heat is lost and what to correct |
-| Weakness | Says nothing about why the efficiency is low | Needs many measurements; losses not measured are missed |
+| Weakness | Does not identify which heat losses are driving low efficiency | Needs many measurements; losses not measured are missed |
 
-![[9.3-21-indirect-method-eight-losses.png|700]]
+![[9.3-21-indirect-method-eight-losses.webp|700]]
 *The eight losses of the indirect method: 1 dry flue gas, 2 hydrogen, 3 moisture in fuel, 4 moisture in air, 5 CO, 6 surface, 7 fly ash, 8 bottom ash. Mallare Deck 2, slide 35.*
 
 > [!example] Worked Example A5. Coal and air for a stoker-fired boiler from the ultimate analysis (ALCO, ME Board Apr. 1981)
@@ -990,7 +1057,7 @@ with $T_s$ and $T_a$ the surface and ambient temperatures in K and $V_m$ the win
 Several constants in these formulas carry a meaning worth knowing:
 
 - **9** in $L_2$: burning 1 kg of hydrogen forms 9 kg of water ($2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}$, 4 kg giving 36 kg). That water leaves as vapor, so its latent heat is lost; this is the difference between the higher and lower heating values ([[Fuels and Their Properties]]).
-- **584 kcal/kg** is the latent heat of water near ambient temperature (about 2445 kJ/kg), not the 539 kcal/kg (2257 kJ/kg) at 100 °C.
+- **584 kcal/kg** is the latent heat of water near ambient temperature (about 2445 kJ/kg); do not substitute the 539 kcal/kg (2257 kJ/kg) value at 100 °C.
 - **0.86** converts W to kcal/h ($1\ \text{W} = 0.86\ \text{kcal/h}$) when $L_6$ is added to the other losses.
 
 **Acting on the audit** *(Mallare Deck 2, slide 40)*. A plant engineer runs the indirect method regularly because each loss points to a correction. A high $L_1$ calls for cleaning the economizer and air preheater surfaces or reducing excess air; a high $L_5$ calls for more combustion air or better mixing; a high $L_8$ calls for finer grinding in the pulverizers so that the coal burns completely in suspension. $L_2$ and $L_3$ are set by the fuel and cannot be corrected in the boiler.
@@ -1286,7 +1353,71 @@ The handout's fourth sample problem is the classical boiler test, in which the l
 
 > [!question]- 8. A boiler has been moved to a new building by the same company. Under the PSME Code, is it a second-hand boiler?
 > > [!success]- Answer
-> > No. It is a reinstalled boiler: the location changed but the ownership did not. A second-hand boiler is one whose location and ownership have both changed after primary use.
+> > No. It is a reinstalled boiler because the location changed while ownership stayed with the same company. A second-hand boiler is one whose location and ownership have both changed after primary use.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1. Heating surface and boiler horsepower
+**Spot it.** Gives tube count, length, shell diameter (HRT boiler), or heating surface area $HS$ ($\text{m}^2$) and asks for rated Bo.hp, developed Bo.hp, or percent rating.
+
+**3-Minute Steps.**
+1. If HRT geometry is given, compute $HS = \tfrac{1}{2}\pi D L + \pi d_i L n + \tfrac{2}{3}\left(\tfrac{\pi D^2}{4}\right) - n\left(\tfrac{\pi d_o^2}{4}\right)$.
+2. Rated Bo.hp $= HS / 0.91$ (water-tube) or $HS / 1.1$ (fire-tube).
+3. Developed Bo.hp $= \dot m_s(h_s - h_f) / 35{,}322$ with $\dot m_s$ in $\text{kg/h}$ (or $\text{Rated Bo.hp} \times \%\text{Rating}/100$).
+
+**Traps & conventions.** Use tube **ID** for tube heating surface and tube **OD** for rear-head hole subtraction. Feedwater $h_f$ is taken at feedwater temperature rather than boiler pressure.
+
+**Sanity check.** Modern power boilers routinely run at 150 % to 300 % rating.
+
+### Pattern 2. Evaporation factor and boiler economy
+**Spot it.** Mentions "from and at 100 °C", factor of evaporation $FE$, actual specific evaporation ($\text{ASE}$), or equivalent evaporation.
+
+**3-Minute Steps.**
+1. $FE = (h_s - h_f) / 2257$ (if $FE$ is given, $\Delta h = 2257\,FE$).
+2. Equivalent evaporation $= \dot m_s \times FE$; $\text{ASE} = \dot m_s / \dot m_f$; $\text{ESE} = \text{ASE} \times FE$.
+3. Shortcut efficiency: $\eta_b = \text{ASE} \times FE \times 2257 / Q_h$.
+
+**Traps & conventions.** "Rate of evaporation" without qualification can mean $\dot m_s$ or $\dot m_s \times FE$; check units and choices.
+
+**Sanity check.** $FE$ is usually between 0.95 and 1.25.
+
+### Pattern 3. Direct boiler efficiency with blowdown or reheat
+**Spot it.** Gives steam flow, blowdown flow, reheater steam conditions, or auxiliary power (MW or kW) alongside fuel rate and $Q_h$.
+
+**3-Minute Steps.**
+1. With blowdown: $\dot m_{fw} = \dot m_s + \dot m_{bo}$, and heat absorbed $= \dot m_s h_s + \dot m_{bo} h_{bo} - \dot m_{fw} h_f$.
+2. Add $\dot m_{rs}(h_{ro} - h_{ri})$ to the numerator if a reheater is specified.
+3. For net efficiency, subtract auxiliary power from the useful heat output **in matching units** ($1\ \text{MW} = 3{,}600{,}000\ \text{kJ/h}$).
+
+**Traps & conventions.** ALCO problems use HHV ($Q_h$) as the denominator and $101.325/1.033 = 98.09\ \text{kPa}$ per $\text{kg/cm}^2$.
+
+**Sanity check.** Gross boiler efficiency sits around 70 % to 88 %; net efficiency is lower by 2 to 8 percentage points.
+
+### Pattern 4. Fuel consumption and combustion air volume
+**Spot it.** Gives ultimate analysis ($C, H, O, S$), ${}^\circ\text{API}$ fuel oil gravity, bunker capacity, or air volume flow.
+
+**3-Minute Steps.**
+1. Coal: $Q_h = 33{,}820C + 144{,}212(H - O/8) + 9304S$ and $\text{A/F}_{th} = 11.5C + 34.5(H - O/8) + 4.3S$ (with fractions). Oil: $Q_h = 41{,}130 + 139.6({}^\circ\text{API})$.
+2. $\dot m_f = \dot m_s(h_s - h_f) / (\eta_b Q_h)$, or sum $\dot m_f$ across multiple boilers sharing one bunker.
+3. Air volume: $\dot V_a = \dot m_a R_a T / P$ with $R_a = 0.287\ \text{kJ/kg}\cdot\text{K}$ and $T$ in kelvin.
+
+**Traps & conventions.** Multiply $\text{A/F}_{th}$ by $(1 + e)$ for excess air. Watch metric tons ($1000\ \text{kg}$) vs. short tons ($2000\ \text{lb}$).
+
+**Sanity check.** Coal $Q_h$ is 22,000 to 33,000 kJ/kg; heavy fuel oil is 41,000 to 45,000 kJ/kg.
+
+### Pattern 5. Indirect method (eight losses) and heat balance
+**Spot it.** Gives Orsat dry flue gas ($\text{CO}_2, \text{CO}, \text{O}_2, \text{N}_2$), flue gas temperature, ambient humidity, or ash/refuse carbon content.
+
+**3-Minute Steps.**
+1. Compute dry flue gas per kg fuel: $m_{dfg} = \dfrac{11\,\text{CO}_2 + 8\,\text{O}_2 + 7(\text{N}_2 + \text{CO})}{3(\text{CO}_2 + \text{CO})}\left(C_b + \dfrac{S}{2.67}\right)$.
+2. Compute $L_1$ (dry gas), $L_2$ ($\text{H}_2$ combustion moisture $= 9H_2$), $L_3$ (fuel moisture), $L_4$ (air moisture), $L_5$ (CO), $L_6$ (surface), and $L_7, L_8$ (fly/bottom ash unburned C).
+3. $\eta_b = 100 - \sum L_i$.
+
+**Traps & conventions.** Use $h_g - h_{f,amb} \approx 2400 + c_{p,v}(T_g - T_a)$ or exact steam-table enthalpy for moisture losses, rather than $2257\ \text{kJ/kg}$ alone.
+
+**Sanity check.** Dry flue gas loss $L_1$ is always the largest single loss (typically 5 % to 15 %).
 
 ---
 
@@ -1408,7 +1539,7 @@ Constants: $1\ \text{Bo.hp} = 35{,}322\ \text{kJ/h} = 15.65\ \text{kg/h}$ from a
 | 421 | Accessories 11 to 17; heat supplied by fuel | §4, §7.1 |
 | 422 | Heating surface; rated and developed boiler horsepower | §7.1; footnote hrt-grouping |
 | 423 | Percent rating; ASME evaporation units; FE; equivalent evaporation; economy; equivalent specific evaporation | §7.1, §7.2 |
-| 424 | Boiler, net, boiler and furnace, and grate efficiencies | §7.3 |
+| 424 | Boiler, net, boiler-and-furnace, and grate efficiencies | §7.3 |
 
 **Mallare, 02 Steam Power Plant v1.1 (slides 25 to 59)**
 
@@ -1419,7 +1550,7 @@ Constants: $1\ \text{Bo.hp} = 35{,}322\ \text{kJ/h} = 15.65\ \text{kg/h}$ from a
 | 27 | Developed boiler horsepower; percent rating; ASME evaporation units | §7.1 |
 | 28 | Factor of evaporation; equivalent evaporation | §7.2 |
 | 29 | Boiler economy; equivalent specific evaporation; boiler efficiency | §7.2, §7.3 |
-| 30 | Net, boiler and furnace, and grate efficiencies | §7.3 |
+| 30 | Net, boiler-and-furnace, and grate efficiencies | §7.3 |
 | 31 | Section divider | Not used |
 | 32 | Energy audit: heat in = heat out + losses | §8.1 |
 | 33 to 35 | Direct and indirect methods | §8.1 |
@@ -1437,6 +1568,13 @@ Constants: $1\ \text{Bo.hp} = 35{,}322\ \text{kJ/h} = 15.65\ \text{kg/h}$ from a
 | 130 to 132 | No. 14 to 16 | §7.1 Worked Example A2, §7.3 Worked Example A4 |
 | 132 to 134 | No. 17 to 19 | §7.3 Worked Example A6, short checks |
 
+**PIPE Reviewer Day 7 & PtPx 5**
+
+| Pages | Content | Placed in |
+|---|---|---|
+| Day 7, pp. 1 to 4; PtPx 5, p. 4 | Boiler formulas; efficiency from ASE & FE; 25 °API auxiliary boiler | §7.3 Worked Examples 8 and 9; footnote day7-api |
+| PtPx 5, pp. 7 to 8 | Additional rating and bunker drill stems | Drill `ppe-boilers-alco` |
+
 ---
 
 [^medium-pressure]: The slide gives the limit as "103.5 MPa gauge," a hundred times the pressure of any heating boiler and far above any power boiler. The intended figure is almost certainly 1035 kPa (1.035 MPa), which is 10.55 kg/cm² or 150 psi.
@@ -1451,7 +1589,6 @@ Constants: $1\ \text{Bo.hp} = 35{,}322\ \text{kJ/h} = 15.65\ \text{kg/h}$ from a
 
 [^soot-blower]: The lesson says the soot blower removes "soot around steam pipes" using "extracted steam from the main steam line." The soot and ash are deposited on the outside (gas side) of the boiler, superheater and economizer tubes, and the blowing medium is steam or compressed air (Capote & Mandawe p. 421); the steam is usually taken from the boiler through a pressure-reducing valve.
 
-[^paraphrase]: Slides 29 to 53 contain word substitutions such as "pumpkin" for grate (slide 31), "gravel area" for grate area (slide 29), "bucket" and "barrels" for drums (slides 45 and 53), "test tubes" for tubes (slide 43), "four-cylinder layouts have three tubular edges" for four-drum layouts with three banks of tubes (slide 45), and "seaway locomotives" (slide 29). Where the meaning could be recovered it has been kept.
 
 [^burnham]: Burnham is a U.S. manufacturer's brand of residential and commercial heating boilers. The three kinds listed are general classes of heating boiler; a condensing boiler cools the flue gas below its dew point to recover part of the latent heat of the water vapor in it.
 
@@ -1490,3 +1627,5 @@ Constants: $1\ \text{Bo.hp} = 35{,}322\ \text{kJ/h} = 15.65\ \text{kg/h}$ from a
 [^b18-tables]: Values from the old (Keenan and Keyes, English units) tables: 1362.7 Btu/lb at 400 psia and 700 °F, and 249.1 Btu/lb for saturated liquid at 280 °F. The book gets 10.78 short tons/h; the nearest of its choices is 10.75.
 
 [^b13]: The stem says the boiler efficiency is 5 %, but the solution uses 65 % ($0.65 = 1000(1.3)(2257)/[\dot m_f(18{,}400)(4.187)]$, $\dot m_f = 58.59$ kg/h, 853.4 h). The rating of 200 % and the heating surface of 0.91 m² per horsepower in the stem are not needed.
+
+[^day7-api]: The source key prints 44.219 hp from intermediate rounding of the steam rate; exact substitution $\dot m_s(h_s - h_{fw})/35{,}322 = 0.70(50.0)(44{,}620)/35{,}322$ gives 44.213 hp (44.21 hp).

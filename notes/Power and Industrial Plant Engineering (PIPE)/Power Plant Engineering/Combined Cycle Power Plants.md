@@ -36,33 +36,34 @@ needs:
 > - **The combined cycle:** why two heat engines are put in series, the topping and bottoming cycles, and the efficiency of the pair.
 > - **Topping units other than the gas turbine:** thermionic, thermoelectric, MHD and helium-reactor topping of a steam plant, and the MHD-gas turbine plant.
 > - **The gas turbine-steam turbine combined cycle** with its heat recovery steam generator (HRSG); the plant layout.
-> - **Cogeneration**, including topping and bottoming cogeneration and the utilization factor.
+> - **Cogeneration:** topping and bottoming arrangements and the utilization factor.
 > - **Coal-based combined cycles:** the pressurized fluidized-bed (PFBC) and integrated gasification (IGCC) plants.
 > - **The binary vapor (mercury-steam) cycle.**
 > - **Advantages; comparison of steam, hydro, nuclear, diesel and gas turbine plants; plant selection.**
 > - **Worked examples:** all three problems of the Lesson 8.0 handout: a gas turbine-steam turbine plant, a mercury-steam binary cycle, and a steam/R-12 cogeneration binary cycle.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 8.0 Combined Cycle Power Plant* (NEUST ME 414, 56 slides; cited as Agulan L8.0) and its *Problem Solving* handout (10 pages, problems 1 to 3; cited as Agulan L8.0 PS). The gas turbine plant itself is covered in [[Gas Turbine Power Plants]], the Brayton cycle with the air table in [[Gas Power Cycles]], and the Rankine cycle, the binary vapor cycle, cogeneration and a first combined-cycle example in [[Vapor and Combined Power Cycles#9. Beyond reheat and regeneration|2.3, Section 9]]. This pack takes the plant view and works the lesson's three problems in full.
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 8.0 Combined Cycle Power Plant* (NEUST ME 414, 56 slides; cited as Agulan L8.0) and its *Problem Solving* handout (10 pages, problems 1 to 3; cited as Agulan L8.0 PS). The gas turbine plant itself is covered in [[Gas Turbine Power Plants]], the Brayton cycle with the air table in [[Gas Power Cycles]], and the Rankine cycle, the binary vapor cycle, cogeneration and a first combined-cycle example in [[Vapor and Combined Power Cycles#9. Beyond reheat and regeneration|Section 9]]. This pack takes the plant view and works the lesson's three problems in full.
 
 **How to read this pack.** Sections 1 to 8 are description; the list of combined-cycle types, the topping-bottoming distinction and the comparison tables carry most of the board's theory questions. Section 9 is the calculation. Every combined-cycle problem has the same structure: analyse each cycle per kilogram of its own working fluid, then link the two through the energy balance of the heat exchanger between them, which fixes the **ratio of the two mass flows**.
 
 **Assumed background.** The Brayton cycle with the air table (Table A-17, $h$ and $P_r$) and compressor and turbine efficiencies ([[Gas Power Cycles]]); the Rankine cycle with the steam tables ([[Vapor and Combined Power Cycles]]).
 
-**Short study route.** Day 2 of Geothermal and Combined Cycle - 2 Day Study Pack covers this note in four sittings, works the three problems line by line, and adds a timed three-problem drill (a cold-air-standard GT-ST plant, a mercury-steam cycle with turbine efficiencies, and an extraction cogeneration plant).
 
 ---
 
 ## 1. The combined cycle power plant
 
+Walk into a modern combined-cycle power station and you see two separate turbine halls linked by a massive insulated steel duct. In the first hall, a gas turbine burns natural gas and exhausts flue gas at 450 to 650 °C into a **heat recovery steam generator (HRSG)** packed with finned-tube banks. That waste heat boils pressurized water for the steam turbine in the second hall; without the HRSG and steam hall, all of that 500 °C energy would leave straight up the stack.
+
 > [!info] Combined cycle
-> A **combined cycle** is an assembly of heat engines that work in tandem off the same source of heat, converting it into mechanical energy that usually drives generators. **The exhaust of one engine is the heat source of the next**, so more useful work is extracted from the same heat and the overall efficiency rises. The object is to use the available heat at each of the temperature levels at which it becomes available, rejecting as little energy as possible *(Agulan L8.0 PS, p. 1)*.
+> A **combined cycle** is an assembly of heat engines that work in tandem off the same source of heat to drive electrical generators. **The exhaust of one engine is the heat source of the next**, so more useful work is extracted from the same fuel input and the overall efficiency rises. The goal is to use heat across every available temperature level and minimize energy rejection *(Agulan L8.0 PS, p. 1)*.
 
 **Why combine cycles.** The steam temperature of a Rankine plant is limited by its tube and blade metals to about 600 °C, while the flame in a pulverized-coal furnace is at about 1300 °C and above; the heat is transferred across a large temperature difference, which is where much of the available energy is lost. Superposing a **high-temperature plant as a topping unit** on the steam plant uses that temperature range to produce work first *(Agulan L8.0, slide 4)*.
 
 > [!info] Topping and bottoming cycles
 > In a combined plant the **topping cycle** receives the heat at the highest temperature and rejects its heat to the **bottoming cycle**, which rejects to the surroundings. In the usual combined cycle the topping cycle is the gas turbine (Brayton) cycle and the bottoming cycle the steam (Rankine) cycle *(Agulan L8.0, slide 23; Agulan L8.0 PS, p. 4)*.
 
-![[9.12-12-gt-hrsg-st-block-diagram.png|760]]
+![[9.12-12-gt-hrsg-st-block-diagram.webp|760]]
 *Gas turbine-steam turbine combined cycle: the gas turbine (topping, Brayton) exhausts into the heat recovery steam generator, which raises steam for the steam turbine (bottoming, Rankine); each turbine drives its own generator. Drawn for this pack from Agulan L8.0, slide 23.*
 
 **Efficiency of two cycles in series.** Let the topping cycle receive heat $Q_1$ and have efficiency $e_1$, and let all its rejected heat, $(1 - e_1)Q_1$, go to a bottoming cycle of efficiency $e_2$. The total work is
@@ -76,12 +77,14 @@ If only a fraction $e_{HR}$ of the rejected heat is recovered (the heat recovery
 
 **Types of combined cycle plant** *(Agulan L8.0, slide 4; Agulan L8.0 PS, p. 1)*
 
-1. Thermionic-steam power plant
-2. Thermoelectric-steam power plant
-3. Magnetohydrodynamic (MHD)-steam power plant
-4. Nuclear-steam combined power plant
-5. Gas turbine-steam turbine power plant
-6. MHD-gas turbine power plant
+| # | Combined cycle type | Topping unit | Bottoming unit |
+|---|---|---|---|
+| 1 | **Thermionic-steam** | Thermionic converter | Steam (Rankine) |
+| 2 | **Thermoelectric-steam** | Semiconductor Seebeck generator | Steam (Rankine) |
+| 3 | **MHD-steam** | Ionized-gas MHD duct | Steam (Rankine) |
+| 4 | **Nuclear-steam** | Closed helium-cooled reactor Brayton cycle | Steam (Rankine) |
+| 5 | **Gas turbine-steam turbine** | Open Brayton gas turbine | Steam (Rankine) via HRSG |
+| 6 | **MHD-gas turbine** | Ionized-gas MHD duct | Gas turbine (Brayton) |
 
 The combined cycle **gas turbine** plants are further listed as the gas turbine-steam turbine plant, the MHD-gas turbine plant, and the gas turbine and combined cycle **cogeneration** plant *(Agulan L8.0, slide 20)*.
 
@@ -91,29 +94,38 @@ The combined cycle **gas turbine** plants are further listed as the gas turbine-
 
 ### 2.1 Thermionic-steam plant
 
+A thermionic topping unit looks like a rugged vacuum diode built inside a furnace or exhaust duct: a refractory metal plate (the emitter) faces a cooled metal plate (the collector) across a narrow vacuum gap. When the emitter is heated above 1500 °C, electrons boil off its surface, cross the gap, and flow back through an external DC load. Without continuous cooling of the collector by the bottoming steam boiler, the collector overheats and back-emission drops the output voltage.
+
 > [!info] Thermionic generator
-> A metal electrode, the **emitter**, is heated until it releases electrons from its surface (thermionic emission). The electrons cross a small **vacuum gap** to a cooled electrode, the **collector**, and return to the emitter through an external load, producing electrical power. The thermionic generator converts heat **directly into electricity**, with no moving parts *(Agulan L8.0, slide 5; Agulan L8.0 PS, p. 1)*.
+> A metal electrode, the **emitter**, is heated until it releases electrons from its surface (thermionic emission). The electrons cross a small **vacuum gap** to a cooled electrode, the **collector**, and return to the emitter through an external load to deliver electrical power. The thermionic generator converts heat **directly into electricity** with no moving parts *(Agulan L8.0, slide 5; Agulan L8.0 PS, p. 1)*.
 
 In the thermionic-steam plant the collector's rejected heat raises steam for a conventional Rankine cycle. The slides also show the thermionic generator heated by the exhaust of an MHD generator (about 1900 °C), with high-temperature emitters of tungsten or rhenium *(Agulan L8.0, slides 5 to 8)*.
 
-![[9.12-01-thermionic-steam-plant.png|560]]
+![[9.12-01-thermionic-steam-plant.webp|560]]
 *Thermionic-steam plant: the thermionic converter (red box) takes heat $\dot Q_{in}$ from the source and rejects $\dot Q_{rej}$ to the boiler of the steam cycle. Agulan L8.0, slide 6.*
 
 ### 2.2 Thermoelectric-steam plant
 
+A thermoelectric module is a solid-state sandwich of alternating p-type and n-type semiconductor pellets soldered between a hot ceramic plate and a cooled heat sink. Because there are no turbines, valves, or seals, it fails mainly through solder fatigue under thermal cycling or overheating of the semiconductor junctions.
+
 > [!info] Thermoelectric generator
 > A thermocouple made of **p-type and n-type semiconductor** elements. Heat is supplied at the hot junction and removed at the cold junction; the temperature difference produces a voltage, the **Seebeck effect**, the same effect that makes two dissimilar wires with junctions at different temperatures a thermocouple *(Agulan L8.0, slide 9; Agulan L8.0 PS, p. 2)*.
+
+![[9.12-13-thermoelectric-steam-plant.webp|540]]
+*Thermoelectric-steam combined cycle: heat enters the hot junction of the p-n semiconductor couple to generate DC power by the Seebeck effect, while heat rejected at the cold shoes feeds the bottoming steam generator. Drawn for this pack from Agulan L8.0, slide 9.*
 
 For large outputs the thermoelectric elements can be built into the fuel elements of a nuclear reactor, with the reactor coolant then raising steam; the waste heat of gas turbines and diesel engines can also drive thermoelectric generation *(Agulan L8.0, slide 9)*. Thermoelectric conversion efficiencies are low (a few per cent to about 10 %), so its use is where reliability and the absence of moving parts matter more than efficiency, as in spacecraft and remote instruments.
 
 ### 2.3 MHD-steam plant
+
+In an MHD-steam plant, combustion gas seeded with potassium or cesium carbonate is heated to about 3000 °C and blasted through a water-cooled rectangular duct surrounded by powerful electromagnets. As the electrically conducting plasma cuts the magnetic field, opposite charges deflect to electrodes on the duct walls, producing DC power with no rotating blades; once the gas cools below about 2000 °C, ionization drops sharply and the remaining heat passes into a conventional HRSG.
 
 > [!info] MHD-steam plant
 > A **magnetohydrodynamic (MHD) generator** as topping unit, with a steam plant as bottoming unit, in an open or a closed cycle *(Agulan L8.0, slide 12; Agulan L8.0 PS, p. 2)*. The MHD generator is treated in [[Non-conventional and Nuclear Power Plants]].
 
 The ionized gas enters the MHD duct at about 3000 °C. Expanding it all the way to ambient temperature would in principle allow a very high efficiency (the Carnot efficiency between 3000 °C and ambient is about 91 %), but the electrical conductivity of the gas falls off steeply as it cools, and the MHD generator can use only the first part of the temperature fall. Its exhaust, still at about 2000 °C, raises steam for the turbine *(Agulan L8.0, slide 12)*.
 
-![[9.12-02-mhd-steam-plant.png|560]]
+![[9.12-02-mhd-steam-plant.webp|560]]
 *MHD-steam plant burning coal: combustor with seed, MHD duct and magnets, HRSG and air preheater (APH), steam turbine, seed recovery and stack; inverter converts the MHD's DC to AC. Agulan L8.0, slide 13.*
 
 > [!tip] Quick fact
@@ -121,37 +133,43 @@ The ionized gas enters the MHD duct at about 3000 °C. Expanding it all the way 
 
 ### 2.4 Nuclear-steam combined plant
 
+This plant pairs a closed high-temperature gas loop with a closed steam loop inside a containment structure. Pressurized helium circulates through the graphite-moderated core of a high-temperature gas-cooled reactor (HTGR), expands through a helium turbine, preheats itself in a recuperator, and then boils feedwater in a steam generator; shaft-seal helium leakage and high-temperature alloy creep set the practical limits.
+
 > [!info] Nuclear (helium)-steam combined plant
 > A **closed helium gas turbine cycle** heated by a **high-temperature gas-cooled reactor (HTGR)** as topping cycle, and a Rankine steam cycle as bottoming cycle. Helium is compressed, preheated in a regenerator, heated in the reactor, and expanded in the helium turbine; the exhaust passes through the regenerator and then heats the feedwater of the steam cycle, whose steam is superheated by supplementary heat *(Agulan L8.0, slides 16 to 17; Agulan L8.0 PS, pp. 3 to 4)*.
 
 Both cycles are closed; the overall efficiency depends on those of the topping and bottoming cycles.[^htgr]
 
-![[9.12-03-nuclear-helium-steam-plant.png|380]]
+![[9.12-03-nuclear-helium-steam-plant.webp|380]]
 *Nuclear-steam combined plant: helium compressor, regenerator, nuclear reactor and helium turbine (top); feed heater, boiler, steam turbine and condenser (bottom). Agulan L8.0, slide 19.*
 
 ### 2.5 MHD-gas turbine plant
 
+Here an MHD duct sits upstream of a gas turbine rather than a steam boiler. Hot gas leaving the MHD duct at roughly 2000 °C passes through a high-temperature heat exchanger to heat compressed air before it enters the gas turbine. Both stages therefore operate as high-temperature Brayton-family toppers.
+
 > [!info] MHD-gas turbine plant
 > An MHD plant and a gas turbine plant in series: the heat rejected by the MHD plant heats the air of the gas turbine plant (in a heat exchanger, or in the combustion chamber) *(Agulan L8.0, slide 26; Agulan L8.0 PS, p. 5)*. The slides quote an overall efficiency of 70 to 72 %.[^mhd-gt]
 
-![[9.12-05-mhd-gas-turbine-plant.png|380]]
+![[9.12-05-mhd-gas-turbine-plant.webp|380]]
 *Closed-cycle MHD plant combined with a closed-cycle gas turbine plant: the heat exchanger passes the MHD cycle's rejected heat to the gas turbine cycle. Agulan L8.0, slide 29.*
 
 ---
 
 ## 3. The gas turbine-steam turbine combined cycle
 
+A commercial GT-ST plant couples a heavy-duty gas turbine (compressor, annular combustor, and turbine on a single steel shaft) to an HRSG housing stacked finned-tube economizer, evaporator, and superheater bundles, which in turn feed a steam turbine and condenser. If the stack gas cools below its acid dew point, sulfuric acid condenses and corrodes the cold-end economizer tubes; if the gas turbine ramps too fast without drum-level control, thermal shock stresses the thick-walled steam drum.
+
 > [!info] Gas turbine-steam turbine (GT-ST) combined cycle
 > A simple gas turbine plant and a steam plant **connected in series**: the topping cycle is the **Brayton cycle** and the bottoming cycle the **Rankine cycle**. The heat of the gas turbine exhaust is recovered in a **heat recovery boiler (heat recovery steam generator, HRSG)**, and the steam it raises drives the steam turbine. **Two generators** are used, one driven by the gas turbine and one by the steam turbine *(Agulan L8.0, slide 23; Agulan L8.0 PS, p. 4)*.
 >
 > Because the gas turbine's exhaust heat is used instead of rejected, the overall heat rejection falls and the efficiency rises; the slides give about 45 %.[^ccgt-eff]
 
-![[9.12-04-gas-turbine-steam-turbine-plant.png|560]]
+![[9.12-04-gas-turbine-steam-turbine-plant.webp|560]]
 *Gas turbine-steam turbine combined cycle: gas turbine cycle (compressor, combustion chamber, gas turbine, GT generator) above, exhaust through the heat recovery steam generator, steam turbine cycle (steam turbine, ST generator, condenser) below. Agulan L8.0, slide 22.*
 
 The gas turbine exhaust, at roughly 450 to 650 °C, is at just the temperature at which a steam cycle wants its heat, and it still contains about 12 to 15 % oxygen, so it can also support **supplementary firing** of fuel in the HRSG when more steam is needed. Modern plants use HRSGs with two or three pressure levels so the steam can take up heat closer to the falling gas temperature.
 
-![[9.12-10-gt-st-plant-layout.png|560]]
+![[9.12-10-gt-st-plant-layout.webp|560]]
 *Layout of a GT-ST combined cycle plant: air compressor and gas turbine with its generator, the HRSG (high-, medium- and low-pressure steam), the steam turbine with its generator, the air-cooled condenser and the chimney. Agulan L8.0, slide 48.*
 
 > [!tip] Quick fact
@@ -161,10 +179,12 @@ The gas turbine exhaust, at roughly 450 to 650 °C, is at just the temperature a
 
 ## 4. Cogeneration
 
+Walk through an industrial sugar mill, paper plant, or refinery powerhouse and you see insulated steam headers branching directly off the turbine casing or HRSG drum toward process reboilers, evaporators, and absorption chillers, with condensate return lines feeding back to a mixing tank. Generating electricity alone wastes latent condensation heat to the river or cooling tower; tapping steam at the pressure the process needs captures that latent heat before it leaves the plant.
+
 > [!info] Cogeneration plant
 > A plant that produces **both electrical energy and useful heat** from the same fuel *(Agulan L8.0, slide 30; Agulan L8.0 PS, p. 5)*. By cogeneration about **33 %** of the fuel energy is converted to electricity and **53 %** captured as useful heat; the remaining **14 %** goes as waste heat *(Agulan L8.0, slide 30)*. The steam is raised in a **heat recovery steam generator (HRSG)**. Cogeneration is used for **process heating, absorption cooling and space heating** *(Agulan L8.0 PS, p. 5)*.
 
-![[9.12-06-cogeneration-plant-hrsg.png|480]]
+![[9.12-06-cogeneration-plant-hrsg.webp|480]]
 *Gas turbine cogeneration plant: compressor, combustion chamber and turbine; the exhaust (4) raises process steam in the HRSG. Agulan L8.0, slide 32.*
 
 > [!info] Topping and bottoming cogeneration
@@ -180,7 +200,7 @@ The gas turbine exhaust, at roughly 450 to 650 °C, is at just the temperature a
 >
 > Example: the cogeneration plant of Worked Example 3 gives $(4036.7 + 5799.2)/14{,}846.8 = 66.2\ \%$.
 >
-> The utilization factor counts a kilowatt of heat the same as a kilowatt of work, so it is not a thermal efficiency; see [[Vapor and Combined Power Cycles#9.2 Cogeneration|2.3, Section 9.2]].
+> The utilization factor counts a kilowatt of heat the same as a kilowatt of work, so it is not a thermal efficiency; see [[Vapor and Combined Power Cycles#9.2 Cogeneration|Section 9.2]].
 
 The simultaneous production of electricity and useful heat is taken up again, with its economics, in [[Power Plant Economics]].
 
@@ -197,13 +217,13 @@ Coal cannot be burned directly in a gas turbine; its ash would erode and foul th
 > [!info] PFBC combined cycle
 > The **pressurized fluidized-bed combustor (PFBC)** combines a fluidized-bed combustion boiler with a gas turbine. The gas turbine's compressor supplies the combustion air at high pressure; the combustion gas, after being cleaned in cyclones, drives the gas turbine; and steam raised simultaneously in tube bundles immersed in the bed drives the steam turbine *(Agulan L8.0, slide 36; Agulan L8.0 PS, p. 6)*. Limestone fed with the coal captures the sulfur in the bed.
 
-![[9.12-07-pfbc-combined-cycle.png|560]]
+![[9.12-07-pfbc-combined-cycle.webp|560]]
 *PFBC combined cycle: coal and limestone to the pressurized fluidized-bed boiler, gas clean-up and gas turbine, steam turbines and condenser. Agulan L8.0, slide 38.*
 
 > [!info] IGCC plant
 > In the **integrated gasification combined cycle (IGCC)** the coal (or petroleum residue, or biomass) is converted into a **synthesis gas (syngas)** in a gasifier, which also raises steam. The hot syngas is cleaned of most of its sulfur, mercury and particulate matter, and its carbon dioxide can be captured and stored. The clean fuel gas then fires a gas turbine, and the exhaust heat raises more steam, which joins the gasifier's steam in the steam turbine *(Agulan L8.0, slide 39; Agulan L8.0 PS, p. 6)*.
 
-![[9.12-08-igcc-plant.png|560]]
+![[9.12-08-igcc-plant.webp|560]]
 *IGCC plant: gasifier (coal, limestone, oxygen and steam in; slag out), gas cooling, desulfurization, gas turbine, HRSG and steam turbine. Agulan L8.0, slide 41.*
 
 > [!tip] Quick fact
@@ -213,13 +233,15 @@ Coal cannot be burned directly in a gas turbine; its ash would erode and foul th
 
 ## 6. The binary vapor cycle
 
-> [!info] Binary vapor cycle
-> A cycle with **two working fluids**, one for the high-temperature range and one for the low. In the **mercury-steam** cycle, mercury vapor expands in the mercury turbine and then condenses in a heat exchanger that serves as the **boiler of the steam cycle**, turning the feedwater into steam; the steam is superheated by the hot flue gases and expands in the steam turbine *(Agulan L8.0, slide 42; Agulan L8.0 PS, p. 7)*.
+A mercury-steam binary plant places a compact mercury boiler inside the furnace above the steam economizer and superheater, connected to a small mercury turbine perched directly atop a combined mercury-condenser/water-boiler shell-and-tube vessel. Liquid mercury boils at 515 °C at modest pressure, drives the mercury turbine, and condenses on the outside of water tubes to boil steam; the hardware failed commercially because mercury is toxic, expensive, and tends to de-wet steel boiler tubes unless treated.
 
-![[9.12-09-mercury-steam-binary-cycle.png|600]]
+> [!info] Binary vapor cycle
+> A cycle with **two working fluids**, one for the high-temperature range and one for the low. In the **mercury-steam** cycle, mercury vapor expands in the mercury turbine and then condenses in a heat exchanger that is the **boiler of the steam cycle**, turning the feedwater into steam; the steam is superheated by the hot flue gases and expands in the steam turbine *(Agulan L8.0, slide 42; Agulan L8.0 PS, p. 7)*.
+
+![[9.12-09-mercury-steam-binary-cycle.webp|600]]
 *Mercury-steam binary cycle: flow diagram (left), with the mercury boiler in the furnace, mercury turbine, mercury condenser-steam boiler, and the steam superheater and economizer; T–s diagram (right), with $m$ kg of mercury per kilogram of steam. Agulan L8.0, slides 43 and 44.*
 
-**Why mercury.** Water is a poor fluid at the top of the temperature range: its critical temperature is only 374 °C, and at 550 °C it needs very high pressures to receive heat at a high temperature. Mercury boils at 515 °C under only 10 bar, so the heat can be added at a high mean temperature at a modest pressure. Mercury is a poor fluid at the bottom of the range: at condenser temperatures its vapor pressure is so low that the specific volume becomes enormous. Each fluid is used where it is good; the mercury condenser at about 280 °C boils the water. Mercury is toxic and expensive and does not wet steel, which is why the few mercury-steam plants built in the first half of the twentieth century were not followed up *(Agulan L8.0, slides 42 to 47)*. The slides also show a **sodium-mercury-steam tertiary cycle**, adding a third fluid above the mercury *(Agulan L8.0, slide 45)*.
+**Why mercury.** Water is a poor fluid at the top of the temperature range: its critical temperature is only 374 °C, and at 550 °C it needs very high pressures to receive heat at a high temperature. Mercury boils at 515 °C under only 10 bar, so the heat can be added at a high mean temperature at a modest pressure. Mercury is a poor fluid at the bottom of the range: at condenser temperatures its vapor pressure is so low that the specific volume becomes enormous. Each fluid is used where it is good; the mercury condenser at about 280 °C boils the water. Mercury is toxic and expensive and does not wet steel, which is why the few mercury-steam plants built in the first half of the twentieth century were not followed up *(Agulan L8.0, slides 42 to 47)*. The slides also show a **sodium-mercury-steam tertiary cycle**, which adds a third fluid above the mercury *(Agulan L8.0, slide 45)*.
 
 > [!tip] Quick fact
 > In the mercury-steam cycle the mercury supplies only the **latent heat** of the water; economizer and superheater heat come from the fuel.
@@ -228,16 +250,24 @@ Coal cannot be burned directly in a gas turbine; its ash would erode and foul th
 
 ## 7. Advantages of combined cycles
 
-*(Agulan L8.0, slide 50; Agulan L8.0 PS, p. 7)*
+Because roughly two-thirds of a GT-ST plant's output comes from the gas turbine (which rejects heat directly to the atmosphere without a condenser), a combined-cycle station needs only about one-third as much condenser cooling water per megawatt as an all-steam plant of the same rating. Its aero-style gas-turbine core can also synchronize to the grid within minutes while the HRSG and steam turbine warm up behind it.
 
-1. Low environmental effect.
-2. Small amount of water required (the gas turbine, which produces most of the power, needs no condenser).
-3. Low investment cost per kilowatt.
-4. Efficiency higher than that of an open-cycle gas turbine plant.
-5. Less smoke than an ordinary steam plant.
-6. Simplicity of operation.
-7. Great operating flexibility; quick start of the gas turbine.
-8. A high ratio of power output to fuel.
+![[9.12-14-combined-cycle-efficiency-advantage.webp|560]]
+*Thermal efficiency and condenser cooling-water demand: combined-cycle GT-ST plants reach 55 to 63 % LHV efficiency while cutting condenser water demand per MW by roughly two-thirds compared with conventional steam plants.*
+
+The lesson lists eight operational and economic advantages *(Agulan L8.0, slide 50; Agulan L8.0 PS, p. 7)*:
+
+1. **Low environmental effect:** natural-gas firing and high efficiency cut $	ext{CO}_2$, $	ext{SO}_x$, and particulate emissions per kWh.
+2. **Small cooling-water requirement:** the gas turbine produces roughly two-thirds of the net power and needs no condenser.
+3. **Low investment cost per kilowatt** compared with coal-fired or nuclear steam stations of equal capacity.
+4. **Higher efficiency than an open-cycle gas turbine:** recovering exhaust heat in the HRSG lifts efficiency from ~35 % to 55–63 %.
+5. **Less smoke than an ordinary steam plant** due to clean-burning gaseous or distillate fuels and high excess air.
+6. **Simplicity of operation** with automated startup and fewer solid-fuel handling auxiliaries.
+7. **High operating flexibility:** the gas turbine starts rapidly for peaking or load-following while the steam bottoming cycle follows.
+8. **High ratio of power output to fuel** (low specific fuel consumption and low plant heat rate).
+
+> [!tip] Quick fact
+> In a typical GT-ST combined cycle, the gas turbine supplies roughly **two-thirds** of the net power and the steam turbine roughly **one-third**, cutting condenser cooling-water demand per MW by about two-thirds compared with a conventional steam plant.
 
 ---
 
@@ -293,7 +323,13 @@ The handout compares the plant types in pairs *(Agulan L8.0, slides 51 to 53; Ag
 | 9 | No ash handling | No ash handling (gas and liquid fuels)[^gt-ash] |
 | 10 | Shorter plant life | Longer plant life |
 
+![[9.12-15-plant-comparison-selection.webp|560]]
+*Typical overall/thermal efficiency ranges and primary dispatch duty across conventional and combined-cycle power plants.*
+
 **Selection of a power plant.** The factors to be considered *(Agulan L8.0, slide 54; Agulan L8.0 PS, p. 9)*: the load requirement; availability of fuel and water; fuel storage facilities; transportation; availability of land; environmental conditions; efficiency; capacity; distance from the load centre; plant life; the time available for power production; cost of fuel; nature of the losses; labor requirements; and noise and vibration.
+
+> [!tip] Quick fact
+> **Load-duty rule of thumb:** steam and nuclear plants serve **base load** (high capital cost, slow startup, low fuel cost); simple gas turbines, diesels, and storage hydro serve **peak load** (fast startup); combined-cycle GT-ST plants serve **base or intermediate load** at the highest thermal efficiency (55 to 63 %).
 
 ---
 
@@ -320,11 +356,11 @@ $$m\,(h_b - h_c) = h_{fg,\text{steam}} \quad\Rightarrow\quad m = \frac{h_{fg}}{h
 
 and the fuel supplies the mercury boiler, the steam economizer and the steam superheater.
 
-![[9.12-11-gt-st-combined-cycle-ts-worked-example.png|560]]
+![[9.12-11-gt-st-combined-cycle-ts-worked-example.webp|560]]
 *The gas turbine cycle 1-2-3-4-5 and the steam cycle A-B-C-D of Worked Example 1 on one T–s chart, both per kilogram of steam: the air's entropy is multiplied by the 6.47 kg of air that accompany each kilogram of steam, and shifted so that state 5 lines up with state D (the zero of entropy is arbitrary for each fluid). The steam cycle takes all its heat from the gas cooling from state 4 to state 5. Computed with CoolProp (air) and IAPWS-IF97 (steam).*
 
 > [!tip] Quick fact
-> - The HRSG balance fixes the **ratio** of the mass flows, not either flow by itself.
+> - The HRSG energy balance fixes only the **mass-flow ratio** $\dot m_s/\dot m_a$; a separate plant rating (such as total $\dot W_{net}$ or one given flow) is required to solve for each individual flow.
 > - Heat supplied is only the heat from outside (combustor or furnace); heat passed from topping to bottoming cycle is not added again.
 
 ### 9.2 Worked examples
@@ -493,7 +529,7 @@ and the fuel supplies the mercury boiler, the steam economizer and the steam sup
 > The steam cycle alone, between the same limits, has an efficiency of $(1105.7 - 4.02)/(3214.37 - 171.56) = 36.2\ \%$, and the mercury cycle alone $(93.49 - 0.076)/(363.0 - 38.43) = 28.8\ \%$; together they reach 48.0 %. The mercury does the evaporation, the part of the steam cycle that would otherwise take in heat at only 250 °C.
 
 > [!example] Worked Example 3. Cogeneration binary cycle with steam and R-12 (Sample Problem 3)
-> In a cogeneration binary cycle, superheated steam enters the turbine with a mass flow rate of 5 kg/s at 40 bar, 440 °C and expands isentropically to 1.5 bar. Half of the flow is extracted at 1.5 bar and used for industrial process heating. The remaining steam passes through a heat exchanger that serves as the boiler of a refrigerant-12 cycle and as the condenser of the steam cycle. The condensate leaves the heat exchanger as saturated liquid at 1 bar, where it is combined with the return flow from the industrial process at 60 °C and 1 bar, before being pumped isentropically to the steam generator. The R-12 cycle is an ideal Rankine cycle, with refrigerant entering the turbine at 16 bar, 100 °C and saturated liquid leaving the condenser at 9 bar. Determine (a) the rate of heat transfer in the steam generator, (b) the net power output of the binary cycle, (c) the rate of heat transfer to the industrial process *(Agulan L8.0 PS, p. 10)*.
+> In a cogeneration binary cycle, superheated steam enters the turbine with a mass flow rate of 5 kg/s at 40 bar, 440 °C and expands isentropically to 1.5 bar. Half of the flow is extracted at 1.5 bar and used for industrial process heating. The remaining steam passes through a heat exchanger that is the boiler of a refrigerant-12 cycle and the condenser of the steam cycle. The condensate leaves the heat exchanger as saturated liquid at 1 bar, where it is combined with the return flow from the industrial process at 60 °C and 1 bar, before being pumped isentropically to the steam generator. The R-12 cycle is an ideal Rankine cycle, with refrigerant entering the turbine at 16 bar, 100 °C and saturated liquid leaving the condenser at 9 bar. Determine (a) the rate of heat transfer in the steam generator, (b) the net power output of the binary cycle, (c) the rate of heat transfer to the industrial process *(Agulan L8.0 PS, p. 10)*.
 >
 > **Basis.** Steam from IAPWS-IF97 at the Çengel grid; the process return is compressed liquid, taken as $h_f$ at 60 °C; R-12 properties from CoolProp at the ASHRAE reference state (saturated liquid at −40 °C), with which printed R-12 tables agree to about 1 kJ/kg.[^r12]
 >
@@ -558,7 +594,7 @@ and the fuel supplies the mercury boiler, the steam economizer and the steam sup
 > > [!success] Answer
 > > (a) $\dot Q_{SG} = 14.85$ MW; (b) $\dot W_{net} = 4.04$ MW; (c) $\dot Q_p = 5.80$ MW.
 >
-> The utilization factor is $(4036.7 + 5799.2)/14{,}846.8 = 66.2\ \%$. The R-12 cycle, working between 100 °C and 37 °C, converts only $372.6/5383.5 = 6.9\ \%$ of the heat it receives; its value is that it turns into work some of the heat the steam cycle would otherwise reject at 100 °C.
+> The utilization factor is $(4036.7 + 5799.2)/14{,}846.8 = 66.2\ \%$. The R-12 cycle operates between 100 °C and 37 °C and converts only $372.6/5383.5 = 6.9\ \%$ of the heat it receives; its value is that it turns into work some of the heat the steam cycle would otherwise reject at 100 °C.
 
 ---
 
@@ -574,7 +610,7 @@ and the fuel supplies the mercury boiler, the steam economizer and the steam sup
 
 > [!question]- 3. In Worked Example 1, why is the air discharged from the heat exchanger at 400 K rather than cooled to near 300 K to recover all its heat?
 > > [!success]- Answer
-> > The water enters the HRSG at about 183 kJ/kg (about 42 °C) but has to be heated to its boiling point at 8 MPa (295 °C) and evaporated there. The gas must stay hotter than the water at every point along the exchanger, particularly at the pinch point where evaporation begins; and cooling the gas below its acid dew point corrodes the exchanger. The stack temperature is set by those limits, not by a wish to waste heat.
+> > The water enters the HRSG at about 183 kJ/kg (about 42 °C) but has to be heated to its boiling point at 8 MPa (295 °C) and evaporated there. The gas must stay hotter than the water at every point along the exchanger, particularly at the pinch point where evaporation begins; and cooling the gas below its acid dew point corrodes the exchanger. Those pinch-point and corrosion limits set the minimum stack temperature.
 
 > [!question]- 4. Distinguish topping and bottoming cogeneration, and say which is commoner and why.
 > > [!success]- Answer
@@ -582,15 +618,67 @@ and the fuel supplies the mercury boiler, the steam economizer and the steam sup
 
 > [!question]- 5. What makes mercury a good fluid for the top of a binary cycle and a bad one for the bottom?
 > > [!success]- Answer
-> > Mercury boils at 515 °C under only 10 bar, so it takes in heat at a high temperature without high pressure; water would need very high pressures and would still be limited by its critical point, 374 °C. At condenser temperatures, mercury's vapor pressure is so low that its specific volume becomes enormous, needing huge turbines and condensers; there water is the better fluid.
+> > Mercury boils at 515 °C under only 10 bar, so it takes in heat at a high temperature without high pressure; water would need very high pressures and would still be limited by its critical point, 374 °C. At condenser temperatures, mercury's vapor pressure is so low that its specific volume becomes enormous, and would require impractically large turbines and condensers, so water is used for the low-temperature range.
 
 > [!question]- 6. What is the difference between a PFBC plant and an IGCC plant?
 > > [!success]- Answer
-> > The PFBC burns the coal itself, under pressure in a fluidized bed; the cleaned combustion gas drives the gas turbine and steam is raised in tubes in the bed. The IGCC first gasifies the coal into syngas, cleans the gas, and then burns it in an ordinary gas turbine combustor, raising steam from the gasifier and the turbine exhaust.
+> > The PFBC burns the coal itself, under pressure in a fluidized bed; the cleaned combustion gas drives the gas turbine and steam is raised in tubes in the bed. The IGCC first gasifies the coal into syngas and cleans it before burning it in a gas turbine combustor, while raising steam from both the gasifier and the turbine exhaust.
 
 > [!question]- 7. In Worked Example 1, what fraction of the plant's output comes from the steam turbine, and what is the ratio of air flow to steam flow?
 > > [!success]- Answer
 > > $15.98/45 = 35.5\ \%$ of the output; $\dot m_a/\dot m_s = 1/0.15462 = 6.47$ kg of air per kg of steam. The steam cycle does about a third of the work of a typical combined cycle.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Series-cycle combined efficiency
+**Spot it.** Given individual efficiencies $e_1$ (topping) and $e_2$ (bottoming), sometimes with a heat-recovery effectiveness $e_{HR}$; the problem asks for overall combined efficiency $e_{cc}$.
+
+**3-Minute Steps.**
+  1. If all topping exhaust heat enters the bottoming cycle, compute $e_{cc} = e_1 + e_2 - e_1 e_2$.
+  2. If only a fraction $e_{HR}$ of the exhaust heat is recovered, compute $e_{cc} = e_1 + e_2\,e_{HR}(1 - e_1)$.
+  3. For three cycles in series with full heat recovery, use $e_{cc} = 1 - (1 - e_1)(1 - e_2)(1 - e_3)$.
+**Traps & conventions.** Never add $e_1 + e_2$ without subtracting $e_1 e_2$; that double-counts heat already converted to work in the topping unit.
+
+**Sanity check.** $e_{cc}$ must be strictly greater than $\max(e_1, e_2)$ and strictly less than $e_1 + e_2$ (typically 48 to 63 % for GT-ST).
+
+### Pattern 2: Coupled GT-ST plant sizing (HRSG link)
+**Spot it.** Given gas-turbine pressures and temperatures ($T_1, r_p, T_3, T_5$), steam-turbine conditions ($P_A, T_A, P_C$), component efficiencies ($e_C, e_T, e_{ST}, e_P$), and total plant net power $\dot W_{net}$; the problem asks for $\dot m_a$, $\dot m_s$, $\dot W_{GT}$, $\dot W_{ST}$, or $e_{cc}$.
+
+**3-Minute Steps.**
+  1. Solve the gas cycle per kg of air ($w_C, w_T, w_{net,gas}, h_4, h_5$) using Table A-17 ($P_r$) or cold-air standard ($c_p, k$) as specified.
+  2. Solve the steam cycle per kg of steam ($w_{ST}, w_P, w_{net,steam}, h_A, h_D$) using steam tables.
+  3. Apply the HRSG energy balance: $\dot m_s/\dot m_a = (h_4 - h_5)/(h_A - h_D)$.
+  4. Solve $\dot m_a = \dot W_{net}/[w_{net,gas} + (\dot m_s/\dot m_a)\,w_{net,steam}]$, then $\dot m_s = (\dot m_s/\dot m_a)\dot m_a$, and $e_{cc} = \dot W_{net}/[\dot m_a(h_3 - h_2)]$.
+**Traps & conventions.** Compressor efficiency **divides** ideal work ($w_C = w_{Cs}/e_C$); turbine efficiency **multiplies** ideal work ($w_T = e_T w_{Ts}$). Check whether the problem specifies Table A-17 or cold-air standard ($c_p = 1.005$ kJ/kg·K, $k = 1.4$).
+
+**Sanity check.** $\dot m_a / \dot m_s$ is typically 5 to 9 kg air per kg steam, and $\dot W_{GT}$ is roughly 60 to 70 % of total $\dot W_{net}$.
+
+### Pattern 3: Binary vapor (mercury-steam) cycle
+**Spot it.** Given mercury boiler and condenser saturation pressures and steam boiler and condenser conditions; the problem asks for kg of mercury per kg of steam ($m$) and combined efficiency.
+
+**3-Minute Steps.**
+  1. Solve mercury turbine exit $h_b$ and pump exit $h_d$ per kg of Hg.
+  2. Solve steam turbine exit $h_2$ and pump exit $h_4$ per kg of $\text{H}_2\text{O}$, and read $h_f, h_{fg}, h_g$ at the steam boiler pressure.
+  3. Link at the mercury condenser / steam evaporator: $m = h_{fg,\text{steam}}/(h_b - h_c)$.
+  4. Sum all external heat inputs per kg of steam: $q_{in} = m(h_a - h_d) + (h_f - h_4) + (h_1 - h_g)$.
+  5. Compute $w_{net} = m(h_a - h_b) + (h_1 - h_2) - w_{\text{pumps}}$ and $e_{cc} = w_{net}/q_{in}$.
+**Traps & conventions.** Do **not** forget the economizer heat $(h_f - h_4)$ and superheater heat $(h_1 - h_g)$ in $q_{in}$; mercury supplies only the latent heat $h_{fg}$ of the steam.
+
+**Sanity check.** $m$ typically lands between 6 and 12 kg Hg per kg steam.
+
+### Pattern 4: Cogeneration & utilization factor
+**Spot it.** Given boiler/turbine flow $\dot m$, extraction fraction or flow $\dot m_p$ to process heating, process return state $h_p$, and an optional bottoming cycle; the problem asks for $\dot Q_p$, $\dot W_{net}$, and utilization factor $\varepsilon_u$.
+
+**3-Minute Steps.**
+  1. Compute process heat $\dot Q_p = \dot m_p(h_{\text{ext}} - h_p)$.
+  2. Mix the returning condensate streams adiabatically before the feed pump: $h_{\text{mix}} = \sum \dot m_i h_i / \sum \dot m_i$.
+  3. Compute boiler heat input $\dot Q_{in} = \dot m(h_1 - h_4)$ and net power $\dot W_{net}$.
+  4. Compute $\varepsilon_u = (\dot W_{net} + \dot Q_p)/\dot Q_{in}$.
+**Traps & conventions.** Use the mixed enthalpy $h_{\text{mix}}$ plus pump work to find the boiler inlet $h_4$ rather than the condenser enthalpy alone.
+
+**Sanity check.** $\varepsilon_u$ is higher than thermal efficiency alone (typically 60 to 85 %), and must stay below 100 %.
 
 ---
 
@@ -1006,7 +1094,7 @@ $W_{net,R} = \dot m_R * [(h_{R1} - h_{R2}) - (h_{R4} - h_{R3})]$
 
 ## Appendix B. Board traps
 
-1. **The HRSG balance links the two cycles;** it fixes the ratio of the mass flows, not either flow by itself.
+1. **The HRSG balance links the two cycles;** it fixes only the mass-flow ratio $\dot m_s/\dot m_a$ until a plant power or single mass flow is specified.
 2. **Heat supplied is only the heat from outside,** the combustor or furnace; the heat passed from the topping to the bottoming cycle is internal and is not added again.
 3. **In the mercury-steam cycle the mercury supplies only the latent heat** of the water; economizer and superheater heat come from the fuel and belong in $q_{in}$.
 4. **Compressor efficiency divides the ideal work; turbine efficiency multiplies it.**
@@ -1030,23 +1118,23 @@ $W_{net,R} = \dot m_R * [(h_{R1} - h_{R2}) - (h_{R4} - h_{R3})]$
 | 1 to 2 | Title; final topics | Not used (title and course outline) |
 | 3 | Learning objectives | Overview |
 | 4 | Combined cycle power plant; list of types | §1 |
-| 5 to 8 | Thermionic-steam plant; MHD-thermionic-steam plant; thermionic principle | §2.1 (figure 9.12-01) |
-| 9 to 11 | Thermoelectric-steam plant | §2.2 |
-| 12 to 15 | MHD-steam plant, open and closed cycles | §2.3 (figure 9.12-02) |
-| 16 to 19 | Nuclear-steam combined plant | §2.4 (figure 9.12-03); footnote htgr |
-| 20 to 22 | Combined cycle gas turbine plants | §1, §3 (figure 9.12-04) |
+| 5 to 8 | Thermionic-steam plant; MHD-thermionic-steam plant; thermionic principle | §2.1 (figure `9.12-01-thermionic-steam-plant.webp`) |
+| 9 to 11 | Thermoelectric-steam plant | §2.2 (figure `9.12-13-thermoelectric-steam-plant.webp`) |
+| 12 to 15 | MHD-steam plant, open and closed cycles | §2.3 (figure `9.12-02-mhd-steam-plant.webp`) |
+| 16 to 19 | Nuclear-steam combined plant | §2.4 (figure `9.12-03-nuclear-helium-steam-plant.webp`); footnote htgr |
+| 20 to 22 | Combined cycle gas turbine plants | §1, §3 (figure `9.12-04-gas-turbine-steam-turbine-plant.webp`) |
 | 23 to 25 | Gas turbine-steam turbine plant | §3; footnote ccgt-eff |
-| 26 to 29 | MHD-gas turbine plant | §2.5 (figure 9.12-05); footnote mhd-gt |
-| 30 to 33 | Gas turbine and combined cycle cogeneration plant | §4 (figure 9.12-06) |
+| 26 to 29 | MHD-gas turbine plant | §2.5 (figure `9.12-05-mhd-gas-turbine-plant.webp`); footnote mhd-gt |
+| 30 to 33 | Gas turbine and combined cycle cogeneration plant | §4 (figure `9.12-06-cogeneration-plant-hrsg.webp`) |
 | 34 to 35 | Coal-based combined cycle plants | §5 |
-| 36 to 38 | PFBC combined cycle | §5 (figure 9.12-07) |
-| 39 to 41 | IGCC plant | §5 (figure 9.12-08) |
-| 42 to 45 | Binary vapor cycle; mercury-steam flow and T–s diagrams; sodium-mercury-steam cycle | §1, §6 (figure 9.12-09) |
+| 36 to 38 | PFBC combined cycle | §5 (figure `9.12-07-pfbc-combined-cycle.webp`) |
+| 39 to 41 | IGCC plant | §5 (figure `9.12-08-igcc-plant.webp`) |
+| 42 to 45 | Binary vapor cycle; mercury-steam flow and T–s diagrams; sodium-mercury-steam cycle | §1, §6 (figure `9.12-09-mercury-steam-binary-cycle.webp`) |
 | 46 | Topping and bottoming cycles | §4; footnote topping-slide |
 | 47 | Topping and bottoming vapor cycles (figure) | §1, §6 |
-| 48 to 49 | Layout of the GT-ST plant | §3 (figure 9.12-10) |
-| 50 | Advantages of combined cycles | §7 |
-| 51 to 53 | Comparison of power plants | §8; footnotes nuc-water, nuc-eff, gt-ash |
+| 48 to 49 | Layout of the GT-ST plant | §3 (figure `9.12-10-gt-st-plant-layout.webp`) |
+| 50 | Advantages of combined cycles | §7 (figure `9.12-14-combined-cycle-efficiency-advantage.webp`) |
+| 51 to 53 | Comparison of power plants | §8 (figure `9.12-15-plant-comparison-selection.webp`); footnotes nuc-water, nuc-eff, gt-ash |
 | 54 | Selection of power plant | §8 |
 | 55 | Sample problems (title) | Not used; the problems are those of the handout |
 | 56 | Closing slide | Not used |
@@ -1068,7 +1156,7 @@ $W_{net,R} = \dot m_R * [(h_{R1} - h_{R2}) - (h_{R4} - h_{R3})]$
 
 ---
 
-[^htgr]: Slide 17 closes with "the only disadvantage is, the thermal efficiency of this cycle is less because of its high-temperature gas-cooled reactor." The high reactor outlet temperature (about 750 to 950 °C in HTGR designs) is what makes the helium topping cycle worthwhile: it raises the efficiency, to about 40 to 48 % in design studies against about 33 % for light-water reactor plants. The practical drawbacks of the scheme are the cost and complexity of a closed helium turbine and of the reactor itself, not a lower efficiency.
+[^htgr]: Slide 17 closes with "the only disadvantage is, the thermal efficiency of this cycle is less because of its high-temperature gas-cooled reactor." The high reactor outlet temperature (about 750 to 950 °C in HTGR designs) is what makes the helium topping cycle worthwhile: it raises the efficiency, to about 40 to 48 % in design studies against about 33 % for light-water reactor plants. The practical drawbacks of the scheme are the capital cost and mechanical complexity of a closed helium turbine and its reactor.
 
 [^mhd-gt]: The 70 to 72 % quoted for the MHD-gas turbine plant (slide 26; handout p. 5) is a projection for idealized closed-cycle combinations. No MHD plant has operated commercially; the largest demonstration units (in the former Soviet Union and the United States, 1970s to 1990s) ran for limited periods, and projected efficiencies for commercial MHD-steam plants were about 50 to 60 %.
 

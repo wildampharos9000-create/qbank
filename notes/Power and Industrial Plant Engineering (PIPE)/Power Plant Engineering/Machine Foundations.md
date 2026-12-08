@@ -24,6 +24,7 @@ sources:
   - "Alcorcon Engineering Review Center, PPE Problem Set 8, problems 1, 2 and 9"
   - "PIPE question bank, topic Machine foundations & installation (40 items)"
   - "ALCO PIPE problem-and-solution book, Machine Foundation Nos. 1 to 35 (PDF pp. 117 to 122; printed pp. 226 to 237)"
+  - "AERC Day Exams, Machine Foundation rebar count (#255)"
 status: unread
 board-subject: PIPE
 tags:
@@ -38,26 +39,26 @@ needs:
 # Machine Foundations
 
 > [!abstract] Overview
-> - **Foundation and its functions:** support and spread the load, absorb vibration, keep the alignment.
+> - **Foundation and its functions:** support and spread the load, absorb vibration, and keep the alignment.
 > - **Plan dimensions:** length and upper width from the bedplate and the clearance; height above the floor; depth from the engine stroke.
 > - **Foundation weight** by three rules: 3 to 5 times the machine weight, the empirical coefficient formula $W_f = e\,W_e\sqrt{N}$, and the weight per brake metric horsepower.
 > - **Foundation volume** from the volume per kW, or from the weight and the density of the material.
 > - **Lower width** from the soil bearing capacity and a factor of safety of 5, and **depth** of the trapezoidal section.
 > - **Materials:** densities of building materials, concrete mixes per cubic meter, steel reinforcement, anchor bolts.
 > - **Installation rules** asked on the board beyond the chapter: bolt size, pipe sleeves, isolation gap, center of gravity, stack foundations.
-> - **Worked examples:** the chapter has no solved problems. Worked Examples 1 to 5 are practice problems built on its formulas and tables, ending with a full foundation design; Worked Examples 6 to 9 are the four computational foundation items of the question bank (ALCO Problem Set 8, problems 1, 2 and 9, and Bluebook problem 13).
+> - **Worked examples:** Worked Examples 1 to 5 are practice problems built on the chapter's formulas and tables, ending with a full foundation design; Worked Examples 6 to 13 are the computational foundation items from ALCO Problem Set 8 (Nos. 1, 2, 9), Bluebook (No. 13), ALCO (Nos. 30 to 34), and AERC Day Exams (#255).
 
 **Sources.** Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 15 *Machine Foundation*, pp. 583 to 586 (cited as Capote & Mandawe). The engines whose foundations are sized here are described in [[Diesel Power Plants]] (diesel engines, brake power) and [[Steam Prime Movers (Nozzles, Turbines and Engines)]] (single- and double-acting steam engines).
 
-The question bank holds 40 items tagged *Machine foundations & installation*. Most are theory items answered by the chapter; the rest, on installation rules the chapter does not state, are collected in Section 7.4 and cited by their bank item number, for example *(PIPE Bank #2115)*. The four computational items are Worked Examples 6 to 9.
+The question bank holds items tagged *Machine foundations & installation*. Most are theory items answered by the chapter; the remaining installation provisions from the PSME Code are collected in Section 7.4 and cited by their item number, for example *(PIPE Bank #2115)*. The computational items are Worked Examples 6 to 13.
 
-**How to read this pack.** Section 1 is definitions. Sections 2 to 6 follow the chapter's design procedure in order, one dimension or quantity per step; Figure 9.15-03 lists the steps on one page. Section 7 collects the installation details the chapter gives. Section 8 works five problems. A board problem usually gives the machine data and asks for one quantity in the chain, most often the foundation weight, the volume, the lower width or the depth.
+**How to read this pack.** Section 1 defines the foundation and its functions. Sections 2 to 6 follow the chapter's design procedure in order, one dimension or quantity per step; Figure 9.15-03 lists the steps on one page. Section 7 collects the material specifications and installation rules. Section 8 works thirteen problems. A board problem usually gives the machine data and asks for one quantity in the chain, most often the foundation weight, the volume, the lower width or the depth.
 
-**Assumed background.** Weight and mass, pressure in kPa and in tons per m²; the area of a trapezoid; brake power of an engine ([[Diesel Power Plants]]).
-
----
+**Assumed background.** Natural frequency $\omega_n = \sqrt{k/m}$, transmissibility, and the isolation condition $r = \omega/\omega_n > \sqrt{2}$ from [[Vibrations#7. Base excitation and vibration isolation|Vibrations, Section 7]]; composite-body center of gravity $\bar{y} = \sum \tilde{y}W / \sum W$ and trapezoidal area from [[Centroids, Center of Gravity, and Moments of Inertia#2. Composite bodies and the Theorems of Pappus and Guldinus|Centroids, Center of Gravity, and Moments of Inertia, Section 2]]; weight and mass, pressure in kPa and in metric tons per m², and engine brake power from [[Diesel Power Plants]].
 
 ## 1. Foundation and its functions
+
+Walk into a diesel or steam power plant and every heavy engine-generator set sits on its own massive block of reinforced concrete, rising at least 150 mm above the surrounding floor slab and separated from that slab by a narrow perimeter gap. The block extends well below floor grade into an excavated pit, flares wider toward its base to bear on compacted subsoil or rock, and grips the machine's steel bedplate with long anchor bolts embedded deep inside the concrete. Without this dedicated block, bolting a reciprocating engine or high-speed turbine directly to a thin building floor shakes the slab into resonance, cracks the concrete, throws the shaft coupling out of alignment, and destroys the bearings.
 
 > [!info] Foundation
 > **Foundation** is the supporting part of a structure. It is a transmission or structural connection whose design depends on the characteristics of both the structure and the soil and rock beneath *(Capote & Mandawe p. 583)*.
@@ -67,20 +68,23 @@ The question bank holds 40 items tagged *Machine foundations & installation*. Mo
 > [!info] Bedplate
 > The steel base on which the machine and its driven unit are mounted and aligned. The bedplate sits on the top face of the foundation and is held down by anchor bolts cast into the concrete *(Capote & Mandawe p. 583, figure)*.
 
-**Functions of a machine foundation** *(Capote & Mandawe p. 583)*:
+A machine foundation performs three structural functions *(Capote & Mandawe p. 583)*:
 
-1. To **support the weight** of the machine and **distribute** this weight and its own over a safe sub-soil area.
-2. To **absorb the vibrations** produced by the machine.
-3. To **maintain proper alignment** of the machine.
+1. It **supports the weight** of the machine and **distributes** that weight plus its own over a safe sub-soil area so the ground does not settle unevenly.
+2. It **absorbs the vibrations** produced by reciprocating or rotating unbalance before they reach the building structure. That isolation follows the inertia and transmissibility rules of [[Vibrations#7. Base excitation and vibration isolation|Vibrations, Section 7]].
+3. It **maintains proper alignment** between the prime mover and the driven generator, pump, or compressor across years of thermal cycling and dynamic load.
 
-![[9.15-01-typical-machine-foundation-layout.png|680]]
+![[9.15-01-typical-machine-foundation-layout.webp|680]]
 *Typical layout of a machine foundation: side elevation with the machine $W_m$ on its bedplate and the foundation weight $W_f$ (left), and cross-section with top width $a$, bottom width $b$ and depth $h$ (right). The dimension marked "6 in. (120 mm)" is the height of the top face above the floor; 6 in is 152 mm.[^six-inch] Capote & Mandawe p. 583.*
 
----
+> [!tip] Quick fact
+> A machine foundation has three jobs: support and spread the load, absorb vibration, and maintain shaft alignment.
 
-## 2. Plan dimensions: length, upper width, height, depth
+## 2. Plan dimensions
 
-The top face of the foundation is the bedplate plus a **clearance** $c$ on every side.
+Before excavating the pit, the designer sets the top rectangle of the concrete block to frame the machine's steel bedplate. If an anchor bolt sits too close to the edge of the concrete, tightening the nut or rocking under engine torque splits the corner concrete away; leaving a uniform concrete margin around the bedplate prevents spalling and gives room for leveling wedges and grout. Raising the top surface above the finished floor also keeps washdown water and spilled oil away from the bedplate-to-concrete joint.
+
+The top face of the foundation equals the bedplate dimensions plus a **clearance** $c$ on every side.
 
 > [!info] Length of the foundation
 > Formula: $L = L_B + 2c$
@@ -108,19 +112,17 @@ The top face of the foundation is the bedplate plus a **clearance** $c$ on every
 **Other proportions given by the chapter** *(Capote & Mandawe p. 583)*:
 
 - The **top edge of the foundation** stands at least about **6 in (150 mm) above the floor** or soil level.[^six-inch]
-- The **foundation depth** may be taken as **3.2 to 4.2 times the engine stroke**: the lower factor for a well-balanced multi-cylinder engine, higher factors for engines with fewer cylinders or on less firm soil.
+- The **foundation depth** may be taken as **3.2 to 4.2 times the engine stroke**: the lower factor suits a well-balanced multi-cylinder engine on firm soil, while higher factors suit engines with fewer cylinders or softer ground.
 
-![[9.15-02-foundation-geometry-and-symbols.png|760]]
+![[9.15-02-foundation-geometry-and-symbols.webp|760]]
 *Symbols of the design procedure. Left: side elevation, with the bedplate length $L_B$, the clearance $c$, the foundation length $L$, the depth $h$, the height of the top face above the floor and the anchor bolt embedment. Right: cross-section, a trapezoid with top width $a$ and bottom width $b$. Drawn for this pack after Capote & Mandawe pp. 583 and 586.*
 
 > [!tip] Quick fact
 > The clearance is added twice: $L = L_B + 2c$ and $a = w + 2c$, not $+c$.
 
----
-
 ## 3. Foundation weight
 
-The chapter gives three rules for the weight of the foundation. A board problem names the rule, or gives the data only one of them can use.
+A reciprocating engine or unbalanced rotor pushes back and forth on its mounts every revolution. By Newton's second law, increasing the mass $m$ bolted rigidly to the machine cuts the vibration acceleration ($a = F/m$) and lowers the natural frequency $\omega_n = \sqrt{k/m}$ of the foundation-soil system so transmitted vibration stays small. The chapter gives three empirical rules for sizing that foundation mass $W_f$. A board problem names the rule, or gives the data only one of them can use.
 
 ### 3.1 Multiple of the machine weight
 
@@ -129,9 +131,11 @@ The chapter gives three rules for the weight of the foundation. A board problem 
 >
 > $W_m$ = weight of the machine, kg.
 >
-> The lower multiple suits a well-balanced machine on firm soil; the higher, a machine with large unbalanced forces or on softer ground (the same reasoning as the depth rule of Section 2).
+> The lower multiple suits a well-balanced machine on firm soil; the higher multiple suits a machine with large unbalanced forces or on softer ground (the same reasoning as the depth rule of Section 2).
 >
 > *(Capote & Mandawe p. 583)*
+
+When the unbalanced inertia forces produced by the machine can be calculated explicitly, the board rule specifies a foundation mass equal to **10 to 20 times** those unbalanced forces *(MESL Elements #1732; ALCO No. 3)*.
 
 ### 3.2 Empirical coefficient formula
 
@@ -160,10 +164,13 @@ The chapter gives three rules for the weight of the foundation. A board problem 
 | 8 | Double-acting | Horizontal | 1 and 2 | 0.32 |
 | 9 | Double-acting | Horizontal twin tandem | 4 | 0.20 |
 
-**Reading the table.** The coefficient falls as the number of cylinders rises: the inertia forces of more cylinders partly cancel, so a multi-cylinder engine needs less mass under it per kilogram of engine. Horizontal engines carry 1.7 to 2.1 times the coefficient of vertical engines with the same number of cylinders, since their reciprocating forces act horizontally, across the foundation, and tend to rock it. The factor $\sqrt{N}$ makes the foundation heavier for faster engines. For the usual diesel speeds the formula lands near the 3-to-5 rule: $e = 0.11$ at 900 rpm gives $W_f = 3.3\,W_e$.
+**Reading the table.** The coefficient falls as the number of cylinders rises because the inertia forces of more cylinders partly cancel, so a multi-cylinder engine needs less mass under it per kilogram of engine. Horizontal engines carry 1.7 to 2.1 times the coefficient of vertical engines with the same number of cylinders because their reciprocating forces act horizontally across the foundation and tend to rock it. The factor $\sqrt{N}$ makes the foundation heavier for faster engines. For typical diesel speeds the formula lands near the 3-to-5 rule: $e = 0.11$ at 900 rpm gives $W_f = 3.3\,W_e$.
+
+![[9.15-06-foundation-weight-rules.webp|640]]
+*Empirical foundation weight ratio $W_f / W_e = e\sqrt{N}$ across engine speed $N$ and cylinder arrangement, overlaid on the 3-to-5 times machine weight band. Horizontal and double-acting units sit well above vertical multi-cylinder units.*
 
 > [!tip] Quick fact
-> - $W_f = e\,W_e\sqrt{N}$ **multiplies** by $\sqrt{N}$.
+> - $W_f = e\,W_e\sqrt{N}$ **multiplies** by $\sqrt{N}$; if $e$ is not given in a board problem, take $e = 0.11$ *(PIPE Bank #2154)*.
 > - Pick $e$ by both arrangement and number of cylinders: vertical 4, 6 and 8 cylinders share 0.11; horizontal engines are 1.7 to 2.1 times the vertical values.
 
 ### 3.3 Weight per brake metric horsepower
@@ -187,9 +194,9 @@ Formula: $W_f = (\text{kg per bhp})(\text{brake metric horsepower})$. One metric
 > [!tip] Quick fact
 > The per-bhp and per-kW tables give different sizes for the same engine; use the one the problem names.
 
----
-
 ## 4. Foundation volume
+
+Once the required foundation mass $W_f$ is known, the designer converts it into a concrete volume $V_f$ to size the excavation pit and order concrete materials. When engine weight is not specified, a second empirical table gives the concrete volume directly from the engine's kW rating and speed class.
 
 ### 4.1 Volume per kW
 
@@ -201,9 +208,12 @@ Formula: $W_f = (\text{kg per bhp})(\text{brake metric horsepower})$. One metric
 | Medium-speed engine | 0.190 | 0.118 | 0.095 | 0.080 | 0.072 |
 | Low-speed engine | 0.228 | 0.152 | 0.114 | 0.099 | 0.087 |
 
-Formula: $V_f = (\text{m}^3 \text{ per kW})(\text{kW})$.
+Formula: $V_f = (\text{m}^3 \text{ per kW})(\text{kW})$ *(Capote & Mandawe p. 584)*.
 
-Slower engines and engines with fewer cylinders need more concrete per kW, for the same reasons as in the table of $e$: a slow engine is larger and heavier per kW, and fewer cylinders leave more unbalanced force.
+Slower engines and engines with fewer cylinders need more concrete per kW for the same reasons as in the table of $e$: a slow engine is physically larger and heavier per kW, and fewer cylinders leave more unbalanced force.
+
+> [!tip] Quick fact
+> In the volume-per-kW table, slower speeds and fewer cylinders require more concrete per kW.
 
 ### 4.2 Volume from weight and density
 
@@ -234,19 +244,17 @@ Slower engines and engines with fewer cylinders need more concrete per kW, for t
 | Sand and gravel | 1602 to 1762 | 100 to 110 |
 | Cinder fill | 641 to 721 | 40 to 45 |
 
-The kg/m³ values are round figures in lb/ft³ converted with 1 lb/ft³ = 16.018 kg/m³; the last column is added in this pack. The value used for a machine foundation is usually that of **reinforced (stone) concrete, 2403 kg/m³** (150 lb/ft³). Board problems also use 2400 kg/m³; use the value given.[^typos]
+The kg/m³ values are round figures in lb/ft³ converted with 1 lb/ft³ = 16.018 kg/m³; the last column is added here for reference. The value used for a machine foundation is usually **reinforced (stone) concrete, 2403 kg/m³** (150 lb/ft³). Board problems also use 2400 kg/m³ or 2406 kg/m³; use the value given.[^typos]
 
-![[9.15-05-foundation-block-dimensions.png|640]]
+![[9.15-05-foundation-block-dimensions.webp|640]]
 *The foundation block: length $L = L_B + 2c$, upper width $a = w + 2c$, lower width $b$ from the soil bearing capacity, depth $h$, and the top face at least 150 mm above the floor. Drawn for this pack after Capote & Mandawe pp. 583 to 586.*
 
 > [!tip] Quick fact
 > $V_f = W_f/\rho$ uses the foundation weight only, not $W_m + W_f$.
 
----
-
 ## 5. Lower width from the soil bearing capacity
 
-The base of the foundation must spread the combined weight of the machine and the foundation over enough soil that the pressure stays within the **safe** bearing capacity.
+While the top width $a$ only needs to frame the bedplate and anchor bolts, the bottom of the block must carry both the machine and the concrete block without overloading the earth underneath. Soft clay or loose sand shears and settles unevenly under excessive contact pressure. That settlement tilts the foundation and binds the engine bearings. Flaring the bottom width out to $b > a$ creates a wider footprint $bL$ on the subsoil, and a factor of safety of 5 keeps the soil pressure well below static failure under continuous vibration.
 
 > [!info] Soil bearing capacity
 > **Soil bearing capacity** $S_b$ is the pressure the soil under the foundation can carry. The **safe** bearing capacity is $S_b$ divided by a **factor of safety** of 5 *(Capote & Mandawe p. 586)*.
@@ -270,6 +278,9 @@ The base of the foundation must spread the combined weight of the machine and th
 
 The base is assumed to carry the load uniformly over the full area $bL$. The length is not changed; only the width grows from $a$ at the top to $b$ at the base, which gives the trapezoidal section of Figure 9.15-02.
 
+![[9.15-07-soil-bearing-trapezoid.webp|720]]
+*Lower width decision from soil bearing capacity: when the computed $b > a$, the block flares into a trapezoid (left); when the computed $b < a$ on strong soil, the designer sets $b = a$ to keep a rectangular section (right).*
+
 > [!note] Bearing capacity without a factor of safety
 > Board problems that give only "the bearing capacity of soil," with no factor of safety, use it directly as the allowable pressure: the keys of ALCO Problem Set 8, problems 1 and 2, apply no factor (Worked Examples 6 and 7). The required base area is then simply
 >
@@ -281,9 +292,9 @@ The base is assumed to carry the load uniformly over the full area $bL$. The len
 > - Consistent units: kg with kg/m², N with Pa, t with t/m².
 > - $b < a$ means $b = a$, a rectangular section.
 
----
-
 ## 6. Depth of the foundation
+
+With the top width $a$, bottom width $b$, length $L$, and concrete volume $V_f$ fixed, the depth $h$ is the vertical thickness required to pack that concrete volume into the prism. A shallow slab on a wide footprint cannot hold the required mass $W_f$ and leaves too little vertical concrete for anchor bolt embedment, so the designer computes $h$ from the prism volume and checks it against both the anchor bolt length and the engine-stroke rule.
 
 The foundation is a prism of trapezoidal cross-section, of length $L$.
 
@@ -298,17 +309,20 @@ The foundation is a prism of trapezoidal cross-section, of length $L$.
 >
 > *(Capote & Mandawe p. 586)*
 
-The depth follows from the volume fixed in Section 4. If it comes out well outside 3.2 to 4.2 times the engine stroke (Section 2), the proportions are worth a second look; the chapter gives the two rules independently and does not say which governs.
+The depth follows from the volume fixed in Section 4. If it comes out well outside 3.2 to 4.2 times the engine stroke (Section 2), the proportions deserve a second check; the chapter gives the two rules independently and does not specify which governs.
 
-![[9.15-03-design-sequence.png|700]]
+![[9.15-03-design-sequence.webp|700]]
 *The design procedure of Capote & Mandawe Chapter 15 in order. Each step uses the results of the steps above it.*
 
 > [!tip] Quick fact
 > The depth uses the average width $(a + b)/2$.
 
----
-
 ## 7. Materials and installation
+
+Concrete cures from a liquid slurry into a rigid block that heats during hydration, shrinks slightly, and then carries cyclic tension and bolt pull-out forces over its service life. Steel reinforcing bars placed both vertically and horizontally prevent thermal cracking during curing and resist tensile stresses under rocking loads. Anchor bolts sit inside oversized pipe sleeves so the bolts can flex slightly to align with the bedplate holes before the final grout locks the machine in place, and a 25 mm perimeter gap isolates the vibrating block from the building floor.
+
+![[9.15-08-anchor-bolt-sleeve-grout.webp|680]]
+*Cross-section of an anchor bolt and perimeter installation: anchor bolt ($d \ge 12$ mm, embedment $\ge 30d$) inside a pipe sleeve ($\text{ID} \ge 3d$, length $\ge 18d$), leveling wedges and 1:1 grout under the bedplate, top face $\ge 150$ mm above the floor, and a $\ge 25$ mm perimeter isolation gap.*
 
 ### 7.1 Concrete mixes
 
@@ -339,7 +353,7 @@ The sand and stone columns keep the ratio of the mix: for 1 : 2 : 4, $0.44 : 0.8
 > This method ignores the loss of volume when the sand and cement fill the voids of the stone, so it gives less cement than the table: for the same 12 m³ the table gives $(6.2)(12) = 74.4$ sacks. Use the method the data point to: the table when no cement density is given, the parts method when it is.[^ibong98]
 
 > [!tip] Quick fact
-> Round cement up to whole sacks.
+> Round cement up to whole sacks. For 1 : 2 : 4 concrete per cubic yard, ALCO uses 6 sacks cement, 0.44 yd³ sand, and 0.88 yd³ stone.
 
 ### 7.2 Steel reinforcement
 
@@ -352,7 +366,7 @@ The sand and stone columns keep the ratio of the mix: for 1 : 2 : 4, $0.44 : 0.8
 >
 > *(Capote & Mandawe p. 586)*
 
-### 7.3 Anchor bolts and the other installation details
+### 7.3 Anchor bolts and installation proportions
 
 > [!info] Anchor bolt embedment
 > The anchor bolts should be **embedded in the concrete at least 30 times the bolt diameter** *(Capote & Mandawe p. 586)*.
@@ -377,7 +391,7 @@ The installation details the chapter gives, together *(Capote & Mandawe pp. 583,
 
 ### 7.4 Installation rules asked on the board
 
-The question bank asks a set of installation rules that Chapter 15 does not print. They are the PSME Code's machine foundation provisions as the bank items quote them; the item numbers are given for each.
+The question bank asks a set of PSME Code machine-foundation provisions beyond Chapter 15; the item numbers are listed for each rule.
 
 | Rule | Value in the bank key | Items |
 |---|---|---|
@@ -410,23 +424,16 @@ The question bank asks a set of installation rules that Chapter 15 does not prin
 | Diesel soil pressure | Safe soil bearing pressure **4,890 kg/m²** (printed cm²) | 27 (B) |
 | Stack | Guyed stacks seldom exceed **1.83 m diameter and 30.48 m (100 ft) high** | 17 (D) |
 
-**Related items in the same topic.**
+Related structural items appear in the same bank topic. For **stack foundations**, the maximum pressure on the soil equals the pressure due to the weight plus that due to the **wind moment** *(PIPE Bank #13)*. On **guyed steel stacks**, guy wires are arranged in sets of three **120°** apart in plan, and the bank key gives **60°** as the usual angle between the stack and a guy wire *(PIPE Bank #2152, #2562)*. A **cofferdam** is a temporary structure built to exclude water from the side of a foundation during its excavation and construction *(PIPE Bank #141)*, and a **frame** mounts a unit rigidly and supports its bearings *(PIPE Bank #1450)*.
 
-- **Stack foundations:** the maximum pressure on the soil equals the pressure due to the weight plus that due to the **wind moment** *(PIPE Bank #13)*.
-- **Guyed steel stacks:** the guy wires are in sets of three, **120°** apart in plan; the bank key gives **60°** as the usual angle between the stack and a guy wire *(PIPE Bank #2152, #2562)*.
-- **Cofferdam:** a temporary structure built to exclude water from the side of a foundation during its excavation and construction *(PIPE Bank #141)*.
-- **Frame:** the part that mounts a unit rigidly and supports its bearings *(PIPE Bank #1450)*.
-
-A foundation isolated from the building by a gap, a bedplate levelled, aligned and then grouted, and a low center of gravity all serve the same two functions of Section 1: keeping the machine's vibration out of the building and keeping the alignment.
+Isolating the foundation with a perimeter gap, leveling and grouting the bedplate, and keeping the combined center of gravity (calculated by the composite-body sum of [[Centroids, Center of Gravity, and Moments of Inertia#2. Composite bodies and the Theorems of Pappus and Guldinus|Centroids, Center of Gravity, and Moments of Inertia, Section 2]]) below the top face all serve the functions of Section 1: keeping vibration out of the building and keeping the machine aligned.
 
 > [!tip] Quick fact
-> Isolation gap 25 mm around the foundation; centre of gravity below the foundation top.
-
----
+> Isolation gap 25 mm around the foundation; center of gravity below the foundation top.
 
 ## 8. Worked examples
 
-The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and tables with data chosen for this pack. Worked Examples 6 to 9 are the computational items of the question bank, solved in full and checked against their keys.
+The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and tables with data chosen for this pack. Worked Examples 6 to 13 are the computational items of the question bank, solved in full and checked against their keys.
 
 > [!example] Worked Example 1. Foundation weight by the empirical coefficient (practice problem)
 > A four-cylinder, single-acting, vertical diesel engine weighs 3500 kg and runs at 900 rpm. Find the weight of its foundation by the empirical coefficient formula, and compare it with the rule of 3 to 5 times the machine weight.
@@ -580,7 +587,7 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 > > [!success] Answer
 > > $W_f = 35{,}419$ kg; $L = 4.80$ m, $a = 2.10$ m, $b = 2.55$ m, $h = 1.32$ m ($V_f = 14.74$ m³); steel 177 to 354 kg; 115 sacks of cement, 6.49 m³ of sand, 12.97 m³ of stone; anchor bolts embedded at least 750 mm.
 >
-> ![[9.15-04-worked-example-4-foundation.png|720]]
+> ![[9.15-04-worked-example-4-foundation.webp|720]]
 > *The foundation of Worked Example 4 in plan (top face solid, base outline dashed) and in section.*
 
 > [!example] Worked Example 5. Lower width less than the upper width (practice problem)
@@ -621,7 +628,7 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 > > [!success] Answer
 > > $L = 2.30$ m, $a = b = 1.10$ m (rectangular section), $h = 0.99$ m; $V_f = 2.50$ m³.
 >
-> With $b$ set equal to $a$, the base is wider than the soil needs, and the pressure (3.16 t/m²) is below the safe value (5 t/m²). Setting $b = a$ keeps the base at least as wide as the top face, which is the point of the chapter's rule.
+> With $b$ set equal to $a$, the base is wider than the soil needs, and the pressure (3.16 t/m²) is below the safe value (5 t/m²). Setting $b = a$ keeps the base at least as wide as the top face.
 
 > [!example] Worked Example 6. Base area of a foundation (ALCO PPE Problem Set 8, No. 1)
 > What is the required base area (ft²) of the foundation to support an engine with a speed of 1200 rpm and a weight of 11,000 kg? Assume a bearing capacity of soil of 48 kPa. Use $e = 0.12$ *(ALCO PS 8, No. 1; PIPE QBank, ALCO #260)*.[^alco-speed]
@@ -682,7 +689,7 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 > The foundation area fixes the total load, the engine weight fixes $W_e$, and the remainder is the foundation weight that the empirical formula must return; the speed is what makes it do so.
 
 > [!example] Worked Example 8. Bags of cement by volume parts (ALCO PPE Problem Set 8, No. 9)
-> The volume of concrete needed for the foundation of an engine is 12 m³. The concrete mixture is 1 : 3 : 5 by volume. Calculate the number of 40 kg bags of cement needed, taking the density of cement as 1500 kg/m³ *(ALCO PS 8, No. 9; PIPE QBank, ALCO #268)*.
+> The volume of concrete needed for the foundation of an engine is 12 m³. The concrete mixture is 1 : 3 : 5 by volume. Calculate the number of 40 kg bags of cement needed when the density of cement is 1500 kg/m³ *(ALCO PS 8, No. 9; PIPE QBank, ALCO #268)*.
 >
 > **Basis.** Parts method of Section 7.1 (the density of cement is given).
 >
@@ -778,7 +785,29 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 > > [!success] Answer
 > > $m_e = 9786$ kg. The key prints 9,736.31 kg, which is choice C (9,736); 96/0.00981 is 9,786, so the key has transposed two digits.[^f34]
 
----
+> [!example] Worked Example 13. Number of steel reinforcing bars (AERC Day Exams #255)
+> Calculate the number of steel reinforcing bars if the weight of the foundation is 40,000 kg and the steel bar diameter is 5/8 in. Standard length of one steel bar is 20 ft and specific weight of steel is $w = 0.283\ \text{lb/in}^3$. Take the weight of steel bars as 0.5 % of the weight of the foundation.
+>
+> **Basis.** $W_{SB} = 0.005\,W_f$; 1 kg = 2.2046 lb; 1 ft = 12 in.
+>
+> **Required steel mass in pounds**
+>
+> $W_{SB} = (0.005)(40{,}000\ \text{kg}) = 200\ \text{kg}$
+>
+> $W_{SB} = (200\ \text{kg})(2.2046\ \text{lb/kg}) = 440.92\ \text{lb}$
+>
+> **Weight of one 20 ft bar**
+>
+> $V_{\text{bar}} = \dfrac{\pi}{4}d^2 L_{\text{bar}} = \dfrac{\pi}{4}(0.625\ \text{in})^2(20 \times 12\ \text{in}) = 73.631\ \text{in}^3$
+>
+> $W_{\text{bar}} = w\,V_{\text{bar}} = (0.283\ \text{lb/in}^3)(73.631\ \text{in}^3) = 20.838\ \text{lb}$
+>
+> **Number of bars**
+>
+> $n_{\text{bars}} = \dfrac{440.92\ \text{lb}}{20.838\ \text{lb/bar}} = 21.16 \rightarrow 22\ \text{bars}$
+>
+> > [!success] Answer
+> > 22 steel bars (rounded up to the next whole bar; choice B).
 
 ## 9. Self-checks
 
@@ -810,16 +839,75 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 > > [!success]- Answer
 > > Convert the masses to forces with $g = 9.81$ m/s² (N), and $S_b$ to Pa (N/m²). Alternatively express $S_b$ in kg/m² by dividing the Pa value by 9.81. The units must be consistent: kg over Pa makes $b$ 9.81 times too small, and kg over kPa makes it $1000/9.81 \approx 102$ times too large.
 
----
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Foundation weight from engine mass and speed
+**Spot it.** The problem gives engine mass $W_e$ (or $W_m$) and speed $N$ in rpm, and asks for $W_f$ or base area $A$; if $e$ is omitted, take $e = 0.11$.
+
+**3-Minute Steps.**
+1. Compute $W_f = e\,W_e\sqrt{N}$ (or $W_f = k\,W_m$ when a multiple $k \in [3, 5]$ is given).
+2. Sum total mass $W_{\text{total}} = W_e + W_f$.
+3. Multiply by $0.00981\,\text{kN/kg}$ if $S_b$ is in kPa, then divide by $S_b$ (or $S_b/FS$ when a factor of safety is stated).
+
+**Traps & conventions.** Never divide by $\sqrt{N}$. Apply $FS = 5$ only when the problem asks for it or states a raw bearing capacity in a full design sequence; ALCO board problems divide directly by $S_b$.
+
+**Sanity check.** $W_f / W_e$ sits near $3$ to $5$ for multi-cylinder vertical engines ($e = 0.11$, $N = 720$ to $1800$ rpm gives $2.95$ to $4.67$).
+
+### Pattern 2: Plan dimensions and trapezoidal depth
+**Spot it.** The problem gives bedplate dimensions $L_B \times w$, clearance $c$, and concrete density $\rho$, and asks for $L, a, b, h$, or $V_f$.
+
+**3-Minute Steps.**
+1. Add clearance on both sides: $L = L_B + 2c$ and $a = w + 2c$.
+2. Find volume from weight: $V_f = W_f / \rho$ (typically $2403$ or $2400\ \text{kg/m}^3$).
+3. Solve lower width $b = \dfrac{FS\,(W_m + W_f)}{S_b\,L}$ in consistent force units; if $b < a$, set $b = a$.
+4. Solve depth $h = \dfrac{2V_f}{(a + b)\,L}$ (or $h = V_f / (aL)$ for a rectangle).
+
+**Traps & conventions.** Do not drop the factor of 2 in $2c$, do not put $W_m + W_f$ into $V_f = W_f/\rho$, and never leave $b < a$.
+
+**Sanity check.** Base pressure $p = (W_m + W_f)g / (bL)$ cannot exceed $S_b / FS$.
+
+### Pattern 3: Concrete materials (three methods)
+**Spot it.** The problem gives block dimensions or volume $V_f$ and a concrete mix (usually $1:2:4$ or $1:3:5$), and asks for sacks of cement, sand, or stone.
+
+**3-Minute Steps.**
+1. Check whether cement density $\rho_c$ (e.g., $1500\ \text{kg/m}^3$) is given. If so, use the volume-parts method: $V_c = V_f \frac{c}{c+s+g}$ and $\text{bags} = \rho_c V_c / 40$.
+2. If working in cubic yards ($1\ \text{yd}^3 = 27\ \text{ft}^3$, $1\ \text{m}^3 = 1.308\ \text{yd}^3$) for $1:2:4$ concrete, multiply $\text{yd}^3$ by **6 sacks cement**, **0.44 yd³ sand**, and **0.88 yd³ stone**.
+3. If working in $\text{m}^3$ without $\rho_c$, read the Chapter 15 mix table (Section 7.1): $7.8$ sacks cement per $\text{m}^3$ for $1:2:4$, or $6.2$ for $1:3:5$.
+
+**Traps & conventions.** Keep $\text{yd}^3$ factors (6 sacks/yd³) separate from $\text{m}^3$ factors (7.8 sacks/m³). Always round cement sacks up to a whole number.
+
+**Sanity check.** For $1:2:4$ concrete, stone volume is double the sand volume ($0.88 = 2 \times 0.44$).
+
+### Pattern 4: Steel reinforcement weight and bar count
+**Spot it.** The problem gives $W_f$ (or block dimensions and $\rho$) and asks for rebar weight $W_{SB}$ or the number of bars of diameter $d$ and length $L_{\text{bar}}$.
+
+**3-Minute Steps.**
+1. Compute $W_{SB} = (0.005 \text{ to } 0.01)\,W_f$ using the stated percentage (usually $0.5\ \%$ or $1\ \%$).
+2. When bar count is asked, compute one bar's weight $W_{\text{bar}} = w_{\text{steel}}\,\frac{\pi}{4}d^2 L_{\text{bar}}$ (with $w_{\text{steel}} = 0.283\ \text{lb/in}^3$ or $\rho_{\text{steel}} = 7850\ \text{kg/m}^3$), convert $W_{SB}$ to that unit, and round $W_{SB}/W_{\text{bar}}$ up.
+
+**Traps & conventions.** Take 0.5 % to 1 % of foundation weight $W_f$, not concrete volume. Convert a 20 ft bar length to 240 in before multiplying by $\text{lb/in}^3$.
+
+**Sanity check.** A 5/8 in by 20 ft rebar weighs about 20.8 lb (9.45 kg).
+
+### Pattern 5: PSME Code installation rules (theory MCQs)
+**Spot it.** A theory item asks for clearances, isolation gap, bolt or sleeve sizes, curing days, grout mix, or center of gravity location.
+
+**3-Minute Steps.** Match the keyed rule from Sections 7.3 and 7.4:
+1. Isolation gap $\ge 25\ \text{mm}$; combined center of gravity **below** the top of the foundation; rebar placed vertically and horizontally to prevent **thermal cracking**.
+2. Minimum bolt $d \ge 12\ \text{mm}$; embedment $\ge 30d$; sleeve $\text{ID} \ge 3d$; sleeve/bolt length $\ge 18d$.
+3. General machine waits **7 + 7 days**; diesel engine waits **10 + 10 days** (forms off on day 3 or 4); grout is **1:1** cement to sand.
+
+**Traps & conventions.** In theory MCQs on clearance and floor height, Capote & Mandawe and the bank keys print **120 mm** for 6 in (even though $6\ \text{in} = 152.4\ \text{mm}$).
 
 ## Appendix A. Formula sheet
 
 | Quantity | Formula | Notes |
 |---|---|---|
-| Length | $L = L_B + 2c$ | $c$ = 150 to 300 mm |
+| Length | $L = L_B + 2c$ | $c$ = 150 to 300 mm (120 to 300 mm key) |
 | Upper width | $a = w + 2c$ | |
 | Foundation weight | $W_f = (3 \text{ to } 5)\,W_m$ | lower for well balanced |
-| Foundation weight | $W_f = e\,W_e\sqrt{N}$ | $e$ from the table; $N$ in rpm |
+| Foundation weight (unbalanced force) | $W_f = (10 \text{ to } 20)\,F_{\text{unbal}}$ | when unbalanced forces are known |
+| Foundation weight | $W_f = e\,W_e\sqrt{N}$ | $e$ from Section 3.2 ($0.11$ default); $N$ in rpm |
 | Foundation weight | $W_f = (\text{kg per bhp})(\text{bhp})$ | metric hp, 0.7355 kW |
 | Volume | $V_f = (\text{m}^3\text{ per kW})(\text{kW})$ | by speed and cylinders |
 | Volume | $V_f = W_f/\rho$ | reinforced concrete 2403 kg/m³ |
@@ -827,14 +915,13 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 | Depth | $h = \dfrac{2V_f}{(a + b)\,L}$ | rectangle: $h = V_f/(aL)$ |
 | Depth (stroke rule) | $h = (3.2 \text{ to } 4.2)(\text{stroke})$ | |
 | Steel reinforcement | $W_{SB} = (0.005 \text{ to } 0.01)\,W_f$ | |
-| Concrete materials | (quantity per m³)$\times V_f$ | mix table, Section 7.1 |
+| Concrete materials (m³) | (quantity per m³)$\times V_f$ | mix table, Section 7.1 |
+| Concrete materials (1:2:4, yd³) | 6 sacks, 0.44 yd³ sand, 0.88 yd³ stone | per yd³; 1 m³ = 1.308 yd³ |
+| Cement by volume parts | $\text{bags} = \rho_c V_f\,\dfrac{c}{c+s+g}\,/\,40\ \text{kg}$ | when cement density is given |
 | Anchor bolt embedment | $\geq 30\,d$ | |
-| Base area, no factor of safety | $A = (W_m + W_f)/S_b$ | board problems |
-| Cement by volume parts | bags $= \rho_c V_f\,\dfrac{c}{c+s+g}\,/\,40$ kg | cement density given |
+| Base area, no factor of safety | $A = (W_m + W_f)/S_b$ | ALCO board problems |
 | Bolts, sleeves, isolation | $d \geq 12$ mm; sleeve ID $\geq 3d$, length $\geq 18d$; gap $\geq 25$ mm | bank keys |
-| Top face above floor | $\geq 150$ mm (6 in) | |
-
----
+| Top face above floor | $\geq 150$ mm (6 in) | 120 mm in theory keys |
 
 ## Appendix B. Board traps
 
@@ -854,12 +941,11 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 14. **Isolation gap 25 mm** around the foundation; center of gravity below the foundation top.
 15. **A general machine waits 7 + 7 days and a diesel engine 10 + 10** (Nos. 8 and 26), so read which machine the question names.
 16. **Steel is 1/2 % to 1 % of the foundation weight,** not of the concrete volume (see Worked Example 9).
-17. **Bolt length 18 diameters (No. 12)** is printed for the bolt itself; Section 7.4 lists 18 diameters for the sleeve length (PIPE Bank #2121), so the two may be one rule worded two ways; the choices decide.
+17. **Bolt length 18 diameters (No. 12)** is printed for the bolt itself; Section 7.4 lists 18 diameters for the sleeve length (PIPE Bank #2121), so the choices decide.
 18. **Weights in kg are not forces.** Multiply by 0.00981 kN/kg (or 9.81 N/kg) before dividing by a kPa value (Nos. 30 and 34).
 19. **A "safe" bearing pressure already contains the factor of safety;** a bare "bearing capacity" in an ALCO calculation is used as it stands.
 20. **Cubic yards against cubic meters:** the per-yard quantities 6, 0.44 and 0.88 apply only after converting the volume to yd³ (1 m³ = 1.308 yd³).
-
----
+21. **Rebar count rounds up to whole bars:** when dividing $W_{SB}$ by one bar's weight, always round up (21.16 bars becomes 22 bars in Worked Example 13).
 
 ## Appendix C. Source index
 
@@ -884,15 +970,16 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 | 586 | Item 9, steel bar reinforcement 0.5 to 1 % of $W_f$ | §7.2; Worked Examples 3 and 4 |
 | 586 | Item 10, anchor bolts, 30 bolt diameters | §7.3; Worked Example 4 |
 
-**Alcorcon Engineering Review Center, PPE Problem Set 8 (machine foundation problems)**
+**Alcorcon Engineering Review Center, PPE Problem Set 8 and Day Exams**
 
 | Problem | Content | Placed in |
 |---|---|---|
-| 1 | Base area from engine weight, speed, $e$ and soil bearing capacity | Worked Example 6; footnote alco-speed |
-| 2 | Engine speed from weight, foundation area and soil bearing capacity | Worked Example 7 |
-| 9 | Bags of cement for 12 m³ of 1 : 3 : 5 concrete | Worked Example 8 |
+| PS 8, No. 1 | Base area from engine weight, speed, $e$ and soil bearing capacity | Worked Example 6; footnote alco-speed |
+| PS 8, No. 2 | Engine speed from weight, foundation area and soil bearing capacity | Worked Example 7 |
+| PS 8, No. 9 | Bags of cement for 12 m³ of 1 : 3 : 5 concrete | Worked Example 8 |
+| AERC Day Exams #255 | Number of 5/8 in × 20 ft steel bars from 0.5 % of 40,000 kg foundation | Worked Example 13 |
 
-**PIPE question bank, topic Machine foundations & installation (40 items)**
+**PIPE question bank, topic Machine foundations & installation**
 
 | Items | Content | Placed in |
 |---|---|---|
@@ -912,7 +999,18 @@ The chapter has no solved problems. Worked Examples 1 to 5 use its formulas and 
 | 233 to 235 | Nos. 31 to 33 | §8 Worked Example 11 |
 | 235 to 237 | No. 34, No. 35 | §8 Worked Example 12 (No. 34); No. 35 covered in Worked Example 9 |
 
----
+**Figure inventory (WebP in `Images/`)**
+
+| File | Placed in | Source / basis |
+|---|---|---|
+| `9.15-01-typical-machine-foundation-layout.webp` | §1 | Capote & Mandawe p. 583 |
+| `9.15-02-foundation-geometry-and-symbols.webp` | §2 | Redrawn after Capote & Mandawe pp. 583, 586 |
+| `9.15-03-design-sequence.webp` | §6 | Flowchart of Capote & Mandawe Ch. 15 steps 1 to 10 |
+| `9.15-04-worked-example-4-foundation.webp` | §8 (WE 4) | Plan and section for Worked Example 4 |
+| `9.15-05-foundation-block-dimensions.webp` | §4.2 | Redrawn after Capote & Mandawe pp. 583 to 586 |
+| `9.15-06-foundation-weight-rules.webp` | §3.2 | Plot of $W_f/W_e = e\sqrt{N}$ vs. $3\text{–}5\,W_m$ band |
+| `9.15-07-soil-bearing-trapezoid.webp` | §5 | Schematic of $b > a$ trapezoid vs. $b < a \implies b = a$ |
+| `9.15-08-anchor-bolt-sleeve-grout.webp` | §7 | Cross-section of bolt, sleeve, grout, and 25 mm gap |
 
 [^six-inch]: The chapter writes "6 in. (120 mm)" twice (p. 583): for the lower limit of the clearance and for the height of the top face above the floor, and the layout figure repeats it. Six inches is 152.4 mm; the metric equivalent in common use is 150 mm. The upper limit, "12 in. (300 mm)," is 304.8 mm and is correctly rounded. This pack uses 150 mm and 300 mm. The question bank keeps the printed figure: its keys give "120 mm to 300 mm" for the clearance and "120 mm" for the height above the floor (PIPE Bank #2113, #2116), so in a theory item the printed value is the expected answer.
 

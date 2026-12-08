@@ -14,7 +14,7 @@ concepts:
   - Surface and jet (contact) condensers
   - Low-level, high-level (barometric) and ejector condensers
   - Dalton's law in the condenser; air removal
-  - Vacuum efficiency
+  - Vacuum efficiency and corrected vacuum
   - Condenser efficiency and terminal temperature difference
   - Condenser heat balance, LMTD, tube count and length
   - Natural- and mechanical-draft cooling towers
@@ -28,7 +28,8 @@ sources:
   - "Agulan, Lesson 2.0 Steam Power Plant: slides 16-19; Problem Solving handout: pp. 11-13, p. 16 (problems 13-15)"
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 8 Steam Prime Movers: pp. 457-458"
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 10 Feed Water Loop (first page)"
-  - "Mallare, 02.5_Steam Power Plant Cont. v1.1: slides 44-59 (carried over from the superseded 3-Day pack)"
+  - "Mallare, 02.5 Steam Power Plant Cont. v1.1: slides 44-59 (carried over from the superseded 3-Day pack)"
+  - "PIPE Reviewer, Day 7 (Steam Condenser & Steam Pump): pages 16-24"
 status: unread
 board-subject: PIPE
 tags:
@@ -40,25 +41,25 @@ needs:
   - "[[Pumps]]"
 ---
 
-# Condensers, Cooling Towers and Feedwater Pumps
+# Condensers, cooling towers and feedwater pumps
 
 > [!abstract] Overview
 > - **The steam condenser:** its two functions, the surface and jet types and their variants, and the air that leaks into it.
-> - **Vacuum:** Dalton's law in the condenser, air removal, and the vacuum efficiency.
-> - **Condenser heat balance and design:** cooling water flow, LMTD, required surface, number and length of tubes.
-> - **Cooling towers:** types, range and approach, the heat and mass balance on the air, and the makeup water.
+> - **Vacuum:** Dalton's law in the condenser, corrected vacuum, air removal and the vacuum efficiency.
+> - **Condenser heat balance and design:** cooling water flow, condenser efficiency, LMTD, required surface, and tube sizing.
+> - **Cooling towers:** types, range and approach, the heat and mass balance on the air, and the make-up water.
 > - **The feedwater loop** from the condenser to the boiler, and **the boiler feed pump:** feedwater sources, parts, pump work and power input.
-> - **Worked examples:** the handout's condenser and feed pump problems (13 to 15), a cooling tower balance, and a utility feed pump.
+> - **Worked examples:** the handout's condenser and feed pump problems (13 to 15), a condenser trial balance, a cooling tower balance, and a utility feed pump.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.2 Steam Prime Mover, Steam Condenser & Feedwater Pump* (NEUST ME 414), slides 26 to 37 and 40 to 43; slides 16 to 19 of *Lesson 2.0 Steam Power Plant*; pages 11 to 13 and problems 13 to 15 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 8, pp. 457 to 458, and the first page of Chapter 10, *Feed Water Loop* (cited as Capote & Mandawe Ch. 10); Engr. Darren Efren D.C. Mallare, *02.5 Steam Power Plant Cont. v1.1*, slides 44 to 59 (cited as Mallare Deck 2.5).
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 2.2 Steam Prime Mover, Steam Condenser & Feedwater Pump* (NEUST ME 414), slides 26 to 37 and 40 to 43; slides 16 to 19 of *Lesson 2.0 Steam Power Plant*; pages 11 to 13 and problems 13 to 15 of the *Lesson 2.0 Problem Solving* handout (cited as L2.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 8, pp. 457 to 458, and the first page of Chapter 10, *Feed Water Loop* (cited as Capote & Mandawe Ch. 10); Engr. Darren Efren D.C. Mallare, *02.5 Steam Power Plant Cont. v1.1*, slides 44 to 59 (cited as Mallare Deck 2.5); and *PIPE Reviewer, Day 7* (cited as Day 7 Reviewer, pp. 16 to 24).
 
-**How to read this pack.** The condenser, the cooling tower and the feed pump close the Rankine loop: the condenser turns the turbine exhaust back into water, the cooling tower rejects the heat the condenser collected, and the feed pump returns the water to the boiler. Sections 1 to 4 are the condenser, Section 5 the cooling tower, Section 6 the feedwater loop and the feed pump. The first description of each component, and the condenser efficiency and cooling tower range and approach, are in [[Steam Power Plant Layout, Circuits and Components]]; this pack does the quantitative work.
+**How to read this pack.** The condenser, the cooling tower and the feed pump close the Rankine loop: the condenser turns the turbine exhaust back into water, the cooling tower rejects the heat the condenser collected, and the feed pump returns the water to the boiler. Sections 1 to 4 cover the condenser, Section 5 covers the cooling tower, and Section 6 covers the feedwater loop and the feed pump. The plant-level layout and component descriptions appear in [[Steam Power Plant Layout, Circuits and Components]]; this pack does the quantitative work.
 
-**Assumed background.** Saturation pressure and temperature from the steam tables; Dalton's law of partial pressures and the psychrometric properties of moist air ([[Properties of Pure Compressible Substances]]); pump work $v\,\Delta P$ ([[Vapor and Combined Power Cycles]]).
-
----
+**Assumed background.** Nozzle and turbine expansion from [[Steam Prime Movers (Nozzles, Turbines and Engines)]]; psychrometric relations and cooling tower definitions from [[Psychrometrics and Air Conditioning Processes]]; pump head, specific speed, and NPSH/cavitation from [[Pumps]].
 
 ## 1. The condensing plant
+
+In a steam power plant, the **condenser** sits directly beneath the exhaust hood of the low-pressure turbine on heavy spring supports or an expansion joint. Cold river, sea or cooling-tower water flows inside a dense bundle of thin metal tubes while low-pressure steam rushes out of the last turbine blades and condenses into liquid droplets on the cold outer tube walls. Because liquid water occupies roughly 1/1600 the volume of low-pressure steam, that rapid condensation holds a deep vacuum at the turbine exhaust. Without the condenser, the turbine would have to exhaust against atmospheric pressure, cutting cycle work sharply, and the plant would waste treated boiler water to the air.
 
 > [!info] Steam condenser
 > A device used to maintain a vacuum at the exhaust of a steam prime mover by transferring the heat of the exhaust steam to circulating water, or to air, at the lowest available ambient temperature *(Capote & Mandawe p. 457)*.
@@ -67,15 +68,15 @@ needs:
 
 **Functions of the steam condenser** *(Agulan L2.2, slide 27; Agulan L2.0 PS, p. 11; Agulan L2.0, slide 16)*:
 
-1. To create a **vacuum at the turbine exhaust** and so increase the turbine output: the lower the back pressure, the larger the enthalpy drop available to each kilogram of steam.
-2. To **convert the steam to liquid** so that it can be pumped back to the boiler. The condensate is pure water, so it is recovered as feedwater, and the water treatment plant has only to treat the make-up.
+1. **Create a vacuum at the turbine exhaust** to increase turbine output, because a lower back pressure gives a larger enthalpy drop across the turbine blades.
+2. **Convert exhaust steam to liquid** so it can be pumped back to the boiler as pure feedwater, so the water-treatment plant only has to supply make-up water.
 
-![[9.5-01-elements-of-condensing-plant.jpg|600]]
+![[9.5-01-elements-of-condensing-plant.webp|600]]
 *Elements of a condensing plant: steam from the boiler expands in the turbine; the exhaust is condensed in the condenser by cooling water from the cooling tower; the condensate collects in the hot well and is returned to the boiler by the feed pump. Agulan L2.2, slide 26.*
 
-A condensing plant consists of the **condenser**, the **cooling water supply** (pump, and a cooling tower or natural water body), the **condensate extraction pump** and **hot well**, the **air extraction** equipment (steam jet ejectors or vacuum pumps), and the **feed pump** that returns the water to the boiler.
+A condensing plant consists of the **condenser**, the **cooling water supply** (circulating pump, and a cooling tower or natural water body), the **condensate extraction pump** and **hot well**, the **air extraction** equipment (steam jet ejectors or vacuum pumps), and the **feed pump** that returns the water to the boiler.
 
-![[9.5-02-condenser-cutaway.jpg|500]]
+![[9.5-02-condenser-cutaway.webp|500]]
 *Condenser: steam enters at the top, flows over the tubes carrying the coolant, and leaves as liquid condensate at the bottom. Agulan L2.2, slide 28.*
 
 **How much the vacuum is worth.** Steam at 7 MPa and 550 °C expanded isentropically to atmospheric pressure (100 kPa) gives up 1009 kJ/kg; expanded to 20 kPa it gives up 1241 kJ/kg, and to 10 kPa, 1330 kJ/kg, a third more than to the atmosphere, for only slightly more heat supplied in the boiler (the condensate returns colder). The price is volume: at 10 kPa the exhaust occupies 12.3 m³/kg against 1.6 m³/kg at 100 kPa, which is why the last stages of a condensing turbine and its exhaust hood are so large.
@@ -83,60 +84,59 @@ A condensing plant consists of the **condenser**, the **cooling water supply** (
 > [!tip] Quick fact
 > Steam at 7 MPa and 550 °C gives up 1009 kJ/kg expanding to 100 kPa and **1330 kJ/kg to 10 kPa**, a third more.
 
----
-
 ## 2. Types of condensers
 
 ### 2.1 Surface condensers
 
+A **surface condenser** is a large horizontal shell-and-tube heat exchanger bolted below the turbine exhaust neck. Thousands of 19 to 25 mm thin-walled tubes run between heavy drilled tube sheets at each end, enclosed by removable **water boxes** that direct cooling water through the tubes in one or two passes. **Admiralty brass**, **copper-nickel** or **titanium** tubes are chosen so river or seawater inside the tubes resists corrosion and biofouling while still conducting heat well; in large units the water boxes are **divided** down the middle so operators can isolate and clean half the tube bundle while the turbine keeps running at reduced load.
+
 > [!info] Surface condenser
 > A heat exchanger in which the exhaust steam is condensed under vacuum by giving up its latent heat to a cooling fluid, ordinarily water, without the two streams mixing *(Capote & Mandawe p. 457)*. The usual design is shell-and-tube: the cooling water flows through the tubes and the exhaust steam condenses on their outside, in the shell *(Agulan L2.2, slide 29; Agulan L2.0 PS, p. 11)*.
 
-![[9.5-03-surface-condenser-hotwell.png|450]]
+![[9.5-03-surface-condenser-hotwell.webp|450]]
 *Surface condenser: water enters and leaves through flanged water boxes at the ends, passing through the tubes held in the tube sheets; steam enters at the top, the air is drawn off to the ejector (vacuum) system, and the condensate collects in the hot well. Agulan L2.2, slide 30.*
 
-![[9.5-06-surface-condenser-flow.png|400]]
+![[9.5-06-surface-condenser-flow.webp|400]]
 *Two-pass surface condenser: the cooling water enters, makes two passes through the tubes, and leaves; the steam condenses on the tubes and the condensate and non-condensable gas are drawn off separately. Mallare Deck 2, slide 15.*
 
 **Advantages** *(Agulan L2.2, slide 31; Agulan L2.0 PS, p. 11)*:
 
-1. The condensate is free of impurities and can be returned to the boiler as feedwater.
-2. Since the two streams do not mix, cooling water of poor quality (river or sea water) can be used, which reduces the cost of water treatment.
-3. The cooling of the condensate is easily controlled by regulating the cooling water flow.
-4. A high vacuum can be obtained, about 73.5 cm of mercury with a 76 cm barometer, which raises the plant efficiency.
-5. It is suitable for large plants.
+1. The condensate stays free of cooling-water impurities and returns directly to the boiler as clean feedwater.
+2. Because the two streams never mix, poor-quality river or seawater can serve as coolant, which lowers water-treatment costs.
+3. Condensate subcooling is easy to control by regulating the cooling-water flow rate.
+4. A surface condenser can hold a high vacuum, around 73.5 cmHg on a 76 cm barometer, which raises plant thermal efficiency and suits large utility units.
 
 **Disadvantages**:
 
-1. The capital and maintenance costs are high.
-2. It is bulky and needs more floor space than a jet condenser.
-3. The tubes can leak and foul.
-4. It needs more cooling water than a jet condenser.
+1. Capital and maintenance costs are high because of the large shell, tube sheets, and thousands of corrosion-resistant tubes.
+2. The unit is bulky, requires substantial floor space and headroom, and needs more cooling water than a jet condenser.
+3. Tubes can foul on the water side or leak at the tube sheets and let raw water contaminate the condensate.
 
 The usual arrangements of the steam flow in a surface condenser are **down-flow** (steam enters at the top and flows down over the tubes to the condensate outlet at the bottom), **central-flow** (steam flows radially inward over the tube nest to an air suction at the centre), and **inverted flow** (steam enters at the bottom and flows up). An **evaporative condenser** sprays water over the outside of tubes carrying the steam and cools them with air; it is used where cooling water is scarce.
 
 ### 2.2 Jet (contact) condensers
 
+A **jet (contact) condenser** replaces the tube bundle with a hollow mixing chamber fitted with spray nozzles or cascaded baffle trays. Cold cooling water rains down through the rising exhaust steam so condensation happens by direct mixing, and the combined warm water drains out the bottom. Because there are no tube walls, the vessel is compact and inexpensive, but if the extraction pump trips or a vacuum breaker fails, water can flood upward into the turbine blades.
+
 > [!info] Jet (contact) condenser
 > A condenser in which the exhaust steam is brought into direct contact with a cooling liquid, usually water, and condenses by giving up its latent heat to the liquid *(Capote & Mandawe p. 457)*. The steam and cooling water mix, and leave at the same temperature *(Agulan L2.2, slide 32; Agulan L2.0 PS, p. 12)*.
 
-![[9.5-04-jet-condenser-with-cooling-pond.png|450]]
+![[9.5-04-jet-condenser-with-cooling-pond.webp|450]]
 *Jet condenser: cold water sprayed into the steam space condenses it; the mixture is removed by the condensate extraction pump, part is returned to the boiler as feedwater, and the overflow goes to the cooling pond. Agulan L2.2, slide 33.*
 
 **Advantages** *(Agulan L2.2, slide 34; Agulan L2.0 PS, p. 12)*:
 
-1. Simple construction.
-2. Low installation and maintenance cost.
-3. Less floor space than a surface condenser.
-4. Because the vapor and the cooling water mix, less cooling water is needed.
+1. Construction is simple with no tube sheets or thousands of thin tubes; installation and maintenance costs stay low.
+2. The compact chamber takes much less floor space than a surface condenser.
+3. Direct mixing brings the steam and water to the same exit temperature, so less cooling water is needed.
 
 **Disadvantages**:
 
-1. Not suitable for high-capacity plants.
-2. The condensate is wasted, unless the cooling water is free of harmful impurities, in which case the mixture can be returned to the boiler.
-3. If the condensate extraction pump fails, the condenser can flood and water can enter the turbine.
+1. Condensate is wasted unless the cooling water itself meets boiler-feed purity, which rules out jet condensers for large high-pressure power plants.
+2. Failure of the condensate extraction pump can flood the condenser shell and send water back into the turbine exhaust.
+3. Dissolved air entering with the cooling water lowers the attainable vacuum compared with a surface condenser.
 
-![[9.5-05-jet-vs-surface-condenser.png|500]]
+![[9.5-05-jet-vs-surface-condenser.webp|500]]
 *Jet condenser (direct contact, mixed type: condensate is cooling water plus condensed steam) and surface condenser (indirect contact, non-mixed type). Mallare Deck 2, slide 15.*
 
 | Jet condenser type | Arrangement |
@@ -145,7 +145,10 @@ The usual arrangements of the steam flow in a surface condenser are **down-flow*
 | High-level (barometric) | The condenser stands on a tall tail pipe, at least about 10.3 m above the hot well, so that the water column in the pipe balances the atmospheric pressure and the mixture drains by gravity without an extraction pump |
 | Ejector | Water issuing from converging nozzles entrains the steam and the air; the kinetic energy of the water carries the mixture out against the atmospheric pressure |
 
-The height of the barometric condenser follows from the hydrostatic balance. With a perfect vacuum above the column, $h = P_{\text{atm}}/(\rho g) = 101{,}325/(1000 \times 9.81) = 10.33\ \text{m}$; the actual pipe is somewhat longer, to allow for the pressure in the condenser, friction, and changes in barometric pressure.
+The height of the barometric condenser follows from the hydrostatic balance. With a perfect vacuum above the column, $h = P_{\text{atm}}/(\rho g) = 101{,}325/(1000 \times 9.81) = 10.33\ \text{m}$; the actual pipe is somewhat longer to allow for the finite condenser pressure, pipe friction, and barometric swings.
+
+![[9.5-18-barometric-condenser-leg.webp|480]]
+*Barometric (high-level) jet condenser: the vertical tail pipe holds a water column balancing $P_{\text{atm}} - P_c$ so the mixture drains by gravity into the hot well without an extraction pump.*
 
 **Comparison** *(Agulan L2.0 PS, pp. 11 to 12)*:
 
@@ -163,17 +166,17 @@ The height of the barometric condenser follows from the hydrostatic balance. Wit
 > - Surface condenser: pure condensate; impure cooling water allowed. Jet condenser: mixed; less cooling water.
 > - Barometric condenser: about 10.3 m tail pipe, no extraction pump.
 
----
-
 ## 3. Air in the condenser and the vacuum
 
-Air enters a condenser by leakage through joints, glands and flanges that are under vacuum, and with the feedwater, in which it is dissolved. It does not condense, so it accumulates unless it is removed. By **Dalton's law** the pressure in the condenser is the sum of the partial pressures of the steam and the air:
+Because the condenser shell sits well below atmospheric pressure, outside air continuously leaks in through turbine shaft gland seals, flange gaskets and valve stems, while dissolved air also enters with the feedwater. Unlike steam, air does not condense on the cold tubes; if left inside, it builds up as an insulating gas blanket around the tube bundle that slows heat transfer and raises the total condenser pressure.
+
+By **Dalton's law**, the total pressure in the condenser is the sum of the partial pressures of the steam and the air:
 
 $$P_c = P_s + P_a$$
 
-The steam partial pressure $P_s$ is the saturation pressure at the temperature of condensation. Air therefore raises the condenser pressure above the saturation pressure, which reduces the turbine output; and it blankets the tubes with a film of non-condensable gas, which reduces the heat transfer. It also carries dissolved oxygen into the condensate. The air is drawn off from the coolest part of the condenser, where the ratio of air to steam is highest, by **steam jet air ejectors** (a steam nozzle entraining the air, as in [[Steam Prime Movers (Nozzles, Turbines and Engines)]]) or by vacuum pumps.
+The steam partial pressure $P_s$ is the saturation pressure at the temperature of condensation. Air therefore raises the condenser pressure above the saturation pressure, which reduces the turbine output, blankets the tubes with non-condensable gas, and carries dissolved oxygen into the condensate where it causes boiler corrosion. The air is drawn off from the coolest part of the condenser, where the ratio of air to steam is highest, by **steam jet air ejectors** (a converging-diverging steam nozzle entraining the air, as in [[Steam Prime Movers (Nozzles, Turbines and Engines)]]) or by vacuum pumps.
 
-![[9.4-04-steam-ejector-nozzle.png|450]]
+![[9.4-04-steam-ejector-nozzle.webp|450]]
 *Steam jet ejector: the motive steam expands in the nozzle and entrains the air drawn from the condenser. Mallare Deck 2.5, slide 4.*
 
 > [!info] Vacuum efficiency
@@ -187,10 +190,10 @@ The steam partial pressure $P_s$ is the saturation pressure at the temperature o
 >
 > Example: see Worked Example 1.
 
-> [!info] Vacuum and absolute pressure
-> Condenser pressure is often stated as a **vacuum**, the amount by which it is below the barometric pressure.
+> [!info] Vacuum, absolute pressure and corrected vacuum
+> Condenser pressure is often stated as a **vacuum**, the amount by which it is below the barometric pressure. To compare readings taken at different elevations or weather conditions, the **corrected vacuum** refers the measured absolute pressure to a standard 760 mmHg barometer *(Day 7 Reviewer, p. 20)*.
 >
-> Formula: $P_{\text{abs}} = P_{\text{barometer}} - \text{vacuum}$
+> Formula: $P_{\text{abs}} = P_{\text{barometer}} - \text{vacuum}$; $\quad V_{\text{corr}} = 760 - (P_{\text{barometer}} - V_{\text{actual}})$
 >
 > Units: $760\ \text{mmHg} = 29.92\ \text{inHg} = 101.325\ \text{kPa}$.
 >
@@ -229,13 +232,11 @@ The steam partial pressure $P_s$ is the saturation pressure at the temperature o
 > - Vacuum is not absolute pressure: subtract it from the barometer reading before using a steam table.
 > - The saturation pressure belongs to the condensate temperature; the rest of the total pressure is air.
 
----
-
 ## 4. Condenser heat balance and design
 
 ### 4.1 Heat balance
 
-![[9.5-07-condenser-in-rankine-plant.png|550]]
+![[9.5-07-condenser-in-rankine-plant.webp|550]]
 *The condenser as a control volume in the steam plant: the exhaust at state 2 ($P_2$, $x_2$) enters, the condensate leaves at state 3, and the cooling water $\dot m_{\text{water}}$ removes $\dot Q_{\text{cond}}$ with a temperature rise $\Delta T$. Agulan L2.2, slide 40.*
 
 > [!info] Condenser heat balance
@@ -249,18 +250,55 @@ The steam partial pressure $P_s$ is the saturation pressure at the temperature o
 >
 > Example: 50 kg/s of exhaust steam condensing from $h_s = 2300$ to $h_f = 191.8\ \text{kJ/kg}$ with a 10 °C water rise needs $\dot m_w = (50)(2108.2)/[(4.187)(10)] = 2518\ \text{kg/s}$, about 50 kg of water for every kilogram of steam.
 
-With no subcooling the condensate leaves as saturated liquid at the condenser pressure, $h_f = h_{f}(P_c)$. With subcooling it leaves below the saturation temperature, and $h_f$ is the liquid enthalpy at the condensate temperature.
+With no subcooling the condensate leaves as saturated liquid at the condenser pressure, $h_f = h_{f}(P_c)$. With subcooling (**undercooling**), the condensate drops below $T_{\text{sat}}$ by $\Delta T_{\text{sub}} = T_{\text{sat}} - t_{\text{hotwell}}$, and $h_f$ is the liquid enthalpy at the hot-well temperature. Excessive undercooling wastes heat in the cooling water that the boiler must later replace.
 
-> [!info] Terminal temperature difference and LMTD
-> The steam condenses at the constant temperature $T_{\text{sat}}$, while the cooling water warms from $t_1$ to $t_2$. The temperature difference between them falls along the tube, from $\theta_1 = T_{\text{sat}} - t_1$ at the water inlet to the **terminal temperature difference** $\theta_2 = T_{\text{sat}} - t_2$ at the outlet. The effective mean is the log-mean temperature difference.
+> [!info] Terminal temperature difference, condenser efficiency and LMTD
+> The steam condenses at the constant temperature $T_{\text{sat}}$, while the cooling water warms from $t_1$ to $t_2$. The temperature difference between them falls along the tube, from $\theta_1 = T_{\text{sat}} - t_1$ at the water inlet to the **terminal temperature difference** $\theta_2 = T_{\text{sat}} - t_2$ at the outlet. **Condenser efficiency** measures how much of that maximum possible water temperature rise is achieved *(Day 7 Reviewer, p. 21)*, and the effective mean driving difference is the log-mean temperature difference.
 >
-> Formula: $\text{LMTD} = \dfrac{\theta_1 - \theta_2}{\ln(\theta_1/\theta_2)}$; $\quad \dot Q = U A\,(\text{LMTD})$
+> Formula: $\eta_c = \dfrac{t_2 - t_1}{T_{\text{sat}} - t_1} = 1 - \dfrac{\theta_2}{\theta_1}$; $\quad \text{LMTD} = \dfrac{\theta_1 - \theta_2}{\ln(\theta_1/\theta_2)}$; $\quad \dot Q = U A\,(\text{LMTD})$
 >
-> Units: °C (or °F); $U$ in W/m²·K (or Btu/h·ft²·°F); $A$ in m² (or ft²).
+> Units: °C (or °F); $U$ in W/m²·K (or Btu/h·ft²·°F); $A$ in m² (or ft²); $\eta_c$ dimensionless.
 >
-> Example: $T_{\text{sat}} = 45.8\ \text{°C}$, water 30 to 38 °C: $\theta_1 = 15.8$, $\theta_2 = 7.8$, LMTD $= 8.0/\ln(2.026) = 11.3\ \text{°C}$.
+> Example: $T_{\text{sat}} = 45.8\ \text{°C}$, water 30 to 38 °C: $\theta_1 = 15.8$, $\theta_2 = 7.8$, $\eta_c = 8/15.8 = 50.6\ \%$, LMTD $= 8.0/\ln(2.026) = 11.3\ \text{°C}$.
 
-The condenser efficiency of [[Steam Power Plant Layout, Circuits and Components]], $(t_2 - t_1)/(T_{\text{sat}} - t_1)$, is the same ratio written with these temperatures: $1 - \theta_2/\theta_1$.
+![[9.5-17-condenser-lmtd-profile.webp|540]]
+*Condenser temperature profile: the steam condenses at constant $T_{\text{sat}}$ while cooling water warms from $t_1$ to $t_2$, shrinking the driving temperature difference from $\theta_1$ to the terminal temperature difference $\theta_2$.*
+
+> [!example] Worked Example 6. Condenser trial: corrected vacuum, condenser efficiency and exhaust quality (Day 7 Reviewer)
+> During a trial on a steam condenser, the observed condenser vacuum is 680 mmHg at a barometer reading of 764 mmHg. Mean condenser temperature is 36.2 °C, hot-well temperature is 30 °C, condensate formed is 1780 kg/h, and 1250 kg/min of cooling water enters at 20 °C and leaves at 32 °C. Taking $c_{pw} = 4.186\ \text{kJ/kg·K}$, determine (a) the condenser vacuum corrected to a 760 mmHg barometer, (b) the vacuum efficiency, (c) the undercooling of the condensate, (d) the condenser efficiency, and (e) the quality of the steam entering the condenser *(Day 7 Reviewer, p. 22)*.
+>
+> **Basis:** Steam properties at 36.2 °C interpolated from Table A-4 ($P_{\text{sat}} = 6.011\ \text{kPa} = 45.09\ \text{mmHg}$, $h_f = 151.65\ \text{kJ/kg}$, $h_{fg} = 2415.04\ \text{kJ/kg}$); hot-well liquid $h_{f,30} = 125.74\ \text{kJ/kg}$.
+>
+> **(a) Corrected vacuum**
+>
+> $V_{\text{corr}} = 760 - (P_{\text{bar}} - V_{\text{actual}}) = 760 - (764 - 680)$
+>
+> $V_{\text{corr}} = 676\ \text{mmHg}$
+>
+> **(b) Vacuum efficiency**
+>
+> $e_v = \dfrac{V_{\text{actual}}}{P_{\text{bar}} - P_{\text{sat}}} = \dfrac{680}{764 - 45.09} = 0.9459$
+>
+> **(c) Undercooling of condensate**
+>
+> $\Delta T_{\text{sub}} = 36.2 - 30.0 = 6.2\ \text{°C}$
+>
+> **(d) Condenser efficiency**
+>
+> $\eta_c = \dfrac{t_2 - t_1}{T_{\text{sat}} - t_1} = \dfrac{32 - 20}{36.2 - 20} = 0.7407$
+>
+> **(e) Quality of entering steam**
+>
+> $\dot m_w = (1250\ \text{kg/min})(60\ \text{min/h}) = 75{,}000\ \text{kg/h}$
+>
+> $\dot Q = \dot m_w\,c_{pw}\,(t_2 - t_1) = (75{,}000)(4.186)(32 - 20) = 3{,}767{,}400\ \text{kJ/h}$
+>
+> $h_s = h_{f,30} + \dfrac{\dot Q}{\dot m_s} = 125.74 + \dfrac{3{,}767{,}400}{1780} = 125.74 + 2116.52 = 2242.26\ \text{kJ/kg}$
+>
+> $x_s = \dfrac{h_s - h_f}{h_{fg}} = \dfrac{2242.26 - 151.65}{2415.04} = 0.8657$
+>
+> > [!success] Answer
+> > (a) 676 mmHg; (b) 94.59 %; (c) 6.2 °C undercooling; (d) 74.07 %; (e) 86.57 % quality.
 
 > [!tip] Quick fact
 > The heat balance uses $h_s - h_f$ with the **actual** exhaust enthalpy $h_s$. The LMTD uses the constant saturation temperature on the steam side.
@@ -278,7 +316,7 @@ $$A = N\,\pi\, d_o\, L \quad\Longrightarrow\quad L = \frac{A}{N\pi d_o}$$
 In a two-pass condenser the water flows through half the tubes and returns through the other half, so the number of tubes carrying the flow at one time is the number per pass, and the total is twice that. The surface is measured on the outside of the tubes, where the steam condenses.
 
 > [!example] Worked Example 2. Surface condenser design (Sample Problem 14)
-> A 10,000 kW turbine-generator uses 10 lb of steam per kWh at rated load. Steam is supplied at 650 psia and 700 °F. The vacuum in the surface condenser is 29 in of mercury referred to a 30 in barometer. The circulating water enters at 60 °F and leaves at 72 °F, with no subcooling of the condensate. The generator efficiency is 92 %. The condenser tubes are ¾ in OD with a wall thickness of 0.049 in, and the water velocity in the tubes is 7 ft/s. Assuming no other losses, find (a) the circulating water in gallons per minute, (b) the tube surface, (c) the number of tubes for a two-pass condenser, and (d) the length of the tubes. Use $U = 700\ \text{Btu/h·ft}^2\text{·°F}$ *(Agulan L2.0 PS, p. 16; Mallare Deck 2.5, slides 50 to 54)*.
+> A 10,000 kW turbine-generator uses 10 lb of steam per kWh at rated load. Steam is supplied at 650 psia and 700 °F. The vacuum in the surface condenser is 29 in of mercury referred to a 30 in barometer. The circulating water enters at 60 °F and leaves at 72 °F, with no subcooling of the condensate. The generator efficiency is 92 %. The condenser tubes are 3/4 in OD with a wall thickness of 0.049 in, and the water velocity in the tubes is 7 ft/s. Assuming no other losses, find (a) the circulating water in gallons per minute, (b) the tube surface, (c) the number of tubes for a two-pass condenser, and (d) the length of the tubes. Use $U = 700\ \text{Btu/h·ft}^2\text{·°F}$ *(Agulan L2.0 PS, p. 16; Mallare Deck 2.5, slides 50 to 54)*.
 >
 > **Given:** $P_e = 10{,}000\ \text{kW}$; steam rate $10\ \text{lb/kWh}$; $e_g = 0.92$; $t_1 = 60\ \text{°F}$, $t_2 = 72\ \text{°F}$
 >
@@ -338,16 +376,16 @@ In a two-pass condenser the water flows through half the tubes and returns throu
 > [!tip] Quick fact
 > Two-pass condenser: total tubes = 2 × tubes per pass; the tube length comes from the total tube count.
 
----
-
 ## 5. Cooling towers
+
+When a power plant cannot draw and discharge once-through cooling water from a river or sea, warm water from the condenser is pumped to the top of a **cooling tower**. Inside the tower, spray headers distribute the hot water over **fill** (corrugated PVC or treated-timber packing) that spreads the water into thin films and droplets to maximize air-water contact area, while **drift eliminators** above the sprays trap escaping water droplets so treatment chemicals are not blown across the plant yard. Cooled water drops into a concrete **basin** at the base for return to the condenser.
 
 > [!info] Cooling tower
 > A structure in which the warm circulating water from the condenser is cooled by direct contact with atmospheric air, so that it can be returned to the condenser. It is needed when the cooling water circuit is closed, because the water that has condensed the steam is hot and must be cooled before it is used again *(Agulan L2.0, slide 18)*.
 
-The warm water is sprayed over **fill** (packing) that breaks it into thin films and drops, and air flows through the fill. A small fraction of the water evaporates, and the latent heat of that evaporation, about 2400 kJ/kg, is taken from the rest of the water; the air also carries off some sensible heat. Because the cooling is mostly evaporative, the water can be cooled below the dry-bulb temperature of the air, down toward its **wet-bulb** temperature, which is the lower limit *(Mallare Deck 2, slide 16)*.
+A small fraction of the water evaporates, and the latent heat of that evaporation, about 2400 kJ/kg, is taken from the rest of the water; the air also carries off some sensible heat. Because the cooling is mostly evaporative, the water can be cooled below the dry-bulb temperature of the air, down toward its **wet-bulb** temperature, which is the lower limit *(Mallare Deck 2, slide 16)*.
 
-![[9.2-15-cooling-water-circuit.png|600]]
+![[9.2-15-cooling-water-circuit.webp|600]]
 *Cooling water circuit: warm water from the condenser is sprayed over the packing, air flows up through it, the cooled water collects in the basin, and make-up water and blowdown keep the circuit in balance. Mallare Deck 2, slide 9.*
 
 | Type | How the air moves | Notes |
@@ -360,13 +398,15 @@ The warm water is sprayed over **fill** (packing) that breaks it into thin films
 
 *(Mallare Deck 2, slide 16)*
 
-![[9.5-08-natural-draft-cooling-tower.jpg|450]]
+![[9.5-08-natural-draft-cooling-tower.webp|450]]
 *Natural-draught hyperbolic cooling tower. Mallare Deck 2, slide 16.*
 
-![[9.5-09-mechanical-draft-cooling-tower.png|400]]
+![[9.5-09-mechanical-draft-cooling-tower.webp|400]]
 *Mechanical (induced) draught cooling tower with fans at the top. Mallare Deck 2, slide 16.*
 
 ### 5.1 Performance of a cooling tower
+
+Using the definitions introduced in [[Psychrometrics and Air Conditioning Processes]], a plant cooling tower is rated by its range, approach, effectiveness, and full air-water enthalpy balance:
 
 > [!info] Range, approach and effectiveness
 > **Range** is the drop in water temperature through the tower; **approach** is how far the cooled water stays above the wet-bulb temperature of the entering air; **effectiveness** is the actual cooling as a fraction of the greatest possible, which would bring the water to the wet-bulb temperature.
@@ -396,7 +436,7 @@ $$\dot m_{\text{makeup}} = \dot m_{\text{evaporation}} + \dot m_{\text{drift}} +
 
 The moist-air properties can be read from the psychrometric chart instead of computed:
 
-![[9.5-10-psychrometric-chart-si.png|800]]
+![[9.5-10-psychrometric-chart-si.webp|800]]
 *Psychrometric chart, SI units, 101.325 kPa: dry-bulb temperature (bottom), humidity ratio (right), wet-bulb (saturation) temperature and enthalpy at saturation (diagonal scales), relative humidity curves and specific volume lines.*
 
 > [!example] Worked Example 3. Cooling tower heat and mass balance
@@ -463,24 +503,24 @@ The moist-air properties can be read from the psychrometric chart instead of com
 > - Approach is to the **wet bulb**, the lower limit of evaporative cooling.
 > - Make-up = evaporation + drift + blowdown; blowdown controls the dissolved solids.
 
----
-
 ## 6. The boiler feed pump
+
+In a utility steam plant, the **boiler feed pump (BFP)** is a heavy forged-steel barrel pump bolted to a concrete pedestal on the lowest floor below the deaerator. Inside the thick outer barrel, 6 to 12 stainless-steel impellers and diffusers sit on a single high-speed shaft, driven by a large electric motor through a hydraulic coupling or by an auxiliary steam turbine. High-pressure feed pumps use a **double-case barrel casing** with a single bolted end cover rather than a horizontal split flange, because a split flange would weep under 15 to 25 MPa pressure and rapid thermal swings. A **hydraulic balancing drum or disc** cancels the huge axial thrust toward the suction, while a **minimum-flow recirculation line** protects the pump from flashing into steam when the boiler demand drops.
 
 > [!info] Feedwater pump
 > A device used to pump boiler feedwater *(Capote & Mandawe p. 458)*. Its function is to feed the water to be steamed into the boiler of the thermal power plant *(Agulan L2.2, slide 35)*: it raises the pressure of the feedwater and keeps a continuous supply to the boiler *(Agulan L2.0 PS, p. 12)*.
 
-**Sources of feedwater** *(Agulan L2.0 PS, p. 12)*: (1) the condensate, that is, the condensed steam returned from the condenser; and (2) make-up water from the water treatment plant, replacing the water lost by blowdown, leakage and steam used in process.
+**Sources of feedwater** *(Agulan L2.0 PS, p. 12)*: (1) the condensate returned from the condenser; and (2) treated make-up water from the water-treatment plant to replace blowdown, leakage, and process steam losses.
 
 **Working principle** *(Agulan L2.0 PS, p. 12)*. The feed pump is a centrifugal pump. As the shaft turns the impellers, the water is thrown radially outward and its velocity increases; the diffuser or volute around each impeller converts that velocity into pressure. Several impellers in series (a multistage pump) build up the full boiler pressure. In a plant with a deaerator the feed pump takes the water from the deaerator storage tank and delivers it through the high-pressure heaters to the boiler.[^bfp-hotwell]
 
-![[9.5-11-boiler-feed-pump-cutaway.png|500]]
-*Multistage boiler feed pump, cut away: the rotor carries a row of impellers, with the suction at one end, an interstage tapping, and the discharge at the other. Agulan L2.2, slide 35.*
+![[9.5-11-boiler-feed-pump-cutaway.webp|500]]
+*Multistage boiler feed pump, cut away: the rotor carries a row of impellers between the suction at one end and the discharge at the other, with an interstage tapping in between. Agulan L2.2, slide 35.*
 
-![[9.5-12-feed-pump-external-parts.jpg|550]]
-*External parts of a feedwater pump installation: motor, hydraulic coupling, the boiler feed pump (BFP), suction line, discharge line, balancing leak-off line and recirculation line. Agulan L2.2, slide 36.*
+![[9.5-12-feed-pump-external-parts.webp|550]]
+*External parts of a feedwater pump installation: motor, hydraulic coupling, boiler feed pump (BFP), suction line, discharge line, balancing leak-off line and recirculation line. Agulan L2.2, slide 36.*
 
-![[9.5-13-feed-pump-internal-parts.png|600]]
+![[9.5-13-feed-pump-internal-parts.webp|600]]
 *Internal parts of a barrel-type feedwater pump. Agulan L2.2, slide 37.*
 
 | Part | Function |
@@ -497,32 +537,37 @@ The moist-air properties can be read from the psychrometric chart instead of com
 
 *(Agulan L2.2, slides 36 to 37)*
 
-![[9.5-14-feed-pump-room.jpg|450]]
+![[9.5-14-feed-pump-room.webp|450]]
 *Boiler feed pumps installed in a plant pump room. Mallare Deck 2, slide 17.*
 
-Two features of the feed pump follow from the water it handles. The feedwater leaving the deaerator is saturated, so any fall in pressure at the pump suction would make it boil and the pump would cavitate; the deaerator is therefore placed well above the pump to give it a positive suction head. And because the pressure rise is so large, the feed pump is the largest auxiliary load in a steam plant; large units drive it with a small steam turbine running on bled steam rather than with a motor *(Mallare Deck 2, slide 17)*.
+Two features of the feed pump follow from the water it handles (see [[Pumps#7. NPSH and cavitation|Pumps]] for the full NPSH derivation). The feedwater leaving the deaerator is saturated, so any pressure drop at the pump suction causes flashing and cavitation; the deaerator is therefore placed well above the pump so static elevation supplies the needed $\text{NPSH}_A$. Because the pressure rise is large, the feed pump is also the largest auxiliary load in a steam plant, so large units often drive it with an auxiliary steam turbine running on bled steam instead of an electric motor *(Mallare Deck 2, slide 17)*.
 
 ### 6.1 The feedwater loop
+
+Tracing the pipe run from the condenser hot well to the boiler drum shows why two separate pumps and two pressure zones exist: low-pressure condensate heaters and the deaerator shell only need thin walls rated for a few hundred kilopascals, while every pipe, heater shell, and valve downstream of the boiler feed pump must withstand full boiler pressure plus line friction.
 
 > [!info] Feedwater loop (water loop)
 > The part of the cycle that converts the **condensate into hot boiler feed** at a pressure sufficiently above that of the boiler to cause the correct flow into the boiler, correct from the standpoint of the **feedwater demand under variable load** *(Capote & Mandawe Ch. 10)*.
 
-![[9.5-16-feedwater-loop.png|760]]
+![[9.5-16-feedwater-loop.webp|760]]
 *The feedwater loop from the condenser to the boiler drum, with the make-up branch, and the steam return from the boiler through the turbine to the condenser (dashed). Redrawn after the diagram of Capote & Mandawe Ch. 10.[^fw-loop]*
 
 **Sequence of the loop** *(Capote & Mandawe Ch. 10)*:
 
-1. A pump, the **condensate pump**, first removes the condensate from the condenser hot well.
-2. **Make-up** is added to counteract the loss of working fluid throughout the cycle from blowdown, leaks and the like. Raw water passes through the **make-up treatment** to a **tank**, from which it joins the condensate ahead of the boiler feed pump.
-3. The condensate is **heated** (low-level heat saving equipment, low-pressure extraction heater), **put under pressure** by the **boiler feed pump**, then **heated further** (high-pressure extraction heater, high-level heat saving equipment). Its condition is then a temperature approaching, and a pressure exceeding, that of the boiler water.
-4. It is finally **regulated** for the desired flow into the boiler by the **feedwater regulating and excess pressure valves**, and enters the boiler drum through the **economizer**.
-5. The remainder of the water loop is the flow at **diminishing pressure and enthalpy**, in the form of **vapor**, from the boiler through the turbine to the condenser.
+1. A **condensate pump** removes the condensate from the condenser hot well.
+2. **Make-up** water passes through the **make-up treatment** plant to a **tank**, then joins the condensate ahead of the boiler feed pump to replace blowdown and steam losses.
+3. The condensate is **heated** in low-level heat saving equipment and the **low-pressure extraction heater**, **pressurized** by the **boiler feed pump**, and **heated further** in the **high-pressure extraction heater** and high-level heat saving equipment so its temperature approaches and its pressure exceeds boiler conditions.
+4. **Feedwater regulating and excess pressure valves** meter the flow into the boiler drum through the **economizer**.
+5. Steam then expands at **diminishing pressure and enthalpy** from the boiler through the turbine back to the condenser.
 
-**Heat saving equipment** recovers heat that would otherwise be lost and returns it to the feedwater. The feed pump divides the loop in two: on the low-pressure side, the low-level equipment and the low-pressure heater need only withstand the condensate pump pressure; on the high-pressure side, everything from the feed pump to the boiler is built for more than the boiler pressure. In a plant with a deaerator, the deaerator (an open feedwater heater) sits at the feed pump suction ([[Steam Power Plant Layout, Circuits and Components]]).
+**Heat saving equipment** recovers heat that would otherwise be lost and returns it to the feedwater. The feed pump divides the loop in two: on the low-pressure side, the low-level equipment and the low-pressure heater only withstand the condensate pump pressure; on the high-pressure side, the high-pressure heater, control valves and economizer are built for more than boiler pressure. In a plant with a deaerator, the deaerator (an open feedwater heater) sits at the feed pump suction ([[Steam Power Plant Layout, Circuits and Components]]).
+
+> [!tip] Quick fact
+> The **condensate extraction pump** lifts water from the condenser hot well to the deaerator; the **boiler feed pump** raises it from deaerator pressure above boiler drum pressure.
 
 ### 6.2 Performance of the feed pump
 
-![[9.5-15-feed-pump-in-rankine-plant.png|550]]
+![[9.5-15-feed-pump-in-rankine-plant.webp|550]]
 *The feedwater pump as a control volume: it takes the condensate at state 3 ($P_3 = P_2$) and delivers it at state 4 ($P_4 = P_1$) with the work input $\dot W_{\text{pump}}$. Agulan L2.2, slide 42.*
 
 > [!info] Pump work and power input
@@ -586,8 +631,6 @@ Two features of the feed pump follow from the water it handles. The feedwater le
 > - Pump work uses the specific volume at the pump inlet; the efficiency divides it.
 > - The discharge pressure includes the pressure losses between the pump and the turbine.
 
----
-
 ## 7. Self-checks
 
 > [!question]- 1. Why is the air drawn off from the coolest part of a surface condenser?
@@ -614,7 +657,31 @@ Two features of the feed pump follow from the water it handles. The feedwater le
 > > [!success]- Answer
 > > The water must reach the turbine at 17.5 MPa after flowing through the feed line, the heaters, the economizer, the boiler tubes and the superheater, each of which takes part of the pressure. The pump discharge pressure is the turbine inlet pressure plus all those losses; a pump sized for 17.5 MPa could not deliver the rated steam flow.
 
----
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+**Pattern 1. Vacuum efficiency and Dalton's law**
+- **Spot it:** "condenser vacuum", "barometric reading", "condensate temperature", "vacuum efficiency", or "partial pressure of air".
+- **3-Minute Steps:** 1) Convert barometer and vacuum to the same unit ($760\ \text{mmHg} = 101.325\ \text{kPa}$). 2) Compute $P_{\text{total}} = P_{\text{bar}} - \text{vacuum}$. 3) Look up $P_{\text{sat}}$ at the condensate or steam temperature. 4) $e_v = \text{vacuum}/(P_{\text{bar}} - P_{\text{sat}})$ and $P_a = P_{\text{total}} - P_{\text{sat}}$.
+- **Traps & conventions:** Do not invert $e_v$; it must stay below 100 %. Subtract vacuum from barometer before looking up steam tables.
+- **Sanity check:** $e_v$ is typically 85 to 99 %, and $P_a > 0$.
+
+**Pattern 2. Condenser heat balance, LMTD and tube sizing**
+- **Spot it:** "cooling water flow", "gpm", "surface area", "two-pass condenser", "number of tubes", or "tube length".
+- **3-Minute Steps:** 1) Find $\dot Q = \dot m_s(h_s - h_f)$ using actual exhaust $h_s$. 2) Solve $\dot m_w = \dot Q / [c_{pw}(t_2 - t_1)]$. 3) Compute $\theta_1 = T_{\text{sat}} - t_1$, $\theta_2 = T_{\text{sat}} - t_2$, $\text{LMTD}$, and $A = \dot Q/(U\cdot\text{LMTD})$. 4) Find $n_{\text{per pass}} = \dot V_w/(a_t V_w)$ using $d_i$, multiply by passes for $N$, then $L = A/(N\pi d_o)$ using $d_o$.
+- **Traps & conventions:** Flow area uses $d_i$; heat-transfer surface uses $d_o$; total tubes $N$ equals passes times $n_{\text{per pass}}$.
+- **Sanity check:** Cooling water flow is roughly 40 to 80 times the steam mass flow.
+
+**Pattern 3. Cooling tower range, approach and make-up**
+- **Spot it:** "cooling tower", "wet-bulb", "range", "approach", "cycles of concentration", or "make-up water".
+- **3-Minute Steps:** 1) $\text{Range} = t_{\text{hot}} - t_{\text{cold}}$; $\text{Approach} = t_{\text{cold}} - t_{wb}$; $\eta_{ct} = \text{Range}/(\text{Range} + \text{Approach})$. 2) For air flow, equate $\dot m_a[(h_2 - h_1) - (\omega_2 - \omega_1)h_{w,out}] = \dot m_{w,in}(h_{w,in} - h_{w,out})$. 3) Evaporation is $\dot m_a(\omega_2 - \omega_1)$, and blowdown is $\dot m_{\text{evap}}/(C - 1)$.
+- **Traps & conventions:** Approach is measured to $t_{wb}$, never dry bulb.
+- **Sanity check:** Evaporation is roughly 1 % of circulating water per 6 to 7 °C of range.
+
+**Pattern 4. Boiler feed pump work and power input**
+- **Spot it:** "boiler feed pump", "specific volume", "discharge pressure", "pressure loss", or "pump efficiency".
+- **3-Minute Steps:** 1) Add any boiler/line pressure losses to turbine inlet pressure to get $P_2$. 2) Look up $v_f$ at pump inlet temperature or pressure. 3) Compute $w_{p,s} = v_f(P_2 - P_1)$ in kJ/kg (with $P$ in kPa). 4) Divide by $e_p$ for actual work $w_p$, and multiply by $\dot m$ for $W_{p,\text{in}}$.
+- **Traps & conventions:** Efficiency divides ideal pump work because shaft input is larger than hydraulic work.
+- **Sanity check:** Feed pump power is usually 1 to 3 % of gross unit electrical output.
 
 ## Appendix A. Formula sheet
 
@@ -622,10 +689,11 @@ Two features of the feed pump follow from the water it handles. The feedwater le
 |---|---|---|
 | Dalton's law in the condenser | $P_c = P_s + P_a$, $P_s = P_{\text{sat}}(T)$ | kPa |
 | Absolute pressure from vacuum | $P_{\text{abs}} = P_{\text{barometer}} - \text{vacuum}$ | same unit |
+| Corrected vacuum (760 mmHg ref.) | $V_{\text{corr}} = 760 - (P_{\text{barometer}} - V_{\text{actual}})$ | mmHg |
 | Vacuum efficiency | $e_v = \dfrac{P_{\text{atm}} - P_{\text{total}}}{P_{\text{atm}} - P_{\text{sat}}}$ | dimensionless |
 | Condenser heat balance | $\dot m_w c_{pw}(t_2 - t_1) = \dot m_s(h_s - h_f)\,E_h$ | kW |
-| Condenser efficiency | $\dfrac{t_2 - t_1}{T_{\text{sat}} - t_1}$ | dimensionless |
-| Terminal temperature difference | $T_{\text{sat}} - t_2$ | °C |
+| Condenser efficiency | $\eta_c = \dfrac{t_2 - t_1}{T_{\text{sat}} - t_1} = 1 - \dfrac{\theta_2}{\theta_1}$ | dimensionless |
+| Terminal temperature difference | $\theta_2 = T_{\text{sat}} - t_2$ | °C |
 | LMTD | $\dfrac{\theta_1 - \theta_2}{\ln(\theta_1/\theta_2)}$, $\theta_1 = T_{\text{sat}} - t_1$, $\theta_2 = T_{\text{sat}} - t_2$ | °C |
 | Heat transfer surface | $A = \dfrac{\dot Q}{U\cdot\text{LMTD}}$ | m² |
 | Tubes per pass | $n = \dfrac{\dot V_w}{\tfrac{\pi}{4}d_i^2 V_w}$; total $N = (\text{passes})\,n$ | |
@@ -652,25 +720,21 @@ Constants: $760\ \text{mmHg} = 29.92\ \text{inHg} = 101.325\ \text{kPa}$; $c_{pw
 | Tube inside diameter | $\text{ID} = \text{OD} - 2t_{\text{wall}}$; flow area of one tube $a_t = \tfrac{\pi}{4}\text{ID}^2$ | m, m² |
 | Tubes per pass from the water velocity | $N = \dot V_w/(a_t\,v_{\text{water}})$; total tubes $= N\times$ passes; tube length uses the OD, $L = A/(N\pi\,\text{OD})$ | |
 
----
-
 ## Appendix B. Board traps
 
-1. **Vacuum efficiency is actual vacuum over ideal vacuum,** and is less than 1. A result above 100 % means the formula was inverted.
+1. **Vacuum efficiency is actual vacuum over ideal vacuum,** which stays below 1; a result above 100 % means the ratio was inverted.
 2. **Vacuum is not absolute pressure.** Subtract the vacuum from the barometer reading before using a steam table.
 3. **The saturation pressure belongs to the condensate (steam) temperature;** the difference between it and the total pressure is the air.
-4. **Surface condenser: pure condensate, impure cooling water allowed. Jet condenser: mixed, less cooling water.**
-5. **Barometric condenser: about 10.3 m tail pipe, no extraction pump.**
-6. **Condenser heat balance uses $h_s - h_f$ of the steam,** where $h_s$ is the actual exhaust enthalpy, not the isentropic one.
+4. **Surface condenser versus jet condenser:** surface condensers preserve pure condensate and accept impure cooling water, while jet condensers mix the streams and need less cooling water.
+5. **Barometric condenser:** about 10.3 m tail pipe, no extraction pump.
+6. **Condenser heat balance uses $h_s - h_f$ of the steam,** where $h_s$ is the actual exhaust enthalpy rather than the isentropic one.
 7. **LMTD for a condenser** uses the constant saturation temperature on the steam side.
-8. **Two-pass condenser:** total tubes = 2 × tubes per pass; tube length from the total tube count.
+8. **Two-pass condenser:** total tubes = 2 × tubes per pass; tube length comes from the total tube count.
 9. **Cooling tower approach is to the wet bulb,** the lower limit of evaporative cooling.
 10. **Make-up = evaporation + drift + blowdown;** blowdown controls dissolved solids.
 11. **Pump work uses the specific volume at the pump inlet,** and the efficiency divides it.
 12. **Feed pump discharge pressure** includes the pressure losses between the pump and the turbine.
 13. **Condensate extraction pump** (hot well to deaerator) versus **boiler feed pump** (deaerator to boiler).
-
----
 
 ## Appendix C. Source index
 
@@ -693,7 +757,7 @@ Constants: $760\ \text{mmHg} = 29.92\ \text{inHg} = 101.325\ \text{kPa}$; $c_{pw
 
 Slides 1 to 25, 38 and 39 are in [[Steam Prime Movers (Nozzles, Turbines and Engines)]]; slide 44 is the closing slide.
 
-**Agulan, Lesson 2.0 Steam Power Plant (slides 16 to 19)** — condenser and cooling tower functions: §1, §5 (also [[Steam Power Plant Layout, Circuits and Components]]).
+**Agulan, Lesson 2.0 Steam Power Plant (slides 16 to 19)**: condenser and cooling tower functions: §1, §5 (also [[Steam Power Plant Layout, Circuits and Components]]).
 
 **Agulan, Lesson 2.0 Problem Solving handout**
 
@@ -715,7 +779,7 @@ Slides 1 to 25, 38 and 39 are in [[Steam Prime Movers (Nozzles, Turbines and Eng
 
 | Page | Content | Placed in |
 |---|---|---|
-| Ch. 10, first page | Function of the water loop; diagram of the loop from condenser to boiler; sequence of condensate removal, make-up, heating, pumping and regulation | §6.1 (figure 9.5-16); footnote fw-loop |
+| Ch. 10, first page | Function of the water loop; diagram of the loop from condenser to boiler; sequence of condensate removal, make-up, feedwater heating, pressurization and flow regulation | §6.1 (figure 9.5-16); footnote fw-loop |
 
 **Mallare, 02.5 Steam Power Plant Cont. v1.1 (slides 44 to 59)**
 
@@ -730,7 +794,14 @@ Slides 1 to 25, 38 and 39 are in [[Steam Prime Movers (Nozzles, Turbines and Eng
 | 56 | Feedwater pump formulas | §6.2 |
 | 57 to 59 | Feed pump problem | Worked Example 4 |
 
----
+**PIPE Reviewer, Day 7 (pp. 16 to 24)**
+
+| Pages | Content | Placed in |
+|---|---|---|
+| 16 to 19 | Steam condenser definitions; direct-contact and surface condenser arrangements | §1, §2 |
+| 20 to 21 | Corrected vacuum; vacuum efficiency; condenser efficiency | §3, §4.1 |
+| 22 | Steam condenser trial problem | Worked Example 6 |
+| 23 to 24 | Boiler feed pump function and Rankine pump work problem | §6, §6.2 |
 
 [^vac-eff]: Capote & Mandawe (p. 457) and Mallare Deck 2.5 (slide 46) print the vacuum efficiency as $(P_{\text{atm}} - P_{\text{sat}})/(P_{\text{atm}} - P_{\text{total}})$, with numerator and denominator interchanged. Since the total pressure in the condenser is never below the saturation pressure, that ratio is always 1 or more. The deck's own worked example (slides 48 to 49) divides the actual vacuum by the ideal vacuum, as in the formula given here.
 

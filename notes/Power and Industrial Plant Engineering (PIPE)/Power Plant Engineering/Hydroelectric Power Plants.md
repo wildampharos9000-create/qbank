@@ -25,6 +25,10 @@ sources:
   - "Agulan, Lesson 6.0 Hydroelectric Power Plant Problem Solving handout (9 pages, problems 1-6)"
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 12 Hydroelectric Power Plant: pp. 517-522"
   - "ALCO PIPE problem-and-solution book, Hydro-electric Plant Nos. 1 to 35 (PDF pp. 103 to 113; printed pp. 199 to 218)"
+  - "AERC / ALCO Handouts, Power Plant Engineering Day 7, Section II Hydroelectric Power Plant (pp. 4-6)"
+  - "Labra, Power Plant Engineering Reviewer (2020), Hydroelectric Power (pp. 56-58)"
+  - "PIPE Reviewer Lesson Day 8, Hydro Power Plant (pp. 37-57)"
+  - "PIPE Reviewer - Summarized, Hydro-Electric Power Plant (pp. 24-25)"
 status: unread
 board-subject: PIPE
 tags:
@@ -45,17 +49,20 @@ needs:
 > - **Hydraulic turbines:** impulse and reaction; Pelton, Francis, propeller and Kaplan; classification and selection by head and specific speed.
 > - **Advantages and disadvantages.**
 > - **Performance:** gross, net and utilized heads; friction loss; water, brake and electric power; the efficiency chain; generator speed, peripheral coefficient and specific speed; reservoir energy, hydrograph and flow duration curve.
-> - **Worked examples:** all six problems of the Lesson 6.0 handout.
+> - **Worked examples:** all six problems of the Lesson 6.0 handout plus ALCO, AERC Day 7, and catchment-runoff board problems.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 6.0 Hydroelectric Power Plant* (NEUST ME 414, 36 slides; cited as Agulan L6.0) and its *Problem Solving* handout (9 pages, problems 1 to 6; cited as Agulan L6.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 12 *Hydroelectric Power Plant*, pp. 517 to 522 (cited as Capote & Mandawe). The hydroelectric plant is introduced among the other plant types in [[Introduction to Power Plants#4.2 Hydroelectric power plant|9.1, Section 4.2]]; this pack is the full treatment. The turbine material (Sections 5 and 7.5) is also the current reading for the Fluid Machineries topic *Hydraulic turbines*.
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 6.0 Hydroelectric Power Plant* (NEUST ME 414, 36 slides; cited as Agulan L6.0) and its *Problem Solving* handout (9 pages, problems 1 to 6; cited as Agulan L6.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 12 *Hydroelectric Power Plant*, pp. 517 to 522 (cited as Capote & Mandawe); ALCO PIPE problem-and-solution book, *Hydro-electric Plant* Nos. 1 to 35 (pp. 199 to 218; cited as ALCO); AERC *Power Plant Engineering Day 7* handout (pp. 4 to 6; cited as AERC Day 7); Labra, *Power Plant Engineering* (2020, pp. 56 to 58; cited as Labra); *PIPE Reviewer Lesson Day 8* (pp. 37 to 57; cited as PIPE Day 8); and *PIPE Reviewer - Summarized* (pp. 24 to 25; cited as PIPE Summarized). The hydroelectric plant is introduced among other plant types in [[Introduction to Power Plants#4.2 Hydroelectric power plant|Introduction to Power Plants, Section 4.2]]; runner velocity triangles and cavitation limits are developed in full in [[Hydraulic Turbines]].
 
 **How to read this pack.** Sections 1 to 6 are description: the definitions, the component functions and the advantage and disadvantage lists carry most of the board's hydro theory questions. Section 7 is the calculation. Every hydro problem is the same energy statement, $P = \gamma Q h$, applied at a different point of the plant with a different head and a different chain of efficiencies; the first task in any problem is to decide **which head** and **which efficiencies** apply.
 
-**Assumed background.** Hydrostatic pressure and the pressure head $p/\gamma$; the Bernoulli (energy) equation between two points; the Darcy friction factor. Specific weight of water $\gamma = 9.81\ \text{kN/m}^3 = 62.4\ \text{lb/ft}^3$.
+**Assumed background.** Open-channel discharge, orifice velocity and discharge coefficients ($C_v$, $C_c$, $C_d$), and weir flow ([[Open Channel Flow and Flow Measurement]]); hydraulic turbine classification, Euler turbine equation, velocity triangles, draft-tube cavitation (Thoma factor), and water hammer ([[Hydraulic Turbines]]); hydrostatic pressure head $p/\gamma$, Bernoulli energy bookkeeping, and Darcy friction losses. Specific weight of water $\gamma = 9.81\ \text{kN/m}^3 = 62.4\ \text{lb/ft}^3$.
 
 ---
 
 ## 1. The hydroelectric power plant
+
+A hydroelectric station sits across a river valley where a concrete or earthfill dam holds back a deep reservoir at high elevation. Heavy steel pipes called penstocks carry pressurized water down from the dam intake into a concrete powerhouse at the river bed, where the water spins a bladed steel runner coupled directly to an electric generator before discharging back to the river below. Because water flows directly from gravitational potential energy into shaft rotation without burning fuel or running a heat engine, the station avoids the Carnot thermal-efficiency ceiling and loses energy only to pipe friction, runner hydraulic losses, bearing friction, and electrical losses in the generator.
+
 
 > [!info] Hydroelectric power plant
 > A **hydroelectric power plant** (hydel) is a power plant in which a **water turbine is the prime mover** for the generation of electrical energy; falling or flowing water is the operating medium of the turbine, which drives the generator *(Agulan L6.0 PS, p. 1; Agulan L6.0, slide 4)*. Capote & Mandawe put it as a facility at which electric energy is produced by hydroelectric generators *(Capote & Mandawe p. 517)*.
@@ -66,9 +73,9 @@ needs:
 
 $$\text{Water (potential energy)} \rightarrow \text{water turbine (mechanical energy)} \rightarrow \text{generator (electrical energy)}$$
 
-**Working principle** *(Agulan L6.0, slide 6; Agulan L6.0 PS, p. 1)*. Water stored at a high elevation has **potential energy**; moving water has **kinetic energy**. As the water falls to a lower level its potential energy becomes kinetic energy (in the penstock and, for an impulse turbine, in the jet), and the hydraulic turbine converts that energy into **shaft work**. The generator coupled to the turbine shaft converts the shaft work into electrical energy. There is no thermodynamic cycle in the chain, which is why a hydro plant converts **85 to 90 %** of the water's available energy into electricity, against roughly a third for a fuel-fired plant ([[Introduction to Power Plants#The energy-conversion chain|9.1, the energy-conversion chain]]).
+**Working principle** *(Agulan L6.0, slide 6; Agulan L6.0 PS, p. 1)*. Water stored at a high elevation has **potential energy**; moving water has **kinetic energy**. As the water falls to a lower level its potential energy becomes kinetic energy (in the penstock and, for an impulse turbine, in the jet), and the hydraulic turbine converts that energy into **shaft work**. The generator coupled to the turbine shaft converts the shaft work into electrical energy. There is no thermodynamic cycle in the chain, which is why a hydro plant converts **85 to 90 %** of the water's available energy into electricity, against roughly a third for a fuel-fired plant ([[Introduction to Power Plants#The energy-conversion chain|Introduction to Power Plants, the energy-conversion chain]]).
 
-![[9.10-01-hydroelectric-plant-layout.png|560]]
+![[9.10-01-hydroelectric-plant-layout.webp|560]]
 *Layout of a storage (dam) plant: reservoir, intake with trash rack, penstock, turbine and generator in the powerhouse, and the downstream outlet. Agulan L6.0, slide 15.*
 
 **Hydroelectric plants in the Philippines** *(Agulan L6.0, slide 14)*:
@@ -88,6 +95,10 @@ $$\text{Water (potential energy)} \rightarrow \text{water turbine (mechanical en
 | Sabangan | Sabangan, Mountain Province | 14 |
 | Linao Cawayan (mini-hydro) | Oriental Mindoro | 3 |
 
+> [!tip] Quick fact
+> - Energy chain: gravitational potential energy of water $\rightarrow$ mechanical shaft work in the water turbine $\rightarrow$ electrical energy in the generator.
+> - Because no thermodynamic heat cycle is involved, hydro conversion efficiency reaches **85 to 90 %**, compared with roughly 30 to 40 % for fuel-fired thermal plants.
+
 ---
 
 ## 2. Classification of hydroelectric plants
@@ -96,12 +107,14 @@ The slides classify hydro plants three ways *(Agulan L6.0, slide 7; Agulan L6.0 
 
 ### 2.1 By water-flow regulation
 
-1. **Run-of-river plant without pondage**
-2. **Run-of-river plant with pondage**
-3. **Plant with a storage reservoir**
+River discharge varies from hour to hour and across wet and dry seasons. How much water a station can hold behind its dam determines whether the powerhouse must take the river as it comes, follow daily demand peaks, or deliver steady power through a dry spell.
+
+1. **Run-of-river plant without pondage** diverts stream flow directly into the turbine with no upstream holding basin.
+2. **Run-of-river plant with pondage** holds a small working pool behind a low dam to cover daily and weekly load swings.
+3. **Plant with a storage reservoir** impounds a large volume behind a high dam to equalize river flow across seasons.
 
 > [!info] Pondage and storage
-> **Pondage** is the water held behind the dam of a run-of-the-river plant; it raises the capacity of the stream for a **short period, of the order of a day to a week**, so the plant can follow the daily load. **Storage** is water collected in upstream reservoirs; it raises the capacity of the stream over an **extended period of several months**, carrying the wet season's water into the dry season *(Agulan L6.0, slides 7 and 10)*.
+> **Pondage** is the water held behind the dam of a run-of-the-river plant; it raises the capacity of the stream for a **short period, of the order of a day to a week**, so the plant can follow the daily load *(Agulan L6.0, slides 7 and 10; Labra p. 57)*. **Storage** is water collected in upstream reservoirs; it raises the capacity of the stream over an **extended period of several months** and carries the wet season's water into the dry season *(Agulan L6.0, slides 7 and 10)*.
 
 > [!info] Run-of-river plant without pondage
 > A plant that **stores no water and uses the flow as it comes**. There is no control over the flow: in floods or at light load water spills and is wasted; at low river flow the output falls. With good flow it can carry base load; with reduced flow it may supply peaks. The headwater level fluctuates with the flow, and the **firm capacity depends on the minimum flow of the river** *(Agulan L6.0, slide 8)*.
@@ -109,7 +122,7 @@ The slides classify hydro plants three ways *(Agulan L6.0, slide 7; Agulan L6.0 
 > [!info] Run-of-river plant with pondage
 > A run-of-river plant with a small pond behind its dam. The pondage lets the plant draw more than the natural river flow during the peak hours of the day and refill during the light-load hours. **Storage plants** with large reservoirs can work satisfactorily both as base-load and as peak-load plants *(Agulan L6.0, slide 10)*.
 
-![[9.10-03-run-of-river-plants.png|640]]
+![[9.10-03-run-of-river-plants.webp|640]]
 *Run-of-river plant without pondage (left: the conduit draws directly from the river) and with pondage (right: a small reservoir behind a low dam). Agulan L6.0, slides 9 and 11.*
 
 > [!tip] Quick fact
@@ -129,8 +142,12 @@ The slides classify hydro plants three ways *(Agulan L6.0, slide 7; Agulan L6.0 
 >
 > Example: pump-motor efficiency 85 % and turbine-generator efficiency 88 %: round trip $(0.85)(0.88) = 74.8\ \%$.
 
-![[9.10-04-pumped-storage-plant.png|560]]
+![[9.10-04-pumped-storage-plant.webp|560]]
 *Pumped-storage plant: head-water reservoir, penstock, reversible pump-turbine and generator-motor, tail-water pond. Agulan L6.0, slide 13.*
+
+> [!tip] Quick fact
+> - **Pumped storage (hydraulic accumulator):** pumps water uphill during off-peak hours using cheap base-load power and generates during peak hours *(Labra p. 57)*.
+> - Round-trip efficiency is $e_{\text{rt}} = e_{\text{pm}}\,e_{\text{tg}} \approx 70\text{ to }80\ \%$.
 
 ### 2.3 By head
 
@@ -142,11 +159,24 @@ The slides classify hydro plants three ways *(Agulan L6.0, slide 7; Agulan L6.0 
 
 *(Agulan L6.0, slide 7; Agulan L6.0 PS, p. 2)*
 
-The boundaries are not sharp. Capote & Mandawe note that there is **no exact value of the critical head**, so heads are given in ranges; they place the impulse turbine at **150 m and above** *(Capote & Mandawe p. 522)*. The selection table of Section 5.5 gives the overlap in feet.
+The boundaries are not sharp. Capote & Mandawe note that there is **no exact value of the critical head**, so heads are given in ranges; they place the impulse turbine at **150 m and above** *(Capote & Mandawe p. 522)*. Labra similarly classifies plants as **low head (6 to 30 m)**, **medium head (30 to 150 m)**, and **high head (150 m and above)** *(Labra p. 57)*. The selection table of Section 5.5 gives the board-standard overlap in feet.
+
+> [!tip] Quick fact
+> - Agulan head classes: **low** $< 30\ \text{m}$, **medium** $30\text{ to }100\ \text{m}$, **high** $> 100\ \text{m}$.
+> - Capote & Mandawe and Labra place the high-head impulse threshold at **$150\ \text{m}$ and above**.
 
 ---
 
 ## 3. Site selection
+
+A hydroelectric dam carries millions of tons of horizontal water thrust and must seal tightly against the canyon walls and river bed. Engineers therefore look first for a narrow gorge underlain by sound, low-permeability bedrock in a low-seismic zone, paired with a steep natural elevation drop and multi-year rainfall runoff that carries minimal silt. If the foundation fractures or the reservoir silts up rapidly, the civil works crack or lose their usable storage long before the turbines wear out.
+
+![[9.10-13-site-selection-catchment-profile.webp|560]]
+*Physical site-selection factors: catchment runoff, storage reservoir and siltation zone, sound bedrock foundation, economical gross head $h_g$, powerhouse, tailrace multipurpose use, and transmission access. Based on Agulan L6.0, slide 16 and PIPE Summarized, p. 25.*
+
+**Catchment runoff discharge.** When river gauge records are replaced by watershed rainfall data, the average flow available from a catchment area $A$ receiving average rainfall rate $R_{\text{rain}}$ with runoff fraction $(\%\text{RO})$ is *(PIPE Summarized, p. 25)*:
+
+$$Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$$
 
 *(Agulan L6.0, slide 16; Agulan L6.0 PS, p. 4)*
 
@@ -162,13 +192,19 @@ The boundaries are not sharp. Capote & Mandawe note that there is **no exact val
 | Access to the site | Roads or railway for construction material and heavy machinery |
 | Multipurpose use | Irrigation, flood control, navigation and recreation share the high civil-works cost |
 
+> [!tip] Quick fact
+> - **Catchment runoff:** $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$; convert annual rainfall (mm/yr or m/yr) to m/s by dividing by $365 \times 86{,}400\ \text{s/yr}$ *(PIPE Summarized, p. 25)*.
+> - **Sedimentation** gradually shrinks live reservoir storage; a **silt sluice** is installed near the base of the dam to flush accumulated mud.
+
 ---
 
 ## 4. Components of the hydroelectric plant
 
-The slides list eleven essential components *(Agulan L6.0, slide 17)*: water reservoir, dam, spillway, gate, pressure tunnel, penstock, surge tank, water turbine, draft tube, tailrace, and the electric generator with its step-up transformer. Capote & Mandawe add the trash rack, the silt sluice and the valve *(Capote & Mandawe pp. 517 to 518)*.
+Follow a parcel of water from the still surface of the reservoir to the downstream river to see how every component connects. Water passes through a steel trash rack at the intake, enters a control gate or valve, travels through a pressurized rock tunnel past a vertical surge tank, and accelerates down a steel or reinforced-concrete penstock into the powerhouse. Inside the powerhouse it drives the turbine runner, exits through a diverging draft tube (on reaction units) into the tailrace channel, and returns to the river while the coupled generator feeds a step-up transformer.
 
-![[9.10-05-main-components.png|560]]
+The slides list eleven essential components *(Agulan L6.0, slide 17)*: water reservoir, dam, spillway, gate, pressure tunnel, penstock, surge tank, water turbine, draft tube, tailrace, plus the electric generator with its step-up transformer. Capote & Mandawe add the trash rack, silt sluice, and intake valve *(Capote & Mandawe pp. 517 to 518)*; Labra and PIPE Day 8 add the isolated chamber and jet deflector *(Labra p. 57; PIPE Day 8 pp. 46 to 56)*.
+
+![[9.10-05-main-components.webp|560]]
 *Components of a hydroelectric plant: reservoir, dam, spillway, trash rack, valve, silt sluice, surge chamber, penstock, turbine, generator, draft tube, tailrace and tailwater. Agulan L6.0, slide 19.*
 
 | Component | Function |
@@ -186,13 +222,15 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 | **Water (hydraulic) turbine** | Converts the energy of the water into mechanical energy at the shaft *(Agulan L6.0, slide 22; Capote & Mandawe p. 518)*. |
 | **Draft tube** | Connects the turbine outlet to the tail water, so the turbine can be set above the tailwater level (see below) *(Agulan L6.0, slide 21; Capote & Mandawe p. 518)*. |
 | **Tailrace** | The channel that carries the water leaving the turbine back to the river; the water held in it is the **tail water**, and its surface the **tailwater level** *(Agulan L6.0, slide 21; Capote & Mandawe p. 518)*. |
+| **Isolated chamber** | Enclosed bay that houses gate hoists, control equipment, or main pipe valves for safe maintenance *(Labra p. 57)*. |
+| **Jet deflector** | Pivoted hood on an impulse turbine that diverts the water jet away from the Pelton buckets during sudden load rejection so the needle valve can close slowly without causing water hammer in the penstock *(Labra p. 57)*. |
 | **Generator and step-up transformer** | The generator converts the shaft work into electrical energy; the transformer raises the voltage for transmission *(Agulan L6.0, slide 21)*. |
 
 > [!info] Surge tank
 > A **surge tank** is a vertical standpipe or chamber, open to the atmosphere at the top, connected to the conduit between the pressure tunnel and the penstock. When the load on the generator falls, the turbine gates must close; the sudden deceleration of the long column of water in the penstock raises its pressure sharply, a **water hammer**. The surge tank lets the rejected water rise in the tank instead, so the pressure surge is absorbed there and does not travel back through the tunnel. When the load rises suddenly, the tank supplies water to the turbine until the flow in the tunnel has accelerated *(Agulan L6.0, slide 21; Capote & Mandawe p. 518)*.[^surge]
 
 > [!info] Draft tube
-> A **draft tube** is a metal pipe or concrete tunnel, of **gradually increasing cross-section**, connected to the outlet of a **reaction turbine** and submerged in the tail water *(Agulan L6.0, slide 21)*. It does two things. It lets the turbine be set **above the tailwater level** without losing the head between the turbine and the tailwater, because the column of water in the tube is held at below-atmospheric pressure at the runner outlet. And its diverging shape **recovers part of the kinetic energy** of the water leaving the runner as pressure, which lowers the runner's back pressure further. Reaction turbines are set up to about 5 m (15 ft) above the tail water; higher settings invite cavitation at the runner outlet *(Capote & Mandawe p. 522)*. An **impulse turbine has no draft tube**: its jet and buckets work in air at atmospheric pressure *(Capote & Mandawe p. 522)*.
+> A **draft tube** is a metal pipe or concrete tunnel, of **gradually increasing cross-section**, connected to the outlet of a **reaction turbine** and submerged in the tail water *(Agulan L6.0, slide 21)*. It does two things. It lets the turbine be set **above the tailwater level** without losing the head between the turbine and the tailwater, because the column of water in the tube is held at below-atmospheric pressure at the runner outlet. And its diverging shape **recovers part of the kinetic energy** of the water leaving the runner as pressure, which lowers the runner's back pressure further. Reaction turbines are set up to about 5 m (15 ft) above the tail water; higher settings invite cavitation at the runner outlet *(Capote & Mandawe p. 522)*. An **impulse turbine has no draft tube**: its jet and buckets work in air at atmospheric pressure *(Capote & Mandawe p. 522)*. Draft-tube efficiency and the Thoma cavitation limit that fixes the maximum setting height are derived in [[Hydraulic Turbines]].
 
 > [!tip] Quick fact
 > The **surge tank** protects against water hammer on load rejection; the **spillway** protects the dam against overtopping.
@@ -201,6 +239,8 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 
 ## 5. Hydraulic turbines
 
+Inside the powerhouse, the hydraulic turbine is the rotating steel wheel (the **runner**) mounted on the generator shaft that extracts energy from the incoming water. Depending on the site head, the runner either spins freely in an atmospheric casing where high-speed jets strike cup-shaped buckets around its rim (an impulse machine), or runs completely submerged inside a pressurized spiral scroll where stationary guide vanes steer water inward across curved blades (a reaction machine). Detailed Euler velocity-triangle derivations and cavitation limits live in [[Hydraulic Turbines]]; this section covers the plant-level classification and selection rules tested on the PIPE board.
+
 > [!info] Hydraulic turbine
 > A device that converts the energy of water (pressure and kinetic energy) into mechanical energy at the shaft *(Capote & Mandawe p. 518)*. The potential energy of the water entering the turbine through its inlet valve is converted to mechanical energy, which runs the generator; the water is then discharged through the draft tube *(Agulan L6.0, slide 22)*.
 
@@ -208,21 +248,11 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 
 *(Agulan L6.0, slides 23 to 25; Agulan L6.0 PS, pp. 3 to 4)*
 
-**By the nature of the action on the blades.**
+**By the nature of the action on the blades.** In an **impulse turbine** (such as the Pelton wheel), the water pressure stays constant at atmospheric pressure across the runner; the entire pressure drop occurs in the stationary nozzles, and the runner absorbs only the kinetic energy of the free jet. In a **reaction turbine** (such as the Francis and Kaplan units), the water completely fills the runner passages and its pressure drops as it flows across the moving blades, so both pressure change and velocity change produce torque.
 
-- **Impulse turbine:** the pressure of the water does **not change while it flows through the runner**; the whole pressure drop takes place in the nozzles, and the runner absorbs the kinetic energy of the jet. Example: the Pelton wheel.
-- **Reaction turbine:** the pressure of the water **changes as it flows through the runner**. The change in velocity and the fall in pressure react on the blades, hence the name. Examples: Francis and Kaplan turbines.
+**By the direction of flow through the runner.** Flow moves mainly parallel to the shaft axis in **axial-flow** machines (Kaplan and propeller turbines), perpendicular to the shaft axis in **radial-flow** machines, and with both radial and axial components in **mixed-flow** machines. The modern Francis turbine is mixed flow: water **enters radially and leaves axially**.
 
-**By the direction of flow through the runner.**
-
-- **Axial flow:** the flow is mainly parallel to the axis of rotation (Kaplan and propeller turbines).
-- **Radial flow:** the flow is mainly in a plane perpendicular to the axis.
-- **Mixed flow:** significant radial and axial components. The modern Francis turbine is mixed flow: the water **enters radially and leaves axially**.
-
-**By the axis of the shaft.**
-
-- **Horizontal:** Pelton turbine.
-- **Vertical:** Kaplan, propeller and Francis turbines.[^pelton-axis]
+**By the axis of the shaft.** The board convention places the Pelton turbine on a **horizontal** shaft and the Francis, propeller, and Kaplan turbines on a **vertical** shaft.[^pelton-axis]
 
 **By specific speed** (the specific speed is defined in Section 7.5; these values are metric specific speeds, with $N$ in rpm, power in kW and head in m):[^ns-units]
 
@@ -234,6 +264,9 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 
 *(Agulan L6.0, slide 23)*
 
+> [!tip] Quick fact
+> - Metric specific speeds (kW, m) are roughly **3.81 times** the English values (hp, ft): Pelton 5 to 70 metric ($pprox 1.3$ to 18 English), Francis 60 to 400 metric ($pprox 16$ to 105 English), Kaplan 300 to 1100 metric ($pprox 79$ to 288 English).
+
 ### 5.2 Impulse turbine: the Pelton wheel
 
 > [!info] Pelton wheel (impulse turbine)
@@ -243,13 +276,13 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 >
 > Suited to **high heads and small flows**; no draft tube; typical efficiency **80 to 90 %** *(Capote & Mandawe p. 522)*.
 
-![[9.10-06-pelton-wheel.png|560]]
+![[9.10-06-pelton-wheel.webp|560]]
 *Pelton runner (left) and a Pelton installation: reservoir, penstock with surge tank, and the nozzle directing the jet on the wheel (right). Agulan L6.0, slide 27.*
 
 > [!tip] Quick fact
 > Pelton wheel: impulse, tangential flow, high head, low flow, no draft tube.
 
-### 5.3 Reaction turbines: Francis, propeller and Kaplan
+### 5.3 Reaction turbines (Francis and Kaplan)
 
 > [!info] Reaction turbine
 > A turbine that develops power from the **combined action of pressure and velocity** of water that **completely fills the runner** and the water passages *(Capote & Mandawe p. 522)*; the nozzles, in effect, are mounted on the moving element *(Capote & Mandawe p. 520)*. Flow is radial or mixed in the Francis type and axial in the propeller and Kaplan types. Reaction turbines carry a draft tube, and their conversion efficiency, about **85 to 95 %**, is usually higher than that of the impulse turbine *(Capote & Mandawe p. 522)*.
@@ -257,7 +290,7 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 > [!info] Francis turbine
 > A reaction turbine for **medium head**, named after James B. Francis, who developed it *(Agulan L6.0, slide 28; Capote & Mandawe p. 522)*.[^francis] Usually installed with the axis vertical. Water enters through the **spiral casing (volute)** that surrounds the guide vanes; the casing is shaped so that the water keeps its speed as it is distributed round the runner. The **guide vanes (wicket gates)** direct it on to the runner blades at the best angle. As the water passes through the runner its pressure and angular momentum fall, and that reaction drives the runner *(Agulan L6.0, slide 28)*. Efficiency **90 to 94 %** *(Capote & Mandawe p. 522)*.
 
-![[9.10-07-francis-turbine.png|560]]
+![[9.10-07-francis-turbine.webp|560]]
 *Francis turbine: cutaway of the spiral casing and runner (left) and its installation below a medium-to-high head reservoir, with guide vanes, runner, draft tube and tailrace (right). Agulan L6.0, slide 29.*
 
 > [!info] Propeller and Kaplan turbines
@@ -266,12 +299,12 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 > - **Propeller turbine (fixed blades):** few, fixed blades; efficiency about **80 %** *(Capote & Mandawe p. 522)*.
 > - **Kaplan turbine (adjustable blades):** the blade pitch is adjusted with the load, so the efficiency stays high, about **93 %**, over a wide range of flow *(Capote & Mandawe p. 522)*.
 >
-> The guide vanes give the incoming flow a swirl suited to the runner; the passage then turns the radial inflow to the axial direction. The axial flow, with its swirl, gives up linear and angular momentum to the blades, producing the torque *(Agulan L6.0, slide 30)*.
+> The guide vanes give the incoming flow a swirl suited to the runner; the passage then turns the radial inflow to the axial direction. The axial flow, with its swirl, gives up linear and angular momentum to the blades to produce shaft torque *(Agulan L6.0, slide 30)*.
 
-![[9.10-08-kaplan-turbine.png|420]]
+![[9.10-08-kaplan-turbine.webp|420]]
 *Kaplan turbine in section: generator above, vertical shaft, adjustable-blade runner at the bottom. Agulan L6.0, slide 31.*
 
-![[9.10-02-heads-reaction-and-impulse-plants.png|520]]
+![[9.10-02-heads-reaction-and-impulse-plants.webp|520]]
 *Reaction-turbine plant (A) and impulse-turbine plant (B). In the reaction plant the gross head runs down to the tailwater, since the draft tube recovers the height of the turbine above it. In the impulse plant the gross head ends at the nozzle; the height $z$ of the wheel above the tailwater cannot be used. Capote & Mandawe p. 517.*
 
 > [!tip] Quick fact
@@ -306,32 +339,40 @@ The slides list eleven essential components *(Agulan L6.0, slide 17)*: water res
 
 For capacity, the slides add: **small capacity, propeller turbine; medium capacity, Francis; high capacity, impulse** *(Agulan L6.0, slide 32)*. The head sets the type because it sets the jet or runner velocity, $\sqrt{2gh}$: at high head a few small jets carry the power at a reasonable wheel speed; at low head only a runner that passes a very large flow axially can develop the power at a speed a generator can use. The specific speed of Section 7.5 puts the same argument in one number.
 
+![[9.10-15-turbine-selection-head-ns.webp|560]]
+*Turbine selection envelope relating net head $h$ to metric and English specific speed $N_s$, with Philippine board head cutoffs (70, 110, 800, and 1300 ft). Based on Agulan L6.0, slides 23 and 32, Capote & Mandawe p. 521, and AERC Day 7, p. 4.*
+
+> [!tip] Quick fact
+> - Board head cutoffs (AERC Day 7, p. 4; Capote & Mandawe p. 521): **up to 70 ft** Propeller/Kaplan, **70 to 110 ft** Propeller or Francis, **110 to 800 ft** Francis, **800 to 1300 ft** Francis or Impulse, **1300 ft and above** Impulse (Pelton).
+> - Typical efficiencies: **Francis** 90 to 94 %, **Kaplan** about 93 %, **Propeller (fixed blade)** about 80 %, **Pelton (impulse)** 80 to 90 % *(Capote & Mandawe p. 522; Labra p. 57)*.
+
 ---
 
 ## 6. Advantages and disadvantages
 
-*(Agulan L6.0, slides 33 to 34; Agulan L6.0 PS, p. 5)*
+Compared with a steam or diesel plant of the same megawatt rating, a hydroelectric station trades heavy up-front civil construction for decades of zero-fuel operation. Pouring a concrete dam and excavating pressure tunnels tie up capital for years before the first kilowatt-hour is sold, yet once commissioned the station operates with simple rotating machinery, fast start-up, and minimal staffing *(Agulan L6.0, slides 33 to 34; Agulan L6.0 PS, p. 5)*.
+
+![[9.10-14-hydro-vs-thermal-tradeoffs.webp|560]]
+*Qualitative engineering comparison of hydroelectric versus thermal (steam and diesel) power plants across efficiency, service life, operating cost, load response, capital cost, and erection time. Based on Agulan L6.0, slides 33 to 34.*
 
 **Advantages**
 
-1. Water is the cheapest source of energy: there is **no fuel cost**.
-2. Water is renewable, and as the operating fluid it causes no pollution.
-3. The plant is **highly reliable and has a long life**.
-4. Operating and maintenance charges are very low.
-5. The running cost is low.
-6. No ash problem, and no smoke.
-7. The same works serve flood control, irrigation and water supply.
-8. Plants are set up away from developed areas, so land cost is not a major problem.
-9. Efficiency holds up well at variable load.[^part-load]
-10. Fewer supervising staff are needed.
+1. **No fuel cost:** water is the cheapest primary energy source, so running cost stays very low.
+2. **Clean, renewable fluid:** water is naturally replenished by the hydrologic cycle and produces no smoke, ash, or direct combustion waste.
+3. **High reliability and long service life:** rugged low-speed hydraulic machinery operates for 50 to 100 years with very low maintenance charges.
+4. **Multipurpose civil works:** the same dam and reservoir also serve flood control, irrigation, municipal water supply, and navigation.
+5. **Favorable site land cost and staffing:** stations are built away from dense urban areas and require fewer operating and supervising staff than thermal plants.
+6. **Strong variable-load response:** units start and synchronize in minutes, and Kaplan or Pelton units maintain high efficiency across variable loads.[^part-load]
 
 **Disadvantages**
 
-1. **Very high initial cost.**
-2. A **long time for erection**, particularly of the dam, compared with a thermal plant.
-3. Plants are usually in hilly areas far from the load centre, so they need **long transmission lines**, with their cost and losses.
-4. Output **depends on the water available**, which varies from season to season and year to year.
-5. Water in the reservoir is lost by evaporation.
+1. **Very high initial capital cost:** dam construction and rock tunneling dominate the total investment.
+2. **Long erection period:** civil works and reservoir impounding take substantially longer to build than a thermal station.
+3. **Long transmission lines:** suitable high-head valleys lie far from urban load centers, which adds transmission capital cost and line losses.
+4. **Hydrological dependence:** firm output depends on rainfall and river runoff, which fluctuate across seasons and drought years, while reservoir surface area loses water to evaporation.
+
+> [!tip] Quick fact
+> - Hydroelectric plants have **high capital cost and long construction time**, paired with **zero fuel cost, long service life, and rapid start-up for peaking duty**.
 
 ---
 
@@ -339,7 +380,7 @@ For capacity, the slides add: **small capacity, propeller turbine; medium capaci
 
 ### 7.1 Heads
 
-![[9.10-12-heads-of-a-hydroelectric-plant.png|560]]
+![[9.10-12-heads-of-a-hydroelectric-plant.webp|560]]
 *The heads of a hydroelectric plant: headwater elevation (HWE) and tailwater elevation (TWE) above a datum, the gross head $h_g$ between them, the friction loss $h_f$ in the conduit, and the net head $h_e$ available at the turbine. Agulan L6.0 PS, p. 6.*
 
 > [!info] Gross head
@@ -362,7 +403,7 @@ For capacity, the slides add: **small capacity, propeller turbine; medium capaci
 >
 > The friction loss is usually given as a **percentage of the gross head** *(Agulan L6.0 PS, p. 6; Capote & Mandawe p. 518)*.
 
-The Darcy and Morse equations are the same law written with two different friction factors. The Darcy factor $f_D$ is four times the **Fanning factor** $f_F$; writing $f_D = 4f_F$ in the Darcy equation gives $4f_F L v^2/(2gD) = 2f_F L v^2/(gD)$, which is the Morse form. A problem that gives $f = 0.005$ is using the Fanning factor (Morse form); one that gives $f = 0.02$ is using the Darcy factor. Putting a Fanning value into the Darcy equation understates the loss by a factor of four.
+The Darcy and Morse equations are the same law written with two different friction factors. The Darcy factor $f_D$ is four times the **Fanning factor** $f_F$; writing $f_D = 4f_F$ in the Darcy equation gives $4f_F L v^2/(2gD) = 2f_F L v^2/(gD)$, which is the Morse form. A problem that gives $f = 0.005$ is using the Fanning factor (Morse form); one that gives $f = 0.02$ is using the Darcy factor. Putting a Fanning value into the Darcy equation understates the loss by a factor of four. When a board problem states a friction factor without naming the formula, use the **Darcy equation** by default unless the value is clearly Fanning-scale ($f \approx 0.005$ or smaller) *(PIPE Summarized, p. 24)*.
 
 > [!info] Net (effective) head
 > The **net head** is the gross head less the friction head loss; it is the head actually available at the turbine *(Agulan L6.0 PS, p. 7; Capote & Mandawe p. 519)*.
@@ -402,7 +443,7 @@ When pressure and velocity are measured at the turbine inlet, the net head is th
 > Example: 2.5 MPa and 30 m/s at the nozzle inlet: $h = 2500/9.81 + 30^2/19.62 = 254.84 + 45.87 = 300.7$ m.
 
 > [!info] Head on a reaction (Francis or Kaplan) turbine
-> The head is the pressure head and velocity head at the casing inlet A, plus the height $z$ of A above the tailwater, less the velocity head $V_B$ at the draft-tube exit B *(Capote & Mandawe p. 520; Agulan L6.0 PS, p. 8)*:[^vB]
+> At the casing inlet A, the available energy per unit weight equals the pressure head $p/\gamma$, the inlet velocity head $V_A^2/(2g)$, and the elevation $z$ above tailwater, minus the exit velocity head $V_B^2/(2g)$ leaving the draft tube at B *(Capote & Mandawe p. 520; Agulan L6.0 PS, p. 8)*:[^vB]
 >
 > Formula: $h = \dfrac{p}{\gamma} + z + \dfrac{V_A^2 - V_B^2}{2g}$
 >
@@ -422,7 +463,7 @@ When pressure and velocity are measured at the turbine inlet, the net head is th
 > > [!success] Answer
 > > 69.35 psi; 96.5 %; 43.27 m; 0.638; 116.2 ft.
 
-### 7.3 Water power, brake power and generator output
+### 7.3 Power chain from water to busbar
 
 > [!info] Water power
 > The **water power** is the rate at which the water delivers energy to the turbine: its weight flow times the net head *(Agulan L6.0 PS, p. 7; Capote & Mandawe p. 519)*.[^wp-def]
@@ -457,7 +498,7 @@ The product $e_p e_t e_g$ is the **overall plant efficiency** based on the gross
 The turbine efficiency itself is the product of three losses, each with its own place in the machine *(Agulan L6.0 PS, p. 8; Capote & Mandawe p. 521)*.
 
 > [!info] Hydraulic efficiency
-> The ratio of the **utilized head** to the net head. The utilized head is the net head less the hydraulic loss $h_{gL}$ in the guide vanes and blades (here $h_{gL}$ is the runner loss, not the gate depth of Section 7.1; friction, shock at entry, and the kinetic energy of the water leaving the runner).
+> The ratio of the **utilized head** to the net head. The utilized head is the net head less the hydraulic loss $h_{gL}$ in the guide vanes and blades (here $h_{gL}$ is the runner loss, not the gate depth of Section 7.1; passage friction, entry shock, and exit kinetic energy leaving the runner).
 >
 > Formula: $e_h = \dfrac{h_u}{h} = \dfrac{h - h_{gL}}{h} = 1 - \dfrac{h_{gL}}{h}$, $\qquad h_u = e_h h$
 >
@@ -483,7 +524,7 @@ The turbine efficiency itself is the product of three losses, each with its own 
 > [!tip] Quick fact (mechanical efficiency from the other two)
 > $e_m = \dfrac{e_{overall}}{e_he_v}$, with $e_v = 1$ when leakage is neglected or not given *(ALCO No. 24)*.
 
-### 7.5 Speed: generator speed, peripheral coefficient and specific speed
+### 7.5 Speed relations and specific speed
 
 > [!info] Generator speed
 > A hydro generator is a synchronous machine; its speed is fixed by the grid frequency and its number of poles *(Agulan L6.0 PS, p. 7; Capote & Mandawe p. 520)*.
@@ -521,7 +562,7 @@ $$N_s = \frac{N\sqrt{\text{kW}/0.746}}{(h/0.3048)^{5/4}} = \left[\frac{0.3048^{5
 so the SI-looking formula returns the **English** specific speed from SI data. The metric specific speed $N\sqrt{\text{kW}}/h^{5/4}$ (m) is about $1/0.2622 = 3.81$ times the English value; the specific-speed table of Section 5.1 is in that metric form.[^ns-units] A higher specific speed means a runner that passes more flow for its size at a given head: Pelton wheels have the lowest values, Kaplan turbines the highest.
 
 > [!warning] Convention flag: specific-speed units and chart readings
-> Three conventions apply to the ALCO hydro problems: (1) specific speed is taken in **English units** (rpm, hp, ft), matching Trap 6 in Appendix B; (2) rated speed in Nos. 22 and 27 comes from **"MRII charts and tables"**, which give a specific speed (33 at 418 ft, 29 at 472 ft) that the problem does not state and that cannot be derived from the data, so those two are quoted as given; (3) friction in a Pelton penstock (Nos. 14 and 20) uses the **Morse (Fanning) coefficient** with the jet velocity $\sqrt{2gh}$ as the pipe velocity (Sections 7.1 and 7.5).
+> Three conventions apply to the ALCO hydro problems: (1) specific speed is taken in **English units** (rpm, hp, ft) as noted in Trap 6 of Appendix B; (2) rated speed in Nos. 22 and 27 comes from **"MRII charts and tables"**, which give a specific speed (33 at 418 ft, 29 at 472 ft) that the problem does not state and that cannot be derived from the data, so those two are quoted as given; (3) friction in a Pelton penstock (Nos. 14 and 20) uses the **Morse (Fanning) coefficient** with the jet velocity $\sqrt{2gh}$ as the pipe velocity (Sections 7.1 and 7.5).
 
 > [!example] Worked Example 10. Specific speed to rated speed and number of poles (ALCO, Hydro-electric Plant Nos. 7, 8, 22 and 27, pp. 203, 209, 211, 213)
 > **Basis.** English-unit specific speed $N_s = \dfrac{N\sqrt{\text{hp}}}{h_{ft}^{5/4}}$, 1 hp = 0.746 kW, 1 m = 3.281 ft; the turbine power is that of one unit.
@@ -584,7 +625,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 >
 > **Basis.** The gauge is at the casing centreline (point A); the head is measured above the tailrace level; the velocity at the draft-tube exit is negligible; $\gamma = 9.81\ \text{kN/m}^3$.
 >
-> ![[9.10-11-problem-1-francis-heads.png|440]]
+> ![[9.10-11-problem-1-francis-heads.webp|440]]
 >
 > **(a) Net head**
 >
@@ -717,7 +758,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 > > [!success] Answer
 > > $e_o = 43.4\ \%$.
 >
-> A machine in an open stream cannot extract all the kinetic energy, since the water must keep moving to leave the rotor; like a wind turbine it is bounded by the Betz limit of 59.3 % of $\tfrac12\rho A v^3$ ([[Introduction to Power Plants#4.8 Wind power plant|9.1, Section 4.8]]), so 43 % is a realistic overall figure.
+> A machine in an open stream cannot extract all the kinetic energy, since the water must keep moving to leave the rotor; like a wind turbine it is bounded by the Betz limit of 59.3 % of $\tfrac12\rho A v^3$ ([[Introduction to Power Plants#4.8 Wind power plant|Introduction to Power Plants, Section 4.8]]), so 43 % is a realistic overall figure.
 
 > [!example] Worked Example 6. Hydrograph, flow duration curve and power at mean flow (Sample Problem 6)
 > The runoff data of a river at a particular site are tabulated below (mean discharge per month, millions of m³): January 40, February 25, March 20, April 10, May 0, June 50, July 75, August 100, September 110, October 60, November 50, December 40. (a) Draw the hydrograph and find the mean flow. (b) Draw the flow duration curve. (c) Find the power in MW available at mean flow if the head available is 80 m and the overall efficiency of generation is 85 %. Take each month as 30 days *(Agulan L6.0 PS, p. 9)*.
@@ -745,7 +786,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 >
 > $\bar Q = \dfrac{48.333\times10^6\ \text{m}^3}{2{,}592{,}000\ \text{s}} = 18.647\ \text{m}^3/\text{s}$
 >
-> ![[9.10-09-problem-6-hydrograph.png|560]]
+> ![[9.10-09-problem-6-hydrograph.webp|560]]
 >
 > **(b) Flow duration curve.** The flows in descending order, each against the percentage of the year it is equalled or exceeded ($k/12 \times 100$):
 >
@@ -754,7 +795,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 > | Q (m³/s) | 42.44 | 38.58 | 28.94 | 23.15 | 19.29 | 19.29 | 15.43 | 15.43 | 9.65 | 7.72 | 3.86 | 0 |
 > | % of time | 8.3 | 16.7 | 25.0 | 33.3 | 41.7 | 50.0 | 58.3 | 66.7 | 75.0 | 83.3 | 91.7 | 100 |
 >
-> ![[9.10-10-problem-6-flow-duration-curve.png|560]]
+> ![[9.10-10-problem-6-flow-duration-curve.webp|560]]
 >
 > **(c) Power at mean flow**
 >
@@ -817,6 +858,38 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 > > [!success] Answer
 > > No. 15: 533 kW (choice A). No. 21: **523.4 kW** (choice B, 523). The key prints 532.40 kW for No. 21, which leaves out the friction subtraction.[^h21]
 
+> [!example] Worked Example 12. Casing elevation, English-unit poles, and catchment runoff (AERC Day 7, p. 6; PIPE Summarized, p. 25)
+> **(a) Francis casing elevation (AERC Day 7, Problem 2).** In a Francis turbine, the pressure gauge leading to the turbine casing reads 380 kPa and the water enters at 8 m/s. If the net head is 45 m, find the vertical distance $z$ from the center of the spiral casing to the tailrace (exit velocity negligible).
+>
+> **Basis.** Reaction turbine head $h = \dfrac{p}{\gamma} + z + \dfrac{V_A^2}{2g}$ with $\gamma = 9.81\ \text{kN/m}^3$ and $g = 9.81\ \text{m/s}^2$.
+>
+> $\dfrac{p}{\gamma} = \dfrac{380\ \text{kPa}}{9.81\ \text{kN/m}^3} = 38.736\ \text{m}$
+>
+> $\dfrac{V_A^2}{2g} = \dfrac{(8\ \text{m/s})^2}{2(9.81\ \text{m/s}^2)} = 3.262\ \text{m}$
+>
+> $z = 45 - 38.736 - 3.262 = 3.002\ \text{m}$
+>
+> **(b) Generator poles in English units (AERC Day 7, Problem 3).** How many poles should a 60-Hz generator have when coupled to a turbine operating under a design head of 3000 ft with a flow of 82 cfs, specific speed $N_s = 3$ (English), and turbine efficiency 84 %?
+>
+> **Basis.** English water power $WP = \gamma Q h / 550$ with $\gamma = 62.4\ \text{lb/ft}^3$; $BP = WP\,e_t$; $N_s = N\sqrt{\text{hp}}/h_{\text{ft}}^{5/4}$; $P = 120f/N$ (even integer).
+>
+> $BP = \dfrac{(62.4\ \text{lb/ft}^3)(82\ \text{ft}^3/\text{s})(3000\ \text{ft})}{550\ \text{ft}\cdot\text{lb}/(\text{s}\cdot\text{hp})}(0.84) = 23{,}444.25\ \text{hp}$
+>
+> $N = \dfrac{N_s\,h^{5/4}}{\sqrt{BP}} = \dfrac{3(3000)^{1.25}}{\sqrt{23{,}444.25}} = \dfrac{66{,}608.9}{153.115} = 435.02\ \text{rpm}$
+>
+> $P = \dfrac{120(60)}{435.02} = 16.55 \rightarrow 16\ \text{poles}$ (nearest even pole count; choice D)
+>
+> **(c) Catchment runoff power (board-format example on PIPE Summarized, p. 25).** A catchment area of 250 km² receives an average annual rainfall of 2400 mm/yr with a runoff factor of 65 %. If the available net head is 120 m and the overall generation efficiency is 82 %, find the average discharge and continuous electrical power.
+>
+> **Basis.** $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$; $1\ \text{yr} = 365 \times 86{,}400 = 3.1536\times 10^7\ \text{s}$.
+>
+> $Q = (250\times 10^6\ \text{m}^2)\left(\dfrac{2.4\ \text{m}}{3.1536\times 10^7\ \text{s}}\right)(0.65) = 12.367\ \text{m}^3/\text{s}$
+>
+> $EP = \gamma Q h\,e_o = (9.81\ \text{kN/m}^3)(12.367\ \text{m}^3/\text{s})(120\ \text{m})(0.82) = 11{,}938\ \text{kW} = 11.94\ \text{MW}$
+>
+> > [!success] Answer
+> > (a) $z = 3.00\ \text{m}$ (choice A); (b) **16 poles** (choice D); (c) $Q = 12.37\ \text{m}^3/\text{s}$ and $EP = 11.94\ \text{MW}$.
+
 ---
 
 ## 8. Self-checks
@@ -851,7 +924,94 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 
 > [!question]- 8. Why is a pumped-storage plant built at all, when it returns only about three quarters of the energy it takes in?
 > > [!success]- Answer
-> > Because the energy it takes in is off-peak energy from base-load units, which is cheap and which those units would otherwise have to shed by running at poor part-load efficiency, while the energy it returns displaces expensive peaking generation. It also gives the system fast-starting reserve. The value is in the timing, not the kilowatt-hours.
+> > Because the energy it takes in is off-peak energy from base-load units, which is cheap and which those units would otherwise have to shed by running at poor part-load efficiency, while the energy it returns displaces expensive peaking generation. It also gives the system fast-starting reserve. The economic value comes from shifting energy to peak-tariff hours rather than from net energy gain.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+Every hydroelectric board problem reduces to one of six short calculation chains. Identify which pattern matches the givens in the first 10 seconds before touching the calculator.
+
+### Pattern 1: Head-and-power chain and annual energy
+
+**Spot it.** Gives headwater and tailwater elevations (or gross head $h_g$), percentage head loss, discharge $Q$ (or channel dimensions $w \times d \times v$), and turbine/generator efficiencies; asks for kW output, annual kWh, or required headwater elevation.
+
+**3-Minute Steps.**
+1. Compute gross head $h_g = \text{HWE} - \text{TWE}$ and net head $h = h_g(1 - \%\text{loss})$.
+2. Convert $Q$ to $\text{m}^3/\text{s}$ (divide $\text{m}^3/\text{min}$ by 60; multiply $w\,d\,v$ for a rectangular channel).
+3. Compute $EP = 9.81\,Q\,h\,e_t\,e_g$ (kW).
+4. Multiply by $8760\ \text{h}$ (or $\text{days} \times 24$) for annual kWh; if working backward from annual kWh, divide by hours first to get $EP$, then solve for $h$ and $h_g = h/(1 - \%\text{loss})$.
+
+**Traps & conventions.** Percentage friction loss applies to the **gross head** $h_g$, never the net head. Overall plant efficiency ($e_p e_t e_g$) multiplies $h_g$, while overall generation efficiency ($e_t e_g$) multiplies $h$.
+
+**Sanity check.** $1\ \text{m}^3/\text{s}$ falling $100\ \text{m}$ gives roughly $981\ \text{kW}$ of water power (about $800\ \text{kW}$ electric at 82 % efficiency).
+
+### Pattern 2: Turbine inlet head from gauge pressure (impulse vs. reaction)
+
+**Spot it.** Gives pressure gauge reading $p$ at the casing or nozzle inlet, inlet velocity $V_A$, and (for Francis/Kaplan) height $z$ above tailwater; asks for net head $h$, $z$, brake power, or mechanical efficiency $e_m$.
+
+**3-Minute Steps.**
+1. Convert pressure to head: $p/\gamma = p(\text{kPa})/9.81$ (or $p(\text{psf})/62.4$).
+2. Add inlet velocity head $V_A^2/(2g)$ (subtract $V_B^2/(2g)$ only if draft-tube exit velocity is stated).
+3. Add elevation $z$ above tailwater **only for a reaction turbine** (Francis or Kaplan); omit $z$ for an impulse (Pelton) wheel.
+4. Compute $WP = \gamma Q h$, $BP = WP\,e_o$, and $e_m = e_o/(e_h e_v)$ (with $e_v = 1$ if leakage is negligible).
+
+**Traps & conventions.** Gauge pressure must be in kPa (not MPa or bar) before dividing by $9.81\ \text{kN/m}^3$. Remember to sum sub-heights when the draft-tube top and tailrace drop are given separately (Worked Example 1).
+
+**Sanity check.** $100\ \text{kPa} \approx 10.2\ \text{m}$ of water head; a casing gauge of 370 to 380 kPa gives roughly 38 m of pressure head.
+
+### Pattern 3: Penstock friction loss and pipe sizing (Darcy vs. Morse)
+
+**Spot it.** Gives penstock length $L$, diameter $D$ (or asks for $D$), friction coefficient $f$, and head loss $h_f$ (or percentage loss).
+
+**3-Minute Steps.**
+1. Match the friction formula to $f$: use Darcy $h_f = f_D L v^2/(2gD)$ when $f \approx 0.015\text{ to }0.03$ (or when unstated), and Morse $h_f = 2 f_F L v^2/(gD)$ when "Morse" is named or $f \le 0.005$.
+2. Find pipe velocity $v = 4Q/(\pi D^2)$. (In ALCO Pelton penstock keys Nos. 14 and 20, set $v = \sqrt{2gh}$ when $Q$ is not given.)
+3. Solve directly for $h_f$ or rearrange for $D$.
+
+**Traps & conventions.** Putting a Fanning factor into the Darcy formula understates $h_f$ by a factor of 4.
+
+**Sanity check.** Typical penstock friction loss is 3 to 15 % of gross head, and real penstock velocities sit near 2 to 6 m/s (except under the ALCO jet-velocity convention).
+
+### Pattern 4: Specific speed and synchronous generator poles
+
+**Spot it.** Gives or asks for $N_s$, speed $N$, number of poles $P$, unit power, or number of turbine units.
+
+**3-Minute Steps.**
+1. Check the unit system first: Philippine board keys default to **English $N_s$** ($N\sqrt{\text{hp}}/h_{\text{ft}}^{5/4} = 0.2623\,N\sqrt{\text{kW}}/h_{\text{m}}^{5/4}$).
+2. Solve for single-unit brake power $P_1 = [N_s h^{5/4}/(0.2623\,N)]^2$ (kW), or solve for $N = N_s h^{5/4}/\sqrt{\text{hp}}$.
+3. Number of units $n = P_{\text{total}}/P_1$; number of poles $P = 120f/N$ ($f = 60\ \text{Hz}$ in the Philippines), rounded to the nearest **even** integer.
+
+**Traps & conventions.** Always use **single-runner brake power** (not total station output or generator kW unless divided by $e_g$) inside $N_s$. If an SI answer misses every option, recompute with English $N_s$.
+
+**Sanity check.** English $N_s$ sits near 2 to 15 for Pelton, 15 to 105 for Francis, and 80 to 290 for Kaplan.
+
+### Pattern 5: Pelton wheel diameter and jet count
+
+**Spot it.** Gives Pelton power, net head $h$, speed $N$ (rpm), speed ratio $\phi$ (0.43 to 0.47), velocity coefficient $C_v$ (0.97 to 0.99), and jet-to-wheel ratio $d/D$.
+
+**3-Minute Steps.**
+1. Total flow $Q = P/(\gamma h\,e_o)$.
+2. Bucket speed $V_p = \phi\sqrt{2gh}$, then pitch diameter $D = V_p/(\pi N_{\text{rps}})$ with $N_{\text{rps}} = N_{\text{rpm}}/60$.
+3. Jet diameter $d = (d/D)D$, jet speed $V_j = C_v\sqrt{2gh}$, and flow per jet $q_j = (\pi d^2/4)V_j$.
+4. Number of jets $n = Q/q_j$, rounded **up** to the next whole integer.
+
+**Traps & conventions.** Forgetting to divide rpm by 60 in $V_p = \pi D N$ inflates or shrinks $D$ by a factor of 60.
+
+**Sanity check.** $V_p$ should be just under half of $V_j$, and $n$ is normally 1 to 6 jets.
+
+### Pattern 6: Reservoir drawdown and river runoff power
+
+**Spot it.** Gives reservoir area $A$ (km²) and kWh generated (drawdown), or stream area $A$ and velocity $v$ with no head (in-stream), or catchment area $A$ and rainfall (runoff).
+
+**3-Minute Steps.**
+1. **Reservoir drawdown:** $E_{\text{in}} = E_{\text{out}}/e_o$ (convert kWh to J via $\times 3.6\times 10^6$), $V = E_{\text{in}}/(\rho g h)$, $\Delta y = V/A$ (with $1\ \text{km}^2 = 10^6\ \text{m}^2$).
+2. **Open stream (no head):** $P_{\text{kin}} = \tfrac{1}{2}\rho A v^3$ (W), then $e_o = P_{\text{out}}/P_{\text{kin}}$.
+3. **Catchment runoff:** $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$ in $\text{m}^3/\text{s}$, then $EP = \gamma Q h\,e_o$.
+
+**Traps & conventions.** Do not confuse $\text{km}^2$ ($10^6\ \text{m}^2$) with $10^3\ \text{m}^2$; for hydrograph problems, convert monthly volume ($10^6\ \text{m}^3$) to $\text{m}^3/\text{s}$ using $30\times 24\times 3600 = 2.592\times 10^6\ \text{s/month}$.
+
+**Sanity check.** An open-stream turbine cannot exceed the Betz limit ($59.3\ \%$ of $\tfrac{1}{2}\rho A v^3$).
 
 ---
 
@@ -885,6 +1045,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 | Overall turbine efficiency | $e_o = e_h e_m e_v$ |
 | Kinetic power of a stream | $P = \tfrac12\rho A v^3$ |
 | Energy from a reservoir drawdown | $E = \rho g A\,\Delta y\,h$ |
+| Catchment runoff discharge | $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$ |
 
 **Speed**
 
@@ -895,6 +1056,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 | Specific speed, English | $N_s = N\sqrt{\text{hp}}/h^{5/4}$ (rpm, hp, ft) |
 | Specific speed, SI inputs, English value | $N_s = 0.2623\,N\sqrt{\text{kW}}/h^{5/4}$ (rpm, kW, m) |
 | Metric specific speed | $N\sqrt{\text{kW}}/h^{5/4} \approx 3.81 \times$ English value |
+| Turbine affinity laws ([[Hydraulic Turbines]]) | $Q \propto N D^3$, $h \propto N^2 D^2$, $P \propto N^3 D^5$ |
 
 > [!tip] Quick fact (multi-unit ratio and secondary energy)
 > Two units whose capacities are in a ratio: $P_1 + P_2 = P_{total}$ with $P_2 = 3P_1$ gives $P_1 = 1250$ kW for 5000 kW *(ALCO No. 6)*. Secondary energy, as the key reads it, is the rated capacity times the overall efficiency times 24 h, less the energy supplied: $8000 \times 0.88 \times 24 - 110{,}000 = 58{,}960$ kWh *(ALCO No. 17)*.
@@ -923,6 +1085,7 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 20. **Specific speed is in English units** in the key (rpm, hp, ft); the chart values 33 and 29 in Nos. 22 and 27 are not stated in the problems.
 21. **Poles must be an even whole number:** 10.02 poles is 10; 382 rpm becomes the standard 400 rpm and 18 poles.
 22. **The printed key of No. 21 prints 532.40 kW;** the corrected power is 523.4 kW (choice B).
+23. **Catchment runoff units:** convert catchment area from $\text{km}^2$ to $\text{m}^2$ ($\times 10^6$) and annual rainfall from $\text{mm/yr}$ to $\text{m/s}$ ($\div [1000 \times 365 \times 86{,}400]$) before computing $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$.
 
 ---
 
@@ -993,11 +1156,40 @@ so the SI-looking formula returns the **English** specific speed from SI data. T
 | 205 to 210 | Nos. 14 to 25 | §7.7 Worked Examples 7, 8, 9 (Nos. 14 to 15, 18, 20 to 21, 25); §7.2 Worked Example 11 (Nos. 23, 24); §7.5 Worked Example 10 (No. 22); §7.3, §7.4 and Appendix A Quick facts; No. 34 matches Worked Example 4 |
 | 211 to 218 | Nos. 26 to 35 | §7.5 Worked Example 10 and Quick fact (Nos. 26 to 28, 30); §7.2 Worked Example 11 (Nos. 31, 32, 35); §7.3 Quick fact (No. 33) |
 
+**Additional `04-SOURCES` references integrated in retrofit**
+
+| Source | Pages / Section | Placed in |
+|---|---|---|
+| AERC / ALCO Handouts, PPE Day 7 | pp. 4 to 6, Section II Hydroelectric Power Plant | §5.5 (head cutoffs & figure 9.10-15), §7.7 Worked Example 12 (Problems 2 & 3) |
+| Labra, Power Plant Engineering (2020) | pp. 56 to 58, Hydroelectric Power | §2.3 (head classes), §4 (isolated chamber, jet deflector), §5.5 (efficiency ranges) |
+| PIPE Reviewer Lesson Day 8 | pp. 37 to 57, Hydro Power Plant | §4 (component definitions) |
+| PIPE Reviewer - Summarized | pp. 24 to 25, Hydro-Electric Power Plant | §3 (catchment runoff), §7.1 (Darcy default), §7.7 Worked Example 12(c), Appendix A (affinity laws) |
+
+**Figure index (all `.webp` in `Images/`)**
+
+| File | Section | Basis |
+|---|---|---|
+| `9.10-01-hydroelectric-plant-layout.webp` | §1 | Agulan L6.0, slide 15 (converted to WebP) |
+| `9.10-02-heads-reaction-and-impulse-plants.webp` | §5.3 | Capote & Mandawe p. 517 (converted to WebP) |
+| `9.10-03-run-of-river-plants.webp` | §2.1 | Agulan L6.0, slides 9 and 11 (converted to WebP) |
+| `9.10-04-pumped-storage-plant.webp` | §2.2 | Agulan L6.0, slide 13 (converted to WebP) |
+| `9.10-05-main-components.webp` | §4 | Agulan L6.0, slide 19 (converted to WebP) |
+| `9.10-06-pelton-wheel.webp` | §5.2 | Agulan L6.0, slide 27 (converted to WebP) |
+| `9.10-07-francis-turbine.webp` | §5.3 | Agulan L6.0, slide 29 (converted to WebP) |
+| `9.10-08-kaplan-turbine.webp` | §5.3 | Agulan L6.0, slide 31 (converted to WebP) |
+| `9.10-09-problem-6-hydrograph.webp` | §7.7 | Agulan L6.0 PS, Problem 6 (converted to WebP) |
+| `9.10-10-problem-6-flow-duration-curve.webp` | §7.7 | Agulan L6.0 PS, Problem 6 (converted to WebP) |
+| `9.10-11-problem-1-francis-heads.webp` | §7.7 | Agulan L6.0 PS, Problem 1 (converted to WebP) |
+| `9.10-12-heads-of-a-hydroelectric-plant.webp` | §7.1 | Agulan L6.0 PS, p. 6 (converted to WebP) |
+| `9.10-13-site-selection-catchment-profile.webp` | §3 | Generated schematic from Agulan L6.0 slide 16 & PIPE Summarized p. 25 |
+| `9.10-14-hydro-vs-thermal-tradeoffs.webp` | §6 | Generated comparison chart from Agulan L6.0 slides 33 to 34 |
+| `9.10-15-turbine-selection-head-ns.webp` | §5.5 | Generated log-log selection map from Agulan L6.0 slides 23, 32 & AERC Day 7 p. 4 |
+
 ---
 
 [^surge]: Capote & Mandawe (p. 518) define the surge chamber as "a standpipe connected to the atmosphere and attached to the penstock so that the water will be at atmospheric pressure." Only the free surface in the tank is at atmospheric pressure; the water in the penstock below it is under the full static head. The purpose of the tank is to absorb the pressure surge (water hammer) that follows a sudden closure of the turbine gates, and to supply water on a sudden load increase, as the slides describe (Agulan L6.0, slide 21).
 
-[^pelton-axis]: The slides place the Pelton turbine among horizontal-shaft machines. Small and medium Pelton units with one or two jets are usually horizontal, but large multi-jet Pelton units (four to six jets) are commonly built with a vertical shaft. The classification is the usual one for board purposes, not a rule of design.
+[^pelton-axis]: The slides place the Pelton turbine among horizontal-shaft machines. Small and medium Pelton units with one or two jets are usually horizontal, but large multi-jet Pelton units (four to six jets) are commonly built with a vertical shaft. The classification is a board-exam convention rather than a fixed mechanical design rule.
 
 [^ns-units]: The specific-speed table of slide 23 (Pelton 5 to 70, Francis 60 to 400, Kaplan 300 to 1100) matches metric specific speeds, $N\sqrt{P}/h^{5/4}$ with $P$ in kW (or metric horsepower) and $h$ in m. The handout's formula $N_s = 0.2623N\sqrt{\text{kW}}/h^{5/4}$ (p. 8; Capote & Mandawe p. 521) returns instead the English value (hp, ft), about 3.8 times smaller. Sample Problem 3 gives a Francis turbine a specific speed of 28, which is a Francis value only in English units (it corresponds to about 107 in metric units), so it is solved with the 0.2623 formula. The handout's legend also reads "Ns = speed, rpm"; $N$ is the speed and $N_s$ the specific speed.
 

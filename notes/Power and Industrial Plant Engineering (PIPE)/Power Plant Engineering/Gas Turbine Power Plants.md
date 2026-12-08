@@ -18,12 +18,16 @@ concepts:
   - Typical operating figures of gas turbines
   - Cold-air-standard and variable-specific-heat analysis; solution procedure
   - Regeneration; regenerator effectiveness; recuperator and periodic regenerator
+  - Split-shaft (double-shaft) gas turbine cycle analysis
 sources:
   - "Agulan, Lesson 5.0 Gas Turbine Power Plant (35 slides)"
   - "Agulan, Lesson 5.0 Gas Turbine Power Plant Problem Solving handout (12 pages, problems 1-4)"
   - "Capote & Mandawe, Power Plant Engineering Reviewer, Ch. 5 Gas Turbine Plant: pp. 345-348"
   - "Mallare, 05 Gas Turbine Power Plant (37 slides)"
   - "ALCO PIPE problem-and-solution book, Gas Turbine Plant Nos. 1 to 13 (PDF pp. 98 to 102; printed pp. 188 to 198)"
+  - "Labra, Power Plant Engineering Reviewer, Gas Turbine Power Plant: pp. 32-36"
+  - "PIPE Reviewer - Summarized, Gas Turbine Power Plant: p. 22"
+  - "ALCO Handouts, Power Plant Engineering Day 3 (Brayton cycle & 12 MW problem): pp. 2, 4"
 status: unread
 board-subject: PIPE
 tags:
@@ -38,23 +42,25 @@ needs:
 # Gas Turbine Power Plants
 
 > [!abstract] Overview
-> - **The gas turbine plant:** definition, energy conversion, working principle and fuels.
+> - **The gas turbine plant:** physical layout, energy conversion chain, continuous working principle, and fuel requirements.
 > - **Open and closed cycles:** how each works, and the merits of each.
-> - **The plant with its improvements:** intercooler, regenerator and reheater in the plant layout; the components and their functions; the types of gas turbine.
-> - **Applications, advantages and disadvantages.**
+> - **Cycle improvements and plant hardware:** intercooler, regenerator, and reheater layouts with their effects on work and efficiency; principal components; single-shaft and split-shaft gas turbines.
+> - **Applications and operating trade-offs:** grid duty (peaking vs. base load), plant comparisons, advantages, and disadvantages.
 > - **The combined cycle gas turbine plant:** the gas turbine with a heat recovery steam generator and a steam turbine.
 > - **Performance of the actual plant:** the air-standard analysis with the fuel included, the cold-air and variable-specific-heat bases and a step-by-step solution procedure, compressor and turbine efficiencies, combustor efficiency, back work ratio, work ratio, air rate and heat rate, and the typical figures of modern machines.
-> - **Worked examples:** the four sample problems of Mallare's Lesson 5 deck, which are problems 1 to 4 of the Lesson 5.0 handout: a 600 kW unit on the cold-air standard, the same unit with the air table, the same unit with 80 % machines, and a regenerative plant. A textbook variant of problems 2 and 3 at a turbine inlet temperature of 1400 K is worked in [[Gas Power Cycles]].
+> - **Worked examples:** eleven worked problems covering Mallare's four sample problems (cold-air, air table, 80 % machines, regenerative), ALCO board problems (Nos. 1 to 13 plus the Day 3 12 MW turbine problem), and a split-shaft free power turbine plant. A textbook variant of problems 2 and 3 at 1400 K is worked in [[Gas Power Cycles]].
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 5.0 Gas Turbine Power Plant* (NEUST ME 414, 35 slides; cited as Agulan L5.0) and its *Problem Solving* handout (12 pages, problems 1 to 4; cited as Agulan L5.0 PS); Engr. Darren Efren D.C. Mallare, *05 Gas Turbine Power Plant* (37 slides; cited as Mallare Deck 5), which covers the same ground from the cycle side and works the same four sample problems in full; Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 5 *Gas Turbine Plant*, pp. 345 to 348 (cited as Capote & Mandawe). The ideal Brayton cycle, the cycle with real compressor and turbine, regeneration, intercooling and reheating are analysed in [[Gas Power Cycles]], and the combined gas-steam cycle in [[Vapor and Combined Power Cycles]]; this pack builds on both and takes the plant view.
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 5.0 Gas Turbine Power Plant* (NEUST ME 414, 35 slides; cited as Agulan L5.0) and its *Problem Solving* handout (12 pages, problems 1 to 4; cited as Agulan L5.0 PS); Engr. Darren Efren D.C. Mallare, *05 Gas Turbine Power Plant* (37 slides; cited as Mallare Deck 5), which covers the same ground from the cycle side and works the same four sample problems in full; Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 5 *Gas Turbine Plant*, pp. 345 to 348 (cited as Capote & Mandawe); ALCO PIPE problem book, Gas Turbine Plant Nos. 1 to 13 (pp. 188 to 198) and ALCO Handouts PPE Day 3 (pp. 2, 4); Labra, *Power Plant Engineering Reviewer*, pp. 32 to 36 (cited as Labra); and *PIPE Reviewer - Summarized*, p. 22. The ideal Brayton cycle, the cycle with real compressor and turbine, regeneration, intercooling and reheating are analysed in [[Gas Power Cycles]], and the combined gas-steam cycle in [[Vapor and Combined Power Cycles]]; this pack builds on both and takes the plant view.
 
 **How to read this pack.** Sections 1 to 6 are description; the definitions and the advantage and disadvantage lists are the source of most of the board's gas turbine questions. Section 7 is the performance calculation. It differs from the air-standard cycle of [[Gas Power Cycles]] in one respect: the fuel is included, so the gas through the turbine is heavier than the air through the compressor, and the heat comes from the fuel's heating value.
 
-**Assumed background.** The Brayton cycle and the isentropic relations of an ideal gas; the air table (Table A-17) with the relative pressure $P_r$ ([[Gas Power Cycles]]); heating value and air-fuel ratio ([[Fuels and Their Properties]], [[Combustion and Flue Gas Analysis]]).
+**Assumed background.** The Brayton cycle, isentropic ideal-gas relations, and Air Table A-17 relative pressure $P_r$ ([[Gas Power Cycles]]); axial and centrifugal compression, multistage intercooling, and surge ([[Compressors]]); and fuel heating values, air-fuel ratio, and excess air ([[Fuels and Their Properties]], [[Combustion and Flue Gas Analysis]]).
 
 ---
 
 ## 1. The gas turbine power plant
+
+A stationary gas turbine generating unit sits inside an acoustic enclosure with a massive air-intake filter house on one end and an exhaust diffuser leading to a stack or waste-heat boiler on the other. Inside the horizontally split steel casing, a single central rotor shaft carries a multi-stage axial compressor at the front, surrounded by annular or can-annular combustion chambers around the midsection, and a heavy nickel-alloy turbine at the rear that drives both the compressor and the coupled electric generator. Because all four thermodynamic processes occur simultaneously in continuous steady flow through separate sections, the machine packs tens to hundreds of megawatts into a fraction of the footprint of a coal-fired boiler plant, though blade oxidation and compressor fouling set tight operating limits.
 
 > [!info] Gas turbine power plant
 > A power plant in which a gas turbine is used as the prime mover for the generation of electrical energy *(Agulan L5.0 PS, p. 1)*. The gas that drives the turbine may be air, the products of combustion of natural gas or oil, or another gas; the plant works on the **Brayton cycle** *(Agulan L5.0, slide 4)*.
@@ -67,19 +73,25 @@ The gas turbine is a combustion turbine used in applications from well below 10 
 
 $$\text{Fuel (chemical energy)} \rightarrow \text{heat energy} \rightarrow \text{mechanical energy (gas turbine)} \rightarrow \text{electrical energy (generator)}$$
 
-![[9.9-01-gas-turbine-cutaway.png|550]]
+![[9.9-01-gas-turbine-cutaway.webp|550]]
 *Gas turbine: air enters at the inlet, is compressed by the rotor and stator blades of the compressor, is heated by the fuel burned in the combustor, expands through the turbine blades and leaves through the exhaust. Agulan L5.0, slide 5.*
 
-**Working principle** *(Agulan L5.0, slide 7; Agulan L5.0 PS, p. 1)*. Like a diesel or gasoline engine, the gas turbine is an internal combustion engine that works through the processes of intake, compression, combustion and expansion, and exhaust. The difference is the motion: a gas turbine rotates continuously, whereas a reciprocating engine moves back and forth, and in the turbine the four processes take place **simultaneously in different components**, instead of one after another in the same cylinder. Atmospheric air is compressed in the compressor;[^mixture-compressed] the compressed air enters the combustion chamber, where fuel is burned continuously at nearly constant pressure; the hot gas expands through the turbine, producing rotational energy. Part of that energy drives the compressor, usually on the same shaft, and the rest is delivered to the generator.
+**Working principle** *(Agulan L5.0, slide 7; Agulan L5.0 PS, p. 1)*. Like a diesel or gasoline engine, the gas turbine is an internal combustion engine that executes intake, compression, continuous combustion with expansion, and exhaust. The difference is the motion: a gas turbine rotates continuously, whereas a reciprocating engine moves back and forth, and in the turbine the four processes take place **simultaneously in different components**, instead of one after another in the same cylinder. Atmospheric air is compressed in the compressor;[^mixture-compressed] the compressed air enters the combustion chamber, where fuel is burned continuously at nearly constant pressure; the hot gas expands through the turbine and delivers rotational shaft work. Part of that energy drives the compressor, usually on the same shaft, and the rest is delivered to the generator.
 
-![[9.9-02-gas-turbine-vs-piston-engine.png|480]]
+![[9.9-02-gas-turbine-vs-piston-engine.webp|480]]
 *The same four processes in a gas turbine (intake, compression, combustion, exhaust, each in its own component) and in a four-stroke piston engine (each in turn in the same cylinder). Agulan L5.0, slide 8.*
 
 **Fuels** *(Agulan L5.0, slides 9 and 28)*. Gas turbines burn **natural gas**, the preferred fuel; **fuel oils** (distillate, and heavy oil in some industrial units after treatment); and **synthetic fuels** (coal gas, gasified biomass, refinery gases). Natural gas burns cleanly, leaves no ash to foul the blades, and needs no fuel preparation, which is why most power generation gas turbines use it.
 
+> [!tip] Quick fact
+> - A gas turbine executes intake, compression, combustion, and exhaust **simultaneously in separate components** on a continuous Brayton cycle (also called the Joule cycle, *Labra p. 32*).
+> - Simple-cycle thermal efficiency is about **34 to 36 %** (board figure) and **38 to 44 %** in modern heavy-duty units; **natural gas** is the preferred fuel because it leaves no ash on the blades.
+
 ---
 
 ## 2. Open and closed cycle gas turbines
+
+In the field, the physical difference between an open-cycle and a closed-cycle plant shows up immediately in the ducting and heat exchangers. An open-cycle unit draws ambient air through an inlet filter house and exhausts hot combustion gas directly to the atmosphere or an HRSG; the layout stays compact and needs no cooling water. A closed-cycle unit seals pressurized air, helium, or nitrogen inside a heavy pressure loop with an external fired heater and a large water-cooled precooler. That loop sacrifices compactness so the internal blades stay clean and part-load efficiency remains steady.
 
 ### 2.1 Open cycle
 
@@ -88,7 +100,7 @@ $$\text{Fuel (chemical energy)} \rightarrow \text{heat energy} \rightarrow \text
 >
 > Example: nearly all power generation gas turbines are of the open cycle type.
 
-![[9.9-03-open-cycle-gas-turbine.png|480]]
+![[9.9-03-open-cycle-gas-turbine.webp|480]]
 *Open cycle gas turbine: 1, atmospheric air; 2, compressed air; 3, combustion gas after the combustor; 4, exhaust gases. Agulan L5.0, slide 13.*
 
 | Advantages of the open cycle | Disadvantages of the open cycle |
@@ -109,7 +121,7 @@ $$\text{Fuel (chemical energy)} \rightarrow \text{heat energy} \rightarrow \text
 >
 > Example: closed cycle gas turbines have been built with coal-fired or nuclear heaters; they are rare in power generation.
 
-![[9.9-04-closed-cycle-gas-turbine.png|480]]
+![[9.9-04-closed-cycle-gas-turbine.webp|480]]
 *Closed cycle gas turbine: the compressor, the heat exchanger that adds heat $Q_H$, the turbine, and the heat exchanger that rejects heat $Q_L$. Agulan L5.0, slide 17.[^closed-fig]*
 
 | Advantages of the closed cycle | Disadvantages of the closed cycle |
@@ -131,9 +143,9 @@ Mallare abbreviates the closed cycle gas turbine as **CCGT**; in this pack, as i
 
 ---
 
-## 3. The plant with intercooler, regenerator and reheater
+## 3. Cycle improvements in the plant
 
-The simple open cycle is improved by three additions, all analysed in [[Gas Power Cycles]], Section 6 *(Agulan L5.0, slides 20 to 22 and 27 to 29)*:
+When a plant engineer modifies a simple-cycle gas turbine for higher specific work or lower fuel burn, three physical pieces of hardware are added to the flow path: a water-cooled **intercooler** plumbed between the low-pressure and high-pressure compressor casings, a **regenerator** (recuperator) heat exchanger bridging the hot turbine exhaust duct to the compressor discharge pipe, and a **reheater** combustor bolted between the high-pressure and low-pressure turbine casings. All three cycle modifications are derived in [[Gas Power Cycles]], Section 6 *(Agulan L5.0, slides 20 to 22 and 27 to 29; Labra pp. 33 to 35)*:
 
 | Addition | What it does | Effect |
 |---|---|---|
@@ -141,10 +153,19 @@ The simple open cycle is improved by three additions, all analysed in [[Gas Powe
 | Intercooler | Cools the air between the low-pressure and high-pressure compressors, with cooling water | Less compressor work; more net work |
 | Reheater | A second combustion chamber between the high-pressure and low-pressure turbines, where fuel is added to reheat the gas | More turbine work; more net work |
 
-![[9.9-05-gas-turbine-plant-layout.png|650]]
-*Layout of a gas turbine plant with the three improvements: starting motor, low-pressure compressor, intercooler, high-pressure compressor, heat exchanger (regenerator), combustion chambers (CC) before each turbine, high-pressure and low-pressure turbines, generator, and chimney. Agulan L5.0, slide 22.*
+![[9.9-05-gas-turbine-plant-layout.webp|650]]
+*Layout of a gas turbine plant with the three improvements: starting motor, low-pressure compressor, intercooler, high-pressure compressor, heat exchanger (regenerator), combustion chambers (CC) before each turbine, high-pressure and low-pressure turbines, electric generator, and exhaust chimney. Agulan L5.0, slide 22.*
 
-Intercooling and reheating raise the net work per kilogram of air; alone they lower the efficiency, because they increase the heat that must be added and the temperature of the exhaust. Combined with regeneration, which recovers that exhaust heat, they raise both work and efficiency.
+Intercooling reduces compressor work by keeping the air denser entering the second compression stage; for two-stage compression with equal stage pressure ratios, the optimum intercooler pressure is $P_i = \sqrt{P_1 P_{\max}}$ *(Labra p. 33; [[Compressors]], Section 4)*. Reheating raises turbine work by restoring the gas temperature between expansion stages. Taken alone, either intercooling or reheating **lowers** thermal efficiency because it increases the required heat input or leaves hotter exhaust gas. Pairing them with a regenerator recovers that exhaust heat and raises both net work and thermal efficiency *(Labra p. 35)*:
+
+| Cycle modification | Compressor work | Back work ratio | Thermal efficiency |
+|---|---|---|---|
+| Multistage compression (intercooling) | Decreases | Decreases | Decreases |
+| Reheat | Stays the same | Decreases | Decreases |
+| Multistage compression with reheat | Decreases | Decreases | Decreases |
+| Multistage compression, reheat, and regeneration | Decreases | Decreases | Increases |
+
+*(Labra p. 35)*
 
 > [!tip] Quick fact
 > Intercooling and reheating raise the work; with regeneration they raise the efficiency.
@@ -155,7 +176,7 @@ Intercooling and reheating raise the net work per kilogram of air; alone they lo
 
 The compressed air leaving the compressor (2) is preheated in the regenerator to 5 by the turbine exhaust (4), which leaves the regenerator at 6 for the stack. The fuel then only has to heat the air from 5 to 3, so the same work is obtained with less fuel.
 
-![[9.9-13-regenerative-plant-schematic-and-ts.png|620]]
+![[9.9-13-regenerative-plant-schematic-and-ts.webp|620]]
 *(a) Regenerative gas turbine plant: compressor, regenerator, combustion chamber, turbine and generator on one shaft. (b) Its T–s diagram: the exhaust 4–6 heats the air 2–5; 5′ is the limit of an ideal regenerator, at the exhaust temperature $T_4$. Mallare Deck 5, slide 29.*
 
 Heat added in the combustor:
@@ -176,17 +197,17 @@ States 5 and 6 are the $x$ and $y$ of Section 7.4 and Worked Example 4. In a cyc
 
 **Recuperator and regenerator.** The two names are used interchangeably in gas turbine work, but strictly they are different exchangers. A **recuperator** is a surface heat exchanger: the exhaust and the air flow continuously on the two sides of a wall. A **regenerator** in the strict sense is **periodic**: a matrix of metal or ceramic is heated by the exhaust in one half-cycle and gives the heat up to the air in the next, either by switching the two flows or by rotating the matrix between the two ducts. Most stationary gas turbine regenerators are recuperators; rotating-matrix regenerators have been used mainly in small vehicle turbines.
 
-![[9.9-14-periodic-regenerator-temperature-profiles.png|560]]
+![[9.9-14-periodic-regenerator-temperature-profiles.webp|560]]
 *Periodic regenerator in a gas turbine cycle: in the first half-cycle the exhaust (4 to 6) heats the matrix; in the second the matrix heats the compressed air (2 to 5), which flows the other way. A temperature difference ΔT is needed across each transfer, which is why $T_5$ stays below $T_4$ and the effectiveness below 1. Mallare Deck 5, slide 30.*
 
 > [!tip] Quick fact
-> Regeneration needs the exhaust hotter than the compressed air ($T_4 > T_2$); it helps **low** pressure ratios, not high ones.
+> Regeneration requires $T_4 > T_2$, so it is effective at **low** pressure ratios and loses its temperature margin as $r_p$ rises.
 
 ---
 
 ## 4. Components of the gas turbine plant
 
-*(Agulan L5.0, slides 25 to 29; Agulan L5.0 PS, p. 3)*
+Walking along a stationary gas turbine train from front to back, air enters through multi-stage dry filters and variable inlet guide vanes, passes through 12 to 20 alternating rows of rotating and stationary axial compressor blades that raise its pressure 10- to 30-fold, enters refractory-lined or air-cooled combustor cans where fuel nozzles sustain a continuous flame, and expands across 3 to 5 turbine stages before exiting to the exhaust diffuser. Every material and clearance choice in this train is dictated by high rotational speeds, centrifugal blade pull, and gas temperatures exceeding the melting point of bare steel *(Agulan L5.0, slides 25 to 29; Agulan L5.0 PS, p. 3)*.
 
 | Component | Function |
 |---|---|
@@ -200,7 +221,7 @@ States 5 and 6 are the $x$ and $y$ of Section 7.4 and Worked Example 4. In a cyc
 | Reheating unit | A combustion chamber between the HP and LP turbines, in which fuel is added to reheat the gas and increase the output |
 | Generator | Converts the mechanical energy into electrical energy |
 
-![[9.9-06-gas-turbine-plant-components.png|650]]
+![[9.9-06-gas-turbine-plant-components.webp|650]]
 *Main components of a gas turbine plant: oil storage and natural gas line, air intake, compressor, combustion chambers, turbine, exhaust, generator and transformer. Agulan L5.0, slide 26.*
 
 **The compressor.** Large gas turbines use multi-stage **axial** compressors, which handle very large air flows at high efficiency; small units use **centrifugal** compressors. The compressor must be kept out of **surge**, the unstable flow reversal that occurs when the pressure ratio is too high for the flow. Its intake air is filtered, and in hot climates such as the Philippines it is often cooled by evaporative coolers or fogging, since the output of a gas turbine falls as the intake air gets warmer and less dense.
@@ -211,7 +232,7 @@ States 5 and 6 are the $x$ and $y$ of Section 7.4 and Worked Example 4. In a cyc
 
 ### 4.1 Types of gas turbine
 
-![[9.9-09-types-of-gas-turbine.png|620]]
+![[9.9-09-types-of-gas-turbine.webp|620]]
 *Types of gas turbine: (1) turbojet engine, (2) turbofan engine, (3) single-shaft gas turbine, (4) double-shaft gas turbine with a gas generator turbine and a separate power turbine. Agulan L5.0, slide 30.*
 
 | Type | Description | Use |
@@ -223,48 +244,60 @@ States 5 and 6 are the $x$ and $y$ of Section 7.4 and Worked Example 4. In a cyc
 | Heavy-duty (industrial) | Rugged, large, single-shaft machines built for long continuous service | Utility power generation, 30 to over 500 MW |
 | Aeroderivative | Adapted from aircraft engines; light, high pressure ratio, quick starting, high efficiency | Peaking and mobile power, offshore platforms, units up to about 100 MW |
 
+**Split-shaft (double-shaft) gas turbine energy balance** *(Labra p. 36)*. In a double-shaft unit, the high-pressure turbine (compressor-driving or gas-generator turbine, states 3 to 4) is mechanically coupled only to the compressor, while a separate free power turbine (states 4 to 5) drives the generator or mechanical load at its own speed. Because no external load sits on the gas-generator shaft, the high-pressure turbine work equals the compressor work:
+
+$$W_{\text{CT}}' = W_C' \qquad \Longrightarrow \qquad T_3 - T_4' = T_2' - T_1 \quad (\text{fuel mass neglected, constant } c_p)$$
+
+The gas leaving the gas-generator turbine at intermediate state $(P_4, T_4')$ then expands across the free power turbine to ambient pressure $P_5$, and the free power turbine delivers the entire net output of the plant:
+
+$$W_{\text{net}}' = W_{\text{PT}}' = \dot m_g c_p (T_4' - T_5'), \qquad e_t = \frac{W_{\text{PT}}'}{Q_A}$$
+
+This split arrangement lets the compressor spool run at its best aerodynamic speed even when the driven pump, pipeline compressor, or variable-speed load slows down (Worked Example 11).
+
 > [!tip] Quick fact
-> Gas turbines are **not self-starting**.
+> - Gas turbines are **not self-starting**; a starting motor or static frequency converter must spin the shaft to coming-in speed before ignition sustains itself.
+> - In a **split-shaft** unit, the gas-generator turbine drives only the compressor ($W_{\text{CT}}' = W_C'$), and the free power turbine delivers all of $W_{\text{net}}'$. 
 
 ---
 
-## 5. Applications, advantages and disadvantages
+## 5. Plant applications and operating trade-offs
 
-**Applications** *(Agulan L5.0, slide 31; Agulan L5.0 PS, p. 4)*: aircraft (jet engines); trains; ships; electrical generators; standby plants for hydroelectric power plants; pumps; gas compressors on pipelines.
+In utility grids and industrial facilities, gas turbines occupy a distinct operating niche defined by their compact footprint, rapid cold start, and high exhaust temperature. Where a coal-fired steam plant requires four to eight hours to warm a drum boiler and steam headers safely, an aeroderivative gas turbine reaches full load in 5 to 15 minutes and a heavy-duty simple-cycle unit in 15 to 30 minutes, and needs little or no cooling water.
+
+![[9.9-15-gas-turbine-vs-other-plants.webp|650]]
+*Thermal efficiency ranges and typical cold-start times to full load for simple-cycle gas turbines, combined-cycle gas turbines (CCGT), diesel plants, and coal-fired steam plants.*
+
+**Applications** *(Agulan L5.0, slide 31; Agulan L5.0 PS, p. 4)*: aircraft propulsion (jet engines), trains, marine propulsion (ships), utility and industrial electrical generators, fast-start standby plants for hydroelectric systems, pipeline pumps, and natural-gas pipeline compressors.
 
 **Advantages of the gas turbine plant** *(Agulan L5.0, slide 32; Agulan L5.0 PS, p. 3)*:
 
-1. The initial cost is lower than that of an equivalent steam plant.
-2. Very high power-to-weight ratio compared with reciprocating engines.
-3. Natural gas is a very suitable fuel; where it is available cheaply the gas turbine is an ideal source of power.
-4. The plant is small and compact compared with a steam plant.
-5. It starts quickly and can be put on load in a very short time.
-6. It needs less water than a steam plant.
-7. It moves in one direction only, with far less vibration than a reciprocating engine.
-8. It has fewer moving parts than a reciprocating engine.
-9. It runs at high speeds.[^speed-rpm]
-10. Its exhaust is free from smoke.
+- Eliminating the steam boiler, condenser, and cooling-water circuit keeps the **initial capital cost** and building footprint well below an equivalent steam plant.
+- Purely rotary motion in one direction removes reciprocating pistons and crank mechanisms, so the machine has fewer moving parts, minimal vibration, lighter foundations, and a high **power-to-weight ratio**.
+- Units start quickly and reach full load in minutes while using little or no cooling water, which suits arid or urban sites.
+- Natural gas burns cleanly with smoke-free exhaust, and high rotational speeds allow compact turbomachinery.[^speed-rpm]
 
 **Disadvantages** *(Agulan L5.0, slide 33; Agulan L5.0 PS, p. 3)*:
 
-1. About 65 % of the power developed is used to drive the compressor, and the simple unit has a low thermal efficiency.
-2. It needs special metals and alloys, because the operating temperatures and speeds are very high.[^temp-2000]
-3. Its life is shorter than that of a steam plant.
-4. Its part-load efficiency is poor.
-5. It is noisy.
+- Roughly 50 to 75 % (often cited as ~65 %) of the gross turbine power drives the compressor, so a simple-cycle unit has a **high back work ratio** and a modest thermal efficiency (34 to 36 % on board conventions).
+- Continuous exposure to high gas temperatures and centrifugal blade loads requires nickel-based superalloys and thermal coatings, and hot-section parts have a **shorter service life** than a steam turbine.[^temp-2000]
+- **Part-load efficiency is poor** on a constant-speed single-shaft unit because net output falls much faster than compressor work when fuel is throttled, and high-velocity intake and exhaust flows make the plant **noisy** without silencers.
 
-In the language of [[Variable Load Problems]], the simple-cycle gas turbine is a **peak-load plant**, with low capital cost, quick starting and high fuel cost; in combined cycle it is a base-load and intermediate-load plant.
+In the grid classification of [[Variable Load Problems]], the simple-cycle gas turbine is a **peak-load and standby plant** (low capital cost, fast start, high fuel cost), whereas the combined-cycle gas turbine (CCGT) is a **base-load and intermediate-load plant**.
+
+> [!tip] Quick fact
+> - Simple-cycle gas turbines are **peak-load / standby plants** (low capital cost, fast start, high heat rate); CCGT plants are **base-load / intermediate-load plants** (55 to 60 %+ efficiency).
+> - Roughly **65 %** (50 to 75 % range) of the gross turbine power goes straight back into driving the compressor.
 
 ---
 
 ## 6. The combined cycle gas turbine plant
 
-The exhaust of a simple-cycle gas turbine leaves at about 450 to 600 °C, carrying roughly 60 % of the fuel energy. In a **combined cycle gas turbine (CCGT) plant**, that exhaust passes through a **heat recovery steam generator (HRSG)**, which raises steam for a steam turbine; the gas turbine is the **topping** cycle and the steam plant the **bottoming** cycle *(Agulan L5.0, slides 23 to 24)*.
+In a simple-cycle plant, the exhaust diffuser vents gas at 450 to 600 °C straight up the stack and rejects roughly 60 % of the fuel energy. A **combined cycle gas turbine (CCGT) plant** bolts a large insulated rectangular duct directly onto that exhaust flange and routes the hot gas across finned tube banks (superheater, evaporator, and economizer) inside a **heat recovery steam generator (HRSG)** to boil high-pressure steam for a conventional steam turbine. The gas turbine operates as the high-temperature **topping cycle** and the Rankine steam plant as the lower-temperature **bottoming cycle** *(Agulan L5.0, slides 23 to 24)*.
 
-![[9.9-07-combined-cycle-process.png|560]]
+![[9.9-07-combined-cycle-process.webp|560]]
 *Combined cycle generation: natural gas and filtered air feed the gas turbine; its exhaust heat raises high-pressure steam in the heat recovery steam generator for the steam turbine; both turbines drive generators; the steam is condensed and returned as water, with a cooling tower rejecting the heat. Agulan L5.0, slide 23.*
 
-![[9.9-08-combined-cycle-lng-plant.png|650]]
+![[9.9-08-combined-cycle-lng-plant.webp|650]]
 *Combined cycle system (conceptual diagram): liquefied natural gas from the tanker is stored, pumped and vaporized; the gas turbine exhaust passes through the heat recovery boiler, which contains an exhaust gas denitrizer; the steam turbine, condenser (cooled by seawater), generators, transformer and transmission line complete the plant. Agulan L5.0, slide 24.*
 
 If all the heat rejected by the gas turbine reached the steam cycle, the combined efficiency would be
@@ -299,7 +332,7 @@ With the air table (Table A-17) the isentropic states are found from the **relat
 
 $$P_{r2} = P_{r1}\left(\frac{P_2}{P_1}\right) = P_{r1}\,r_p, \qquad P_{r4} = P_{r3}\left(\frac{P_4}{P_3}\right) = \frac{P_{r3}}{r_p}$$
 
-On the **cold-air-standard** basis (constant $c_p = 1.005\ \text{kJ/kg·K}$, $k = 1.4$) the same equations become $W_C = \dot m_a c_{pa}(T_2 - T_1)$, $Q_A = \dot m_a c_{pa}(T_3 - T_2)$, $W_T = \dot m_a c_{pa}(T_3 - T_4)$, with $T_2 = T_1 r_p^{(k-1)/k}$ and $T_4 = T_3/r_p^{(k-1)/k}$, and for the ideal cycle $e_t = 1 - 1/r_p^{(k-1)/k}$ *(Agulan L5.0 PS, pp. 8 to 10; Capote & Mandawe pp. 345 to 346; Mallare Deck 5, slide 8)*. The two bases are compared in Section 7.2.
+On the **cold-air-standard** basis (constant $c_p = 1.005\ \text{kJ/kg·K}$, $k = 1.4$), those relations simplify to $W_C = \dot m_a c_{pa}(T_2 - T_1)$, $Q_A = \dot m_a c_{pa}(T_3 - T_2)$, and $W_T = \dot m_a c_{pa}(T_3 - T_4)$, using $T_2 = T_1 r_p^{(k-1)/k}$, $T_4 = T_3/r_p^{(k-1)/k}$, and $e_t = 1 - 1/r_p^{(k-1)/k}$ for the ideal cycle *(Agulan L5.0 PS, pp. 8 to 10; Capote & Mandawe pp. 345 to 346; Mallare Deck 5, slide 8)*. Section 7.2 compares both bases side by side.
 
 > [!tip] Quick fact
 > - The gas through the turbine includes the fuel: $\dot m_g = \dot m_a(1 + F/A)$.
@@ -319,7 +352,7 @@ Two bases of analysis are used, and the problem statement says which applies *(M
 
 The specific heat of air rises with temperature, from 1.005 kJ/kg·K at 300 K to 1.142 kJ/kg·K at 1000 K, and $k$ falls from 1.400 to 1.336. Two consequences follow. At a fixed turbine inlet temperature the hot gas gives up more enthalpy per kelvin in the turbine, so the **work** is larger than the cold-air value. And with a smaller $k$ the temperature ratio for a given pressure ratio is smaller, so the exhaust is relatively hotter and the **efficiency** is lower.
 
-![[9.9-12-constant-vs-variable-specific-heat.png|480]]
+![[9.9-12-constant-vs-variable-specific-heat.webp|480]]
 *Efficiency against net specific work of a simple cycle, calculated with constant and with variable specific heats, for turbine inlet temperatures (TIT) of 1200, 1400 and 1600 (solid lines) and pressure ratios of 10 to 60 (dashed lines). At the same TIT and pressure ratio the variable-specific-heat analysis gives more work and a lower efficiency. Mallare Deck 5, slide 7.*
 
 When the **heat input** is fixed instead of the turbine inlet temperature, as in Worked Examples 1 and 2 where the fuel-air ratio is given, the larger specific heat means the same heat raises the gas to a lower temperature (1153 K against 1237 K), and both the work and the efficiency come out lower (308.07 against 318.89 kJ/kg; 46.6 % against 48.2 %).
@@ -343,7 +376,7 @@ The middle step uses $T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}$, which makes $(T_4 - T_
 
 Mallare sets out one procedure for every gas turbine problem *(Mallare Deck 5, slide 11)*:
 
-1. **State the assumptions and data:** $T_1$, $P_1$, $r_p$, $T_3$, $e_C$, $e_T$, $F/A$, heating value; and the basis, cold-air or air standard.
+1. **List the given data and basis:** record $T_1$, $P_1$, $r_p$, $T_3$, $e_C$, $e_T$, $F/A$, and $Q_h$, and identify whether the problem specifies constant or variable specific heats.
 2. **Draw the schematic and the T–s diagram**, number the states (1 to 4; 5 and 6 with a regenerator), and mark the work and heat arrows.
 3. **Evaluate the properties at each state** (below).
 4. **Compute the ideal component work and heat:** $W_C$, $W_T$, $Q_A$.
@@ -368,7 +401,7 @@ Mallare sets out one procedure for every gas turbine problem *(Mallare Deck 5, s
 > With real machines the actual states follow from the ideal ones: $h_2' = h_1 + (h_2 - h_1)/e_C$ and $h_4' = h_3 - e_T(h_3 - h_4)$. When the fuel-air ratio is fixed, state 3 is found from the **actual** compressor exit $h_2'$, and the isentropic turbine exit from that state 3 (Worked Example 3).
 
 > [!warning] Convention flag: $c_p = 1.0$ and $k = 1.4$
-> ALCO solves every Brayton problem with $c_p = 1.0$ kJ/kg·K and $k = 1.4$. The cold-air standard above uses $c_p = 1.005$ (Çengel, at 300 K), and the air-table basis lets $c_p$ vary with temperature (about 1.14 kJ/kg·K near 1000 K). The effect:
+> Philippine board reviewers use three slightly different constant-$c_p$ values with $k = 1.4$: ALCO uses $c_p = 1.0\ \text{kJ/kg}\cdot\text{K}$, Çengel and Mallare use $c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$ (at 300 K), and *PIPE Reviewer - Summarized* (p. 22) uses $c_p = 1.0062\ \text{kJ/kg}\cdot\text{K}$ ($0.24\ \text{Btu/lbm}\cdot{}^\circ\text{R}$). By contrast, the air-table basis lets $c_p$ vary with temperature (about $1.14\ \text{kJ/kg}\cdot\text{K}$ near 1000 K). The effect:
 >
 > - **Temperatures and every efficiency are unchanged** by $c_p$, since it cancels in a ratio of works and heats; the choice of $k = 1.4$ fixes $T_2$ and $T_4$.
 > - **Works, heat added and flows change by 0.5 %.** ALCO No. 3 gives 373.2 kJ/kg of net work with $c_p = 1.0$ and 375.1 kJ/kg with 1.005.
@@ -507,7 +540,6 @@ The four sample problems are one unit analysed four ways: on the cold-air standa
 > > $\dot m_a = 1.882\ \text{kg/s}$; $W_T = 1128.0\ \text{kW}$; $W_C = 528.0\ \text{kW}$; $e_t = 48.2\ \%$.
 >
 > The efficiency is the ideal Brayton value, $1 - 1/1.93070 = 48.21\ \%$: on the cold-air standard the efficiency depends on the pressure ratio alone, and the fuel-air ratio only sets the turbine inlet temperature and the work per kilogram. The back work ratio is $280.61/599.50 = 46.8\ \%$. The deck carries $\dot m_a = 1.881\ \text{kg/s}$ and prints 1127.7 kW and 527.8 kW.
-
 
 > [!example] Worked Example 2. Gas turbine with the fuel included, air table (Sample Problem 2)
 > A gas turbine unit produces 600 kW while operating under the following conditions: inlet pressure and temperature 100 kPa and 300 K; pressure ratio 10. The fuel is similar to $\text{C}_{12}\text{H}_{26}$ with a heating value of 44,102 kJ/kg, and the fuel-air ratio is 0.015. The products of combustion are similar to 400 % theoretical air. Calculate the air flow rate, the total turbine work, the work of the compressor and the thermal efficiency. Consider the variation of specific heat with temperature *(Mallare Deck 5, slide 18; Agulan L5.0 PS, p. 12, problems 1 and 2)*.[^ps1-fuel]
@@ -649,7 +681,6 @@ The four sample problems are one unit analysed four ways: on the cold-air standa
 >
 > Two 80 % machines cut the net work from 308.07 to 144.22 kJ/kg, 53 % less, and raise the back work ratio from 0.476 to 0.708: the net work is the small difference of two large works, and a loss on each is a large fraction of it. The actual turbine exhaust is $h_4' = h_3 - w_T'/(1 + F/A) = 1291.94 - 486.52 = 805.42\ \text{kJ/kg}$, about 785 K (Table A-17: 800.03 kJ/kg at 780 K, 821.95 at 800 K), some 144 K hotter than the compressed air, so this unit would gain from a regenerator (self-check 9). The same comparison at a turbine inlet temperature of 1400 K is in [[Gas Power Cycles]], Problems 2 and 3.
 
-
 > [!example] Worked Example 4. Regenerative gas turbine plant (Sample Problem 4)
 > In an open cycle regenerative gas turbine plant, air enters the compressor at 1 bar and 32 °C and leaves at 6.9 bar. The temperature at the end of the combustion chamber is 816 °C. The isentropic efficiencies of the compressor and the turbine are 0.84 and 0.85. The combustion efficiency is 90 % and the regenerator effectiveness 60 %. Determine (a) the thermal efficiency, (b) the air rate, (c) the work ratio *(Mallare Deck 5, slide 31; Agulan L5.0 PS, p. 12)*.
 >
@@ -704,7 +735,7 @@ The four sample problems are one unit analysed four ways: on the cold-air standa
 > > [!success] Answer
 > > (a) $e_t = 25.5\ \%$; (b) air rate = 28.63 kg/kWh; (c) work ratio = 0.319.
 >
-> ![[9.9-10-regenerative-cycle-ts-worked-example.png|600]]
+> ![[9.9-10-regenerative-cycle-ts-worked-example.webp|600]]
 > *The cycle of this example on the T–s diagram: actual compression 1–2′ and expansion 3–4′ beside the isentropic 1–2s and 3–4s; the regenerator heats the air 2′–x with the exhaust 4′–y; the fuel heats the air x–3.*
 >
 > Without the regenerator the fuel would have to heat the air from 572.70 K: $q_{\text{fuel}} = (1.005)(1089.15 - 572.70)/0.90 = 576.70\ \text{kJ/kg}$, and $e_t = 125.72/576.70 = 21.8\ \%$. The regenerator of 60 % effectiveness raises the efficiency by 3.7 points without changing the work. The heat rate is $3600/0.2546 = 14{,}140\ \text{kJ/kWh}$, and the back work ratio $1 - 0.3186 = 68.1\ \%$, typical of a low-temperature, low-pressure-ratio machine.
@@ -781,12 +812,78 @@ The four sample problems are one unit analysed four ways: on the cold-air standa
 > > [!success] Answer
 > > $\eta = 33.2\ \%$. The key prints 31.19 % because it computes $Q_A$ from the isentropic exit $T_2 = 579$ K; none of the printed choices (42.06, 60.20, 31.89, 25.15) is 33.2 %; the nearest to the key's 31.19 % is C.[^gt13]
 
+> [!example] Worked Example 10. Air flow rate from gross turbine power (ALCO Handouts PPE Day 3, p. 4)
+> In an air-standard Brayton cycle the inlet temperature and pressure are 20 °C and 101.325 kPa. The turbine inlet conditions are 1200 kPa and 900 °C. Determine the air flow rate if the turbine produces 12 MW *(ALCO Handouts PPE Day 3, p. 4)*.
+>
+> **Basis.** Ideal air-standard Brayton cycle, ALCO constants $c_p = 1.0\ \text{kJ/kg}\cdot\text{K}$ and $k = 1.4$. Note the wording: "the turbine produces 12 MW" refers to the **gross turbine power** $\dot W_T = 12{,}000\ \text{kW}$, rather than net plant output $\dot W_{\text{net}}$.
+>
+> **Pressure ratio and isentropic turbine exit**
+>
+> $r_p = \dfrac{P_3}{P_4} = \dfrac{1200}{101.325} = 11.8431$
+>
+> $T_3 = 900 + 273 = 1173\ \text{K}$
+>
+> $T_4 = \dfrac{T_3}{r_p^{(k-1)/k}} = \dfrac{1173}{11.8431^{0.285714}} = \dfrac{1173}{2.02629} = 578.89\ \text{K}$
+>
+> **Turbine specific work and air mass flow rate**
+>
+> $w_T = c_p(T_3 - T_4) = (1.0)(1173 - 578.89) = 594.11\ \text{kJ/kg}$
+>
+> $\dot m_a = \dfrac{\dot W_T}{w_T} = \dfrac{12{,}000\ \text{kW}}{594.11\ \text{kJ/kg}} = 20.20\ \text{kg/s}$
+>
+> > [!success] Answer
+> > $\dot m_a = 20.20\ \text{kg/s}$ (Choice B in ALCO Day 3; using $c_p = 1.005$ gives $20.10\ \text{kg/s}$). Had the 12 MW been net cycle power instead of gross turbine power, $w_{\text{net}} = 293.41\ \text{kJ/kg}$ would have required $40.90\ \text{kg/s}$ (more than double) because the compressor absorbs half of the turbine work.
+
+> [!example] Worked Example 11. Split-shaft (double-shaft) gas turbine with a free power turbine (based on Labra p. 36)
+> A double-shaft gas turbine plant draws 25 kg/s of air at 100 kPa and 300 K and compresses it through a pressure ratio of 8 with a compressor isentropic efficiency of 85 %. Combustion heats the gas to 1250 K at constant pressure (800 kPa). The gas-generator turbine ($e_{\text{CT}} = 88\%$) drives only the compressor, and the separate free power turbine ($e_{\text{PT}} = 88\%$) expands the gas to 100 kPa to drive the load. Neglecting fuel mass and pressure drops ($c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$), determine (a) the pressure and temperature entering the free power turbine, (b) the net power output, and (c) the cycle thermal efficiency.
+>
+> **Basis.** Cold-air standard ($c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$); gas-generator shaft balance $w_{\text{CT}}' = w_C'$; free power turbine delivers $w_{\text{net}}' = w_{\text{PT}}'$.
+>
+> **Compressor (states 1 to 2')**
+>
+> $T_{2s} = T_1 r_p^{(k-1)/k} = (300)(8^{0.285714}) = (300)(1.81145) = 543.43\ \text{K}$
+>
+> $T_2' = T_1 + \dfrac{T_{2s} - T_1}{e_C} = 300 + \dfrac{543.43 - 300}{0.85} = 586.39\ \text{K}$
+>
+> $w_C' = c_p(T_2' - T_1) = (1.005)(586.39 - 300) = 287.83\ \text{kJ/kg}$
+>
+> **(a) Gas-generator turbine (states 3 to 4')**
+>
+> Because $w_{\text{CT}}' = w_C'$ and $c_p$ is constant, the actual temperature drop across the gas-generator turbine equals the actual compressor temperature rise:
+>
+> $T_4' = T_3 - (T_2' - T_1) = 1250 - 286.39 = 963.61\ \text{K}$
+>
+> From the gas-generator turbine efficiency $e_{\text{CT}} = (T_3 - T_4')/(T_3 - T_{4s})$:
+>
+> $T_{4s} = T_3 - \dfrac{T_3 - T_4'}{e_{\text{CT}}} = 1250 - \dfrac{286.39}{0.88} = 924.55\ \text{K}$
+>
+> $P_4 = P_3\left(\dfrac{T_{4s}}{T_3}\right)^{k/(k-1)} = (800)\left(\dfrac{924.55}{1250}\right)^{3.5} = (800)(0.34800) = 278.40\ \text{kPa}$
+>
+> **(b) Free power turbine (states 4' to 5') and net power**
+>
+> $T_{5s} = T_4'\left(\dfrac{P_5}{P_4}\right)^{(k-1)/k} = (963.61)\left(\dfrac{100}{278.40}\right)^{0.285714} = (963.61)(0.74636) = 719.20\ \text{K}$
+>
+> $T_5' = T_4' - e_{\text{PT}}(T_4' - T_{5s}) = 963.61 - (0.88)(963.61 - 719.20) = 748.53\ \text{K}$
+>
+> $w_{\text{net}}' = w_{\text{PT}}' = c_p(T_4' - T_5') = (1.005)(963.61 - 748.53) = 216.15\ \text{kJ/kg}$
+>
+> $\dot W_{\text{net}}' = \dot m_a w_{\text{net}}' = (25)(216.15) = 5403.7\ \text{kW} = 5.40\ \text{MW}$
+>
+> **(c) Thermal efficiency**
+>
+> $q_A = c_p(T_3 - T_2') = (1.005)(1250 - 586.39) = 666.92\ \text{kJ/kg}$
+>
+> $e_t = \dfrac{w_{\text{net}}'}{q_A} = \dfrac{216.15}{666.92} = 32.41\%$
+>
+> > [!success] Answer
+> > (a) $P_4 = 278.4\ \text{kPa}$, $T_4' = 963.6\ \text{K}$; (b) $\dot W_{\text{net}}' = 5.40\ \text{MW}$; (c) $e_t = 32.4\%$.
+
 ### 7.6 Pressure ratio and turbine inlet temperature
 
-![[9.9-11-efficiency-and-work-vs-pressure-ratio.png|750]]
+![[9.9-11-efficiency-and-work-vs-pressure-ratio.webp|750]]
 *Thermal efficiency and net work per kilogram of air of a simple-cycle gas turbine with real compressor and turbine, against pressure ratio, for three turbine inlet temperatures; the dots mark the maxima. The dashed line is the ideal Brayton efficiency.*
 
-The figure shows the two facts that govern gas turbine design:
+Two governing design trade-offs stand out in the plot above:
 
 1. **With real machines the efficiency has a maximum** at a finite pressure ratio, unlike the ideal Brayton cycle, whose efficiency rises without limit. At high pressure ratios the compressor work grows until the net work, a small difference between two large works, shrinks to nothing.
 2. **A higher turbine inlet temperature raises both the efficiency and the work**, and moves both optima to higher pressure ratios. The net work per kilogram doubles between 1100 K and 1500 K, which halves the air flow, and the size of the machine, for a given output. This is why the history of the gas turbine is largely a history of turbine inlet temperature, raised by better alloys, coatings and blade cooling.
@@ -858,6 +955,79 @@ Capote & Mandawe give nine figures to remember for gas turbines *(p. 348)*; they
 > > [!success]- Answer
 > > In Example 3 the compressed air leaves at 640.5 K and the exhaust at about 785 K, a difference of about 144 K, so a regenerator can return a useful amount of heat. In Example 2 the ideal compressor delivers air at 574.1 K and the ideal turbine exhausts at 635.1 K, only 61 K hotter, so the gain is much smaller. Poorer machines raise the exhaust temperature and lower the efficiency, which also makes regeneration more worthwhile; a higher pressure ratio does the opposite.
 
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+Every quantitative gas turbine problem on the Philippine ME board falls into one of five calculation patterns. Identify the pattern in the first 10 seconds, then run the matching calculator sequence.
+
+### Pattern 1: Ideal Brayton Cycle Shortcuts (Cold-Air Standard)
+
+**Spot it.** Ideal air-standard cycle, constant $c_p$ and $k = 1.4$, asking for $\eta$, $r_p$, $w_{\text{net}}$, or $\dot m_a$ from only two or three temperatures (ALCO Nos. 1 to 4, 7 to 9; Day 3 problem).
+
+**3-Minute Steps.**
+  1. Convert all temperatures to **Kelvin** ($\text{K} = {}^\circ\text{C} + 273$ or $+ 273.15$).
+  2. If $r_p$ is given, compute the temperature ratio factor $x = r_p^{(k-1)/k} = r_p^{0.285714}$ once and store it in calculator memory.
+  3. Find missing temperatures using $T_2 = T_1 x$ and $T_4 = T_3 / x$, or directly from $T_2/T_1 = T_3/T_4$.
+  4. Efficiency in one line: $\eta = 1 - 1/x = 1 - T_1/T_2 = 1 - T_4/T_3$.
+  5. Mass flow from power: $\dot m = \dot W_{\text{net}} / w_{\text{net}}$ (or $\dot W_T / w_T$ if **gross turbine power** is stated); from volume flow: $\dot m = P\dot V/(RT)$ with $R = 0.287\ \text{kJ/kg}\cdot\text{K}$.
+
+**Traps & conventions.** ALCO uses $c_p = 1.0$, Çengel/Mallare use $1.005$, and Summarized uses $1.0062\ \text{kJ/kg}\cdot\text{K}$; efficiencies are unaffected and works shift by $\le 0.5\%$. Watch whether given MW is net plant power or gross turbine power (Worked Example 10).
+
+**Sanity check.** Ideal Brayton efficiency for $r_p = 8$ to $12$ lies between **45 % and 51 %**; back work ratio lies between **35 % and 55 %**.
+
+### Pattern 2: Actual Cycle with Machine Efficiencies and Combustor Pressure Drop
+
+**Spot it.** Compressor efficiency $e_C$, turbine efficiency $e_T$, and optionally a combustor pressure loss $\Delta P$ or given turbine inlet pressure $P_3 < P_2$ (ALCO Nos. 5, 6, 10, 13).
+
+**3-Minute Steps.**
+  1. Compressor: $T_{2s} = T_1 r_p^{0.285714}$, then **divide** by $e_C$: $T_2' = T_1 + (T_{2s} - T_1)/e_C$, and $w_C' = c_p(T_2' - T_1)$.
+  2. Turbine pressure ratio: if $\Delta P$ is given, set $P_3 = r_p P_1 - \Delta P$ and $r_{p,T} = P_3/P_4$ (smaller than $r_p$).
+  3. Turbine: $T_{4s} = T_3 / r_{p,T}^{0.285714}$, then **multiply** by $e_T$: $T_4' = T_3 - e_T(T_3 - T_{4s})$, and $w_T' = c_p(T_3 - T_4')$.
+  4. Heat added from the **actual** compressor exit: $q_A = c_p(T_3 - T_2')$ (or $q_{\text{fuel}} = q_A / e_{cc}$ if combustor efficiency is given).
+  5. Thermal efficiency: $e_t = (w_T' - w_C') / q_{\text{fuel}}$.
+
+**Traps & conventions.** Never divide by $e_T$ or multiply by $e_C$; never compute $q_A$ from the isentropic $T_{2s}$ (ALCO No. 13 key error). If actual compressor work $w_C'$ is given directly, $T_2' = T_1 + w_C'/c_p$ immediately.
+
+**Sanity check.** Actual simple-cycle efficiency with 80 to 88 % machines drops sharply to **20 to 35 %**, and BWR climbs to **55 to 75 %**.
+
+### Pattern 3: Variable Specific Heats (Air Table A-17) with Fuel Mass Included
+
+**Spot it.** Prompt states "consider the variation of specific heat with temperature" and gives $F/A$ and $Q_h$ (Mallare Sample Problems 2 and 3; Worked Examples 2 and 3).
+
+**3-Minute Steps.**
+  1. Look up $h_1$ and $P_{r1}$ at $T_1$; compute $P_{r2} = P_{r1} r_p$ and interpolate $h_2$ (and $h_2' = h_1 + (h_2 - h_1)/e_C$ if actual).
+  2. Combustor balance with fuel mass: $h_3 = [h_2' + e_{cc}(F/A)Q_h] / (1 + F/A)$. Interpolate $T_3$ and $P_{r3}$ from $h_3$.
+  3. Turbine expansion: $P_{r4} = P_{r3}/r_p$, interpolate $h_4$, then $w_T' = (1 + F/A)\,e_T(h_3 - h_4)$.
+  4. Net work per kg of air: $w_{\text{net}}' = w_T' - w_C'$; air flow $\dot m_a = \dot W_{\text{net}}'/w_{\text{net}}'$; efficiency $e_t = w_{\text{net}}'/[(F/A)Q_h]$.
+
+**Traps & conventions.** $P_r$ is **relative pressure** (dimensionless), never critical pressure. When $F/A$ is fixed in a real cycle, state 3 MUST be computed from $h_2'$, not $h_2$.
+
+**Sanity check.** For the same fuel input, Air Table A-17 gives a lower $T_3$ (by ~80 K) and 1 to 2 points lower efficiency than cold-air standard.
+
+### Pattern 4: Regenerative and Split-Shaft Gas Turbine Cycles
+
+**Spot it.** Mentions regenerator/recuperator effectiveness $e_{rg}$ (Worked Example 4), or a double-shaft / gas-generator + free power turbine arrangement (Worked Example 11).
+
+**3-Minute Steps.**
+  - *Regenerative:* First verify $T_4' > T_2'$. Compute preheated air exit $T_x = T_2' + e_{rg}(T_4' - T_2')$. Work terms $w_C'$ and $w_T'$ do not change; only heat added shrinks to $q_{\text{air}} = c_p(T_3 - T_x)$ and $q_{\text{fuel}} = q_{\text{air}}/e_{cc}$.
+  - *Split-shaft:* Set $T_3 - T_4' = T_2' - T_1$ (from $W_{\text{CT}}' = W_C'$), back-solve $T_{4s} = T_3 - (T_3 - T_4')/e_{\text{CT}}$ and $P_4 = P_3(T_{4s}/T_3)^{k/(k-1)}$, then expand from $(P_4, T_4')$ to $P_5$ in the free power turbine to get $w_{\text{net}}' = w_{\text{PT}}'$.
+
+**Traps & conventions.** Air rate is $3600/w_{\text{net}}$ (kg/kWh) and heat rate is $3600/e_t$ (kJ/kWh). Regeneration **hurts** efficiency if $T_2' > T_4'$ (high $r_p$).
+
+**Sanity check.** A 60 to 75 % effective regenerator at low $r_p$ ($6$ to $8$) lifts efficiency by **3 to 6 percentage points** with zero change in net work.
+
+### Pattern 5: Combustor Efficiency with Kinetic Energy and Combined-Cycle Efficiency
+
+**Spot it.** Combustor inlet/exit velocities $V_1, V_2$ given in m/s (Worked Example 8), or gas turbine + steam turbine efficiencies given for a CCGT plant (Section 6, Self-check 3).
+
+**3-Minute Steps.**
+  - *Combustor with KE:* $\eta_{cc} = \dfrac{c_p(T_2 - T_1) + (V_2^2 - V_1^2)/2000}{(F/A)\,Q_h}$. Divide $\Delta V^2$ by **2000** (not 2) to convert $\text{m}^2/\text{s}^2$ to $\text{kJ/kg}$.
+  - *Combined cycle:* $e_{cc} = e_{GT} + e_{ST}\,e_{HRSG}(1 - e_{GT})$ (set $e_{HRSG} = 1$ when full exhaust recovery is assumed).
+
+**Traps & conventions.** Forgetting the factor of 1000 in the kinetic energy term produces an absurd efficiency over 1000 %. Watch for the ALCO No. 12 misprint ($227\ ^\circ\text{C}$ vs. $277\ ^\circ\text{C}$).
+
+**Sanity check.** Modern combustors run 98 to 99.5 % (older board items ~80 to 90 %); CCGT efficiency sits between **50 % and 62 %** (always higher than either standalone cycle).
 
 ---
 
@@ -886,9 +1056,13 @@ Capote & Mandawe give nine figures to remember for gas turbines *(p. 348)*; they
 | Regenerator effectiveness | $e_{rg} = (T_x - T_2)/(T_4 - T_2)$; $T_x - T_2 = T_4 - T_y$ (Mallare: $x = 5$, $y = 6$) | |
 | Closed cycle, cold air | $Q_A = \dot m c_p(T_3 - T_2)$; $Q_R = \dot m c_p(T_4 - T_1)$; $W_{\text{net}} = Q_A - Q_R$ | kW |
 | Actual states, air table | $h_2' = h_1 + (h_2 - h_1)/e_C$; $h_4' = h_3 - e_T(h_3 - h_4)$ | kJ/kg |
-| Combined cycle | $e_{cc} = e_{GT} + e_{ST}(1 - e_{GT})$ (all rejected heat recovered) | |
+| Combined cycle | $e_{cc} = e_{GT} + e_{ST}(1 - e_{GT})$ (all rejected heat recovered); with HRSG recovery $e_{HRSG}$: $e_{GT} + e_{ST}e_{HRSG}(1 - e_{GT})$ | |
+| Optimum pressure ratio (max net work) | $r_{p,\text{opt}} = (T_3/T_1)^{k/[2(k-1)]}$, giving $T_2 = T_4 = \sqrt{T_1 T_3}$ | |
+| Optimum two-stage intercooler pressure | $P_i = \sqrt{P_1 P_{\max}}$ (equal stage ratios $\sqrt{r_p}$) | kPa |
+| Split-shaft (double-shaft) balance | $W_{\text{CT}}' = W_C'$; $W_{\text{net}}' = W_{\text{PT}}'$; $e_t = W_{\text{PT}}'/Q_A$ | kW |
+| Combustor efficiency with kinetic energy | $\eta_{cc} = \dfrac{c_p(T_{\text{out}} - T_{\text{in}}) + (V_{\text{out}}^2 - V_{\text{in}}^2)/2000}{(F/A)\,Q_h}$ | |
 
-Constants: air $c_p = 1.005\ \text{kJ/kg·K}$, $c_v = 0.718\ \text{kJ/kg·K}$, $k = 1.4$, $R = 0.287\ \text{kJ/kg·K}$ (Capote & Mandawe take $c_p = 1.0$).
+Constants: air $c_p = 1.005\ \text{kJ/kg·K}$, $c_v = 0.718\ \text{kJ/kg·K}$, $k = 1.4$, $R = 0.287\ \text{kJ/kg·K}$ (Capote & Mandawe and ALCO take $c_p = 1.0$; *PIPE Reviewer - Summarized* takes $c_p = 1.0062$).
 
 > [!tip] Pressure drop between compressor and turbine
 > With a combustor pressure drop $\Delta P$, the turbine pressure ratio is $(r_p P_1 - \Delta P)/P_4$, smaller than $r_p$ *(ALCO No. 10)*.
@@ -904,7 +1078,7 @@ Constants: air $c_p = 1.005\ \text{kJ/kg·K}$, $c_v = 0.718\ \text{kJ/kg·K}$, $
 5. **Back work ratio is compressor work over turbine work;** work ratio is net over turbine work; they add to 1.
 6. **Air rate is kg of air per kWh of net work,** $3600/w_{\text{net}}$.
 7. **Open cycle: part-load efficiency falls rapidly; closed cycle: load by pressure level, efficiency maintained.**
-8. **Regeneration needs the exhaust hotter than the compressed air;** it helps low pressure ratios, not high ones.
+8. **Regeneration needs the exhaust hotter than the compressed air ($T_4 > T_2$);** it is effective at low pressure ratios and loses its margin as $r_p$ rises.
 9. **Intercooling and reheating raise the work; with regeneration they raise the efficiency.**
 10. **Gas turbines are not self-starting.**
 11. **With real machines, efficiency has a maximum at a finite pressure ratio;** a higher turbine inlet temperature raises both efficiency and work.
@@ -919,6 +1093,8 @@ Constants: air $c_p = 1.005\ \text{kJ/kg·K}$, $c_v = 0.718\ \text{kJ/kg·K}$, $
 20. **The pressure drop changes the turbine pressure ratio** (No. 10: 9.73, not 10) and so the turbine work.
 21. **The statement of No. 12 prints 277 °C** for the combustor inlet but its key and its figure use 227 °C; with 277 °C the efficiency would be 74.7 %, which is not among the choices.
 22. **A rounded or slipped $T_2$ moves a three-figure answer.** ALCO Nos. 9 and 10 use $T_2 = 579.6$ K where 579.2 K is correct; No. 9 reaches 48.06 % where the ideal-cycle formula gives 48.20 % at once.
+23. **Gross turbine power vs. net plant power:** When a problem says "the turbine produces 12 MW" (ALCO Day 3, Worked Example 10), divide by $w_T$ rather than $w_{\text{net}}$; confusing the two doubles the mass flow rate.
+24. **Split-shaft gas turbine balance:** The gas-generator turbine produces only the compressor work ($W_{\text{CT}}' = W_C'$), so the net plant output equals the free power turbine work alone ($W_{\text{net}}' = W_{\text{PT}}'$).
 
 ---
 
@@ -1009,6 +1185,42 @@ Constants: air $c_p = 1.005\ \text{kJ/kg·K}$, $c_v = 0.718\ \text{kJ/kg·K}$, $
 | 194 | No. 10 (real cycle with pressure drop) | §7.5 Worked Example 7 |
 | 196 to 197 | No. 12 (combustor efficiency with kinetic energy) | §7.4 Worked Example 8 |
 | 197 to 198 | No. 13 (real cycle from volume flow) | §7.5 Worked Example 9 |
+
+**Labra, Power Plant Engineering Reviewer (pp. 32 to 36)**
+
+| Pages | Content | Placed in |
+|---|---|---|
+| 32 | Brayton/Joule cycle overview, ideal/actual T–s, maximum net work condition $T_2 = T_4 = \sqrt{T_1 T_3}$ | §1, Appendix A |
+| 33 | Actual cycle equations, multistage compression with intercooling, optimum intercooler pressure $P_i = \sqrt{P_1 P_{\max}}$ | §3, §7.4, Appendix A |
+| 34 to 35 | Reheat, multistage + reheat + regeneration, effects of gas turbine improvements table | §3 |
+| 36 | Typical gas turbine figures; split-shaft (free power turbine) schematic and energy balance ($W_{\text{CT}} = W_C$, $W_{\text{net}} = W_{\text{PT}}$) | §4.1, §7.5 Worked Example 11, §7.7, Appendix A |
+
+**PIPE Reviewer - Summarized (p. 22) and ALCO Handouts PPE Day 3 (pp. 2, 4)**
+
+| Source & pages | Content | Placed in |
+|---|---|---|
+| PIPE Reviewer - Summarized, p. 22 | Cold-air $c_p = 1.0062\ \text{kJ/kg}\cdot\text{K}$, power-consuming vs. power-producing efficiency forms, regenerator and reheater equations | §7.3 convention flag, Appendix A |
+| ALCO Handouts PPE Day 3, pp. 2, 4 | Brayton cycle summary; 12 MW turbine air-flow problem | §7.5 Worked Example 10, Solving Guide Pattern 1 |
+
+**Figure inventory (all `.webp` in `Images/`)**
+
+| File | Section | Basis |
+|---|---|---|
+| `9.9-01-gas-turbine-cutaway.webp` | §1 | Agulan L5.0, slide 5 |
+| `9.9-02-gas-turbine-vs-piston-engine.webp` | §1 | Agulan L5.0, slide 8 |
+| `9.9-03-open-cycle-gas-turbine.webp` | §2.1 | Agulan L5.0, slide 13 |
+| `9.9-04-closed-cycle-gas-turbine.webp` | §2.2 | Agulan L5.0, slide 17 |
+| `9.9-05-gas-turbine-plant-layout.webp` | §3 | Agulan L5.0, slide 22 |
+| `9.9-13-regenerative-plant-schematic-and-ts.webp` | §3.1 | Mallare Deck 5, slide 29 |
+| `9.9-14-periodic-regenerator-temperature-profiles.webp` | §3.1 | Mallare Deck 5, slide 30 |
+| `9.9-06-gas-turbine-plant-components.webp` | §4 | Agulan L5.0, slide 26 |
+| `9.9-09-types-of-gas-turbine.webp` | §4.1 | Agulan L5.0, slide 30 |
+| `9.9-15-gas-turbine-vs-other-plants.webp` | §5 | Generated comparison chart (efficiency & start-up speed) |
+| `9.9-07-combined-cycle-process.webp` | §6 | Agulan L5.0, slide 23 |
+| `9.9-08-combined-cycle-lng-plant.webp` | §6 | Agulan L5.0, slide 24 |
+| `9.9-12-constant-vs-variable-specific-heat.webp` | §7.2 | Mallare Deck 5, slide 7 |
+| `9.9-10-regenerative-cycle-ts-worked-example.webp` | §7.5 (WE 4) | Computed T–s diagram for Worked Example 4 |
+| `9.9-11-efficiency-and-work-vs-pressure-ratio.webp` | §7.6 | Computed performance curves ($T_3 = 1100, 1300, 1500\ \text{K}$) |
 
 ---
 

@@ -41,7 +41,7 @@ needs:
   - "[[Steam Power Plant Layout, Circuits and Components]]"
 ---
 
-# Non-conventional and Nuclear Power Plants
+# Non-conventional and nuclear power plants
 
 > [!abstract] Overview
 > - **Non-conventional (renewable) sources** and the six non-conventional plants of the lesson.
@@ -51,37 +51,39 @@ needs:
 > - **Ocean thermal energy conversion (OTEC):** open (Claude) and closed (Anderson) cycles.
 > - **Magnetohydrodynamic (MHD) plants** and **biomass plants.**
 > - **Nuclear power plants:** components and reactor types, from the reviewer.
-> - **Worked examples:** all nine problems of the Lesson 9.0 handout.
+> - **Worked examples and solving guide:** all nine problems of the Lesson 9.0 handout plus a nuclear plant heat-balance example, a 3-minute board solving guide, and Appendices A to C.
 
-**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 9.0 Non-conventional Power Plant* (NEUST ME 414, 107 slides; cited as Agulan L9.0) and its *Problem Solving* handout (21 pages, problems 1 to 9; cited as Agulan L9.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 13 *Non-Conventional Power Plant*, pp. 565 to 566, and Chapter 14 *Nuclear Power Plant*, pp. 573 to 575 (cited as Capote & Mandawe). Each plant type is introduced in a paragraph or two in [[Introduction to Power Plants#4. Classification of power plants|9.1, Section 4]]; this pack is the full treatment. The geothermal plant, also a renewable, has its own pack, [[Geothermal Power Plants]]; MHD and thermionic topping of steam plants are in [[Combined Cycle Power Plants]].
+**Sources.** Engr. Anthony Vic C. Agulan, *Lesson 9.0 Non-conventional Power Plant* (NEUST ME 414, 107 slides; cited as Agulan L9.0) and its *Problem Solving* handout (21 pages, problems 1 to 9; cited as Agulan L9.0 PS); Capote & Mandawe, *Power Plant Engineering Reviewer*, Chapter 13 *Non-Conventional Power Plant*, pp. 565 to 566, and Chapter 14 *Nuclear Power Plant*, pp. 573 to 575 (cited as Capote & Mandawe). Each plant type is introduced briefly in [[Introduction to Power Plants#4. Classification of power plants]]; this pack is the full treatment. Geothermal power has its own pack, [[Geothermal Power Plants]]; MHD and thermionic topping of steam plants are in [[Combined Cycle Power Plants]].
 
-**How to read this pack.** Sections 1 to 8 are description, and this lesson is heavy with it: the board draws many one-line questions from the definitions, the parts of the wind turbine, the types of each plant and the advantage and disadvantage lists. Section 9 is the calculation. The nine problems use only four ideas: an **energy balance on a solar collector**, the **kinetic power of a moving fluid** ($\tfrac12\rho A V^3$), the **potential energy of water** raised or lowered ($\rho g A \int y\,dy$), and the **flash and Rankine analyses** already met in [[Geothermal Power Plants]].
+**How to read this pack.** Sections 1 to 8 cover plant hardware and classification, from which the board draws many one-line theory questions. Section 9 works through the ten calculation examples, which rely on five core tools: an **energy balance on a solar collector**, the **kinetic power of a moving fluid** ($\tfrac12\rho A V^3$), the **potential energy of water** raised or lowered ($\rho g A \int y\,dy$), the **flash and Rankine analyses** met in [[Geothermal Power Plants]], and a **reactor-to-condenser heat balance**.
 
-**Assumed background.** The steam tables, flashing and the Rankine cycle ([[Geothermal Power Plants]], [[Vapor and Combined Power Cycles]]); the ideal-gas equation for the density of air; kinetic and potential energy.
+**Assumed background.** Nuclear binding energy and fission kinetics from [[Nuclear Chemistry and Radiochemistry]]; Rankine steam cycles and condensers from [[Steam Power Plant Layout, Circuits and Components]]; flashing and binary cycles from [[Geothermal Power Plants]] and [[Vapor and Combined Power Cycles]]; and the ideal-gas relation for air density.
 
 ---
 
 ## 1. Non-conventional (renewable) sources of energy
 
+Unlike coal, oil, or uranium, which sit concentrated in mines or tanks and feed a single high-temperature furnace, non-conventional sources arrive as **dispersed, low-density energy flows** across the earth's surface: sunlight, moving air, ocean tides and waves, ocean temperature gradients, and growing biomass. Capturing them requires large physical footprints, such as acres of glass panels, tall rotor towers, coastal barrages, or long deep-water pipes. Collector area, swept area, and conversion efficiency therefore govern plant sizing.
+
 > [!info] Non-conventional (renewable) sources of energy
 > Sources that are **continuously produced in nature and are not exhaustible**: solar energy, wind energy, geothermal energy, ocean energy (tidal, wave and ocean thermal), and biomass energy such as biogas *(Agulan L9.0, slide 4; Agulan L9.0 PS, p. 1)*. All energy resources based on fossil fuels are limited and will be exhausted; the long-term option for energy supply lies with the non-conventional sources *(Agulan L9.0, slide 4)*.
 
-The "conventional versus non-conventional" axis is about **maturity of use**, and "renewable versus non-renewable" about **replenishment**; the two do not coincide, since large hydro is conventional and renewable, and nuclear fission is conventional and non-renewable ([[Introduction to Power Plants#3. Sources of energy|9.1, Section 3]]).[^nuc-renew]
+The "conventional versus non-conventional" axis is about **maturity of use**, and "renewable versus non-renewable" is about **replenishment**. The two do not coincide: large hydro is conventional and renewable, while nuclear fission is conventional and non-renewable ([[Introduction to Power Plants#3. Sources of energy]]).[^nuc-renew]
 
-**Non-conventional power plants** *(Agulan L9.0, slide 7; Agulan L9.0 PS, p. 1)*
+![[9.13-00-nonconventional-energy-overview.webp|560]]
+*Energy conversion pathways across the six non-conventional power plants and conventional nuclear fission: primary source, conversion mechanism, and plant output.*
 
-1. Solar power plant
-2. Wind power plant
-3. Tidal power plant
-4. Ocean thermal energy conversion (OTEC) plant
-5. Magnetohydrodynamic (MHD) power plant
-6. Biomass power plant
+The six **non-conventional power plants** covered in this lesson are the solar power plant, the wind power plant, the tidal power plant, the ocean thermal energy conversion (OTEC) plant, the magnetohydrodynamic (MHD) power plant, and the biomass power plant *(Agulan L9.0, slide 7; Agulan L9.0 PS, p. 1)*. Capote & Mandawe also list the thermionic converter, the **fuel cell**, and the **low thermal head plant** (their name for OTEC) among non-conventional sources *(Capote & Mandawe p. 566)*.
 
-Capote & Mandawe list among the other non-conventional sources the tidal plant, the thermionic converter, the **fuel cell**, the **low thermal head plant** (their name for OTEC) and the MHD plant *(Capote & Mandawe p. 566)*.
+> [!tip] Quick fact
+> - "Non-conventional" refers to maturity of technology; "renewable" refers to continuous natural replenishment.
+> - Nuclear fission is **conventional and non-renewable**; large hydro is **conventional and renewable**.
 
 ---
 
 ## 2. Solar power plants
+
+Solar hardware splits into two distinct physical footprints: flat or tilted semiconductor panels bolted to roofs and racks with no moving fluid, and fields of curved mirrors that track the sun to boil water or heat oil in a central pipe or tower.
 
 > [!info] Solar power plant
 > The conversion of the energy of the sun's radiation to useful work *(Capote & Mandawe p. 565)*. There are two kinds of installation *(Agulan L9.0, slide 8; Agulan L9.0 PS, p. 2)*:
@@ -91,7 +93,9 @@ Capote & Mandawe list among the other non-conventional sources the tidal plant, 
 
 ### 2.1 Solar energy received at the earth's surface
 
-Outside the atmosphere, a surface normal to the sun's rays receives about **1.361 kW/m²**, the solar constant. The atmosphere absorbs and scatters part of it, so a clear-sky surface at noon receives about 1.0 kW/m²; the reviewer writes the fraction lost as an "atmospheric interference" $i$ *(Capote & Mandawe p. 565; Agulan L9.0 PS, p. 7)*.
+Sunlight arrives at the top of the atmosphere as nearly parallel electromagnetic radiation carrying roughly **1.361 kW/m²** on a surface facing the sun directly. As that beam travels through air, clouds and water vapor, part of it is absorbed or scattered, so a clear-sky noon surface on the ground receives only about **1.0 kW/m²**. In solar thermal water heaters, that incident energy warms water inside black-painted absorber tubes under glass, and the layout must prevent the hot water from draining its heat back to the cold night sky.
+
+The reviewer writes the fraction lost in the atmosphere as an "atmospheric interference" $i$ *(Capote & Mandawe p. 565; Agulan L9.0 PS, p. 7)*.
 
 > [!info] Solar energy received by a collector
 > Formula: $E_s = Q_s(1 - i)A$
@@ -101,64 +105,66 @@ Outside the atmosphere, a surface normal to the sun's rays receives about **1.36
 > Example: $A = 10\ \text{m}^2$, $i = 0.30$: $E_s = (1.396)(0.70)(10) = 9.77$ kW.
 
 > [!info] Energy balance on a solar collector
-> The solar energy falling on the collector goes into the working fluid, into raising the fluid (when it leaves higher than it enters), and into losses to the surroundings *(Capote & Mandawe p. 565; Agulan L9.0 PS, p. 7)*:
+> The solar energy falling on the collector goes into heating the working fluid, into raising the fluid when it leaves higher than it enters, and into thermal losses to the surroundings *(Capote & Mandawe p. 565; Agulan L9.0 PS, p. 7)*:
 >
 > Formula: $Q_{sun} = Q_w + PE + Q_{loss}$, $\qquad Q_w = \dot m c_p (t_o - t_i)$, $\qquad PE = \dot m g H$
 
-**Types of solar collectors** *(Agulan L9.0 PS, p. 7; Capote & Mandawe p. 565)*: **flat-plate collectors**, which absorb both direct and diffuse radiation on a flat absorber plate without concentration and reach about 60 to 100 °C; and **focusing or concentrating collectors**, which concentrate the direct beam with mirrors or lenses on a smaller receiver and reach several hundred degrees, but must track the sun.
+**Types of solar collectors** *(Agulan L9.0 PS, p. 7; Capote & Mandawe p. 565)*: **flat-plate collectors** absorb both direct and diffuse radiation on a flat absorber plate without concentration and reach about 60 to 100 °C; **focusing or concentrating collectors** use mirrors or lenses to focus the direct beam on a smaller receiver and reach several hundred degrees, though they must track the sun.
 
-**Applications of solar energy** *(Agulan L9.0 PS, p. 2)*
+**Applications of solar energy** *(Agulan L9.0 PS, p. 2)* include solar water heating systems, solar space heating (hot-air and hot-water), and solar space cooling. In a **natural circulation (thermosiphon)** water heater, the storage tank sits physically above the collector so warm, lower-density water rises into the tank by buoyancy without a pump; circulation stops at night, and auxiliary heating may be needed. In a **forced circulation** water heater, a pump circulates the water so the tank can sit below the collector, and a **check valve** prevents reverse flow and night-time heat loss through the cold collector.
 
-1. **Solar water heating systems:**
-   - **Natural circulation (thermosiphon):** the tank is above the collector; the warm, lighter water rises from the collector into the tank without a pump. There is no circulation at night; auxiliary heating may be needed.
-   - **Forced circulation:** a pump circulates the water, so the tank need not be above the collector; a **check valve** prevents reverse circulation and night-time heat loss from the collector.
-2. **Solar space heating:** hot-air and hot-water systems.
-3. **Solar space cooling.**
+> [!tip] Quick fact
+> - Clear-sky noon solar irradiance at ground level is about **1.0 kW/m²**; the reviewer's outer-atmosphere constant $Q_s$ is **1200 kcal/h·m² (1.396 kW/m²)**.
+> - Thermosiphon systems place the tank **above** the collector; forced systems use a **check valve** to stop reverse night-time cooling.
 
 ### 2.2 Photovoltaic power plants
 
-> [!info] Photovoltaic (PV) device, solar cell
-> A device that **converts solar energy directly into electrical energy** *(Agulan L9.0, slide 9)*. When sunlight falls on a bi-layer semiconductor device (an n-type layer over a p-type layer), the absorbed photons free electrons, and the junction between the layers separates the electrons from the holes, creating a **potential difference**. The voltage drives a current in an external circuit *(Agulan L9.0, slide 11)*.
->
-> PV materials *(Agulan L9.0, slide 9; Agulan L9.0 PS, p. 2)*: **single-crystal silicon**, the most widely used and most developed; **cadmium sulfide (CdS)**; **gallium arsenide**.[^pv-devices]
+A photovoltaic module is a thin dark-blue or black glass-faced slab framed in aluminum, mounted stationary on a roof or rack with zero rotating machinery. Inside, ultra-thin silicon wafers doped on opposite sides sit sandwiched between a transparent top grid and a solid metal back contact; when sunlight strikes the wafer, current flows out through DC cables to an inverter box.
 
-![[9.13-02-pv-cell.png|440]]
+> [!info] Photovoltaic (PV) device, solar cell
+> A device that **converts solar energy directly into electrical energy** *(Agulan L9.0, slide 9)*. When sunlight falls on a bi-layer semiconductor device (an n-type layer over a p-type layer), the absorbed photons free electrons, and the junction between the layers separates the electrons from the holes so that a **potential difference** forms. That voltage drives a current in an external circuit *(Agulan L9.0, slide 11)*.
+>
+> PV materials *(Agulan L9.0, slide 9; Agulan L9.0 PS, p. 2)*: **single-crystal silicon**, the most widely used and most developed; **cadmium sulfide (CdS)**; and **gallium arsenide (GaAs)**.[^pv-devices]
+
+![[9.13-02-pv-cell.webp|440]]
 *Inside a photovoltaic cell: glass, n-type and p-type semiconductor layers and the junction; light frees electrons, which flow through the external circuit. Agulan L9.0, slide 12.*
 
 A **PV power plant** connects arrays of panels through combiner (conjunction) boxes to an **inverter**, which converts the cells' direct current to alternating current, then through the distribution board, meter and transformer to the grid.
 
-![[9.13-01-photovoltaic-power-plant.png|560]]
+![[9.13-01-photovoltaic-power-plant.webp|560]]
 *Photovoltaic power plant: solar panels, conjunction boxes, inverter, AC collector panel, distribution board, transformer, meter and grid, with a monitoring system. Agulan L9.0, slide 10.*
 
-**Advantages of PV electricity** *(Agulan L9.0, slide 20; Agulan L9.0 PS, p. 4)*
+**Advantages of PV electricity** *(Agulan L9.0, slide 20; Agulan L9.0 PS, p. 4)*: the resource is renewable and abundant, operation produces no pollution, panels work well in remote areas where extending the grid is too expensive, and modules run for many years with little maintenance after installation.
 
-1. Renewable and abundant.
-2. No pollution.
-3. Usable in remote areas where extending the grid is too expensive.
-4. Many years of operation with little maintenance after installation.
+**Disadvantages of PV electricity** *(Agulan L9.0, slide 21; Agulan L9.0 PS, p. 4)*: upfront capital cost is high, output varies daily and seasonally with cloud cover and sun angle, cells generate DC that loses 4 to 12 % during inversion to AC for the grid, and utility-scale arrays require large land areas.
 
-**Disadvantages** *(Agulan L9.0, slide 21; Agulan L9.0 PS, p. 4)*
-
-1. Expensive.
-2. Output varies daily and seasonally with cloud cover, sun angle and hours of daylight.
-3. Cells produce DC, which must be inverted to AC for the grid, with a loss of 4 to 12 %.
-4. Large areas of land are needed.
+> [!tip] Quick fact
+> - PV cells produce **DC**; the inverter converts DC to AC with typical losses of **4 to 12 %**.
+> - PV stores energy in **batteries**; solar thermal tower plants store energy cheaply as **heat in molten salt**.
 
 ### 2.3 Thermoelectric and thermionic converters
+
+Both thermoelectric and thermionic converters are compact solid-state or vacuum-tube heat engines with no pistons or turbines. A thermoelectric module is built as a flat ceramic sandwich packed with tiny semiconductor pillars bridging a hot plate and a cool heat sink, whereas a thermionic converter resembles a sealed metal-and-ceramic vacuum capsule whose inner emitter electrode is heated until electrons boil off across a narrow gap to a cooler collector plate.
 
 > [!info] Thermoelectric effect
 > The **direct conversion of a temperature difference into an electric voltage**, and the reverse. A thermoelectric device (p- and n-type elements between a hot side and a cold side) creates a voltage when its two sides are at different temperatures (the Seebeck effect); conversely, a voltage applied to it creates a temperature difference (the Peltier effect). At the atomic scale, the temperature gradient makes the charge carriers diffuse from the hot side to the cold side. Because the direction of heating and cooling follows the polarity of the applied voltage, thermoelectric devices also serve as **temperature controllers** *(Agulan L9.0, slide 13; Agulan L9.0 PS, p. 3)*.
 
-![[9.13-03-thermoelectric-generator.png|300]]
-*Thermoelectric generator: n- and p-type elements between a heat source and a cool side, driving a current through the load. Agulan L9.0, slide 14.*
+![[9.13-03-thermoelectric-generator.webp|300]]
+*Thermoelectric generator: n- and p-type elements between a heat source and a cool side drive a current through the load. Agulan L9.0, slide 14.*
 
 > [!info] Thermionic converter
-> A **hot electrode (emitter)** that thermionically emits electrons over a potential-energy barrier to a **cooler electrode (collector)**, producing electrical power in an external load. **Cesium vapor** is used to adjust the electrode work functions and to supply positive ions that neutralize the electron space charge in the gap *(Agulan L9.0, slide 16; Agulan L9.0 PS, p. 3)*.
+> A **hot electrode (emitter)** that thermionically emits electrons over a potential-energy barrier to a **cooler electrode (collector)** so that electrical power flows through an external load. **Cesium vapor** is used to adjust the electrode work functions and to supply positive ions that neutralize the electron space charge in the gap *(Agulan L9.0, slide 16; Agulan L9.0 PS, p. 3)*.
 
-![[9.13-04-thermionic-converter.png|460]]
+![[9.13-04-thermionic-converter.webp|460]]
 *Thermionic converter: heat from the hot reservoir to the emitter; electrons cross the interelectrode space to the collector and return through the load; the collector rejects heat to the sink. Agulan L9.0, slide 18.*
 
+> [!tip] Quick fact
+> - **Seebeck effect:** temperature difference produces voltage. **Peltier effect:** applied voltage produces heating or cooling.
+> - **Thermionic converter:** uses **cesium vapor** to adjust electrode work functions and neutralize space charge.
+
 ### 2.4 Solar thermal power plants
+
+Unlike PV panels, a solar thermal plant resembles a conventional steam power station preceded by an outdoor mirror field. Long rows of curved troughs, individual tracking dishes, or hundreds of flat ground mirrors concentrate direct sunlight onto a fluid receiver, heating synthetic oil or molten salt to several hundred degrees Celsius to boil steam for a turbine-generator.
 
 > [!info] Solar thermal power plant
 > A plant that uses the sun's rays to **heat a fluid**, from which a heat-transfer system raises **steam**; the steam drives a **turbine** coupled to a conventional generator *(Agulan L9.0, slide 22; Agulan L9.0 PS, p. 4)*.
@@ -170,19 +176,19 @@ The three main types *(Agulan L9.0, slides 22 to 33; Agulan L9.0 PS, pp. 5 to 6)
 > [!info] Parabolic trough
 > Long rectangular, curved (U-shaped) mirrors, tilted toward the sun, focus sunlight on a **pipe along the focal line** of the trough. The pipe carries **oil**, which is heated and then boils water in a conventional steam generator. The trough is usually aligned **north-south** and rotated to track the sun across the sky *(Agulan L9.0, slide 25)*.
 
-![[9.13-05-parabolic-trough-plant.png|520]]
+![[9.13-05-parabolic-trough-plant.webp|520]]
 *Parabolic trough plant: the troughs heat the oil, which raises steam for the turbine; thermal storage tanks and the condenser complete the plant. Agulan L9.0, slide 23.*
 
 > [!info] Solar dish (parabolic dish)
 > A mirrored dish, like a very large satellite dish, concentrates the sun's heat on a **receiver at its focus**, which heats the working fluid of an **engine** mounted there (usually a Stirling engine). The engine drives a generator or alternator *(Agulan L9.0, slide 28)*.
 
-![[9.13-06-parabolic-dish.png|440]]
+![[9.13-06-parabolic-dish.webp|440]]
 *Parabolic dish with a Stirling engine at the focus, on an azimuth and elevation mount. Agulan L9.0, slide 29.*
 
 > [!info] Solar power tower (central receiver)
 > A large field of sun-tracking mirrors (**heliostats**) concentrates sunlight on a **receiver on top of a tower**. The receiver heats **molten salt**, whose heat raises steam in a conventional steam generator. Molten salt holds its heat well and can be **stored**, so electricity can be produced on cloudy days and for several hours after sunset *(Agulan L9.0, slide 31; Agulan L9.0 PS, p. 6)*.
 
-![[9.13-07-solar-power-tower.png|520]]
+![[9.13-07-solar-power-tower.webp|520]]
 *Solar power tower: heliostats, receiver on the tower, steam drum, turbine, generator, steam condenser and feedwater reheater. Agulan L9.0, slide 32.*
 
 **Advantages of solar power** *(Agulan L9.0, slide 37; Agulan L9.0 PS, p. 6)*: pollution-free, with no greenhouse gases once installed; reduced dependence on imported oil and fossil fuels; renewable and available every day of the year (even cloudy days produce some power); little maintenance; installable almost anywhere; storage allows use at night; usable for water heating, buildings and vehicles; safer than conventional supply.[^solar-list]
@@ -191,9 +197,16 @@ The three main types *(Agulan L9.0, slides 22 to 33; Agulan L9.0 PS, pp. 5 to 6)
 
 **Applications of solar thermal energy** *(Agulan L9.0, slide 39; Agulan L9.0 PS, p. 7)*: power generation; swimming-pool heating; underfloor heating; domestic hot water; cooling, refrigeration and air conditioning (absorption chillers); agriculture; industrial process heat; thermal desalination.
 
+> [!tip] Quick fact
+> - **Parabolic trough:** north-south axis, heats oil in a focal pipe.
+> - **Parabolic dish:** mounts a **Stirling engine** at the focal point.
+> - **Solar power tower:** uses **heliostats** and **molten salt** for thermal storage after sunset.
+
 ---
 
 ## 3. Wind power plants
+
+A modern wind turbine consists of a tall tubular steel tower topped by a bus-sized fiberglass housing (the nacelle) holding the low-speed main shaft, a step-up gearbox, a disc brake, and a generator. Three airfoil blades sweep a huge circular disc of moving air; the gearbox steps the rotor's slow 30 to 60 rpm up to the 1000 to 1800 rpm required by standard 60 Hz generators, because direct-drive generators at 30 rpm would be massive and expensive.
 
 > [!info] Wind and wind energy
 > **Wind** is the motion of air caused by the **uneven heating of the earth's surface by the sun** and by the rotation of the earth; the atmosphere moves to even out the differences in temperature and pressure. **Wind energy** is the kinetic energy of the wind blowing across the earth's surface. Harnessed, it can pump water, grind grain and mill lumber, and, with a rotor coupled to a generator, produce electricity *(Agulan L9.0, slide 40; Agulan L9.0 PS, p. 8)*.
@@ -203,7 +216,7 @@ The three main types *(Agulan L9.0, slides 22 to 33; Agulan L9.0 PS, pp. 5 to 6)
 > [!info] Wind turbine; windmill
 > A **wind turbine** converts the kinetic energy of the wind into mechanical energy; when that energy is used to produce electricity, the installation may be called a wind power plant *(Agulan L9.0, slide 43)*. A **windmill** is any mechanism, such as a mill, pump or electric generator, operated by the force of wind against vanes or sails radiating about a horizontal shaft *(Capote & Mandawe p. 565)*.
 
-![[9.13-08-wind-turbine-parts.png|500]]
+![[9.13-08-wind-turbine-parts.webp|500]]
 *Parts of a horizontal-axis wind turbine: rotor blades and pitch, low-speed shaft, gear box, generator, controller, anemometer, wind vane, brake, yaw drive and motor, high-speed shaft, nacelle and tower. Agulan L9.0, slide 48.*
 
 **Parts of a wind turbine** *(Agulan L9.0, slides 45 to 46; Agulan L9.0 PS, p. 9)*
@@ -221,22 +234,20 @@ The three main types *(Agulan L9.0, slides 22 to 33; Agulan L9.0 PS, pp. 5 to 6)
 | **Rotor** | The blades and the hub together |
 | **Tower** | Tubular steel, concrete or steel lattice; since wind speed increases with height, taller towers capture more energy |
 | **Wind vane** | Measures the wind direction and signals the yaw drive |
-| **Yaw drive** | Keeps an **upwind** rotor facing into the wind as the direction changes; a **downwind** rotor needs none, the wind blowing the rotor downstream of the tower |
+| **Yaw drive** | Keeps an **upwind** rotor facing into the wind as the direction changes; a **downwind** rotor needs none because the wind blows the rotor downstream of the tower |
 | **Yaw motor** | Powers the yaw drive |
 
 **Classification of wind turbines** *(Agulan L9.0, slide 49; Agulan L9.0 PS, p. 9)*
 
-1. **Horizontal-axis rotors:** the axis of rotation is **parallel to the wind**; lift or drag type; they must be turned (yawed) into the wind as its direction changes. Almost all utility turbines are of this type, with three blades.
-2. **Vertical-axis rotors:** need not be turned into the wind; simple design, with the generator at ground level.
-   - **Savonius rotor:** S-shaped blades; primarily a **drag** device, high starting torque, low efficiency.
-   - **Darrieus rotor:** curved (egg-beater) blades of airfoil section; a **lift** device, not self-starting.
-3. **Cross-wind horizontal-axis rotors.**
+1. **Horizontal-axis rotors** have an axis of rotation **parallel to the wind** and can operate by lift or drag. They must be yawed into the wind as its direction changes, and almost all utility turbines use this three-bladed layout.
+2. **Vertical-axis rotors** accept wind from any direction without yawing and place the generator at ground level. Within this group, the **Savonius rotor** uses S-shaped blades as a **drag** device with high starting torque and low efficiency, whereas the **Darrieus rotor** uses curved (egg-beater) airfoil blades as a **lift** device that requires a starter motor to begin rotating.
+3. **Cross-wind horizontal-axis rotors** rotate about an axis perpendicular to the wind stream.
 
-![[9.13-09-horizontal-axis-wind-turbines.png|520]]
+![[9.13-09-horizontal-axis-wind-turbines.webp|520]]
 *Horizontal-axis rotors: upwind, downwind, multi-rotor, Enfield-Andreau, sail wing and counter-rotating types. Agulan L9.0, slide 51.*
 
-![[9.13-10-vertical-axis-wind-turbines.png|520]]
-*Vertical-axis rotors: Darrieus (φ and Δ forms), giromill, turbine, Savonius-Darrieus combination, split Savonius, Magnus and airfoil types. Agulan L9.0, slide 54.*
+![[9.13-10-vertical-axis-wind-turbines.webp|520]]
+*Vertical-axis rotors: Darrieus ($\phi$ and $\Delta$ forms), giromill, turbine, Savonius-Darrieus combination, split Savonius, Magnus and airfoil types. Agulan L9.0, slide 54.*
 
 **Types of windmills** *(Agulan L9.0 PS, p. 9; Capote & Mandawe p. 565)*: turbine type, rotor type, propeller type, Dutch sail type, and panemone type (a vertical-axis drag machine).
 
@@ -248,10 +259,12 @@ The three main types *(Agulan L9.0, slides 22 to 33; Agulan L9.0 PS, pp. 5 to 6)
 
 > [!tip] Quick fact
 > - Savonius: drag machine. Darrieus: lift machine. Both vertical-axis.
-> - Upwind turbines need a yaw drive; downwind turbines need none.
+> - Upwind turbines need a yaw drive; downwind turbines align passively downstream of the tower.
 > - The gear box raises the speed from the rotor's 30 to 60 rpm to the generator's 1000 to 1800 rpm.
 
 ### 3.1 The power in the wind
+
+A column of air of density $\rho$ moving at speed $V$ through a swept rotor area $A$ delivers a mass flow $\dot m = \rho A V$ every second. Each kilogram carries kinetic energy $\tfrac12 V^2$, so multiplying mass flow by specific kinetic energy gives a power proportional to $V^3$, so doubling the wind speed multiplies the available power by eight.
 
 > [!info] Kinetic power of the wind
 > Air of density $\rho$ moving at speed $V$ through a rotor area $A$ carries a mass flow $\dot m = \rho A V$, each kilogram with kinetic energy $V^2/2$ *(Capote & Mandawe p. 566; Agulan L9.0 PS, p. 10)*:
@@ -269,7 +282,7 @@ The power goes as the **cube of the wind speed**: doubling the wind speed gives 
 >
 > Formula: $e_a = \dfrac{\text{pump power}}{KE_{air}}$, $\qquad$ pump power $W_P = \dfrac{\gamma Q H}{e_p}$
 >
-> No rotor can extract all the kinetic energy: the air must still leave the rotor with some speed. The theoretical maximum, the **Betz limit**, is $16/27 = 59.3\ \%$ of $\tfrac12\rho A V^3$, reached when the rotor slows the wind to two thirds of its upstream speed at the rotor plane, and to one third far behind it. Modern three-bladed turbines reach about 45 to 50 %; old multi-bladed farm windmills about 10 to 20 %.
+> No rotor can extract all the kinetic energy because the air must still leave the rotor with some speed; stopping the air completely would block flow through the disc. The theoretical maximum, the **Betz limit**, is $16/27 = 59.3\ \%$ of $\tfrac12\rho A V^3$, reached when the rotor slows the wind to two thirds of its upstream speed at the rotor plane, and to one third far behind it. Modern three-bladed turbines reach about 45 to 50 %; old multi-bladed farm windmills about 10 to 20 %.
 
 > [!tip] Quick fact
 > - Wind power goes as $V^3$: the $V^2$ of kinetic energy times the $V$ of the mass flow. Rotor area $\pi D^2/4$.
@@ -280,17 +293,19 @@ The power goes as the **cube of the wind speed**: doubling the wind speed gives 
 
 ## 4. Tidal and wave power
 
+A tidal power plant is built as a low concrete dam (barrage) across the mouth of a coastal estuary, fitted with wide sluice gates and submerged horizontal-axis bulb turbines. As the ocean rises and falls over a 12 h 25 min semidiurnal cycle, the barrage traps water behind it to create a hydraulic head; because the trapped slab of water of thickness $R$ has its center of mass at $R/2$ above low water, its ideal potential energy per tide is $\tfrac12 \rho g A R^2$.
+
 > [!info] Ocean energy; tidal energy
 > The ocean produces two kinds of energy: **thermal energy** from the sun's heating of its surface, and **mechanical energy** from the **tides and waves** *(Agulan L9.0, slide 60; Agulan L9.0 PS, p. 11)*. **Tidal energy** is a form of hydropower: the incoming and outgoing tides flow through turbines in a barrage and turn them *(Agulan L9.0, slide 60)*.
 >
 > Energy conversion: $\text{tides (ocean mechanical energy)} \rightarrow \text{water turbine (mechanical energy)} \rightarrow \text{generator (electrical energy)}$ *(Agulan L9.0, slide 63)*.
 
-Tides are caused chiefly by the moon's gravity (and less by the sun's). Most coasts have two high and two low waters a day, the semidiurnal tide, with a period of about **12 h 25 min** between successive high waters. The difference between high and low water is the **tidal range** $R$.
+Tides are caused chiefly by the moon's gravity (and less by the sun's). Most coasts have two high and two low waters a day, the semidiurnal tide, with a period of about **12 h 25 min** between successive high waters. The difference between high and low water is the **tidal range** $R$, with **spring tide** marking the maximum range (sun and moon aligned) and **neap tide** marking the minimum range.
 
-![[9.13-11-tidal-barrage-flood-and-ebb.png|520]]
+![[9.13-11-tidal-barrage-flood-and-ebb.webp|520]]
 *Tidal barrage: on the flood tide the sea rises above the basin and water flows in (top); on the ebb the basin is higher and water flows out through the turbines (bottom). Agulan L9.0, slide 61.*
 
-![[9.13-12-tidal-plant-layout.png|460]]
+![[9.13-12-tidal-plant-layout.webp|460]]
 *Layout of a tidal plant: barrage with sluice gates and a bulb turbine between the ocean and the tidal basin. Agulan L9.0, slide 64.*
 
 > [!info] Simple single-pool tidal system
@@ -318,14 +333,17 @@ In practice the turbines cannot wait until low water, since the head must be hig
 **Applications** *(Agulan L9.0, slide 67; Agulan L9.0 PS, p. 12)*: power generation; milling grain; energy storage (as in pumped hydro); protection of the coast in storms.
 
 > [!tip] Quick fact
-> Simple single-pool work is $\tfrac12\rho g A R^2$: the water's centre of mass falls only $R/2$. Seawater density 1025 kg/m³.
+> - Simple single-pool work is $\tfrac12\rho g A R^2$ because the water's centre of mass falls only $R/2$. Seawater density is **1025 kg/m³**.
+> - **Spring tide** = maximum tidal range; **neap tide** = minimum tidal range.
 
 ---
 
 ## 5. Ocean thermal energy conversion (OTEC)
 
+An OTEC plant is a low-pressure steam or refrigerant power station anchored offshore or built on a tropical coast, distinguished by a massive, roughly 1000-meter-long intake pipe reaching down into cold deep seawater. Because the temperature difference between warm surface water ($25\text{ to }30\ ^\circ\text{C}$) and deep cold water ($5\text{ to }10\ ^\circ\text{C}$) is only about $20\ ^\circ\text{C}$, enormous seawater flows must be pumped through the heat exchangers or flash chamber for a modest electrical output.
+
 > [!info] Ocean thermal energy conversion (OTEC)
-> Also called the **low thermal head plant**. It uses the **temperature difference between the warm surface water and the cold deep water** of the ocean. In the open-cycle form, warm surface water is admitted to an evaporator held at low pressure, where part of it flashes to saturated steam; the steam drives a single-stage low-pressure turbine and exhausts to a (jet) condenser kept at the saturation pressure of the cold water pumped up from the depths *(Agulan L9.0, slide 68; Agulan L9.0 PS, p. 12)*. The cycle is a Rankine cycle with a low-pressure turbine; closed cycles use a refrigerant such as ammonia or R-134a as working fluid, open cycles the seawater itself *(Agulan L9.0 PS, p. 12)*.
+> Also called the **low thermal head plant**. It uses the **temperature difference between the warm surface water and the cold deep water** of the ocean. In the open-cycle form, warm surface water is admitted to an evaporator held at low pressure, where part of it flashes to saturated steam; the steam drives a single-stage low-pressure turbine and exhausts to a (jet) condenser kept at the saturation pressure of the cold water pumped up from the depths *(Agulan L9.0, slide 68; Agulan L9.0 PS, p. 12)*. The cycle is a Rankine cycle with a low-pressure turbine; closed cycles use a refrigerant such as ammonia or R-134a as working fluid, while open cycles use the seawater itself *(Agulan L9.0 PS, p. 12)*.
 >
 > Energy conversion: $\text{ocean thermal energy} \rightarrow \text{turbine (mechanical energy)} \rightarrow \text{generator (electrical energy)}$ *(Agulan L9.0, slide 72)*.
 
@@ -339,9 +357,9 @@ In practice the turbines cannot wait until low water, since the head must be hig
 > 3. The steam is condensed by cold water pumped from the deep layers.
 > 4. With a surface condenser, the condensate is **fresh (desalinated) water**.
 >
-> The handout notes its similarity to the **single-flash geothermal plant** *(Agulan L9.0 PS, p. 14)*; the analysis is the same ([[Geothermal Power Plants#5.2 Throttling and the steam fraction (process 1–2)|9.11, Section 5.2]]).
+> The handout notes its similarity to the **single-flash geothermal plant** *(Agulan L9.0 PS, p. 14)*; the analysis is the same ([[Geothermal Power Plants#5.2 Throttling and the steam fraction (process 1–2)]]).
 
-![[9.13-13-otec-open-cycle.png|560]]
+![[9.13-13-otec-open-cycle.webp|560]]
 *Open-cycle OTEC: deaeration, vacuum flash evaporator, turbo-generator and condenser; the condensed vapor is desalinated water. Agulan L9.0, slide 74.*
 
 > [!info] Closed-cycle (Anderson) OTEC
@@ -354,46 +372,34 @@ In practice the turbines cannot wait until low water, since the head must be hig
 >
 > It resembles the **binary geothermal plant** *(Agulan L9.0 PS, p. 14)*.
 
-![[9.13-14-otec-closed-cycle.png|560]]
+![[9.13-14-otec-closed-cycle.webp|560]]
 *Closed-cycle OTEC: evaporator heated by warm seawater, turbo-generator, condenser cooled by cold deep water, and the working-fluid feed pump. Agulan L9.0, slide 76.*
 
-**Advantages** *(Agulan L9.0, slide 79; Agulan L9.0 PS, p. 15)*
+**Advantages** *(Agulan L9.0, slide 79; Agulan L9.0 PS, p. 15)*: the plant yields useful by-products alongside electricity, including roughly 4500 m³ of **fresh water** per day from a 1 MW open-cycle unit (enough for about 20,000 people) and **nutrient-rich cold deep water** for mariculture ponds. Power is continuous and renewable with very little daily or seasonal variation, and water can be drawn and returned near the thermocline with minor environmental impact.
 
-1. The products include not only electricity but other useful by-products.
-2. **Fresh water**: a 1 MW open-cycle plant can produce some 4500 m³ of fresh water a day, enough for about 20,000 people.
-3. **Nutrient-rich cold deep water**, used in ponds for mariculture with yields beyond those of natural upwelling zones.
-4. Power that is continuous, renewable and pollution-free.
-5. Unlike other forms of solar energy, the output shows very little daily or seasonal variation.
-6. The water can be drawn and returned near the thermocline with little environmental impact.
-
-**Disadvantages** *(Agulan L9.0, slide 80; Agulan L9.0 PS, p. 15)*
-
-1. Very high capital investment.
-2. Very low conversion efficiency, about 3 to 4 %, from the small temperature difference.
-3. Low efficiency with high capital and maintenance costs makes small plants uneconomical.
-4. The open cycle needs **very large turbines**, because the low-pressure steam has a very high specific volume.
-5. The closed cycle uses expensive working fluids.
-6. High cost per kilowatt-hour.
+**Disadvantages** *(Agulan L9.0, slide 80; Agulan L9.0 PS, p. 15)*: capital investment is very high, and conversion efficiency sits near 3 to 4 % because of the small temperature difference, so small plants are uneconomical and the cost per kWh stays high. The open cycle requires **very large turbines** to handle low-pressure steam with a huge specific volume, while the closed cycle relies on expensive working fluids.
 
 **Applications** *(Agulan L9.0, slide 81; Agulan L9.0 PS, p. 15)*: power generation; cold water for air conditioning and refrigeration; nutrient-rich water for aquaculture; fresh water distilled from the sea.
 
 > [!tip] Quick fact
-> - Carnot efficiency with absolute temperatures: a 20 °C difference gives only about 6.7 %.
-> - Open-cycle OTEC = Claude cycle (flash). Closed-cycle OTEC = Anderson cycle (refrigerant).
+> - Carnot efficiency uses **absolute temperatures**: a 20 °C spread at 300 K gives only $20/300 \approx 6.7\ \%$.
+> - **Open-cycle OTEC = Claude cycle** (vacuum flash); **closed-cycle OTEC = Anderson cycle** (ammonia/propane Rankine).
 
 ---
 
 ## 6. Magnetohydrodynamic (MHD) power plants
+
+An MHD generator replaces the spinning copper rotor of a conventional turbine-generator with a stationary, water-cooled refractory duct surrounded by giant superconducting or electromagnet coils. Fuel burned with oxygen and seeded with potassium or cesium races down the channel as a 2300 to 2700 °C ionized plasma; crossing the magnetic field induces a DC voltage across wall electrodes directly, with zero moving parts in the generator.
 
 > [!info] Magnetohydrodynamic (MHD) generator
 > A generator based on **Faraday's law of electromagnetic induction**: an electric conductor moving through a magnetic field has a voltage induced across it. In the MHD generator the conductor is a **hot, ionized gas** (a plasma, made conducting by seeding with potassium or cesium) driven at high speed through a duct across a strong magnetic field; electrodes on the duct walls collect the current *(Agulan L9.0, slide 82; Agulan L9.0 PS, p. 16)*.
 >
 > It converts **thermal and kinetic energy directly into electricity**, without the intermediate mechanical conversion of all other plants, and has **no moving parts** *(Agulan L9.0, slide 85; Agulan L9.0 PS, p. 16)*. Its output is **direct current**, converted by an inverter.
 
-![[9.13-15-turbogenerator-vs-mhd-generator.png|380]]
+![[9.13-15-turbogenerator-vs-mhd-generator.webp|380]]
 *Turbogenerator and MHD generator compared: in the turbogenerator the moving conductor is a copper coil on a shaft turned by vapor; in the MHD generator it is the hot, electrically conducting gas itself. Agulan L9.0, slide 87.*
 
-MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can heat the boiler of a steam plant and raise the overall efficiency, especially with coal or natural gas as fuel ([[Combined Cycle Power Plants#2.3 MHD-steam plant|9.12, Section 2.3]]) *(Agulan L9.0, slide 82)*.
+MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can heat the boiler of a steam plant and raise the overall efficiency, especially with coal or natural gas as fuel ([[Combined Cycle Power Plants#2.3 MHD-steam plant]]) *(Agulan L9.0, slide 82)*.
 
 | | Open-cycle MHD | Closed-cycle MHD |
 |---|---|---|
@@ -403,7 +409,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 
 *(Agulan L9.0, slides 88 to 91; Agulan L9.0 PS, p. 16)*
 
-![[9.13-16-mhd-power-plant-layout.png|520]]
+![[9.13-16-mhd-power-plant-layout.webp|520]]
 *MHD power plant: combustor (fuel, oxygen, seed), channel with magnet, diffuser, boiler, turbo-generator and condenser, seed regenerator, flue cleaner and stack; the inverter feeds the channel's DC to the grid. Agulan L9.0, slide 92.*
 
 **Advantages** *(Agulan L9.0, slide 93; Agulan L9.0 PS, p. 17)*: conversion efficiency of about 50 % (in combination with a steam plant);[^mhd-eff] less fuel consumed; large amounts of pollution-free power; reaches full power as soon as started; smaller plant size than conventional fossil plants; lower overall generation cost; no moving parts, so more reliable.
@@ -413,30 +419,30 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 **Applications** *(Agulan L9.0, slide 95; Agulan L9.0 PS, p. 17)*: power generation in spacecraft; hypersonic wind-tunnel experiments; defense applications.
 
 > [!tip] Quick fact
-> MHD produces DC and has no moving parts; open cycle 2300 to 2700 °C.
+> - MHD has **no moving parts**, produces **DC**, and requires an **inverter** for grid AC.
+> - Open-cycle MHD runs at **2300 to 2700 °C** and works as a **topping cycle** for a steam plant.
 
 ---
 
 ## 7. Biomass power plants
 
+A biomass power station takes two main physical forms: a solid-fuel boiler plant with large covered storage yards and moving grates that burn wood chips, rice husks, or bagasse to raise steam, or a sealed concrete anaerobic digester tank fed with wet livestock manure and food waste that bubbles off methane-rich biogas to run a gas engine-generator.
+
 > [!info] Biomass and biogas
-> **Biomass** is organic matter of recent biological origin: wood and forest residue, crop residues, animal manure, vegetable wastes, weeds. When biomass decomposes **in the absence of oxygen** (anaerobic digestion) it produces **biogas**, a mixture of gases whose main constituent is **methane**, used for cooking, lighting and engines *(Agulan L9.0, slide 96; Agulan L9.0 PS, p. 18)*.
+> **Biomass** is organic matter of recent biological origin: wood and forest residue, crop residues, animal manure, vegetable wastes, weeds. When biomass decomposes **in the absence of oxygen** (anaerobic digestion) it produces **biogas**, a mixture of gases whose main constituent is **methane**, which fuels cooking stoves, lamps, and stationary engines *(Agulan L9.0, slide 96; Agulan L9.0 PS, p. 18)*.
 >
 > Most electricity from biomass is produced by **direct combustion**: the biomass is burned in a boiler to raise high-pressure steam, which drives a turbine and generator *(Agulan L9.0, slide 96)*. Wood can also be gasified to a combustible gas that fires an engine or gas turbine.[^biogas-wood]
 >
 > Energy conversion: $\text{biomass or biogas (heat energy)} \rightarrow \text{steam turbine (mechanical energy)} \rightarrow \text{generator (electrical energy)}$ *(Agulan L9.0, slide 98)*.
 
-![[9.13-17-biogas-plant.png|520]]
+![[9.13-17-biogas-plant.webp|520]]
 *Biogas power plant: raw materials (food waste, livestock manure) to the anaerobic digester, gas holder, gas engine and generator; the digestate is stored and returned to farmland. Agulan L9.0, slide 97.*
 
 **Uses of biomass** *(Agulan L9.0, slide 99; Agulan L9.0 PS, p. 18)*: **bioproducts**, chemicals for products usually made from petroleum; **biofuels**, liquid fuels for transport; **biopower**, burning biomass directly, or converting it to a gaseous fuel or oil, to generate electricity.
 
 **Biomass sources** *(Agulan L9.0, slide 100; Agulan L9.0 PS, p. 19)*: manure; crop residues; fuel wood; sugar crops; urban refuse (paper, yard and food wastes); municipal sewage sludge (0.02 to 0.03 % solids, above 99 % water); aquatic plants (water hyacinth); **energy farming**, dendrothermal plantations of fast-growing trees (ipil-ipil), sugar and starch crops (cassava for ethanol), oil crops (coconut oil) and herbaceous crops.
 
-**Conversion processes** *(Agulan L9.0, slide 101; Agulan L9.0 PS, p. 19)*
-
-- **Biochemical** (by microorganisms): ethanol fermentation; anaerobic digestion.
-- **Thermochemical:** **pyrolysis**, an irreversible chemical change caused by heat **in the absence of oxygen**; **combustion**, with excess oxygen or at least 100 % theoretical oxygen; and **gasification**, the conversion of a solid fuel to a combustible gas with an **oxygen deficit**.
+**Conversion processes** *(Agulan L9.0, slide 101; Agulan L9.0 PS, p. 19)*: **biochemical** conversion uses microorganisms for ethanol fermentation and anaerobic digestion, whereas **thermochemical** conversion uses heat through **pyrolysis** (irreversible thermal decomposition **in the absence of oxygen**), **combustion** (burning with excess oxygen or at least 100 % theoretical oxygen), and **gasification** (converting solid fuel to a combustible gas with an **oxygen deficit**).
 
 **Advantages** *(Agulan L9.0, slide 103; Agulan L9.0 PS, p. 19)*: inexpensive; low sulfur content; reduces environmental hazards; convertible to gaseous and liquid fuels; less net CO₂ build-up; employment; simple to store; less garbage in landfills.
 
@@ -445,16 +451,19 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 **Applications** *(Agulan L9.0, slide 105; Agulan L9.0 PS, p. 20)*: power generation; space heating; hot water heating.
 
 > [!tip] Quick fact
-> Biogas comes from anaerobic digestion; its main constituent is methane.
+> - **Biogas** comes from anaerobic digestion; its main constituent is **methane ($\text{CH}_4$)**.
+> - **Pyrolysis:** heat with zero oxygen. **Gasification:** heat with an oxygen deficit. **Combustion:** excess oxygen ($\ge 100\%$ theoretical).
 
 ---
 
 ## 8. Nuclear power plants
 
-> [!info] Nuclear power plant
-> A power plant in which **nuclear energy is converted into heat** for producing steam for turbines, which in turn drive generators *(Capote & Mandawe p. 573)*. The steam side is a Rankine cycle like that of a fossil plant; the reactor replaces the furnace. The energy scale of fission is set out in [[Introduction to Power Plants#4.6 Nuclear power plant|9.1, Section 4.6]].
+Inside a nuclear station, a thick-walled steel reactor vessel replaces the fossil boiler's furnace, sitting inside a heavy concrete biological shield and a reinforced containment dome. Fission of uranium-235 inside the fuel assemblies heats circulating coolant, either pressurized water that transfers heat to a secondary steam generator (PWR) or water that boils directly inside the core (BWR), to feed a conventional Rankine steam turbine, condenser, and feedwater pump. The nuclear physics of fission, critical mass, and decay kinetics are covered in [[Nuclear Chemistry and Radiochemistry]].
 
-![[9.13-18-nuclear-power-plant-components.png|560]]
+> [!info] Nuclear power plant
+> A power plant in which **nuclear energy is converted into heat** for producing steam for turbines, which in turn drive generators *(Capote & Mandawe p. 573)*. The steam side is a Rankine cycle like that of a fossil plant; the reactor replaces the furnace. The energy scale of fission is set out in [[Introduction to Power Plants#4.6 Nuclear power plant]].
+
+![[9.13-18-nuclear-power-plant-components.webp|560]]
 *Typical nuclear power plant: fuel core, control rods, reflector, reactor drum, thermal and biological shields and containment vessel; the coolant pump circulates the coolant through the steam generator; turbine, generator, condenser and feedwater pump. Capote & Mandawe p. 573.*
 
 **Components** *(Capote & Mandawe pp. 573 to 574)*
@@ -474,6 +483,9 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 | **Turbine-generator, condenser, feedwater pump** | As in a steam plant |
 
 **Types of nuclear power reactors** *(Capote & Mandawe pp. 574 to 575)*
+
+![[9.13-20-pwr-vs-bwr-schematic.webp|560]]
+*Comparison of Pressurized Water Reactor (PWR, two loops, ~15 MPa primary, non-radioactive steam to turbine) and Boiling Water Reactor (BWR, single loop, ~7 MPa, direct boiling in core).*
 
 > [!info] Pressurized water reactor (PWR)
 > Water under pressure is **both coolant and moderator**. The pressure (about 15 MPa) is high enough that the water reaches 550 to 600 °F (290 to 315 °C) **without boiling** in the core; the hot pressurized water gives up its heat to a separate steam generator. The commonest reactor type.
@@ -495,15 +507,18 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 > [!info] Liquid-cooled reactors
 > Two kinds: **water-cooled** and **liquid-metal-cooled** (sodium, sodium-potassium).
 >
-> Water-cooled: low-cost coolant; the coolant is also the moderator; small pumping power and simple pumps; low viscosity. But high pressures are needed for high temperatures; hydrogen in the water absorbs neutrons, which limits the conversion ratio; and the water corrodes the materials in contact with it.
+> Water-cooled: low-cost coolant; the coolant is also the moderator; small pumping power and simple pumps; low viscosity. High pressures are needed for high temperatures, hydrogen in the water absorbs neutrons (limiting the conversion ratio), and the water corrodes structural materials.
 >
-> Liquid-metal-cooled: high thermal conductivity and good heat transfer; operation at atmospheric pressure; stable at high temperature. But high cost, and the metal reacts violently with air and water, making it difficult to handle.
+> Liquid-metal-cooled: high thermal conductivity, good heat transfer, atmospheric-pressure operation, and high-temperature stability. However, capital cost is high, and liquid sodium reacts violently with air and water.
 
 > [!info] Fast breeder reactor
 > Depends on fission by **fast neutrons** rather than thermal neutrons, so **no moderator** is used. "Breeder" means the reactor produces more fissile fuel (plutonium-239 from U-238) by neutron absorption than it burns. That is possible because each fission releases on average about 2.5 neutrons, of which only one is needed to continue the chain reaction; the surplus converts fertile U-238 in a blanket around the core *(Capote & Mandawe p. 574)*. Fast reactors are cooled by liquid metal, since water would moderate the neutrons.
 
 > [!tip] Quick fact
-> PWR: water does not boil in the core. BWR: water boils in the core. Fast breeder: no moderator.
+> - **PWR:** two loops, ~15 MPa, water does **not** boil in the core.
+> - **BWR:** single loop, ~7 MPa, water **boils directly** in the core.
+> - **Fast breeder:** uses **no moderator** and liquid-metal coolant; breeds Pu-239 from U-238.
+> - **Moderator** slows neutrons (water, heavy water, graphite, beryllium); **control rods** absorb neutrons (boron, cadmium, hafnium).
 
 ---
 
@@ -660,7 +675,8 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 >
 > $W = \int_{t_1}^{t_2} \dot m g (y_p - y_s)\,dt = \rho g A\,aR \int_{t_1}^{t_2}(y_p - y_s)\,dt$
 >
-> ![[9.13-19-tidal-modulated-pool-levels.png|520]]
+> ![[9.13-19-tidal-modulated-pool-levels.webp|520]]
+> *Sea level and pool level during modulated ebb generation for Worked Example 6 ($R = 10\ \text{m}$, $a = 0.08\ \text{h}^{-1}$, $t_1 = 1\ \text{h}$, $t_2 = 4\ \text{h}$).*
 >
 > **Levels during generation**
 >
@@ -754,9 +770,9 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 > $\dot m_c = \dfrac{(1.0131)(2466.84 - 54.69)}{54.69 - 42.02} = \dfrac{(1.0131)(2412.15)}{12.67} = 192.9\ \text{kg/s}$
 >
 > > [!success] Answer
-> > (a) $\dot m_s = 1.013\ \text{kg/s}$, $\dot V_s = 46.3\ \text{m}^3/\text{s}$; (b) $\dot W_T = 79.1$ kW, $e_{th} = 3.2\ \%$; (c) $\dot m_c = 193\ \text{kg/s}$.
+> > (a) $\dot m_s = 1.013\ \text{kg/s}$, $\dot V_s = 46.3\ \text{m}^3/\text{s}$; (b) $\dot W_T = 79.1$ kW, $e_{th} = 3.2\ %$; (c) $\dot m_c = 193\ \text{kg/s}$.
 >
-> A 79 kW turbine must swallow 46 m³ of steam every second, the volume flow of a large fossil plant's last stage, which is the "very large turbines" disadvantage of the open cycle in numbers. The Carnot efficiency between 30 °C and 10 °C is $20/303.15 = 6.6\ \%$; the plant achieves about half of it, before any pumping power is charged.
+> A 79 kW turbine must swallow 46 m³ of steam every second, the volume flow of a large fossil plant's last stage, which is the "very large turbines" disadvantage of the open cycle in numbers. The Carnot efficiency between 30 °C and 10 °C is $20/303.15 = 6.6\ %$; the plant achieves about half of it, before any pumping power is charged.
 
 > [!example] Worked Example 8. Closed-cycle OTEC plant with propane (Sample Problem 8)
 > An OTEC power plant operates on a closed cycle with a surface water temperature of 30 °C and a deep-water temperature of 5 °C. The working fluid is propane. Propane leaves the evaporator as saturated vapor at 20 °C and condenses at 10 °C. The surface water leaves the evaporator at 25 °C and the cold water leaves the condenser at 8 °C. The turbine has an isentropic efficiency of 85 % and its power output is 100 kW. Determine (a) the mass flow rates of surface water, deep water and propane, and (b) the thermal efficiency of the plant. Neglect pumping and auxiliary power. The enthalpies of propane are: pump and evaporator inlet $h_2 \approx h_1 = 223.32$ kJ/kg, evaporator outlet $h_3 = 581.85$ kJ/kg, turbine outlet $h_4 = 570.73$ kJ/kg *(Agulan L9.0 PS, p. 21)*.
@@ -794,7 +810,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 > Carnot limit between the evaporating and condensing temperatures: $1 - \dfrac{283.15}{293.15} = 0.0341$
 >
 > > [!success] Answer
-> > (a) $\dot m_{warm} = 181.5$ kg/s, $\dot m_{cold} = 294.5$ kg/s, $\dot m_p = 10.58$ kg/s; (b) $e_{th} = 2.64\ \%$.
+> > (a) $\dot m_{warm} = 181.5$ kg/s, $\dot m_{cold} = 294.5$ kg/s, $\dot m_p = 10.58$ kg/s; (b) $e_{th} = 2.64\ %$.
 >
 > For 100 kW the plant moves about 476 kg/s of seawater, nearly 5 kg per second for every kilowatt; the power to pump the cold water up from 1000 m depth is what makes net OTEC outputs so much smaller than gross outputs.
 
@@ -830,7 +846,33 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 > > [!success] Answer
 > > Steam generated $\approx 350{,}000$ kg (350 t); electricity $\approx 37{,}600$ kWh (37.6 MWh).
 >
-> The overall conversion is $1.3536\times10^8/(9.0\times10^8) = 15.0\ \%$ of the waste's heating value, low because the steam is only saturated at 750 kPa and exhausts at 50 kPa. The same 50 t of waste in a landfill would produce nothing, and would emit methane.
+> The overall conversion is $1.3536\times10^8/(9.0\times10^8) = 15.0\ %$ of the waste's heating value, low because the steam is only saturated at 750 kPa and exhausts at 50 kPa. The same 50 t of waste in a landfill would produce nothing, and would emit methane.
+
+### 9.6 Nuclear power plant heat balance
+
+> [!example] Worked Example 10. Reactor thermal power and condenser cooling water (board-format example on Capote & Mandawe Ch. 14)
+> A pressurized water reactor (PWR) nuclear power plant delivers $900\ \text{MW}_e$ of net electrical power at an overall thermal efficiency of 33 %. Cooling seawater enters the condenser at 25 °C and leaves at 35 °C. Take $c_p = 4.00\ \text{kJ/kg·K}$ and $\rho = 1025\ \text{kg/m}^3$ for seawater. Determine (a) the reactor thermal power in $\text{MW}_{\text{th}}$, (b) the heat rejected to the condenser in MW, and (c) the cooling-water mass and volume flow rates.
+>
+> **Basis.** Steady-state first-law energy balance on the power cycle; auxiliary power included in overall efficiency.
+>
+> **(a) Reactor thermal power**
+>
+> $P_{\text{th}} = \dfrac{P_e}{\eta_{\text{th}}} = \dfrac{900\ \text{MW}}{0.33} = 2727.3\ \text{MW}_{\text{th}}$
+>
+> **(b) Heat rejected in the condenser**
+>
+> $\dot Q_{\text{rej}} = P_{\text{th}} - P_e = 2727.3 - 900 = 1827.3\ \text{MW} = 1{,}827{,}273\ \text{kW}$
+>
+> **(c) Cooling-water flow rate**
+>
+> $\dot m_w = \dfrac{\dot Q_{\text{rej}}}{c_p\,\Delta T} = \dfrac{1{,}827{,}273\ \text{kW}}{(4.00\ \text{kJ/kg·K})(35 - 25\ \text{K})} = 45{,}682\ \text{kg/s}$
+>
+> $\dot V_w = \dfrac{\dot m_w}{\rho} = \dfrac{45{,}682\ \text{kg/s}}{1025\ \text{kg/m}^3} = 44.57\ \text{m}^3/\text{s}$
+>
+> > [!success] Answer
+> > (a) $P_{\text{th}} = 2727\ \text{MW}_{\text{th}}$; (b) $\dot Q_{\text{rej}} = 1827\ \text{MW}$; (c) $\dot m_w = 45{,}680\ \text{kg/s}$ ($44.6\ \text{m}^3/\text{s}$).
+>
+> Because a PWR operates at lower peak steam temperature (around 290 to 315 °C) than a modern fossil plant, its thermal efficiency sits near 33 %, so roughly two-thirds of the reactor's thermal power goes straight into the condenser cooling water.
 
 ---
 
@@ -854,7 +896,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 
 > [!question]- 5. Why is the efficiency of an OTEC plant so low, and why is it still of interest?
 > > [!success]- Answer
-> > The heat source and sink differ by only about 20 °C at about 300 K, so the Carnot limit is about 6.7 % and real plants reach 3 to 4 %, before the large pumping power is charged. It is of interest because the resource is enormous, steady day and night, needs no fuel, and yields fresh water and nutrient-rich cold water as by-products.
+> > The heat source and sink differ by only about 20 °C at about 300 K, so the Carnot limit is about 6.7 % and real plants reach 3 to 4 %, before the large pumping power is charged. It is of interest because the resource is enormous, runs steadily day and night without fuel, and produces desalinated water and nutrient-rich cold water as by-products.
 
 > [!question]- 6. What makes the MHD generator different from every other generator in the course?
 > > [!success]- Answer
@@ -862,11 +904,58 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 
 > [!question]- 7. Distinguish pyrolysis, gasification and combustion of biomass.
 > > [!success]- Answer
-> > All three are thermochemical. Pyrolysis heats the biomass in the absence of oxygen, producing char, oils and gas. Gasification supplies less oxygen than combustion needs (an oxygen deficit), converting the solid to a combustible gas. Combustion supplies at least the theoretical oxygen, usually excess, and releases all the heat directly.
+> > All three are thermochemical. Pyrolysis heats the biomass in the absence of oxygen to yield char, oils, and combustible gas. Gasification supplies less oxygen than combustion needs (an oxygen deficit) and turns the solid into producer gas. Combustion supplies at least 100 % theoretical oxygen, usually with excess air, to release all the chemical energy as heat.
 
 > [!question]- 8. Why does a BWR need no steam generator, and what does it pay for that simplicity?
 > > [!success]- Answer
 > > The water boils in the reactor core itself and the steam goes directly to the turbine, so the separate steam generator and the second loop of a PWR are eliminated, and the vessel runs at about half the PWR's pressure. The price is that the steam passing through the turbine and condenser is radioactive, so those components need shielding and make maintenance harder, and the steam voids in the core affect the neutron economy.
+
+---
+
+## Board-Exam Solving Guide (Under 3 Minutes)
+
+### Pattern 1: Solar collector energy balance
+**Spot it.** Collector area $A$, solar flux $I$ (or $Q_s$ with interference $i$), water flow $\dot m$ (or L/h), inlet/outlet temperatures, optional elevation $H$.
+**3-Minute Steps.**
+1. Compute incident solar power $Q_{sun} = I A$ (or $Q_s(1-i)A$), then subtract stated loss fraction to get useful heat $Q_u$.
+  2. Convert water flow to $\text{kg/s}$ (divide $\text{L/h}$ by $3600$ for $\rho = 1\ \text{kg/L}$).
+  3. Solve $Q_u = \dot m c_p \Delta t + \dot m g H$ (usually $PE \ll Q_u$) with $c_p = 4.187\ \text{kJ/kg·K}$ for $\Delta t$ or $\dot m$.
+**Traps & conventions.** Keep W and J/kg·K consistent with kW and kJ/kg·K; convert L/min or L/h to kg/s first.
+**Sanity check.** $1\ \text{kW}$ into $0.05\ \text{kg/s}$ raises water by $\approx 4.8\ ^\circ\text{C}$.
+
+### Pattern 2: Wind turbine power and Betz limit
+**Spot it.** Rotor diameter $D$ (or radius $r$), wind speed $V$ (often in kph), air $P$ and $T$, efficiency $e_a$ or Betz limit.
+**3-Minute Steps.**
+1. Convert $V$ from kph to m/s ($\div 3.6$) and find $\rho = P/(RT)$ with $T$ in K and $R = 0.287\ \text{kJ/kg·K}$ (or $1.2\text{ to }1.225\ \text{kg/m}^3$ if not given).
+  2. Compute $A = \pi D^2/4$ (or $\pi r^2$) and wind kinetic power $KE_{air} = \tfrac12\rho A V^3$ (in W; $\div 1000$ for kW).
+  3. Multiply by $16/27 \approx 0.5926$ for Betz maximum, or by $e_a$ for shaft/pump power ($W_P = \gamma Q H / e_p$).
+**Traps & conventions.** Radius vs. diameter; $V^3$ not $V^2$; friction loss in a pump train acts after aerodynamic efficiency.
+**Sanity check.** A $12\ \text{m}$ rotor in $10\ \text{m/s}$ wind sees $\approx 68\ \text{kW}$ in the wind and $\approx 40\ \text{kW}$ at the Betz limit.
+
+### Pattern 3: Tidal barrage and deep-water waves
+**Spot it.** Basin area $A$, tidal range $R$, seawater $\rho = 1025\ \text{kg/m}^3$, or wave height $H$ and period $\tau$.
+**3-Minute Steps.**
+1. Simple single-pool ideal work: $W = \tfrac12 \rho g A R^2$ (J; $\div 3.6\times10^6$ for kWh), then multiply by overall efficiency.
+  2. Modulated single-pool: integrate $\rho g A (aR)(y_p - y_s)$ over $[t_1, t_2]$.
+  3. Deep-water wave: $\lambda = g\tau^2/(2\pi)$, $V = \lambda/\tau$, energy/area $e = \tfrac18 \rho g H^2$, power/area $\dot w = e/\tau$.
+**Traps & conventions.** Use $\rho = 1025\ \text{kg/m}^3$, not $1000\ \text{kg/m}^3$; use $\tfrac12$ in $\tfrac12\rho g A R^2$ because the center of mass falls $R/2$.
+**Sanity check.** $1\ \text{km}^2$ at $R = 10\ \text{m}$ holds $\approx 140\ \text{MWh}$ ideal per tide.
+
+### Pattern 4: OTEC flash (Claude) and closed (Anderson) cycles
+**Spot it.** Warm surface $T_w$ ($25\text{–}30\ ^\circ\text{C}$), cold deep $T_c$ ($5\text{–}10\ ^\circ\text{C}$), evaporator/condenser pressures (open) or refrigerant enthalpies (closed).
+**3-Minute Steps.**
+1. Open cycle: flash fraction $x = (h_w - h_f)/h_{fg}$ at evaporator pressure; $\dot m_s = x\dot m_w$; turbine work $w_T = \eta_T(h_g - h_{4s})$; condenser cold water $\dot m_c(h_f - h_c) = \dot m_s(h_4 - h_f)$.
+  2. Closed cycle: $w_T = \eta_T(h_3 - h_{4s})$; $\dot m_{wf} = \dot W_T / w_T$; $\dot Q_{in} = \dot m_{wf}(h_3 - h_2)$; $\dot m_{warm} = \dot Q_{in}/(c_p\Delta t_w)$.
+**Traps & conventions.** Carnot limit uses Kelvin ($T$ in K); check that $\eta_{th} < \eta_{\text{Carnot}}$.
+**Sanity check.** Net OTEC thermal efficiency is always low, typically $2\text{ to }4\ \%$.
+
+### Pattern 5: Biomass steam and nuclear plant heat balance
+**Spot it.** Fuel mass $m$, heating value $HV$, boiler efficiency $e_b$, steam pressures; or nuclear $P_e$ and $\eta_{\text{th}}$.
+**3-Minute Steps.**
+1. Biomass: $Q = m \cdot HV \cdot e_b$; $m_s = Q / h_{fg}$ (if saturated liquid enters); $E = m_s \cdot \eta_T(h_g - h_{2s}) \cdot \eta_g / 3600$ kWh.
+  2. Nuclear: $P_{\text{th}} = P_e / \eta_{\text{th}}$; $\dot Q_{\text{rej}} = P_{\text{th}} - P_e$; $\dot m_w = \dot Q_{\text{rej}} / (c_p \Delta T)$.
+**Traps & conventions.** Metric ton = $1000\ \text{kg}$; divide kJ by $3600$ to get kWh.
+**Sanity check.** Nuclear $\eta_{\text{th}} \approx 30\text{–}35\ \%$ rejects roughly twice the electrical output as condenser heat.
 
 ---
 
@@ -902,7 +991,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 | Wave energy per unit area | $e = \rho g H^2/8$ |
 | Wave power per metre of crest (deep water) | $P = e\,V/2$ |
 
-**OTEC and biomass**
+**OTEC, biomass, and nuclear**
 
 | Quantity | Formula |
 |---|---|
@@ -911,24 +1000,25 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 | Direct-contact condenser | $\dot m_c(h_f - h_c) = \dot m_s(h_4 - h_f)$ |
 | Heat exchanger (closed cycle) | $\dot m_{water} c_p \Delta t = \dot m_{wf}\,\Delta h$ |
 | Steam from a fuel | $m_s = m\,HV\,e_b/(h_g - h_f)$ |
+| Nuclear thermal power and heat rejected | $P_{\text{th}} = P_e/\eta_{\text{th}}$, $\quad \dot Q_{\text{rej}} = P_{\text{th}} - P_e$ |
 
 ## Appendix B. Board traps
 
-1. **Wind power goes as $V^3$,** not $V^2$: the $V^2$ of kinetic energy times the $V$ of the mass flow.
-2. **Rotor area uses the diameter** $\pi D^2/4$; a problem that gives the radius needs $\pi r^2$.
-3. **Air density from $P/RT$ with absolute temperature;** standard air about 1.2 kg/m³.
-4. **Aerodynamic efficiency is against the kinetic power of the wind;** friction losses in the pump train come after it.
-5. **The Betz limit is 59.3 %,** a theoretical maximum; practical turbines reach 45 to 50 %.
-6. **Savonius is a drag machine; Darrieus is a lift machine.** Both are vertical-axis.
-7. **The gear box raises the speed** from the rotor's 30 to 60 rpm to the generator's 1000 to 1800 rpm.
-8. **Upwind turbines need a yaw drive; downwind turbines do not.**
-9. **Simple single-pool work is $\tfrac12\rho g A R^2$:** the water's centre of mass falls only $R/2$.
-10. **Seawater density 1025 kg/m³,** not 1000.
-11. **OTEC Carnot efficiency uses absolute temperatures;** a 20 °C difference gives only about 6.7 %.
-12. **Open-cycle OTEC = Claude cycle (flash, like single-flash geothermal); closed-cycle OTEC = Anderson cycle (refrigerant, like binary geothermal).**
-13. **MHD produces DC and has no moving parts;** open cycle 2300 to 2700 °C.
-14. **Biogas is from anaerobic digestion;** its main constituent is methane.
-15. **PWR: water does not boil in the core; BWR: it does.** Fast breeder: no moderator.
+1. **Wind power goes as $V^3$**, not $V^2$: the $V^2$ of kinetic energy multiplied by the $V$ of the mass flow rate.
+2. **Rotor area uses diameter** in $\pi D^2/4$; when a problem gives the radius $r$, use $\pi r^2$.
+3. **Air density comes from $P/RT$ with absolute temperature** in Kelvin; standard air is about $1.2\ \text{kg/m}^3$.
+4. **Aerodynamic efficiency is measured against the wind's kinetic power**, while mechanical friction in the pump train acts after the rotor.
+5. **The Betz limit is 59.3 %** ($16/27$), a theoretical ceiling; practical three-bladed turbines reach 45 to 50 %.
+6. **Savonius is a drag machine and Darrieus is a lift machine**, though both have vertical axes.
+7. **The gear box steps speed up** from the rotor's 30 to 60 rpm to the generator's 1000 to 1800 rpm.
+8. **Upwind turbines require a yaw drive** to face into the wind, whereas downwind turbines align passively downstream of the tower.
+9. **Simple single-pool tidal work is $\tfrac12\rho g A R^2$** because the water layer's center of mass falls only $R/2$.
+10. **Seawater density is 1025 kg/m³**, not 1000 kg/m³.
+11. **OTEC Carnot efficiency uses absolute temperatures**, so a 20 °C difference near 300 K yields only about 6.7 %.
+12. **Open-cycle OTEC is the Claude cycle** (vacuum flash, like single-flash geothermal), while **closed-cycle OTEC is the Anderson cycle** (refrigerant loop, like binary geothermal).
+13. **MHD generators produce DC and have no moving parts**; open-cycle units operate at 2300 to 2700 °C.
+14. **Biogas comes from anaerobic digestion** and consists mainly of methane ($\text{CH}_4$).
+15. **In a PWR, water stays liquid inside the core** ($\sim 15\ \text{MPa}$); **in a BWR, water boils inside the core** ($\sim 7\ \text{MPa}$); **in a fast breeder, there is no moderator**.
 
 ---
 
@@ -940,7 +1030,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 |---|---|---|
 | 1 to 2 | Title; final topics | Not used (title and course outline) |
 | 3 | Learning objectives | Overview |
-| 4 to 6 | Non-conventional (renewable) sources; classification figures | §1 |
+| 4 to 6 | Non-conventional (renewable) sources; classification figures | §1 (figure 9.13-00) |
 | 7 | List of non-conventional plants | §1 |
 | 8 | Solar power plant, PV and solar thermal | §2 |
 | 9 | PV devices | §2.2; footnote pv-devices |
@@ -969,7 +1059,7 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 | 73 to 76 | Open and closed OTEC | §5 (figures 9.13-13, 9.13-14) |
 | 77 to 78 | Layouts of OTEC plants (figures) | §5; not reproduced |
 | 79 to 81 | Advantages, disadvantages, applications of OTEC | §5 |
-| 82 to 84 | MHD power plant | §6; MHD-steam figure in [[Combined Cycle Power Plants]] (figure 9.12-02) |
+| 82 to 84 | MHD power plant | §6; MHD-steam figure in [[Combined Cycle Power Plants]] |
 | 85 to 87 | Basic principle of MHD | §6 (figure 9.13-15) |
 | 88 to 91 | Open and closed cycle MHD | §6; footnote mhd-closed |
 | 92 | Layout of MHD plant | §6 (figure 9.13-16) |
@@ -1013,8 +1103,8 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 | Page | Content | Placed in |
 |---|---|---|
 | 573 | Nuclear power plant; typical plant; components | §8 (figure 9.13-18); footnotes moderator, thermal-shield |
-| 574 | Condenser, feedwater pump; PWR, fast breeder, gas-cooled and liquid-cooled reactors | §8 |
-| 575 | Water- and liquid-metal-cooled reactors; BWR | §8 |
+| 574 | Condenser, feedwater pump; PWR, fast breeder, gas-cooled and liquid-cooled reactors | §8 (figure 9.13-20); Worked Example 10 |
+| 575 | Water- and liquid-metal-cooled reactors; BWR | §8 (figure 9.13-20) |
 
 ---
 
@@ -1044,6 +1134,6 @@ MHD was developed as a **topping cycle**: its exhaust gas, still very hot, can h
 
 [^ps3-well]: The problem asks "what well diameter is needed." The quantity found from the wind's kinetic power is the diameter of the windmill's **wheel** (rotor); the diameter of the well does not enter the calculation.
 
-[^otec-h4]: The handout (p. 21) lists $h_4 = 570.73$ kJ/kg as the "turbine outlet" and also gives the turbine an isentropic efficiency of 85 %, which would otherwise not be used. Taken as the actual exit, it would give a turbine drop of 11.12 kJ/kg and an isentropic drop of $11.12/0.85 = 13.08$ kJ/kg, so the ideal cycle would have an efficiency of $13.08/358.53 = 3.65\ \%$, above the Carnot limit of 3.41 % between 20 °C and 10 °C, which is impossible. It is therefore the isentropic exit enthalpy. Read as the actual exit, the answers would be $\dot m_p = 8.99$ kg/s, $\dot m_{warm} = 154$ kg/s, $\dot m_{cold} = 249$ kg/s and $e_{th} = 3.10\ \%$; if a key gives these, it has skipped the turbine efficiency.
+[^otec-h4]: The handout (p. 21) lists $h_4 = 570.73$ kJ/kg as the "turbine outlet" and also gives the turbine an isentropic efficiency of 85 %, which would otherwise not be used. Taken as the actual exit, it would give a turbine drop of 11.12 kJ/kg and an isentropic drop of $11.12/0.85 = 13.08$ kJ/kg, so the ideal cycle would have an efficiency of $13.08/358.53 = 3.65\ %$, above the Carnot limit of 3.41 % between 20 °C and 10 °C, which is impossible. It is therefore the isentropic exit enthalpy. Read as the actual exit, the answers would be $\dot m_p = 8.99$ kg/s, $\dot m_{warm} = 154$ kg/s, $\dot m_{cold} = 249$ kg/s and $e_{th} = 3.10\ %$; if a key gives these, it has skipped the turbine efficiency.
 
 [^tidal-model]: The handout gives the problem but no formula for the modulated single-pool system. The formulation used here (a cosine tide of period 12.42 h measured from high water, with the pool drawn down through the turbines at the constant rate $aR$ from high-water level at $t_1$) is a standard way of posing the problem, and it makes $a$ the fraction of the range drawn down per hour. Other textbook formulations of the modulated pool (a different datum for time, a sine tide, or a pool drawn down from mean level) give different numbers; a board item of this form will state or imply the formulation, and the method (flow $\rho A\,dy_p/dt$ times head $y_p - y_s$, integrated over the generating period) is the same in all of them.
