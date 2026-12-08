@@ -9,13 +9,7 @@ Every topic placed after the topics it needs. Built by `QBank App\tools\topic_we
 
 Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.
 
-Placed: 211 topics (210 with a pack, 1 planned). Packs not placed yet (no `needs:`): 0.
-
-## Next to write
-
-Planned topics whose needs all have packs:
-
-- **Advanced math: matrices, vectors & complex numbers** (Advanced Mathematics for ME)
+Placed: 210 topics (210 with a pack, 0 planned). Packs not placed yet (no `needs:`): 0.
 
 ## Level 0
 
@@ -51,7 +45,6 @@ Planned topics whose needs all have packs:
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
 | [[Advanced math- matrices, vectors & complex numbers]] | Advanced Mathematics for ME | MESL | [[Algebra and Equations]], [[Plane and Spherical Trigonometry]] | yes |
-| Advanced math: matrices, vectors & complex numbers | Advanced Mathematics for ME | MESL | [[Algebra and Equations]], [[Plane and Spherical Trigonometry]] | planned |
 | [[Electrical fundamentals & circuits]] | Basic Electrical Engineering | MESL | [[Algebra and Equations]], [[Units, Dimensions, Conversions, and Measurement]] | yes |
 | [[Curve Sketching, Rates and Optimization]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
 | [[Differential Geometry of Plane Curves and Foundational Theorems]] | Calculus 1 | MESL | [[Differentiation Fundamentals and Techniques]] | yes |
@@ -154,7 +147,7 @@ Planned topics whose needs all have packs:
 | [[Specialized CAD & GD&T]] | Computer-Aided Drafting | MDSP | [[3D parametric & assembly modeling]], [[Tolerances, fits & standards]] | yes |
 | [[Stress, Strain and Mechanical Properties]] | Mechanics of Deformable Bodies | MDSP | [[Equilibrium of Rigid Bodies]], [[Internal Forces, Beams, and Cables]] | yes |
 | [[Actuators, power electronics & drives]] | Mechatronics Engineering | MDSP | [[DC & AC machinery]], [[Electronics & instrumentation devices]] | yes |
-| [[Fourier analysis, PDEs & numerical methods]] | Advanced Mathematics for ME | MESL | [[Higher-Order Linear ODEs]], Advanced math: matrices, vectors & complex numbers | yes |
+| [[Fourier analysis, PDEs & numerical methods]] | Advanced Mathematics for ME | MESL | [[Higher-Order Linear ODEs]], [[Advanced math- matrices, vectors & complex numbers]] | yes |
 | [[Power transmission & distribution]] | DC and AC Machinery | MESL | [[DC & AC machinery]] | yes |
 | [[Applications of Higher-Order ODEs]] | Differential Equations | MESL | [[Higher-Order Linear ODEs]] | yes |
 | [[Laplace Transforms]] | Differential Equations | MESL | [[Techniques of Integration]], [[Higher-Order Linear ODEs]] | yes |
@@ -218,7 +211,7 @@ Planned topics whose needs all have packs:
 | [[Engineering Materials and Corrosion]] | Materials Science and Engineering | MDSP | [[Phase Diagrams, Phase Transformations and Heat Treatment]], [[Electrochemistry and Corrosion]] | yes |
 | [[Columns and Struts]] | Mechanics of Deformable Bodies | MDSP | [[Axial Loading]], [[Deflection of Beams]] | yes |
 | [[Combined Loadings and Thin-Walled Pressure Vessels]] | Mechanics of Deformable Bodies | MDSP | [[Axial Loading]], [[Torsion]], [[Bending]], [[Transverse Shear]] | yes |
-| [[SDOF, MDOF, continuous & diagnostics]] | Vibration Engineering | MDSP | [[Vibrations]], Advanced math: matrices, vectors & complex numbers | yes |
+| [[SDOF, MDOF, continuous & diagnostics]] | Vibration Engineering | MDSP | [[Vibrations]], [[Advanced math- matrices, vectors & complex numbers]] | yes |
 | [[Combustion and Flue Gas Analysis]] | Combustion Engineering | PIPE | [[Fuels and Their Properties]], [[Chemical Equations, Stoichiometry, Gases, and Solutions]], [[First Law for Open Systems (Control Volumes)]] | yes |
 | [[Hydroelectric Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Hydraulic Turbines]], [[Open Channel Flow and Flow Measurement]] | yes |
 | [[Introduction to Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Vapor and Combined Power Cycles]], [[Gas Power Cycles]] | yes |

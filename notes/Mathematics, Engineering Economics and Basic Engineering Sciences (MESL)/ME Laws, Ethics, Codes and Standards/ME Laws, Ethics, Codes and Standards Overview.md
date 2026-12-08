@@ -20,14 +20,15 @@ Legal and ethical framework for ME practice in the Philippines: Republic Act No.
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[ME laws, codes & professional practice]]
+2. [[RA 8495, contracts & international codes]]
 
 ## How it shows up on the board exam
 The question bank holds about 175 cards for this course. Bank topics, largest first:
 
 | Bank topic | Cards | Where to read it |
 | --- | --- | --- |
-| [[ME laws, codes & professional practice]] | 175 | no pack yet |
-| RA 8495, contracts & international codes | 0 | no pack yet |
+| [[ME laws, codes & professional practice]] | 175 | [[ME laws, codes & professional practice]] |
+| RA 8495, contracts & international codes | 0 | [[RA 8495, contracts & international codes]] |
 
 Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
