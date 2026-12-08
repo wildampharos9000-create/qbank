@@ -12,12 +12,15 @@ concepts:
   - pitch, back pitch, diagonal pitch, margin
   - caulking and fullering
   - tearing, shearing and crushing resistance
+  - finite-width plate joints and hole-clearance convention
   - efficiency of a riveted joint
   - boiler longitudinal and circumferential joints (I.B.R.)
   - Lozenge (diamond) joint
   - eccentrically loaded riveted joint
 sources:
-  - "Khurmi and Gupta, A Textbook of Machine Design, Ch. 9 Riveted Joints, pp. 281-340"
+  - "Khurmi and Gupta, A Textbook of Machine Design (14th ed.), Ch. 9 Riveted Joints, pp. 281-340"
+  - "Llovido, Machine Design Reviewer (Lecture, Rev. 0), Sec. S Riveted Joints, pp. 1-4 (PDF pp. 81-84)"
+  - "AERC Handouts MD Day 6 (AERC Day 35), Sec. V Riveted Joints, pp. 7-8"
 status: unread
 board-subject: MD
 tags:
@@ -32,205 +35,319 @@ needs:
 # Riveted Joints
 
 > [!abstract] Overview
-> - **Section 1** defines the rivet, the riveting process and rivet heads.
-> - **Section 2** names the joint types: lap and butt, single to quadruple riveted, chain and zig-zag.
-> - **Section 3** defines pitch, back pitch, diagonal pitch and margin, and the caulking and fullering that seal a joint.
-> - **Section 4** sets out the three ways a joint fails and the efficiency of a joint (Examples 9.1 to 9.3).
-> - **Section 5** designs boiler joints by the Indian Boiler Regulations (Examples 9.4 to 9.10).
-> - **Section 6** covers the Lozenge joint for structures.
-> - **Section 7** covers eccentrically loaded riveted joints (Examples 9.15 and 9.16).
+> - **Section 1** gives the physical anatomy of a rivet, hole preparation, hot and cold driving, rivet materials, and standard boiler head proportions.
+> - **Section 2** classifies lap and butt joints, explains why offset lap pulls bend the seam, and contrasts chain with zig-zag layouts.
+> - **Section 3** defines pitch, back pitch, diagonal pitch, and margin, then explains how caulking and fullering seal boiler seams against steam leaks.
+> - **Section 4** translates the four physical failure modes into tearing, shearing, and crushing resistances and joint efficiency for both per-pitch seams and finite-width plates (Worked Examples 1 to 4).
+> - **Section 5** applies the Indian Boiler Regulations (I.B.R.) to longitudinal butt seams and circumferential lap seams of pressure vessels (Worked Examples 5 to 10).
+> - **Section 6** explains the Lozenge (diamond) structural joint and how removing only one hole at the outermost row approaches uniform plate strength.
+> - **Section 7** develops direct plus torsional secondary shear in eccentrically loaded riveted brackets (Worked Examples 11 and 12).
+> - **Section 8** tests reasoning with eight folded self-checks, followed by the 3-Minute Solving Guide and Appendices A to C.
 
-**Sources.** Khurmi and Gupta, *A Textbook of Machine Design*, Chapter 9, cited as *(Khurmi Ch. 9, p. n)* with the book's printed page numbers. Example numbers are the book's own.
+**Sources.** R. S. Khurmi and J. K. Gupta, *A Textbook of Machine Design* (14th ed.), Chapter 9, cited as *(Khurmi Ch. 9, p. n)* using the book's printed page numbers; A. U. Llovido, *Machine Design Reviewer (Lecture)*, Revision 0, Section S, cited as *(Llovido Sec. S, p. n)*; and AERC *Handouts MD Day 6 (AERC Day 35)*, Section V, cited as *(AERC Day 35, p. n)*.
 
-**How to read this pack.** Every riveted joint problem is worked over **one pitch length** of the seam. Write three strengths for that strip (plate tearing, rivet shearing, rivet crushing); the joint is as strong as the weakest one, and the efficiency is that weakest strength over the strength of the solid strip. Sections 4 and 5 are the core. Section 7 is a separate idea (a bracket that twists) that the board also likes.
+**How to read this pack.** Continuous seams such as boiler shells are analyzed over **one pitch length** $p$, whereas short structural straps are analyzed over the **full plate width** $L$. In either case, compute the three load capacities of the strip (plate tearing, rivet shearing, and rivet crushing). The joint fails at the smallest of those three loads, and its efficiency is that smallest load divided by the tensile capacity of the unpunched solid plate. Sections 4 and 5 carry the core boiler calculations, while Section 7 treats the eccentric bracket under combined direct shear and twisting.
 
-**Assumed background.** Thin-shell hoop stress $pd/2t$ from [[Pressure Vessels]]. Single and double shear from [[Introduction to Machine Design]]. The question-bank note is [[Welded & riveted joints]].
+**Assumed background.** Thin-walled cylindrical hoop stress $\sigma_h = pD/(2t)$, longitudinal stress $\sigma_L = pD/(4t)$, and seam efficiency come from [[Combined Loadings and Thin-Walled Pressure Vessels]] and are extended to boiler design in [[Pressure Vessels]]. The contrast between temporary threaded clamping and permanent fastening, along with centroidal eccentric-group mechanics, builds on [[Screws and Fasteners]]. Direct tensile, shear, and bearing stress definitions come from [[Introduction to Machine Design]]. The permanent-joint companion covering fusion seams is [[Welded Joints]].
 
 ## 1. Rivets and riveting
 
+Picture two heavy steel boiler plates or bridge gussets that must stay locked together for decades under vibration, steam pressure, or heavy shear. A rivet starts as a smooth, short cylindrical pin with one preformed dome at one end. Workers heat or press the pin through aligned holes in both plates, brace the preformed head against a heavy steel dolly, and hammer or squeeze the protruding tail into a second head so the plates are permanently trapped between both heads. Once driven, the joint cannot be dismantled without chiselling or drilling off the heads.
+
 > [!info] Rivet
-> A **rivet** is a **short cylindrical bar with a head integral to it**. The cylindrical part is the **shank** or body; the lower end of the shank is the **tail**, which is formed into a second head (the **point**) when the rivet is driven.
+> A **rivet** is a **short cylindrical bar with a head integral to it**. The cylindrical portion is the **shank** (or body), and the lower end of the shank is the **tail**, which is forged into a second head (the **point**) during driving.
 >
-> *(Khurmi Ch. 9, p. 281)*
+> *(Khurmi Ch. 9, p. 281; Llovido Sec. S, p. 1)*
 
-Rivets make **permanent fastenings**: joints that cannot be taken apart without destroying a part. Khurmi lists permanent fastenings in order of strength as soldered, brazed, welded and riveted joints; screwed joints, keys, cotters, pins and splines are **temporary** fastenings. *(Khurmi Ch. 9, pp. 281-282)*
+Rivets form **permanent fastenings** because taking the joint apart destroys the fastener. Khurmi ranks permanent fastenings in ascending order of strength as soldered, brazed, welded, and riveted joints, whereas screwed joints (covered in [[Screws and Fasteners]]), keys, cotters, pins, and splines are **temporary** fastenings *(Khurmi Ch. 9, pp. 281-282)*. Although modern boiler construction uses welding for most pressure shells, riveted joints remain standard in light-metal aircraft skins, structural repairs, and board-exam problems on pressure-vessel and bracket design *(Llovido Sec. S, p. 1; AERC Day 35, p. 7)*.
 
-**Making the hole and driving the rivet** *(Khurmi Ch. 9, pp. 282-283)*:
+**Hole preparation and driving methods** *(Khurmi Ch. 9, pp. 282-283; AERC Day 35, p. 7)*:
 
-- Holes are **punched** (cheapest; for thin plates and structural work) or **drilled** (most pressure-vessel work, since punching injures the metal round the hole). In structural and pressure-vessel work the hole is usually **1.5 mm larger** than the rivet.
-- **Cold riveting** is used for structural joints and for steel rivets up to 12 mm; **hot riveting** is used for leak-proof joints and larger rivets. As a hot rivet cools it shortens, and the tension pulls the plates tightly together.
+- **Punched and drilled holes.** Punching is fastest and cheapest, so shops use it on thin structural plates. Pressure-vessel plates are **drilled** (or punched undersize and reamed) because punching shears and cold-works the metal rim around the hole and leaves micro-cracks that invite brittle tearing under cyclic pressure.
+- **Hole clearance.** To let the cold or red-hot shank slide easily through misaligned plates, the hole is made larger than the nominal rivet shank: **1.5 mm larger** in metric structural and boiler work *(Khurmi Ch. 9, p. 283)*, or **1/16 in (1.5875 mm) larger** in English and Philippine board practice *(AERC Day 35, p. 7)*. During driving, the shank upsets radially until it fills the hole completely, so stress calculations use the **driven hole diameter** $d$.
+- **Cold and hot riveting.** Cold riveting is used for structural work and steel rivets up to **12 mm** diameter because larger cold shanks require excessive forging force and work-harden before filling the hole. **Hot riveting** is used for larger rivets and leak-proof pressure joints. As a red-hot rivet cools from forging temperature, thermal contraction shortens the shank and pulls the plates tightly together. That clamping friction helps keep the seam steam-tight.
 
-![[15.2-01-methods-of-riveting.png|460]]
-*Fig. 9.2. Riveting: (a) the die forms the tail against a backing-up bar; (b) the finished point. (Khurmi Ch. 9, p. 282)*
+![[15.2-01-methods-of-riveting.webp|460]]
+*Fig. 9.2. Riveting: (a) the die forms the tail against a backing-up bar; (b) the finished point fills the hole. (Khurmi Ch. 9, p. 282)*
 
 > [!tip] Quick fact
-> Rivet material must be tough and ductile: low carbon or nickel steel, brass, aluminium or copper. The Indian standard asks for elongation of at least 26%, a cold 180° bend without cracking, and a hot head that flattens to 2.5 times the shank diameter without cracking. *(Khurmi Ch. 9, p. 283)*
+> **Rivet material requirements:** Rivet metal must be tough and ductile so the tail upsets without cracking and absorbs shock without brittle shear. Common materials are low-carbon steel, nickel steel, brass, aluminium, and copper. Indian standards require at least **26% elongation**, a **180° cold bend** without cracking, and a hot head that flattens to **2.5 times the shank diameter** without cracking. *(Khurmi Ch. 9, p. 283)*
 
-**Rivet heads.** Snap heads are used for structural work and machine riveting; countersunk heads for ship building, where flush surfaces are needed; conical (conoidal) heads for hand hammering. **Pan heads have the maximum strength** but are hard to shape. *(Khurmi Ch. 9, p. 285)*
+> [!tip] Quick fact
+> **Hole-clearance convention (PRC board rule):** Before driving, the rivet shank diameter is **1/16 in (1.58 mm)** smaller than the rivet hole (or **1 to 1.5 mm** smaller in metric Khurmi tables). After driving, the rivet expands to fill the hole, so the effective rivet diameter equals the **hole diameter**. *(AERC Day 35, p. 7; Khurmi Ch. 9, p. 283)*
 
-![[15.2-02-boiler-rivet-heads.png|540]]
+**Rivet head shapes and why each is chosen** *(Khurmi Ch. 9, p. 285)*:
+
+- **Snap (cup) heads** are the standard choice for structural frames and machine riveting because a semicircular die shapes them quickly with uniform bearing around the hole.
+- **Countersunk heads** sit flush with the plate surface, making them essential in ship hulls and aircraft skins where protruding heads would create fluid drag or obstruct sliding parts.
+- **Conical (conoidal) heads** are tapered for manual hand-hammering where machine dies cannot reach.
+- **Pan heads** provide the **maximum strength** because their deep, flat-topped profile resists head shear-off and prying under high steam pressure, though they are harder to form.
+
+![[15.2-02-boiler-rivet-heads.webp|540]]
 *Fig. 9.5. Rivet heads for boiler work, with proportions in terms of the shank diameter $d$. (Khurmi Ch. 9, p. 285)*
 
 ## 2. Types of riveted joints
 
+Imagine joining two flat steel plates edge to edge. You can either slide one plate on top of the other and pin straight through the overlap, or butt their square edges together and bridge the seam with a cover plate (strap) on one or both faces. That geometric choice determines both how many shear planes cross each rivet and whether the pulling force tries to bend the seam out of line.
+
 > [!info] Lap joint and butt joint
-> In a **lap joint** one plate **overlaps** the other and the two are riveted together.
+> In a **lap joint**, one plate **overlaps** the other and the two plates are riveted directly together.
 >
-> In a **butt joint** the main plates **butt** (touch) edge to edge and a **cover plate (strap)** is riveted on one side (single strap) or both sides (double strap).
+> In a **butt joint**, the main plates **butt** (touch) edge to edge in the same plane, and a **cover plate (strap)** is riveted across the seam on one side (**single-strap butt joint**) or both sides (**double-strap butt joint**).
 >
-> *(Khurmi Ch. 9, p. 286)*
+> *(Khurmi Ch. 9, p. 286; Llovido Sec. S, p. 1)*
 
-By the number of rows, a joint is **single, double, triple or quadruple riveted** (in a butt joint, rows counted on each side of the seam). When rivets in adjacent rows are opposite each other the joint is **chain riveted**; when each rivet sits midway between two rivets of the next row it is **zig-zag riveted**. *(Khurmi Ch. 9, pp. 286-287)*
+Joints are further classified by the number of rivet rows and how adjacent rows align *(Khurmi Ch. 9, pp. 286-287; Llovido Sec. S, pp. 1-2)*:
 
-![[15.2-03-lap-joints.png|540]]
-*Fig. 9.6. (a) Single riveted lap joint; (b) double riveted, chain; (c) double riveted, zig-zag. The symbols $p$, $p_b$, $p_d$ and $m$ are defined in Section 3. (Khurmi Ch. 9, p. 286)*
+- **Row count.** A joint is **single, double, triple, or quadruple riveted** according to the number of rows in a lap joint, or the number of rows **on each side of the butt seam** in a butt joint.
+- **Chain riveting.** Rivets in adjacent rows sit directly opposite one another along lines perpendicular to the seam.
+- **Zig-zag riveting.** Every rivet in one row sits midway between two rivets of the adjacent row. Staggering keeps the plates from splitting cleanly across a tight line of holes and allows a smaller back pitch than chain riveting for the same diagonal clearance.
 
-In a lap joint the two pulls are offset by one plate thickness, so they form a **couple that bends the joint**. Lap joints are therefore used for small loads. In a butt joint the pulls act in one line, so **butt joints carry heavy loads**. *(Khurmi Ch. 9, p. 287)*
+![[15.2-03-lap-joints.webp|540]]
+*Fig. 9.6. (a) Single riveted lap joint; (b) double riveted, chain; (c) double riveted, zig-zag. Symbols $p$, $p_b$, $p_d$, and $m$ are defined in Section 3. (Khurmi Ch. 9, p. 286)*
 
-![[15.2-04-triple-lap-and-single-butt.png|460]]
+**Why lap joints are limited to light loads:** In a lap joint, the mid-planes of the two pulled plates are offset vertically by one plate thickness $t$. Those two equal and opposite pulls $P$ form a **bending couple** $M = P\,t$ that tries to bend the plates until the pulls line up. That bending pries the rivet heads in tension and accelerates fatigue. In a **double-strap butt joint**, the main plates lie in one plane and the load splits symmetrically across the top and bottom straps, so the bending couple cancels and every rivet works in **double shear**. Butt joints therefore carry heavy boiler and structural loads *(Khurmi Ch. 9, p. 287)*.
+
+![[15.2-16-lap-bending-couple.webp|540]]
+*Physical comparison of load paths: (a) offset pulls in a lap joint create a bending couple $M = P\,t$; (b) symmetric load transfer in a double-strap butt joint eliminates bending and puts each rivet in double shear.*
+
+![[15.2-04-triple-lap-and-single-butt.webp|460]]
 *Figs. 9.7 and 9.8. Triple riveted lap joint (chain and zig-zag) and a single riveted double strap butt joint. (Khurmi Ch. 9, p. 287)*
 
-![[15.2-05-double-riveted-butt-joints.png|480]]
+![[15.2-05-double-riveted-butt-joints.webp|480]]
 *Figs. 9.9 and 9.10. Double riveted double strap butt joints, with equal straps (top) and with unequal straps and zig-zag riveting (bottom). (Khurmi Ch. 9, p. 288)*
 
-![[15.2-06-triple-riveted-butt-joint.png|440]]
-*Fig. 9.11. Triple riveted double strap butt joint with unequal straps: the outer row has half as many rivets, the usual boiler longitudinal seam. (Khurmi Ch. 9, p. 289)*
+In heavy boiler longitudinal seams, designers frequently use **unequal cover straps** (Fig. 9.11): the inner strap is wide enough to catch the outermost row of rivets, while the outer strap stops short of that row. Leaving out every second rivet in the outermost row increases the net plate width between outer holes where the main plate carries 100% of the pull, raising efficiency above 80%, while placing those outer-row rivets in single shear instead of double shear *(Khurmi Ch. 9, pp. 288-289)*.
 
-## 3. Terms, caulking and fullering
+![[15.2-06-triple-riveted-butt-joint.webp|440]]
+*Fig. 9.11. Triple riveted double strap butt joint with unequal straps: the outer row has half as many rivets and sits in single shear, the standard boiler longitudinal seam. (Khurmi Ch. 9, p. 289)*
 
-*(Khurmi Ch. 9, p. 288)*
+> [!tip] Quick fact
+> **Shear planes by joint type:** Lap joints and single-strap butt joints place every rivet in **single shear** (1 shear plane). Double-strap butt joints with equal straps place every rivet in **double shear** (2 shear planes). Double-strap butt joints with **unequal straps** place the inner rows in double shear and the outermost row (passing only through the wide strap) in **single shear**. *(Khurmi Ch. 9, pp. 286-291)*
 
-> [!info] Pitch, back pitch, diagonal pitch, margin
-> - **Pitch** $p$: centre-to-centre distance of adjacent rivets **along the seam**.
-> - **Back pitch** $p_b$: perpendicular distance between the centre lines of **successive rows**.
-> - **Diagonal pitch** $p_d$: distance between centres of rivets in adjacent rows of a **zig-zag** joint.
-> - **Margin** (marginal pitch) $m$: distance from the centre of a rivet hole to the **nearest edge** of the plate.
+## 3. Joint geometry with caulking and fullering
+
+Look down onto a riveted boiler seam from above. Four spacing dimensions control whether the seam stays tight without tearing like perforated paper: how far apart rivets sit along the seam, how far back the next row sits, the diagonal distance between staggered rivets, and how much metal stands between the outer holes and the raw plate edge. Even with tight spacing, tiny microscopic gaps remain between overlapping steel plates, so boiler makers mechanically forge the bevelled plate edge tightly against the lower plate to stop high-pressure steam from weeping through.
+
+> [!info] Pitch, back pitch, diagonal pitch, and margin
+> - **Pitch** ($p$): centre-to-centre distance between adjacent rivets **measured parallel to the seam** in the same row.
+> - **Back pitch** ($p_b$): perpendicular distance between the centre lines of **successive rows** of rivets.
+> - **Diagonal pitch** ($p_d$): centre-to-centre distance between adjacent rivets in neighbouring rows of a **zig-zag** joint.
+> - **Margin** (or marginal pitch, $m$): distance from the centre of a rivet hole to the **nearest edge** of the plate.
+>
+> *(Khurmi Ch. 9, p. 288; Llovido Sec. S, p. 2)*
+
+If the pitch $p$ is too small, the remaining strip of plate between holes tears too easily. If $p$ is too large, the plate edge springs open between rivets under steam pressure and leaks even after sealing. Similarly, if the margin $m$ is smaller than **$1.5d$**, the rivet pushes a wedge of metal straight out through the free edge of the plate.
 
 > [!info] Caulking and fullering
-> **Caulking** makes a joint leak-proof: a blunt caulking tool (about 5 mm thick, 38 mm broad, edge ground to 80°) burrs down the plate edge, which is planed to a bevel of 75° to 80°, forming a metal-to-metal seal. Rivet heads are also turned down.
+> **Caulking** is the operation of sealing a riveted joint against fluid leakage by driving a blunt chisel-like caulking tool (about 5 mm thick, 38 mm wide, edge ground to 80°) along the plate edge, which is planed to a 75° to 80° bevel. The blows burr the bevelled edge tightly against the lower plate to form a metal-to-metal seal, and rivet heads are similarly turned down.
 >
-> **Fullering** has largely replaced caulking. The fullering tool is as thick at its end as the plate, so the pressure falls near the joint, giving a clean finish with less risk of damaging the plate below.
+> **Fullering** uses a flat-ended tool whose thickness at the working tip equals the full thickness of the plate. Because the force presses across the entire bevel face rather than a narrow lip, fullering produces a cleaner seal with far less risk of scoring or grooving the underlying plate, so it has largely replaced caulking in boiler shops.
 >
 > *(Khurmi Ch. 9, pp. 289-290)*
 
-![[15.2-07-caulking-fullering.png|460]]
-*Fig. 9.12. (a) Caulking, with the plate edge burred down at A; (b) fullering. (Khurmi Ch. 9, p. 289)*
+![[15.2-07-caulking-fullering.webp|460]]
+*Fig. 9.12. (a) Caulking, with the plate edge burred down at A; (b) fullering across the full plate thickness. (Khurmi Ch. 9, p. 289)*
 
-## 4. Failure, strength and efficiency
+> [!tip] Quick fact
+> **Minimum geometric guardrails:** Keep margin $m = 1.5d$ to prevent edge tear-out, keep pitch $p \ge 2d$ so driving dies clear adjacent heads, and prefer **fullering** over caulking on thick boiler plates because a full-thickness tool avoids gouging the plate below. *(Khurmi Ch. 9, pp. 289-290, 297)*
 
-A riveted joint can fail in four ways *(Khurmi Ch. 9, pp. 290-292)*. Let $d$ be the **rivet hole** diameter, $t$ the plate thickness, $p$ the pitch and $n$ the number of rivets per pitch length.
+## 4. Failure modes and joint efficiency
 
-1. **Tearing at an edge.** Avoided by a margin $m = 1.5d$.
-2. **Tearing across a row of rivets.** The plate strip between holes tears:
+Pull a riveted strip in a tensile testing machine until it breaks. Depending on whether the plate is thin, the rivets are small, or the bearing stress is high, the joint gives way in one of four physical ways: a rivet can rip straight out through the plate edge, the plate can snap along the perforated line of holes, the rivet shanks can slice across like scissors at the interface between plates, or the hard shank can squash the hole wall into an oval until the joint goes loose. Every riveted-joint calculation is simply the math translation of those four physical failure mechanisms.
+
+Let $d$ be the **rivet hole diameter**, $t$ the main plate thickness, $p$ the pitch, and $n$ the number of rivets per pitch length (on one side of the seam for a butt joint). The four failure modes and their resisting loads per pitch length are *(Khurmi Ch. 9, pp. 290-292; Llovido Sec. S, pp. 2-4)*:
+
+1. **Tearing of the plate at an edge (margin failure).** The rivet pushes out the metal plug ahead of it. Setting the margin to $m = 1.5d$ prevents this mode in practice, so it is checked geometrically rather than by a separate stress formula.
+2. **Tearing of the plate across a row of rivets.** Across one pitch width $p$, one hole of diameter $d$ removes metal so the net resisting cross-section is $A_t = (p - d)\,t$. The pull required to tear the plate is:
 
 $$P_t = (p - d)\,t\,\sigma_t$$
 
-3. **Shearing of the rivets.** Single shear in a lap joint and a single-strap butt joint; double shear in a double-strap butt joint:
+3. **Shearing of the rivets.** Each rivet resists sliding across its circular cross-section $\frac{\pi}{4}d^2$ on one plane in a lap or single-strap butt joint (**single shear**), or on two planes in a double-strap butt joint (**double shear**). Because imperfect load sharing and slight shank bending prevent both planes from reaching peak shear simultaneously in real boilers and bridges, codes reduce the theoretical double-shear factor of $2$ to **$1.875$** under the Indian Boiler Regulations (I.B.R.) and **$1.75$** in structural steel work:
 
-$$P_s = n\,\tfrac{\pi}{4}d^2\tau \;\text{(single)}, \quad n \times 2 \times \tfrac{\pi}{4}d^2\tau \;\text{(double, theory)}, \quad n \times 1.875 \times \tfrac{\pi}{4}d^2\tau \;\text{(double, I.B.R.)}$$
+$$P_s = n\,\frac{\pi}{4}d^2\tau \;\text{(single shear)}$$
 
-4. **Crushing (bearing) of rivet or plate.** The hole becomes oval and the joint slackens; the area is the projected area $d\,t$:
+$$P_s = 2\,n\,\frac{\pi}{4}d^2\tau \;\text{(double shear, theory)} \qquad P_s = 1.875\,n\,\frac{\pi}{4}d^2\tau \;\text{(double shear, I.B.R.)}$$
+
+4. **Crushing (bearing) of the rivet or plate.** The cylindrical shank presses against the semicircular wall of the hole and elongates the hole into an oval. Although stress varies around the arc, engineering design uses the uniform **projected area** $d\,t$ per rivet against the main plate:
 
 $$P_c = n\,d\,t\,\sigma_c$$
 
-![[15.2-08-tearing-failures.png|480]]
-*Figs. 9.13 and 9.14. Tearing at an edge (prevented by the margin) and tearing across the row, through the net width $p - d$. (Khurmi Ch. 9, p. 290)*
+![[15.2-08-tearing-failures.webp|480]]
+*Figs. 9.13 and 9.14. Tearing at an edge (prevented by $m = 1.5d$) and tearing across a row of rivets through net width $p - d$. (Khurmi Ch. 9, p. 290)*
 
-![[15.2-09-shearing-of-rivets.png|420]]
-*Figs. 9.15 and 9.16. Rivets shear on one plane in a lap or single-strap joint and on two planes in a double-strap butt joint. (Khurmi Ch. 9, p. 291)*
+![[15.2-09-shearing-of-rivets.webp|420]]
+*Figs. 9.15 and 9.16. Rivets shear on one plane in a lap or single-strap butt joint and on two planes in a double-strap butt joint. (Khurmi Ch. 9, p. 291)*
 
-![[15.2-10-crushing-of-rivet.png|260]]
-*Fig. 9.17. Crushing of a rivet: the hole is pushed oval. (Khurmi Ch. 9, p. 292)*
+![[15.2-10-crushing-of-rivet.webp|260]]
+*Fig. 9.17. Crushing (bearing) failure: the rivet presses the hole into an oval over projected area $d\,t$. (Khurmi Ch. 9, p. 292)*
 
-> [!info] Strength and efficiency of a joint
-> The **strength** of a joint is the **least of $P_t$, $P_s$ and $P_c$**: the pull at which it first fails. For a continuous seam (a boiler) it is worked per pitch length; for a short joint, over the whole plate width.
+### 4.1 Joint strength and finite-width plates
+
+> [!info] Strength and efficiency of a riveted joint
+> The **strength** of a riveted joint is the **least of $P_t$, $P_s$, and $P_c$**, because the joint fails as soon as its weakest mode reaches its limit.
 >
-> The **efficiency** is the strength of the joint over the strength of the **unriveted solid plate**, $P = p\,t\,\sigma_t$:
+> The **efficiency** $\eta$ is the ratio of the joint strength to the tensile strength of the **unpunched solid plate** of the same width ($P = p\,t\,\sigma_t$ per pitch):
 >
-> $$\eta = \frac{\text{least of } P_t,\ P_s,\ P_c}{p\,t\,\sigma_t}$$
+> $$\eta = \frac{\min(P_t,\ P_s,\ P_c)}{p\,t\,\sigma_t}$$
 >
-> *(Khurmi Ch. 9, pp. 292-293)*
+> *(Khurmi Ch. 9, pp. 292-293; Llovido Sec. S, p. 4)*
+
+When a problem specifies a **finite plate width** $L$ holding $n$ rivets in a single row (common in Philippine ME board exams and AERC handouts) instead of a repeating pitch $p$, replace $p$ by $L$ and subtract all $n$ holes across the tearing plane *(AERC Day 35, p. 7)*:
+
+$$F_u = S_t\,t\,L, \qquad F_t = S_t\,t\,(L - nD), \qquad F_s = S_s\,n\,\frac{\pi}{4}D^2, \qquad F_b = S_b\,n\,t\,D, \qquad \eta = \frac{\min(F_t,\,F_s,\,F_b)}{F_u}$$
+
+Here $D$ is the driven rivet hole diameter, $S_t$ is allowable tensile stress, $S_s$ is allowable shear stress, and $S_b$ is allowable bearing (crushing) stress.
 
 > [!tip] Quick fact
-> The number of rivets taken in shear and in crushing is the same $n$. In double shear, crushing still uses one projected area $d\,t$ per rivet against the main plate.
+> **Two critical counting rules:**
+> 1. The same rivet count $n$ appears in both $P_s$ and $P_c$. Even in double shear, crushing still uses **one** projected area $d\,t$ per rivet against the main plate (not $2dt$).
+> 2. Efficiency cannot exceed $(p - d)/p$ (or $(L - nD)/L$ for a finite plate), because drilling holes always reduces the solid plate cross-section. *(Khurmi Ch. 9, pp. 292-293)*
 
 > [!example] Worked Example 1. Rupture load and working stresses (Khurmi Example 9.1)
-> A double riveted lap joint joins 15 mm plates with 25 mm rivets at 75 mm pitch. Ultimate stresses: 400 MPa tension, 320 MPa shear, 640 MPa crushing. Find the least force per pitch that ruptures the joint, and the actual stresses at a factor of safety of 4. *(Khurmi Ch. 9, p. 293)*
+> A double riveted lap joint joins 15 mm plates with 25 mm rivets at 75 mm pitch. Ultimate stresses are 400 MPa in tension, 320 MPa in shear, and 640 MPa in crushing. Find the minimum force per pitch that ruptures the joint, and the actual working stresses at a factor of safety of 4. *(Khurmi Ch. 9, p. 293)*
 >
-> **1. Ultimate resistances ($n = 2$, single shear)**
+> **Basis.** Double riveted lap joint gives $n = 2$ rivets per pitch in single shear; rivet diameter is used directly as $d = 25\text{ mm}$.
 >
-> $P_{tu} = (75 - 25)(15)(400) = 300\,000$ N
+> **1. Ultimate resistances per pitch**
 >
-> $P_{su} = 2 \times \frac{\pi}{4}(25)^2(320) = 314\,200$ N
+> $$P_{tu} = (p - d)\,t\,\sigma_{tu} = (75 - 25)(15)(400) = 300\,000\text{ N} = 300\text{ kN}$$
 >
-> $P_{cu} = 2 \times 25 \times 15 \times 640 = 480\,000$ N
+> $$P_{su} = n\,\frac{\pi}{4}d^2\tau_u = 2 \times \frac{\pi}{4}(25)^2(320) = 314\,159\text{ N} \approx 314.2\text{ kN}$$
 >
-> Least: **300 kN** (tearing)
+> $$P_{cu} = n\,d\,t\,\sigma_{cu} = 2(25)(15)(640) = 480\,000\text{ N} = 480\text{ kN}$$
 >
-> **2. Working stresses at F.S. 4**
+> The minimum rupture load is **$300\text{ kN}$** (plate tearing governs).
 >
-> Safe load $= 300\,000/4 = 75\,000$ N
+> **2. Safe working load and actual stresses at $\text{F.S.} = 4$**
 >
-> $\sigma_t = 75\,000/750 = 100$ MPa; $\tau = 75\,000/982 = 76.4$ MPa; $\sigma_c = 75\,000/750 = 100$ MPa
+> $$P_{\text{safe}} = \frac{300\,000}{4} = 75\,000\text{ N}$$
+>
+> $$\sigma_t = \frac{P_{\text{safe}}}{(p - d)\,t} = \frac{75\,000}{(75 - 25)(15)} = \frac{75\,000}{750} = 100\text{ MPa}$$
+>
+> $$\tau = \frac{P_{\text{safe}}}{n\,\frac{\pi}{4}d^2} = \frac{75\,000}{2 \times \frac{\pi}{4}(25)^2} = \frac{75\,000}{981.75} = 76.4\text{ MPa}$$
+>
+> $$\sigma_c = \frac{P_{\text{safe}}}{n\,d\,t} = \frac{75\,000}{2(25)(15)} = \frac{75\,000}{750} = 100\text{ MPa}$$
 >
 > > [!success] Answer
-> > Rupture at 300 kN per pitch; working stresses 100, 76.4 and 100 MPa.
+> > Rupture load = **300 kN** per pitch (tearing); working stresses = **100 MPa** (tension), **76.4 MPa** (shear), and **100 MPa** (crushing).
 
-> [!example] Worked Example 2. Efficiencies of two lap joints (Khurmi Example 9.2)
-> 6 mm plates, 20 mm rivets; $\sigma_t = 120$, $\tau = 90$, $\sigma_c = 180$ MPa. (1) Single riveted lap, pitch 50 mm. (2) Double riveted lap, pitch 65 mm. *(Khurmi Ch. 9, pp. 293-295)*
+> [!example] Worked Example 2. Efficiencies of single and double riveted lap joints (Khurmi Example 9.2)
+> Plates of 6 mm thickness are joined with 20 mm rivets. Allowable stresses are $\sigma_t = 120\text{ MPa}$, $\tau = 90\text{ MPa}$, and $\sigma_c = 180\text{ MPa}$. Find the efficiency of (1) a single riveted lap joint with 50 mm pitch and (2) a double riveted lap joint with 65 mm pitch. *(Khurmi Ch. 9, pp. 293-295)*
 >
-> **1. Single riveted ($n = 1$)**
+> **Basis.** Lap joints operate in single shear; $n = 1$ for single riveted and $n = 2$ for double riveted.
 >
-> $P_t = (50 - 20)(6)(120) = 21\,600$; $P_s = \frac{\pi}{4}(20)^2(90) = 28\,274$; $P_c = 20 \times 6 \times 180 = 21\,600$ N
+> **1. Single riveted lap joint ($n = 1$, $p = 50\text{ mm}$)**
 >
-> $\eta = 21\,600/(50 \times 6 \times 120) = 21\,600/36\,000 = 0.60$
+> $$P_t = (50 - 20)(6)(120) = 21\,600\text{ N}$$
 >
-> **2. Double riveted ($n = 2$)**
+> $$P_s = 1 \times \frac{\pi}{4}(20)^2(90) = 28\,274\text{ N}$$
 >
-> $P_t = (65 - 20)(6)(120) = 32\,400$; $P_s = 56\,549$; $P_c = 43\,200$ N
+> $$P_c = 1(20)(6)(180) = 21\,600\text{ N}$$
 >
-> $\eta = 32\,400/(65 \times 6 \times 120) = 32\,400/46\,800 = 0.692$
+> $$P_{\text{solid}} = p\,t\,\sigma_t = (50)(6)(120) = 36\,000\text{ N}$$
+>
+> $$\eta_1 = \frac{21\,600}{36\,000} = 0.60 = 60.0\%$$
+>
+> **2. Double riveted lap joint ($n = 2$, $p = 65\text{ mm}$)**
+>
+> $$P_t = (65 - 20)(6)(120) = 32\,400\text{ N}$$
+>
+> $$P_s = 2 \times \frac{\pi}{4}(20)^2(90) = 56\,549\text{ N}$$
+>
+> $$P_c = 2(20)(6)(180) = 43\,200\text{ N}$$
+>
+> $$P_{\text{solid}} = (65)(6)(120) = 46\,800\text{ N}$$
+>
+> $$\eta_2 = \frac{32\,400}{46\,800} = 0.6923 = 69.2\%$$
 >
 > > [!success] Answer
-> > 60% and 69.2%.
+> > Single riveted efficiency = **60.0%**; double riveted efficiency = **69.2%**.
 
-> [!example] Worked Example 3. Double strap butt joint (Khurmi Example 9.3)
-> Double riveted double cover butt joint, 20 mm plates, 25 mm rivets at 100 mm pitch; $\sigma_t = 120$, $\tau = 100$, $\sigma_c = 150$ MPa; double shear taken as twice single shear. *(Khurmi Ch. 9, p. 295)*
+> [!example] Worked Example 3. Double riveted double strap butt joint (Khurmi Example 9.3)
+> A double riveted double cover butt joint joins 20 mm plates with 25 mm rivets at 100 mm pitch. Allowable stresses are $\sigma_t = 120\text{ MPa}$, $\tau = 100\text{ MPa}$, and $\sigma_c = 150\text{ MPa}$. Taking double shear as twice single shear, find the joint efficiency. *(Khurmi Ch. 9, p. 295)*
 >
-> $P_t = (100 - 25)(20)(120) = 180\,000$ N
+> **Basis.** Equal double straps give $n = 2$ rivets per pitch on each side of the butt seam, in double shear with factor 2.
 >
-> $P_s = 2 \times 2 \times \frac{\pi}{4}(25)^2(100) = 196\,350$ N
+> **1. Three resisting loads per pitch**
 >
-> $P_c = 2 \times 25 \times 20 \times 150 = 150\,000$ N
+> $$P_t = (100 - 25)(20)(120) = 180\,000\text{ N}$$
 >
-> $\eta = 150\,000/(100 \times 20 \times 120) = 150\,000/240\,000 = 0.625$
+> $$P_s = 2 \times 2 \times \frac{\pi}{4}(25)^2(100) = 196\,350\text{ N}$$
+>
+> $$P_c = 2(25)(20)(150) = 150\,000\text{ N}$$
+>
+> **2. Efficiency**
+>
+> $$P_{\text{solid}} = (100)(20)(120) = 240\,000\text{ N}$$
+>
+> $$\eta = \frac{150\,000}{240\,000} = 0.625 = 62.5\%$$
 >
 > > [!success] Answer
-> > 62.5%; crushing governs.
+> > Efficiency = **62.5%**; rivet/plate crushing governs.
+
+> [!example] Worked Example 4. Finite-width single riveted lap joint with hole clearance (AERC Day 35, p. 8)
+> Consider a 304.8 mm wide section of a single riveted lap joint made with 6.35 mm plates and 6 rivets of 15.87 mm diameter. Rivet holes are 1.58 mm larger in diameter than the rivets. Design stresses are $S_s = 589\text{ kg/cm}^2$ in shear, $S_b = 1406\text{ kg/cm}^2$ in bearing, and $S_t = 703\text{ kg/cm}^2$ in tension. Calculate: (A) solid unpunched plate capacity, (B) plate tearing capacity, (C) rivet shearing capacity, (D) rivet bearing capacity, and (E) joint efficiency. *(AERC Day 35, p. 8)*
+>
+> **Basis.** Convert all dimensions to centimetres to match $\text{kg/cm}^2$ (kilogram-force per square centimetre): $L = 30.48\text{ cm}$, $t = 0.635\text{ cm}$. After driving, each rivet fills the hole, so $D = 15.87 + 1.58 = 17.45\text{ mm} = 1.745\text{ cm}$ for all three failure modes.
+>
+> **1. Unpunched solid plate capacity**
+>
+> $$F_u = S_t\,t\,L = (703)(0.635)(30.48) = 13\,606.4\text{ kg}$$
+>
+> **2. Plate tearing capacity across 6 holes**
+>
+> $$F_t = S_t\,t\,(L - nD) = (703)(0.635)\bigl(30.48 - 6(1.745)\bigr) = (446.405)(20.01) = 8\,932.6\text{ kg}$$
+>
+> **3. Rivet shearing capacity (6 rivets, single shear)**
+>
+> $$F_s = S_s\,n\,\frac{\pi}{4}D^2 = (589)(6)\frac{\pi}{4}(1.745)^2 = 8\,451.8\text{ kg}$$[^aerc35]
+>
+> **4. Rivet bearing (crushing) capacity**
+>
+> $$F_b = S_b\,n\,t\,D = (1406)(6)(0.635)(1.745) = 9\,347.7\text{ kg}$$
+>
+> **5. Joint efficiency**
+>
+> $$\eta = \frac{\min(F_t,\,F_s,\,F_b)}{F_u} = \frac{8\,451.8}{13\,606.4} = 0.6212 = 62.1\%$$
+>
+> > [!success] Answer
+> > (A) $F_u = \mathbf{13\,606.4\text{ kg}}$, (B) $F_t = \mathbf{8\,932.6\text{ kg}}$, (C) $F_s = \mathbf{8\,451.8\text{ kg}}$ (governs), (D) $F_b = \mathbf{9\,347.7\text{ kg}}$, (E) $\eta = \mathbf{62.1\%}$.
+
+![[15.2-17-finite-plate-aerc-joint.webp|520]]
+*Finite-width single riveted lap joint for Worked Example 4 ($L = 304.8\text{ mm}$, $t = 6.35\text{ mm}$, $n = 6$ rivets, driven hole diameter $D = 17.45\text{ mm}$). (Based on AERC Day 35, pp. 7-8)*
 
 ## 5. Boiler joints (Indian Boiler Regulations)
 
-A boiler shell has a **longitudinal joint**, which closes each ring and is made as a **double strap butt joint**, and **circumferential joints**, which join the rings end to end and are made as **lap joints**. The longitudinal joints of successive rings are staggered. *(Khurmi Ch. 9, pp. 295-296)*
+A cylindrical steam boiler shell is built by rolling flat steel plates into circular rings and riveting the rings together. Each ring has a **longitudinal seam** running parallel to the cylinder axis, and adjacent rings meet at **circumferential (girth) seams** running around the circle. From [[Combined Loadings and Thin-Walled Pressure Vessels]] and [[Pressure Vessels]], internal pressure $P$ creates a hoop stress $\sigma_h = PD/(2t)$ across the longitudinal seam that is **twice** the axial stress $\sigma_L = PD/(4t)$ across the circumferential seam. Boiler makers therefore build longitudinal seams as high-efficiency **double-strap butt joints** and stagger them from ring to ring, whereas circumferential seams carry only half the stress and use simpler **lap joints** *(Khurmi Ch. 9, pp. 295-296)*.
 
-**Assumptions** in designing boiler joints *(Khurmi Ch. 9, p. 296)*: the load is shared equally by all rivets; tensile stress is uniform over the metal between rivets; shear and crushing stresses are uniform; there is no bending in the rivets; the holes do not weaken the member; the rivet fills the hole; friction between plates is neglected.
+**Standard design assumptions** *(Khurmi Ch. 9, p. 296)*: load is shared equally among all rivets; tensile stress is uniform across the net plate between holes; shear and crushing stresses are uniform over their resisting areas; rivets carry no bending; holes do not introduce stress concentration; driven rivets fill their holes completely; and friction between clamped plates is neglected as an extra safety margin.
 
-![[15.2-11-boiler-long-and-circ-joints.png|480]]
+![[15.2-11-boiler-long-and-circ-joints.webp|480]]
 *Fig. 9.18. A triple riveted butt joint on the longitudinal seam meeting a double riveted zig-zag lap joint on the circumferential seam. (Khurmi Ch. 9, p. 300)*
 
 ### 5.1 Longitudinal butt joint: the I.B.R. procedure
 
 *(Khurmi Ch. 9, pp. 296-299)*
 
-1. **Shell thickness** by the thin-shell formula plus 1 mm corrosion allowance:
+1. **Shell thickness** from thin-shell hoop stress plus a **1 mm corrosion allowance** so rusting over service life does not thin the wall below safe limits:
    $$t = \frac{P\,D}{2\sigma_t\eta_l} + 1\text{ mm}$$
-   The shell should not be thinner than 7 mm. Take $\eta_l$ from Table 9.1; I.B.R. allows at most 85% for the best joint, and a factor of safety of at least 4 (Table 9.2 gives 4 to 4.75).
-2. **Rivet hole diameter** by **Unwin's formula**, $d = 6\sqrt{t}$ (mm), when $t > 8$ mm. For thinner plates, equate shearing and crushing resistance. Never let $d < t$ (danger of crushing the punch). Round up to a standard hole (Table 9.3).
-3. **Pitch** by equating tearing to shearing resistance, $P_t = P_s$. It must be at least $2d$, and not more than the I.B.R. maximum:
-   $$p_{max} = C\,t + 41.28\text{ mm}$$
-   with $C$ from Table 9.5. If the calculated $p$ exceeds $p_{max}$, use $p_{max}$.
-4. **Back pitch** (distance between rows): $0.33p + 0.67d$ for zig-zag and $2d$ for chain riveting when the rows have equal numbers of rivets. When the outer rows have half as many rivets and the inner rows are zig-zag: $0.2p + 1.15d$ between the outer row and the next, and $0.165p + 0.67d$ between full rows.
-5. **Strap thickness** (not less than 10 mm): $t_1 = 0.625t$ for double straps of equal width, chain riveted; $t_1 = 0.625t\,\dfrac{p - d}{p - 2d}$ when alternate rivets in the outer rows are left out; for unequal straps, $0.75t$ for the wide inside strap and $0.625t$ for the narrow outside strap. (Single strap: $1.125t$.)
-6. **Margin** $m = 1.5d$.
+   Never take shell thickness less than **7 mm**. Estimate initial efficiency $\eta_l$ from Table 9.1; the I.B.R. caps allowable joint efficiency at **85%** for the best commercial seam and requires a factor of safety of at least **4** (Table 9.2 lists 4 to 4.75).
+2. **Rivet hole diameter** by **Unwin's formula** when $t > 8\text{ mm}$:
+   $$d = 6\sqrt{t}\text{ (mm)}$$
+   For thin plates ($t \le 8\text{ mm}$), Unwin's rule gives an oversized rivet that crushes the plate before shearing, so instead find $d$ by equating shearing resistance to crushing resistance ($P_s = P_c$). Never allow $d < t$, or the punch risks crushing during hole making. Round $d$ up to the next standard hole diameter (Table 9.3).
+3. **Pitch** by balancing plate tearing against rivet shearing ($P_t = P_s$). To preserve die clearance while keeping the caulked edge steam-tight between rivets, enforce $2d \le p \le p_{\max}$, where the I.B.R. maximum pitch is:
+   $$p_{\max} = C\,t + 41.28\text{ mm}$$
+   with $C$ from Table 9.5. If the balanced pitch exceeds $p_{\max}$, cut it down to $p_{\max}$.
+4. **Back pitch** (row-to-row spacing):
+   - Equal rivets per row: $p_b = 0.33p + 0.67d$ (zig-zag) or $p_b = 2d$ (chain).
+   - Halved outer row with zig-zag inner rows: $p_b = 0.2p + 1.15d$ between the outer row and the next row, and $p_b = 0.165p + 0.67d$ between full inner rows.
+5. **Strap thickness** (minimum **10 mm** in I.B.R. boiler practice; empirical factors keep the straps from tearing before the main plate):
+   - Double equal straps, chain riveted: $t_1 = 0.625t$.
+   - Double equal straps with alternate outer rivets omitted: $t_1 = 0.625t\,\dfrac{p - d}{p - 2d}$.
+   - Double unequal straps: wide inside strap $t_1 = 0.75t$, narrow outside strap $t_2 = 0.625t$.
+   - Single strap: $t_1 = 1.125t$.
+6. **Margin**: $m = 1.5d$.
 
 | Rivets per pitch length | Lap joint | Butt, single strap | Butt, double strap |
 |---|---|---|---|
@@ -240,7 +357,7 @@ A boiler shell has a **longitudinal joint**, which closes each ring and is made 
 | 4 | 4.17 | | 5.52 |
 | 5 | | | 6.00 |
 
-*Table 9.5. Values of the constant $C$ in $p_{max} = Ct + 41.28$. (Khurmi Ch. 9, p. 298)*
+*Table 9.5. Constant $C$ in the I.B.R. maximum pitch formula $p_{\max} = Ct + 41.28\text{ mm}$. (Khurmi Ch. 9, p. 298)*
 
 | Joint | Lap, efficiency % | Double strap butt, efficiency % |
 |---|---|---|
@@ -249,393 +366,547 @@ A boiler shell has a **longitudinal joint**, which closes each ring and is made 
 | Triple riveted | 72 to 80 | 80 to 90 |
 | Quadruple riveted | | 85 to 94 |
 
-*Table 9.1. Efficiencies of commercial boiler joints. (Khurmi Ch. 9, p. 296)*
+*Table 9.1. Typical efficiencies of commercial boiler joints. (Khurmi Ch. 9, p. 296)*
 
 > [!tip] Quick fact
-> Standard rivet hole sizes in Table 9.3 are the rivet size plus 1 mm up to 24 mm (13, 15, 17, 19, 21, 23, 25), then plus 1.5 mm (28.5, 31.5, 34.5, 37.5) and more for the largest sizes. A 22 mm rivet goes in a 23 mm hole. *(Khurmi Ch. 9, p. 297)*
+> **Standard rivet-hole increments (Table 9.3):** Up to 24 mm rivet shanks, the standard hole is **1 mm larger** than the shank (13, 15, 17, 19, 21, 23, 25 mm). Above 24 mm, the hole is **1.5 mm larger** (28.5, 31.5, 34.5, 37.5 mm) and slightly larger still for the biggest rivets. A 22 mm rivet goes in a 23 mm hole. *(Khurmi Ch. 9, p. 297)*
 
-> [!example] Worked Example 4. Zig-zag lap joint for 13 mm plates (Khurmi Example 9.4)
-> Double riveted zig-zag lap joint, 13 mm plates; $\sigma_t = 80$, $\tau = 60$, $\sigma_c = 120$ MPa. Design it, state how it fails and find its efficiency. *(Khurmi Ch. 9, pp. 301-302)*
->
-> **1. Rivet**
->
-> $d = 6\sqrt{13} = 21.6$ mm; standard hole **23 mm** (rivet 22 mm)
->
-> **2. Pitch ($n = 2$, single shear)**
->
-> $P_s = 2 \times \frac{\pi}{4}(23)^2(60) = 49\,864$ N
->
-> $(p - 23)(13)(80) = 49\,864$, so $p = 71$ mm
->
-> $p_{max} = 2.62 \times 13 + 41.28 = 75.3$ mm > 71, so **$p = 71$ mm**
->
-> **3. Back pitch and margin**
->
-> $p_b = 0.33(71) + 0.67(23) = 38.8$, use 40 mm; $m = 1.5 \times 23 = 34.5$, use 35 mm
->
-> **4. Failure and efficiency**
->
-> $P_t = (71 - 23)(13)(80) = 49\,920$; $P_s = 49\,864$; $P_c = 2 \times 23 \times 13 \times 120 = 71\,760$ N
->
-> $\eta = 49\,864/(71 \times 13 \times 80) = 49\,864/73\,840 = 0.675$
->
-> > [!success] Answer
-> > Rivet 22 mm in 23 mm holes, $p = 71$, $p_b = 40$, $m = 35$ mm; fails by shearing of the rivets; efficiency 67.5%.
+> [!tip] Quick fact
+> **I.B.R. hard limits:** Minimum boiler shell thickness = **7 mm**; corrosion allowance = **+1 mm**; maximum permitted joint efficiency = **85%**; minimum factor of safety = **4**; double-shear factor = **1.875**; minimum strap thickness = **10 mm** (though textbook exercises occasionally report unrounded $0.625t$ on thin plates). *(Khurmi Ch. 9, pp. 296-299)*
 
-> [!example] Worked Example 5. Thin plates: diameter from shear = crushing (Khurmi Example 9.5)
-> Triple riveted zig-zag lap joint, 7 mm plates; $\sigma_t = 90$, $\tau = 60$, $\sigma_c = 120$ MPa. *(Khurmi Ch. 9, pp. 303-304)*
+> [!example] Worked Example 5. Zig-zag lap joint for 13 mm plates (Khurmi Example 9.4)
+> Design a double riveted zig-zag lap joint for 13 mm plates with $\sigma_t = 80\text{ MPa}$, $\tau = 60\text{ MPa}$, and $\sigma_c = 120\text{ MPa}$. State how the joint fails and find its efficiency. *(Khurmi Ch. 9, pp. 301-302)*
 >
-> **1. Rivet ($t < 8$ mm, $n = 3$)**
+> **Basis.** $t = 13\text{ mm} > 8\text{ mm}$ allows Unwin's formula; double riveted lap gives $n = 2$ in single shear with $C = 2.62$ (Table 9.5).
 >
-> $3 \times \frac{\pi}{4}d^2(60) = 3\,d\,(7)(120)$, so $d = 17.8$ mm; standard hole **19 mm** (rivet 18)
+> **1. Rivet hole diameter**
+>
+> $$d = 6\sqrt{t} = 6\sqrt{13} = 21.63\text{ mm} \;\Rightarrow\; \text{use standard hole } d = 23\text{ mm (22 mm rivet)}$$
 >
 > **2. Pitch**
 >
-> $630(p - 19) = 3 \times \frac{\pi}{4}(19)^2(60) = 51\,040$, so $p = 100$ mm
+> $$P_s = 2 \times \frac{\pi}{4}(23)^2(60) = 49\,857\text{ N}$$
 >
-> $p_{max} = 3.47 \times 7 + 41.28 = 65.6$ mm; use **$p = 66$ mm**
+> $$(p - 23)(13)(80) = 49\,857 \;\Rightarrow\; p = 70.94\text{ mm} \;\Rightarrow\; \text{take } p = 71\text{ mm}$$
+>
+> $$p_{\max} = 2.62(13) + 41.28 = 75.34\text{ mm} > 71\text{ mm} \;\Rightarrow\; \text{adopt } p = 71\text{ mm}$$
+>
+> **3. Back pitch and margin**
+>
+> $$p_b = 0.33(71) + 0.67(23) = 38.84\text{ mm} \;\Rightarrow\; \text{use } 40\text{ mm}$$
+>
+> $$m = 1.5(23) = 34.5\text{ mm} \;\Rightarrow\; \text{use } 35\text{ mm}$$
+>
+> **4. Failure mode and efficiency**
+>
+> $$P_t = (71 - 23)(13)(80) = 49\,920\text{ N}$$
+>
+> $$P_s = 49\,857\text{ N}$$
+>
+> $$P_c = 2(23)(13)(120) = 71\,760\text{ N}$$
+>
+> $$\eta = \frac{49\,857}{(71)(13)(80)} = \frac{49\,857}{73\,840} = 0.6752 = 67.5\%$$
+>
+> > [!success] Answer
+> > 22 mm rivets in 23 mm holes, $p = 71\text{ mm}$, $p_b = 40\text{ mm}$, $m = 35\text{ mm}$; fails by **rivet shearing** at **67.5%** efficiency.
+
+> [!example] Worked Example 6. Thin plates: diameter from shear = crushing (Khurmi Example 9.5)
+> Design a triple riveted zig-zag lap joint for 7 mm plates with $\sigma_t = 90\text{ MPa}$, $\tau = 60\text{ MPa}$, and $\sigma_c = 120\text{ MPa}$. *(Khurmi Ch. 9, pp. 303-304)*
+>
+> **Basis.** Because $t = 7\text{ mm} \le 8\text{ mm}$, equate $P_s = P_c$ instead of using Unwin's formula; $n = 3$ in single shear, $C = 3.47$ (Table 9.5).
+>
+> **1. Rivet hole diameter**
+>
+> $$3 \times \frac{\pi}{4}d^2(60) = 3\,d\,(7)(120) \;\Rightarrow\; d = \frac{4(7)(120)}{\pi(60)} = 17.83\text{ mm} \;\Rightarrow\; \text{standard hole } d = 19\text{ mm (18 mm rivet)}$$
+>
+> **2. Pitch**
+>
+> $$P_s = 3 \times \frac{\pi}{4}(19)^2(60) = 51\,035\text{ N}$$
+>
+> $$(p - 19)(7)(90) = 51\,035 \;\Rightarrow\; p = 100.0\text{ mm}$$
+>
+> $$p_{\max} = 3.47(7) + 41.28 = 65.57\text{ mm} < 100.0\text{ mm} \;\Rightarrow\; \text{adopt } p = 66\text{ mm}$$
 >
 > **3. Back pitch**
 >
-> $p_b = 0.33(66) + 0.67(19) = 34.5$ mm
+> $$p_b = 0.33(66) + 0.67(19) = 34.51\text{ mm} \approx 34.5\text{ mm}$$
 >
-> **4. Failure**
+> **4. Governing failure mode**
 >
-> $P_t = (66 - 19)(7)(90) = 29\,610$; $P_s = 51\,040$; $P_c = 47\,880$ N: tearing governs
+> $$P_t = (66 - 19)(7)(90) = 29\,610\text{ N}, \qquad P_s = 51\,035\text{ N}, \qquad P_c = 3(19)(7)(120) = 47\,880\text{ N}$$
 >
-> > [!success] Answer
-> > Rivet 18 mm (hole 19), $p = 66$ mm, $p_b = 34.5$ mm; the joint fails by tearing of the plate.
-
-The lesson: when $p_{max}$ cuts the pitch, tearing becomes the weak mode, and the joint is less efficient than the "balanced" design.
-
-> [!example] Worked Example 6. Single riveted double strap butt joint (Khurmi Example 9.6)
-> 10 mm plates; $\sigma_t = 80$, $\tau = 60$ MPa. *(Khurmi Ch. 9, pp. 304-305)*
->
-> $d = 6\sqrt{10} = 18.97$; hole **19 mm** (rivet 18)
->
-> $P_s = 1 \times 1.875 \times \frac{\pi}{4}(19)^2(60) = 31\,900$ N
->
-> $800(p - 19) = 31\,900$, so $p = 58.9$; $p_{max} = 1.75 \times 10 + 41.28 = 58.8$; take $p = 60$ mm
->
-> Straps $t_1 = 0.625 \times 10 = 6.25$ mm
->
-> $P_t = (60 - 19)(10)(80) = 32\,800$ N; $\eta = 31\,900/(60 \times 10 \times 80) = 0.665$
+> Tearing governs because cutting the pitch down to $p_{\max}$ reduces net plate width.
 >
 > > [!success] Answer
-> > Rivet 18 mm, $p = 60$ mm, straps 6.25 mm, efficiency 66.5%.
+> > 18 mm rivets (19 mm holes), $p = 66\text{ mm}$, $p_b = 34.5\text{ mm}$; fails by **plate tearing**.
 
-> [!example] Worked Example 7. Longitudinal seam of a boiler (Khurmi Example 9.7)
-> Double riveted double strap butt joint for a boiler 1.5 m in diameter at 0.95 MPa; $\eta_l = 75\%$; $\sigma_t = 90$, $\sigma_c = 140$, $\tau = 56$ MPa. *(Khurmi Ch. 9, pp. 305-306)*
+Whenever $p_{\max}$ forces the pitch below its balanced value, tearing becomes the weakest mode and the joint drops below its balanced efficiency.
+
+> [!example] Worked Example 7. Single riveted double strap butt joint (Khurmi Example 9.6)
+> Design a single riveted double strap butt joint for 10 mm plates with $\sigma_t = 80\text{ MPa}$ and $\tau = 60\text{ MPa}$. *(Khurmi Ch. 9, pp. 304-305)*
 >
-> **1. Shell**
+> **Basis.** $t = 10\text{ mm} > 8\text{ mm}$; $n = 1$ rivet per pitch in double shear with I.B.R. factor 1.875 and $C = 1.75$ (Table 9.5).
 >
-> $t = \dfrac{0.95 \times 1500}{2 \times 90 \times 0.75} + 1 = 11.6$, use **12 mm**
+> **1. Rivet hole diameter**
 >
-> **2. Rivet**
+> $$d = 6\sqrt{10} = 18.97\text{ mm} \;\Rightarrow\; \text{standard hole } d = 19\text{ mm (18 mm rivet)}$$
 >
-> $d = 6\sqrt{12} = 20.8$; hole **21 mm** (rivet 20)
+> **2. Pitch**
 >
-> **3. Pitch ($n = 2$, 1.875 double shear)**
+> $$P_s = 1 \times 1.875 \times \frac{\pi}{4}(19)^2(60) = 31\,897\text{ N}$$
 >
-> $P_s = 2 \times 1.875 \times \frac{\pi}{4}(21)^2(56) = 72\,740$ N
+> $$(p - 19)(10)(80) = 31\,897 \;\Rightarrow\; p = 58.87\text{ mm}$$
 >
-> $1080(p - 21) = 72\,740$, so $p = 88.3$
+> $$p_{\max} = 1.75(10) + 41.28 = 58.78\text{ mm} \;\Rightarrow\; \text{book adopts } p = 60\text{ mm}$$
 >
-> $p_{max} = 3.5 \times 12 + 41.28 = 83.3$; use **$p = 84$ mm**
+> **3. Strap thickness and efficiency**
 >
-> **4. Back pitch, straps, margin**
+> $$t_1 = 0.625(10) = 6.25\text{ mm}$$
 >
-> $p_b = 0.33(84) + 0.67(21) = 41.8$, use 42 mm; $t_1 = 0.625 \times 12 = 7.5$ mm; $m = 31.5$, use 32 mm
+> $$P_t = (60 - 19)(10)(80) = 32\,800\text{ N}$$
 >
-> **5. Check**
->
-> $P_t = (84 - 21)(12)(90) = 68\,040$; $P_c = 2 \times 21 \times 12 \times 140 = 70\,560$ N
->
-> $\eta = 68\,040/(84 \times 12 \times 90) = 0.75$
+> $$\eta = \frac{31\,897}{(60)(10)(80)} = \frac{31\,897}{48\,000} = 0.6645 = 66.5\%$$
 >
 > > [!success] Answer
-> > $t = 12$, rivet 20 (hole 21), $p = 84$, $p_b = 42$, straps 7.5, $m = 32$ mm; efficiency 75%, as required.
+> > 18 mm rivets (19 mm holes), $p = 60\text{ mm}$, straps $6.25\text{ mm}$, efficiency **66.5%**.
 
-> [!example] Worked Example 8. Triple riveted boiler seam, outer row halved (Khurmi Example 9.9)
-> Longitudinal joint for a 1.25 m boiler at 2.5 MPa; ultimate 420 MPa tension, 650 MPa crushing, 300 MPa shear; $\eta_l = 80\%$; F.S. 5. *(Khurmi Ch. 9, pp. 308-310)*
+> [!example] Worked Example 8. Longitudinal seam of a boiler (Khurmi Example 9.7)
+> Design a double riveted double strap butt joint for the longitudinal seam of a 1.5 m diameter boiler working at 0.95 MPa. Take $\eta_l = 75\%$, $\sigma_t = 90\text{ MPa}$, $\sigma_c = 140\text{ MPa}$, and $\tau = 56\text{ MPa}$. *(Khurmi Ch. 9, pp. 305-306)*
 >
-> **1. Allowables and shell**
+> **Basis.** I.B.R. shell formula with +1 mm corrosion allowance; equal double straps with $n = 2$, double shear factor 1.875, $C = 3.50$ (Table 9.5).
 >
-> $\sigma_t = 84$, $\sigma_c = 130$, $\tau = 60$ MPa
+> **1. Shell thickness**
 >
-> $t = \dfrac{2.5 \times 1250}{2 \times 84 \times 0.8} + 1 = 24.3$, use **25 mm**
+> $$t = \frac{P\,D}{2\sigma_t\eta_l} + 1 = \frac{(0.95)(1500)}{2(90)(0.75)} + 1 = 11.56\text{ mm} \;\Rightarrow\; \text{use } t = 12\text{ mm}$$
 >
-> **2. Rivet**
+> **2. Rivet hole diameter**
 >
-> $d = 6\sqrt{25} = 30$; hole **31.5 mm** (rivet 30)
+> $$d = 6\sqrt{12} = 20.78\text{ mm} \;\Rightarrow\; \text{standard hole } d = 21\text{ mm (20 mm rivet)}$$
 >
-> **3. Pitch (triple riveted, unequal straps, Fig. 9.11)**
+> **3. Pitch**
 >
-> Per outer pitch there are 5 rivets: 4 in double shear, 1 (outer row, under the narrow strap only) in single shear, so $P_s = (4 \times 1.875 + 1)\frac{\pi}{4}d^2\tau = 8.5 \times \frac{\pi}{4}(31.5)^2(60) = 397\,450$ N
+> $$P_s = 2 \times 1.875 \times \frac{\pi}{4}(21)^2(56) = 72\,736\text{ N}$$
 >
-> $2100(p - 31.5) = 397\,450$, so $p = 220.8$
+> $$(p - 21)(12)(90) = 72\,736 \;\Rightarrow\; p = 88.35\text{ mm}$$
 >
-> $p_{max} = 6 \times 25 + 41.28 = 191.3$ mm; the book adopts **196 mm** (inner rows 98 mm)[^pmax]
+> $$p_{\max} = 3.50(12) + 41.28 = 83.28\text{ mm} \;\Rightarrow\; \text{use } p = 84\text{ mm}$$
 >
-> **4. Rows and straps**
+> **4. Back pitch, straps, and margin**
 >
-> Outer row to next: $0.2(196) + 1.15(31.5) = 75.4$, use 76 mm; inner zig-zag rows: $0.165(196) + 0.67(31.5) = 53.4$, use 54 mm
+> $$p_b = 0.33(84) + 0.67(21) = 41.79\text{ mm} \;\Rightarrow\; \text{use } 42\text{ mm}$$
 >
-> Wide strap $0.75 \times 25 = 18.75$, use 20 mm; narrow strap $0.625 \times 25 = 15.6$, use 16 mm; $m = 47.5$ mm
+> $$t_1 = 0.625(12) = 7.5\text{ mm}, \qquad m = 1.5(21) = 31.5\text{ mm} \;\Rightarrow\; \text{use } 32\text{ mm}$$
 >
-> **5. Efficiency**
+> **5. Efficiency check**
 >
-> $P_t = (196 - 31.5)(25)(84) = 345\,450$; $P_s = 397\,450$; $P_c = 5 \times 31.5 \times 25 \times 130 = 511\,875$ N
+> $$P_t = (84 - 21)(12)(90) = 68\,040\text{ N}, \qquad P_c = 2(21)(12)(140) = 70\,560\text{ N}$$
 >
-> Tearing at the second row plus shearing of the one outer rivet: $(196 - 2 \times 31.5)(25)(84) + \frac{\pi}{4}(31.5)^2(60) = 326\,060$ N
->
-> $\eta = 326\,060/(196 \times 25 \times 84) = 326\,060/411\,600 = 0.792$
+> $$\eta = \frac{68\,040}{(84)(12)(90)} = 0.75 = 75.0\%$$
 >
 > > [!success] Answer
-> > $t = 25$, rivet 30 (hole 31.5), $p = 196$ outer and 98 inner, straps 20 and 16, $m = 47.5$ mm; efficiency 79.2%.
+> > $t = 12\text{ mm}$, 20 mm rivets (21 mm holes), $p = 84\text{ mm}$, $p_b = 42\text{ mm}$, straps $7.5\text{ mm}$, $m = 32\text{ mm}$; efficiency **75.0%** which meets the design target.
 
-The fourth failure path in Step 5 is the one students miss: **the second row can tear only if the outer rivet shears too**, so its resistance is "tearing at row 2 plus one rivet in shear".
+> [!example] Worked Example 9. Triple riveted boiler seam with halved outer row (Khurmi Example 9.9)
+> Design a triple riveted double strap unequal-width butt joint for the longitudinal seam of a 1.25 m boiler at 2.5 MPa. Ultimate stresses are 420 MPa tension, 650 MPa crushing, and 300 MPa shear; take $\eta_l = 80\%$ and $\text{F.S.} = 5$. *(Khurmi Ch. 9, pp. 308-310)*
+>
+> **Basis.** Unequal straps (Fig. 9.11) place 5 rivets per outer pitch $p$: 4 inner rivets in double shear (factor 1.875) and 1 outer rivet in single shear; $C = 6.00$ (Table 9.5).
+>
+> **1. Allowable stresses and shell thickness**
+>
+> $$\sigma_t = \frac{420}{5} = 84\text{ MPa}, \qquad \sigma_c = \frac{650}{5} = 130\text{ MPa}, \qquad \tau = \frac{300}{5} = 60\text{ MPa}$$
+>
+> $$t = \frac{(2.5)(1250)}{2(84)(0.80)} + 1 = 24.25\text{ mm} \;\Rightarrow\; \text{use } t = 25\text{ mm}$$
+>
+> **2. Rivet hole diameter**
+>
+> $$d = 6\sqrt{25} = 30.0\text{ mm} \;\Rightarrow\; \text{standard hole } d = 31.5\text{ mm (30 mm rivet)}$$
+>
+> **3. Pitch**
+>
+> $$P_s = (4 \times 1.875 + 1)\frac{\pi}{4}(31.5)^2(60) = 8.5 \times \frac{\pi}{4}(31.5)^2(60) = 397\,449\text{ N}$$
+>
+> $$(p - 31.5)(25)(84) = 397\,449 \;\Rightarrow\; p = 220.8\text{ mm}$$
+>
+> $$p_{\max} = 6.00(25) + 41.28 = 191.28\text{ mm} \;\Rightarrow\; \text{book adopts } p = 196\text{ mm (inner rows } 98\text{ mm)}$$[^pmax]
+>
+> **4. Row spacing, straps, and margin**
+>
+> $$p_{b1} = 0.2(196) + 1.15(31.5) = 75.4\text{ mm} \;\Rightarrow\; \text{use } 76\text{ mm}$$
+>
+> $$p_{b2} = 0.165(196) + 0.67(31.5) = 53.4\text{ mm} \;\Rightarrow\; \text{use } 54\text{ mm}$$
+>
+> $$t_1 = 0.75(25) = 18.75\text{ mm} \;\Rightarrow\; 20\text{ mm (wide strap)}, \qquad t_2 = 0.625(25) = 15.6\text{ mm} \;\Rightarrow\; 16\text{ mm (narrow strap)}$$
+>
+> $$m = 1.5(31.5) = 47.25\text{ mm} \;\Rightarrow\; \text{use } 47.5\text{ mm}$$
+>
+> **5. Efficiency check (including the combined second-row failure path)**
+>
+> $$P_t = (196 - 31.5)(25)(84) = 345\,450\text{ N}$$
+>
+> $$P_s = 397\,449\text{ N}, \qquad P_c = 5(31.5)(25)(130) = 511\,875\text{ N}$$
+>
+> $$P_{t2 + s1} = (196 - 2 \times 31.5)(25)(84) + \frac{\pi}{4}(31.5)^2(60) = 279\,300 + 46\,759 = 326\,059\text{ N}$$
+>
+> $$\eta = \frac{326\,059}{(196)(25)(84)} = \frac{326\,059}{411\,600} = 0.7922 = 79.2\%$$
+>
+> > [!success] Answer
+> > $t = 25\text{ mm}$, 30 mm rivets (31.5 mm holes), $p = 196\text{ mm}$ outer (98 mm inner), straps 20 mm and 16 mm, $m = 47.5\text{ mm}$; efficiency **79.2%** (governed by second-row tearing plus outer-rivet shear).
+
+The fourth failure path in Step 5 is easy to overlook: the plate **cannot tear across the second row unless the single outer-row rivet shears at the same time**, so that combined path has resistance equal to tearing across two holes plus one rivet in single shear.
 
 ### 5.2 Circumferential lap joint
 
-*(Khurmi Ch. 9, pp. 299-301)*
+To join one circular boiler ring to the next, steam pressure pushing on the closed boiler end produces a total axial end thrust $F_{\text{end}} = \frac{\pi}{4}D^2 P$. That axial pull tries to slide the overlapping rings apart and places all $n$ rivets around the full girth in **single shear** *(Khurmi Ch. 9, pp. 299-301)*:
 
-1. Thickness and rivet size as for the longitudinal joint.
-2. **Number of rivets** from the end thrust on the whole circumference, rivets in single shear:
-   $$n\,\tfrac{\pi}{4}d^2\tau = \tfrac{\pi}{4}D^2P \quad\Rightarrow\quad n = \left(\frac{D}{d}\right)^2\frac{P}{\tau}$$
-3. **Pitch** from the circumferential efficiency, usually taken as 50% of the longitudinal tearing efficiency (62% for intermediate joints): $\eta_c = (p_1 - d)/p_1$.
-4. **Rows** $=$ total rivets / rivets per row, with rivets per row $= \pi(D + t)/p_1$.
-5. **Overlap** $= (\text{rows} - 1)p_b + m$.
+1. **Thickness and rivet hole diameter:** Keep the same $t$ and $d$ determined for the longitudinal joint.
+2. **Total number of rivets** by equating total rivet shear resistance to axial pressure end thrust:
+   $$n\,\frac{\pi}{4}d^2\tau = \frac{\pi}{4}D^2 P \quad\Rightarrow\quad n = \left(\frac{D}{d}\right)^2\frac{P}{\tau}$$
+3. **Circumferential pitch** $p_1$ from the target circumferential tearing efficiency $\eta_c = (p_1 - d)/p_1$, usually set to **50% of the longitudinal efficiency** (or 62% for intermediate shell joints).
+4. **Number of rows** $= n / (\text{rivets per row})$, where rivets per row $= \pi(D + t)/p_1$ (measured along the mean circumference $D + t$).
+5. **Total overlap** of the lap joint $= (\text{rows} - 1)\,p_b + 2m$ (Khurmi writes $(\text{rows} - 1)p_b + m$ for distance from the inner plate edge to the outer rivet centre plus one margin; verify whether full overlap $2m$ or edge-to-row overlap is asked).
 
-> [!example] Worked Example 9. Circumferential joint of a boiler (Khurmi Example 9.10, second part)
-> Boiler 1.6 m inside diameter, 2.5 MPa; $\tau = 60$ MPa. From the longitudinal design, $t = 28$ mm and $d = 34.5$ mm. *(Khurmi Ch. 9, pp. 312-313)*
+> [!example] Worked Example 10. Circumferential joint of a boiler (Khurmi Example 9.10, second part)
+> A boiler of 1.6 m inside diameter operates at 2.5 MPa with allowable rivet shear stress $\tau = 60\text{ MPa}$. From the longitudinal design, $t = 28\text{ mm}$ and $d = 34.5\text{ mm}$. Design the circumferential lap joint. *(Khurmi Ch. 9, pp. 312-313)*
 >
-> **1. Number of rivets**
+> **Basis.** All girth-seam rivets act in single shear against the end thrust $\frac{\pi}{4}D^2 P$.
 >
-> $n = \left(\dfrac{1600}{34.5}\right)^2 \dfrac{2.5}{60} = 89.6$, use **90**
+> **1. Total number of rivets**
 >
-> **2. Pitch (double riveted zig-zag lap, 45 per row)**
+> $$n = \left(\frac{D}{d}\right)^2\frac{P}{\tau} = \left(\frac{1600}{34.5}\right)^2\left(\frac{2.5}{60}\right) = 89.62 \;\Rightarrow\; \text{use } n = 90\text{ rivets}$$
 >
-> $p_1 = \dfrac{\pi(1600 + 28)}{45} = 113.7$ mm; the book takes **140 mm**
+> **2. Pitch for a double riveted zig-zag lap joint (45 rivets per row)**
 >
-> **3. Efficiency, back pitch, margin**
+> $$p_1 = \frac{\pi(D + t)}{45} = \frac{\pi(1600 + 28)}{45} = 113.66\text{ mm} \;\Rightarrow\; \text{book adopts } p_1 = 140\text{ mm}$$
 >
-> $\eta_c = (140 - 34.5)/140 = 0.753$; $p_b = 0.33(140) + 0.67(34.5) = 69.3$, use 70 mm; $m = 52$ mm
+> **3. Efficiency, back pitch, and margin**
+>
+> $$\eta_c = \frac{140 - 34.5}{140} = 0.7536 \approx 75.4\%$$
+>
+> $$p_b = 0.33(140) + 0.67(34.5) = 69.31\text{ mm} \;\Rightarrow\; \text{use } 70\text{ mm}$$
+>
+> $$m = 1.5(34.5) = 51.75\text{ mm} \;\Rightarrow\; \text{use } 52\text{ mm}$$
 >
 > > [!success] Answer
-> > 90 rivets in two zig-zag rows, $p_1 = 140$ mm, $\eta_c = 75.3\%$, $p_b = 70$ mm, $m = 52$ mm.
+> > **90 rivets** in two zig-zag rows, $p_1 = 140\text{ mm}$, $\eta_c = \mathbf{75.4\%}$, $p_b = 70\text{ mm}$, $m = 52\text{ mm}$.
 
-| Shell diameter, m | Shell thickness, mm | Joint |
+| Shell diameter (m) | Shell thickness (mm) | Recommended longitudinal joint |
 |---|---|---|
 | 0.6 to 1.8 | 6 to 13 | Double riveted |
 | 0.9 to 2.1 | 13 to 25 | Triple riveted |
 | 1.5 to 2.7 | 19 to 40 | Quadruple riveted |
 
-*Table 9.6. Recommended joints for pressure vessels. (Khurmi Ch. 9, p. 301)*
+*Table 9.6. Recommended longitudinal joints for pressure vessels. (Khurmi Ch. 9, p. 301)*
 
 ## 6. Structural joint of uniform strength (Lozenge joint)
 
+Consider a flat steel tie-bar in a roof truss or bridge girder that must be spliced end to end without losing a quarter of its tensile strength to a row of rivet holes. If you drill four holes straight across the outermost row, the tie-bar immediately loses $4d$ of width right where it carries 100% of the pull. Instead, arrange the rivets in a tapered **diamond (Lozenge) pattern** starting with **one rivet** at the outermost row, two in the second row, and three in the innermost row. At the outermost row, the main plate loses only a single hole; by the time the remaining load reaches the second and third rows, the outer rivets have already transferred part of the pull into the cover straps, so the main plate can safely afford more holes without becoming weaker there.
+
 > [!info] Lozenge joint
-> A **Lozenge joint** is a riveted butt joint for roofs, bridges and girders with **diamond riveting**: the number of rivets **increases from the outermost row to the innermost row**. The outer row has a single rivet, so the plate loses only one hole where it carries the full load, and the joint is close to uniform strength.
+> A **Lozenge (diamond) joint** is a structural double-strap riveted butt joint in which the number of rivets per row **increases from the outermost row (1 rivet) toward the innermost row**, keeping the ratio of resisting net plate area to remaining load nearly constant across every row.
 >
 > *(Khurmi Ch. 9, pp. 313-314)*
 
-![[15.2-12-lozenge-joint.png|460]]
-*Fig. 9.19. Lozenge (diamond) riveted double strap butt joint for structural use. Rows 1, 2, 3 carry 1, 2, 3 rivets. (Khurmi Ch. 9, p. 314)*
+![[15.2-12-lozenge-joint.webp|460]]
+*Fig. 9.19. Lozenge (diamond) riveted double strap butt joint for structural tie-bars: rows 1, 2, and 3 carry 1, 2, and 3 rivets. (Khurmi Ch. 9, p. 314)*
 
-Design steps: $d = 6\sqrt{t}$; maximum pull $P_t = (b - d)\,t\,\sigma_t$ at the one-rivet outer row; number of rivets from shear (double shear taken as **1.75 times** single shear in structures, to allow for eccentricity and workmanship) or from crushing; then check tearing at each inner row **plus** the shearing strength of the rivets in front of it. Example 9.13, a 200 mm × 10 mm tie-bar with five rivets, reaches an efficiency of 80.9%, governed by row 2. *(Khurmi Ch. 9, pp. 314-322)*
+**Design sequence for a structural Lozenge joint** *(Khurmi Ch. 9, pp. 314-322)*:
+
+1. Size the rivet hole diameter by Unwin's formula $d = 6\sqrt{t}$.
+2. Compute the maximum tensile pull the plate can carry at the one-rivet outer row: $P_t = (b - d)\,t\,\sigma_t$, where $b$ is the full tie-bar width.
+3. Find the total number of rivets $n$ needed on each side of the butt seam from the smaller of single-rivet double shear (**factor $1.75$** in structural work to allow for eccentricity and field workmanship) and single-rivet crushing: $n = P_t / \min(P_{s1},\,P_{c1})$.
+4. Check combined tearing at every inner row: to tear at row 2 (two holes), the single rivet in row 1 must also shear or crush; to tear at row 3 (three holes), all three rivets in rows 1 and 2 must also shear or crush. In Khurmi Example 9.13, a $200\text{ mm} \times 10\text{ mm}$ tie-bar with five rivets reaches **80.9%** efficiency, governed by row 2.
+
+> [!tip] Quick fact
+> **Structural double-shear factor:** In bridge and roof-truss Lozenge joints, Khurmi takes double shear as **$1.75$ times** single shear (compared with **$1.875$** for I.B.R. boilers and **$2.0$** in pure theory). *(Khurmi Ch. 9, pp. 314-315)*
 
 ## 7. Eccentrically loaded riveted joint
 
-> [!info] Eccentric loaded riveted joint
-> A joint is **eccentrically loaded** when the **line of action of the load does not pass through the centroid of the rivet group**, so the rivets are not equally loaded. The load causes **direct (primary) shear** and, by twisting the group about its centroid, **secondary shear**.
+Picture a steel wall bracket cantilevered off a building column, carrying a hoist or crane load $P$ hanging at a horizontal distance $e$ from the centre of the rivet cluster holding the bracket to the column. Because the load does not pass through the centroid of the rivet pattern, the bracket tries to both **slide straight down** and **twist clockwise** around the rivet group. Every rivet must resist its equal share of the downward slide (primary shear) plus a twisting reaction (secondary shear) that grows larger the farther the rivet sits from the pivot point; this follows the same mechanics used for eccentrically loaded bolted brackets in [[Screws and Fasteners]].
+
+> [!info] Eccentrically loaded riveted joint
+> A riveted joint is **eccentrically loaded** when the **line of action of the external load $P$ does not pass through the centroid $G$ of the rivet group**. Replacing $P$ by an equivalent force $P$ at $G$ plus a twisting couple $P\,e$ splits the load on every rivet into **direct (primary) shear** $P_s$ and **secondary (torsional) shear** $F_i$.
 >
 > *(Khurmi Ch. 9, p. 322)*
 
-**Procedure** *(Khurmi Ch. 9, pp. 323-324)*:
+Assuming the bracket plate is rigid relative to the rivets, a tiny rotation $\Delta\theta$ of the bracket about centroid $G$ displaces rivet $i$ by $l_i\,\Delta\theta$ perpendicular to its radius vector $l_i$. By elastic proportionality, the secondary shear force $F_i$ is proportional to $l_i$ (for equal-area rivets) so $F_i / l_i = F_1 / l_1 = \text{constant}$. Balancing the applied torque $P\,e$ against the sum of resisting moments $\sum F_i l_i$ produces the governing formula *(Khurmi Ch. 9, pp. 323-324)*:
 
-1. Find the centroid $G$ of the rivet group: $\bar x = \Sigma x/n$, $\bar y = \Sigma y/n$ (equal rivets).
-2. Move $P$ to $G$ by adding equal and opposite forces. The force at $G$ gives **direct shear** $P_s = P/n$ on each rivet, parallel to $P$.
-3. The couple $P\,e$ gives **secondary shear** $F$ on each rivet, **proportional to its distance $l$ from $G$** and **perpendicular to the line from $G$ to the rivet**:
-   $$P\,e = \frac{F_1}{l_1}\left(l_1^2 + l_2^2 + l_3^2 + \cdots\right) \qquad F_i = F_1\frac{l_i}{l_1}$$
-4. Add the two vectorially; for angle $\theta$ between them:
-   $$R = \sqrt{P_s^2 + F^2 + 2P_sF\cos\theta}$$
-5. Size the rivet from the **largest** $R$: $R = \frac{\pi}{4}d^2\tau$.
+1. **Locate the centroid $G$** of the $n$ equal rivets: $\bar x = \frac{1}{n}\sum x_i$, $\bar y = \frac{1}{n}\sum y_i$.
+2. **Direct (primary) shear** on every rivet, acting parallel to $P$:
+   $$P_s = \frac{P}{n}$$
+3. **Secondary (torsional) shear** on rivet $i$, acting **perpendicular to its radius $l_i$ from $G$** in the sense that opposes the twisting moment $P\,e$:
+   $$P\,e = \frac{F_1}{l_1}\left(l_1^2 + l_2^2 + l_3^2 + \cdots\right) = \frac{F_1}{l_1}\sum l_i^2 \qquad\Rightarrow\qquad F_i = \frac{P\,e\,l_i}{\sum l_i^2}$$
+4. **Vector resultant** on each candidate critical rivet, where $\theta$ is the angle between $P_s$ and $F_i$:
+   $$R_i = \sqrt{P_s^2 + F_i^2 + 2P_s F_i\cos\theta}$$
+5. **Size the rivet** from the maximum resultant $R_{\max}$:
+   $$R_{\max} = \frac{\pi}{4}d^2\tau$$
 
-![[15.2-13-eccentric-riveted-joint.png|440]]
-*Fig. 9.23. (a) Bracket with eccentric load $P$; (b) direct shear $P_s$ and secondary shear $F$ (perpendicular to each radius from $G$); (c) the resultants $R$. (Khurmi Ch. 9, p. 323)*
+![[15.2-13-eccentric-riveted-joint.webp|440]]
+*Fig. 9.23. (a) Bracket with eccentric load $P$; (b) direct shear $P_s$ and secondary shear $F$ perpendicular to each radius from $G$; (c) vector resultants $R$. (Khurmi Ch. 9, p. 323)*
 
-When all secondary loads are equal, the worst rivet is the one where the angle between $P_s$ and $F$ is **smallest**, so the two nearly add.
+> [!tip] Quick fact
+> **Spotting the worst-loaded rivet in 5 seconds:** The critical rivet is always on the **load side** of the centroid where the secondary shear vector $F_i$ points most closely in the same direction as the direct shear $P_s$ (smallest angle $\theta$, largest $\cos\theta$) and has the largest radius $l_i$. Never add $P_s$ and $F_i$ as scalars unless all rivets lie on one line perpendicular to $P$. *(Khurmi Ch. 9, pp. 323-324)*
 
-> [!example] Worked Example 10. Nine-rivet bracket (Khurmi Example 9.15)
-> A bracket carries 45 kN at 500 mm from the centre of a 3 × 3 rivet group, rows 120 mm apart vertically and columns 100 mm apart horizontally (Fig. 9.27). $\tau = 40$ MPa. Find the rivet size. *(Khurmi Ch. 9, pp. 329-330)*
+> [!example] Worked Example 11. Nine-rivet bracket (Khurmi Example 9.15)
+> A bracket carries a vertical load of 45 kN at an eccentricity of 500 mm from the centre of a $3 \times 3$ rivet group, with horizontal column spacing 100 mm and vertical row spacing 120 mm (Fig. 9.27). Allowable shear stress is $\tau = 40\text{ MPa}$. Find the required rivet diameter. *(Khurmi Ch. 9, pp. 329-330)*
 >
-> **1. Direct shear**
+> **Basis.** Equal rivets in single shear; by symmetry, centroid $G$ lies at the centre rivet (rivet 5).
 >
-> $P_s = 45\,000/9 = 5000$ N
+> **1. Direct shear on each rivet**
 >
-> **2. Distances from G (rivet 5)**
+> $$P_s = \frac{P}{n} = \frac{45\,000}{9} = 5\,000\text{ N (downward)}$$
 >
-> Corners: $l = \sqrt{100^2 + 120^2} = 156.2$; top and bottom middle: 120; side middle: 100
+> **2. Radial distances from $G$**
+>
+> Corner rivets (1, 3, 7, 9): $l_1 = \sqrt{100^2 + 120^2} = 156.20\text{ mm}$
+>
+> Top and bottom middle rivets (2, 8): $l = 120\text{ mm}$; left and right middle rivets (4, 6): $l = 100\text{ mm}$; centre rivet (5): $l = 0$
 >
 > **3. Secondary shear on a corner rivet**
 >
-> $\Sigma l^2 = 4(156.2)^2 + 2(120)^2 + 2(100)^2 = 146\,400$
+> $$\sum l_i^2 = 4(100^2 + 120^2) + 2(120^2) + 2(100^2) + 0 = 97\,600 + 28\,800 + 20\,000 = 146\,400\text{ mm}^2$$
 >
-> $45\,000 \times 500 = \dfrac{F_1}{156.2}(146\,400)$, so $F_1 = 24\,010$ N[^ex915]
+> $$F_1 = \frac{P\,e\,l_1}{\sum l_i^2} = \frac{(45\,000)(500)(156.20)}{146\,400} = 24\,007\text{ N} \approx 24\,010\text{ N}$$[^ex915]
 >
-> **4. Resultant on rivets 3 and 9**
+> **4. Resultant on the most heavily loaded rivets (corners 3 and 9 on the load side)**
 >
-> $\cos\theta = 100/156.2 = 0.64$
+> $$\cos\theta = \frac{100}{156.20} = 0.6402$$
 >
-> $R = \sqrt{5000^2 + 24\,010^2 + 2(5000)(24\,010)(0.64)} = 27\,480$ N
+> $$R = \sqrt{5\,000^2 + 24\,007^2 + 2(5\,000)(24\,007)(0.6402)} = 27\,478\text{ N} \approx 27.48\text{ kN}$$
 >
-> **5. Rivet**
+> **5. Rivet hole diameter**
 >
-> $27\,480 = \frac{\pi}{4}d^2(40)$, so $d = 29.6$ mm; next standard hole 32 mm (rivet 30 mm)
+> $$27\,478 = \frac{\pi}{4}d^2(40) \;\Rightarrow\; d = \sqrt{\frac{4(27\,478)}{\pi(40)}} = 29.57\text{ mm} \approx 29.6\text{ mm}$$
+>
+> Adopt the next standard hole of **32 mm** (30 mm rivet).
 >
 > > [!success] Answer
-> > Largest resultant 27.5 kN on rivets 3 and 9; hole 29.6 mm, use a 30 mm rivet in a 32 mm hole. The book prints 23.1 kN, 26.6 kN and a 27 mm rivet because of an arithmetic slip.
+> > Maximum resultant load = **27.5 kN** on rivets 3 and 9; required hole = **29.6 mm**, so use a **30 mm rivet in a 32 mm hole**.
 
-![[15.2-14-bracket-example-9-15.png|480]]
-*Figs. 9.27 and 9.28. The nine-rivet bracket and its force diagram: rivets 3 and 9 carry the largest resultants. (Khurmi Ch. 9, p. 329)*
+![[15.2-14-bracket-example-9-15.webp|480]]
+*Figs. 9.27 and 9.28. Nine-rivet bracket and its force diagram: load-side corner rivets 3 and 9 carry the largest resultant. (Khurmi Ch. 9, p. 329)*
 
-> [!example] Worked Example 11. Load capacity of a four-rivet bracket (Khurmi Example 9.16)
-> Four 20 mm rivets in one horizontal line at $-300$, $-100$, $+100$, $+300$ mm from their centroid; load $P$ at 100 mm from the centroid (Fig. 9.29); $\tau = 100$ MPa. Find $P$. *(Khurmi Ch. 9, pp. 330-332)*
+> [!example] Worked Example 12. Load capacity of a four-rivet bracket (Khurmi Example 9.16)
+> Four 20 mm rivets sit in one horizontal line at $-300$, $-100$, $+100$, and $+300\text{ mm}$ from their centroid $G$. A vertical load $P$ acts at $e = 100\text{ mm}$ to the right of $G$ (Fig. 9.29), with allowable shear stress $\tau = 100\text{ MPa}$. Find the safe load $P$. *(Khurmi Ch. 9, pp. 330-332)*
 >
-> **1. Direct shear**: $P_s = P/4 = 0.25P$, vertical
+> **Basis.** All four rivets lie on a horizontal line perpendicular to $P$, so every secondary shear force is strictly vertical and adds algebraically to $P_s$ on the load side.
+>
+> **1. Direct shear**
+>
+> $$P_s = \frac{P}{4} = 0.25P\text{ (downward)}$$
 >
 > **2. Secondary shear**
 >
-> $P(100) = \dfrac{F_A}{300}\left[2(300)^2 + 2(100)^2\right]$, so $F_A = F_D = 0.15P$; $F_B = F_C = 0.05P$
+> $$\sum l_i^2 = 2(300)^2 + 2(100)^2 = 200\,000\text{ mm}^2$$
 >
-> All rivets lie on one line, so every $F$ is vertical: it adds on one side and subtracts on the other.
+> $$F_D = F_A = \frac{P(100)(300)}{200\,000} = 0.15P, \qquad F_C = F_B = \frac{P(100)(100)}{200\,000} = 0.05P$$
 >
-> **3. Worst rivet (D, on the load side)**: $R_D = 0.25P + 0.15P = 0.40P$
+> **3. Resultant on the worst rivet (rivet D on the load side)**
 >
-> **4. Capacity**
+> $$R_D = P_s + F_D = 0.25P + 0.15P = 0.40P$$
 >
-> $0.40P = \frac{\pi}{4}(20)^2(100) = 31\,416$, so $P = 78\,540$ N
+> **4. Safe load capacity**
+>
+> $$0.40P = \frac{\pi}{4}(20)^2(100) = 31\,416\text{ N} \;\Rightarrow\; P = \frac{31\,416}{0.40} = 78\,540\text{ N} = 78.5\text{ kN}$$
 >
 > > [!success] Answer
-> > $P = 78.5$ kN.
+> > Safe load $P = \mathbf{78.5\text{ kN}}$.
 
-![[15.2-15-bracket-example-9-16.png|440]]
-*Figs. 9.29 and 9.30. Four rivets in a line: direct shear $P_s$ and secondary shears $F_A$ to $F_D$, all vertical. (Khurmi Ch. 9, p. 331)*
+![[15.2-15-bracket-example-9-16.webp|440]]
+*Figs. 9.29 and 9.30. Four rivets in a horizontal line: direct shear $P_s$ and secondary shears $F_A$ to $F_D$ are all vertical. (Khurmi Ch. 9, p. 331)*
 
 ## 8. Self-checks
 
-> [!question]- 1. Why is a boiler's longitudinal joint a butt joint but its circumferential joint a lap joint?
+> [!question]- 1. Why is a boiler's longitudinal seam built as a double-strap butt joint while its circumferential seam is a lap joint?
 > > [!success]- Answer
-> > The longitudinal seam carries the hoop stress, twice the longitudinal stress, so it needs the stronger, in-line butt joint. The circumferential seam carries only the end thrust, which a lap joint handles.
+> > Internal pressure produces hoop stress $PD/(2t)$ across the longitudinal seam, which is twice the longitudinal stress $PD/(4t)$ across the circumferential seam. The longitudinal seam therefore requires a collinear, double-shear butt joint with higher efficiency, whereas the circumferential seam carries half the stress and is adequately served by a lap joint.
 
-> [!question]- 2. Why is efficiency always below 100%?
+> [!question]- 2. Why can a riveted joint never reach 100% efficiency, regardless of how many rivets are added?
 > > [!success]- Answer
-> > Even if rivets never failed, the plate tears through the net width $p - d$, which is less than the solid width $p$. So $\eta \le (p - d)/p$.
+> > Even if rivets never shear or crush, drilling holes removes width $d$ from every pitch $p$, so the net plate can carry at most $(p - d)/p$ of the solid plate load.
 
-> [!question]- 3. What does Unwin's formula give, and when is it not used?
+> [!question]- 3. When is Unwin's formula $d = 6\sqrt{t}$ used, and what replaces it for thin plates?
 > > [!success]- Answer
-> > The rivet hole diameter $d = 6\sqrt{t}$ (mm). For plates thinner than 8 mm, $d$ is found by equating shearing and crushing resistance instead.
+> > Unwin's formula is used when plate thickness $t > 8\text{ mm}$. For thinner plates ($t \le 8\text{ mm}$), $6\sqrt{t}$ produces a rivet too large for the plate, so $d$ is found by equating shearing resistance and crushing resistance ($P_s = P_c$).
 
-> [!question]- 4. In a zig-zag double riveted lap joint, how many rivets are there per pitch length, and in which shear?
+> [!question]- 4. In a double riveted zig-zag lap joint, how many rivets are counted per pitch length, and are they in single or double shear?
 > > [!success]- Answer
-> > Two, both in single shear.
+> > Two rivets per pitch length ($n = 2$), both in single shear (lap joints have only one interface plane).
 
-> [!question]- 5. In an eccentric riveted bracket, why is the rivet farthest from G not always the worst?
+> [!question]- 5. A Philippine board problem gives 5/8 in (15.87 mm) rivets in a single-riveted lap joint and specifies holes 1/16 in (1.58 mm) larger. Which diameter enters the shearing and bearing formulas?
 > > [!success]- Answer
-> > The resultant depends on the direction of the secondary shear as well as its size. The worst rivet is where the secondary shear is large and makes the smallest angle with the direct shear.
+> > The driven hole diameter $D = 15.87 + 1.58 = 17.45\text{ mm}$, because hot driving upsets the shank until it fills the hole completely.
 
-> [!question]- 6. What is the point of diamond riveting?
+> [!question]- 6. Why has fullering largely replaced caulking for sealing boiler seams?
 > > [!success]- Answer
-> > The outer row, which carries the full pull, loses only one hole, and the inner rows, with more holes, carry less because the outer rivets have already passed some load to the strap. The joint approaches uniform strength.
+> > A fullering tool is as thick at its working end as the plate itself, so it compresses the full bevel face cleanly without grooving or damaging the underlying plate the way a narrow caulking tool can.
+
+> [!question]- 7. Why does a Lozenge (diamond) joint place only one rivet in the outermost row?
+> > [!success]- Answer
+> > At the outermost row the main plate carries 100% of the pull, so removing only one hole maximizes the net tearing area $(b - d)t$. Inner rows can hold more holes safely because the outer rivets have already transferred part of the load to the cover straps.
+
+> [!question]- 8. In an eccentrically loaded bracket, why is a rivet far from the centroid $G$ not automatically the critical rivet?
+> > [!success]- Answer
+> > The resultant depends on both the magnitude $F_i$ and the angle $\theta$ between $F_i$ and the direct shear $P_s$. A far rivet on the side opposite the load has $F_i$ opposing $P_s$ ($\cos\theta < 0$), whereas a load-side rivet has $F_i$ adding to $P_s$ ($\cos\theta > 0$).
 
 ## Board-Exam Solving Guide (Under 3 Minutes)
 
-**Pattern 1. Efficiency of a given joint**
-- **Spot it:** plate thickness, rivet diameter, pitch and three stresses given; "efficiency" or "strength".
-- **3-Minute Steps:** 1) Count rivets per pitch $n$ and shear planes. 2) $P_t = (p - d)t\sigma_t$, $P_s = n k\frac{\pi}{4}d^2\tau$ ($k$ = 1, 2 or 1.875), $P_c = n d t \sigma_c$. 3) $\eta$ = least over $p t\sigma_t$.
-- **Traps & conventions:** board keys usually use the rivet diameter for $d$ unless "hole" is given; double shear factor 2 versus 1.875; one rivet per pitch for single riveted, two for double.
-- **Sanity check:** $\eta$ between 0.5 and 0.9; never above $(p - d)/p$.
+### Pattern 1. Efficiency of a given per-pitch joint
 
-**Pattern 2. Pitch for a balanced joint**
-- **Spot it:** "find the pitch", "design".
-- **3-Minute Steps:** 1) $d$ (given or $6\sqrt{t}$). 2) $(p - d)t\sigma_t = P_s$, solve $p$. 3) Compare with $p_{max} = Ct + 41.28$.
-- **Traps & conventions:** forgetting $p_{max}$; using the wrong $C$ column (lap, single strap, double strap).
-- **Sanity check:** $p$ between $2d$ and about $4d$ for most joints.
+Identify this setup when the problem gives plate thickness $t$, rivet diameter $d$, pitch $p$, and three allowable stresses ($\sigma_t$, $\tau$, $\sigma_c$) and asks for joint strength or efficiency.
 
-**Pattern 3. Boiler shell and longitudinal joint**
-- **Spot it:** "boiler", diameter and steam pressure, joint efficiency.
-- **3-Minute Steps:** 1) $t = PD/(2\sigma_t\eta) + 1$. 2) $d = 6\sqrt{t}$. 3) Pitch as Pattern 2. 4) $p_b$, straps, margin from I.B.R. rules.
-- **Traps & conventions:** the +1 mm corrosion allowance; minimum 7 mm shell, 10 mm strap.
-- **Sanity check:** shell under 30 mm for ordinary boilers.
+1. Count rivets per pitch $n$ on one side of the seam and set shear factor $k$ (1 for lap or single-strap butt; 2 for theoretical double-strap butt; 1.875 for I.B.R.; 1.75 for structural).
+2. Compute $P_t = (p - d)t\sigma_t$, $P_s = n\,k\frac{\pi}{4}d^2\tau$, and $P_c = n\,d\,t\,\sigma_c$.
+3. Divide $\min(P_t, P_s, P_c)$ by solid strip strength $P = p\,t\,\sigma_t$.
 
-**Pattern 4. Number of rivets in a circumferential joint**
-- **Spot it:** "circumferential", "girth seam", "number of rivets".
-- **3-Minute Steps:** $n = (D/d)^2(P/\tau)$, round up.
-- **Traps & conventions:** this uses single shear and the whole end area $\frac{\pi}{4}D^2$.
-- **Sanity check:** tens to about a hundred rivets.
+Watch whether the problem specifies a hole diameter or uses the given rivet diameter directly, and remember crushing is always $n\,d\,t\,\sigma_c$ even in double shear. As a sanity check, efficiency should lie between 45% and 90% and never exceed $(p - d)/p$.
 
-**Pattern 5. Eccentric bracket**
-- **Spot it:** "bracket", "eccentric", "load at ... mm from the centre of the rivet group".
-- **3-Minute Steps:** 1) $P_s = P/n$. 2) $F_{max} = P e\,l_{max}/\Sigma l^2$. 3) $R = \sqrt{P_s^2 + F^2 + 2P_sF\cos\theta}$. 4) $d$ from $R = \frac{\pi}{4}d^2\tau$.
-- **Traps & conventions:** adding $P_s$ and $F$ as scalars when they are at an angle; leaving the centre rivet in $\Sigma l^2$ is harmless ($l = 0$).
-- **Sanity check:** $R$ lies between $|F - P_s|$ and $F + P_s$.
+### Pattern 2. Finite-width plate joint with hole-clearance rule
+
+Identify this setup when the problem gives a total plate width $L$ (such as 304.8 mm or 12 in), a total rivet count $n$ in one row, and a rivet diameter with a 1/16 in (1.58 mm) hole clearance.
+
+1. Add the clearance to get driven hole diameter $D = d_{\text{rivet}} + \text{clearance}$ and convert all lengths to match the stress units (cm for $\text{kg/cm}^2$, mm for MPa, in for psi).
+2. Compute $F_u = S_t t L$, $F_t = S_t t (L - nD)$, $F_s = S_s n \frac{\pi}{4} D^2$, and $F_b = S_b n t D$.
+3. Efficiency is $\min(F_t, F_s, F_b) / F_u$.
+
+Never forget to multiply $D$ by $n$ inside $(L - nD)$ when all $n$ rivets sit across the same row. Check that $L - nD > 0$ and $\eta \le (L - nD)/L$.
+
+### Pattern 3. Pitch for a balanced joint
+
+Identify this setup when a problem asks to find the pitch or design a lap or butt joint for given plate thickness and stresses.
+
+1. Find $d$ (given, or $6\sqrt{t}$ for $t > 8\text{ mm}$, or from $P_s = P_c$ for $t \le 8\text{ mm}$).
+2. Equate $(p - d)t\sigma_t = P_s$ and solve for $p$.
+3. Check the I.B.R. ceiling $p_{\max} = Ct + 41.28\text{ mm}$ using the matching column of Table 9.5; if $p > p_{\max}$, cap $p$ at $p_{\max}$.
+
+Verify the correct $C$ column (lap vs. single-strap butt vs. double-strap butt). Typical pitches sit between $2d$ and $4d$.
+
+### Pattern 4. Boiler shell and longitudinal joint
+
+Identify this setup when boiler diameter $D$, internal steam pressure $P$, and longitudinal efficiency $\eta_l$ are given.
+
+1. Compute shell thickness $t = PD/(2\sigma_t\eta_l) + 1\text{ mm}$ and round up to a whole millimetre (at least 7 mm).
+2. Find $d = 6\sqrt{t}$ and pick the next standard hole.
+3. Determine pitch $p$ as in Pattern 3, then compute back pitch $p_b$, strap thickness $t_1$, and margin $m = 1.5d$.
+
+Do not drop the +1 mm I.B.R. corrosion allowance, and for unequal-strap seams check the fourth failure path (second-row tearing plus outer-rivet single shear). Ordinary boiler shells fall below 30 mm.
+
+### Pattern 5. Rivets in a circumferential boiler seam
+
+Identify this setup when a problem asks for the number of rivets around a boiler girth or circumferential lap seam.
+
+1. Compute $n = (D/d)^2 (P/\tau)$ directly from equating end thrust $\frac{\pi}{4}D^2 P$ to total single-shear resistance $n\frac{\pi}{4}d^2\tau$.
+2. Round $n$ up to a convenient multiple of the number of rows.
+
+This formula uses single shear and the full circular end area $\frac{\pi}{4}D^2$. Expect tens to around one hundred rivets on standard shells.
+
+### Pattern 6. Eccentrically loaded riveted bracket
+
+Identify this setup when a bracket carries a load $P$ at an offset $e$ from the centroid of a rivet group.
+
+1. Find centroid $G$ and direct shear $P_s = P/n$.
+2. Compute $\sum l_i^2$ for all rivets (a rivet at $G$ contributes $0^2 = 0$) and find secondary shear $F_{\max} = P e\,l_{\max}/\sum l_i^2$ on the load-side corner rivet.
+3. Combine vectorially: $R = \sqrt{P_s^2 + F_{\max}^2 + 2P_s F_{\max}\cos\theta}$, then solve $d = \sqrt{4R/(\pi\tau)}$.
+
+Never add $P_s$ and $F$ as scalars when they meet at an oblique angle. Confirm that $R$ falls strictly between $|F - P_s|$ and $F + P_s$.
 
 ## Appendix A. Formula sheet
 
-| Quantity | Formula |
-|---|---|
-| Tearing per pitch | $P_t = (p - d)t\sigma_t$ |
-| Shearing per pitch | $P_s = n\frac{\pi}{4}d^2\tau$ (single); $\times 2$ (double, theory); $\times 1.875$ (I.B.R.); $\times 1.75$ (structural) |
-| Crushing per pitch | $P_c = n d t\sigma_c$ |
-| Solid plate | $P = p t\sigma_t$ |
-| Efficiency | $\eta = \min(P_t, P_s, P_c)/(p t\sigma_t)$ |
-| Boiler shell | $t = PD/(2\sigma_t\eta_l) + 1$ mm |
-| Unwin | $d = 6\sqrt{t}$ ($t > 8$ mm) |
-| Maximum pitch (I.B.R.) | $p_{max} = Ct + 41.28$ mm |
-| Back pitch | $0.33p + 0.67d$ (zig-zag), $2d$ (chain); $0.2p + 1.15d$ and $0.165p + 0.67d$ (outer rows halved) |
-| Strap thickness | $0.625t$ (double, equal); $0.625t(p - d)/(p - 2d)$ (alternate outer rivets left out); $0.75t$ and $0.625t$ (unequal); $1.125t$ (single) |
-| Margin | $m = 1.5d$ |
-| Circumferential rivets | $n = (D/d)^2 P/\tau$ |
-| Circumferential efficiency | $\eta_c = (p_1 - d)/p_1$ |
-| Overlap | $(\text{rows} - 1)p_b + m$ |
-| Eccentric, secondary shear | $Pe = (F_1/l_1)\Sigma l^2$; $F_i = F_1 l_i/l_1$ |
-| Resultant | $R = \sqrt{P_s^2 + F^2 + 2P_sF\cos\theta}$ |
+| Quantity | Formula | Symbols and units |
+|---|---|---|
+| Tearing resistance (per pitch) | $P_t = (p - d)\,t\,\sigma_t$ | $p$ pitch, $d$ hole dia., $t$ plate thickness (mm); $\sigma_t$ (MPa); $P_t$ (N) |
+| Shearing resistance (per pitch) | $P_s = n\,k\,\frac{\pi}{4}d^2\tau$ | $n$ rivets/pitch; $k = 1$ (single), $2$ (double theory), $1.875$ (I.B.R.), $1.75$ (structural) |
+| Crushing resistance (per pitch) | $P_c = n\,d\,t\,\sigma_c$ | $\sigma_c$ allowable crushing/bearing stress (MPa) |
+| Solid plate strength (per pitch) | $P = p\,t\,\sigma_t$ | Unpunched strip of width $p$ |
+| Joint efficiency (per pitch) | $\eta = \min(P_t,\,P_s,\,P_c) / (p\,t\,\sigma_t)$ | Dimensionless or %; always $\le (p - d)/p$ |
+| Finite-width plate capacities | $F_u = S_t t L$, $F_t = S_t t(L - nD)$, $F_s = S_s n\frac{\pi}{4}D^2$, $F_b = S_b n t D$ | $L$ plate width, $D$ driven hole dia. ($d_{\text{rivet}} + \text{clearance}$), $n$ rivets in row |
+| Boiler shell thickness (I.B.R.) | $t = \dfrac{P\,D}{2\sigma_t\eta_l} + 1\text{ mm}$ | $P$ steam pressure (MPa), $D$ shell ID (mm), $\eta_l \le 0.85$, $t \ge 7\text{ mm}$ |
+| Unwin's formula | $d = 6\sqrt{t}$ | Valid for $t > 8\text{ mm}$; $d, t$ in mm; $d \ge t$ |
+| Maximum pitch (I.B.R.) | $p_{\max} = C\,t + 41.28\text{ mm}$ | $C$ from Table 9.5; minimum pitch $p \ge 2d$ |
+| Back pitch | $p_b = 0.33p + 0.67d$ (zig-zag); $2d$ (chain) | Halved outer row: $0.2p + 1.15d$ (outer), $0.165p + 0.67d$ (inner) |
+| Strap thickness | $t_1 = 0.625t$ (double equal); $0.625t\frac{p-d}{p-2d}$ (halved outer) | Unequal: $0.75t$ (wide), $0.625t$ (narrow); single strap: $1.125t$ |
+| Margin | $m = 1.5d$ | Hole centre to nearest plate edge |
+| Circumferential rivets | $n = \left(\dfrac{D}{d}\right)^2\dfrac{P}{\tau}$ | Single shear against end thrust $\frac{\pi}{4}D^2 P$ |
+| Circumferential efficiency | $\eta_c = \dfrac{p_1 - d}{p_1}$ | Usually $\ge 0.50\,\eta_l$ (0.62 for intermediate joints) |
+| Eccentric secondary shear | $P\,e = \dfrac{F_1}{l_1}\sum l_i^2$, $F_i = F_1\dfrac{l_i}{l_1}$ | $e$ load eccentricity from centroid $G$, $l_i$ distance from $G$ |
+| Eccentric resultant load | $R = \sqrt{P_s^2 + F^2 + 2P_s F\cos\theta}$ | $P_s = P/n$, $\theta$ angle between $P_s$ and $F$ |
 
 ## Appendix B. Board traps
 
-1. **Hole versus rivet diameter**: Khurmi's $d$ is the hole; many board problems give the rivet and use it directly.
-2. **Rivets per pitch**: single riveted 1, double 2, triple 3 (or 5 with halved outer rows and unequal straps).
-3. **Single versus double shear**: lap and single-strap butt are single; double-strap butt is double.
-4. **Double-shear factor**: 2 (theory), 1.875 (I.B.R.), 1.75 (structural), 1.8 if the problem says so.
-5. **Crushing area** is $d t$ per rivet in the main plate, not $2dt$, even in double shear.
-6. **Pitch limit** $p_{max} = Ct + 41.28$; the calculated pitch is often cut to it.
-7. **Efficiency ceiling**: I.B.R. allows at most 85%.
-8. **Corrosion allowance** of 1 mm on boiler shells.
-9. **Fourth failure path** in joints with halved outer rows: tearing at the second row plus shearing of the outer rivet.
-10. **Lap joint bends** because the pulls are offset; use butt joints for heavy loads.
-11. **Eccentric joints**: secondary shear is perpendicular to the radius, so add vectors.
-12. **Caulking versus fullering**: fullering uses a tool as thick as the plate and has largely replaced caulking.
+1. **Hole diameter vs. rivet diameter:** Khurmi's $d$ is the driven hole diameter. Many board problems give a nominal rivet diameter and state a **1/16 in (1.58 mm)** hole clearance (add it before computing $F_t$, $F_s$, and $F_b$), whereas others use the given rivet diameter directly when no clearance is stated.
+2. **Per-pitch vs. finite-width tearing:** Per-pitch seams subtract one hole $(p - d)$ per pitch strip; finite-width plates of width $L$ with $n$ rivets in one row subtract all $n$ holes $(L - nD)$.
+3. **Rivets per pitch count:** Single riveted has $n = 1$, double has $n = 2$, triple has $n = 3$ (or $n = 5$ in a triple-riveted unequal-strap seam with halved outer rows).
+4. **Single vs. double shear:** Lap joints and single-strap butt joints are always single shear; double-strap butt joints are double shear (except outer rows outside a narrow strap).
+5. **Double-shear factor conventions:** Theoretical double shear is **2**, I.B.R. boiler design uses **1.875**, structural Lozenge joints use **1.75**, and some problems explicitly specify **1.8**. Always use the factor named by the problem or governing code.
+6. **Crushing area in double shear:** Bearing against the main plate is always $n\,d\,t\,\sigma_c$, never $2\,n\,d\,t\,\sigma_c$, even when the rivet is in double shear.
+7. **I.B.R. maximum pitch cap:** Always check $p_{\max} = Ct + 41.28\text{ mm}$; when $p$ is cut down to $p_{\max}$ because tearing then governs.
+8. **I.B.R. efficiency ceiling and corrosion allowance:** Boiler shell thickness includes $+1\text{ mm}$ for corrosion, shell thickness cannot be under 7 mm, and I.B.R. caps efficiency at 85%.
+9. **Fourth failure path in halved-outer-row seams:** Check tearing across the second row (two holes) **plus** shearing of the single outer-row rivet; this combined mode often governs efficiency.
+10. **Lap joint bending:** Offset pulls in a lap joint create a couple $M = P\,t$ so lap joints are limited to light loads and circumferential seams.
+11. **Unwin's formula domain:** $d = 6\sqrt{t}$ applies only when $t > 8\text{ mm}$; for thinner plates, equate $P_s = P_c$.
+12. **Eccentric vector addition:** Secondary shear acts perpendicular to the radius vector from centroid $G$, so add $P_s$ and $F_i$ as vectors using $\cos\theta$ rather than scalar addition.
+13. **Caulking vs. fullering:** Fullering uses a tool equal to the plate thickness and has largely replaced narrow-edge caulking.
+14. **Consistent stress units:** Watch for $\text{kg/cm}^2$ in older Philippine board problems (convert mm to cm before substituting) alongside SI MPa ($\text{N/mm}^2$).
 
 ## Appendix C. Source index
 
-Khurmi and Gupta, *A Textbook of Machine Design*, Chapter 9. Printed pages are the book's own; the PDF page is 13 higher.
+### Khurmi and Gupta (Ch. 9)
+
+Printed page numbers are the book's own (PDF page is 13 higher).
 
 | Printed page | Book content | Pack section |
 |---|---|---|
-| 281-283 | 9.1 to 9.5 introduction, riveting, material, qualities, manufacture; Figs. 9.1, 9.2 | 1 |
-| 283-285 | 9.6 rivet heads; Figs. 9.3 to 9.5 | 1 |
-| 285-289 | 9.7 to 9.9 lap and butt joints; Figs. 9.6 to 9.11 | 2 |
-| 288-290 | 9.10 terms; 9.11 caulking and fullering; Fig. 9.12 | 3 |
-| 290-293 | 9.12 to 9.14 failures, strength, efficiency; Figs. 9.13 to 9.17 | 4 |
-| 293-295 | Examples 9.1 to 9.3 | 4 |
-| 295-301 | 9.15 to 9.19 boiler joints, I.B.R. rules, Tables 9.1 to 9.6; Fig. 9.18 | 5 |
-| 301-313 | Examples 9.4 to 9.10 | 5 (Example 9.8 used only for the strap formula) |
-| 313-322 | 9.20 Lozenge joint; Fig. 9.19; Table 9.7; Examples 9.11 to 9.13 | 6 (described, examples not worked) |
-| 322-324 | 9.21 eccentric loaded joint; Fig. 9.23 | 7 |
-| 324-336 | Examples 9.14 to 9.18 | 7 (9.15, 9.16 worked) |
-| 336-340 | Exercises, questions, objective questions | not used (chapter-end questions) |
+| 281-283 | Secs. 9.1 to 9.5 introduction, riveting, material, qualities, manufacture; Figs. 9.1, 9.2 | 1 |
+| 283-285 | Sec. 9.6 rivet heads; Figs. 9.3 to 9.5 | 1 |
+| 285-289 | Secs. 9.7 to 9.9 lap and butt joints; Figs. 9.6 to 9.11 | 2 |
+| 288-290 | Sec. 9.10 terms; Sec. 9.11 caulking and fullering; Fig. 9.12 | 3 |
+| 290-293 | Secs. 9.12 to 9.14 failures, strength, efficiency; Figs. 9.13 to 9.17 | 4 |
+| 293-295 | Examples 9.1 to 9.3 | 4 (Worked Examples 1 to 3) |
+| 295-301 | Secs. 9.15 to 9.19 boiler joints, I.B.R. rules, Tables 9.1 to 9.6; Fig. 9.18 | 5 |
+| 301-313 | Examples 9.4 to 9.10 | 5 (Worked Examples 5 to 10; Example 9.8 used for strap formula) |
+| 313-322 | Sec. 9.20 Lozenge joint; Fig. 9.19; Table 9.7; Examples 9.11 to 9.13 | 6 (method and Example 9.13 result) |
+| 322-324 | Sec. 9.21 eccentrically loaded riveted joint; Fig. 9.23 | 7 |
+| 324-336 | Examples 9.14 to 9.18 | 7 (Worked Examples 11 and 12: Examples 9.15, 9.16) |
+| 336-340 | Exercises, questions, objective questions | Not used (chapter-end exercises) |
 
-[^pmax]: In Example 9.9 the book calculates $p_{max} = 191.3$ mm and then adopts 196 mm, which is above the I.B.R. limit it has just computed (Example 9.10 does the same, 209.3 to 220 mm). Strictly the pitch should be rounded down to about 190 mm. The rest of the example is consistent with 196 mm, so the pack keeps the book's numbers and flags the rounding.
+### Llovido Machine Design Reviewer (Sec. S)
 
-[^ex915]: In Example 9.15 the book evaluates $[4(156.2)^2 + 2(120)^2 + 2(100)^2]/156.2$ as 973.2; the correct value is 937.2. That slip gives $F_1 = 23\,120$ N, $R = 26\,600$ N and a 27 mm rivet in the book. With the correct sum, $F_1 = 24\,010$ N, $R = 27\,480$ N and $d = 29.6$ mm, so the next standard size (30 mm rivet, 32 mm hole) is needed.
+| Section page (PDF page) | Content | Pack section |
+|---|---|---|
+| p. 1 (PDF p. 81) | Rivet definition, lap vs. butt, single/double strap, single/double riveted | 1, 2 |
+| p. 2 (PDF p. 82) | Chain and zig-zag riveting, pitch/back pitch/diagonal pitch/margin, edge tearing | 2, 3, 4 |
+| pp. 3-4 (PDF pp. 83-84) | Tearing, single/double shearing, crushing, and efficiency equations | 4 |
+
+### AERC Day 35 Handout (Sec. V)
+
+| Page | Content | Pack section |
+|---|---|---|
+| p. 7 | Applications, 1/16 in hole-clearance rule, finite-width plate formulas ($F_u, F_t, F_s, F_b$) | 1, 4.1 |
+| p. 8 | Riveted Joints Problem 1 (304.8 mm finite-width 6-rivet lap joint in $\text{kg/cm}^2$) | 4.1 (Worked Example 4) |
+
+### Figure manifest (`Images/`)
+
+| File | Source / basis | Section |
+|---|---|---|
+| `15.2-01-methods-of-riveting.webp` | Khurmi Ch. 9, Fig. 9.2, p. 282 | 1 |
+| `15.2-02-boiler-rivet-heads.webp` | Khurmi Ch. 9, Fig. 9.5, p. 285 | 1 |
+| `15.2-03-lap-joints.webp` | Khurmi Ch. 9, Fig. 9.6, p. 286 | 2 |
+| `15.2-16-lap-bending-couple.webp` | Schematic of lap bending couple vs. collinear double-strap butt joint | 2 |
+| `15.2-04-triple-lap-and-single-butt.webp` | Khurmi Ch. 9, Figs. 9.7 and 9.8, p. 287 | 2 |
+| `15.2-05-double-riveted-butt-joints.webp` | Khurmi Ch. 9, Figs. 9.9 and 9.10, p. 288 | 2 |
+| `15.2-06-triple-riveted-butt-joint.webp` | Khurmi Ch. 9, Fig. 9.11, p. 289 | 2 |
+| `15.2-07-caulking-fullering.webp` | Khurmi Ch. 9, Fig. 9.12, p. 289 | 3 |
+| `15.2-08-tearing-failures.webp` | Khurmi Ch. 9, Figs. 9.13 and 9.14, p. 290 | 4 |
+| `15.2-09-shearing-of-rivets.webp` | Khurmi Ch. 9, Figs. 9.15 and 9.16, p. 291 | 4 |
+| `15.2-10-crushing-of-rivet.webp` | Khurmi Ch. 9, Fig. 9.17, p. 292 | 4 |
+| `15.2-17-finite-plate-aerc-joint.webp` | Schematic for AERC Day 35, pp. 7-8 finite-width 6-rivet lap joint | 4.1 |
+| `15.2-11-boiler-long-and-circ-joints.webp` | Khurmi Ch. 9, Fig. 9.18, p. 300 | 5 |
+| `15.2-12-lozenge-joint.webp` | Khurmi Ch. 9, Fig. 9.19, p. 314 | 6 |
+| `15.2-13-eccentric-riveted-joint.webp` | Khurmi Ch. 9, Fig. 9.23, p. 323 | 7 |
+| `15.2-14-bracket-example-9-15.webp` | Khurmi Ch. 9, Figs. 9.27 and 9.28, p. 329 | 7 |
+| `15.2-15-bracket-example-9-16.webp` | Khurmi Ch. 9, Figs. 9.29 and 9.30, p. 331 | 7 |
+
+[^aerc35]: The AERC Day 35 handout prints $F_s = 8580.90\text{ kg}$ and $\eta = 63.1\%$ because the solution transposed the given shear stress $589\text{ kg/cm}^2$ to $598\text{ kg/cm}^2$: $598 \times 6 \times \frac{\pi}{4}(1.745)^2 = 8580.9\text{ kg}$ and $8580.9/13606.4 = 63.1\%$. Using the stated $S_s = 589\text{ kg/cm}^2$ gives $F_s = 8451.8\text{ kg}$ and $\eta = 62.1\%$. *(AERC Day 35, p. 8)*
+
+[^pmax]: In Example 9.9 the book calculates $p_{\max} = 191.3\text{ mm}$ and then adopts $196\text{ mm}$, which exceeds the I.B.R. limit it just computed (Example 9.10 does the same, $209.3$ to $220\text{ mm}$). Strictly the pitch should be rounded down to about $190\text{ mm}$. The rest of the example is consistent with $196\text{ mm}$, so the pack keeps the book's numbers and flags the rounding. *(Khurmi Ch. 9, p. 309)*
+
+[^ex915]: In Example 9.15 the book evaluates $[4(156.2)^2 + 2(120)^2 + 2(100)^2]/156.2$ as $973.2$; the correct value is $937.2$. That slip gives $F_1 = 23\,120\text{ N}$, $R = 26\,600\text{ N}$, and a $27\text{ mm}$ rivet in the book. With the correct sum, $F_1 = 24\,007\text{ N}$, $R = 27\,478\text{ N}$, and $d = 29.6\text{ mm}$, so the next standard size ($30\text{ mm}$ rivet, $32\text{ mm}$ hole) is needed. *(Khurmi Ch. 9, p. 330)*

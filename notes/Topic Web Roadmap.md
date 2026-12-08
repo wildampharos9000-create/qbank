@@ -258,11 +258,9 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
-| [[Cotter and Knuckle Joints]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]], [[Transverse Shear]] | yes |
 | [[Screws and Fasteners]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]], [[Axial Loading]] | yes |
 | [[Variable Stresses and Fatigue]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]] | yes |
 | [[Flywheels]] | Machine Design 2 | MDSP | [[Force Analysis, Balancing and Flywheels]], [[Introduction to Machine Design]] | yes |
-| [[Levers]] | Machine Design 2 | MDSP | [[Bending]], [[Introduction to Machine Design]] | yes |
 | [[Pressure Vessels]] | Machine Design 2 | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Introduction to Machine Design]] | yes |
 | [[Energy management & auditing]] | Renewable Energy and Energy Management | PIPE | [[Power Plant Economics]], [[Vapor Compression Refrigeration]], [[Psychrometrics and Air Conditioning Processes]] | yes |
 
@@ -270,11 +268,11 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
+| [[Cotter and Knuckle Joints]] | Machine Design 1 | MDSP | [[Introduction to Machine Design]], [[Transverse Shear]], [[Screws and Fasteners]] | yes |
 | [[Mechanical Springs]] | Machine Design 1 | MDSP | [[Variable Stresses and Fatigue]], [[Torsion]] | yes |
 | [[Power Screws]] | Machine Design 1 | MDSP | [[Screws and Fasteners]], [[Dry Friction and Applications]] | yes |
 | [[Shaft Design]] | Machine Design 1 | MDSP | [[Variable Stresses and Fatigue]], [[Torsion]], [[Bending]] | yes |
 | [[Riveted Joints]] | Machine Design 2 | MDSP | [[Combined Loadings and Thin-Walled Pressure Vessels]], [[Screws and Fasteners]] | yes |
-| [[Spur Gears]] | Machine Design 2 | MDSP | [[Gears and Gear Trains]], [[Variable Stresses and Fatigue]] | yes |
 | [[Piping Systems]] | Industrial Plant Engineering | PIPE | [[Pipe Flow, Losses and Networks]], [[Pressure Vessels]] | yes |
 
 ## Level 15
@@ -284,9 +282,9 @@ Planned topics whose needs all have packs:
 | [[Keys and Couplings]] | Machine Design 1 | MDSP | [[Shaft Design]] | yes |
 | [[Clutches]] | Machine Design 2 | MDSP | [[Dry Friction and Applications]], [[Shaft Design]] | yes |
 | [[Flat Belt Drives and Pulleys]] | Machine Design 2 | MDSP | [[Dry Friction and Applications]], [[Shaft Design]] | yes |
-| [[Helical, Bevel and Worm Gears]] | Machine Design 2 | MDSP | [[Spur Gears]] | yes |
 | [[Rolling Contact Bearings]] | Machine Design 2 | MDSP | [[Variable Stresses and Fatigue]], [[Shaft Design]] | yes |
 | [[Sliding Contact Bearings]] | Machine Design 2 | MDSP | [[Fluid Properties and Fundamentals]], [[Shaft Design]] | yes |
+| [[Spur Gears]] | Machine Design 2 | MDSP | [[Gears and Gear Trains]], [[Variable Stresses and Fatigue]], [[Shaft Design]] | yes |
 | [[Fire protection & industrial safety]] | Basic Occupational Safety and Health | MESL | [[Combustion and Flue Gas Analysis]], [[Piping Systems]] | yes |
 | [[Air Compressors]] | Industrial Plant Engineering | PIPE | [[Compressors]], [[Piping Systems]] | yes |
 | [[Industrial Water Supply, Fire Protection, and Wastewater]] | Industrial Plant Engineering | PIPE | [[Piping Systems]], [[Pumps]], [[Water and Environmental Chemistry]] | yes |
@@ -296,8 +294,10 @@ Planned topics whose needs all have packs:
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
-| [[Brakes]] | Machine Design 2 | MDSP | [[Clutches]], [[Conduction, Convection, Radiation and Heat Exchangers]] | yes |
+| [[Brakes]] | Machine Design 2 | MDSP | [[Clutches]], [[Conduction, Convection, Radiation and Heat Exchangers]], [[Flat Belt Drives and Pulleys]], [[Shaft Design]], [[Keys and Couplings]] | yes |
+| [[Helical, Bevel and Worm Gears]] | Machine Design 2 | MDSP | [[Spur Gears]] | yes |
 | [[Internal Combustion Engine Parts]] | Machine Design 2 | MDSP | [[Shaft Design]], [[Gas Power Cycles]], [[Sliding Contact Bearings]] | yes |
+| [[Levers]] | Machine Design 2 | MDSP | [[Bending]], [[Introduction to Machine Design]], [[Shaft Design]], [[Keys and Couplings]], [[Cotter and Knuckle Joints]] | yes |
 | [[V-belt, Rope and Chain Drives]] | Machine Design 2 | MDSP | [[Flat Belt Drives and Pulleys]] | yes |
 | [[OSH legislation, HIRAC & industrial hygiene]] | Basic Occupational Safety and Health | MESL | [[Fire protection & industrial safety]] | yes |
 | [[Compressed Air and Industrial Gas Systems]] | Industrial Plant Engineering | PIPE | [[Air Compressors]], [[Piping Systems]] | yes |
@@ -320,9 +320,14 @@ Planned topics whose needs all have packs:
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
 | [[Condensers, Cooling Towers and Feedwater Pumps]] | Power Plant Design with Renewable Energy | PIPE | [[Steam Prime Movers (Nozzles, Turbines and Engines)]], [[Psychrometrics and Air Conditioning Processes]], [[Pumps]] | yes |
-| [[Geothermal Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Vapor and Combined Power Cycles]], [[Steam Prime Movers (Nozzles, Turbines and Engines)]] | yes |
 
 ## Level 19
+
+| Topic | Course | Group | Needs | Pack |
+|---|---|---|---|---|
+| [[Geothermal Power Plants]] | Power Plant Design with Renewable Energy | PIPE | [[Introduction to Power Plants]], [[Properties of Pure Compressible Substances]], [[Vapor and Combined Power Cycles]], [[Steam Prime Movers (Nozzles, Turbines and Engines)]], [[Condensers, Cooling Towers and Feedwater Pumps]] | yes |
+
+## Level 20
 
 | Topic | Course | Group | Needs | Pack |
 |---|---|---|---|---|
