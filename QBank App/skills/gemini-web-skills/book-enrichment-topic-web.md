@@ -1,0 +1,37 @@
+---
+name: book-enrichment-topic-web
+description: >-
+  Audit a textbook or reference book in GEMINI-READING-PACKS-BUNDLE/04-SOURCES/
+  against TOPIC OUTLINE.md and Topic Web Roadmap.md to drive a self-evolving
+  Topic Web, identify reading-pack enrichments, and locate extractable exercises.
+---
+
+# Book Enrichment & Self-Evolving Topic Web (Gemini Spark)
+
+Use this skill for `BOOK-ENRICHMENT` batches in `GEMINI-READING-PACKS-BUNDLE/04-SOURCES/`.
+
+## Reference Files on Google Drive
+- `GEMINI-READING-PACKS-BUNDLE/01-READING-PACKS/Topic Web Roadmap.md`
+- `GEMINI-READING-PACKS-BUNDLE/03-CONTEXT-AND-RULES/TOPIC OUTLINE.md`
+- `GEMINI-READING-PACKS-BUNDLE/03-CONTEXT-AND-RULES/TOPIC WEB.md`
+- Relevant course folder(s) in `GEMINI-READING-PACKS-BUNDLE/01-READING-PACKS/`
+
+## What to Do
+1. **Map the book's structure:** Read the Table of Contents and chapter summaries/headings (with page numbers).
+2. **Self-Evolving Topic Web (new topics/subtopics):**
+   - Compare the book's chapters against `Topic Web Roadmap.md` and `TOPIC OUTLINE.md`.
+   - List any important ME board-exam or undergrad-curriculum topics covered in depth by this book that are **missing** from the current Topic Web.
+   - Propose ready-to-paste `TOPIC WEB.md` lines in the exact format:
+     `- <Course> | <New Plain-Title Topic> | needs: <Existing Pack Title 1>, <Existing Pack Title 2>`
+3. **Reading-Pack Enrichment (existing packs):**
+   - For topics that *already* have a reading pack in `01-READING-PACKS/`, identify specific chapters/pages in this book that offer **deeper physical intuition, better derivations, reference tables/charts, or stronger worked examples** not yet in the current pack.
+   - Give exact chapter/page ranges and what to add.
+4. **Extractable Practice / Exercise Sets:**
+   - Note whether the book has chapter-end problems **with printed answers** worth routing to `source-extraction-and-verify` later (list exact chapter/page ranges and approximate item count).
+
+## Output Format
+Write `GEMINI-READING-PACKS-BUNDLE/06-PARSED/<batch-id>/enrichment-report.md` with sections:
+1. Book Metadata & Chapter Map
+2. Proposed New Topic Web Nodes (`TOPIC WEB.md` format)
+3. Enrichment Opportunities for Existing Reading Packs
+4. Extractable Exercise Sets (with printed answers)
