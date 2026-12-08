@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-08 19:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-08 19:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,18 +9,20 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261208-190040** (built 2026-12-08T11:00:40.842Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261208-193040** (built 2026-12-08T11:30:40.498Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-08 19:01
-- phone-edits.json from 2026-12-08 19:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-08 19:30
+- phone-edits.json from 2026-12-08 19:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-08 19:05): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-08 19:35): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 250 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- app published as version 20261208-190040 (was 20261208-183039); note: Synced from the PC
+- added `tools/excel_inbox_dedupe.py` (md5 99eac982b240d068dc2442693f1aea2f)
+- added `tools/source_pipeline.py` (md5 ded258404d2740a01980333d26194e09)
+- app published as version 20261208-193040 (was 20261208-190040); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -48,6 +50,7 @@
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
 | tools/context.py | 1beb9afa4c8a059576091be80f07ec95 | 2026-11-24 22:15 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
+| tools/excel_inbox_dedupe.py | 99eac982b240d068dc2442693f1aea2f | 2026-12-08 19:44 |
 | tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
 | tools/gemini_draft.py | 0a30ea40b26b6889e4074724002cefef | 2026-11-24 20:13 |
 | tools/gemini_parse.py | 06bb70fcc971417b42455ddbb04e4ce1 | 2026-11-25 22:39 |
@@ -69,6 +72,7 @@
 | tools/rename_packs.py | 9a3bec91fef732891b9e4e3c4dadbeef | 2026-12-06 21:38 |
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
+| tools/source_pipeline.py | ded258404d2740a01980333d26194e09 | 2026-12-08 19:30 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
 | tools/sync-antigravity-config.ps1 | 6a4147c931799656e51b7756a8b7802e | 2026-11-26 04:02 |
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |

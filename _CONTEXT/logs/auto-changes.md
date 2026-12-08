@@ -2175,3 +2175,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-12-08 19:15
 - app published as version 20261208-190040 (was 20261208-183039); note: Synced from the PC
+
+## 2026-12-08 19:45
+- added `tools/excel_inbox_dedupe.py` (md5 99eac982b240d068dc2442693f1aea2f)
+- added `tools/source_pipeline.py` (md5 ded258404d2740a01980333d26194e09)
+- app published as version 20261208-193040 (was 20261208-190040); note: Synced from the PC
