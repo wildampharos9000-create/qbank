@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-spur-gears
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 28 Spur Gears"
+topic: "Khurmi Ch. 28 Spur Gears & Llovido Section L"
 companion: "[[Spur Gears]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -65,6 +62,12 @@ tags:
 
 > [!question]- SGF15. Shaft, arm and rim sizes
 > $W_N = W_T/\cos\phi$; $W_G = 0.00118\,T_G\,b\,m^2$; $T_e = \sqrt{M^2+T^2} = \frac{\pi}{16}\tau d^3$; arms: $M = W_S D_G/2n$, $W_S = W_T/C_v$, $Z = \frac{\pi}{32}a_1^2 b_1$; rim $t_R = m\sqrt{T/n}$
+
+> [!question]- SGF16. US-unit Lewis equation and form factor conversion (Llovido)
+> $F_s = \dfrac{\sigma b Y}{K_f P_d}$ where $Y = \pi y$ and $m = 25.4/P_d$
+
+> [!question]- SGF17. US-unit pitch-line speed, transmitted load, and Buckingham dynamic load
+> $v_m = \pi D N/12$ (fpm); $F_t = 33\,000\,\text{hp}/v_m$ (lb); $F_d = F_t + \dfrac{0.05v_m(bC + F_t)}{0.05v_m + \sqrt{bC + F_t}}$
 
 
 ## Problems with fresh numbers

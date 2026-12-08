@@ -1,0 +1,400 @@
+{
+  "id": "ppe-intro",
+  "title": "Introduction to Power Plants",
+  "lesson": "Lesson 1.0 Introduction to Power Plants",
+  "subject": "Power Plant Design with Renewable Energy",
+  "reviewer": "Introduction to Power Plants",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PIF1",
+          "type": "recall",
+          "ask": "Overall thermal power plant efficiency across series stages",
+          "reveal": "$\\eta_{\\text{overall}} = \\eta_{\\text{comb}}\\,\\eta_{\\text{boiler}}\\,\\eta_{\\text{cycle}}\\,\\eta_{\\text{mech}}\\,\\eta_{\\text{gen}}$"
+        },
+        {
+          "id": "PIF2",
+          "type": "recall",
+          "ask": "Hydroelectric electrical power output from net head $H$ and discharge $Q$",
+          "reveal": "$P_{\\text{elec}} = \\rho g Q H\\,\\eta_t\\,\\eta_g$ (W), where $H = H_{\\text{gross}} - h_L$"
+        },
+        {
+          "id": "PIF3",
+          "type": "recall",
+          "ask": "Net head of a hydroelectric plant",
+          "reveal": "$H = H_{\\text{gross}} - h_L$ (m), gross head minus friction and minor head losses"
+        },
+        {
+          "id": "PIF4",
+          "type": "recall",
+          "ask": "Upper-bound combined-cycle thermal efficiency from topping $\\eta_G$ and bottoming $\\eta_S$",
+          "reveal": "$\\eta_{CC} = \\eta_G + \\eta_S - \\eta_G\\,\\eta_S$"
+        },
+        {
+          "id": "PIF5",
+          "type": "recall",
+          "ask": "Solar PV array electrical power output",
+          "reveal": "$P = G\\,A\\,\\eta_{PV}$ (W), where $G$ is irradiance (W/m$^2$) and $A$ is active area (m$^2$)"
+        },
+        {
+          "id": "PIF6",
+          "type": "recall",
+          "ask": "Power available in the wind and wind turbine rotor power",
+          "reveal": "$P_{\\text{wind}} = \\tfrac12\\rho A V^3$ and $P_{\\text{rotor}} = C_p\\,\\tfrac12\\rho A V^3$, with $A = \\pi D^2/4$"
+        },
+        {
+          "id": "PIF7",
+          "type": "recall",
+          "ask": "Betz limit for maximum wind turbine power coefficient",
+          "reveal": "$C_{p,\\max} = \\dfrac{16}{27} \\approx 0.593$ (59.3 %)"
+        },
+        {
+          "id": "PIF8",
+          "type": "recall",
+          "ask": "Maximum potential energy per emptying of a vertical-sided tidal barrage basin",
+          "reveal": "$E = \\tfrac12\\rho g A h^2$ (J), with seawater density $\\rho \\approx 1025\\ \\text{kg/m}^3$ and average power $P_{\\text{avg}} = E/t$"
+        },
+        {
+          "id": "PIF9",
+          "type": "recall",
+          "ask": "Carnot efficiency ceiling for an OTEC plant or any heat engine",
+          "reveal": "$\\eta_C = 1 - \\dfrac{T_L}{T_H}$, with $T_H$ and $T_L$ in absolute temperature (K or ${}^\\circ\\text{R}$)"
+        },
+        {
+          "id": "PIF10",
+          "type": "recall",
+          "ask": "Balanced three-phase AC electrical power",
+          "reveal": "$P = \\sqrt{3}\\,V_L I_L \\cos\\phi$ (W), where $V_L$ and $I_L$ are line values and $\\cos\\phi$ is the power factor"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PI1",
+          "type": "numeric",
+          "vars": {
+            "ecomb": { "pick": [94, 95, 96, 97] },
+            "eboil": { "pick": [85, 86, 88, 90] },
+            "ecyc": { "pick": [38, 40, 42, 44] },
+            "emech": { "pick": [96, 97, 98, 99] },
+            "egen": { "pick": [95, 96, 97, 98] }
+          },
+          "calc": {
+            "eov": "(ecomb/100)*(eboil/100)*(ecyc/100)*(emech/100)*(egen/100)*100"
+          },
+          "ensure": [ "eov > 25", "eov < 45" ],
+          "stem": "A coal-fired steam power plant has a combustion efficiency of {{ecomb}} %, a boiler efficiency of {{eboil}} %, a cycle thermal efficiency of {{ecyc}} %, a turbine mechanical efficiency of {{emech}} %, and a generator efficiency of {{egen}} %.",
+          "parts": [
+            {
+              "ask": "Find the overall plant efficiency in percent.",
+              "hint": "$\\eta_{\\text{overall}} = \\eta_{\\text{comb}}\\,\\eta_{\\text{boiler}}\\,\\eta_{\\text{cycle}}\\,\\eta_{\\text{mech}}\\,\\eta_{\\text{gen}}$",
+              "work": "$\\eta_{\\text{overall}} = ({{ecomb}}/100)({{eboil}}/100)({{ecyc}}/100)({{emech}}/100)({{egen}}/100) \\times 100 = {{eov:1}}\\%$",
+              "answers": [
+                { "label": "eta_overall", "value": "eov", "unit": "%", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI2",
+          "type": "numeric",
+          "vars": {
+            "Hgross": { "min": 40, "max": 120, "step": 10 },
+            "hL": { "pick": [2, 4, 5, 6, 8] },
+            "Q": { "min": 6, "max": 20, "step": 2 },
+            "eta": { "pick": [80, 82, 85, 88] }
+          },
+          "calc": {
+            "H": "Hgross - hL",
+            "Pw": "1000 * 9.81 * Q * H / 1000",
+            "Pe": "(eta/100) * Pw / 1000"
+          },
+          "ensure": [ "H >= 30", "Pe > 1.5" ],
+          "stem": "A hydroelectric power plant has a gross head of {{Hgross}} m, penstock friction head loss of {{hL}} m, and a water discharge of {{Q}} m^3/s. The combined turbine-generator efficiency is {{eta}} %. Use $\\rho = 1000\\ \\text{kg/m}^3$ and $g = 9.81\\ \\text{m/s}^2$.",
+          "parts": [
+            {
+              "ask": "Find the net head and water power at the turbine inlet.",
+              "hint": "$H = H_{\\text{gross}} - h_L$ and $P_{\\text{water}} = \\rho g Q H$",
+              "work": "$H = {{Hgross}} - {{hL}} = {{H:0}}\\ \\text{m}$; $P_{\\text{water}} = (1000)(9.81)({{Q}})({{H:0}})/1000 = {{Pw:1}}\\ \\text{kW}$",
+              "answers": [
+                { "label": "H", "value": "H", "unit": "m", "dp": 0 },
+                { "label": "P_water", "value": "Pw", "unit": "kW", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the electrical power output in MW.",
+              "hint": "$P_{\\text{elec}} = \\eta\\,P_{\\text{water}}$",
+              "work": "$P_{\\text{elec}} = ({{eta}}/100)({{Pw:1}}\\ \\text{kW})/1000 = {{Pe:2}}\\ \\text{MW}$",
+              "answers": [
+                { "label": "P_elec", "value": "Pe", "unit": "MW", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI3",
+          "type": "numeric",
+          "vars": {
+            "eG": { "pick": [30, 32, 35, 38, 40] },
+            "eS": { "pick": [28, 30, 32, 35] }
+          },
+          "calc": {
+            "eCC": "((eG/100) + (eS/100) - (eG/100)*(eS/100)) * 100"
+          },
+          "ensure": [ "eCC > 45", "eCC < 65" ],
+          "stem": "A combined-cycle power plant uses a gas turbine with a thermal efficiency of {{eG}} % exhausting into an HRSG that drives a steam turbine cycle of {{eS}} % thermal efficiency. Assume full exhaust heat recovery to the steam cycle.",
+          "parts": [
+            {
+              "ask": "Find the ideal overall combined-cycle efficiency in percent.",
+              "hint": "$\\eta_{CC} = \\eta_G + \\eta_S - \\eta_G\\eta_S$",
+              "work": "$\\eta_{CC} = [{{eG}}/100 + {{eS}}/100 - ({{eG}}/100)({{eS}}/100)] \\times 100 = {{eCC:1}}\\%$",
+              "answers": [
+                { "label": "eta_CC", "value": "eCC", "unit": "%", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI4",
+          "type": "numeric",
+          "vars": {
+            "G": { "pick": [750, 800, 850, 900, 1000] },
+            "A": { "min": 600, "max": 2000, "step": 200 },
+            "ePV": { "pick": [16, 18, 19, 20, 21] }
+          },
+          "calc": {
+            "Pkw": "G * A * (ePV/100) / 1000"
+          },
+          "ensure": [ "Pkw > 50" ],
+          "stem": "A solar photovoltaic array has a total active panel area of {{A}} m^2 and a conversion efficiency of {{ePV}} %. Solar irradiance incident on the tilted panels is {{G}} W/m^2.",
+          "parts": [
+            {
+              "ask": "Find the electrical power output of the array in kW.",
+              "hint": "$P = G\\,A\\,\\eta_{PV}$",
+              "work": "$P = ({{G}})({{A}})({{ePV}}/100)/1000 = {{Pkw:1}}\\ \\text{kW}$",
+              "answers": [
+                { "label": "P", "value": "Pkw", "unit": "kW", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI5",
+          "type": "numeric",
+          "vars": {
+            "D": { "pick": [60, 70, 80, 90, 100] },
+            "V": { "pick": [8, 9, 10, 11, 12] },
+            "Cp": { "pick": [0.35, 0.38, 0.40, 0.44, 0.46] }
+          },
+          "calc": {
+            "A": "pi * D^2 / 4",
+            "Pwind": "0.5 * 1.225 * A * V^3 / 1000000",
+            "Protor": "Cp * Pwind",
+            "Pbetz": "(16/27) * Pwind"
+          },
+          "ensure": [ "Pwind > 0.5" ],
+          "stem": "A horizontal-axis wind turbine with a rotor diameter of {{D}} m operates in a steady {{V}} m/s wind. Take air density $\\rho = 1.225\\ \\text{kg/m}^3$ and rotor power coefficient $C_p = {{Cp}}$.",
+          "parts": [
+            {
+              "ask": "Find the power available in the wind across the swept disk (MW).",
+              "hint": "$A = \\pi D^2/4$ and $P_{\\text{wind}} = \\tfrac12\\rho A V^3$",
+              "work": "$A = \\pi({{D}})^2/4 = {{A:1}}\\ \\text{m}^2$; $P_{\\text{wind}} = 0.5(1.225)({{A:1}})({{V}})^3/10^6 = {{Pwind:2}}\\ \\text{MW}$",
+              "answers": [
+                { "label": "P_wind", "value": "Pwind", "unit": "MW", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the rotor shaft power and the Betz theoretical maximum power (MW).",
+              "hint": "$P_{\\text{rotor}} = C_p P_{\\text{wind}}$ and $P_{\\text{Betz}} = (16/27)P_{\\text{wind}}$",
+              "work": "$P_{\\text{rotor}} = ({{Cp}})({{Pwind:2}}) = {{Protor:2}}\\ \\text{MW}$; $P_{\\text{Betz}} = (16/27)({{Pwind:2}}) = {{Pbetz:2}}\\ \\text{MW}$",
+              "answers": [
+                { "label": "P_rotor", "value": "Protor", "unit": "MW", "dp": 2 },
+                { "label": "P_Betz", "value": "Pbetz", "unit": "MW", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI6",
+          "type": "numeric",
+          "vars": {
+            "Akm": { "pick": [3, 4, 5, 6, 8] },
+            "h": { "pick": [3, 4, 5, 6] }
+          },
+          "calc": {
+            "Ej": "0.5 * 1025 * 9.81 * (Akm * 1000000) * h^2",
+            "Ekwh": "Ej / 3600000",
+            "Pavg": "Ej / (12.42 * 3600) / 1000000"
+          },
+          "ensure": [ "Pavg > 2" ],
+          "stem": "A vertical-sided tidal barrage basin has a surface area of {{Akm}} km^2 and a tidal range of {{h}} m. Take seawater density $\\rho = 1025\\ \\text{kg/m}^3$, $g = 9.81\\ \\text{m/s}^2$, and a semi-diurnal tidal cycle of 12.42 h.",
+          "parts": [
+            {
+              "ask": "Find the maximum potential energy available per emptying (kWh).",
+              "hint": "$E = \\tfrac12\\rho g A h^2$ (J), then divide by $3.6\\times 10^6\\ \\text{J/kWh}$",
+              "work": "$E = 0.5(1025)(9.81)({{Akm}}\\times 10^6)({{h}})^2 / (3.6\\times 10^6) = {{Ekwh:0}}\\ \\text{kWh}$",
+              "answers": [
+                { "label": "E", "value": "Ekwh", "unit": "kWh", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Find the ideal average power over one 12.42 h tidal cycle (MW).",
+              "hint": "$P_{\\text{avg}} = E / t$",
+              "work": "$P_{\\text{avg}} = E / (12.42 \\times 3600) = {{Pavg:2}}\\ \\text{MW}$",
+              "answers": [
+                { "label": "P_avg", "value": "Pavg", "unit": "MW", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PI7",
+          "type": "numeric",
+          "vars": {
+            "tH": { "pick": [25, 26, 27, 28, 29] },
+            "tL": { "pick": [4, 5, 6] }
+          },
+          "calc": {
+            "TH": "tH + 273.15",
+            "TL": "tL + 273.15",
+            "etaC": "(1 - TL / TH) * 100"
+          },
+          "ensure": [ "tH - tL >= 19" ],
+          "stem": "An OTEC plant operates between warm tropical surface seawater at {{tH}} deg C and cold deep seawater at {{tL}} deg C.",
+          "parts": [
+            {
+              "ask": "Find the Carnot efficiency limit in percent.",
+              "hint": "Convert both temperatures to Kelvin first: $\\eta_C = 1 - T_L/T_H$",
+              "work": "$T_H = {{tH}} + 273.15 = {{TH:2}}\\ \\text{K}$, $T_L = {{tL}} + 273.15 = {{TL:2}}\\ \\text{K}$; $\\eta_C = (1 - {{TL:2}}/{{TH:2}}) \\times 100 = {{etaC:2}}\\%$",
+              "answers": [
+                { "label": "eta_C", "value": "etaC", "unit": "%", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PIT1",
+          "type": "recall",
+          "ask": "Prime mover",
+          "reveal": "The machine (turbine or engine) that converts a primary energy source into rotating shaft work; it names the power plant."
+        },
+        {
+          "id": "PIT2",
+          "type": "recall",
+          "ask": "Conventional vs. non-conventional energy sources",
+          "reveal": "A classification by technology maturity: conventional sources (coal, oil, natural gas, large hydro, nuclear) are mature at utility scale; non-conventional sources (solar, wind, tidal, OTEC, biomass, geothermal) are newer or less widely deployed."
+        },
+        {
+          "id": "PIT3",
+          "type": "recall",
+          "ask": "Impulse vs. reaction hydraulic turbine",
+          "reveal": "Impulse turbines (Pelton) extract momentum from a high-velocity free jet at high head and low flow; reaction turbines (Francis, Kaplan) run submerged on pressure drop at low-to-medium head and high flow."
+        },
+        {
+          "id": "PIT4",
+          "type": "recall",
+          "ask": "Heat recovery steam generator (HRSG)",
+          "reveal": "The finned-tube heat exchanger in a combined-cycle plant that uses hot gas-turbine exhaust to raise steam for the bottoming Rankine cycle."
+        },
+        {
+          "id": "PIT5",
+          "type": "recall",
+          "ask": "Moderator (nuclear reactor)",
+          "reveal": "Material (light water, heavy water, or graphite) that slows fast fission neutrons to thermal speeds where U-235 fission is far more probable."
+        },
+        {
+          "id": "PIT6",
+          "type": "recall",
+          "ask": "Control rods (nuclear reactor)",
+          "reveal": "Neutron-absorbing rods (boron, cadmium, or hafnium) inserted or withdrawn to regulate reactor power or shut down the chain reaction."
+        },
+        {
+          "id": "PIT7",
+          "type": "recall",
+          "ask": "Solar constant vs. PV standard test condition (STC)",
+          "reveal": "Solar constant is roughly 1361 W/m^2 outside the atmosphere; STC at ground level is 1000 W/m^2 at 25 deg C cell temperature."
+        },
+        {
+          "id": "PIT8",
+          "type": "recall",
+          "ask": "OTEC (Ocean Thermal Energy Conversion)",
+          "reveal": "A closed-loop organic Rankine plant (usually using ammonia) driven by the 20 to 25 deg C temperature difference between warm tropical surface water and cold deep ocean water."
+        },
+        {
+          "id": "PIT9",
+          "type": "recall",
+          "ask": "Producer gas vs. biogas (biomass)",
+          "reveal": "Producer gas (CO, H2, CH4) comes from partial oxidation in a gasifier; biogas (mostly CH4 and CO2) comes from anaerobic bacterial digestion of wet waste."
+        },
+        {
+          "id": "PIT10",
+          "type": "recall",
+          "ask": "Three geothermal power plant configurations",
+          "reveal": "Dry steam (vapor direct to turbine), flash steam (hot pressurized water throttled in a separator), and binary cycle (brine heats a secondary organic working fluid)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PIQ1",
+          "type": "recall",
+          "ask": "Why is large hydroelectric power classified as conventional AND renewable?",
+          "reveal": "Conventional measures technology maturity (used at utility scale for over a century), while renewable measures replenishment (continuously renewed by the hydrologic cycle)."
+        },
+        {
+          "id": "PIQ2",
+          "type": "recall",
+          "ask": "Why is the generator NOT a prime mover?",
+          "reveal": "The generator only converts mechanical shaft work into electrical energy; it requires a prime mover (turbine or engine) to turn its rotor."
+        },
+        {
+          "id": "PIQ3",
+          "type": "recall",
+          "ask": "How does doubling wind speed vs. doubling rotor diameter affect wind power?",
+          "reveal": "Since $P \\propto D^2 V^3$, doubling rotor diameter quadruples power ($2^2 = 4$), while doubling wind speed multiplies power by eight ($2^3 = 8$)."
+        },
+        {
+          "id": "PIQ4",
+          "type": "recall",
+          "ask": "Why is the Betz limit 59.3 % rather than 100 %?",
+          "reveal": "Extracting 100 % of the wind's kinetic energy would stop the air dead at the rotor plane and halt airflow; optimum extraction slows the far wake to one-third of free-stream speed ($C_{p,\\max} = 16/27$)."
+        },
+        {
+          "id": "PIQ5",
+          "type": "recall",
+          "ask": "Why do nuclear and coal stations take base load while diesel and open-cycle gas turbines take peak load?",
+          "reveal": "Nuclear and coal have high capital cost, low fuel cost, and slow start-up so they must run continuously to spread fixed charges; diesel and gas turbines have low capital cost, high fuel cost, and fast start-up."
+        },
+        {
+          "id": "PIQ6",
+          "type": "recall",
+          "ask": "What separates a PWR from a BWR in nuclear plant design?",
+          "reveal": "A PWR pressurizes its primary water to about 15 MPa so it never boils and raises steam in a separate steam generator, isolating the turbine from radioactive primary water; a BWR boils water directly in the core."
+        },
+        {
+          "id": "PIQ7",
+          "type": "recall",
+          "ask": "Why is real OTEC net efficiency only 2 to 3 %?",
+          "reveal": "A 20 to 25 deg C ocean temperature gradient sets a Carnot ceiling around 7 %, and pumping massive cold-water flows up from ~1000 m depth consumes much of the gross output."
+        },
+        {
+          "id": "PIQ8",
+          "type": "recall",
+          "ask": "Why does a pumped-storage hydro plant remain useful even though it is a net consumer of energy (70 to 80 % round-trip efficiency)?",
+          "reveal": "It absorbs cheap off-peak base-load power to pump water uphill and dispatches it during high-value peak hours."
+        }
+      ]
+    }
+  ]
+}

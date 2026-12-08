@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-power-screws
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
-semester: 4th Year - 1st Semester
 topic: "Lesson 06 Power Screws"
-companion: "[[Power Screws - Reviewer]]"
-board-subject: MD
+companion: "[[Power Screws]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Power Screws - Reviewer]].
+> - Read first: [[Power Screws]].
 
 ## Formulas from memory
 
@@ -80,6 +77,21 @@ tags:
 
 > [!question]- POF20. V
 > 30° ; 1.155
+
+> [!question]- POF21. Collar torque (uniform pressure)
+> $T_c = \dfrac{2}{3}\mu_c W \dfrac{R_o^3 - R_i^3}{R_o^2 - R_i^2}$
+
+> [!question]- POF22. Maximum square-thread efficiency (no collar)
+> $\eta_{\max} = \dfrac{1 - \sin\phi}{1 + \sin\phi}$ at $\alpha = 45^\circ - \phi/2$
+
+> [!question]- POF23. Core direct stress, torsional shear, and combined max shear
+> $\sigma_c = \dfrac{4W}{\pi d_c^2}$, $\tau = \dfrac{16T}{\pi d_c^3}$, $\tau_{\max} = \dfrac{1}{2}\sqrt{\sigma_c^2 + 4\tau^2}$ ($d_c = d_o - p$)
+
+> [!question]- POF24. Thread bearing pressure and nut height
+> $p_b = \dfrac{W}{\pi d_m t n}$ ($t = p/2$); $h_{\text{nut}} = n\,p$; thread shear $\tau_s = \dfrac{W}{\pi n d_c t}$
+
+> [!question]- POF25. Differential and compound screw net advance per turn
+> Differential (same hand): $L_{\text{net}} = p_1 - p_2$; compound (opposite hands): $L_{\text{net}} = p_1 + p_2$
 
 
 ## Problems with fresh numbers
@@ -235,6 +247,71 @@ A nut carries 600 N on a flat face of 60 mm inside and 90 mm outside diameter, $
 >
 > **Answer:** $N = 300.0$ rpm
 
+### PS6
+
+A lathe lead screw has single-start Acme threads ($29^\circ$) of 50 mm outside diameter and 10 mm pitch, exerting an axial force of 2500 N at 40 rpm. The thrust collar has 120 mm outside diameter and 50 mm inside diameter (uniform wear). Use $\mu = 0.14$ for the threads and $\mu_c = 0.14$ for the collar.
+
+> [!question]- Part 1. Find the effective friction coefficient $\mu'$ and total torque $T_{\text{total}}$.
+> **Hint**
+>
+> $d_m = d_o - p/2$; $\mu' = \mu/\cos 14.5^\circ$; $T_{\text{total}} = T_{\text{thread}} + \mu_c W R_c$
+>
+> **Work**
+>
+> $d_m = 45.0$ mm; $\tan\alpha = 0.07074$; $\mu' = 0.14461$
+>
+> $T_{\text{thread}} = 12.238$ N·m; $T_{\text{collar}} = 14.875$ N·m; $T_{\text{total}} = 27.113$ N·m
+>
+> **Answer:** $\mu' = 0.1446$; $T_{\text{total}} = 27.11$ N·m
+
+> [!question]- Part 2. Find the input power and overall efficiency.
+> **Hint**
+>
+> $P_{\text{in}} = T_{\text{total}}(2\pi N/60)$; $\eta = T_0 / T_{\text{total}}$
+>
+> **Work**
+>
+> $P_{\text{in}} = 113.6$ W; $\eta = 14.68$ %
+>
+> **Answer:** $P_{\text{in}} = 113.6$ W; $\eta = 14.68$ %
+
+### PS7
+
+A double-start square-threaded power screw of 30 mm nominal diameter and 5 mm pitch carries an axial compressive load of 15 kN. The thrust collar has 50 mm outer and 20 mm inner diameter (uniform wear). Use $\mu = 0.2$, $\mu_c = 0.15$, and allowable thread bearing pressure $p_b = 5.8$ MPa.
+
+> [!question]- Part 1. Find the total torque to raise the load.
+> **Hint**
+>
+> $L = 2p$; $T_{\text{total}} = (W d_m/2)\dfrac{\tan\alpha + \mu}{1 - \mu\tan\alpha} + \mu_c W R_c$
+>
+> **Work**
+>
+> $d_m = 27.5$ mm; $\tan\alpha = 0.11575$; $T_{\text{thread}} = 66.67$ N·m; $T_{\text{collar}} = 39.38$ N·m; $T_{\text{total}} = 106.04$ N·m
+>
+> **Answer:** $T_{\text{total}} = 106.04$ N·m
+
+> [!question]- Part 2. Find the maximum shear stress in the screw core at minor diameter $d_c$ (under full torque $T_{\text{total}}$).
+> **Hint**
+>
+> $d_c = d_o - p$; $\sigma_c = 4W/(\pi d_c^2)$; $\tau = 16T_{\text{total}}/(\pi d_c^3)$; $\tau_{\max} = \tfrac{1}{2}\sqrt{\sigma_c^2 + 4\tau^2}$
+>
+> **Work**
+>
+> $d_c = 25.0$ mm; $\sigma_c = 30.56$ MPa; $\tau = 34.56$ MPa; $\tau_{\max} = 37.79$ MPa
+>
+> **Answer:** $\tau_{\max} = 37.79$ MPa
+
+> [!question]- Part 3. Find the minimum number of engaged nut threads (unrounded) required by bearing pressure.
+> **Hint**
+>
+> $n = W / (\pi d_m t p_b)$ with $t = p/2$
+>
+> **Work**
+>
+> $n = 15 \times 10^3 / [\pi(27.5)(5/2)(5.8)] = 11.97$
+>
+> **Answer:** $n = 11.97$ threads
+
 
 ## Terms
 
@@ -255,6 +332,12 @@ A nut carries 600 N on a flat face of 60 mm inside and 90 mm outside diameter, $
 > A screw is **overhauling** when the load drives it backward unless it is held.
 >
 > Condition: $\phi' < \alpha$, that is $\mu\sec\beta < \tan\alpha$. The lowering torque is negative: a torque must be applied to hold the load back.
+
+> [!question]- POT5. Differential screw
+> A power screw with two same-hand threads of different pitches ($p_1 > p_2$), giving a fine net advance $p_1 - p_2$ per turn using strong coarse threads.
+
+> [!question]- POT6. Compound screw
+> A power screw with two opposite-hand threads (right-hand and left-hand), giving fast relative travel $p_1 + p_2$ per turn while staying self-locking.
 
 
 ## Theory check
@@ -282,3 +365,9 @@ A nut carries 600 N on a flat face of 60 mm inside and 90 mm outside diameter, $
 
 > [!question]- POC8. In Worked Example 2 the thread is changed to a double start with the same pitch, and the nut speed is kept at 300 mm/min. What happens to the screw speed?
 > The lead becomes 12 mm, so $N = 300/12 = 25\ \text{rpm}$, half as fast. The lead angle doubles, so the torque rises and the efficiency improves.
+
+> [!question]- POC9. Why is the screw spindle made of steel while the nut is made of bronze or cast iron?
+> Dissimilar metals reduce friction and prevent galling under continuous sliding, and the softer, cheaper nut wears preferentially so it can be replaced instead of the screw.
+
+> [!question]- POC10. Which failure check normally governs the height of a power-screw nut: thread bearing pressure or thread root shear?
+> Thread bearing pressure (wear) governs the required number of engaged threads $n$ and nut height $h = n p$; thread shear stress is checked afterwards and is typically much lower.

@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-flywheels
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 22 Flywheel"
+topic: "Khurmi Ch. 22 Flywheel & Board Conventions"
 companion: "[[Flywheels]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -56,6 +53,15 @@ tags:
 
 > [!question]- FWF12. Hub and key of a flywheel
 > hub $d = 2d_1$, length $= b$; key $T_{max} = L\,w\,\tau\,d_1/2$; $T_{max} = 2T_{mean}$ if not given
+
+> [!question]- FWF13. Rim weight in US customary units
+> $W = \dfrac{g\,\Delta E}{v^2 C_S}$ with $g = 32.2$ ft/s², $\Delta E$ in ft·lb, $v$ in ft/s
+
+> [!question]- FWF14. Conventional board rim speed limits (cast iron vs cast steel)
+> Cast iron: 6000 ft/min (30.5 m/s); cast steel: 10,000 ft/min (Llovido) or 12,000 ft/min (other reviewers)
+
+> [!question]- FWF15. Punching a non-circular hole and factor-of-safety rule on $\tau_u$
+> Replace $\pi d$ by hole perimeter $P$ ($d_{eq} = P/\pi$); apply NO factor of safety to $\tau_u$ because the punch must shear the plate
 
 
 ## Problems with fresh numbers
@@ -437,6 +443,43 @@ A split flywheel has outside diameter 1.8 m, inside diameter 1.35 m and width 0.
 >
 > **Answer:** $h = 36.36$ mm
 
+### FW10
+
+A cast-iron flywheel on a punching press runs at 240 rpm with mean rim speed limited to 5700 ft/min. The press punches a 0.75 in. square hole in 0.375 in. thick steel plate ($\tau_u$ = 55000 psi). The flywheel supplies 85% of the punching energy with $C_S$ = 0.08, and the hub and arms add 10% to the rim weight.
+
+> [!question]- Part 1. Find the punching energy per hole (ft·lb).
+> **Hint**
+>
+> $F_s = 4s\,t_p\,\tau_u$; $E_{hole} = \frac{1}{2}F_s(t_p/12)$
+>
+> **Work**
+>
+> $F_s = 61,875$ lbf; $E_{hole} = 966.8$ ft·lb
+>
+> **Answer:** $E_{hole} = 966.8$ ft·lb
+
+> [!question]- Part 2. Find the mean rim diameter (ft).
+> **Hint**
+>
+> $D = v_{fpm}/(\pi N)$
+>
+> **Work**
+>
+> $D = 5700/(\pi \times 240) = 7.56$ ft
+>
+> **Answer:** $D = 7.560$ ft
+
+> [!question]- Part 3. Find the total flywheel weight (lb).
+> **Hint**
+>
+> $W_{rim} = g\Delta E/(C_S v^2)$ with $v = v_{fpm}/60$; $W_{total} = 1.10 W_{rim}$
+>
+> **Work**
+>
+> $\Delta E = 821.8$ ft·lb; $v = 95.0$ ft/s; $W_{rim} = 36.6$ lb; $W_{total} = 40.3$ lb
+>
+> **Answer:** $W_{total} = 40.31$ lb
+
 
 ## Terms
 
@@ -511,3 +554,6 @@ A split flywheel has outside diameter 1.8 m, inside diameter 1.35 m and width 0.
 
 > [!question]- FWQ11. Why is a split flywheel split at the arms?
 > The joint is stronger, 0.50 against 0.25 of the solid rim strength for a bolted flange between arms.
+
+> [!question]- FWQ12. Why does a geared punching press mount its flywheel on the high-speed pinion shaft instead of the slow crankshaft?
+> Because stored kinetic energy scales with $\omega^2$ ($\Delta E = mR^2\omega^2 C_S$); running the flywheel $k$ times faster cuts the required rim mass by $k^2$.

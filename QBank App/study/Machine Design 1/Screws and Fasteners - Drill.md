@@ -6,7 +6,7 @@ area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
 semester: 4th Year - 1st Semester
 topic: "Lesson 05 Screws and Fasteners"
-companion: "[[Screws and Fasteners - Reviewer]]"
+companion: "[[Screws and Fasteners]]"
 board-subject: MD
 tags:
   - drill
@@ -17,7 +17,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Screws and Fasteners - Reviewer]].
+> - Read first: [[Screws and Fasteners]].
 
 ## Formulas from memory
 
@@ -72,6 +72,20 @@ tags:
 > [!question]- FAF17. American National, Unified, Metric
 > 60°
 
+> [!question]- FAF18. Joint separation load
+> $F_o = \dfrac{P_1}{1 - K}$ (bolt carries the entire external load once $P_2 \ge F_o$)
+
+> [!question]- FAF19. Axial hole for a bolt of uniform strength
+> $D = \sqrt{D_o^2 - D_c^2}$
+
+> [!question]- FAF20. Eccentric load parallel to bolt axes (4-bolt rectangular bracket)
+> $W_{t1} = W/4$, $w = \dfrac{W L}{2(L_1^2 + L_2^2)}$, $W_{t2} = w L_2$, $W_t = W_{t1} + W_{t2}$
+
+> [!question]- FAF21. Eccentric load perpendicular to bolt axes (tilting bracket)
+> $W_s = W/n$ (shear), $W_{t2} = \dfrac{W L L_2}{2(L_1^2 + L_2^2)}$ (tension on farthest row), combine via principal stresses
+
+> [!question]- FAF22. Circular-base pillar crane (rotating eccentric load)
+> $W_t = \dfrac{2 W L (R + r)}{n (2 R^2 + r^2)}$, where $L = e - R$
 
 ## Problems with fresh numbers
 
@@ -155,7 +169,7 @@ A flange coupling transmits 25 N·m through 6 bolts at a radius of 30 mm. The al
 >
 > $d = \sqrt{4 \times 138.89/(\pi \times 40)} = 2.10$ mm
 >
-> **Answer:** $d = 2.103$ mm
+> **Answer:** $d = 2.10$ mm
 
 ### FA5
 
@@ -170,7 +184,7 @@ A bolt has a preload of 40 kN. The clamped members are 3 times as stiff as the b
 >
 > $K = 1/(1 + 3) = 0.25$
 >
-> **Answer:** $K = 0.2500$
+> **Answer:** $K = 0.25$
 
 > [!question]- Part 2. Find the resultant load on the bolt.
 > **Hint**
@@ -196,7 +210,7 @@ At one section a bolt carries a tensile stress of 120 MPa and a shear stress of 
 >
 > $\tau_{max} = 78.1$ MPa
 >
-> **Answer:** $\tau_{max} = 78.10$ MPa
+> **Answer:** $\tau_{max} = 78.1$ MPa
 
 > [!question]- Part 2. Find the maximum tensile stress.
 > **Hint**
@@ -211,7 +225,7 @@ At one section a bolt carries a tensile stress of 120 MPa and a shear stress of 
 
 ### FA7
 
-A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The leverage ratio is 10. The permissible tensile stress of the fulcrum stud is 50 MPa.
+A lever safety valve has a diameter of 100 mm and blows off at 1.6 N/mm². The leverage ratio is 8. The permissible tensile stress of the fulcrum stud is 50 MPa.
 
 > [!question]- Part 1. Find the force on the valve and the weight needed on the lever.
 > **Hint**
@@ -220,9 +234,9 @@ A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The l
 >
 > **Work**
 >
-> $F = 19,635$ N; $W = 1,963$ N
+> $F = 12,566$ N; $W = 1,571$ N
 >
-> **Answer:** $F = 19,635$ N; $W = 1,963$ N
+> **Answer:** $F = 12,566$ N; $W = 1,571$ N
 
 > [!question]- Part 2. Find the load on the fulcrum and the stress area it needs.
 > **Hint**
@@ -231,12 +245,92 @@ A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The l
 >
 > **Work**
 >
-> $P = 19,635 - 1,963 = 17,671$ N
+> $P = 12,566 - 1,571 = 10,996$ N
 >
-> $A_s = 17,671/50 = 353.4$ mm²
+> $A_s = 10,996/50 = 219.9$ mm²
 >
-> **Answer:** $P = 17,671$ N; $A_s = 353.4$ mm²
+> **Answer:** $P = 10,996$ N; $A_s = 219.9$ mm²
 
+### FA8
+
+A metric bolt with nominal diameter 48 mm is to be made a bolt of uniform strength by drilling an axial hole through the head and shank. Use the coarse-thread approximation $D_c = 0.84\,D_o$.
+
+> [!question]- Part 1. Find the core diameter $D_c$ and the required axial hole diameter $D$.
+> **Hint**
+>
+> $D_c = 0.84\,D_o$ and $D = \sqrt{D_o^2 - D_c^2}$
+>
+> **Work**
+>
+> $D_c = 0.84 \times 48 = 40.32$ mm
+>
+> $D = \sqrt{48^2 - 40.32^2} = 26.04$ mm
+>
+> **Answer:** $D_c = 40.32$ mm; $D = 26.04$ mm
+
+### FA9
+
+A rectangular bracket is bolted to a ceiling with 4 identical bolts in two rows at distances $L_1 = 80$ mm and $L_2 = 250$ mm from the tilting edge. A downward load of 30 kN acts parallel to the bolt axes at 500 mm from the tilting edge.
+
+> [!question]- Part 1. Find the direct tensile load $W_{t1}$ and the maximum eccentric tensile load $W_{t2}$ on a bolt in the farthest row.
+> **Hint**
+>
+> $W_{t1} = W/4$, $w = \dfrac{W L}{2(L_1^2 + L_2^2)}$, and $W_{t2} = w L_2$
+>
+> **Work**
+>
+> $W_{t1} = 30/4 = 7.50$ kN
+>
+> $w = \dfrac{30 \times 500}{2(80^2 + 250^2)} = 0.10885$ kN/mm
+>
+> $W_{t2} = 0.10885 \times 250 = 27.21$ kN
+>
+> **Answer:** $W_{t1} = 7.50$ kN; $W_{t2} = 27.21$ kN
+
+> [!question]- Part 2. Find the total tensile load $W_t$ on each heavily loaded bolt.
+> **Hint**
+>
+> $W_t = W_{t1} + W_{t2}$
+>
+> **Work**
+>
+> $W_t = 7.50 + 27.21 = 34.71$ kN
+>
+> **Answer:** $W_t = 34.71$ kN
+
+### FA10
+
+A pillar crane has a circular base of radius $R = 1.0$ m held down by 8 identical bolts on a bolt-circle radius $r = 0.8$ m. A rotating load of 100 kN hangs at a radial distance $e = 5$ m from the column centerline.
+
+> [!question]- Part 1. Find the overturning lever arm $L$ about the base edge and the maximum tensile load $W_t$ on a bolt.
+> **Hint**
+>
+> $L = e - R$ and $W_t = \dfrac{2 W L (R + r)}{n (2 R^2 + r^2)}$
+>
+> **Work**
+>
+> $L = 5 - 1.0 = 4.00$ m
+>
+> $W_t = \dfrac{2(100)(4.00)(1.0 + 0.8)}{8(2(1.0)^2 + 0.8^2)} = 68.18$ kN
+>
+> **Answer:** $L = 4.00$ m; $W_t = 68.18$ kN
+
+### FA11
+
+A bolted joint has a preload of 40 kN. The clamped members are 3 times as stiff as the bolt.
+
+> [!question]- Part 1. Find the external tensile load $F_o$ at which the clamped members just separate.
+> **Hint**
+>
+> $K = \dfrac{1}{1 + k_m/k_b}$ and $F_o = \dfrac{P_1}{1 - K}$
+>
+> **Work**
+>
+> $K = \dfrac{1}{1 + 3} = 0.25$
+>
+> $F_o = \dfrac{40}{1 - 0.25} = 53.33$ kN
+>
+> **Answer:** $F_o = 53.33$ kN
 
 ## Terms
 
@@ -260,14 +354,15 @@ A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The l
 
 > [!question]- FAT5. Define or state: Resultant load on a bolt.
 > $P = P_1 + K\,P_2$
->
->
 
 > [!question]- FAT6. Define or state: Joint constant.
 > $K = \dfrac{a}{1 + a} = \dfrac{k_b}{k_b + k_m}$
->
->
 
+> [!question]- FAT7. Define or state: Bolt of uniform strength.
+> A **bolt of uniform strength** has its shank area reduced (by turning down the shank or drilling an axial hole of diameter $D = \sqrt{D_o^2 - D_c^2}$) to match the thread core area so strain energy under shock or impact is absorbed along the entire shank instead of concentrating at the thread roots.
+
+> [!question]- FAT8. Define or state: Joint separation load.
+> The **joint separation load** $F_o = P_1 / (1 - K)$ is the external tensile load at which the clamping force between the joined members drops to zero. Beyond $F_o$, the joint opens and the bolt carries 100 % of the external load.
 
 ## Theory check
 
@@ -294,3 +389,9 @@ A lever safety valve has a diameter of 125 mm and blows off at 1.6 N/mm². The l
 
 > [!question]- FAC8. A calculation gives a required stress area of 561 mm² exactly, and another gives 562 mm². Which bolt is chosen in each case?
 > 561 mm²: M30, whose stress area is 561 mm². 562 mm²: M33 (694 mm²), because the chosen bolt must have at least the required area.
+
+> [!question]- FAC9. Why does reducing the shank diameter of a bolt improve its resistance to impact loads?
+> In a standard bolt, the thread root has a smaller cross section than the shank, so stress and deformation concentrate in the short threaded length. Reducing the shank area to match the core area lets the entire shank stretch elastically at the same stress, increasing the strain energy absorbed before yielding.
+
+> [!question]- FAC10. In a 4-bolt wall bracket under a downward load perpendicular to the bolt axes, why is the tilting axis taken at the bottom edge of the bracket instead of the centroid of the bolt group?
+> The wall pushes back on the lower edge of the bracket in compression, so the bracket pivots about that bottom edge rather than rotating freely in space. Taking moments about the bottom edge gives each bolt a tensile stretch proportional to its distance from that edge.

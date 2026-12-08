@@ -1,0 +1,286 @@
+{
+  "id": "ppe-condensers-cooling-towers-bfp",
+  "title": "Condensers, Cooling Towers and Feedwater Pumps",
+  "subject": "Power Plant Design with Renewable Energy",
+  "reviewer": "Condensers, Cooling Towers and Feedwater Pumps",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "mem-vac-eff",
+          "type": "recall",
+          "ask": "Write the formula for **vacuum efficiency** ($e_v$) in terms of $P_{\\text{atm}}$, $P_{\\text{total}}$, and $P_{\\text{sat}}$.",
+          "reveal": "$e_v = \\dfrac{P_{\\text{atm}} - P_{\\text{total}}}{P_{\\text{atm}} - P_{\\text{sat}}} = \\dfrac{\\text{actual vacuum}}{\\text{ideal vacuum}}$ (always $\\le 1$, never inverted)."
+        },
+        {
+          "id": "mem-corr-vac",
+          "type": "recall",
+          "ask": "How do you compute **corrected vacuum** ($V_{\\text{corr}}$) referred to a standard 760 mmHg barometer?",
+          "reveal": "$V_{\\text{corr}} = 760 - (P_{\\text{barometer}} - V_{\\text{actual}})$ in mmHg."
+        },
+        {
+          "id": "mem-cond-eff",
+          "type": "recall",
+          "ask": "Write the formula for **condenser efficiency** ($\\eta_c$) and **terminal temperature difference** (TTD).",
+          "reveal": "$\\eta_c = \\dfrac{t_2 - t_1}{T_{\\text{sat}} - t_1} = 1 - \\dfrac{\\theta_2}{\\theta_1}$; $\\quad \\text{TTD} = \\theta_2 = T_{\\text{sat}} - t_2$."
+        },
+        {
+          "id": "mem-cond-tubes",
+          "type": "recall",
+          "ask": "Write the relations for condenser **heat-transfer surface** $A$, **tubes per pass** $n$, **total tubes** $N$, and **tube length** $L$.",
+          "reveal": "$A = \\dfrac{\\dot Q}{U\\cdot\\text{LMTD}}$; $\\quad n = \\dfrac{\\dot V_w}{(\\pi/4)d_i^2 V_w}$; $\\quad N = (\\text{passes})\\,n$; $\\quad L = \\dfrac{A}{N\\pi d_o}$."
+        },
+        {
+          "id": "mem-ct-perf",
+          "type": "recall",
+          "ask": "Write the cooling tower **range**, **approach**, **effectiveness**, and **blowdown** (neglecting drift) at $C$ cycles of concentration.",
+          "reveal": "$\\text{Range} = t_{\\text{hot}} - t_{\\text{cold}}$; $\\quad \\text{Approach} = t_{\\text{cold}} - t_{wb}$; $\\quad \\eta_{ct} = \\dfrac{\\text{Range}}{\\text{Range} + \\text{Approach}}$; $\\quad \\dot m_{\\text{blowdown}} = \\dfrac{\\dot m_{\\text{evap}}}{C - 1}$."
+        },
+        {
+          "id": "mem-bfp-work",
+          "type": "recall",
+          "ask": "Write the **isentropic pump work** $w_{p,s}$ and **actual pump power input** $W_{p,\\text{in}}$ for a boiler feed pump.",
+          "reveal": "$w_{p,s} = v_1(P_2 - P_1)$ in kJ/kg (with $P$ in kPa); $\\quad W_{p,\\text{in}} = \\dfrac{\\dot m\\,w_{p,s}}{e_p}$ in kW."
+        }
+      ]
+    },
+    {
+      "title": "Terms and theory checks",
+      "items": [
+        {
+          "id": "th-air-coolest",
+          "type": "recall",
+          "ask": "Why is non-condensable air drawn off from the **coolest part** of a surface condenser?",
+          "reveal": "Total pressure $P_c = P_s + P_a$ is nearly uniform. Where temperature is lowest, $P_s = P_{\\text{sat}}(T)$ is lowest, so $P_a$ and the air-to-steam ratio are highest there. Extracting at that point removes the most air with the least steam, reducing ejector load."
+        },
+        {
+          "id": "th-barometric-leg",
+          "type": "recall",
+          "ask": "Why must a **barometric (high-level) jet condenser** stand more than about 10.3 m above its hot well?",
+          "reveal": "The water column in the tail pipe balances atmospheric pressure against the condenser vacuum: $h = (P_{\\text{atm}} - P_c)/(\\rho g) \\le 10.33\\ \\text{m}$. If the pipe were shorter, atmospheric pressure would push water up into the condenser and flood the turbine."
+        },
+        {
+          "id": "th-surf-vs-jet",
+          "type": "recall",
+          "ask": "Compare **surface** and **jet** condensers on condensate purity, cooling water quality, and cooling water quantity.",
+          "reveal": "Surface: pure condensate returned to boiler, impure cooling water allowed, larger cooling water flow. Jet: streams mix so condensate is wasted unless cooling water is pure, smaller cooling water flow, lower vacuum."
+        },
+        {
+          "id": "th-ct-wetbulb",
+          "type": "recall",
+          "ask": "Why does a cooling tower's **condenser pressure** rise in the wet season even when the tower's **approach** stays at 4 °C?",
+          "reveal": "Approach is measured above the wet-bulb temperature, which is higher in humid weather. Leaving water is 4 °C above a higher wet bulb, so condenser cooling water is warmer, raising $T_{\\text{sat}}$ and condenser back pressure."
+        },
+        {
+          "id": "th-bfp-deaerator",
+          "type": "recall",
+          "ask": "Why is the **deaerator** placed well above the boiler feed pump suction?",
+          "reveal": "Water leaving the deaerator is saturated liquid ($P_0 = P_v$). Static elevation above the pump suction provides the $\\text{NPSH}_A$ needed to prevent flashing and cavitation at the first-stage impeller eye."
+        }
+      ]
+    },
+    {
+      "title": "Worked examples with fresh numbers",
+      "items": [
+        {
+          "id": "num-vac-eff",
+          "type": "numeric",
+          "stem": "Vacuum efficiency and partial pressure of air",
+          "given": "A surface condenser operates at a vacuum of {{Vac:0}} mmHg with exhaust steam entering at 45.81 °C ($P_{\\text{sat}} = 10.00\\ \\text{kPa}$). The barometric reading is {{Pbar:0}} mmHg.",
+          "vars": {
+            "Vac": { "min": 610, "max": 670, "step": 5 },
+            "Pbar": { "min": 750, "max": 765, "step": 5 }
+          },
+          "calc": {
+            "Psat_mmHg": "10 * 760 / 101.325",
+            "ev_pct": "100 * Vac / (Pbar - Psat_mmHg)",
+            "Ptot_kPa": "(Pbar - Vac) * 101.325 / 760",
+            "Pa_kPa": "Ptot_kPa - 10.0"
+          },
+          "ensure": [ "ev_pct < 99.5", "Pa_kPa > 0.5" ],
+          "parts": [
+            {
+              "ask": "Find the vacuum efficiency in %.",
+              "answers": [ { "label": "e_v", "value": "ev_pct", "unit": "%", "tol": 0.01 } ],
+              "hint": "Convert $P_{\\text{sat}} = 10\\ \\text{kPa}$ to mmHg using $760/101.325$, then divide actual vacuum by $(P_{\\text{bar}} - P_{\\text{sat}})$.",
+              "work": "$P_{\\text{sat}} = 10(760/101.325) = {{Psat_mmHg:2}}\\ \\text{mmHg}$. $e_v = {{Vac:0}}/({{Pbar:0}} - {{Psat_mmHg:2}}) = {{ev_pct:2}}\\%$."
+            },
+            {
+              "ask": "Find the partial pressure of the air in kPa.",
+              "answers": [ { "label": "P_a", "value": "Pa_kPa", "unit": "kPa", "tol": 0.01 } ],
+              "hint": "Find total absolute pressure $P_{\\text{total}} = P_{\\text{bar}} - \\text{vacuum}$, convert to kPa, and subtract $P_{\\text{sat}}$.",
+              "work": "$P_{\\text{total}} = ({{Pbar:0}} - {{Vac:0}})(101.325/760) = {{Ptot_kPa:2}}\\ \\text{kPa}$; $P_a = {{Ptot_kPa:2}} - 10.00 = {{Pa_kPa:2}}\\ \\text{kPa}$."
+            }
+          ]
+        },
+        {
+          "id": "num-cond-trial",
+          "type": "numeric",
+          "stem": "Condenser trial: corrected vacuum, condenser efficiency, and exhaust enthalpy",
+          "given": "During a condenser trial, the observed vacuum is {{Vac:0}} mmHg at a barometer reading of {{Pbar:0}} mmHg. Condensing steam temperature is {{Tsat:1}} °C, hot-well temperature is {{Thw:1}} °C ($h_f = {{hfw:2}}\\ \\text{kJ/kg}$), condensate flow is {{ms_h:0}} kg/h, and {{mw_m:0}} kg/min of cooling water warms from {{t1:0}} °C to {{t2:0}} °C ($c_{pw} = 4.186\\ \\text{kJ/kg·K}$).",
+          "vars": {
+            "Vac": { "min": 660, "max": 700, "step": 5 },
+            "Pbar": { "min": 756, "max": 766, "step": 2 },
+            "Tsat": { "pick": [36.2] },
+            "Thw": { "pick": [30.0] },
+            "hfw": { "pick": [125.74] },
+            "ms_h": { "min": 1600, "max": 2000, "step": 60 },
+            "mw_m": { "min": 1150, "max": 1350, "step": 50 },
+            "t1": { "min": 18, "max": 22, "step": 1 },
+            "t2": { "min": 29, "max": 33, "step": 1 }
+          },
+          "calc": {
+            "Vcorr": "760 - (Pbar - Vac)",
+            "ec_pct": "100 * (t2 - t1) / (Tsat - t1)",
+            "Q_h": "mw_m * 60 * 4.186 * (t2 - t1)",
+            "hs": "hfw + Q_h / ms_h"
+          },
+          "ensure": [ "t2 > t1 + 6", "Tsat > t2 + 2", "hs > 2000", "hs < 2560" ],
+          "parts": [
+            {
+              "ask": "Find the corrected vacuum referred to a 760 mmHg barometer (in mmHg).",
+              "answers": [ { "label": "V_corr", "value": "Vcorr", "unit": "mmHg", "tol": 0.01 } ],
+              "hint": "Subtract the absolute pressure $(P_{\\text{bar}} - V_{\\text{actual}})$ from 760 mmHg.",
+              "work": "$V_{\\text{corr}} = 760 - ({{Pbar:0}} - {{Vac:0}}) = {{Vcorr:1}}\\ \\text{mmHg}$."
+            },
+            {
+              "ask": "Find the condenser efficiency in %.",
+              "answers": [ { "label": "eta_c", "value": "ec_pct", "unit": "%", "tol": 0.01 } ],
+              "hint": "Divide the cooling water rise $(t_2 - t_1)$ by the maximum possible rise $(T_{\\text{sat}} - t_1)$.",
+              "work": "$\\eta_c = \\dfrac{{{t2:0}} - {{t1:0}}}{{{Tsat:1}} - {{t1:0}}} = {{ec_pct:2}}\\%$."
+            },
+            {
+              "ask": "Find the enthalpy of the exhaust steam entering the condenser (in kJ/kg).",
+              "answers": [ { "label": "h_s", "value": "hs", "unit": "kJ/kg", "tol": 0.01 } ],
+              "hint": "Equate $\\dot Q = \\dot m_w c_{pw}(t_2 - t_1)$ in kJ/h to $\\dot m_s(h_s - h_f)$.",
+              "work": "$\\dot Q = {{mw_m:0}}(60)(4.186)({{t2:0}} - {{t1:0}}) = {{Q_h:0}}\\ \\text{kJ/h}$; $h_s = {{hfw:2}} + {{Q_h:0}}/{{ms_h:0}} = {{hs:2}}\\ \\text{kJ/kg}$."
+            }
+          ]
+        },
+        {
+          "id": "num-cond-design",
+          "type": "numeric",
+          "stem": "Surface condenser heat balance, LMTD, and two-pass tube sizing",
+          "given": "A two-pass surface condenser receives {{ms:0}} kg/s of exhaust steam with enthalpy {{hs:0}} kJ/kg and condenses it at $T_{\\text{sat}} = 45.81\\ ^\\circ\\text{C}$ ($h_f = 191.81\\ \\text{kJ/kg}$). Cooling water ($c_{pw} = 4.187\\ \\text{kJ/kg·K}$, $\\rho = 995\\ \\text{kg/m}^3$) enters at {{t1:0}} °C and leaves at {{t2:0}} °C at a tube velocity of {{Vw:1}} m/s. Tubes have $d_o = 25\\ \\text{mm}$ and $d_i = 22\\ \\text{mm}$, and $U = {{U:0}}\\ \\text{W/m}^2\\text{·K}$.",
+          "vars": {
+            "ms": { "min": 30, "max": 60, "step": 5 },
+            "hs": { "min": 2200, "max": 2380, "step": 20 },
+            "t1": { "min": 24, "max": 30, "step": 2 },
+            "t2": { "min": 34, "max": 40, "step": 2 },
+            "Vw": { "min": 1.8, "max": 2.4, "step": 0.2 },
+            "U": { "min": 2800, "max": 3600, "step": 200 }
+          },
+          "calc": {
+            "Q_kW": "ms * (hs - 191.81)",
+            "mw": "Q_kW / (4.187 * (t2 - t1))",
+            "th1": "45.81 - t1",
+            "th2": "45.81 - t2",
+            "LMTD": "(th1 - th2) / ln(th1 / th2)",
+            "A": "Q_kW * 1000 / (U * LMTD)",
+            "at": "pi / 4 * 0.022^2",
+            "Vw_vol": "mw / 995",
+            "N_tot": "2 * (Vw_vol / (at * Vw))",
+            "L": "A / (N_tot * pi * 0.025)"
+          },
+          "ensure": [ "t2 > t1 + 6", "th2 > 4" ],
+          "parts": [
+            {
+              "ask": "Find the cooling water mass flow rate in kg/s.",
+              "answers": [ { "label": "m_w", "value": "mw", "unit": "kg/s", "tol": 0.01 } ],
+              "hint": "$\\dot m_w = \\dot m_s(h_s - h_f) / [c_{pw}(t_2 - t_1)]$.",
+              "work": "$\\dot Q = {{ms:0}}({{hs:0}} - 191.81) = {{Q_kW:1}}\\ \\text{kW}$; $\\dot m_w = {{Q_kW:1}}/[4.187({{t2:0}} - {{t1:0}})] = {{mw:1}}\\ \\text{kg/s}$."
+            },
+            {
+              "ask": "Find the required heat-transfer surface area in m².",
+              "answers": [ { "label": "A", "value": "A", "unit": "m²", "tol": 0.01 } ],
+              "hint": "Compute $\\theta_1 = 45.81 - t_1$, $\\theta_2 = 45.81 - t_2$, $\\text{LMTD}$, and $A = \\dot Q/(U\\cdot\\text{LMTD})$ (converting $\\dot Q$ to W).",
+              "work": "$\\theta_1 = {{th1:2}}\\ ^\\circ\\text{C}$, $\\theta_2 = {{th2:2}}\\ ^\\circ\\text{C}$, $\\text{LMTD} = {{LMTD:2}}\\ ^\\circ\\text{C}$; $A = ({{Q_kW:1}}\\times 1000)/({{U:0}}\\times {{LMTD:2}}) = {{A:1}}\\ \\text{m}^2$."
+            },
+            {
+              "ask": "Find the total number of tubes in the two-pass condenser.",
+              "answers": [ { "label": "N", "value": "N_tot", "unit": "tubes", "tol": 0.01 } ],
+              "hint": "Divide $\\dot V_w = \\dot m_w/\\rho$ by $a_t V_w$ (using $d_i = 0.022\\ \\text{m}$), then multiply by 2 passes.",
+              "work": "$a_t = \\tfrac{\\pi}{4}(0.022)^2 = {{at:6}}\\ \\text{m}^2$; $N = 2\\times \\dfrac{{{Vw_vol:3}}}{({{at:6}})({{Vw:1}})} = {{N_tot:0}}\\ \\text{tubes}$."
+            },
+            {
+              "ask": "Find the required tube length in m.",
+              "answers": [ { "label": "L", "value": "L", "unit": "m", "tol": 0.01 } ],
+              "hint": "Use $L = A / (N \\pi d_o)$ with $d_o = 0.025\\ \\text{m}$.",
+              "work": "$L = \\dfrac{{{A:1}}}{({{N_tot:0}})\\pi(0.025)} = {{L:2}}\\ \\text{m}$."
+            }
+          ]
+        },
+        {
+          "id": "num-ct-perf",
+          "type": "numeric",
+          "stem": "Cooling tower range, approach, effectiveness, and blowdown",
+          "given": "A cooling tower cools circulating water from {{thot:0}} °C to {{tcold:0}} °C when the entering air wet-bulb temperature is {{twb:0}} °C. Evaporation loss is {{mevap:2}} kg/s, drift is neglected, and the tower runs at {{C:0}} cycles of concentration.",
+          "vars": {
+            "thot": { "min": 36, "max": 44, "step": 2 },
+            "tcold": { "min": 28, "max": 32, "step": 1 },
+            "twb": { "min": 20, "max": 25, "step": 1 },
+            "mevap": { "min": 1.0, "max": 2.4, "step": 0.2 },
+            "C": { "min": 3, "max": 6, "step": 1 }
+          },
+          "calc": {
+            "rng": "thot - tcold",
+            "app": "tcold - twb",
+            "eta_pct": "100 * rng / (rng + app)",
+            "mblow": "mevap / (C - 1)",
+            "mmake": "mevap + mblow"
+          },
+          "ensure": [ "rng > 4", "app > 2" ],
+          "parts": [
+            {
+              "ask": "Find the cooling tower effectiveness in %.",
+              "answers": [ { "label": "eta_ct", "value": "eta_pct", "unit": "%", "tol": 0.01 } ],
+              "hint": "$\\eta_{ct} = \\text{Range}/(\\text{Range} + \\text{Approach})$.",
+              "work": "$\\text{Range} = {{thot:0}} - {{tcold:0}} = {{rng:0}}\\ ^\\circ\\text{C}$; $\\text{Approach} = {{tcold:0}} - {{twb:0}} = {{app:0}}\\ ^\\circ\\text{C}$; $\\eta_{ct} = {{rng:0}}/({{rng:0}} + {{app:0}}) = {{eta_pct:2}}\\%$."
+            },
+            {
+              "ask": "Find the total make-up water flow rate in kg/s.",
+              "answers": [ { "label": "m_makeup", "value": "mmake", "unit": "kg/s", "tol": 0.01 } ],
+              "hint": "Compute blowdown $= \\dot m_{\\text{evap}}/(C - 1)$ and add it to evaporation.",
+              "work": "$\\dot m_{\\text{blowdown}} = {{mevap:2}}/({{C:0}} - 1) = {{mblow:3}}\\ \\text{kg/s}$; $\\dot m_{\\text{makeup}} = {{mevap:2}} + {{mblow:3}} = {{mmake:3}}\\ \\text{kg/s}$."
+            }
+          ]
+        },
+        {
+          "id": "num-bfp-work",
+          "type": "numeric",
+          "stem": "Boiler feed pump work with line pressure loss and power input",
+          "given": "A boiler feed pump draws {{mdot:0}} kg/s of saturated water at $P_1 = {{P1:0}}\\ \\text{kPa}$ ($v_1 = 0.0010074\\ \\text{m}^3/\\text{kg}$) and delivers it to a turbine inlet at {{Pturb:1}} MPa. Pressure losses across the feed line, boiler, and superheater total {{dPloss:1}} MPa, and pump efficiency is {{ep:0}} %.",
+          "vars": {
+            "mdot": { "min": 80, "max": 200, "step": 20 },
+            "P1": { "pick": [7] },
+            "Pturb": { "min": 14.0, "max": 18.0, "step": 0.5 },
+            "dPloss": { "min": 1.0, "max": 2.0, "step": 0.5 },
+            "ep": { "min": 70, "max": 85, "step": 5 }
+          },
+          "calc": {
+            "P2_kPa": "(Pturb + dPloss) * 1000",
+            "wps": "0.0010074 * (P2_kPa - P1)",
+            "wp": "wps / (ep / 100)",
+            "Wpin": "mdot * wp"
+          },
+          "ensure": [ "P2_kPa > 10000" ],
+          "parts": [
+            {
+              "ask": "Find the actual pump work in kJ/kg.",
+              "answers": [ { "label": "w_p", "value": "wp", "unit": "kJ/kg", "tol": 0.01 } ],
+              "hint": "Add the line loss to turbine inlet pressure to get $P_2$, compute $w_{p,s} = v_1(P_2 - P_1)$, then divide by $e_p$.",
+              "work": "$P_2 = ({{Pturb:1}} + {{dPloss:1}})\\times 1000 = {{P2_kPa:0}}\\ \\text{kPa}$; $w_{p,s} = 0.0010074({{P2_kPa:0}} - {{P1:0}}) = {{wps:2}}\\ \\text{kJ/kg}$; $w_p = {{wps:2}}/({{ep:0}}/100) = {{wp:2}}\\ \\text{kJ/kg}$."
+            },
+            {
+              "ask": "Find the pump power input in kW.",
+              "answers": [ { "label": "W_p,in", "value": "Wpin", "unit": "kW", "tol": 0.01 } ],
+              "hint": "Multiply actual specific work $w_p$ by mass flow rate $\\dot m$.",
+              "work": "$W_{p,\\text{in}} = ({{mdot:0}})({{wp:2}}) = {{Wpin:0}}\\ \\text{kW}$."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

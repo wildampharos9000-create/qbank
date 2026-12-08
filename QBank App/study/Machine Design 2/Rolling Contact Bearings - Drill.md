@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-rolling-bearings
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 27 Rolling Contact Bearings"
+topic: "Khurmi Ch. 27 Rolling Contact Bearings (with Faires / PRC board conventions)"
 companion: "[[Rolling Contact Bearings]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -47,6 +44,9 @@ tags:
 
 > [!question]- RB9. Bore from bearing number
 > last two digits $\times 5$ from 04; 00, 01, 02, 03 = 10, 12, 15, 17 mm
+
+> [!question]- RB10. Translate Faires / PRC board bearing symbols $B_{10}$, $F_r$, $F_s$, $F_e$, $C_r$, $C_t$, and $Q$ into Khurmi's symbols.
+> $B_{10} = L_{10}$ (rating life in millions of rev), $F_r = C$ (basic dynamic rating), $F_s = C_0$ (basic static rating), $F_e = W$ (equivalent dynamic load), $C_r = V$ (rotation factor), $C_t = Y$ (thrust factor), and $Q = e$ (thrust threshold).
 
 
 ## Problems with fresh numbers
@@ -298,3 +298,6 @@ A deep groove ball bearing has $C$ = 12400 lb and carries an equivalent radial l
 
 > [!question]- RBQ8. Effect on ball bearing life of halving the load?
 > Eight times the life.
+
+> [!question]- RBQ9. On a two-bearing shaft, which ring gets an interference fit and why is only one bearing clamped axially in the housing?
+> The **rotating ring** (normally the inner race) gets an interference fit to prevent ring creep and fretting. Only **one bearing is fixed (locating)** to take thrust in both directions, while the **second floats axially** so shaft thermal expansion does not bind the bearings.

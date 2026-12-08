@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-brakes
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 25 Brakes"
+topic: "Khurmi Ch. 25 Brakes & Llovido Section P"
 companion: "[[Brakes]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -59,6 +56,12 @@ tags:
 
 > [!question]- BRF13. Internal expanding shoe, torque and moments
 > $T_B = \mu p_1 b r^2(\cos\theta_1 - \cos\theta_2)$; leading $F_1 l = M_N - M_F$, trailing $F_2 l = M_N + M_F$
+
+> [!question]- BRF14. US-unit friction horsepower and cast-iron drum specific heat (Faires)
+> $\text{fhp} = \dfrac{F\,v_m}{33\,000} = \dfrac{T_f\,n}{63\,000}$; cast iron $c \approx 101\ \text{ft}\cdot\text{lb}/(\text{lb}\cdot{}^\circ\text{F})$
+
+> [!question]- BRF15. Differential band brake self-locking condition in terms of arm ratio
+> $a/b \le e^{\mu\theta}$ (equivalently $P \le 0$ in the self-energizing direction)
 
 
 ## Problems with fresh numbers
@@ -122,9 +125,9 @@ A single block brake has a drum of 250 mm diameter and a shoe angle $2\theta$ = 
 >
 > **Work**
 >
-> $F_t = 767$ N; $T_B = 0.10$ N·m
+> $F_t = 767.0$ N; $T_B = F_t(0.125) = 95.87$ N·m
 >
-> **Answer:** $T_B = 0.09587$ N·m
+> **Answer:** $T_B = 95.87$ N·m
 
 ### BR3
 
@@ -315,9 +318,9 @@ Two internal shoes act on a drum of 150 mm radius (Khurmi Fig. 25.37). Lining wi
 >
 > **Work**
 >
-> one shoe $= 213,103$ N·mm; total $= 2\times$ that
+> one shoe $= 213,103$ N·mm; total $= 2\,T_1 = 426.2$ N·m
 >
-> **Answer:** $T_shoe = 213,103$ N·mm
+> **Answer:** $T_B = 426.2$ N·m
 
 > [!question]- Part 2. Find the forces $F_1$ (leading) and $F_2$ (trailing).
 > **Hint**
@@ -389,3 +392,6 @@ Two internal shoes act on a drum of 150 mm radius (Khurmi Fig. 25.37). Lining wi
 
 > [!question]- BRQ9. What is the shoe pressure variation in an internal expanding shoe?
 > $p_N = p_1\sin\theta$, with $\theta$ measured from the pivot line.
+
+> [!question]- BRQ10. What is the difference between brake fade and brake binding?
+> Fade is a drop in friction coefficient as the lining overheats; binding is continuous dragging caused by drum expansion or insufficient shoe clearance.

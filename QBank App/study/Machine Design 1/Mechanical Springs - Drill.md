@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-springs
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
-semester: 4th Year - 1st Semester
 topic: "Lesson 07 Mechanical Springs"
-companion: "[[Mechanical Springs - Reviewer]]"
-board-subject: MD
+companion: "[[Mechanical Springs]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Mechanical Springs - Reviewer]].
+> - Read first: [[Mechanical Springs]].
 
 ## Formulas from memory
 
@@ -40,7 +37,7 @@ tags:
 > $k = \dfrac{Gd^4}{8D^3n} = \dfrac{Gd}{8C^3n}$
 
 > [!question]- SPF7. Helical compression springs: Energy stored
-> $U = \tfrac{1}{2}W\delta$
+> $U = \tfrac{1}{2}W\delta = \tfrac{1}{2}k\delta^2$
 
 > [!question]- SPF8. Helical compression springs: Squared and ground ends
 > $n_t = n + 2$; $L_S = n_td$; $p = (L_F - 2d)/n$
@@ -69,26 +66,35 @@ tags:
 > [!question]- SPF16. Extension and torsion springs: Torsion spring deflection
 > $\theta = \dfrac{64MDn}{Ed^4}$ rad
 
-> [!question]- SPF17. Leaf springs** ($W$ = load at each end, half the central load): Effective length
+> [!question]- SPF17. Leaf springs ($W$ = load at each end, half the central load): Effective length
 > $2L = 2L_1 - l$
 
-> [!question]- SPF18. Leaf springs** ($W$ = load at each end, half the central load): Full-length leaf stress
+> [!question]- SPF18. Leaf springs ($W$ = load at each end, half the central load): Full-length leaf stress
 > $\sigma_F = \dfrac{18WL}{bt^2(2n_G + 3n_F)}$
 
-> [!question]- SPF19. Leaf springs** ($W$ = load at each end, half the central load): Graduated leaf stress
+> [!question]- SPF19. Leaf springs ($W$ = load at each end, half the central load): Graduated leaf stress
 > $\sigma_G = \dfrac{12WL}{bt^2(2n_G + 3n_F)}$
 
-> [!question]- SPF20. Leaf springs** ($W$ = load at each end, half the central load): Deflection
+> [!question]- SPF20. Leaf springs ($W$ = load at each end, half the central load): Deflection
 > $\delta = \dfrac{12WL^3}{Ebt^3(2n_G + 3n_F)}$
 
-> [!question]- SPF21. Leaf springs** ($W$ = load at each end, half the central load): Nip
+> [!question]- SPF21. Leaf springs ($W$ = load at each end, half the central load): Nip
 > $C = \dfrac{2WL^3}{nEbt^3}$
 
-> [!question]- SPF22. Leaf springs** ($W$ = load at each end, half the central load): Bolt load
+> [!question]- SPF22. Leaf springs ($W$ = load at each end, half the central load): Bolt load
 > $W_b = \dfrac{2n_Fn_GW}{n(2n_G + 3n_F)}$
 
-> [!question]- SPF23. Leaf springs** ($W$ = load at each end, half the central load): Stress with nipping
+> [!question]- SPF23. Leaf springs ($W$ = load at each end, half the central load): Stress with nipping
 > $\sigma = \dfrac{6WL}{nbt^2}$
+
+> [!question]- SPF24. Impact loading: Free-fall weight $W$ dropped from height $h$ onto a spring
+> $W(h + \delta) = \tfrac{1}{2}F\delta = \tfrac{1}{2}k\delta^2$
+
+> [!question]- SPF25. Impact loading: Moving mass $m$ at speed $v$ stopped by a horizontal buffer spring
+> $\tfrac{1}{2}mv^2 = \tfrac{1}{2}F\delta = \tfrac{1}{2}k\delta^2$
+
+> [!question]- SPF26. Fluctuating load on a helical spring: Soderberg fatigue criterion in shear
+> $\dfrac{1}{F.S.} = \dfrac{\tau_m}{\tau_y} + \dfrac{\tau_v}{\tau_e}$ with $\tau_m = K_S\dfrac{8W_m D}{\pi d^3}$ and $\tau_v = K_W\dfrac{8W_v D}{\pi d^3}$
 
 
 ## Problems with fresh numbers
@@ -123,7 +129,7 @@ A helical compression spring carries 1000 N with a spring index of 5. The permis
 
 ### SP2
 
-A spring has wire diameter 6 mm, mean coil diameter 40 mm and 8 active coils. $G = 80$ GPa. It carries 300 N.
+A spring has wire diameter 6 mm, mean coil diameter 40 mm, and 8 active coils. $G = 80$ GPa. It carries 300 N.
 
 > [!question]- Part 1. Find the spring rate and the deflection.
 > **Hint**
@@ -242,7 +248,7 @@ A semi-elliptic leaf spring carries a central load of 60 kN over an eye-to-eye s
 >
 > **Answer:** $\delta = 16.05$ mm
 
-> [!question]- Part 3. Find the nip and the centre-bolt load.
+> [!question]- Part 3. Find the nip and the center-bolt load.
 > **Hint**
 >
 > $C = 2WL^3/(nEbt^3)$; $W_b = 2n_Fn_GW/[n(2n_G + 3n_F)]$
@@ -267,6 +273,60 @@ Two springs have rates of 10 N/mm and 60 N/mm.
 > Parallel: $70$ N/mm; series: $8.57$ N/mm
 >
 > **Answer:** $k_{par} = 70.00$ N/mm; $k_{ser} = 8.571$ N/mm
+
+### SP7
+
+A 15 kg mass drops freely from a height of 100 mm onto a vertical helical compression spring with rate $k = 40$ N/mm ($g = 9.81\ \text{m/s}^2$).
+
+> [!question]- Part 1. Find the maximum spring compression $\delta$.
+> **Hint**
+>
+> $W(h + \delta) = \tfrac{1}{2}k\delta^2$
+>
+> **Work**
+>
+> $W = 147.15$ N; $\delta = (147.15 + \sqrt{147.15^2 + 2(40)(147.15)(100)})/40 = 31.05$ mm
+>
+> **Answer:** $\delta = 31.05$ mm
+
+> [!question]- Part 2. Find the equivalent static force $F$ at maximum compression.
+> **Hint**
+>
+> $F = k\delta$
+>
+> **Work**
+>
+> $F = (40)(31.05) = 1,242.1$ N
+>
+> **Answer:** $F = 1,242.1$ N
+
+### SP8
+
+A helical spring with $d = 5$ mm and spring index $C = 7$ carries a fluctuating load from 120 N to 360 N. Take $\tau_y = 680$ MPa and $\tau_e = 360$ MPa. Use Soderberg's criterion ($K_S$ on mean stress, $K_W$ on variable stress).
+
+> [!question]- Part 1. Find the mean shear stress $\tau_m$ and variable shear stress $\tau_v$.
+> **Hint**
+>
+> $W_m = (W_{\max}+W_{\min})/2$, $W_v = (W_{\max}-W_{\min})/2$; $\tau_m = K_S\,8W_m D/(\pi d^3)$, $\tau_v = K_W\,8W_v D/(\pi d^3)$
+>
+> **Work**
+>
+> $K_S = 1.0714$, $K_W = 1.2129$, $W_m = 240.0$ N, $W_v = 120.0$ N
+>
+> $\tau_m = 183.3$ MPa; $\tau_v = 103.8$ MPa
+>
+> **Answer:** $\tau_m = 183.3$ MPa; $\tau_v = 103.8$ MPa
+
+> [!question]- Part 2. Find the Soderberg factor of safety.
+> **Hint**
+>
+> $1/F.S. = \tau_m/\tau_y + \tau_v/\tau_e$
+>
+> **Work**
+>
+> $F.S. = 1/(183.3/680 + 103.8/360) = 1.79$
+>
+> **Answer:** $F.S. = 1.792$
 
 
 ## Terms
@@ -295,31 +355,31 @@ Two springs have rates of 10 N/mm and 60 N/mm.
 > Formula, with 15 %: $L_F = L_S + \delta_{max} + 0.15\,\delta_{max} = L_S + 1.15\,\delta_{max}$
 
 > [!question]- SPT6. Define or state: Nipping.
-> **Nipping** is the pre-stressing of a leaf spring by giving the full-length leaves a **larger radius of curvature** than the graduated leaves, so that a gap, the **nip**, exists between them before the centre bolt is tightened. Tightening the bolt closes the gap and stresses the full-length leaves opposite to the service load, so that **under load all leaves reach the same stress**.
+> **Nipping** is the pre-stressing of a leaf spring by giving the full-length leaves a **larger radius of curvature** than the graduated leaves, so that a gap, the **nip**, exists between them before the center bolt is tightened. Tightening the bolt closes the gap and stresses the full-length leaves opposite to the service load, so that **under load all leaves reach the same stress**.
 
 
 ## Theory check
 
-> [!question]- SPC1. A spring has $d = 5\ \text{mm}$, $D = 40\ \text{mm}$, 10 active coils and $G = 80\ \text{GPa}$. Find its rate, and the maximum shear stress under 300 N.
+> [!question]- SPC1. A spring has $d = 5\ \text{mm}$, $D = 40\ \text{mm}$, 10 active coils, and $G = 80\ \text{GPa}$. Find its rate and the maximum shear stress under 300 N.
 > $k = Gd^4/(8D^3n) = (80\,000)(625)/[8(64\,000)(10)] = 9.77\ \text{N/mm}$. $C = 8$; $K_W = 31/28 + 0.615/8 = 1.184$. $\tau = (1.184)(8)(300)(40)/[\pi(125)] = 289\ \text{MPa}$.
 
 > [!question]- SPC2. Two springs of 20 N/mm and 30 N/mm are used first side by side and then end to end. Find the equivalent rate in each case.
 > Parallel: $20 + 30 = 50\ \text{N/mm}$. Series: $1/k = 1/20 + 1/30$, so $k = 12\ \text{N/mm}$.
 
 > [!question]- SPC3. Where in a helical compression spring is the stress highest, and why?
-> At the inner surface of the coil. The torsional and direct shear stresses act in the same direction there, and the curvature of the wire concentrates the shear strain on the shorter inner fibre.
+> At the inner surface of the coil. Torsional and direct shear stresses act in the same direction there, and wire curvature concentrates shear strain along the shorter inner fiber.
 
-> [!question]- SPC4. A spring with squared and ground ends has 12 active coils of 4 mm wire. Find the total coils and the solid length.
+> [!question]- SPC4. A spring with squared and ground ends has 12 active coils of 4 mm wire. Find the total coils and solid length.
 > $n_t = 12 + 2 = 14$; $L_S = n_t d = 14(4) = 56\ \text{mm}$.
 
-> [!question]- SPC5. The wire diameter of a spring is increased by 10 % with everything else unchanged. What happens to the rate, and to the stress under the same load?
-> Rate: up by $1.1^4 = 1.464$, 46 % stiffer. The torsional stress $8WD/(\pi d^3)$ falls by $1.1^3 = 1.331$, to about 75 % of its former value, with a small further change because $C$ and $K_W$ change.
+> [!question]- SPC5. The wire diameter of a spring is increased by 10 % with everything else unchanged. What happens to the rate and to the stress under the same load?
+> Rate increases by $1.1^4 = 1.464$ (46 % stiffer). Pure torsional stress $8WD/(\pi d^3)$ falls by $1/1.1^3$ to about 75 % of its original value, with a small additional change as $C$ and $K_W$ shift.
 
-> [!question]- SPC6. Which modulus appears in the deflection of a helical compression spring, and which in a helical torsion spring?
-> $G$ for the compression spring, whose wire is twisted. $E$ for the torsion spring, whose wire is bent.
+> [!question]- SPC6. Which elastic modulus appears in the deflection of a helical compression spring, and which in a helical torsion spring?
+> Shear modulus $G$ for the helical compression spring (wire in torsion); Young's modulus $E$ for the helical torsion spring (wire in bending).
 
 > [!question]- SPC7. A leaf spring has 3 full-length and 9 graduated leaves. What fraction of the load do the full-length leaves carry, and how do the stresses compare without nipping?
-> $W_F/W = 3n_F/(2n_G + 3n_F) = 9/(18 + 9) = 1/3$. The full-length leaves are a quarter of the pack but carry a third of the load; their stress is 1.5 times that of the graduated leaves.
+> $W_F/W = 3n_F/(2n_G + 3n_F) = 9/(18 + 9) = 1/3$. The full-length leaves are one quarter of the pack yet carry one third of the load; their stress is 1.5 times the graduated-leaf stress.
 
 > [!question]- SPC8. Why are concentric springs wound in opposite hands?
-> So that the coils of one cannot slip between and lock with the coils of the other when the springs deflect or shift sideways.
+> Winding one right-hand and the other left-hand prevents the coils of one spring from slipping between and locking with the coils of the other under deflection or side shift.

@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-foundations-alco
-area: Power and Industrial Plant Engineering
 subject: Power Plant Engineering
-semester: 4th Year - 1st Semester
 topic: "9.15 Machine Foundations (ALCO additions)"
 companion: "[[Machine Foundations]]"
-board-subject: PIPE
 tags:
   - drill
 ---
@@ -41,6 +38,21 @@ tags:
 
 > [!question]- MFF7. Trapezoidal cross-section
 > $A = (b_1 + b_2)h/2$; $V = AL$
+
+> [!question]- MFF8. Foundation plan dimensions from bedplate and clearance
+> $L = L_B + 2c$, $a = w + 2c$ ($c = 150\text{ to }300\text{ mm}$; $120\text{ to }300\text{ mm}$ in theory keys)
+
+> [!question]- MFF9. Lower width from soil bearing capacity and factor of safety
+> $b = \dfrac{FS(W_m + W_f)}{S_b L}$ ($FS = 5$); if $b < a$, set $b = a$ (rectangular section)
+
+> [!question]- MFF10. Foundation depth from trapezoidal volume and from engine stroke
+> $h = \dfrac{2V_f}{(a+b)L}$ (rectangle: $V_f/(aL)$); stroke rule: $3.2\text{ to }4.2 \times \text{stroke}$
+
+> [!question]- MFF11. Anchor bolt and pipe sleeve rules
+> $d \ge 12\text{ mm}$; embedment $\ge 30d$; pipe sleeve ID $\ge 3d$, length $\ge 18d$
+
+> [!question]- MFF12. Cement bags by volume parts when cement density is given
+> $V_c = V_f\dfrac{c}{c+s+g}$, $\text{bags} = \rho_c V_c / 40\text{ kg}$
 
 
 ## Problems with fresh numbers
@@ -200,6 +212,32 @@ A rectangular foundation has a bed plate 5 ft × 10 ft with a uniform clearance 
 > steel $= 171.3$ kg
 >
 > **Answer:** $steel = 171.3$ kg
+
+### MFN7
+
+A machine foundation weighs 50000 kg and requires steel reinforcement equal to 0.75% of the foundation weight. The reinforcing bars have diameter 0.5 in, standard length 20 ft (240 in), and specific weight 0.283 lb/in³ (1 kg = 2.20462 lb).
+
+> [!question]- Part 1. Find the required weight of steel reinforcement in kg.
+> **Hint**
+>
+> $W_{SB} = (\text{fraction})\,W_f$
+>
+> **Work**
+>
+> $W_{SB} = (0.75/100)(50000) = 375.0$ kg
+>
+> **Answer:** $W_SB = 375.0$ kg
+
+> [!question]- Part 2. Find the theoretical number of 20 ft steel bars (before rounding up).
+> **Hint**
+>
+> $W_{\text{bar}} = (\pi/4)d^2 L (0.283)$; divide $W_{SB}$ in lb by $W_{\text{bar}}$
+>
+> **Work**
+>
+> $W_{\text{bar}} = 13.34$ lb; $n_{\text{bars}} = 826.7 / 13.34 = 61.99$ bars
+>
+> **Answer:** $n_bars = 61.99$ bars
 
 
 ## Terms

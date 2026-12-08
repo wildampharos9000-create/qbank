@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-tolerances
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
-semester: 4th Year - 1st Semester
 topic: "Lesson 02 Tolerance and Manufacturing Allowance"
-companion: "[[Tolerances and Manufacturing Allowances - Reviewer]]"
-board-subject: MD
+companion: "[[Tolerances and Manufacturing Allowances]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Tolerances and Manufacturing Allowances - Reviewer]].
+> - Read first: [[Tolerances and Manufacturing Allowances]].
 
 ## Formulas from memory
 
@@ -68,6 +65,12 @@ tags:
 
 > [!question]- TOF16. h
 > Shaft with upper deviation zero (shaft-basis)
+
+> [!question]- TOF17. ISO 286 standard tolerance unit i (D <= 500 mm)
+> $i = 0.45\sqrt[3]{D} + 0.001\,D$ ($\mu\text{m}$), where $D = \sqrt{D_1 D_2}$ in mm
+
+> [!question]- TOF18. Shrink-fit heating temperature
+> $T_{\text{heat}} = T_{\text{room}} + \dfrac{I_{\max} + c_{\text{asm}}}{\alpha_{\text{hub}}\,d}$
 
 
 ## Problems with fresh numbers
@@ -180,6 +183,21 @@ A steel bearing is pressed into an aluminium housing at a fit diameter of 40 mm.
 >
 > **Answer:** $\Delta = 0.03520$ mm
 
+### TO6
+
+A steel gear hub ($\alpha = 12 \times 10^{-6}$ /°C) is shrink-fitted onto a 40 mm steel shaft with a maximum interference of 0.042 mm at 20 °C. An assembly clearance of 0.015 mm is required.
+
+> [!question]- Part 1. Find the required heating temperature of the hub.
+> **Hint**
+>
+> $T_{\text{heat}} = 20 + (I_{\max} + c_{\text{asm}}) / (\alpha d)$
+>
+> **Work**
+>
+> $\Delta d = 0.042 + 0.015 = 0.057$ mm; $\Delta T = 0.057 / (12 \times 10^{-6} \times 40) = 118.8$ °C; $T_{\text{heat}} = 20 + 118.8 = 138.8$ °C
+>
+> **Answer:** $T_{\text{heat}} = 138.8$ °C
+
 
 ## Terms
 
@@ -188,16 +206,12 @@ A steel bearing is pressed into an aluminium housing at a fit diameter of 40 mm.
 
 > [!question]- TOT2. Define or state: Basic size.
 > **Basic size** is the exact theoretical size from which the limits of variation are derived. On a diagram it is the **zero line**.
->
->
 
 > [!question]- TOT3. Define or state: Actual size.
 > **Actual size** is the measured dimension of the finished part.
 
 > [!question]- TOT4. Define or state: Deviation.
 > **Deviation** is the algebraic difference between a size (actual, maximum or minimum) and the basic size. The **upper deviation** belongs to the maximum limit and the **lower deviation** to the minimum limit. A deviation has a sign.
->
->
 
 > [!question]- TOT5. Define or state: Limits of size.
 > **Limits of size** are the two extreme permissible sizes between which the actual size must lie: the **upper (maximum) limit** and the **lower (minimum) limit**.
@@ -214,21 +228,15 @@ A steel bearing is pressed into an aluminium housing at a fit diameter of 40 mm.
 
 > [!question]- TOT8. Define or state: Maximum material condition (MMC).
 > **Maximum material condition** is the condition in which a part contains the most material its limits permit.
->
->
 
 > [!question]- TOT9. Define or state: Fit.
 > **Fit** is the relationship that results from the difference in size between two mating parts before assembly.
 
 > [!question]- TOT10. Define or state: International Tolerance (IT) grade.
 > An **IT grade** is one of a standard series of numbers, IT01, IT0, IT1 up to IT18, that fixes the magnitude of the tolerance for a given size range.
->
->
 
 > [!question]- TOT11. Define or state: Selective assembly.
 > **Selective assembly** is the practice of making parts to wide, inexpensive tolerances, measuring every part, sorting the parts into groups by actual size, and assembling each part with a mate from the matching group.
->
->
 
 > [!question]- TOT12. Define or state: GD&T.
 > **Geometric dimensioning and tolerancing** is a system of symbols and rules that describes the nominal geometry of a part and its allowable geometric variation.

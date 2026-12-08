@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-vbelt-rope-chain
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 20-21 V-belt, Rope and Chain Drives"
+topic: "Khurmi Ch. 20-21 & Llovido Sec. I-K V-belt, Rope and Chain Drives"
 companion: "[[V-belt, Rope and Chain Drives]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -44,6 +41,15 @@ tags:
 
 > [!question]- VRF8. Chain service factor
 > $K_S = K_1K_2K_3$ (load, lubrication, rating)
+
+> [!question]- VRF9. Exact V-belt centre distance from stock pitch length $L$ (Llovido / Faires)
+> $C = \dfrac{B + \sqrt{B^2 - 32(D_2 - D_1)^2}}{16}$, where $B = 4L - 6.28(D_2 + D_1)$
+
+> [!question]- VRF10. Wire rope static factor of safety (Faires / Llovido vs. Khurmi)
+> Faires: $N = (F_u - F_b)/F_t$ with $E = 30 \times 10^6\text{ psi}$; Khurmi: $\text{FS} = W_u/(W + w + W_b)$ with $E_r = 84\text{ GPa}$
+
+> [!question]- VRF11. Maximum roller chain pitch for small-sprocket speed $n$ r.p.m. (Faires / Llovido)
+> $p \le (900/n)^{2/3}$ ($p$ in inches)
 
 
 ## Problems with fresh numbers
@@ -221,6 +227,9 @@ A roller chain of pitch 19.05 mm joins a 21-tooth pinion at 1000 r.p.m. to a 72-
 > [!question]- VRT6. Chordal action
 > Speed fluctuation from the chain riding a polygon, not a circle.
 
+> [!question]- VRT7. Preformed wire rope
+> Strands are mechanically shaped into their final helix before assembly so unloaded wires carry low residual stress and do not fly apart when cut.
+
 
 ## Theory check
 
@@ -244,3 +253,9 @@ A roller chain of pitch 19.05 mm joins a 21-tooth pinion at 1000 r.p.m. to a 72-
 
 > [!question]- VRQ7. Loss of strength from splicing a wire rope?
 > 25 to 30%.
+
+> [!question]- VRQ8. How do you read pitch from an ANSI roller chain number (e.g. No. 60, No. 80)?
+> Drop the last digit and divide by 8 to get pitch in inches (No. 60 = 3/4 in, No. 80 = 1 in).
+
+> [!question]- VRQ9. Speed limits for ANSI roller chain lubrication Types I, II, III and IV?
+> Type I manual up to 300 fpm; Type II drip up to 1300 fpm; Type III bath/disc up to 2300 fpm; Type IV oil stream above 2300 fpm.

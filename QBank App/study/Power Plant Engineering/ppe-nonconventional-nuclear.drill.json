@@ -1,0 +1,826 @@
+{
+  "id": "ppe-nonconventional-nuclear",
+  "title": "Non-conventional and Nuclear Power Plants",
+  "lesson": "Non-conventional and Nuclear Power Plants (Agulan L9.0, Capote & Mandawe Ch. 13-14)",
+  "subject": "Power Plant Design with Renewable Energy",
+  "reviewer": "Non-conventional and Nuclear Power Plants",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "NCF1",
+          "type": "recall",
+          "ask": "Solar energy received by a collector with atmospheric interference $i$",
+          "reveal": "$E_s = Q_s(1 - i)A$, with $Q_s = 1200\\ \\text{kcal/h}\\cdot\\text{m}^2 = 1.396\\ \\text{kW/m}^2$ in the reviewer"
+        },
+        {
+          "id": "NCF2",
+          "type": "recall",
+          "ask": "Steady-flow energy balance on a solar water-heating collector",
+          "reveal": "$Q_{\\text{sun}} = Q_w + PE + Q_{\\text{loss}}$, where $Q_w = \\dot m c_p (t_o - t_i)$ and $PE = \\dot m g H$"
+        },
+        {
+          "id": "NCF3",
+          "type": "recall",
+          "ask": "Kinetic power of the wind through a rotor of diameter $D$",
+          "reveal": "$KE_{\\text{air}} = \\tfrac12 \\rho A V^3$, with $A = \\dfrac{\\pi D^2}{4}$ and $\\rho = \\dfrac{P}{RT}$"
+        },
+        {
+          "id": "NCF4",
+          "type": "recall",
+          "ask": "Betz limit and aerodynamic efficiency for a water-pumping windmill",
+          "reveal": "Betz limit $= 16/27 = 59.3\\ %$; $e_a = \\dfrac{W_P}{KE_{\\text{air}}}$ with $W_P = \\dfrac{\\gamma Q H}{e_p}$"
+        },
+        {
+          "id": "NCF5",
+          "type": "recall",
+          "ask": "Ideal work per tide of a simple single-pool tidal system",
+          "reveal": "$W = \\tfrac12 \\rho g A R^2$ per tide (centre of mass falls $R/2$; seawater $\\rho = 1025\\ \\text{kg/m}^3$)"
+        },
+        {
+          "id": "NCF6",
+          "type": "recall",
+          "ask": "Deep-water wave wavelength, speed, and energy per unit sea surface",
+          "reveal": "$\\lambda = \\dfrac{g\\tau^2}{2\\pi}$, $V = \\dfrac{\\lambda}{\\tau}$, $e = \\tfrac18 \\rho g H^2$ ($\\text{J/m}^2$), power per metre of crest $P = e\\,V/2$"
+        },
+        {
+          "id": "NCF7",
+          "type": "recall",
+          "ask": "Carnot efficiency limit of an OTEC plant",
+          "reveal": "$e_C = \\dfrac{T_1 - T_2}{T_1}$ with $T_1$ and $T_2$ in Kelvin ($\\approx 6.7\\ %$ for $\\Delta T = 20\\ ^\\circ\\text{C}$ near $300\\ \\text{K}$)"
+        },
+        {
+          "id": "NCF8",
+          "type": "recall",
+          "ask": "Open-cycle (Claude) OTEC flash fraction and condenser cold-water balance",
+          "reveal": "$x = \\dfrac{h_w - h_f}{h_{fg}}$ at evaporator pressure; $\\dot m_c(h_f - h_c) = \\dot m_s(h_4 - h_f)$"
+        },
+        {
+          "id": "NCF9",
+          "type": "recall",
+          "ask": "Mass of saturated steam generated from biomass fuel",
+          "reveal": "$m_s = \\dfrac{m\\,HV\\,e_b}{h_g - h_f}$ (saturated liquid feedwater)"
+        },
+        {
+          "id": "NCF10",
+          "type": "recall",
+          "ask": "Nuclear reactor thermal power and condenser heat rejected",
+          "reveal": "$P_{\\text{th}} = \\dfrac{P_e}{\\eta_{\\text{th}}}$; $\\dot Q_{\\text{rej}} = P_{\\text{th}} - P_e = \\dot m_w c_p \\Delta T$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "NCN1",
+          "type": "numeric",
+          "vars": {
+            "A": {
+              "pick": [
+                15,
+                20,
+                25,
+                30
+              ]
+            },
+            "I": {
+              "pick": [
+                700,
+                750,
+                800,
+                850
+              ]
+            },
+            "loss": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "m": {
+              "pick": [
+                0.04,
+                0.05,
+                0.06,
+                0.08
+              ]
+            },
+            "ti": {
+              "pick": [
+                15,
+                20,
+                25
+              ]
+            },
+            "H": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "Qsun": "I*A",
+            "Qloss": "loss/100*Qsun",
+            "PE": "m*9.81*H",
+            "Qw": "Qsun - Qloss - PE",
+            "to": "ti + Qw/(m*4187)"
+          },
+          "ensure": [
+            "to < 95",
+            "to > ti + 5"
+          ],
+          "stem": "A solar panel {{A}} m² in area receives solar energy at {{I}} W/m². {{loss}} % of the incident energy is lost to the surroundings. Water enters at {{m}} kg/s and {{ti}} °C and leaves {{H}} m higher ($c_p = 4.187\\ \\text{kJ/kg}\\cdot\\text{K}$).",
+          "parts": [
+            {
+              "ask": "Find the heat absorbed by the water in W.",
+              "hint": "$Q_w = Q_{sun}(1 - \\text{loss}) - \\dot m g H$",
+              "work": "$Q_{sun} = {{Qsun:0}}$ W, $PE = {{PE:2}}$ W, $Q_w = {{Qw:1}}$ W",
+              "answers": [
+                {
+                  "label": "Q_w",
+                  "value": "Qw",
+                  "unit": "W",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the exit water temperature in °C.",
+              "hint": "$t_o = t_i + Q_w / (\\dot m c_p)$",
+              "work": "$t_o = {{ti}} + {{Qw:1}}/({{m}} \\times 4187) = {{to:2}}$ °C",
+              "answers": [
+                {
+                  "label": "t_o",
+                  "value": "to",
+                  "unit": "°C",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN2",
+          "type": "numeric",
+          "vars": {
+            "ea": {
+              "pick": [
+                10,
+                12,
+                15
+              ]
+            },
+            "Qlit": {
+              "pick": [
+                30,
+                38,
+                45,
+                50
+              ]
+            },
+            "H": {
+              "pick": [
+                15,
+                18.3,
+                22,
+                25
+              ]
+            },
+            "Vkph": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "floss": {
+              "pick": [
+                25,
+                30,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "Q": "Qlit/(1000*60)",
+            "Pw": "9.81*Q*H",
+            "Wp": "Pw/(1 - floss/100)",
+            "KE": "Wp/(ea/100)",
+            "V": "Vkph/3.6",
+            "A": "2*KE*1000/(1.2*V^3)",
+            "D": "sqrt(4*A/pi)"
+          },
+          "ensure": [
+            "D > 1",
+            "D < 15"
+          ],
+          "stem": "A water-pumping windmill with an aerodynamic efficiency of {{ea}} % pumps {{Qlit}} L/min against a head of {{H}} m when the wind blows at {{Vkph}} kph. Frictional losses divert {{floss}} % of the energy received by the wheel. Take $\\rho_{\\text{air}} = 1.2\\ \\text{kg/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the kinetic power of the wind required in kW.",
+              "hint": "$W_P = \\gamma Q H / (1 - f_{\\text{loss}})$; $KE = W_P / e_a$",
+              "work": "$P_w = {{Pw:4}}$ kW, $W_P = {{Wp:4}}$ kW, $KE = {{KE:3}}$ kW",
+              "answers": [
+                {
+                  "label": "KE",
+                  "value": "KE",
+                  "unit": "kW",
+                  "dp": 3
+                }
+              ]
+            },
+            {
+              "ask": "Find the required wheel diameter in m.",
+              "hint": "$A = 2\\,KE/(\\rho V^3)$; $D = \\sqrt{4A/\\pi}$",
+              "work": "$V = {{V:3}}$ m/s, $A = {{A:3}}$ m², $D = {{D:2}}$ m",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "D",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN3",
+          "type": "numeric",
+          "vars": {
+            "r": {
+              "pick": [
+                5,
+                6,
+                8,
+                10
+              ]
+            },
+            "P": {
+              "pick": [
+                98,
+                101.325
+              ]
+            },
+            "Tc": {
+              "pick": [
+                15,
+                21,
+                27
+              ]
+            },
+            "V": {
+              "pick": [
+                12,
+                15,
+                18,
+                20
+              ]
+            },
+            "eff": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "rho": "P/(0.287*(Tc + 273.15))",
+            "A": "pi*r^2",
+            "KE": "0.5*rho*A*V^3/1000",
+            "Pout": "eff/100*KE"
+          },
+          "ensure": [
+            "KE > 10"
+          ],
+          "stem": "A wind turbine with a {{r}} m radius rotor operates at {{P}} kPa and {{Tc}} °C in a steady {{V}} m/s wind. The overall conversion efficiency is {{eff}} %.",
+          "parts": [
+            {
+              "ask": "Find the kinetic power of the wind passing through the rotor in kW.",
+              "hint": "$\\rho = P/(RT)$; $KE = \\tfrac12 \\rho (\\pi r^2) V^3$",
+              "work": "$\\rho = {{rho:4}}$ kg/m³, $A = {{A:2}}$ m², $KE = {{KE:1}}$ kW",
+              "answers": [
+                {
+                  "label": "KE",
+                  "value": "KE",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the available power output in kW.",
+              "hint": "$P_{\\text{out}} = \\eta\\,KE$",
+              "work": "$P_{\\text{out}} = {{Pout:1}}$ kW",
+              "answers": [
+                {
+                  "label": "P_{out}",
+                  "value": "Pout",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN4",
+          "type": "numeric",
+          "vars": {
+            "H": {
+              "pick": [
+                2,
+                2.5,
+                3,
+                3.5
+              ]
+            },
+            "tau": {
+              "pick": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          "calc": {
+            "lam": "9.81*tau^2/(2*pi)",
+            "V": "lam/tau",
+            "w": "1/8*1025*9.81*H^2",
+            "wdot": "w/tau"
+          },
+          "ensure": [
+            "lam > 10"
+          ],
+          "stem": "A deep-water ocean wave has height {{H}} m and period {{tau}} s. Take seawater density $\\rho = 1025\\ \\text{kg/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the wavelength in m and wave velocity in m/s.",
+              "hint": "$\\lambda = g\\tau^2/(2\\pi)$; $V = \\lambda/\\tau$",
+              "work": "$\\lambda = {{lam:2}}$ m, $V = {{V:2}}$ m/s",
+              "answers": [
+                {
+                  "label": "\\lambda",
+                  "value": "lam",
+                  "unit": "m",
+                  "dp": 2
+                },
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the energy per unit area (J/m²) and power potential per unit area (W/m²).",
+              "hint": "$w = \\tfrac18 \\rho g H^2$; $\\dot w = w/\\tau$",
+              "work": "$w = {{w:0}}$ J/m², $\\dot w = {{wdot:0}}$ W/m²",
+              "answers": [
+                {
+                  "label": "w",
+                  "value": "w",
+                  "unit": "J/m²",
+                  "dp": 0
+                },
+                {
+                  "label": "\\dot w",
+                  "value": "wdot",
+                  "unit": "W/m²",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN5",
+          "type": "numeric",
+          "vars": {
+            "Akm2": {
+              "pick": [
+                1,
+                2,
+                4,
+                5,
+                8
+              ]
+            },
+            "R": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            "eff": {
+              "pick": [
+                30,
+                35,
+                40
+              ]
+            }
+          },
+          "calc": {
+            "Wideal": "0.5*1025*9.81*(Akm2*10^6)*R^2/(3.6*10^6)",
+            "Wact": "eff/100*Wideal"
+          },
+          "ensure": [
+            "Wact > 1000"
+          ],
+          "stem": "A simple single-pool tidal basin of area {{Akm2}} km² has a tidal range of {{R}} m and an overall turbine-generator efficiency of {{eff}} %. Take $\\rho = 1025\\ \\text{kg/m}^3$.",
+          "parts": [
+            {
+              "ask": "Find the ideal tidal work per tide in kWh.",
+              "hint": "$W = \\tfrac12 \\rho g A R^2$; divide J by $3.6\\times10^6$ for kWh",
+              "work": "$W_{\\text{ideal}} = {{Wideal:0}}$ kWh",
+              "answers": [
+                {
+                  "label": "W_{ideal}",
+                  "value": "Wideal",
+                  "unit": "kWh",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the actual electrical energy per tide in kWh.",
+              "hint": "$W_{\\text{act}} = \\eta\\,W_{\\text{ideal}}$",
+              "work": "$W_{\\text{act}} = {{Wact:0}}$ kWh",
+              "answers": [
+                {
+                  "label": "W_{act}",
+                  "value": "Wact",
+                  "unit": "kWh",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN6",
+          "type": "numeric",
+          "vars": {
+            "WT": {
+              "pick": [
+                100,
+                150,
+                200,
+                250
+              ]
+            },
+            "etaT": {
+              "pick": [
+                80,
+                85,
+                90
+              ]
+            },
+            "dTw": {
+              "pick": [
+                4,
+                5,
+                6
+              ]
+            },
+            "dTc": {
+              "pick": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "calc": {
+            "wT": "etaT/100*(581.85 - 570.73)",
+            "mp": "WT/wT",
+            "Qin": "mp*(581.85 - 223.32)",
+            "mw": "Qin/(4.18*dTw)",
+            "eth": "WT/Qin*100"
+          },
+          "ensure": [
+            "eth < 3.41"
+          ],
+          "stem": "A closed-cycle propane OTEC plant produces {{WT}} kW with turbine isentropic efficiency {{etaT}} %. Propane enthalpies are $h_2 \\approx h_1 = 223.32$ kJ/kg, $h_3 = 581.85$ kJ/kg, and $h_{4s} = 570.73$ kJ/kg. Warm seawater cools by {{dTw}} °C in the evaporator ($c_p = 4.18\\ \\text{kJ/kg}\\cdot\\text{K}$).",
+          "parts": [
+            {
+              "ask": "Find the propane mass flow rate in kg/s.",
+              "hint": "$w_T = \\eta_T(h_3 - h_{4s})$; $\\dot m_p = \\dot W_T / w_T$",
+              "work": "$w_T = {{wT:3}}$ kJ/kg, $\\dot m_p = {{mp:2}}$ kg/s",
+              "answers": [
+                {
+                  "label": "\\dot m_p",
+                  "value": "mp",
+                  "unit": "kg/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the warm seawater mass flow rate (kg/s) and thermal efficiency (%).",
+              "hint": "$\\dot Q_{\\text{in}} = \\dot m_p(h_3 - h_2)$; $\\dot m_w = \\dot Q_{\\text{in}}/(c_p\\Delta t_w)$",
+              "work": "$\\dot Q_{\\text{in}} = {{Qin:1}}$ kW, $\\dot m_w = {{mw:1}}$ kg/s, $e_{th} = {{eth:2}}$ %",
+              "answers": [
+                {
+                  "label": "\\dot m_w",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 1
+                },
+                {
+                  "label": "e_{th}",
+                  "value": "eth",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN7",
+          "type": "numeric",
+          "vars": {
+            "mtons": {
+              "pick": [
+                30,
+                40,
+                50,
+                60
+              ]
+            },
+            "HV": {
+              "pick": [
+                16000,
+                18000,
+                20000
+              ]
+            },
+            "eb": {
+              "pick": [
+                75,
+                80,
+                85
+              ]
+            },
+            "etaT": {
+              "pick": [
+                85,
+                88,
+                90
+              ]
+            },
+            "etag": {
+              "pick": [
+                95,
+                96,
+                97
+              ]
+            }
+          },
+          "calc": {
+            "Q": "mtons*1000*HV*eb/100",
+            "ms": "Q/2056.26",
+            "wT": "etaT/100*(2765.64 - 2322.84)",
+            "EkWh": "ms*wT*etag/100/3600"
+          },
+          "ensure": [
+            "EkWh > 1000"
+          ],
+          "stem": "{{mtons}} metric tons of municipal solid waste ($HV = {{HV}}$ kJ/kg) is burned in a boiler ($e_b = {{eb}}$ %) to raise saturated steam at 750 kPa ($h_{fg} = 2056.26$ kJ/kg, $h_g = 2765.64$ kJ/kg) from saturated liquid. The steam expands to 50 kPa ($h_{2s} = 2322.84$ kJ/kg) in a turbine of isentropic efficiency {{etaT}} % driving a generator of efficiency {{etag}} %.",
+          "parts": [
+            {
+              "ask": "Find the mass of steam generated in kg.",
+              "hint": "$m_s = m\\,HV\\,e_b / h_{fg}$",
+              "work": "$m_s = {{ms:0}}$ kg",
+              "answers": [
+                {
+                  "label": "m_s",
+                  "value": "ms",
+                  "unit": "kg",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the electrical energy produced in kWh.",
+              "hint": "$E = m_s\\,\\eta_T(h_g - h_{2s})\\,\\eta_g / 3600$",
+              "work": "$w_T = {{wT:2}}$ kJ/kg, $E = {{EkWh:0}}$ kWh",
+              "answers": [
+                {
+                  "label": "E",
+                  "value": "EkWh",
+                  "unit": "kWh",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NCN8",
+          "type": "numeric",
+          "vars": {
+            "Pe": {
+              "pick": [
+                600,
+                800,
+                900,
+                1000
+              ]
+            },
+            "eta": {
+              "pick": [
+                32,
+                33,
+                34,
+                35
+              ]
+            },
+            "dT": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "Pth": "Pe/(eta/100)",
+            "Qrej": "Pth - Pe",
+            "mw": "Qrej*1000/(4.0*dT)"
+          },
+          "ensure": [
+            "Qrej > 0"
+          ],
+          "stem": "A pressurized water reactor (PWR) plant delivers {{Pe}} MW of net electrical power at an overall thermal efficiency of {{eta}} %. Condenser cooling seawater rises by {{dT}} °C ($c_p = 4.00\\ \\text{kJ/kg}\\cdot\\text{K}$).",
+          "parts": [
+            {
+              "ask": "Find the reactor thermal power and condenser heat rejected in MW.",
+              "hint": "$P_{\\text{th}} = P_e/\\eta_{\\text{th}}$; $\\dot Q_{\\text{rej}} = P_{\\text{th}} - P_e$",
+              "work": "$P_{\\text{th}} = {{Pth:1}}$ MW, $\\dot Q_{\\text{rej}} = {{Qrej:1}}$ MW",
+              "answers": [
+                {
+                  "label": "P_{th}",
+                  "value": "Pth",
+                  "unit": "MW",
+                  "dp": 1
+                },
+                {
+                  "label": "\\dot Q_{rej}",
+                  "value": "Qrej",
+                  "unit": "MW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling-water mass flow rate in kg/s.",
+              "hint": "$\\dot m_w = \\dot Q_{\\text{rej}} / (c_p \\Delta T)$",
+              "work": "$\\dot m_w = {{mw:0}}$ kg/s",
+              "answers": [
+                {
+                  "label": "\\dot m_w",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "NCT1",
+          "type": "recall",
+          "ask": "Conventional vs. non-conventional vs. renewable",
+          "reveal": "Conventional/non-conventional describes maturity of use; renewable/non-renewable describes replenishment. Large hydro is conventional renewable; nuclear fission is conventional non-renewable."
+        },
+        {
+          "id": "NCT2",
+          "type": "recall",
+          "ask": "Thermosiphon vs. forced-circulation solar water heater",
+          "reveal": "Thermosiphon places the tank above the collector for buoyancy flow; forced circulation uses a pump and a check valve to stop reverse night-time heat loss."
+        },
+        {
+          "id": "NCT3",
+          "type": "recall",
+          "ask": "Seebeck effect vs. Peltier effect",
+          "reveal": "Seebeck: a temperature difference across dissimilar junctions creates a voltage. Peltier: an applied voltage creates a temperature difference."
+        },
+        {
+          "id": "NCT4",
+          "type": "recall",
+          "ask": "Savonius rotor vs. Darrieus rotor",
+          "reveal": "Both are vertical-axis wind turbines: Savonius is a drag machine with high starting torque; Darrieus is a lift machine that is not self-starting."
+        },
+        {
+          "id": "NCT5",
+          "type": "recall",
+          "ask": "Spring tide vs. neap tide",
+          "reveal": "Spring tide is the maximum tidal range (sun and moon aligned); neap tide is the minimum tidal range."
+        },
+        {
+          "id": "NCT6",
+          "type": "recall",
+          "ask": "Open-cycle (Claude) vs. closed-cycle (Anderson) OTEC",
+          "reveal": "Claude cycle vacuum-flashes warm seawater directly to low-pressure steam (can yield desalinated water); Anderson cycle transfers heat to a low-boiling working fluid such as ammonia or propane."
+        },
+        {
+          "id": "NCT7",
+          "type": "recall",
+          "ask": "Magnetohydrodynamic (MHD) generator",
+          "reveal": "Generates DC electricity directly with no moving parts by forcing hot seeded ionized gas (2300 to 2700 °C) across a magnetic field."
+        },
+        {
+          "id": "NCT8",
+          "type": "recall",
+          "ask": "Pyrolysis vs. gasification vs. combustion of biomass",
+          "reveal": "Pyrolysis heats biomass in the absence of oxygen; gasification uses an oxygen deficit to produce syngas; combustion uses at least 100 % theoretical oxygen."
+        },
+        {
+          "id": "NCT9",
+          "type": "recall",
+          "ask": "Moderator vs. control rods vs. reflector in a nuclear reactor",
+          "reveal": "Moderator slows fast neutrons to thermal energies (water, heavy water, graphite, beryllium); control rods absorb neutrons (boron, cadmium, hafnium); reflector bounces leaking neutrons back into the core."
+        },
+        {
+          "id": "NCT10",
+          "type": "recall",
+          "ask": "Thermal shield vs. biological shield",
+          "reveal": "The thermal shield is a steel lining inside the reactor vessel protecting the wall from gamma and fast-neutron heating; the biological shield is thick concrete outside the vessel protecting operators."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "NCC1",
+          "type": "recall",
+          "ask": "What is the difference between a photovoltaic plant and a solar thermal plant, and which stores energy cheaply?",
+          "reveal": "A PV plant converts sunlight directly into DC electricity in semiconductor cells (needs batteries to store energy). A solar thermal plant concentrates sunlight to heat oil or molten salt and run a steam turbine, storing heat cheaply in molten salt."
+        },
+        {
+          "id": "NCC2",
+          "type": "recall",
+          "ask": "If wind speed rises from 6 to 8 m/s, by what factor does available wind power rise?",
+          "reveal": "Power scales as $V^3$: $(8/6)^3 = 2.37$, so a one-third speed increase more than doubles the power."
+        },
+        {
+          "id": "NCC3",
+          "type": "recall",
+          "ask": "Why can a wind turbine never extract 100 % of the wind's kinetic energy?",
+          "reveal": "Stopping the air completely behind the rotor would block fresh air from passing through it; the Betz optimum is $16/27 = 59.3\\ %$."
+        },
+        {
+          "id": "NCC4",
+          "type": "recall",
+          "ask": "Why does an upwind horizontal-axis turbine need a yaw drive while a downwind turbine does not?",
+          "reveal": "An upwind rotor is unstable in yaw and must be motor-driven to face the wind, whereas a downwind rotor is blown downstream of the tower automatically."
+        },
+        {
+          "id": "NCC5",
+          "type": "recall",
+          "ask": "Why is the simple single-pool tidal energy $\\tfrac12\\rho g A R^2$ rather than $\\rho g A R^2$?",
+          "reveal": "The slab of water of thickness $R$ has its centre of mass at $R/2$ above low water, so the average head during emptying is $R/2$."
+        },
+        {
+          "id": "NCC6",
+          "type": "recall",
+          "ask": "Why is OTEC thermal efficiency only 3 to 4 %, and why is it still pursued?",
+          "reveal": "The temperature difference is only about 20 °C near 300 K (Carnot limit $\\approx 6.7\\ %$). It runs continuously day and night without fuel and yields desalinated water and nutrient-rich cold water."
+        },
+        {
+          "id": "NCC7",
+          "type": "recall",
+          "ask": "Why does a BWR need no steam generator, and what is its main trade-off?",
+          "reveal": "Feedwater boils directly in the reactor core at ~7 MPa (half PWR pressure), eliminating the steam generator; the trade-off is radioactive steam entering the turbine and condenser."
+        },
+        {
+          "id": "NCC8",
+          "type": "recall",
+          "ask": "Why does a fast breeder reactor use no moderator and liquid-metal coolant?",
+          "reveal": "It relies on fast neutrons to breed Pu-239 from U-238; water would moderate (slow) the neutrons, whereas liquid sodium transfers heat without moderating them."
+        }
+      ]
+    }
+  ]
+}

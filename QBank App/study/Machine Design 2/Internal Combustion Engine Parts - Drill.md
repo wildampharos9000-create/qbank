@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-ic-engine-parts
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 32 Internal Combustion Engine Parts"
 companion: "[[Internal Combustion Engine Parts]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -538,3 +535,12 @@ Exhaust valve rocker arm of a four stroke engine: valve head 70 mm, lift 25 mm, 
 
 > [!question]- ICQ12. Which rocker arm is the most heavily loaded, and what lever ratio for high speed?
 > The exhaust valve rocker; $a/b$ = 1/1.3 (equal arms for moderate and low speed).
+
+> [!question]- ICQ13. What class of lever is an IC engine rocker arm, and what section is preferred at high speed?
+> First-class lever (fulcrum between load and effort); I-section for high speed, rectangular for low speed.
+
+> [!question]- ICQ14. What failure modes govern the design of a rocker-arm pin, and what $l/d$ ratio is used?
+> Bearing pressure sizes the pin with $l/d = 1.25$, then the pin is checked in double shear and bending.
+
+> [!question]- ICQ15. What closes an engine poppet valve, and what steel is used for exhaust versus inlet valves?
+> The valve spring closes the valve; exhaust valves use silchrome (silicon-chromium) steel and inlet valves use nickel-chromium alloy steel.

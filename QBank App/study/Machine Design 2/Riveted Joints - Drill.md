@@ -5,7 +5,7 @@ drill: md2-riveted-joints
 area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
 semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 9 Riveted Joints"
+topic: "Khurmi Ch. 9, Llovido Sec. S, AERC Day 35 Riveted Joints"
 companion: "[[Riveted Joints]]"
 board-subject: MD
 tags:
@@ -56,6 +56,9 @@ tags:
 
 > [!question]- RJF12. Resultant rivet load
 > $R = \sqrt{P_s^2 + F^2 + 2P_sF\cos\theta}$
+
+> [!question]- RJF13. Finite-width plate capacities (width L, n rivets in one row, driven hole diameter D)
+> $F_u = S_t t L$, $F_t = S_t t (L - nD)$, $F_s = S_s n\frac{\pi}{4}D^2$, $F_b = S_b n t D$
 
 
 ## Problems with fresh numbers
@@ -194,6 +197,32 @@ A bracket is held by 9 equal rivets in a 3 × 3 grid, columns 100 mm apart and r
 >
 > **Answer:** $R = 18,318$ N; $d = 24.15$ mm
 
+### RJ7
+
+A 304.8 mm wide section of a single riveted lap joint uses 9.52 mm plates and 7 rivets of 15.87 mm diameter. Rivet holes are 1.58 mm larger than the rivets. Design stresses are $S_t$ = 750, $S_s$ = 589, and $S_b$ = 1500 kg/cm^2.
+
+> [!question]- Part 1. Find the unpunched plate capacity $F_u$ and the tearing, shearing, and bearing capacities ($F_t$, $F_s$, $F_b$) in kg.
+> **Hint**
+>
+> Convert lengths to cm and use driven hole diameter $D = d_r + c$ for all three failure modes.
+>
+> **Work**
+>
+> $D = 17.45$ mm (1.745 cm); $F_u = 21,762.7$, $F_t = 13,041.2$, $F_s = 9,860.4$, $F_b = 17,443.0$ kg
+>
+> **Answer:** $F_u = 21,762.7$ kg; $F_t = 13,041.2$ kg; $F_s = 9,860.4$ kg; $F_b = 17,443.0$ kg
+
+> [!question]- Part 2. Find the efficiency of the riveted joint.
+> **Hint**
+>
+> Divide $\min(F_t, F_s, F_b)$ by $F_u$.
+>
+> **Work**
+>
+> $\eta = 45.3$%
+>
+> **Answer:** $\eta = 45.31$ %
+
 
 ## Terms
 
@@ -238,3 +267,6 @@ A bracket is held by 9 equal rivets in a 3 × 3 grid, columns 100 mm apart and r
 
 > [!question]- RJQ5. Fourth failure path when the outer row has half the rivets?
 > Tearing at the second row plus shearing of the outer-row rivet.
+
+> [!question]- RJQ6. Why does the driven hole diameter (rivet diameter + 1/16 in or 1.5 mm) enter rivet shear and bearing calculations?
+> Hot driving upsets the rivet shank radially until it fills the hole completely, so the effective rivet diameter equals the hole diameter.

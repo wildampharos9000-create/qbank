@@ -54,6 +54,11 @@ tags:
 > [!question]- CKF11. Turnbuckle design load and rod
 > $P_d = 1.3P$; $P_d = \tfrac{\pi}{4}d_c^2\sigma_t$
 
+> [!question]- CKF12. Gib and cotter strap end: tension, slot thickness, and double shear
+> $P = 2B_1 t_1\sigma_t$; $t_3(B_1 - t) = t_1 B_1$; $P = 2Bt\tau$ (1 gib: $b_1 = 0.55B$, $b = 0.45B$)
+
+> [!question]- CKF13. Cotter bending stress in a socket and spigot joint
+> $\sigma_b = \dfrac{P(d_4 + 0.5d_2)}{2tb^2}$
 
 ## Problems with fresh numbers
 
@@ -122,7 +127,7 @@ A knuckle joint for 100 kN has a 36 mm rod and standard proportions ($d_1 = d$, 
 >
 > $\tau = 100 \times 10^3/[2(\pi/4)(36)^2] = 49.1$ MPa
 >
-> **Answer:** $tau = 49.12$ MPa
+> **Answer:** $\tau = 49.12$ MPa
 
 > [!question]- Part 2. Find the tensile stress in the single eye and in the fork.
 > **Hint**
@@ -133,7 +138,7 @@ A knuckle joint for 100 kN has a 36 mm rod and standard proportions ($d_1 = d$, 
 >
 > eye $61.7$ MPa; fork $51.4$ MPa
 >
-> **Answer:** $sigma_eye = 61.73$ MPa; $sigma_fork = 51.44$ MPa
+> **Answer:** $\sigma_{\text{eye}} = 61.73$ MPa; $\sigma_{\text{fork}} = 51.44$ MPa
 
 ### CK4
 
@@ -176,6 +181,31 @@ A sleeve and cotter joint carries 40 kN with $\sigma_t$ = 60 MPa. The enlarged r
 >
 > **Answer:** $d_1 = 60.82$ mm
 
+### CK6
+
+The strap end of a connecting rod (single gib and cotter) carries 50 kN. The adjacent circular rod diameter is 80 mm ($B_1 = d$, $t = B_1/4$). Permissible stresses are $\sigma_t$ = 25 MPa in the strap and $\tau$ = 20 MPa in the gib and cotter. Do not round intermediate values.
+
+> [!question]- Part 1. Find the strap thickness $t_1$ at the thinnest section and $t_3$ at the cotter slot.
+> **Hint**
+>
+> $P = 2B_1 t_1\sigma_t$; $t_3(B_1 - t) = t_1 B_1$
+>
+> **Work**
+>
+> $t = 20.00$ mm; $t_1 = 50 \times 10^3/(2 \times 80 \times 25) = 12.5$ mm; $t_3 = 12.50 \times 80/(80 - 20.00) = 16.7$ mm
+>
+> **Answer:** $t_1 = 12.50$ mm; $t_3 = 16.67$ mm
+
+> [!question]- Part 2. Find the combined width $B$ of gib and cotter, plus the gib width $b_1$ and cotter width $b$.
+> **Hint**
+>
+> $P = 2Bt\tau$; $b_1 = 0.55B$, $b = 0.45B$
+>
+> **Work**
+>
+> $B = 50 \times 10^3/(2 \times 20.00 \times 20) = 62.5$ mm; $b_1 = 34.4$ mm; $b = 28.1$ mm
+>
+> **Answer:** $B = 62.50$ mm; $b_1 = 34.38$ mm; $b = 28.13$ mm
 
 ## Terms
 
@@ -200,7 +230,6 @@ A sleeve and cotter joint carries 40 kN with $\sigma_t$ = 60 MPa. The enlarged r
 > [!question]- CKT7. Turnbuckle
 > Coupler with right- and left-hand threads that adjusts the length and tension of two tie rods.
 
-
 ## Theory check
 
 > [!question]- CKQ1. What carries the compressive load in a socket and spigot joint?
@@ -217,3 +246,9 @@ A sleeve and cotter joint carries 40 kN with $\sigma_t$ = 60 MPa. The enlarged r
 
 > [!question]- CKQ5. Why is a turnbuckle designed for 1.3P?
 > Tightening adds torsional shear; the combined principal stress is about 1.21 times the direct stress, rounded up for friction.
+
+> [!question]- CKQ6. Which way do the tapered edges of the two cotters face in a sleeve and cotter joint?
+> Toward each other (toward the center of the sleeve), so driving both wedges draws the two rods together across the center clearance.
+
+> [!question]- CKQ7. Why does a turnbuckle use one right-hand and one left-hand thread?
+> So turning the central coupler draws both rods inward (or out) simultaneously to adjust tension without twisting the rods.

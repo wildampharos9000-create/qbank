@@ -49,6 +49,36 @@
           "type": "recall",
           "ask": "Trapezoidal cross-section",
           "reveal": "$A = (b_1 + b_2)h/2$; $V = AL$"
+        },
+        {
+          "id": "MFF8",
+          "type": "recall",
+          "ask": "Foundation plan dimensions from bedplate and clearance",
+          "reveal": "$L = L_B + 2c$, $a = w + 2c$ ($c = 150\\text{ to }300\\text{ mm}$; $120\\text{ to }300\\text{ mm}$ in theory keys)"
+        },
+        {
+          "id": "MFF9",
+          "type": "recall",
+          "ask": "Lower width from soil bearing capacity and factor of safety",
+          "reveal": "$b = \\dfrac{FS(W_m + W_f)}{S_b L}$ ($FS = 5$); if $b < a$, set $b = a$ (rectangular section)"
+        },
+        {
+          "id": "MFF10",
+          "type": "recall",
+          "ask": "Foundation depth from trapezoidal volume and from engine stroke",
+          "reveal": "$h = \\dfrac{2V_f}{(a+b)L}$ (rectangle: $V_f/(aL)$); stroke rule: $3.2\\text{ to }4.2 \\times \\text{stroke}$"
+        },
+        {
+          "id": "MFF11",
+          "type": "recall",
+          "ask": "Anchor bolt and pipe sleeve rules",
+          "reveal": "$d \\ge 12\\text{ mm}$; embedment $\\ge 30d$; pipe sleeve ID $\\ge 3d$, length $\\ge 18d$"
+        },
+        {
+          "id": "MFF12",
+          "type": "recall",
+          "ask": "Cement bags by volume parts when cement density is given",
+          "reveal": "$V_c = V_f\\dfrac{c}{c+s+g}$, $\\text{bags} = \\rho_c V_c / 40\\text{ kg}$"
         }
       ]
     },
@@ -456,6 +486,71 @@
                   "value": "S",
                   "unit": "kg",
                   "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "MFN7",
+          "type": "numeric",
+          "vars": {
+            "Wf": {
+              "pick": [
+                30000,
+                40000,
+                50000
+              ]
+            },
+            "pct": {
+              "pick": [
+                0.5,
+                0.75,
+                1.0
+              ]
+            },
+            "d_in": {
+              "pick": [
+                0.5,
+                0.625,
+                0.75
+              ]
+            }
+          },
+          "calc": {
+            "Wsb_kg": "Wf * pct / 100",
+            "Wsb_lb": "Wsb_kg * 2.20462",
+            "Wbar_lb": "(pi / 4) * d_in^2 * 240 * 0.283",
+            "nbars": "Wsb_lb / Wbar_lb"
+          },
+          "ensure": [
+            "nbars > 5"
+          ],
+          "stem": "A machine foundation weighs {{Wf}} kg and requires steel reinforcement equal to {{pct}}% of the foundation weight. The reinforcing bars have diameter {{d_in}} in, standard length 20 ft (240 in), and specific weight 0.283 lb/in³ (1 kg = 2.20462 lb).",
+          "parts": [
+            {
+              "ask": "Find the required weight of steel reinforcement in kg.",
+              "hint": "$W_{SB} = (\\text{fraction})\\,W_f$",
+              "work": "$W_{SB} = ({{pct}}/100)({{Wf}}) = {{Wsb_kg:1}}$ kg",
+              "answers": [
+                {
+                  "label": "W_SB",
+                  "value": "Wsb_kg",
+                  "unit": "kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the theoretical number of 20 ft steel bars (before rounding up).",
+              "hint": "$W_{\\text{bar}} = (\\pi/4)d^2 L (0.283)$; divide $W_{SB}$ in lb by $W_{\\text{bar}}$",
+              "work": "$W_{\\text{bar}} = {{Wbar_lb:2}}$ lb; $n_{\\text{bars}} = {{Wsb_lb:1}} / {{Wbar_lb:2}} = {{nbars:2}}$ bars",
+              "answers": [
+                {
+                  "label": "n_bars",
+                  "value": "nbars",
+                  "unit": "bars",
+                  "dp": 2
                 }
               ]
             }

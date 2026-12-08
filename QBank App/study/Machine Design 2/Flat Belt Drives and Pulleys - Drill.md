@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-flat-belts
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
 topic: "Khurmi Ch. 18-19 Flat Belt Drives and Pulleys"
 companion: "[[Flat Belt Drives and Pulleys]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -47,6 +44,9 @@ tags:
 
 > [!question]- FBF9. Pulley arm bending moment and section
 > $M = 2T/n$; $Z = \frac{\pi}{32}b_1a_1^2$
+
+> [!question]- FBF10. C.G. Barth friction formula for leather on cast iron
+> $\mu = 0.54 - \frac{42.6}{152.6 + v}$, with $v$ in m/min
 
 
 ## Problems with fresh numbers
@@ -244,6 +244,32 @@ A cast iron pulley transmits 20 kW at 250 r.p.m. through 4 straight elliptical a
 >
 > **Answer:** $b_1 = 40.18$ mm; $a_1 = 80.35$ mm
 
+### FB8
+
+A cast iron pulley of 0.75 m diameter rotates at 180 r.p.m. and transmits 6 kW by a leather belt with allowable tension 14.5 N per mm width. Take $T_1 = 2T_2$ (neglect $T_C$) and allowable shaft shear stress $\tau = 56$ MPa.
+
+> [!question]- Part 1. Find the required belt width $b$.
+> **Hint**
+>
+> $v = \pi DN/60$; $T_1 - T_2 = P/v$; $T_1 = 2(T_1 - T_2)$
+>
+> **Work**
+>
+> $v = 7.07$ m/s; $T_1 = 1,697.7$ N; $b = 117.1$ mm
+>
+> **Answer:** $b = 117.1$ mm
+
+> [!question]- Part 2. Find the minimum shaft diameter $d$ in pure torsion.
+> **Hint**
+>
+> $T = 60P/(2\pi N)$; $d = (16T/(\pi\tau))^{1/3}$
+>
+> **Work**
+>
+> $T = 318,310$ N·mm; $d = 30.7$ mm
+>
+> **Answer:** $d = 30.71$ mm
+
 
 ## Terms
 
@@ -277,7 +303,7 @@ A cast iron pulley transmits 20 kW at 250 r.p.m. through 4 straight elliptical a
 > [!question]- FBQ3. Which side of a leather belt goes on the pulley?
 > The hair side.
 
-> [!question]- FBQ4. When do the pulleys differ in μθ, which governs?
+> [!question]- FBQ4. When the two pulleys differ in μθ, which pulley governs?
 > The pulley with the smaller μθ.
 
 > [!question]- FBQ5. Effect of centrifugal tension on power?
@@ -288,3 +314,6 @@ A cast iron pulley transmits 20 kW at 250 r.p.m. through 4 straight elliptical a
 
 > [!question]- FBQ7. Steel pulleys compared with cast iron?
 > 40 to 60% lighter, for high speeds.
+
+> [!question]- FBQ8. Practical speed ceiling for flat leather belts in Philippine board practice, and why crossed belts fit every step of a cone pulley?
+> Not recommended beyond 4,000 to 4,500 fpm (20 to 23 m/s). Crossed belt length depends only on $(r_1 + r_2)$ and $x$, so keeping $r_1 + r_2$ constant lets the same belt fit every step.

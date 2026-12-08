@@ -1,8 +1,8 @@
 {
   "id": "ppe-diesel-alco",
-  "title": "Diesel Power Plants, ALCO board problems",
-  "lesson": "9.8 Diesel Power Plants (ALCO additions)",
-  "subject": "Power Plant Engineering",
+  "title": "Diesel Power Plants",
+  "lesson": "Diesel Power Plants (Agulan L4.0, Capote & Mandawe Ch. 4, ALCO Nos. 1-51, Day 8)",
+  "subject": "Power Plant Design with Renewable Energy",
   "reviewer": "Diesel Power Plants",
   "sections": [
     {
@@ -55,6 +55,42 @@
           "type": "recall",
           "ask": "English-unit cooling water",
           "reveal": "$\\dot m_w\\ (\\text{lb/min}) = Q\\ (\\text{Btu/min})/(c_p\\Delta t)$; gpm $= \\dot m_w(7.481)/62.4$; 1 hp = 42.4 Btu/min"
+        },
+        {
+          "id": "DAF9",
+          "type": "recall",
+          "ask": "Piston speed of a reciprocating engine",
+          "reveal": "$V_p = 2LN$ (m/s with $L$ in m and $N$ in rev/s)."
+        },
+        {
+          "id": "DAF10",
+          "type": "recall",
+          "ask": "IMEP from an indicator card",
+          "reveal": "$p_{mi} = \\dfrac{A_c S_c}{L_c}$ (kPa with $A_c$ in mm$^2$, $L_c$ in mm, $S_c$ in kPa/mm)."
+        },
+        {
+          "id": "DAF11",
+          "type": "recall",
+          "ask": "Morse test indicated power for identical cylinders",
+          "reveal": "$IP_{(1)} = BP_{\\text{all}} - BP_{\\text{one cut}}$; $IP_{\\text{total}} = n_c\\,[BP_{\\text{all}} - BP_{\\text{one cut}}]$."
+        },
+        {
+          "id": "DAF12",
+          "type": "recall",
+          "ask": "Heat rate from thermal efficiency (SI and English)",
+          "reveal": "SI: $\\text{HR} = 3600 / e$ (kJ/kWh); English: $\\text{HR} = 2545 / e$ (Btu/hp$\\cdot$h)."
+        },
+        {
+          "id": "DAF13",
+          "type": "recall",
+          "ask": "Synchronous generator speed and gear reduction ratio",
+          "reveal": "$N_{\\text{gen}} = \\dfrac{120f}{P}$ (rpm, $f = 60\\ \\text{Hz}$ in the Philippines); speed ratio $= N_{\\text{eng}}/N_{\\text{gen}}$."
+        },
+        {
+          "id": "DAF14",
+          "type": "recall",
+          "ask": "Standard altitude power correction (pressure and temperature)",
+          "reveal": "$P = P_s\\left(\\dfrac{B}{29.92}\\right)\\sqrt{\\dfrac{520}{T}}$ with $B = 29.92 - h/1000$ in Hg and $T = 520 - 3.6h/1000\\ {}^\\circ\\text{R}$ ($h$ in ft)."
         }
       ]
     },
@@ -757,6 +793,301 @@
               ]
             }
           ]
+        },
+        {
+          "id": "DAN10",
+          "type": "numeric",
+          "vars": {
+            "nc": {
+              "pick": [
+                4,
+                6,
+                8
+              ]
+            },
+            "N_rpm": {
+              "pick": [
+                1500,
+                1800,
+                2000,
+                2400
+              ]
+            },
+            "T_all": {
+              "min": 140,
+              "max": 220,
+              "step": 10
+            },
+            "drop": {
+              "min": 24,
+              "max": 38,
+              "step": 2
+            }
+          },
+          "calc": {
+            "T_cut": "T_all - drop",
+            "N_rps": "N_rpm / 60",
+            "BP_all": "2 * pi * (T_all / 1000) * N_rps",
+            "BP_cut": "2 * pi * (T_cut / 1000) * N_rps",
+            "IP_1": "BP_all - BP_cut",
+            "IP_tot": "nc * IP_1",
+            "FP": "IP_tot - BP_all",
+            "em": "100 * BP_all / IP_tot"
+          },
+          "ensure": [
+            "FP > 0",
+            "em > 65",
+            "em < 94"
+          ],
+          "stem": "A {{nc}}-cylinder, four-stroke diesel engine runs at {{N_rpm}} rpm during a Morse test. Brake torque is {{T_all}} N·m with all cylinders firing and {{T_cut}} N·m with one cylinder cut out.",
+          "parts": [
+            {
+              "ask": "Find the total indicated power $IP$, friction power $FP$, and mechanical efficiency $e_m$.",
+              "hint": "$IP_{(1)} = BP_{\\text{all}} - BP_{\\text{cut}}$, $IP = n_c\\,IP_{(1)}$, $FP = IP - BP_{\\text{all}}$, $e_m = BP_{\\text{all}}/IP$.",
+              "work": "$BP_{\\text{all}} = 2\\pi({{T_all}}/1000)({{N_rpm}}/60) = {{BP_all:2}}$ kW; $BP_{\\text{cut}} = {{BP_cut:2}}$ kW; $IP_{(1)} = {{IP_1:2}}$ kW; $IP = {{nc}}({{IP_1:2}}) = {{IP_tot:2}}$ kW; $FP = {{FP:2}}$ kW; $e_m = {{em:1}}\\%$.",
+              "answers": [
+                {
+                  "label": "IP",
+                  "value": "IP_tot",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "FP",
+                  "value": "FP",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "e_m",
+                  "value": "em",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN11",
+          "type": "numeric",
+          "vars": {
+            "HR": {
+              "pick": [
+                9500,
+                10500,
+                11500,
+                12000,
+                12500
+              ]
+            },
+            "rk": {
+              "pick": [
+                14,
+                15,
+                16,
+                17,
+                18
+              ]
+            },
+            "rc": {
+              "pick": [
+                1.8,
+                2.0,
+                2.2,
+                2.3,
+                2.5
+              ]
+            },
+            "k": {
+              "pick": [
+                1.32,
+                1.35,
+                1.4
+              ]
+            }
+          },
+          "calc": {
+            "etb": "3600 / HR",
+            "e_ideal": "1 - (1 / (rk ^ (k - 1))) * ((rc ^ k - 1) / (k * (rc - 1)))",
+            "eeb": "100 * etb / e_ideal"
+          },
+          "ensure": [
+            "e_ideal > 0.45",
+            "e_ideal < 0.72",
+            "eeb > 40",
+            "eeb < 85"
+          ],
+          "stem": "A diesel engine has a brake heat rate of {{HR}} kJ/kWh, compression ratio {{rk}}, and cut-off ratio {{rc}}. Take $k = {{k}}$.",
+          "parts": [
+            {
+              "ask": "Find the ideal Diesel cycle efficiency $e$ and the brake engine efficiency $e_{eb}$.",
+              "hint": "$e_{tb} = 3600/\\text{HR}$, $e = 1 - r_k^{1-k}\\dfrac{r_c^k - 1}{k(r_c - 1)}$, $e_{eb} = e_{tb}/e$.",
+              "work": "$e_{tb} = 3600/{{HR}} = {{etb:4}}$; $e = {{e_ideal:4}}$; $e_{eb} = {{etb:4}}/{{e_ideal:4}} = {{eeb:2}}\\%$.",
+              "answers": [
+                {
+                  "label": "e",
+                  "value": "e_ideal * 100",
+                  "unit": "%",
+                  "dp": 2
+                },
+                {
+                  "label": "e_eb",
+                  "value": "eeb",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN12",
+          "type": "numeric",
+          "vars": {
+            "BP": {
+              "pick": [
+                400,
+                500,
+                600,
+                750
+              ]
+            },
+            "T": {
+              "pick": [
+                1.5,
+                2.0,
+                2.5,
+                3.0
+              ]
+            },
+            "P": {
+              "pick": [
+                6,
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "N_eng": "(BP / (2 * pi * T)) * 60",
+            "N_gen": "120 * 60 / P",
+            "ratio": "N_eng / N_gen"
+          },
+          "ensure": [
+            "N_eng > 900",
+            "N_eng < 3600",
+            "ratio > 1.2",
+            "ratio < 5.0"
+          ],
+          "stem": "A {{BP}} kW diesel engine develops a shaft torque of {{T}} kN·m and drives a {{P}}-pole, 60 Hz alternator through a speed reduction gear.",
+          "parts": [
+            {
+              "ask": "Find the engine speed, generator synchronous speed, and gear speed reduction ratio.",
+              "hint": "$N_{\\text{eng}} = 60\\,BP/(2\\pi T)$, $N_{\\text{gen}} = 120f/P$, ratio $= N_{\\text{eng}}/N_{\\text{gen}}$.",
+              "work": "$N_{\\text{eng}} = {{N_eng:1}}$ rpm; $N_{\\text{gen}} = 120(60)/{{P}} = {{N_gen:0}}$ rpm; ratio $= {{N_eng:1}}/{{N_gen:0}} = {{ratio:2}}$.",
+              "answers": [
+                {
+                  "label": "N_eng",
+                  "value": "N_eng",
+                  "unit": "rpm",
+                  "dp": 1
+                },
+                {
+                  "label": "N_gen",
+                  "value": "N_gen",
+                  "unit": "rpm",
+                  "dp": 0
+                },
+                {
+                  "label": "ratio",
+                  "value": "ratio",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN13",
+          "type": "numeric",
+          "vars": {
+            "BP1": {
+              "pick": [
+                250,
+                300,
+                400,
+                500
+              ]
+            },
+            "em1": {
+              "pick": [
+                0.82,
+                0.85,
+                0.88
+              ]
+            },
+            "bsfc1": {
+              "pick": [
+                0.23,
+                0.25,
+                0.27
+              ]
+            },
+            "P2": {
+              "pick": [
+                84.5,
+                88.0,
+                91.0,
+                93.0
+              ]
+            },
+            "T2_c": {
+              "pick": [
+                15.5,
+                18.0,
+                20.0,
+                23.0
+              ]
+            }
+          },
+          "calc": {
+            "mf": "bsfc1 * BP1",
+            "IP1": "BP1 / em1",
+            "FP": "IP1 - BP1",
+            "rho_ratio": "(P2 / (T2_c + 273.15)) / (101.325 / 300.15)",
+            "IP2": "IP1 * rho_ratio",
+            "BP2": "IP2 - FP",
+            "bsfc2": "mf / BP2"
+          },
+          "ensure": [
+            "BP2 > 150",
+            "bsfc2 > bsfc1"
+          ],
+          "stem": "At 101.325 kPa and 27 °C, a diesel engine delivers {{BP1}} kW brake power at {{em1}} mechanical efficiency and BSFC {{bsfc1}} kg/kWh. It is moved to a high-altitude site at {{P2}} kPa and {{T2_c}} °C.",
+          "parts": [
+            {
+              "ask": "Find the brake power and BSFC at the elevated site using the engine constants.",
+              "hint": "$FP$ and $\\dot m_f$ stay constant; $IP_2 = IP_1(\\rho_2/\\rho_1)$ and $BP_2 = IP_2 - FP$.",
+              "work": "$IP_1 = {{IP1:2}}$ kW; $FP = {{FP:2}}$ kW; $\\rho_2/\\rho_1 = {{rho_ratio:4}}$; $IP_2 = {{IP2:2}}$ kW; $BP_2 = {{BP2:2}}$ kW; $\\text{BSFC}_2 = {{mf:2}}/{{BP2:2}} = {{bsfc2:4}}$ kg/kWh.",
+              "answers": [
+                {
+                  "label": "BP_2",
+                  "value": "BP2",
+                  "unit": "kW",
+                  "dp": 2
+                },
+                {
+                  "label": "BSFC_2",
+                  "value": "bsfc2",
+                  "unit": "kg/kWh",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -792,6 +1123,36 @@
           "type": "recall",
           "ask": "Exhaust loss",
           "reveal": "The fuel energy left after brake power, jacket water and friction and radiation; the waste heat boiler takes a fraction of it."
+        },
+        {
+          "id": "DAT6",
+          "type": "recall",
+          "ask": "Bridge gauge",
+          "reveal": "A gauge used to check the radial wear and alignment of crankshaft main bearings."
+        },
+        {
+          "id": "DAT7",
+          "type": "recall",
+          "ask": "Planimeter",
+          "reveal": "An instrument used to measure the enclosed area of an indicator card ($P$-$V$ diagram) to compute IMEP."
+        },
+        {
+          "id": "DAT8",
+          "type": "recall",
+          "ask": "Diesel knock",
+          "reveal": "Rough, noisy combustion caused by a long ignition delay that lets excess fuel accumulate and ignite almost all at once."
+        },
+        {
+          "id": "DAT9",
+          "type": "recall",
+          "ask": "Closed cooling system",
+          "reveal": "A two-loop cooling arrangement where treated fresh water circulates through the engine jackets and rejects heat to raw water in a heat exchanger."
+        },
+        {
+          "id": "DAT10",
+          "type": "recall",
+          "ask": "Day tank",
+          "reveal": "An engine-room fuel tank holding roughly 24 hours of fuel supply, with overflow returning to main storage."
         }
       ]
     },
@@ -827,6 +1188,24 @@
           "type": "recall",
           "ask": "Why is the friction power constant in the altitude items?",
           "reveal": "The engine constants of the handout hold it fixed; only the indicated power follows the air density."
+        },
+        {
+          "id": "DAQ6",
+          "type": "recall",
+          "ask": "Why does a diesel engine retain high thermal efficiency at part load compared with a gasoline engine?",
+          "reveal": "Load is controlled by fuel quantity (quality governing) without throttling intake air, so compression pressure stays high and pumping losses remain small."
+        },
+        {
+          "id": "DAQ7",
+          "type": "recall",
+          "ask": "Why must exhaust gas leaving a waste heat recovery boiler stay above the acid dew point?",
+          "reveal": "Below the acid dew point, sulfur oxides and water vapor condense into sulfuric acid and corrode the boiler tubes."
+        },
+        {
+          "id": "DAQ8",
+          "type": "recall",
+          "ask": "Why are large stationary diesel engines (above roughly 75 kW) started with compressed air instead of electric batteries?",
+          "reveal": "Their high compression ratios and heavy rotating inertia require far more cranking torque than practical battery-motor starters can deliver."
         }
       ]
     }

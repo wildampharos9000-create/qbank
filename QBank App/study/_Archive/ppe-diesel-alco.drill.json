@@ -1,0 +1,834 @@
+{
+  "id": "ppe-diesel-alco",
+  "title": "Diesel Power Plants, ALCO board problems",
+  "lesson": "9.8 Diesel Power Plants (ALCO additions)",
+  "subject": "Power Plant Engineering",
+  "reviewer": "Diesel Power Plants",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "DAF1",
+          "type": "recall",
+          "ask": "Displacement, double-acting engine",
+          "reveal": "$V_D = \\frac{\\pi}{4}(D^2 L + (D^2 - d^2)L)\\,N\\,n_c$; $N$ is rev/s for two-stroke, rev/s over 2 for four-stroke"
+        },
+        {
+          "id": "DAF2",
+          "type": "recall",
+          "ask": "Friction power from the mechanical efficiency",
+          "reveal": "$FP = BP\\left(\\dfrac{1}{e_m} - 1\\right)$"
+        },
+        {
+          "id": "DAF3",
+          "type": "recall",
+          "ask": "Heating value from API gravity",
+          "reveal": "$Q_h = 41{,}130 + 139.6\\,(°\\text{API})$ kJ/kg; $SG = 141.5/(131.5 + °\\text{API})$"
+        },
+        {
+          "id": "DAF4",
+          "type": "recall",
+          "ask": "Fuel volume at 15.6 °C from a warm volume",
+          "reveal": "$V_{15.6} = V_t\\,SG_t/SG_{15.6}$, with $SG_t = SG_{15.6}[1 - 0.0007(t - 15.6)]$"
+        },
+        {
+          "id": "DAF5",
+          "type": "recall",
+          "ask": "Cut-off ratio from injection data",
+          "reveal": "$r_c = (V_c + \\text{injected fraction}\\,V_D)/V_c$"
+        },
+        {
+          "id": "DAF6",
+          "type": "recall",
+          "ask": "Pressure effect alone at altitude",
+          "reveal": "$P = P_s\\,B/29.92$ with $B = 29.92 - h_{ft}/1000$ in Hg"
+        },
+        {
+          "id": "DAF7",
+          "type": "recall",
+          "ask": "Heat balance of an engine",
+          "reveal": "$Q_g = BP + Q_{\\text{jacket}} + Q_{\\text{exhaust}} + Q_{\\text{friction and radiation}}$"
+        },
+        {
+          "id": "DAF8",
+          "type": "recall",
+          "ask": "English-unit cooling water",
+          "reveal": "$\\dot m_w\\ (\\text{lb/min}) = Q\\ (\\text{Btu/min})/(c_p\\Delta t)$; gpm $= \\dot m_w(7.481)/62.4$; 1 hp = 42.4 Btu/min"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "DAN1",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.7,
+                0.6,
+                0.8
+              ]
+            },
+            "L": {
+              "pick": [
+                1.35,
+                1.2
+              ]
+            },
+            "d": {
+              "pick": [
+                0.25,
+                0.2
+              ]
+            },
+            "N": {
+              "pick": [
+                108,
+                120
+              ]
+            },
+            "nc": {
+              "pick": [
+                8,
+                6
+              ]
+            },
+            "ph": {
+              "pick": [
+                5.8,
+                6.0
+              ]
+            },
+            "pc": {
+              "pick": [
+                4.9,
+                5.2
+              ]
+            },
+            "em": {
+              "pick": [
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "Vh": "pi/4*D^2*L*N/60*nc",
+            "Vc": "pi/4*(D^2-d^2)*L*N/60*nc",
+            "IP": "100*(ph*Vh+pc*Vc)",
+            "BP": "em*IP"
+          },
+          "ensure": [
+            "IP > 0",
+            "pc < ph"
+          ],
+          "stem": "A double-acting, two-stroke, {{nc}}-cylinder engine has bore {{D}} m, stroke {{L}} m and piston rod diameter {{d}} m. It runs at {{N}} rpm. The indicated mean effective pressures above and below the pistons are {{ph}} bar and {{pc}} bar. The mechanical efficiency is {{em}}.",
+          "parts": [
+            {
+              "ask": "Find the total indicated power.",
+              "hint": "head end $\\frac{\\pi}{4}D^2$, crank end $\\frac{\\pi}{4}(D^2 - d^2)$; $IP = p_{mi}V_D$",
+              "work": "$V_h = {{Vh:3}}$; $V_c = {{Vc:3}}$ m³/s; $IP = {{IP:0}}$ kW",
+              "answers": [
+                {
+                  "label": "IP",
+                  "value": "IP",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the brake power.",
+              "hint": "$BP = e_m IP$",
+              "work": "$BP = {{BP:0}}$ kW",
+              "answers": [
+                {
+                  "label": "BP",
+                  "value": "BP",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN2",
+          "type": "numeric",
+          "vars": {
+            "kwh": {
+              "pick": [
+                525,
+                500,
+                550
+              ]
+            },
+            "api": {
+              "pick": [
+                25,
+                28,
+                22
+              ]
+            },
+            "eg": {
+              "pick": [
+                0.93,
+                0.95
+              ]
+            },
+            "em": {
+              "pick": [
+                0.8,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "SG": "141.5/(131.5+api)",
+            "m": "42*3.785*SG",
+            "Qh": "41130+139.6*api",
+            "Iw": "kwh/(eg*em)",
+            "eti": "Iw*3600/(m*Qh)*100"
+          },
+          "ensure": [
+            "eti < 55"
+          ],
+          "stem": "A diesel plant uses 1 barrel (42 gal; 1 gal = 3.785 L) of {{api}} °API oil per {{kwh}} kWh produced. The generator efficiency is {{eg}} and the engine mechanical efficiency {{em}}.",
+          "parts": [
+            {
+              "ask": "Find the mass of oil in one barrel and its heating value.",
+              "hint": "$SG = 141.5/(131.5 + °API)$; $Q_h = 41{,}130 + 139.6\\,°API$",
+              "work": "$m = {{m:1}}$ kg; $Q_h = {{Qh:0}}$ kJ/kg",
+              "answers": [
+                {
+                  "label": "m",
+                  "value": "m",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "Q_h",
+                  "value": "Qh",
+                  "unit": "kJ/kg",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the thermal efficiency based on the indicated power.",
+              "hint": "indicated output $= \\text{kWh}/(\\eta_g e_m)$",
+              "work": "$IP\\,t = {{Iw:1}}$ kWh; $e_{ti} = {{eti:2}}$ %",
+              "answers": [
+                {
+                  "label": "e_ti",
+                  "value": "eti",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN3",
+          "type": "numeric",
+          "vars": {
+            "V": {
+              "pick": [
+                200,
+                250,
+                180
+              ]
+            },
+            "t": {
+              "pick": [
+                28,
+                30,
+                32
+              ]
+            },
+            "api": {
+              "pick": [
+                28,
+                26,
+                30
+              ]
+            },
+            "kwh": {
+              "pick": [
+                3930,
+                4500
+              ]
+            },
+            "c": {
+              "pick": [
+                5.5,
+                6.0
+              ]
+            }
+          },
+          "calc": {
+            "SG0": "141.5/(131.5+api)",
+            "SGt": "SG0*(1-0.0007*(t-15.6))",
+            "V0": "V*SGt/SG0",
+            "L": "V0*3.785",
+            "cost": "L*c/kwh"
+          },
+          "ensure": [
+            "cost > 0"
+          ],
+          "stem": "A diesel-electric plant used {{V}} gal of {{api}} °API fuel measured at {{t}} °C in 24 h and produced {{kwh}} kWh. Fuel was bought at P{{c}} per litre at 15.6 °C. Use $SG_t = SG_{15.6}[1 - 0.0007(t - 15.6)]$.",
+          "parts": [
+            {
+              "ask": "Find the volume at 15.6 °C in litres.",
+              "hint": "$V_{15.6} = V_t\\,SG_t/SG_{15.6}$",
+              "work": "$SG_{15.6} = {{SG0:4}}$; $SG_t = {{SGt:4}}$; $V_{15.6} = {{V0:1}}$ gal $= {{L:1}}$ L",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "L",
+                  "unit": "L",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the fuel cost per kWh in pesos.",
+              "hint": "litres times price over kWh",
+              "work": "cost $= {{cost:3}}$ P/kWh",
+              "answers": [
+                {
+                  "label": "cost",
+                  "value": "cost",
+                  "unit": "P/kWh",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN4",
+          "type": "numeric",
+          "vars": {
+            "D": {
+              "pick": [
+                0.4,
+                0.35
+              ]
+            },
+            "L": {
+              "pick": [
+                0.6,
+                0.5
+              ]
+            },
+            "N": {
+              "pick": [
+                280,
+                300
+              ]
+            },
+            "nc": {
+              "pick": [
+                8,
+                6
+              ]
+            },
+            "pmi": {
+              "pick": [
+                130,
+                120
+              ]
+            },
+            "sfc": {
+              "pick": [
+                0.6,
+                0.55
+              ]
+            },
+            "hv": {
+              "pick": [
+                19100,
+                18500
+              ]
+            },
+            "fj": {
+              "pick": [
+                0.25,
+                0.3
+              ]
+            },
+            "dt": {
+              "pick": [
+                40,
+                35
+              ]
+            }
+          },
+          "calc": {
+            "Vd": "pi/4*D^2*L*N/120*nc",
+            "IP": "pmi*101.325/14.7*Vd",
+            "ihp": "IP/0.746",
+            "mf": "sfc*ihp",
+            "Q": "mf*hv",
+            "Qj": "fj*Q/60",
+            "mw": "Qj/dt",
+            "gpm": "mw*7.481/62.4"
+          },
+          "ensure": [
+            "ihp > 0"
+          ],
+          "stem": "A {{nc}}-cylinder four-stroke engine, {{D}} m × {{L}} m, runs at {{N}} rpm with an imep of {{pmi}} psi. Fuel consumption is {{sfc}} lb per indicated hp-hr on {{hv}} Btu/lb. The jacket water carries away {{fj}} of the heat supplied and may rise {{dt}} °F ($c_p$ = 1 Btu/lb·°F). 14.7 psi = 101.325 kPa; 1 hp = 0.746 kW.",
+          "parts": [
+            {
+              "ask": "Find the indicated power in hp.",
+              "hint": "$IP = p_{mi}V_D$",
+              "work": "$V_D = {{Vd:3}}$ m³/s; $IP = {{IP:0}}$ kW $= {{ihp:0}}$ hp",
+              "answers": [
+                {
+                  "label": "IHP",
+                  "value": "ihp",
+                  "unit": "hp",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the jacket-water flow in gpm.",
+              "hint": "$Q_j = f_j\\dot m_f Q_h$; 7.481 gal per ft³, 62.4 lb/ft³",
+              "work": "$\\dot m_f = {{mf:0}}$ lb/h; $Q_j = {{Qj:0}}$ Btu/min; $\\dot m_w = {{mw:0}}$ lb/min; ${{gpm:1}}$ gpm",
+              "answers": [
+                {
+                  "label": "V_w",
+                  "value": "gpm",
+                  "unit": "gpm",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN5",
+          "type": "numeric",
+          "vars": {
+            "BP": {
+              "pick": [
+                1119,
+                1000,
+                1200
+              ]
+            },
+            "sfc": {
+              "pick": [
+                0.23,
+                0.25
+              ]
+            },
+            "hv": {
+              "pick": [
+                44099,
+                43000
+              ]
+            },
+            "fj": {
+              "pick": [
+                0.3,
+                0.28
+              ]
+            },
+            "ff": {
+              "pick": [
+                0.08,
+                0.07
+              ]
+            },
+            "rec": {
+              "pick": [
+                0.35,
+                0.4
+              ]
+            },
+            "tf": {
+              "pick": [
+                70,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "Qg": "sfc*BP/3600*hv",
+            "ex": "Qg-fj*Qg-BP-ff*Qg",
+            "Qb": "rec*ex",
+            "hf": "4.187*tf",
+            "ms": "Qb/(2689.1-hf)*3600"
+          },
+          "ensure": [
+            "ex > 0"
+          ],
+          "stem": "An engine of {{BP}} kW brake power uses {{sfc}} kg/kWh of fuel of {{hv}} kJ/kg. The jacket-water loss is {{fj}} and the friction and radiation loss {{ff}} of the fuel energy. A waste heat boiler recovers {{rec}} of the exhaust loss and makes dry saturated steam with $h_g$ = 2689.1 kJ/kg from feedwater at {{tf}} °C (take $h_f = 4.187\\,t$).",
+          "parts": [
+            {
+              "ask": "Find the exhaust loss.",
+              "hint": "$Q_g = BP + Q_j + Q_{ex} + Q_{fr}$",
+              "work": "$Q_g = {{Qg:0}}$ kW; exhaust $= {{ex:0}}$ kW",
+              "answers": [
+                {
+                  "label": "Q_ex",
+                  "value": "ex",
+                  "unit": "kW",
+                  "dp": 0
+                }
+              ]
+            },
+            {
+              "ask": "Find the steam produced in kg/h.",
+              "hint": "$\\dot m_s(h_g - h_f) = f Q_{ex}$",
+              "work": "$Q_b = {{Qb:0}}$ kW; $\\dot m_s = {{ms:0}}$ kg/h",
+              "answers": [
+                {
+                  "label": "m_s",
+                  "value": "ms",
+                  "unit": "kg/h",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN6",
+          "type": "numeric",
+          "vars": {
+            "Ps": {
+              "pick": [
+                1000,
+                2000,
+                1500
+              ]
+            },
+            "hm": {
+              "pick": [
+                1500,
+                1000,
+                2000
+              ]
+            }
+          },
+          "calc": {
+            "hft": "hm*3.281",
+            "B": "29.92-hft/1000",
+            "T": "520-3.6*hft/1000",
+            "Pp": "Ps*B/29.92",
+            "Pstd": "Ps*B/29.92*sqrt(520/T)"
+          },
+          "ensure": [
+            "B > 0"
+          ],
+          "stem": "A {{Ps}} kW diesel engine works at an altitude of {{hm}} m ($B = 29.92 - h/1000$ in Hg and $T = 520 - 3.6h/1000$ °R, with $h$ in ft).",
+          "parts": [
+            {
+              "ask": "Find the power considering the pressure effect alone.",
+              "hint": "$P = P_s B/29.92$",
+              "work": "$h = {{hft:0}}$ ft; $B = {{B:3}}$ in Hg; $P = {{Pp:1}}$ kW",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "Pp",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the power with pressure and temperature (standard form).",
+              "hint": "$P = P_s(B/29.92)\\sqrt{520/T}$",
+              "work": "$T = {{T:1}}$ °R; $P = {{Pstd:1}}$ kW",
+              "answers": [
+                {
+                  "label": "P",
+                  "value": "Pstd",
+                  "unit": "kW",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN7",
+          "type": "numeric",
+          "vars": {
+            "bhp": {
+              "pick": [
+                350,
+                300,
+                400
+              ]
+            },
+            "D": {
+              "pick": [
+                0.394,
+                0.35
+              ]
+            },
+            "L": {
+              "pick": [
+                0.534,
+                0.5
+              ]
+            },
+            "N": {
+              "pick": [
+                300,
+                320
+              ]
+            },
+            "nc": {
+              "pick": [
+                4,
+                6
+              ]
+            },
+            "em": {
+              "pick": [
+                0.89,
+                0.85
+              ]
+            }
+          },
+          "calc": {
+            "Vd": "pi/4*D^2*L*N/120*nc",
+            "pmb": "bhp*0.746/Vd",
+            "pmi": "pmb/em"
+          },
+          "ensure": [
+            "pmb > 200",
+            "pmb < 900"
+          ],
+          "stem": "A four-stroke, single-acting, {{nc}}-cylinder diesel engine, bore {{D}} m and stroke {{L}} m, delivers {{bhp}} bhp at {{N}} rpm. The mechanical efficiency is {{em}}. Use 1 hp = 0.746 kW.",
+          "parts": [
+            {
+              "ask": "Find the brake mean effective pressure.",
+              "hint": "$BP = p_{mb}V_D$",
+              "work": "$V_D = {{Vd:3}}$ m³/s; $p_{mb} = {{pmb:1}}$ kPa",
+              "answers": [
+                {
+                  "label": "p_mb",
+                  "value": "pmb",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the indicated mean effective pressure.",
+              "hint": "$p_{mi} = p_{mb}/e_m$",
+              "work": "$p_{mi} = {{pmi:1}}$ kPa",
+              "answers": [
+                {
+                  "label": "p_mi",
+                  "value": "pmi",
+                  "unit": "kPa",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN8",
+          "type": "numeric",
+          "vars": {
+            "T": {
+              "pick": [
+                2.5,
+                3.0,
+                2.0
+              ]
+            },
+            "N": {
+              "pick": [
+                600,
+                550,
+                700
+              ]
+            },
+            "mf": {
+              "pick": [
+                40,
+                45
+              ]
+            },
+            "Qh": {
+              "pick": [
+                43000,
+                42000
+              ]
+            }
+          },
+          "calc": {
+            "BP": "2*pi*T*N/60",
+            "eta": "BP/(mf/3600*Qh)*100",
+            "Qg": "mf/3600*Qh"
+          },
+          "ensure": [
+            "eta < 45"
+          ],
+          "stem": "A dynamometer test of 1 hour at steady load: the engine burns {{mf}} kg of fuel of {{Qh}} kJ/kg and develops a torque of {{T}} kN·m at {{N}} rpm.",
+          "parts": [
+            {
+              "ask": "Find the brake power.",
+              "hint": "$BP = 2\\pi TN$",
+              "work": "$BP = {{BP:2}}$ kW",
+              "answers": [
+                {
+                  "label": "BP",
+                  "value": "BP",
+                  "unit": "kW",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the brake thermal efficiency.",
+              "hint": "$e_{tb} = BP/(\\dot m_f Q_h)$",
+              "work": "$e_{tb} = {{BP:2}}/{{Qg:2}} = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "e_tb",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DAN9",
+          "type": "numeric",
+          "vars": {
+            "bhp": {
+              "pick": [
+                50,
+                60,
+                40
+              ]
+            },
+            "ft3": {
+              "pick": [
+                10,
+                9,
+                11
+              ]
+            },
+            "hv": {
+              "pick": [
+                33500,
+                32000
+              ]
+            }
+          },
+          "calc": {
+            "Qg": "ft3*bhp/3.281^3/3600*hv",
+            "eta": "bhp*0.746/Qg*100"
+          },
+          "ensure": [
+            "eta < 45"
+          ],
+          "stem": "A {{bhp}} bhp blast-furnace gas engine uses {{ft3}} ft³ of gas per bhp-hr. The gas has a heating value of {{hv}} kJ/m³ (1 m = 3.281 ft; 1 hp = 0.746 kW).",
+          "parts": [
+            {
+              "ask": "Find the brake thermal efficiency.",
+              "hint": "heat in kW $= $ ft³/h converted to m³/h, times $Q_h$, over 3600",
+              "work": "$Q_g = {{Qg:2}}$ kW; $e_{tb} = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "e_tb",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "DAT1",
+          "type": "recall",
+          "ask": "Two-stroke against four-stroke in the displacement",
+          "reveal": "Two-stroke: $N$ = rev/s; four-stroke: $N/2$; double-acting adds the crank-end area $(D^2 - d^2)$."
+        },
+        {
+          "id": "DAT2",
+          "type": "recall",
+          "ask": "Pressure effect alone",
+          "reveal": "Only $B/29.92$; no temperature factor."
+        },
+        {
+          "id": "DAT3",
+          "type": "recall",
+          "ask": "Barrel",
+          "reveal": "42 US gallons, 159 L."
+        },
+        {
+          "id": "DAT4",
+          "type": "recall",
+          "ask": "Units that the ALCO key mixes",
+          "reveal": "1 hp = 0.746 kW; 14.7 psi = 101.325 kPa; 1 hp = 42.4 Btu/min; 1 kgf-m = 0.00981 kN·m."
+        },
+        {
+          "id": "DAT5",
+          "type": "recall",
+          "ask": "Exhaust loss",
+          "reveal": "The fuel energy left after brake power, jacket water and friction and radiation; the waste heat boiler takes a fraction of it."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "DAQ1",
+          "type": "recall",
+          "ask": "ALCO No. 25 asks for the pressure effect alone and keys 983 kW. What is the pressure-alone value for 1000 kW at 1500 m?",
+          "reveal": "835.5 kW; the key's 983 kW comes from a temperature factor only."
+        },
+        {
+          "id": "DAQ2",
+          "type": "recall",
+          "ask": "ALCO No. 49 states 95 % mechanical efficiency but the key divides by 0.85. What does the stated 95 % give?",
+          "reveal": "53.7 %, not among the choices; the keyed 60 % needs 85 %."
+        },
+        {
+          "id": "DAQ3",
+          "type": "recall",
+          "ask": "Jacket-water loss is a fraction of which energy?",
+          "reveal": "The heat supplied by the fuel, not the brake power."
+        },
+        {
+          "id": "DAQ4",
+          "type": "recall",
+          "ask": "A fuel volume is measured warm. What is done before pricing it?",
+          "reveal": "Correct it to 15.6 °C with the specific-gravity relation."
+        },
+        {
+          "id": "DAQ5",
+          "type": "recall",
+          "ask": "Why is the friction power constant in the altitude items?",
+          "reveal": "The engine constants of the handout hold it fixed; only the indicated power follows the air density."
+        }
+      ]
+    }
+  ]
+}

@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md1-shafts
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 1
-semester: 4th Year - 1st Semester
 topic: "Lesson 03 Shaft Design"
-companion: "[[Shaft Design - Reviewer]]"
-board-subject: MD
+companion: "[[Shaft Design]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Shaft Design - Reviewer]].
+> - Read first: [[Shaft Design]].
 
 ## Formulas from memory
 
@@ -39,19 +36,19 @@ tags:
 > [!question]- SHF6. Power and torque: Empirical, hp, in, rpm
 > main $D^3N/80$; line $D^3N/53.5$; short $D^3N/38$
 
-> [!question]- SHF7. Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Torsion
+> [!question]- SHF7. Stress and sizing, solid shaft (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Torsion
 > $S_s = 16T/(\pi D^3)$ ; $D = \sqrt[3]{16T/(\pi S_s)}$
 
-> [!question]- SHF8. Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Bending
+> [!question]- SHF8. Stress and sizing, solid shaft (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Bending
 > $S_t = 32M/(\pi D^3)$ ; $D = \sqrt[3]{32M/(\pi S_t)}$
 
-> [!question]- SHF9. Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, shear theory
+> [!question]- SHF9. Stress and sizing, solid shaft (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, shear theory
 > $S_s = 16T_e/(\pi D^3)$ ; $T_e = \sqrt{(k_mM)^2 + (k_tT)^2}$
 
-> [!question]- SHF10. Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, normal stress theory
+> [!question]- SHF10. Stress and sizing, solid shaft (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Combined, normal stress theory
 > $S_t = 32M_e/(\pi D^3)$ ; $M_e = \tfrac{1}{2}(k_mM + T_e)$
 
-> [!question]- SHF11. Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Transverse shear
+> [!question]- SHF11. Stress and sizing, solid shaft (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$): Transverse shear
 > $S_s = 4V/(3A)$
 
 > [!question]- SHF12. Bending moments: Central load
@@ -77,6 +74,15 @@ tags:
 
 > [!question]- SHF19. Rigidity and hollow shafts: Stress concentration
 > $\sigma_{max} = K_t\sigma_{nom}$; $\tau_{max} = K_{ts}\tau_{nom}$
+
+> [!question]- SHF20. ASME commercial steel shafting allowable stresses (without and with keyway)
+> Without keyway: 56 MPa shear, 112 MPa tension; with keyway (25% reduction): 42 MPa shear, 84 MPa tension. Specified steel: $\tau = \min(0.30\sigma_{el}, 0.18\sigma_u)$.
+
+> [!question]- SHF21. Combined bending, torsion and axial load $F$: modified bending term
+> Replace $k_m M$ by $k_m M + \dfrac{\alpha F D_o(1 + k^2)}{8}$ ($\alpha = 1$ tension; $\alpha = 1/[1 - 0.0044(L/K)]$ compression for $L/K < 115$)
+
+> [!question]- SHF22. Machinery's Handbook lateral deflection limit and max bearing spacing (ft, $D$ in in)
+> Linear deflection $\le 0.010$ in/ft; $L = 8.95 D^{2/3}$ ft (self-weight only), $L = 5.2 D^{2/3}$ ft (with pulleys)
 
 
 ## Problems with fresh numbers
@@ -263,6 +269,32 @@ A steel spindle transmits 5 kW at 600 rpm. The twist must not exceed 0.25° per 
 > $\tau = 7.07$ MPa
 >
 > **Answer:** $\tau = 7.067$ MPa
+
+### SH7
+
+A transmission shaft is to deliver 30 hp at 200 rpm. Use the PSME empirical formulas.
+
+> [!question]- Part 1. Find the required diameter as a main power-transmitting shaft.
+> **Hint**
+>
+> $P = D^3 N / 80$ (hp, in, rpm)
+>
+> **Work**
+>
+> $D = \sqrt[3]{80(30)/200} = 2.29$ in
+>
+> **Answer:** $D_{main} = 2.289$ in
+
+> [!question]- Part 2. Find the required diameter as a line shaft carrying pulleys.
+> **Hint**
+>
+> $P = D^3 N / 53.5$ (hp, in, rpm)
+>
+> **Work**
+>
+> $D = \sqrt[3]{53.5(30)/200} = 2.00$ in
+>
+> **Answer:** $D_{line} = 2.002$ in
 
 
 ## Terms

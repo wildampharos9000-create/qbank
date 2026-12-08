@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-pressure-vessels
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 7 Pressure Vessels and Ch. 8 Pipes"
+topic: "Pressure Vessels and Pipes (Khurmi Ch. 7-8; Llovido Sec. A)"
 companion: "[[Pressure Vessels]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -59,6 +56,12 @@ tags:
 
 > [!question]- PVF13. Circular flat plate and dished head
 > $t_1 = k_1 d\sqrt{p/\sigma_t}$; $t_1 = 4.16 pR/\sigma_u$ (4.8 with manhole)
+
+> [!question]- PVF14. Distortion energy (von Mises) thick-cylinder wall thickness
+> $t = r_i\left[\sqrt{\dfrac{\sigma_t}{\sigma_t - \sqrt{3}\,p}} - 1\right]$
+
+> [!question]- PVF15. ASME Section VIII Div. 1 thin-wall cylinder and sphere thickness
+> Cylinder: $t = \dfrac{p r_i}{SE - 0.6p} + C$; Sphere: $t = \dfrac{p r_i}{2SE - 0.2p} + C$
 
 
 ## Problems with fresh numbers
@@ -223,6 +226,32 @@ A seamless steel pipe carries 1800 m³/h of steam at 1.4 MPa with velocity 30 m/
 >
 > **Answer:** $t = 5.553$ mm
 
+### PV8
+
+A closed-end ductile steel thick cylinder has inner radius 100 mm and holds 25 MPa. Allowable tensile stress is 140 MPa and $\mu$ = 0.3.
+
+> [!question]- Part 1. Find the wall thickness by Clavarino's equation.
+> **Hint**
+>
+> $t = r_i[\sqrt{(\sigma_t + (1 - 2\mu)p)/(\sigma_t - (1 + \mu)p)} - 1]$
+>
+> **Work**
+>
+> $t = 100[\sqrt{(140 + 0.4 \times 25)/(140 - 1.3 \times 25)} - 1] = 18.12$ mm
+>
+> **Answer:** $t_{\text{Clav}} = 18.12$ mm
+
+> [!question]- Part 2. Find the wall thickness by distortion-energy (von Mises) theory.
+> **Hint**
+>
+> $t = r_i[\sqrt{\sigma_t/(\sigma_t - \sqrt{3}\,p)} - 1]$
+>
+> **Work**
+>
+> $t = 100[\sqrt{140/(140 - \sqrt{3} \times 25)} - 1] = 20.32$ mm
+>
+> **Answer:** $t_{\text{vM}} = 20.32$ mm
+
 
 ## Terms
 
@@ -267,3 +296,6 @@ A seamless steel pipe carries 1800 m³/h of steam at 1.4 MPa with velocity 30 m/
 
 > [!question]- PVQ6. Allowable stress for brittle and for ductile thick cylinders (Khurmi)?
 > Brittle $0.125\sigma_u$; ductile $0.8\sigma_y$.
+
+> [!question]- PVQ7. Rank Tresca (max shear), von Mises (distortion energy), and Clavarino by required wall thickness for a closed ductile cylinder.
+> Tresca gives the thickest (most conservative) wall, distortion energy sits in the middle, and Clavarino gives the thinnest wall.

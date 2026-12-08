@@ -1,0 +1,343 @@
+{
+  "id": "ipe-piping-systems",
+  "title": "Piping Systems",
+  "subject": "Industrial Plant Engineering",
+  "lesson": "Piping Systems",
+  "reviewer": "Piping Systems",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "f1",
+          "type": "recall",
+          "ask": "State the ASME power piping minimum wall thickness formula and the 12.5% mill-tolerance nominal wall relation.",
+          "reveal": "$$t_m = \\frac{PD}{2S + 2yP} + C, \\qquad t = \\frac{t_m}{0.875} = \\frac{8}{7}t_m$$\n\n$D$ is outside diameter, $P$ is internal design pressure, $S$ is allowable stress, $y$ is the temperature coefficient ($0.4$ for ferritic/carbon steel $\\le 482\\ ^\\circ\\text{C}$), and $C$ is the corrosion/thread allowance."
+        },
+        {
+          "id": "f2",
+          "type": "recall",
+          "ask": "State the gas/air and refrigeration pipe minimum wall thickness formula.",
+          "reveal": "$$t_m = \\frac{PD}{2S + 0.8P} + C$$\n\nThis matches the power piping equation with $y = 0.4$ ($2yP = 0.8P$). Apply $t = \\frac{8}{7}t_m$ after adding $C$."
+        },
+        {
+          "id": "f3",
+          "type": "recall",
+          "ask": "State the maximum allowable service pressure formula for an existing pipe of nominal wall $t$.",
+          "reveal": "$$t_m = 0.875\\,t, \\qquad t_{\\text{avail}} = t_m - C, \\qquad P = \\frac{2S\\,t_{\\text{avail}}}{D - 2y\\,t_{\\text{avail}}}$$"
+        },
+        {
+          "id": "f4",
+          "type": "recall",
+          "ask": "State the ASME schedule number approximation.",
+          "reveal": "$$\\text{Schedule} \\approx \\frac{1000\\,P}{S}$$\n\n$P$ and $S$ must be in identical pressure units (both kPa, MPa, or psi)."
+        },
+        {
+          "id": "f5",
+          "type": "recall",
+          "ask": "State the continuity equations used to size a steam pipe bore $D_i$ from mass flow $\\dot{m}$, specific volume $v$, and design velocity $V$.",
+          "reveal": "$$\\dot{V} = \\dot{m}\\,v, \\qquad A = \\frac{\\dot{V}}{V}, \\qquad D_i = \\sqrt{\\frac{4A}{\\pi}}$$"
+        },
+        {
+          "id": "f6",
+          "type": "recall",
+          "ask": "State the pipe warm-up condensate load formula for a line of length $L$ and linear mass $w$.",
+          "reveal": "$$m_{\\text{pipe}} = w\\,L, \\qquad Q = m_{\\text{pipe}}\\,c_p\\,(T_f - T_i), \\qquad m_{\\text{cond}} = \\frac{Q}{h_{fg}}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "p1",
+          "type": "numeric",
+          "title": "Power piping wall thickness and pressure rating",
+          "stem": "A seamless carbon steel steam line ($D = {{D:1}}\\text{ mm}$ OD, $y = 0.4$) carries steam at $P = {{P:0}}\\text{ kPa}$. The allowable stress is $S = {{S:0}}\\text{ kPa}$ and the corrosion/thread allowance is $C = {{C:1}}\\text{ mm}$.",
+          "given": "Assume a standard $-12.5\\%$ mill wall-thickness tolerance.",
+          "vars": {
+            "D": { "pick": [114.3, 168.3, 219.1] },
+            "P": { "min": 2500, "max": 5500, "step": 250 },
+            "S": { "min": 95000, "max": 120000, "step": 5000 },
+            "C": { "min": 1.0, "max": 2.0, "step": 0.5 },
+            "t_sched": { "pick": [7.11, 8.18, 9.27, 10.97] }
+          },
+          "calc": {
+            "tm": "P * D / (2 * S + 0.8 * P) + C",
+            "t_nom": "tm / 0.875",
+            "t_avail": "0.875 * t_sched - C",
+            "P_max": "2 * S * t_avail / (D - 0.8 * t_avail)"
+          },
+          "ensure": [
+            "t_sched - t_nom - 0.3",
+            "t_avail - 1.0",
+            "D - 6 * tm"
+          ],
+          "parts": [
+            {
+              "ask": "Find the minimum required wall thickness $t_m$ (mm).",
+              "hint": "Use $t_m = \\frac{PD}{2S + 2yP} + C$ with $2yP = 0.8P$.",
+              "work": "$t_m = \\frac{({{P:0}})({{D:1}})}{2({{S:0}}) + 0.8({{P:0}})} + {{C:1}} = {{tm:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t_m", "value": "tm", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the minimum nominal wall thickness $t$ accounting for the $12.5\\%$ mill tolerance (mm).",
+              "hint": "Divide the entire $t_m$ by $0.875$.",
+              "work": "$t = \\frac{t_m}{0.875} = \\frac{{{tm:4}}}{0.875} = {{t_nom:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t", "value": "t_nom", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "If you select a pipe schedule with nominal wall $t_{\\text{sched}} = {{t_sched:2}}\\text{ mm}$, find the maximum allowable service pressure $P_{\\max}$ (kPa).",
+              "hint": "Derate $t_{\\text{sched}}$ by $0.875$, subtract $C$, then solve for $P$.",
+              "work": "$t_{\\text{avail}} = 0.875({{t_sched:2}}) - {{C:1}} = {{t_avail:4}}\\text{ mm}$; $P_{\\max} = \\frac{2({{S:0}})({{t_avail:4}})}{{{D:1}} - 0.8({{t_avail:4}})} = {{P_max:2}}\\text{ kPa}$",
+              "answers": [
+                { "label": "P_max", "value": "P_max", "unit": "kPa", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "numeric",
+          "title": "Compressed-air pipe wall thickness",
+          "stem": "A compressed-air steel pipe ($D = {{D:1}}\\text{ mm}$ OD) operates at $P = {{P:0}}\\text{ kPa}$ with allowable stress $S = {{S:0}}\\text{ kPa}$ and thread/corrosion allowance $C = {{C:2}}\\text{ mm}$.",
+          "vars": {
+            "D": { "pick": [60.3, 88.9, 114.3, 141.3] },
+            "P": { "min": 700, "max": 1800, "step": 100 },
+            "S": { "min": 55000, "max": 85000, "step": 5000 },
+            "C": { "min": 1.5, "max": 2.54, "step": 0.52 }
+          },
+          "calc": {
+            "tm": "P * D / (2 * S + 0.8 * P) + C",
+            "t_nom": "tm / 0.875"
+          },
+          "ensure": [
+            "D - 6 * tm"
+          ],
+          "parts": [
+            {
+              "ask": "Find the minimum required wall thickness $t_m$ (mm).",
+              "hint": "Use $t_m = \\frac{PD}{2S + 0.8P} + C$.",
+              "work": "$t_m = \\frac{({{P:0}})({{D:1}})}{2({{S:0}}) + 0.8({{P:0}})} + {{C:2}} = {{tm:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t_m", "value": "tm", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the minimum nominal wall thickness $t$ for a $12.5\\%$ mill tolerance (mm).",
+              "hint": "Divide $t_m$ by $0.875$.",
+              "work": "$t = \\frac{{{tm:4}}}{0.875} = {{t_nom:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t", "value": "t_nom", "unit": "mm", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "numeric",
+          "title": "Refrigeration suction/discharge line wall thickness",
+          "stem": "A steel ammonia refrigerant line ($D = {{D:1}}\\text{ mm}$ OD) is designed for $P = {{P:0}}\\text{ kPa}$, allowable stress $S = {{S:0}}\\text{ kPa}$, and allowance $C = {{C:1}}\\text{ mm}$.",
+          "vars": {
+            "D": { "pick": [48.3, 60.3, 73.0, 88.9] },
+            "P": { "min": 1200, "max": 2400, "step": 100 },
+            "S": { "min": 75000, "max": 95000, "step": 5000 },
+            "C": { "min": 0.8, "max": 1.6, "step": 0.2 }
+          },
+          "calc": {
+            "tm": "P * D / (2 * S + 0.8 * P) + C",
+            "t_nom": "tm / 0.875"
+          },
+          "ensure": [
+            "D - 6 * tm"
+          ],
+          "parts": [
+            {
+              "ask": "Find the minimum required wall thickness $t_m$ (mm).",
+              "hint": "Apply the refrigeration piping formula $t_m = \\frac{PD}{2S + 0.8P} + C$.",
+              "work": "$t_m = \\frac{({{P:0}})({{D:1}})}{2({{S:0}}) + 0.8({{P:0}})} + {{C:1}} = {{tm:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t_m", "value": "tm", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the nominal wall thickness $t$ accounting for $-12.5\\%$ mill tolerance (mm).",
+              "hint": "Compute $t = t_m / 0.875$.",
+              "work": "$t = \\frac{{{tm:4}}}{0.875} = {{t_nom:4}}\\text{ mm}$",
+              "answers": [
+                { "label": "t", "value": "t_nom", "unit": "mm", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "type": "numeric",
+          "title": "Maximum service pressure of an existing Schedule 80 pipe",
+          "stem": "An existing steel pipe ($D = {{D:1}}\\text{ mm}$ OD, nominal wall $t = {{t_nom:2}}\\text{ mm}$) has allowable stress $S = {{S:0}}\\text{ kPa}$, $y = 0.4$, and allowance $C = {{C:1}}\\text{ mm}$.",
+          "vars": {
+            "D": { "pick": [88.9, 114.3, 168.3] },
+            "t_nom": { "pick": [7.62, 8.56, 10.97] },
+            "S": { "min": 90000, "max": 120000, "step": 5000 },
+            "C": { "min": 1.0, "max": 2.0, "step": 0.5 }
+          },
+          "calc": {
+            "tm": "0.875 * t_nom",
+            "t_avail": "tm - C",
+            "P_max": "2 * S * t_avail / (D - 0.8 * t_avail)"
+          },
+          "ensure": [
+            "t_avail - 2.0",
+            "D - 6 * tm"
+          ],
+          "parts": [
+            {
+              "ask": "Find the maximum allowable internal service pressure $P$ (kPa).",
+              "hint": "First find $t_m = 0.875\\,t$ and $t_{\\text{avail}} = t_m - C$, then solve $P = \\frac{2S\\,t_{\\text{avail}}}{D - 0.8\\,t_{\\text{avail}}}$.",
+              "work": "$t_m = 0.875({{t_nom:2}}) = {{tm:4}}\\text{ mm}$, $t_{\\text{avail}} = {{t_avail:4}}\\text{ mm}$, $P = \\frac{2({{S:0}})({{t_avail:4}})}{{{D:1}} - 0.8({{t_avail:4}})} = {{P_max:2}}\\text{ kPa}$",
+              "answers": [
+                { "label": "P", "value": "P_max", "unit": "kPa", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "type": "numeric",
+          "title": "Steam pipe diameter from flow rate and velocity",
+          "stem": "A pipe carries $\\dot{m} = {{m_dot_hr:0}}\\text{ lb/h}$ of steam with specific volume $v_g = {{vg:3}}\\text{ ft}^3/\\text{lb}$ at a design velocity of $V = {{V:0}}\\text{ ft/min}$.",
+          "vars": {
+            "m_dot_hr": { "min": 3000, "max": 9000, "step": 600 },
+            "vg": { "min": 2.5, "max": 6.5, "step": 0.5 },
+            "V": { "min": 4500, "max": 7500, "step": 500 }
+          },
+          "calc": {
+            "m_dot_min": "m_dot_hr / 60",
+            "V_dot": "m_dot_min * vg",
+            "A": "V_dot / V",
+            "D_ft": "sqrt(4 * A / pi)",
+            "D_in": "12 * D_ft"
+          },
+          "ensure": [
+            "D_in - 1.5"
+          ],
+          "parts": [
+            {
+              "ask": "Find the required inside pipe diameter $D_i$ (inches).",
+              "hint": "Convert $\\dot{m}$ to lb/min, multiply by $v_g$ to get cfm, divide by $V$ to get area in $\\text{ft}^2$, then convert $D_i$ from ft to inches.",
+              "work": "$\\dot{m} = {{m_dot_min:2}}\\text{ lb/min}$; $\\dot{V} = {{V_dot:3}}\\text{ cfm}$; $A = {{A:5}}\\text{ ft}^2$; $D_i = 12\\sqrt{\\frac{4({{A:5}})}{\\pi}} = {{D_in:3}}\\text{ in.}$",
+              "answers": [
+                { "label": "D_i", "value": "D_in", "unit": "in", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "numeric",
+          "title": "Pipe warm-up condensate load",
+          "stem": "A steam main of length $L = {{L:0}}\\text{ m}$ and linear mass $w = {{w:0}}\\text{ kg/m}$ ($c_p = 0.6\\text{ kJ/(kg}\\cdot\\text{K)}$) warms from $T_i = {{Ti:0}}\\ ^\\circ\\text{C}$ to $T_f = {{Tf:0}}\\ ^\\circ\\text{C}$ using saturated steam with $h_{fg} = {{hfg:1}}\\text{ kJ/kg}$.",
+          "vars": {
+            "L": { "min": 100, "max": 240, "step": 20 },
+            "w": { "min": 18, "max": 42, "step": 4 },
+            "Ti": { "min": 2, "max": 26, "step": 4 },
+            "Tf": { "min": 170, "max": 210, "step": 5 },
+            "hfg": { "min": 1890, "max": 2050, "step": 10 }
+          },
+          "calc": {
+            "m_pipe": "w * L",
+            "Q": "m_pipe * 0.6 * (Tf - Ti)",
+            "m_cond": "Q / hfg"
+          },
+          "ensure": [
+            "Tf - Ti - 100"
+          ],
+          "parts": [
+            {
+              "ask": "Find the mass of steam condensed during warm-up $m_{\\text{cond}}$ (kg).",
+              "hint": "Compute $m_{\\text{pipe}} = wL$, then $Q = m_{\\text{pipe}}c_p(T_f - T_i)$, and divide by $h_{fg}$.",
+              "work": "$m_{\\text{pipe}} = ({{w:0}})({{L:0}}) = {{m_pipe:0}}\\text{ kg}$; $Q = ({{m_pipe:0}})(0.6)({{Tf:0}} - {{Ti:0}}) = {{Q:1}}\\text{ kJ}$; $m_{\\text{cond}} = \\frac{{{Q:1}}}{{{hfg:1}}} = {{m_cond:2}}\\text{ kg}$",
+              "answers": [
+                { "label": "m_cond", "value": "m_cond", "unit": "kg", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "t1",
+          "type": "recall",
+          "ask": "What stays fixed as you increase the schedule number of a pipe at a given Nominal Pipe Size (NPS)?",
+          "reveal": "The **outside diameter (OD)** stays fixed so standard flanges, fittings, and threading dies fit. Increasing the schedule thickens the wall inward and reduces the inside diameter."
+        },
+        {
+          "id": "t2",
+          "type": "recall",
+          "ask": "What is black pipe, and why is galvanized steel pipe avoided on high-temperature steam lines?",
+          "reveal": "**Black pipe** is ungalvanized carbon steel pipe (not cast iron or wrought iron). Galvanized pipe has a zinc coating that can peel at high steam temperatures and foul traps and valve seats."
+        },
+        {
+          "id": "t3",
+          "type": "recall",
+          "ask": "Compare the service role of a gate valve, a globe valve, and a check valve.",
+          "reveal": "- **Gate valve:** full-open or full-closed isolation with low pressure drop (not for throttling).\n- **Globe valve:** throttling and flow regulation (higher pressure drop due to S-shaped path).\n- **Check valve:** automatic prevention of reverse flow."
+        },
+        {
+          "id": "t4",
+          "type": "recall",
+          "ask": "Distinguish a nonreturn steam trap from a return steam trap.",
+          "reveal": "A **nonreturn trap** discharges condensate to a receiver or atmosphere at a lower pressure than the steam line. A **return trap** uses live steam pressure to return condensate back into a pressurized boiler."
+        },
+        {
+          "id": "t5",
+          "type": "recall",
+          "ask": "What is the role of a boiler stop-check (non-return) valve versus a blow-off valve?",
+          "reveal": "A **stop-check (non-return) valve** isolates a boiler automatically if its pressure drops below header pressure in a multi-boiler plant. A **blow-off valve** at the lowest water-space point drains sediment and mud under full boiler pressure."
+        },
+        {
+          "id": "t6",
+          "type": "recall",
+          "ask": "What pressure separates standard-class from medium-pressure cast-iron flanges, fittings, and valves?",
+          "reveal": "$862\\text{ kPa}$ ($125\\text{ psi}$). Standard-class cast iron is rated up to $862\\text{ kPa}$, while medium-pressure cast iron covers $862$ to $1207\\text{ kPa}$ ($125$ to $175\\text{ psi}$)."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "c1",
+          "type": "recall",
+          "ask": "Why do you divide $t_m$ by $0.875$ (multiply by $8/7$) instead of multiplying $t_m$ by $1.125$ for a $-12.5\\%$ mill tolerance?",
+          "reveal": "The mill guarantees that the actual wall is at least $87.5\\%$ of the nominal wall ($t_{\\text{actual}} \\ge 0.875\\,t$). Requiring $0.875\\,t \\ge t_m$ gives $t \\ge t_m / 0.875 = \\frac{8}{7}t_m \\approx 1.1429\\,t_m$. Multiplying by $1.125$ under-sizes the nominal wall."
+        },
+        {
+          "id": "c2",
+          "type": "recall",
+          "ask": "Why does $D$ in the ASME wall-thickness equation represent the outside diameter rather than the inside diameter?",
+          "reveal": "For a given NPS, the outside diameter $D$ is fixed before the schedule is chosen, whereas the inside diameter depends on the unknown wall thickness. Using $D$ keeps the design equation explicit and slightly conservative."
+        },
+        {
+          "id": "c3",
+          "type": "recall",
+          "ask": "Why does a low-pressure threaded steel pipe end up near Schedule 40 even though hoop stress alone requires less than $1\\text{ mm}$ of steel?",
+          "reveal": "Cutting standard pipe threads removes metal from the wall, requiring a large thread allowance $C$ (roughly $1.5$ to $2.5\\text{ mm}$) that dominates $t_m$ at low pressures."
+        },
+        {
+          "id": "c4",
+          "type": "recall",
+          "ask": "Why must warm-up condensate be drained continuously through traps before opening a main steam header?",
+          "reveal": "Cold pipe metal condenses steam rapidly during start-up; if condensate pools in the line, high-velocity steam ($25$ to $50\\text{ m/s}$) picks up slugs of water and slams them into elbows and valves (water hammer)."
+        }
+      ]
+    }
+  ]
+}

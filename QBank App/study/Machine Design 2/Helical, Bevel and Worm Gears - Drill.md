@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-helical-bevel-worm
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 29-31 Helical, Bevel and Worm Gears"
+topic: "Khurmi Ch. 29-31 and Llovido Sec. M-O: Helical, Bevel and Worm Gears"
 companion: "[[Helical, Bevel and Worm Gears]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -59,6 +56,9 @@ tags:
 
 > [!question]- HBF13. Worm wear load and heat
 > $W_w = D_GbK$; $Q_g = P(1 - \eta)$; $Q_d = A\Delta t\cdot 378$; best $\lambda$: $V.R. = \cot^3\lambda$
+
+> [!question]- HBF14. Crossed helical gear shaft angle, 90° velocity ratio and efficiency
+> Same hand $\Sigma = \psi_1 + \psi_2$, opposite $\Sigma = |\psi_1 - \psi_2|$; at $90^\circ$, $m_w = D_2\tan\psi_1/D_1$ and $e = (\cos\phi_n - f\cot\psi_1)/(\cos\phi_n + f\tan\psi_1)$
 
 
 ## Problems with fresh numbers
@@ -382,6 +382,32 @@ A worm drive with a 162 mm phosphor bronze wheel (face 25 mm, K = 0.55 N/mm²) i
 >
 > **Answer:** $P = 2.276$ kW
 
+### HB12
+
+A pair of crossed helical gears connects non-intersecting shafts at $90^\circ$. The driver has pitch diameter $D_1 = 120$ mm and helix angle $\psi_1 = 50^\circ$; the driven gear has pitch diameter $D_2 = 200$ mm. Normal pressure angle is $\phi_n = 14.5^\circ$ and coefficient of friction is $f = 0.08$.
+
+> [!question]- Part 1. Find the velocity ratio $m_w = \omega_1/\omega_2$.
+> **Hint**
+>
+> At $\Sigma = 90^\circ$, $m_w = D_2\tan\psi_1/D_1$
+>
+> **Work**
+>
+> $m_w = (200\tan 50^\circ)/120 = 1.99$
+>
+> **Answer:** $m_w = 1.986$
+
+> [!question]- Part 2. Find the efficiency of the crossed helical drive in percent.
+> **Hint**
+>
+> $e = (\cos\phi_n - f\cot\psi_1)/(\cos\phi_n + f\tan\psi_1)$
+>
+> **Work**
+>
+> $e = 100(\cos 14.5^\circ - 0.08/\tan 50^\circ)/(\cos 14.5^\circ + 0.08\tan 50^\circ) = 84.7\%$
+>
+> **Answer:** $e = 84.72$ %
+
 
 ## Terms
 
@@ -415,6 +441,9 @@ A worm drive with a 162 mm phosphor bronze wheel (face 25 mm, K = 0.55 N/mm²) i
 > [!question]- HBT10. Concave face worm gear
 > Standard form for heavy service; hobbed with a hob matching the worm diameter.
 
+> [!question]- HBT11. Zerol bevel gear and hypoid gear
+> Zerol: curved bevel teeth with zero spiral angle on intersecting shafts. Hypoid: spiral-like bevel teeth on offset, non-intersecting shafts with hyperboloid pitch surfaces.
+
 
 ## Theory check
 
@@ -444,3 +473,6 @@ A worm drive with a 162 mm phosphor bronze wheel (face 25 mm, K = 0.55 N/mm²) i
 
 > [!question]- HBQ9. Lead angle too small, what happens?
 > Below 9° the wear is rapid; 12.5° is the safe value.
+
+> [!question]- HBQ10. Why does a worm drive pair a hardened steel worm with a phosphor-bronze wheel, and why does changing $D_W$ not change the velocity ratio?
+> Hardened steel against bronze reduces sliding friction, prevents galling and confines wear to the replaceable bronze rim. $V.R. = T_G/n$ depends only on wheel teeth and worm starts, while $D_W$ changes lead angle and efficiency.

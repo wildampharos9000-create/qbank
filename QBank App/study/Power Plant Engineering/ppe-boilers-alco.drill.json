@@ -1,8 +1,8 @@
 {
   "id": "ppe-boilers-alco",
-  "title": "Boilers (ALCO board items)",
-  "lesson": "ALCO Boilers 1 to 19",
-  "subject": "Power Plant Engineering",
+  "title": "Steam Generators (Boilers)",
+  "lesson": "Steam Generators (Boilers) (Agulan, Capote, Mallare & ALCO)",
+  "subject": "Power Plant Design with Renewable Energy",
   "reviewer": "Steam Generators (Boilers)",
   "sections": [
     {
@@ -67,6 +67,18 @@
           "type": "recall",
           "ask": "kg/cm² to kPa (ALCO)",
           "reveal": "$101.325/1.033 = 98.09$ kPa per kg/cm²"
+        },
+        {
+          "id": "BLF11",
+          "type": "recall",
+          "ask": "Boiler efficiency from ASE and FE",
+          "reveal": "$\\eta_b = \\dfrac{\\text{ASE} \\times FE \\times 2257}{Q_h}$, where $\\text{ASE} = \\dot m_s/\\dot m_f$"
+        },
+        {
+          "id": "BLF12",
+          "type": "recall",
+          "ask": "Fuel-oil higher heating value from API gravity (Cragoe)",
+          "reveal": "$Q_h = 41{,}130 + 139.6({}^\\circ\\text{API})$ kJ/kg"
         }
       ]
     },
@@ -706,6 +718,138 @@
                   "value": "h",
                   "unit": "h",
                   "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BLA9",
+          "type": "numeric",
+          "vars": {
+            "Qh": {
+              "pick": [
+                40000,
+                42000,
+                38000
+              ]
+            },
+            "FE": {
+              "pick": [
+                1.1,
+                1.08,
+                1.15
+              ]
+            },
+            "ase": {
+              "pick": [
+                10,
+                9.5,
+                11
+              ]
+            }
+          },
+          "calc": {
+            "eta": "ase*FE*2257/Qh*100"
+          },
+          "ensure": [
+            "eta > 40",
+            "eta < 95"
+          ],
+          "stem": "The heating value of fuel supplied in a boiler is {{Qh}} kJ/kg. The factor of evaporation is {{FE}} and the actual specific evaporation is {{ase}} kg steam/kg fuel.",
+          "parts": [
+            {
+              "ask": "Find the boiler efficiency.",
+              "hint": "$\\eta_b = \\text{ASE} \\times FE \\times 2257 / Q_h$",
+              "work": "$\\eta_b = {{eta:2}}$ %",
+              "answers": [
+                {
+                  "label": "η_b",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BLA10",
+          "type": "numeric",
+          "vars": {
+            "x": {
+              "pick": [
+                0.98,
+                0.96,
+                0.95
+              ]
+            },
+            "tfw": {
+              "pick": [
+                43,
+                40,
+                50
+              ]
+            },
+            "api": {
+              "pick": [
+                25,
+                28,
+                22
+              ]
+            },
+            "tday": {
+              "pick": [
+                1.2,
+                1.5,
+                1.0
+              ]
+            },
+            "eb": {
+              "pick": [
+                0.7,
+                0.75,
+                0.72
+              ]
+            }
+          },
+          "calc": {
+            "hs": "721 + x*2048",
+            "hfw": "4.187*tfw",
+            "Qh": "41130 + 139.6*api",
+            "mf": "tday*1000/24",
+            "ms": "eb*mf*Qh/(hs - hfw)",
+            "bhp": "ms*(hs - hfw)/35322"
+          },
+          "ensure": [
+            "bhp > 20",
+            "bhp < 100"
+          ],
+          "stem": "An auxiliary boiler produces steam at 0.80 MPa ($h_f = 721$ kJ/kg, $h_{fg} = 2048$ kJ/kg) and {{x}} dryness from feedwater at {{tfw}} °C ($h_{fw} = 4.187\\,t_{fw}$). The fuel oil has {{api}} °API gravity, burned at {{tday}} metric tons per day at {{eb}} boiler efficiency.",
+          "parts": [
+            {
+              "ask": "Find the steam water rate in kg/h.",
+              "hint": "$Q_h = 41{,}130 + 139.6({}^\\circ\\text{API})$; $\\dot m_s = \\eta_b \\dot m_f Q_h / (h_s - h_{fw})$",
+              "work": "$Q_h = {{Qh:0}}$ kJ/kg; $\\dot m_s = {{ms:1}}$ kg/h",
+              "answers": [
+                {
+                  "label": "m_s",
+                  "value": "ms",
+                  "unit": "kg/h",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the developed boiler horsepower.",
+              "hint": "$\\text{Bo.hp} = \\dot m_s(h_s - h_{fw})/35{,}322$",
+              "work": "$\\text{Developed Bo.hp} = {{bhp:2}}$ hp",
+              "answers": [
+                {
+                  "label": "Bo.hp",
+                  "value": "bhp",
+                  "unit": "hp",
+                  "dp": 2
                 }
               ]
             }

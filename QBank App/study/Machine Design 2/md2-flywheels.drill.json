@@ -1,7 +1,7 @@
 {
   "id": "md2-flywheels",
   "title": "Flywheels",
-  "lesson": "Khurmi Ch. 22 Flywheel",
+  "lesson": "Khurmi Ch. 22 Flywheel & Board Conventions",
   "subject": "Machine Design 2",
   "reviewer": "Flywheels",
   "sections": [
@@ -79,6 +79,24 @@
           "type": "recall",
           "ask": "Hub and key of a flywheel",
           "reveal": "hub $d = 2d_1$, length $= b$; key $T_{max} = L\\,w\\,\\tau\\,d_1/2$; $T_{max} = 2T_{mean}$ if not given"
+        },
+        {
+          "id": "FWF13",
+          "type": "recall",
+          "ask": "Rim weight in US customary units",
+          "reveal": "$W = \\dfrac{g\\,\\Delta E}{v^2 C_S}$ with $g = 32.2$ ft/s², $\\Delta E$ in ft·lb, $v$ in ft/s"
+        },
+        {
+          "id": "FWF14",
+          "type": "recall",
+          "ask": "Conventional board rim speed limits (cast iron vs cast steel)",
+          "reveal": "Cast iron: 6000 ft/min (30.5 m/s); cast steel: 10,000 ft/min (Llovido) or 12,000 ft/min (other reviewers)"
+        },
+        {
+          "id": "FWF15",
+          "type": "recall",
+          "ask": "Punching a non-circular hole and factor-of-safety rule on $\\tau_u$",
+          "reveal": "Replace $\\pi d$ by hole perimeter $P$ ($d_{eq} = P/\\pi$); apply NO factor of safety to $\\tau_u$ because the punch must shear the plate"
         }
       ]
     },
@@ -1088,6 +1106,108 @@
               ]
             }
           ]
+        },
+        {
+          "id": "FW10",
+          "type": "numeric",
+          "vars": {
+            "s": {
+              "pick": [
+                0.75,
+                1.0,
+                1.25
+              ]
+            },
+            "tp": {
+              "pick": [
+                0.375,
+                0.5,
+                0.625
+              ]
+            },
+            "tau": {
+              "pick": [
+                45000,
+                50000,
+                55000
+              ]
+            },
+            "vfpm": {
+              "pick": [
+                4800,
+                5400,
+                5700
+              ]
+            },
+            "N": {
+              "pick": [
+                200,
+                240,
+                300
+              ]
+            },
+            "cs": {
+              "pick": [
+                0.08,
+                0.1,
+                0.12
+              ]
+            }
+          },
+          "calc": {
+            "Fs": "4*s*tp*tau",
+            "Eh": "0.5*Fs*tp/12",
+            "dE": "0.85*Eh",
+            "v": "vfpm/60",
+            "Dft": "vfpm/(pi*N)",
+            "Wrim": "32.2*dE/(cs*v^2)",
+            "Wtot": "1.10*Wrim"
+          },
+          "ensure": [
+            "Wrim > 10"
+          ],
+          "stem": "A cast-iron flywheel on a punching press runs at {{N}} rpm with mean rim speed limited to {{vfpm}} ft/min. The press punches a {{s}} in. square hole in {{tp}} in. thick steel plate ($\\tau_u$ = {{tau}} psi). The flywheel supplies 85% of the punching energy with $C_S$ = {{cs}}, and the hub and arms add 10% to the rim weight.",
+          "parts": [
+            {
+              "ask": "Find the punching energy per hole (ft·lb).",
+              "hint": "$F_s = 4s\\,t_p\\,\\tau_u$; $E_{hole} = \\frac{1}{2}F_s(t_p/12)$",
+              "work": "$F_s = {{Fs:0}}$ lbf; $E_{hole} = {{Eh:1}}$ ft·lb",
+              "answers": [
+                {
+                  "label": "E_{hole}",
+                  "value": "Eh",
+                  "unit": "ft·lb",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the mean rim diameter (ft).",
+              "hint": "$D = v_{fpm}/(\\pi N)$",
+              "work": "$D = {{vfpm}}/(\\pi \\times {{N}}) = {{Dft:2}}$ ft",
+              "answers": [
+                {
+                  "label": "D",
+                  "value": "Dft",
+                  "unit": "ft",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the total flywheel weight (lb).",
+              "hint": "$W_{rim} = g\\Delta E/(C_S v^2)$ with $v = v_{fpm}/60$; $W_{total} = 1.10 W_{rim}$",
+              "work": "$\\Delta E = {{dE:1}}$ ft·lb; $v = {{v:1}}$ ft/s; $W_{rim} = {{Wrim:1}}$ lb; $W_{total} = {{Wtot:1}}$ lb",
+              "answers": [
+                {
+                  "label": "W_{total}",
+                  "value": "Wtot",
+                  "unit": "lb",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1236,6 +1356,12 @@
           "type": "recall",
           "ask": "Why is a split flywheel split at the arms?",
           "reveal": "The joint is stronger, 0.50 against 0.25 of the solid rim strength for a bolted flange between arms."
+        },
+        {
+          "id": "FWQ12",
+          "type": "recall",
+          "ask": "Why does a geared punching press mount its flywheel on the high-speed pinion shaft instead of the slow crankshaft?",
+          "reveal": "Because stored kinetic energy scales with $\\omega^2$ ($\\Delta E = mR^2\\omega^2 C_S$); running the flywheel $k$ times faster cuts the required rim mass by $k^2$."
         }
       ]
     }

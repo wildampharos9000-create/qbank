@@ -1,0 +1,464 @@
+{
+  "id": "ppe-power-plant-economics",
+  "title": "Power Plant Economics",
+  "lesson": "Agulan Lesson 10 Power Plant Economics",
+  "subject": "Power Plant Engineering",
+  "reviewer": "Power Plant Economics",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PPEF1",
+          "type": "recall",
+          "ask": "Unit cost of electrical energy per net kWh",
+          "reveal": "$\\text{Cost/kWh} = \\dfrac{\\text{Annual fixed charges} + \\text{Annual operating costs}}{E_n}$, where $E_n = E_g(1 - f_{\\text{aux}})$"
+        },
+        {
+          "id": "PPEF2",
+          "type": "recall",
+          "ask": "Annual fuel cost from gross energy, heat rate and fuel price",
+          "reveal": "$\\text{Fuel cost} = E_g \\times (\\text{Heat rate}) \\times (\\text{Fuel price per unit heat})$"
+        },
+        {
+          "id": "PPEF3",
+          "type": "recall",
+          "ask": "Simple payback period",
+          "reveal": "$n_{\\text{simple}} = \\dfrac{\\text{First cost}}{\\text{Annual net savings}}$"
+        },
+        {
+          "id": "PPEF4",
+          "type": "recall",
+          "ask": "Straight-line annual depreciation and book value at age m",
+          "reveal": "$D = \\dfrac{P - S}{n}$, $\\quad \\text{BV}_m = P - mD$"
+        },
+        {
+          "id": "PPEF5",
+          "type": "recall",
+          "ask": "Diminishing value (declining balance) rate x and book value at age m",
+          "reveal": "$x = 1 - \\left(\\dfrac{S}{P}\\right)^{1/n}$, $\\quad \\text{BV}_m = P(1 - x)^m = P\\left(\\dfrac{S}{P}\\right)^{m/n}$ (requires $S > 0$)"
+        },
+        {
+          "id": "PPEF6",
+          "type": "recall",
+          "ask": "Sinking fund annual deposit A and book value at age m",
+          "reveal": "$A = \\dfrac{(P - S)\\,r}{(1 + r)^n - 1}$, $\\quad \\text{Fund}_m = A\\,\\dfrac{(1 + r)^m - 1}{r}$, $\\quad \\text{BV}_m = P - \\text{Fund}_m$"
+        },
+        {
+          "id": "PPEF7",
+          "type": "recall",
+          "ask": "Compound amount and present worth factors",
+          "reveal": "$F = P(1 + r)^n$ and $P = F(1 + r)^{-n}$"
+        },
+        {
+          "id": "PPEF8",
+          "type": "recall",
+          "ask": "Capital recovery factor (U from P)",
+          "reveal": "$U = P\\,\\dfrac{r}{1 - (1 + r)^{-n}} = P\\,\\dfrac{r(1 + r)^n}{(1 + r)^n - 1}$"
+        },
+        {
+          "id": "PPEF9",
+          "type": "recall",
+          "ask": "Series present worth factor (P from U)",
+          "reveal": "$P = U\\,\\dfrac{1 - (1 + r)^{-n}}{r}$"
+        },
+        {
+          "id": "PPEF10",
+          "type": "recall",
+          "ask": "Series compound amount factor (F from U)",
+          "reveal": "$F = U\\,\\dfrac{(1 + r)^n - 1}{r}$"
+        },
+        {
+          "id": "PPEF11",
+          "type": "recall",
+          "ask": "Approximate annual capital cost (straight-line depreciation plus average interest)",
+          "reveal": "$\\dfrac{P}{n} + \\dfrac{r}{2}\\left(\\dfrac{n + 1}{n}\\right)P$"
+        },
+        {
+          "id": "PPEF12",
+          "type": "recall",
+          "ask": "Relationship between levelized annual cost (LAC) and net present value (NPV)",
+          "reveal": "$\\text{LAC} = \\text{NPV} \\times \\text{CRF}(r, n)$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PPE1",
+          "type": "numeric",
+          "vars": {
+            "cap": { "pick": [1000000, 800000, 500000] },
+            "cc": { "pick": [108, 120, 150] },
+            "CF": { "pick": [0.46, 0.50, 0.55] },
+            "HR": { "pick": [16200, 14000, 12500] },
+            "pf": { "pick": [0.33, 0.40, 0.50] },
+            "pm": { "pick": [0.04, 0.05] },
+            "fcr": { "pick": [0.125, 0.12, 0.14] },
+            "aux": { "pick": [0.061, 0.05, 0.07] },
+            "kwemp": { "pick": [1800, 2000] },
+            "sal": { "pick": [3900, 4500] }
+          },
+          "calc": {
+            "Eg": "cap*CF*8760",
+            "Qmb": "Eg*HR/1000000",
+            "Cinv": "cap*cc*fcr",
+            "Cfuel": "Qmb*pf",
+            "Cmaint": "Qmb*pm",
+            "Clab": "(cap/kwemp)*sal",
+            "Ctot": "Cinv+Cfuel+Cmaint+Clab",
+            "En": "Eg*(1-aux)",
+            "cost": "Ctot/En",
+            "cents": "cost*100"
+          },
+          "ensure": ["cost > 0"],
+          "stem": "A utility system has {{cap}} kW installed capacity at ${{cc}}/kW, investment charges {{fcr}} per year, capacity factor {{CF}}, gross heat rate {{HR}} Btu/kWh, coal at ${{pf}} per 10^6 Btu, maintenance ${{pm}} per 10^6 Btu, auxiliary power fraction {{aux}}, and one employee per {{kwemp}} kW at ${{sal}}/yr.",
+          "parts": [
+            {
+              "ask": "Find the net annual energy sent out (in 10^9 kWh).",
+              "hint": "$E_g = (\\text{capacity})(\\text{CF})(8760)$, then $E_n = E_g(1 - f_{\\text{aux}})$",
+              "work": "$E_g = ({{cap}})({{CF}})(8760) = {{Eg:0}}$ kWh; $E_n = E_g(1 - {{aux}}) = {{En:0}}$ kWh",
+              "answers": [
+                { "label": "E_n", "value": "En/1000000000", "unit": "GWh x 10^3 (10^9 kWh)", "dp": 4 }
+              ]
+            },
+            {
+              "ask": "Find the cost of electrical energy in cents per net kWh.",
+              "hint": "Sum investment, fuel, maintenance and labor costs, then divide by $E_n$",
+              "work": "Total cost $= {{Ctot:0}}$ USD; unit cost $= {{Ctot:0}}/{{En:0}} = {{cost:4}}$ USD/kWh $= {{cents:2}}$ cents/kWh",
+              "answers": [
+                { "label": "Cost", "value": "cents", "unit": "cents/kWh", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPE2",
+          "type": "numeric",
+          "vars": {
+            "P": { "pick": [10619544, 10000000, 8000000] },
+            "S": { "pick": [40844.4, 500000, 400000] },
+            "n": { "pick": [25, 20] },
+            "m": { "pick": [20, 15, 10] },
+            "r": { "pick": [0.05, 0.06, 0.08] }
+          },
+          "calc": {
+            "Dsl": "(P-S)/n",
+            "BVsl": "P - m*Dsl",
+            "x": "1 - (S/P)^(1/n)",
+            "BVdv": "P*(1-x)^m",
+            "Asf": "(P-S)*r/((1+r)^n - 1)",
+            "Fundm": "Asf*((1+r)^m - 1)/r",
+            "BVsf": "P - Fundm"
+          },
+          "ensure": ["m < n", "S < P"],
+          "stem": "Power station equipment costs PHP {{P}} and has a salvage value of PHP {{S}} at the end of {{n}} years. Compound interest is {{r}} (decimal).",
+          "parts": [
+            {
+              "ask": "Find the book value after {{m}} years by the straight-line method.",
+              "hint": "$D = (P - S)/n$, $\\text{BV}_m = P - mD$",
+              "work": "$D = ({{P}} - {{S}})/{{n}} = {{Dsl:2}}$ PHP/yr; $\\text{BV}_{{m}} = {{BVsl:0}}$ PHP",
+              "answers": [
+                { "label": "BV_SL", "value": "BVsl", "unit": "PHP", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Find the book value after {{m}} years by the diminishing value method.",
+              "hint": "$x = 1 - (S/P)^{1/n}$, $\\text{BV}_m = P(1 - x)^m$",
+              "work": "$x = {{x:5}}$; $\\text{BV}_{{m}} = {{P}}(1 - {{x:5}})^{{m}} = {{BVdv:0}}$ PHP",
+              "answers": [
+                { "label": "BV_DV", "value": "BVdv", "unit": "PHP", "dp": 0 }
+              ]
+            },
+            {
+              "ask": "Find the book value after {{m}} years by the sinking fund method.",
+              "hint": "Compute deposit $A$ over full life $n$, accumulate to year $m$, then subtract from $P$",
+              "work": "$A = {{Asf:2}}$ PHP/yr; $\\text{Fund}_{{m}} = {{Fundm:0}}$ PHP; $\\text{BV}_{{m}} = {{BVsf:0}}$ PHP",
+              "answers": [
+                { "label": "BV_SF", "value": "BVsf", "unit": "PHP", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPE3",
+          "type": "numeric",
+          "vars": {
+            "P": { "pick": [15000, 20000, 25000] },
+            "U": { "pick": [3000, 4000, 5000] },
+            "S": { "pick": [1500, 2000, 2500] },
+            "n": { "pick": [10, 12] },
+            "r": { "pick": [0.05, 0.06, 0.08] }
+          },
+          "calc": {
+            "FA": "U*((1+r)^n - 1)/r + S",
+            "FB": "P*(1+r)^n",
+            "diff": "FA - FB",
+            "spb": "P/U"
+          },
+          "ensure": ["P/U < n", "diff > 0"],
+          "stem": "Company A installs a wind turbine for ${{P}} saving ${{U}}/yr for {{n}} years with salvage value ${{S}}. Company B invests ${{P}} in a savings account at interest rate {{r}} (decimal).",
+          "parts": [
+            {
+              "ask": "Find the simple payback period of the wind turbine.",
+              "hint": "First cost divided by annual savings",
+              "work": "$n_{\\text{simple}} = {{P}}/{{U}} = {{spb:2}}$ yr",
+              "answers": [
+                { "label": "Simple payback", "value": "spb", "unit": "yr", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find how much more money Company A has than Company B after {{n}} years.",
+              "hint": "$F_A = U[(1+r)^n - 1]/r + S$, $F_B = P(1+r)^n$",
+              "work": "$F_A = {{FA:2}}$ USD, $F_B = {{FB:2}}$ USD; difference $= {{diff:2}}$ USD",
+              "answers": [
+                { "label": "Difference", "value": "diff", "unit": "USD", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPE4",
+          "type": "numeric",
+          "vars": {
+            "Pout": { "pick": [45, 30, 60] },
+            "LF": { "pick": [0.65, 0.70, 0.75] },
+            "hrs": { "pick": [4000, 5000, 6000] },
+            "eta": { "pick": [0.88, 0.91, 0.94] },
+            "P0": { "pick": [11000, 13000, 14500] },
+            "om": { "pick": [500, 600] },
+            "rate": { "pick": [0.10, 0.12] },
+            "n": { "pick": [10, 12] },
+            "r": { "pick": [0.08, 0.10] }
+          },
+          "calc": {
+            "Eelec": "Pout*LF*hrs/eta",
+            "Celec": "Eelec*rate",
+            "spwf": "(1 - (1+r)^(-n))/r",
+            "NPV": "P0 + (om + Celec)*spwf",
+            "LAC": "NPV/spwf"
+          },
+          "ensure": ["NPV > 0"],
+          "stem": "A {{Pout}} kW motor with efficiency {{eta}} costs ${{P0}} and runs {{hrs}} h/yr at load factor {{LF}} for {{n}} years (no salvage). Electricity costs ${{rate}}/kWh, O&M is ${{om}}/yr, and interest is {{r}} (decimal).",
+          "parts": [
+            {
+              "ask": "Find the annual electricity cost.",
+              "hint": "$E_{\\text{elec}} = (P_{\\text{out}})(\\text{LF})(\\text{hrs})/\\eta$",
+              "work": "$E_{\\text{elec}} = {{Eelec:1}}$ kWh/yr; cost $= {{Celec:2}}$ USD/yr",
+              "answers": [
+                { "label": "Annual electricity", "value": "Celec", "unit": "USD/yr", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the net present value (NPV) of total lifetime cost.",
+              "hint": "$\\text{NPV} = P_0 + (\\text{O\\&M} + C_{\\text{elec}})(P/A, r, n)$",
+              "work": "$(P/A, r, n) = {{spwf:5}}$; $\\text{NPV} = {{P0}} + ({{om}} + {{Celec:2}})({{spwf:5}}) = {{NPV:2}}$ USD",
+              "answers": [
+                { "label": "NPV", "value": "NPV", "unit": "USD", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the levelized annual cost (LAC).",
+              "hint": "$\\text{LAC} = \\text{NPV} \\times \\text{CRF}(r, n)$",
+              "work": "$\\text{LAC} = {{NPV:2}}/{{spwf:5}} = {{LAC:2}}$ USD/yr",
+              "answers": [
+                { "label": "LAC", "value": "LAC", "unit": "USD/yr", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPE5",
+          "type": "numeric",
+          "vars": {
+            "PA": { "pick": [510, 600, 750] },
+            "PB": { "pick": [400, 450, 550] },
+            "EA": { "pick": [142592, 120000, 150000] },
+            "EB": { "pick": [142828, 125000, 155000] },
+            "n": { "pick": [5, 8] },
+            "r": { "pick": [0.08, 0.10] }
+          },
+          "calc": {
+            "crf": "r/(1 - (1+r)^(-n))",
+            "UA": "PA*crf",
+            "UB": "PB*crf",
+            "cbe": "(UA - UB)/(EB - EA)",
+            "cbe_c": "cbe*100"
+          },
+          "ensure": ["PA > PB", "EB > EA"],
+          "stem": "Motor A costs ${{PA}} and uses {{EA}} kWh/yr; Motor B costs ${{PB}} and uses {{EB}} kWh/yr. Service life is {{n}} years (no salvage) at interest rate {{r}} (decimal).",
+          "parts": [
+            {
+              "ask": "Find the annual capital cost of Motor A using CRF.",
+              "hint": "$U_A = P_A \\times r/[1 - (1+r)^{-n}]$",
+              "work": "$\\text{CRF} = {{crf:5}}$; $U_A = ({{PA}})({{crf:5}}) = {{UA:2}}$ USD/yr",
+              "answers": [
+                { "label": "U_A", "value": "UA", "unit": "USD/yr", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the break-even energy rate in cents per kWh.",
+              "hint": "Set $U_A + E_A c = U_B + E_B c$ and solve for $c$",
+              "work": "$c = ({{UA:2}} - {{UB:2}})/({{EB}} - {{EA}}) = {{cbe:4}}$ USD/kWh $= {{cbe_c:2}}$ cents/kWh",
+              "answers": [
+                { "label": "Break-even rate", "value": "cbe_c", "unit": "cents/kWh", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PPE6",
+          "type": "numeric",
+          "vars": {
+            "Pcap": { "pick": [3000000000, 2400000000, 4000000000] },
+            "fcr": { "pick": [0.12, 0.14, 0.15] },
+            "MD": { "pick": [45000, 50000, 60000] },
+            "LF": { "pick": [0.40, 0.55, 0.70] },
+            "HR": { "pick": [10000, 10500, 11000] },
+            "pfuel": { "pick": [350, 400, 450] }
+          },
+          "calc": {
+            "Fann": "Pcap*fcr",
+            "Eann": "LF*MD*8760",
+            "cfix": "Fann/Eann",
+            "cfuel": "HR*pfuel/1000000",
+            "ctot": "cfix + cfuel"
+          },
+          "ensure": ["ctot > 0"],
+          "stem": "A power station costs PHP {{Pcap}} to build, with annual fixed charges {{fcr}} (decimal) of capital, maximum demand {{MD}} kW, annual load factor {{LF}}, heat rate {{HR}} kJ/kWh, and fuel price PHP {{pfuel}} per GJ.",
+          "parts": [
+            {
+              "ask": "Find the fixed cost per kWh.",
+              "hint": "$E = (\\text{LF})(\\text{MD})(8760)$, then divide annual fixed charges by $E$",
+              "work": "$F = {{Fann:0}}$ PHP/yr; $E = {{Eann:0}}$ kWh; $F/E = {{cfix:2}}$ PHP/kWh",
+              "answers": [
+                { "label": "Fixed cost", "value": "cfix", "unit": "PHP/kWh", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the total generating cost per kWh (fixed plus fuel).",
+              "hint": "Fuel cost/kWh $= (\\text{HR})(\\text{price per GJ}) \\times 10^{-6}$",
+              "work": "Fuel $= {{cfuel:2}}$ PHP/kWh; total $= {{cfix:2}} + {{cfuel:2}} = {{ctot:2}}$ PHP/kWh",
+              "answers": [
+                { "label": "Total cost", "value": "ctot", "unit": "PHP/kWh", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PPET1",
+          "type": "recall",
+          "ask": "Fixed cost of a power plant",
+          "reveal": "Interest on capital, depreciation, taxes, insurance and management cost; depends on installed kW capacity and is incurred whether or not the plant runs."
+        },
+        {
+          "id": "PPET2",
+          "type": "recall",
+          "ask": "Operating (running) cost of a power plant",
+          "reveal": "Fuel, labor, maintenance and repairs, stores, supervision and operating taxes; depends on the kWh energy generated."
+        },
+        {
+          "id": "PPET3",
+          "type": "recall",
+          "ask": "Interest during construction",
+          "reveal": "Overhead financing charge paid on borrowed capital while the power plant is being erected and not yet earning revenue; part of initial cost."
+        },
+        {
+          "id": "PPET4",
+          "type": "recall",
+          "ask": "Amortization",
+          "reveal": "Periodic repayment of borrowed principal as a uniform annual expense."
+        },
+        {
+          "id": "PPET5",
+          "type": "recall",
+          "ask": "Depreciation (two causes)",
+          "reveal": "Decrease in equipment value caused by physical deterioration (wear, corrosion, weathering) and functional obsolescence (better, cheaper designs)."
+        },
+        {
+          "id": "PPET6",
+          "type": "recall",
+          "ask": "Net present value (NPV) method",
+          "reveal": "Brings all lifetime cash flows of competing options back to time zero; requires equal lifetimes (or a common study period)."
+        },
+        {
+          "id": "PPET7",
+          "type": "recall",
+          "ask": "Levelized annual cost (EUAC) method",
+          "reveal": "Expresses total lifetime cost as equal annual payments using CRF; compares options with unequal lifetimes directly."
+        },
+        {
+          "id": "PPET8",
+          "type": "recall",
+          "ask": "Cogeneration (CHP)",
+          "reveal": "Simultaneous production of electricity and useful heat from a single fuel source, reaching roughly 90 % energy utilization."
+        },
+        {
+          "id": "PPET9",
+          "type": "recall",
+          "ask": "Trigeneration (CCHP)",
+          "reveal": "Combined cooling, heat and power: adds cooling to cogeneration, typically using an absorption chiller driven by recovered waste heat."
+        },
+        {
+          "id": "PPET10",
+          "type": "recall",
+          "ask": "ISO 50001",
+          "reveal": "International standard for Energy Management Systems (EnMS) using a Plan-Do-Check-Act cycle for continual improvement of energy performance."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PPEQ1",
+          "type": "recall",
+          "ask": "Why does raising the load factor lower the cost per kWh when fuel per kWh is unchanged?",
+          "reveal": "Annual fixed charges are constant, so dividing them by more annual kWh reduces fixed cost per kWh while running cost per kWh stays nearly constant."
+        },
+        {
+          "id": "PPEQ2",
+          "type": "recall",
+          "ask": "Which plant type has the highest fixed-charge share, and which has the highest fuel cost?",
+          "reveal": "Hydroelectric plants have the highest fixed-charge share (70 to 80 %) with zero fuel cost; diesel plants have the highest fuel cost."
+        },
+        {
+          "id": "PPEQ3",
+          "type": "recall",
+          "ask": "Typical cost breakdown of a steam power plant",
+          "reveal": "Fixed charges 50 to 60 %, fuel 30 to 40 %, operation and maintenance 5 to 10 %."
+        },
+        {
+          "id": "PPEQ4",
+          "type": "recall",
+          "ask": "Rank mid-life book values from lowest to highest across the three depreciation methods",
+          "reveal": "Diminishing value < straight line < sinking fund (all three meet at salvage value S at year n)."
+        },
+        {
+          "id": "PPEQ5",
+          "type": "recall",
+          "ask": "Why does the diminishing value method fail when salvage value is zero?",
+          "reveal": "Because x = 1 - (S/P)^(1/n) becomes 1 when S = 0, writing off 100 % in year 1."
+        },
+        {
+          "id": "PPEQ6",
+          "type": "recall",
+          "ask": "Which life goes into the sinking fund deposit A when book value at year m < n is asked?",
+          "reveal": "Always the full useful life n; using m in A forces the fund to equal P - S early and makes BV_m equal to S."
+        },
+        {
+          "id": "PPEQ7",
+          "type": "recall",
+          "ask": "Why is total annual cost versus investment in efficiency U-shaped?",
+          "reveal": "Higher efficiency raises capital/fixed cost while lowering fuel/operating cost; their sum reaches a minimum at the optimum investment."
+        }
+      ]
+    }
+  ]
+}

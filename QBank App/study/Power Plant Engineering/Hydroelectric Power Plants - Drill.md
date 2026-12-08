@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-hydroelectric
-area: Power and Industrial Plant Engineering
-subject: Power Plant Engineering
-semester: 4th Year - 1st Semester
-topic: "Lesson 6.0 Hydroelectric Power Plant"
-companion: "[[Hydroelectric Power Plants - Reviewer]]"
-board-subject: PIPE
+subject: Power Plant Design with Renewable Energy
+topic: "Hydroelectric Power Plants (Agulan L6.0, Capote & Mandawe Ch. 12, ALCO, AERC Day 7)"
+companion: "[[Hydroelectric Power Plants]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Hydroelectric Power Plants - Reviewer]].
+> - Read first: [[Hydroelectric Power Plants]].
 
 ## Formulas from memory
 
@@ -77,6 +74,12 @@ tags:
 
 > [!question]- HF19. Pumped storage round trip
 > $e_{rt} = e_{pm}\, e_{tg}$, about 70 to 80 %
+
+> [!question]- HF20. Catchment runoff discharge from annual rainfall
+> $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$ ($A$ in $\text{m}^2$, $R_{\text{rain}}$ in m/s; divide annual mm/yr by $1000 \times 365 \times 86{,}400$)
+
+> [!question]- HF21. Turbine affinity laws for flow, head, and power
+> $Q \propto N D^3$, $h \propto N^2 D^2$, $P \propto N^3 D^5$
 
 
 ## Lesson worked problems (lesson numbers)
@@ -994,6 +997,73 @@ A stream flows at 6 m/s with a discharge of 40 m³/s. No head is available; the 
 >
 > **Answer:** $P = 720.000$ kW
 
+### HN10
+
+In a Francis turbine, the pressure gauge at the spiral casing inlet reads 420 kPa and the water enters at 6 m/s. If the net effective head is 50 m and the draft-tube exit velocity is negligible, find the elevation of the spiral casing centerline above the tailrace.
+
+> [!question]- Part 1. Find the vertical distance $z$ from the casing centerline to the tailrace.
+> **Hint**
+>
+> $h = p/\gamma + z + V_A^2/(2g)$
+>
+> **Work**
+>
+> $p/\gamma = 42.813$ m; $V_A^2/(2g) = 1.835$ m; $z = 50 - 42.813 - 1.835 = 5.35$ m
+>
+> **Answer:** $z = 5.352$ m
+
+### HN11
+
+A 60-Hz generator is coupled to a high-head impulse turbine operating under a net head of 3200 ft with a flow of 95 cfs. The turbine specific speed is 3 (English units) and the turbine efficiency is 0.84.
+
+> [!question]- Part 1. Find the turbine brake horsepower.
+> **Hint**
+>
+> $BP = (\gamma Q h / 550) e_t$ with $\gamma = 62.4$ lb/ft³
+>
+> **Work**
+>
+> $BP = (62.4 \times 95 \times 3200 / 550)(0.84) = 28,971.8$ hp
+>
+> **Answer:** $BP = 28,971.8$ hp
+
+> [!question]- Part 2. Find the required speed and nearest even number of generator poles.
+> **Hint**
+>
+> $N = N_s h^{5/4}/\sqrt{BP}$; $P = 120f/N$ (even integer)
+>
+> **Work**
+>
+> $N = 424.2$ rpm; $P_{\text{raw}} = 7200/424.2 = 16.97 \rightarrow 16$ poles
+>
+> **Answer:** $P = 16$ poles
+
+### HN12
+
+A catchment area of 400 km² receives an average annual rainfall of 2400 mm/yr with a runoff factor of 0.6. The available net head is 100 m and the overall generation efficiency is 0.82.
+
+> [!question]- Part 1. Find the average river discharge $Q$ in m³/s.
+> **Hint**
+>
+> $Q = A \cdot R_{\text{rain}} \cdot (\%\text{RO})$ with $1\ \text{yr} = 365 \times 86{,}400$ s
+>
+> **Work**
+>
+> $Q = 18.26$ m³/s
+>
+> **Answer:** $Q = 18.26$ m³/s
+
+> [!question]- Part 2. Find the continuous electrical power output in MW.
+> **Hint**
+>
+> $EP = \gamma Q h\,e_o / 1000$
+>
+> **Work**
+>
+> $EP = 9.81(18.26)(100)(0.82)/1000 = 14.69$ MW
+>
+> **Answer:** $EP = 14.69$ MW
+
 
 ## Terms
 
@@ -1042,6 +1112,12 @@ A stream flows at 6 m/s with a discharge of 40 m³/s. No head is available; the 
 > [!question]- HT_15. Turbine selection by head
 > Above about 300 m Pelton; 30 to 300 m Francis; below 30 m Kaplan or propeller. Lower head means higher specific speed.
 
+> [!question]- HT_16. Jet deflector
+> A pivoted hood on an impulse turbine that diverts the water jet away from the Pelton buckets during sudden load rejection so the needle valve can close slowly without water hammer.
+
+> [!question]- HT_17. Isolated chamber
+> An enclosed chamber at the intake or penstock that houses gate hoists, control equipment, or main valves.
+
 
 ## Theory check
 
@@ -1080,3 +1156,6 @@ A stream flows at 6 m/s with a discharge of 40 m³/s. No head is available; the 
 
 > [!question]- HQ12. Why can a Francis turbine sit above the tailwater?
 > The draft tube, submerged at its outlet, recovers the height and the exit kinetic energy.
+
+> [!question]- HQ13. Why does a high-head Pelton wheel use a jet deflector instead of slamming the needle valve shut on sudden load rejection?
+> Slamming the needle valve shut decelerates the long high-head penstock water column abruptly and causes destructive water hammer; the deflector diverts the jet off the buckets immediately while the needle closes slowly.

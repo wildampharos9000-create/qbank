@@ -1,8 +1,8 @@
 {
   "id": "ppe-chimney-alco",
-  "title": "Chimney and Draft (ALCO board items)",
-  "lesson": "ALCO Chimney 3 to 9",
-  "subject": "Power Plant Engineering",
+  "title": "Draft Systems and Chimneys",
+  "lesson": "Draft Systems and Chimneys (Agulan, Capote & ALCO)",
+  "subject": "Power Plant Design with Renewable Energy",
   "reviewer": "Draft Systems and Chimneys",
   "sections": [
     {
@@ -67,6 +67,30 @@
           "type": "recall",
           "ask": "Required and theoretical draft with friction fraction f",
           "reveal": "theoretical = required$/(1 - f)$"
+        },
+        {
+          "id": "CHF11",
+          "type": "recall",
+          "ask": "Altitude scaling for stack height and diameter (constant temperatures and velocity)",
+          "reveal": "$H_2 = H_1(P_1/P_2)$; $D_2 = D_1\\sqrt{P_1/P_2}$"
+        },
+        {
+          "id": "CHF12",
+          "type": "recall",
+          "ask": "Draft fan power and exit velocity (SI units)",
+          "reveal": "$P_{\\text{fan}} = Q\\,\\Delta P_t / \\eta_{\\text{fan}}$, $\\Delta P_t = \\rho_w g(h_s + h_v)$; $V = \\sqrt{2\\Delta P_v/\\rho}$"
+        },
+        {
+          "id": "CHF13",
+          "type": "recall",
+          "ask": "Air horsepower in Capote gravitational units",
+          "reveal": "$\\text{HP} = Q\\,\\Delta P / 450$ (metric hp, $Q$ in m³/min, $\\Delta P$ in cm H₂O)"
+        },
+        {
+          "id": "CHF14",
+          "type": "recall",
+          "ask": "Available draft per 30 m of chimney height",
+          "reveal": "$D_{30} = k(\\rho_a - \\rho_g) - 0.007578\\,\\rho_g\\sqrt{V^5/Q_g}$ cm H₂O ($k = 2.7$ brick, $2.4$ steel)"
         }
       ]
     },
@@ -570,6 +594,264 @@
               ]
             }
           ]
+        },
+        {
+          "id": "CHA7",
+          "type": "numeric",
+          "vars": {
+            "hw_cm": {
+              "pick": [
+                2.54,
+                3.0,
+                2.0
+              ]
+            },
+            "Ta": {
+              "pick": [
+                15.5,
+                25,
+                30
+              ]
+            },
+            "mg": {
+              "pick": [
+                45.36,
+                40,
+                50
+              ]
+            },
+            "dg1": {
+              "pick": [
+                0.7202,
+                0.68,
+                0.75
+              ]
+            },
+            "V": {
+              "pick": [
+                7.62,
+                8.0,
+                9.0
+              ]
+            },
+            "P2": {
+              "pick": [
+                84.31,
+                88.0,
+                90.0
+              ]
+            }
+          },
+          "calc": {
+            "hw": "hw_cm*10",
+            "da1": "101.325/(0.287*(Ta+273.15))",
+            "H1": "hw/(da1-dg1)",
+            "Q1": "mg/dg1",
+            "D1": "sqrt(4*Q1/(pi*V))",
+            "pr": "P2/101.325",
+            "H2": "H1/pr",
+            "D2": "D1/sqrt(pr)"
+          },
+          "ensure": [
+            "da1 > dg1 + 0.2",
+            "H1 > 20",
+            "D1 > 1.0"
+          ],
+          "stem": "A boiler stack must supply {{hw_cm}} cm of water draft at sea level (101.325 kPa, air at {{Ta}} °C). Flue gas enters at {{mg}} kg/s with sea-level density {{dg1}} kg/m³ and design velocity {{V}} m/s. The plant is also evaluated at an altitude where the barometer reads {{P2}} kPa (same temperatures and velocity).",
+          "parts": [
+            {
+              "ask": "Find the stack height and diameter at sea level.",
+              "hint": "$H_1 = h_w/(\\rho_a - \\rho_g)$; $D_1 = \\sqrt{4Q_1/(\\pi V)}$",
+              "work": "$\\rho_a = {{da1:4}}$ kg/m³; $H_1 = {{H1:1}}$ m; $D_1 = {{D1:2}}$ m",
+              "answers": [
+                {
+                  "label": "H_1",
+                  "value": "H1",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "D_1",
+                  "value": "D1",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the required stack height and diameter at altitude.",
+              "hint": "$H_2 = H_1(P_1/P_2)$; $D_2 = D_1\\sqrt{P_1/P_2}$",
+              "work": "$P_2/P_1 = {{pr:4}}$; $H_2 = {{H2:1}}$ m; $D_2 = {{D2:2}}$ m",
+              "answers": [
+                {
+                  "label": "H_2",
+                  "value": "H2",
+                  "unit": "m",
+                  "dp": 1
+                },
+                {
+                  "label": "D_2",
+                  "value": "D2",
+                  "unit": "m",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CHA8",
+          "type": "numeric",
+          "vars": {
+            "Ta": {
+              "pick": [
+                40,
+                30,
+                35
+              ]
+            },
+            "hs": {
+              "pick": [
+                165,
+                140,
+                180
+              ]
+            },
+            "hv": {
+              "pick": [
+                12,
+                15,
+                10
+              ]
+            },
+            "Pin": {
+              "pick": [
+                50,
+                40,
+                60
+              ]
+            },
+            "eff": {
+              "pick": [
+                0.65,
+                0.7,
+                0.6
+              ]
+            },
+            "g_loc": {
+              "pick": [
+                9.67,
+                9.81
+              ]
+            }
+          },
+          "calc": {
+            "rho": "101.325/(0.287*(Ta+273.15))",
+            "dPt": "1000*g_loc*(hs+hv)/1000",
+            "Pair": "eff*Pin*1000",
+            "Q": "Pair/dPt",
+            "dPv": "1000*g_loc*hv/1000",
+            "V": "sqrt(2*dPv/rho)"
+          },
+          "ensure": [
+            "Q > 5",
+            "V > 5"
+          ],
+          "stem": "A forced draft fan handles air at 101.325 kPa and {{Ta}} °C under a static head of {{hs}} mm H₂O and a velocity head of {{hv}} mm H₂O. Shaft power input is {{Pin}} kW at a fan efficiency of {{eff}} (local $g = {{g_loc}}$ m/s²).",
+          "parts": [
+            {
+              "ask": "Find the volume flow of air handled by the fan.",
+              "hint": "$\\Delta P_t = \\rho_w g(h_s + h_v)$; $Q = \\eta P_{\\text{in}}/\\Delta P_t$",
+              "work": "$\\Delta P_t = {{dPt:1}}$ Pa; $Q = {{Q:2}}$ m³/s",
+              "answers": [
+                {
+                  "label": "Q",
+                  "value": "Q",
+                  "unit": "m³/s",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the discharge air velocity (initial velocity negligible).",
+              "hint": "$\\Delta P_v = \\rho_w g h_v = \\frac{1}{2}\\rho V^2$",
+              "work": "$\\rho = {{rho:4}}$ kg/m³; $V = {{V:2}}$ m/s",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CHA9",
+          "type": "numeric",
+          "vars": {
+            "k": {
+              "pick": [
+                2.7,
+                2.4
+              ]
+            },
+            "Ta": {
+              "pick": [
+                32,
+                28,
+                30
+              ]
+            },
+            "Tg": {
+              "pick": [
+                300,
+                260,
+                280
+              ]
+            },
+            "V": {
+              "pick": [
+                9.1,
+                8.0,
+                8.5
+              ]
+            },
+            "Qg": {
+              "pick": [
+                6.9,
+                8.0,
+                10.0
+              ]
+            }
+          },
+          "calc": {
+            "da": "101.325/(0.287*(Ta+273.15))",
+            "dg": "101.325/(0.287*(Tg+273.15))",
+            "draft": "k*(da-dg)",
+            "fric": "0.007578*dg*sqrt(V^5/Qg)",
+            "D30": "draft-fric"
+          },
+          "ensure": [
+            "D30 > 0.4"
+          ],
+          "stem": "A chimney ($k = {{k}}$) operates at 101.325 kPa with ambient air at {{Ta}} °C and flue gas at {{Tg}} °C ($R_a = R_g = 0.287$ kJ/kg·K). The gas velocity is {{V}} m/s and volume flow is {{Qg}} m³/s.",
+          "parts": [
+            {
+              "ask": "Find the available draft per 30 m of chimney height using Capote's formula.",
+              "hint": "$D_{30} = k(\\rho_a - \\rho_g) - 0.007578\\,\\rho_g\\sqrt{V^5/Q_g}$",
+              "work": "Draft term $= {{draft:3}}$ cm; friction $= {{fric:3}}$ cm; $D_{30} = {{D30:2}}$ cm H₂O",
+              "answers": [
+                {
+                  "label": "D_30",
+                  "value": "D30",
+                  "unit": "cm H₂O",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -617,6 +899,24 @@
           "type": "recall",
           "ask": "Forced, induced, balanced draft",
           "reveal": "Furnace above, below, slightly below atmospheric."
+        },
+        {
+          "id": "CHT8",
+          "type": "recall",
+          "ask": "Breeching and baffles",
+          "reveal": "Breeching is the duct connecting the boiler gas outlet to the chimney; baffles direct hot flue gas across the water tubes."
+        },
+        {
+          "id": "CHT9",
+          "type": "recall",
+          "ask": "Required draft versus available draft",
+          "reveal": "Required draft is the pressure needed to overcome all system resistances; available draft is what the chimney and fans can produce."
+        },
+        {
+          "id": "CHT10",
+          "type": "recall",
+          "ask": "Three types of flue gas cleaning equipment in Capote & Mandawe",
+          "reveal": "Gravitational separators (settling chambers), inertial separators (baffle, louvre, cyclone) and electrical precipitators (ESP)."
         }
       ]
     },
@@ -658,6 +958,18 @@
           "type": "recall",
           "ask": "Why use the actual velocity for the diameter?",
           "reveal": "The draft left after the resistances is what pushes the gas; the theoretical velocity is never reached."
+        },
+        {
+          "id": "CHQ7",
+          "type": "recall",
+          "ask": "Why does a brick chimney (k = 2.7) yield more available draft per 30 m than a steel stack (k = 2.4)?",
+          "reveal": "Thick brick masonry insulates the rising flue gas better than thin steel plate, so the gas cools less and retains more buoyancy."
+        },
+        {
+          "id": "CHQ8",
+          "type": "recall",
+          "ask": "Why is the thermal efficiency of a natural-draft chimney typically under 0.2 %?",
+          "reveal": "A natural chimney must reject large amounts of sensible heat in hot flue gas just to create a few hundred pascals of buoyancy work."
         }
       ]
     }

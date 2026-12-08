@@ -357,3 +357,11 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
   - `topic_web.py`: PASS (211 topics placed on 20 levels; 0 unplaced packs, 0 missing needs, 0 loops).
   - `qbank_lint.py`: PASS (24,537 rows scanned; 0 HARD violations; 185 tracked warnings).
   - `build-data.js`: PASS (204 reading packs, 2,020 WebP figures, 47 drills / 1,824 items, 24,537 questions, 257 primers written to `web/data/`).
+
+## 2026-12-08 (Antigravity): Reviewed and filed remaining 6 new packs + 39 retrofit packs from `05-DRAFTS`
+- **6 new packs:** `Energy storage & grid integration`, `Modeling, stability & PID controllers`, `Nuclear energy & advanced reactors`, `OSH legislation, HIRAC & industrial hygiene`, `Micro-hydro, geothermal, biomass & ocean energy`, `Robotics kinematics, dynamics & control` — all passed `pack_lint.py` (0 errors, 0 warnings) and `declaude_lint.py`, filed into `READINGS\`.
+- **39 retrofit packs (`- Retrofits` folders):** All 8 MD1, 14 MD2, 15 PPE, and 2 IPE retrofit packs + `.drill.json` files reviewed, fixed, and filed into `READINGS\` (old versions archived to `_Archive\`) and `QBANK\QBank App\study\`. Every `.drill.json` passed `drill_check.js`.
+- **Closing Suite:**
+  - `topic_web.py`: PASS (211 topics on 21 levels; 0 unplaced packs, 0 missing needs, 0 loops).
+  - `qbank_lint.py`: PASS (24,537 rows scanned; 0 HARD violations; 185 tracked warnings).
+  - `build-data.js`: PASS (210 reading packs, 2,029 WebP figures, 52 drills / 2,195 items, 24,537 questions, 263 primers written to `web/data/`).

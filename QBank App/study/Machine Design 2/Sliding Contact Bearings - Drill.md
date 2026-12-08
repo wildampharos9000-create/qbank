@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-sliding-bearings
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 26 Sliding Contact Bearings"
+topic: "Khurmi Ch. 26 + AERC Day 34 + Llovido Sec. R — Sliding Contact Bearings"
 companion: "[[Sliding Contact Bearings]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -62,6 +59,12 @@ tags:
 
 > [!question]- SBF14. Torque of a counter-bored footstep or collar bearing
 > $T = \frac{2}{3}\mu W\dfrac{R^3 - r^3}{R^2 - r^2}$; solid footstep $T = \frac{2}{3}\mu W R$; $p = W/[n\pi(R^2 - r^2)]$
+
+> [!question]- SBF15. Petroff's equation for frictional torque and friction coefficient
+> $T_f = \dfrac{4\pi^2 \mu r^3 L n_s}{c_r}$; $f = 2\pi^2\left(\dfrac{\mu n_s}{p}\right)\left(\dfrac{r}{c_r}\right)$ ($n_s$ in rps, $c_r$ radial clearance)
+
+> [!question]- SBF16. Dimensionless Sommerfeld number and reyn-to-cP conversion
+> $S = \dfrac{\mu n_s}{p}\left(\dfrac{r}{c_r}\right)^2 = \dfrac{\mu n_s}{p}\left(\dfrac{D}{c_d}\right)^2$; $1\ \text{reyn} = 1\ \text{lbf·s/in}^2 \approx 6.9\times10^6\ \text{cP}$
 
 
 ## Problems with fresh numbers
@@ -355,6 +358,69 @@ An oil of specific gravity 0.9 has a Saybolt universal viscosity of 200 seconds.
 >
 > **Answer:** $Z = 38.79$ cP
 
+### SB10
+
+A full journal bearing has a 3 in. diameter, $L/D$ = 1.5, and radial clearance 0.0015 in. It supports 1200 lbf at 1500 r.p.m. with oil viscosity 2.5 microreyns. Use Petroff's equation.
+
+> [!question]- Part 1. Find the bearing pressure and dimensionless Sommerfeld number.
+> **Hint**
+>
+> $p = W/(LD)$; $S = (\mu n_s/p)(r/c_r)^2$ with $n_s = N/60$
+>
+> **Work**
+>
+> $L = 4.50$ in.; $p = 88.89$ psi; $S = 0.7031$
+>
+> **Answer:** $p = 88.89$ psi; $S = 0.7031$
+
+> [!question]- Part 2. Find the frictional torque and coefficient of friction.
+> **Hint**
+>
+> $T_f = 4\pi^2 \mu r^3 L n_s / c_r$; $f = 2\pi^2 (\mu n_s/p)(r/c_r)$
+>
+> **Work**
+>
+> $T_f = 24.98$ lbf·in.; $f = 0.01388$
+>
+> **Answer:** $T_f = 24.98$ lbf·in.; $f = 0.01388$
+
+> [!question]- Part 3. Find the friction power loss in horsepower.
+> **Hint**
+>
+> $\text{hp} = 2\pi T_f N / (12 \times 33\,000)$
+>
+> **Work**
+>
+> $\text{hp} = 0.595$ hp
+>
+> **Answer:** $P = 0.5946$ hp
+
+### SB11
+
+A journal bearing shaft turns at 400 r.p.m. under a radial load of 35 kN with friction coefficient $\mu$ = 0.14, losing 12 kW in friction. The allowable projected bearing pressure is 550 kPa.
+
+> [!question]- Part 1. Find the journal diameter in mm.
+> **Hint**
+>
+> $P = \mu W (\pi d N / 60)$
+>
+> **Work**
+>
+> $d = 116.93$ mm
+>
+> **Answer:** $d = 116.93$ mm
+
+> [!question]- Part 2. Find the required journal length in mm.
+> **Hint**
+>
+> $l = W / (p\,d)$ with $p$ in N/mm² ($1\ \text{MPa} = 1000\ \text{kPa}$)
+>
+> **Work**
+>
+> $l = 544.23$ mm
+>
+> **Answer:** $l = 544.23$ mm
+
 
 ## Terms
 
@@ -391,6 +457,9 @@ An oil of specific gravity 0.9 has a Saybolt universal viscosity of 200 seconds.
 > [!question]- SBT11. Footstep and collar bearing
 > Thrust bearings: in a footstep the shaft end rests in the bearing; in a collar bearing the shaft runs through it.
 
+> [!question]- SBT12. Pivoted-segment (tilting-pad) thrust bearing
+> A thrust bearing with pivoted shoes that tilt automatically under runner motion to form a converging hydrodynamic oil wedge.
+
 
 ## Theory check
 
@@ -423,3 +492,6 @@ An oil of specific gravity 0.9 has a Saybolt universal viscosity of 200 seconds.
 
 > [!question]- SBQ10. Load per bolt on a bearing cap?
 > $4W/3n$, taken 33% above the nominal share.
+
+> [!question]- SBQ11. Where should axial oil grooves be cut in a journal bearing, and why?
+> In the unloaded zone perpendicular to the load line, with chamfered edges; cutting in the high-pressure load zone vents the oil film and breaks load capacity.

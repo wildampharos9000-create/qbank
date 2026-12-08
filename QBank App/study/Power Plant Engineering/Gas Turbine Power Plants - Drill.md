@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: ppe-gas-turbine
-area: Power and Industrial Plant Engineering
-subject: Power Plant Engineering
-semester: 4th Year - 1st Semester
-topic: "Lesson 5.0 Gas Turbine Power Plant"
-companion: "[[Gas Turbine Power Plants - Reviewer]]"
-board-subject: PIPE
+subject: Power Plant Design with Renewable Energy
+topic: "Gas Turbine Power Plants (Agulan L5.0, Mallare Deck 5, Capote & Mandawe Ch. 5, ALCO Nos. 1-13, Labra pp. 32-36)"
+companion: "[[Gas Turbine Power Plants]]"
 tags:
   - drill
 ---
@@ -17,7 +14,7 @@ tags:
 > - Open the question folds only after you have written your own answer.
 > - Recall items: write the formula or the sentence first, then check.
 > - Problems: one set of numbers is printed here. The Drill tab of the app draws new numbers each time; use it to practise.
-> - Read first: [[Gas Turbine Power Plants - Reviewer]].
+> - Read first: [[Gas Turbine Power Plants]].
 
 ## Formulas from memory
 
@@ -68,6 +65,15 @@ tags:
 
 > [!question]- GF16. Optimum intermediate pressure, two-stage compression
 > $P_x = \sqrt{P_1 P_2}$; each stage has ratio $\sqrt{r_p}$
+
+> [!question]- GF17. Split-shaft (double-shaft) gas turbine energy balance
+> $W_{\text{CT}}' = W_C'$ (so $T_3 - T_4' = T_2' - T_1$ for constant $c_p$); $W_{\text{net}}' = W_{\text{PT}}'$; $e_t = W_{\text{PT}}'/Q_A$
+
+> [!question]- GF18. Combustor efficiency with kinetic energy change
+> $\eta_{cc} = \dfrac{c_p(T_{\text{out}} - T_{\text{in}}) + (V_{\text{out}}^2 - V_{\text{in}}^2)/2000}{(F/A)\,Q_h}$
+
+> [!question]- GF19. Turbine pressure ratio when combustor pressure drop $\Delta P$ is given
+> $P_3 = r_p P_1 - \Delta P$; $r_{p,T} = P_3 / P_4 < r_p$
 
 
 ## Lesson worked problems (lesson numbers)
@@ -1203,6 +1209,88 @@ A combined cycle has a 200 MW gas turbine of efficiency 0.38. The steam cycle ha
 >
 > **Answer:** $W_ST = 96.92$ MW; $e_cc = 56.41$ %
 
+### GN8
+
+Air enters a real Brayton compressor at 25 °C and 101.325 kPa ($c_p = 1.0\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$). The compressor pressure ratio is 10, the maximum temperature is 1300 K, and the combustor suffers a pressure drop of 27 kPa before the turbine. The compressor and turbine efficiencies are 0.86 and 0.85, and the turbine exhausts to 101.325 kPa.
+
+> [!question]- Part 1. Find the actual compressor exit temperature $T_2'$ and the turbine pressure ratio $r_{p,T}$.
+> **Hint**
+>
+> $T_{2s} = T_1 r_p^{0.2857}$; $T_2' = T_1 + (T_{2s}-T_1)/e_C$; $P_3 = r_p P_1 - \Delta P$
+>
+> **Work**
+>
+> $T_{2s} = 575.3\ \text{K}$; $T_2' = 620.5\ \text{K}$; $P_3 = 986.2\ \text{kPa}$; $r_{p,T} = 9.73$
+>
+> **Answer:** $T_2' = 620.5$ K; $r_{p,T} = 9.734$
+
+> [!question]- Part 2. Find the net work per kg of air and the cycle thermal efficiency.
+> **Hint**
+>
+> $T_{4s} = T_3 / r_{p,T}^{0.2857}$; $q_A = c_p(T_3 - T_2')$
+>
+> **Work**
+>
+> $w_C' = 322.5$; $w_T' = 528.2$; $w_{\text{net}}' = 205.7\ \text{kJ/kg}$; $q_A = 679.5\ \text{kJ/kg}$; $\eta = 30.28\%$
+>
+> **Answer:** $w_net' = 205.7$ kJ/kg; $η = 30.28$ %
+
+### GN9
+
+Air enters a gas turbine combustor at 240 °C and 43 m/s and leaves at 1004 °C and 130 m/s ($c_p = 1.0\ \text{kJ/kg}\cdot\text{K}$). The fuel heating value is 44000 kJ/kg and the fuel-air ratio is 0.021.
+
+> [!question]- Part 1. Find the combustor efficiency including the kinetic energy change.
+> **Hint**
+>
+> $q_{\text{abs}} = c_p(t_2 - t_1) + (V_2^2 - V_1^2)/2000$; $q_{\text{fuel}} = (F/A)Q_h$
+>
+> **Work**
+>
+> $\Delta ke = 7.53\ \text{kJ/kg}$; $q_{\text{abs}} = 771.5\ \text{kJ/kg}$; $q_{\text{fuel}} = 924.0\ \text{kJ/kg}$; $\eta_{cc} = 83.5\%$
+>
+> **Answer:** $η_cc = 83.50$ %
+
+### GN10
+
+A split-shaft gas turbine draws 30 kg/s of air at 100 kPa and 298 K ($c_p = 1.005\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$) with compressor pressure ratio 9 and $T_3 = 1200$ K. The compressor efficiency is 0.85, and both the gas-generator turbine and the free power turbine have efficiency 0.88. Exhaust pressure is 100 kPa.
+
+> [!question]- Part 1. Find the gas-generator turbine exit state $(T_4', P_4)$ entering the free power turbine.
+> **Hint**
+>
+> $T_4' = T_3 - (T_2' - T_1)$; $T_{4s} = T_3 - (T_3 - T_4')/e_T$; $P_4 = P_3(T_{4s}/T_3)^{3.5}$
+>
+> **Work**
+>
+> $T_2' = 604.22\ \text{K}$; $T_4' = 893.78\ \text{K}$; $T_{4s} = 852.02\ \text{K}$; $P_4 = 271.4\ \text{kPa}$
+>
+> **Answer:** $T_4' = 893.8$ K; $P_4 = 271.4$ kPa
+
+> [!question]- Part 2. Find the net power output from the free power turbine and the cycle thermal efficiency.
+> **Hint**
+>
+> $T_{5s} = T_4'(P_5/P_4)^{0.2857}$; $W_{\text{net}}' = \dot m c_p(T_4' - T_5')$; $e_t = w_{\text{PT}}'/q_A$
+>
+> **Work**
+>
+> $T_5' = 698.55\ \text{K}$; $w_{\text{PT}}' = 196.21\ \text{kJ/kg}$; $\dot W_{\text{net}}' = 5,886.3\ \text{kW}$; $e_t = 32.77\%$
+>
+> **Answer:** $W_net' = 5,886.3$ kW; $e_t = 32.77$ %
+
+### GN11
+
+In an ideal air-standard Brayton cycle ($c_p = 1.0\ \text{kJ/kg}\cdot\text{K}$, $k = 1.4$), air enters at 25 °C and 101.325 kPa. The turbine inlet conditions are 1000 kPa and 850 °C. Determine the air mass flow rate if the turbine produces 15 MW gross.
+
+> [!question]- Part 1. Find the turbine exit temperature $T_4$ and the air mass flow rate $\dot m_a$.
+> **Hint**
+>
+> $r_p = P_3/101.325$; $T_4 = T_3/r_p^{0.2857}$; $\dot m_a = \dot W_T / [c_p(T_3 - T_4)]$
+>
+> **Work**
+>
+> $r_p = 9.87$; $T_4 = 583.85\ \text{K}$; $w_T = 539.15\ \text{kJ/kg}$; $\dot m_a = 27.82\ \text{kg/s}$
+>
+> **Answer:** $T_4 = 583.85$ K; $m_a = 27.82$ kg/s
+
 
 ## Terms
 
@@ -1274,3 +1362,9 @@ A combined cycle has a 200 MW gas turbine of efficiency 0.38. The steam cycle ha
 
 > [!question]- GQ10. Where does the combined cycle gain come from?
 > Heat rejected in the gas turbine exhaust (about 60 % of the fuel energy) raises steam in the HRSG to drive a steam turbine.
+
+> [!question]- GQ11. How do intercooling alone, reheat alone, and intercooling + reheat + regeneration affect thermal efficiency?
+> Intercooling alone and reheat alone each lower thermal efficiency (though they reduce BWR and raise net work). Pairing them with regeneration recovers the hotter exhaust and raises thermal efficiency.
+
+> [!question]- GQ12. Why does dividing gross turbine power by $w_{\text{net}}$ instead of $w_T$ roughly double the calculated air flow rate?
+> Because a gas turbine's back work ratio is roughly 50 to 65 %, $w_{\text{net}}$ is only about 35 to 50 % of $w_T$. Dividing gross $\dot W_T$ by $w_{\text{net}}$ overstates $\dot m_a$ by a factor of $1/(1 - \text{BWR})$.

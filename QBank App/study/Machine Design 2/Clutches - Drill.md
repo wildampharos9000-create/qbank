@@ -2,12 +2,9 @@
 type: drill-set
 generated: drill_to_md
 drill: md2-clutches
-area: Machine Design, Materials and Shop Practice
 subject: Machine Design 2
-semester: 4th Year - 2nd Semester
-topic: "Khurmi Ch. 24 Clutches"
+topic: "Khurmi Ch. 24 Clutches; Llovido Sec. Q"
 companion: "[[Clutches]]"
-board-subject: MD
 tags:
   - drill
 ---
@@ -50,6 +47,12 @@ tags:
 
 > [!question]- CLF10. Centrifugal clutch shoe forces
 > $P_c = m\omega^2 r$; $P_s = m\omega_1^2 r = \frac{9}{16}m\omega^2 r$; $T = n\mu(P_c - P_s)R$; $lbp = P_c - P_s$
+
+> [!question]- CLF11. IP power-torque relation and Llovido diameter-form friction radii
+> $\text{hp} = TN/63,000$ ($T$ in in\cdot lb); uniform pressure $r_f = \frac{1}{3}\frac{D^3 - d^3}{D^2 - d^2}$; uniform wear $r_f = (D + d)/4$
+
+> [!question]- CLF12. Multiple disc clutch total axial wear travel for n pairs
+> $\Delta x = 2n\,\delta_{\text{surface}}$ (each pair has two wearing faces); $\Delta W = k_{\text{total}}\,\Delta x$
 
 
 ## Problems with fresh numbers
@@ -307,6 +310,9 @@ A centrifugal clutch transmits 18 kW at 750 r.p.m. with 4 shoes; engagement begi
 > [!question]- CLT8. Semi-cone angle
 > Angle $\alpha$ of the cone face with the clutch axis.
 
+> [!question]- CLT9. Release bearing clearance
+> Standard 2 to 3 mm gap between the thrust bearing and release fingers when the clutch is engaged, preventing continuous bearing load and slip.
+
 
 ## Theory check
 
@@ -333,3 +339,9 @@ A centrifugal clutch transmits 18 kW at 750 r.p.m. with 4 shoes; engagement begi
 
 > [!question]- CLQ8. Lining properties wanted?
 > High and uniform friction, unaffected by oil and moisture, heat resistant, high conductivity, wear resistant.
+
+> [!question]- CLQ9. How does submerging a friction clutch in oil change friction coefficient and allowable pressure?
+> Oil lowers $\mu$ to roughly one-third to one-half of dry values, but rapid heat removal allows two to three times higher contact pressure.
+
+> [!question]- CLQ10. When a constant-speed motor accelerates a stationary flywheel of inertia I to speed ω, how much heat is lost in slipping?
+> $Q = \frac{1}{2}I\omega^2$, equal to the final kinetic energy stored in the flywheel regardless of clutch torque $T$ or $\mu$.

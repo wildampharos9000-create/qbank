@@ -1,7 +1,7 @@
 {
   "id": "md2-pressure-vessels",
   "title": "Pressure Vessels",
-  "lesson": "Khurmi Ch. 7 Pressure Vessels and Ch. 8 Pipes",
+  "lesson": "Pressure Vessels and Pipes (Khurmi Ch. 7-8; Llovido Sec. A)",
   "subject": "Machine Design 2",
   "reviewer": "Pressure Vessels",
   "sections": [
@@ -85,6 +85,18 @@
           "type": "recall",
           "ask": "Circular flat plate and dished head",
           "reveal": "$t_1 = k_1 d\\sqrt{p/\\sigma_t}$; $t_1 = 4.16 pR/\\sigma_u$ (4.8 with manhole)"
+        },
+        {
+          "id": "PVF14",
+          "type": "recall",
+          "ask": "Distortion energy (von Mises) thick-cylinder wall thickness",
+          "reveal": "$t = r_i\\left[\\sqrt{\\dfrac{\\sigma_t}{\\sigma_t - \\sqrt{3}\\,p}} - 1\\right]$"
+        },
+        {
+          "id": "PVF15",
+          "type": "recall",
+          "ask": "ASME Section VIII Div. 1 thin-wall cylinder and sphere thickness",
+          "reveal": "Cylinder: $t = \\dfrac{p r_i}{SE - 0.6p} + C$; Sphere: $t = \\dfrac{p r_i}{2SE - 0.2p} + C$"
         }
       ]
     },
@@ -550,6 +562,75 @@
               ]
             }
           ]
+        },
+        {
+          "id": "PV8",
+          "type": "numeric",
+          "vars": {
+            "ri": {
+              "pick": [
+                80,
+                100,
+                120
+              ]
+            },
+            "p": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "s": {
+              "pick": [
+                100,
+                120,
+                140
+              ]
+            },
+            "mu": {
+              "pick": [
+                0.3
+              ]
+            }
+          },
+          "calc": {
+            "tclav": "ri*(sqrt((s+(1-2*mu)*p)/(s-(1+mu)*p))-1)",
+            "tvm": "ri*(sqrt(s/(s-sqrt(3)*p))-1)"
+          },
+          "ensure": [
+            "s > sqrt(3)*p",
+            "s > (1+mu)*p"
+          ],
+          "stem": "A closed-end ductile steel thick cylinder has inner radius {{ri}} mm and holds {{p}} MPa. Allowable tensile stress is {{s}} MPa and $\\mu$ = {{mu}}.",
+          "parts": [
+            {
+              "ask": "Find the wall thickness by Clavarino's equation.",
+              "hint": "$t = r_i[\\sqrt{(\\sigma_t + (1 - 2\\mu)p)/(\\sigma_t - (1 + \\mu)p)} - 1]$",
+              "work": "$t = {{ri}}[\\sqrt{({{s}} + 0.4 \\times {{p}})/({{s}} - 1.3 \\times {{p}})} - 1] = {{tclav:2}}$ mm",
+              "answers": [
+                {
+                  "label": "t_{\\text{Clav}}",
+                  "value": "tclav",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the wall thickness by distortion-energy (von Mises) theory.",
+              "hint": "$t = r_i[\\sqrt{\\sigma_t/(\\sigma_t - \\sqrt{3}\\,p)} - 1]$",
+              "work": "$t = {{ri}}[\\sqrt{{{s}}/({{s}} - \\sqrt{3} \\times {{p}})} - 1] = {{tvm:2}}$ mm",
+              "answers": [
+                {
+                  "label": "t_{\\text{vM}}",
+                  "value": "tvm",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -638,6 +719,12 @@
           "type": "recall",
           "ask": "Allowable stress for brittle and for ductile thick cylinders (Khurmi)?",
           "reveal": "Brittle $0.125\\sigma_u$; ductile $0.8\\sigma_y$."
+        },
+        {
+          "id": "PVQ7",
+          "type": "recall",
+          "ask": "Rank Tresca (max shear), von Mises (distortion energy), and Clavarino by required wall thickness for a closed ductile cylinder.",
+          "reveal": "Tresca gives the thickest (most conservative) wall, distortion energy sits in the middle, and Clavarino gives the thinnest wall."
         }
       ]
     }

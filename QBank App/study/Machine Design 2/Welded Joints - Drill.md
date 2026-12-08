@@ -54,6 +54,9 @@ tags:
 > [!question]- WJF11. Stress concentration factors (fatigue)
 > butt 1.2; transverse toe 1.5; parallel end 2.7; T-butt sharp 2.0
 
+> [!question]- WJF12. Section modulus of a rectangular weld group (depth $b$ in bending plane, width $l$) welded all around
+> $Z = t(bl + b^2/3)$ with $t = 0.707s$
+
 
 ## Problems with fresh numbers
 
@@ -146,13 +149,13 @@ A 200 × 150 × 10 mm angle (the 200 mm leg against the plate) carries 200 kN th
 > [!question]- Part 2. Find the weld length on the edge farther from the centroid.
 > **Hint**
 >
-> centroid 55.3 mm from the bottom; $l_a = lb/(a + b)$
+> centroid 60.9 mm from the bottom; $l_a = lb/(a + b)$
 >
 > **Work**
 >
-> $l_a = 104.3$ mm, $l_b = 272.9$ mm
+> $l_a = 114.8$ mm, $l_b = 262.4$ mm
 >
-> **Answer:** $l_a = 104.3$ mm
+> **Answer:** $l_a = 114.8$ mm
 
 ### WJ6
 
@@ -168,6 +171,21 @@ A bracket is welded by two horizontal fillets, each 50 mm long and 80 mm apart. 
 > $\tau_1 = 212.2/s$, $\tau_2 = 553.4/s$; $s = 8.62$ mm
 >
 > **Answer:** $s = 8.622$ mm
+
+### WJ7
+
+A rectangular bar 180 mm deep and 100 mm wide is welded all around to a rigid support and carries a vertical load of 20 kN at 600 mm from the support. Permissible maximum shear stress is 70 MPa.
+
+> [!question]- Part 1. Find the required fillet weld size $s$.
+> **Hint**
+>
+> $A = 0.707s(2b + 2l)$; $Z = 0.707s(bl + b^2/3)$; $\tau_{\max} = \frac{1}{2}\sqrt{\sigma_b^2 + 4\tau^2}$
+>
+> **Work**
+>
+> $\tau = 50.52/s$, $\sigma_b = 589.3/s$, $\tau_{\max} = 299.0/s$; $s = 4.27$ mm
+>
+> **Answer:** $s = 4.271$ mm
 
 
 ## Terms
@@ -189,6 +207,9 @@ A bracket is welded by two horizontal fillets, each 50 mm long and 80 mm apart. 
 
 > [!question]- WJT6. Reinforcement
 > Extra weld metal, about 10% of plate thickness, beyond the triangle.
+
+> [!question]- WJT7. AWS electrode code E6010
+> E = electrode; 60 = 60 ksi minimum tensile strength; 10 = welding position, polarity, and coating type.
 
 
 ## Theory check

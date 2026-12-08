@@ -1,7 +1,7 @@
 {
   "id": "md2-riveted-joints",
   "title": "Riveted Joints",
-  "lesson": "Khurmi Ch. 9 Riveted Joints",
+  "lesson": "Khurmi Ch. 9, Llovido Sec. S, AERC Day 35 Riveted Joints",
   "subject": "Machine Design 2",
   "reviewer": "Riveted Joints",
   "sections": [
@@ -79,6 +79,12 @@
           "type": "recall",
           "ask": "Resultant rivet load",
           "reveal": "$R = \\sqrt{P_s^2 + F^2 + 2P_sF\\cos\\theta}$"
+        },
+        {
+          "id": "RJF13",
+          "type": "recall",
+          "ask": "Finite-width plate capacities (width L, n rivets in one row, driven hole diameter D)",
+          "reveal": "$F_u = S_t t L$, $F_t = S_t t (L - nD)$, $F_s = S_s n\\frac{\\pi}{4}D^2$, $F_b = S_b n t D$"
         }
       ]
     },
@@ -526,6 +532,125 @@
               ]
             }
           ]
+        },
+        {
+          "id": "RJ7",
+          "type": "numeric",
+          "vars": {
+            "L": {
+              "pick": [
+                304.8,
+                355.6,
+                406.4
+              ]
+            },
+            "t": {
+              "pick": [
+                6.35,
+                7.94,
+                9.52
+              ]
+            },
+            "n": {
+              "pick": [
+                5,
+                6,
+                7
+              ]
+            },
+            "dr": {
+              "pick": [
+                15.87,
+                19.05
+              ]
+            },
+            "c": {
+              "pick": [
+                1.58
+              ]
+            },
+            "St": {
+              "pick": [
+                703,
+                750
+              ]
+            },
+            "Ss": {
+              "pick": [
+                589,
+                620
+              ]
+            },
+            "Sb": {
+              "pick": [
+                1406,
+                1500
+              ]
+            }
+          },
+          "calc": {
+            "D": "dr+c",
+            "Lcm": "L/10",
+            "tcm": "t/10",
+            "Dcm": "D/10",
+            "Fu": "St*tcm*Lcm",
+            "Ft": "St*tcm*(Lcm-n*Dcm)",
+            "Fs": "Ss*n*pi/4*Dcm^2",
+            "Fb": "Sb*n*tcm*Dcm",
+            "eta": "100*min(Ft,Fs,Fb)/Fu"
+          },
+          "ensure": [
+            "L > 1.5*n*D",
+            "eta > 30",
+            "eta < 90"
+          ],
+          "stem": "A {{L}} mm wide section of a single riveted lap joint uses {{t}} mm plates and {{n}} rivets of {{dr}} mm diameter. Rivet holes are {{c}} mm larger than the rivets. Design stresses are $S_t$ = {{St}}, $S_s$ = {{Ss}}, and $S_b$ = {{Sb}} kg/cm^2.",
+          "parts": [
+            {
+              "ask": "Find the unpunched plate capacity $F_u$ and the tearing, shearing, and bearing capacities ($F_t$, $F_s$, $F_b$) in kg.",
+              "hint": "Convert lengths to cm and use driven hole diameter $D = d_r + c$ for all three failure modes.",
+              "work": "$D = {{D:2}}$ mm ({{Dcm:3}} cm); $F_u = {{Fu:1}}$, $F_t = {{Ft:1}}$, $F_s = {{Fs:1}}$, $F_b = {{Fb:1}}$ kg",
+              "answers": [
+                {
+                  "label": "F_u",
+                  "value": "Fu",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "F_t",
+                  "value": "Ft",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "F_s",
+                  "value": "Fs",
+                  "unit": "kg",
+                  "dp": 1
+                },
+                {
+                  "label": "F_b",
+                  "value": "Fb",
+                  "unit": "kg",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the efficiency of the riveted joint.",
+              "hint": "Divide $\\min(F_t, F_s, F_b)$ by $F_u$.",
+              "work": "$\\eta = {{eta:1}}$%",
+              "answers": [
+                {
+                  "label": "\\eta",
+                  "value": "eta",
+                  "unit": "%",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -614,6 +739,12 @@
           "type": "recall",
           "ask": "Fourth failure path when the outer row has half the rivets?",
           "reveal": "Tearing at the second row plus shearing of the outer-row rivet."
+        },
+        {
+          "id": "RJQ6",
+          "type": "recall",
+          "ask": "Why does the driven hole diameter (rivet diameter + 1/16 in or 1.5 mm) enter rivet shear and bearing calculations?",
+          "reveal": "Hot driving upsets the rivet shank radially until it fills the hole completely, so the effective rivet diameter equals the hole diameter."
         }
       ]
     }

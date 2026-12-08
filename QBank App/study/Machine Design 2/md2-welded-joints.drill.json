@@ -73,6 +73,12 @@
           "type": "recall",
           "ask": "Stress concentration factors (fatigue)",
           "reveal": "butt 1.2; transverse toe 1.5; parallel end 2.7; T-butt sharp 2.0"
+        },
+        {
+          "id": "WJF12",
+          "type": "recall",
+          "ask": "Section modulus of a rectangular weld group (depth $b$ in bending plane, width $l$) welded all around",
+          "reveal": "$Z = t(bl + b^2/3)$ with $t = 0.707s$"
         }
       ]
     },
@@ -325,7 +331,7 @@
           },
           "calc": {
             "l": "P*1000/(0.707*s*tau)",
-            "b": "(190*10*95+150*10*5)/(190*10+150*10)",
+            "b": "(190*10*105+150*10*5)/(190*10+150*10)",
             "la": "l*b/200",
             "lb": "l-la"
           },
@@ -423,6 +429,74 @@
               ]
             }
           ]
+        },
+        {
+          "id": "WJ7",
+          "type": "numeric",
+          "vars": {
+            "b": {
+              "pick": [
+                120,
+                150,
+                180
+              ]
+            },
+            "l": {
+              "pick": [
+                80,
+                100,
+                120
+              ]
+            },
+            "P": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "e": {
+              "pick": [
+                400,
+                500,
+                600
+              ]
+            },
+            "tau": {
+              "pick": [
+                70,
+                75,
+                80
+              ]
+            }
+          },
+          "calc": {
+            "As": "0.707*(2*b+2*l)",
+            "ts": "P*1000/As",
+            "Zs": "0.707*(b*l+b^2/3)",
+            "sb": "P*1000*e/Zs",
+            "tmax": "0.5*sqrt(sb^2+4*ts^2)",
+            "s": "tmax/tau"
+          },
+          "ensure": [
+            "s > 0"
+          ],
+          "stem": "A rectangular bar {{b}} mm deep and {{l}} mm wide is welded all around to a rigid support and carries a vertical load of {{P}} kN at {{e}} mm from the support. Permissible maximum shear stress is {{tau}} MPa.",
+          "parts": [
+            {
+              "ask": "Find the required fillet weld size $s$.",
+              "hint": "$A = 0.707s(2b + 2l)$; $Z = 0.707s(bl + b^2/3)$; $\\tau_{\\max} = \\frac{1}{2}\\sqrt{\\sigma_b^2 + 4\\tau^2}$",
+              "work": "$\\tau = {{ts:2}}/s$, $\\sigma_b = {{sb:1}}/s$, $\\tau_{\\max} = {{tmax:1}}/s$; $s = {{s:2}}$ mm",
+              "answers": [
+                {
+                  "label": "s",
+                  "value": "s",
+                  "unit": "mm",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -464,6 +538,12 @@
           "type": "recall",
           "ask": "Reinforcement",
           "reveal": "Extra weld metal, about 10% of plate thickness, beyond the triangle."
+        },
+        {
+          "id": "WJT7",
+          "type": "recall",
+          "ask": "AWS electrode code E6010",
+          "reveal": "E = electrode; 60 = 60 ksi minimum tensile strength; 10 = welding position, polarity, and coating type."
         }
       ]
     },

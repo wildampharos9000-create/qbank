@@ -1,8 +1,8 @@
 {
   "id": "ppe-steam-cycles-alco",
-  "title": "Steam Cycles (ALCO board items)",
-  "lesson": "ALCO Steam Cycles 1 to 33",
-  "subject": "Power Plant Engineering",
+  "title": "Steam Power Plant Layout, Circuits and Components",
+  "lesson": "Lesson 2.0 Steam Power Plant & ALCO Steam Cycles",
+  "subject": "Power Plant Design with Renewable Energy",
   "reviewer": "Steam Power Plant Layout, Circuits and Components",
   "sections": [
     {
@@ -73,6 +73,30 @@
           "type": "recall",
           "ask": "Boiler steam to fuel",
           "reveal": "$\\dot m_f = \\dot m_s(h_1 - h_4)/(\\eta_b Q_h)$"
+        },
+        {
+          "id": "SCF12",
+          "type": "recall",
+          "ask": "Overall station efficiency and heat rate",
+          "reveal": "$\\eta_o = \\eta_b\\,\\eta_{\\text{cycle}}\\,\\eta_m\\,\\eta_g$; $\\text{HR} = 3600/\\eta_o$ (kJ/kWh)"
+        },
+        {
+          "id": "SCF13",
+          "type": "recall",
+          "ask": "Generator synchronous speed and poles",
+          "reveal": "$N = \\dfrac{120f}{p}$ (rpm; $f = 60\\ \\text{Hz}$ in the Philippines, $p$ even)"
+        },
+        {
+          "id": "SCF14",
+          "type": "recall",
+          "ask": "Cooling tower range and approach",
+          "reveal": "$\\text{Range} = T_{cw,\\text{out}} - T_{cw,\\text{in}}$; $\\text{Approach} = T_{cw,\\text{in}} - T_{wb}$"
+        },
+        {
+          "id": "SCF15",
+          "type": "recall",
+          "ask": "Condenser efficiency",
+          "reveal": "$\\eta_{\\text{cond}} = \\dfrac{T_{cw,\\text{out}} - T_{cw,\\text{in}}}{T_{\\text{sat}} - T_{cw,\\text{in}}}$"
         }
       ]
     },
@@ -787,6 +811,287 @@
               ]
             }
           ]
+        },
+        {
+          "id": "SCA9",
+          "type": "numeric",
+          "vars": {
+            "eb": {
+              "pick": [
+                0.85,
+                0.88,
+                0.9
+              ]
+            },
+            "ec": {
+              "pick": [
+                0.4,
+                0.42,
+                0.44
+              ]
+            },
+            "em": {
+              "pick": [
+                0.97,
+                0.98
+              ]
+            },
+            "eg": {
+              "pick": [
+                0.97,
+                0.98
+              ]
+            },
+            "HV": {
+              "pick": [
+                24000,
+                25000,
+                26000
+              ]
+            }
+          },
+          "calc": {
+            "eo": "eb*ec*em*eg*100",
+            "HR": "3600/(eb*ec*em*eg)",
+            "mc": "HR/HV"
+          },
+          "ensure": [
+            "eo > 25",
+            "eo < 45"
+          ],
+          "stem": "A coal-fired steam plant has a boiler efficiency of {{eb}}, an actual cycle thermal efficiency of {{ec}}, a turbine mechanical efficiency of {{em}}, and a generator efficiency of {{eg}}. The coal heating value is {{HV}} kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the overall station efficiency in percent.",
+              "hint": "$\\eta_o = \\eta_b\\,\\eta_{\\text{cycle}}\\,\\eta_m\\,\\eta_g$",
+              "work": "$\\eta_o = {{eo:2}}\\%$",
+              "answers": [
+                {
+                  "label": "η_o",
+                  "value": "eo",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Find the plant heat rate in kJ/kWh.",
+              "hint": "$\\text{HR} = 3600/\\eta_o$",
+              "work": "$\\text{HR} = {{HR:1}}$ kJ/kWh",
+              "answers": [
+                {
+                  "label": "HR",
+                  "value": "HR",
+                  "unit": "kJ/kWh",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the specific coal consumption in kg/kWh.",
+              "hint": "$\\text{HR}/\\text{HV}$",
+              "work": "$m_c = {{mc:4}}$ kg/kWh",
+              "answers": [
+                {
+                  "label": "m_c",
+                  "value": "mc",
+                  "unit": "kg/kWh",
+                  "dp": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA10",
+          "type": "numeric",
+          "vars": {
+            "Pe": {
+              "pick": [
+                300,
+                400,
+                500
+              ]
+            },
+            "eo": {
+              "pick": [
+                0.34,
+                0.35,
+                0.36
+              ]
+            },
+            "eb": {
+              "pick": [
+                0.86,
+                0.88,
+                0.9
+              ]
+            },
+            "dT": {
+              "pick": [
+                8,
+                10,
+                12
+              ]
+            }
+          },
+          "calc": {
+            "Qf": "Pe*1000/eo",
+            "Qa": "eb*Qf",
+            "Qr": "(Qa - Pe*1000)/1000",
+            "mw": "Qr*1000/(4.187*dT)"
+          },
+          "ensure": [
+            "Qr > 100"
+          ],
+          "stem": "A {{Pe}} MW steam power plant has an overall efficiency of {{eo}} and a boiler efficiency of {{eb}}. Neglect generator losses and pump work. The cooling water temperature rise across the condenser is {{dT}} °C ($c_p = 4.187$ kJ/kg·°C).",
+          "parts": [
+            {
+              "ask": "Find the heat rejected in the condenser in MW.",
+              "hint": "$\\dot Q_R = \\eta_b(P_e/\\eta_o) - P_e$",
+              "work": "$\\dot Q_f = {{Qf:0}}$ kW; $\\dot Q_A = {{Qa:0}}$ kW; $\\dot Q_R = {{Qr:1}}$ MW",
+              "answers": [
+                {
+                  "label": "Q_R",
+                  "value": "Qr",
+                  "unit": "MW",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the cooling water mass flow rate in kg/s.",
+              "hint": "$\\dot m_{cw} = \\dot Q_R/(c_p\\Delta T)$",
+              "work": "$\\dot m_{cw} = {{mw:0}}$ kg/s",
+              "answers": [
+                {
+                  "label": "m_cw",
+                  "value": "mw",
+                  "unit": "kg/s",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA11",
+          "type": "numeric",
+          "vars": {
+            "f": {
+              "pick": [
+                60,
+                50
+              ]
+            },
+            "p": {
+              "pick": [
+                2,
+                4,
+                6
+              ]
+            }
+          },
+          "calc": {
+            "N": "120*f/p"
+          },
+          "ensure": [
+            "N > 500"
+          ],
+          "stem": "A synchronous turbo-alternator with {{p}} poles operates on a {{f}} Hz grid.",
+          "parts": [
+            {
+              "ask": "Find the synchronous speed in rpm.",
+              "hint": "$N = 120f/p$",
+              "work": "$N = 120({{f}})/{{p}} = {{N:0}}$ rpm",
+              "answers": [
+                {
+                  "label": "N",
+                  "value": "N",
+                  "unit": "rpm",
+                  "dp": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA12",
+          "type": "numeric",
+          "vars": {
+            "Tcw_in": {
+              "pick": [
+                28,
+                30,
+                32
+              ]
+            },
+            "dT": {
+              "pick": [
+                8,
+                9,
+                10
+              ]
+            },
+            "Twb": {
+              "pick": [
+                24,
+                25,
+                26
+              ]
+            },
+            "Tsat": {
+              "pick": [
+                45.81,
+                47.69,
+                49.42
+              ]
+            }
+          },
+          "calc": {
+            "Tcw_out": "Tcw_in + dT",
+            "app": "Tcw_in - Twb",
+            "ec": "(Tcw_out - Tcw_in)/(Tsat - Tcw_in)*100"
+          },
+          "ensure": [
+            "app > 1",
+            "Tsat > Tcw_out + 2"
+          ],
+          "stem": "A surface condenser operates at a saturation temperature of {{Tsat}} °C. Cooling water enters from the cooling tower at {{Tcw_in}} °C and leaves at {{Tcw_out}} °C. The ambient wet-bulb temperature is {{Twb}} °C.",
+          "parts": [
+            {
+              "ask": "Find the cooling tower range and approach in °C.",
+              "hint": "$\\text{Range} = T_{cw,\\text{out}} - T_{cw,\\text{in}}$; $\\text{Approach} = T_{cw,\\text{in}} - T_{wb}$",
+              "work": "$\\text{Range} = {{dT:1}}$ °C; $\\text{Approach} = {{app:1}}$ °C",
+              "answers": [
+                {
+                  "label": "Range",
+                  "value": "dT",
+                  "unit": "°C",
+                  "dp": 1
+                },
+                {
+                  "label": "Approach",
+                  "value": "app",
+                  "unit": "°C",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the condenser efficiency in percent.",
+              "hint": "$\\eta_{\\text{cond}} = (T_{cw,\\text{out}} - T_{cw,\\text{in}})/(T_{\\text{sat}} - T_{cw,\\text{in}})$",
+              "work": "$\\eta_{\\text{cond}} = {{ec:2}}\\%$",
+              "answers": [
+                {
+                  "label": "η_cond",
+                  "value": "ec",
+                  "unit": "%",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -840,6 +1145,30 @@
           "type": "recall",
           "ask": "Supercritical boiler",
           "reveal": "Pressure above 22.06 MPa; no drum."
+        },
+        {
+          "id": "SCT9",
+          "type": "recall",
+          "ask": "Economizer",
+          "reveal": "A heat exchanger in the boiler gas path that preheats liquid feedwater using outgoing flue gas."
+        },
+        {
+          "id": "SCT10",
+          "type": "recall",
+          "ask": "Air preheater",
+          "reveal": "A heat exchanger downstream of the economizer that heats combustion air using flue gas before the stack."
+        },
+        {
+          "id": "SCT11",
+          "type": "recall",
+          "ask": "Deaerator",
+          "reveal": "An open direct-contact feedwater heater that vents dissolved oxygen and CO2 to prevent boiler corrosion."
+        },
+        {
+          "id": "SCT12",
+          "type": "recall",
+          "ask": "Balanced draught",
+          "reveal": "Using both FD and ID fans to hold the furnace slightly below atmospheric pressure (-1 to -5 mm H2O)."
         }
       ]
     },
@@ -881,6 +1210,30 @@
           "type": "recall",
           "ask": "Why is pump work small?",
           "reveal": "Liquid is nearly incompressible: $v\\,\\Delta P$ is under 1 % of the turbine work."
+        },
+        {
+          "id": "SCQ7",
+          "type": "recall",
+          "ask": "Why is the boiler feed pump placed after the deaerator?",
+          "reveal": "The condensate pump handles the lift to the low-pressure deaerator, and the elevated deaerator gives the BFP positive suction head while removing oxygen before the HP heaters and boiler."
+        },
+        {
+          "id": "SCQ8",
+          "type": "recall",
+          "ask": "Why is flue gas not cooled to ambient temperature in the air preheater?",
+          "reveal": "Cooling the metal surface below the acid dew point (about 120 to 150 °C) condenses sulfuric acid from SO3 in the flue gas and corrodes the cold end."
+        },
+        {
+          "id": "SCQ9",
+          "type": "recall",
+          "ask": "Why is a jet condenser rarely used in high-pressure steam power plants?",
+          "reveal": "It mixes turbine exhaust with raw cooling water, contaminating the condensate so it cannot return directly to the boiler."
+        },
+        {
+          "id": "SCQ10",
+          "type": "recall",
+          "ask": "What is the order of heat exchangers along the flue-gas path?",
+          "reveal": "Furnace, superheater and reheater, economizer, air preheater, dust collector (ESP), ID fan, chimney."
         }
       ]
     }

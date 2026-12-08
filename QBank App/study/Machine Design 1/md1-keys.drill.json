@@ -3,7 +3,7 @@
  "title": "Keys and Couplings",
  "lesson": "Lesson 04 Keys and Couplings",
  "subject": "Machine Design 1",
- "reviewer": "Keys and Couplings - Reviewer",
+ "reviewer": "Keys and Couplings",
  "sections": [
   {
    "title": "Formulas from memory",
@@ -103,6 +103,24 @@
      "type": "recall",
      "ask": "Flange coupling: Design torque",
      "reveal": "$T_{max} = T_{mean} \\times SF$"
+    },
+    {
+     "id": "KEF17",
+     "type": "recall",
+     "ask": "Keys: Equal-strength square key length (same steel as unkeyed shaft)",
+     "reveal": "$L = (\\pi/2)D \\approx 1.571D$ (with ASME 25% keyway reduction $e = 0.75$: $L = 1.178D$)"
+    },
+    {
+     "id": "KEF18",
+     "type": "recall",
+     "ask": "Flange coupling: Standard bolt count schedule $n$",
+     "reveal": "$n = 3$ for $d \\le 40$ mm; $n = 4$ for $40 < d \\le 100$ mm; $n = 6$ for $100 < d \\le 180$ mm"
+    },
+    {
+     "id": "KEF19",
+     "type": "recall",
+     "ask": "Rigidity-governed shaft diameter for $1^\\circ$ twist in $20d$",
+     "reveal": "$d = \\sqrt[3]{\\dfrac{32(20)T}{\\pi G (\\pi/180)}}$ (compare with strength diameter and use the larger)"
     }
    ]
   },
@@ -456,6 +474,172 @@
        ]
       }
      ]
+    },
+    {
+     "id": "KE7",
+     "type": "numeric",
+     "vars": {
+      "T": {
+       "pick": [
+        1200,
+        1600,
+        2000,
+        2500
+       ]
+      },
+      "D": {
+       "pick": [
+        45,
+        50,
+        60
+       ]
+      },
+      "Nt": {
+       "pick": [
+        6,
+        8,
+        10
+       ]
+      },
+      "w": {
+       "pick": [
+        6,
+        8,
+        10
+       ]
+      },
+      "L": {
+       "min": 50,
+       "max": 80,
+       "step": 10
+      }
+     },
+     "calc": {
+      "Ss": "2*T*1000/(w*L*D*Nt)"
+     },
+     "ensure": [
+      "Ss > 5",
+      "Ss < 90"
+     ],
+     "stem": "A {{D}} mm splined shaft transmits {{T}} N·m through {{Nt}} integral splines, each {{w}} mm wide and {{L}} mm long.",
+     "parts": [
+      {
+       "ask": "Find the shear stress in the splines.",
+       "hint": "$S_s = 2T/(w L D N_t)$",
+       "work": "$S_s = 2({{T}} \\times 10^3)/({{w}} \\times {{L}} \\times {{D}} \\times {{Nt}}) = {{Ss:1}}$ MPa",
+       "answers": [
+        {
+         "label": "S_s",
+         "value": "Ss",
+         "unit": "MPa",
+         "dp": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "KE8",
+     "type": "numeric",
+     "vars": {
+      "P": {
+       "pick": [
+        15,
+        20,
+        25,
+        30
+       ]
+      },
+      "N": {
+       "pick": [
+        750,
+        900,
+        1000
+       ]
+      },
+      "SF": {
+       "pick": [
+        1.25,
+        1.35,
+        1.5
+       ]
+      },
+      "d": {
+       "pick": [
+        35,
+        40,
+        45
+       ]
+      },
+      "n": {
+       "pick": [
+        3,
+        4
+       ]
+      },
+      "tb": {
+       "pick": [
+        40,
+        45,
+        50
+       ]
+      }
+     },
+     "calc": {
+      "Tmean": "60*P*1000/(2*pi*N)",
+      "Tmax": "Tmean*SF",
+      "D1": "3*d",
+      "tf": "0.5*d",
+      "d1": "sqrt(Tmax*1000/(n*pi/4*tb*D1/2))",
+      "scb": "Tmax*1000/(n*d1*tf*D1/2)"
+     },
+     "ensure": [
+      "d1 >= 6",
+      "d1 <= 20",
+      "scb < 80"
+     ],
+     "stem": "A protective flange coupling transmits {{P}} kW at {{N}} rpm with a service factor of {{SF}}. The shaft diameter is {{d}} mm (standard proportions $D_1 = 3d$, $t_f = 0.5d$) and the coupling uses {{n}} bolts with an allowable shear stress of {{tb}} MPa.",
+     "parts": [
+      {
+       "ask": "Find the design torque $T_{\\max}$.",
+       "hint": "$T_{\\text{mean}} = 60P/(2\\pi N)$; $T_{\\max} = T_{\\text{mean}} \\times SF$",
+       "work": "$T_{\\text{mean}} = {{Tmean:2}}$ N·m\n\n$T_{\\max} = {{Tmean:2}} \\times {{SF}} = {{Tmax:2}}$ N·m",
+       "answers": [
+        {
+         "label": "T_{\\max}",
+         "value": "Tmax",
+         "unit": "N·m",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the required bolt diameter $d_1$ from shear.",
+       "hint": "$T_{\\max} = n(\\pi/4)d_1^2\\tau_b(D_1/2)$ with $D_1 = 3d$",
+       "work": "$D_1 = 3({{d}}) = {{D1:0}}$ mm\n\n$d_1 = \\sqrt{{{Tmax:2}} \\times 10^3/[{{n}}(\\pi/4)({{tb}})({{D1:0}}/2)]} = {{d1:2}}$ mm",
+       "answers": [
+        {
+         "label": "d_1",
+         "value": "d1",
+         "unit": "mm",
+         "dp": 2
+        }
+       ]
+      },
+      {
+       "ask": "Find the bolt crushing stress at the calculated $d_1$.",
+       "hint": "$\\sigma_{cb} = T_{\\max}/[n\\,d_1\\,t_f\\,(D_1/2)]$ with $t_f = 0.5d$",
+       "work": "$t_f = 0.5({{d}}) = {{tf:1}}$ mm\n\n$\\sigma_{cb} = {{Tmax:2}} \\times 10^3/[{{n}}({{d1:2}})({{tf:1}})({{D1:0}}/2)] = {{scb:2}}$ MPa",
+       "answers": [
+        {
+         "label": "\\sigma_{cb}",
+         "value": "scb",
+         "unit": "MPa",
+         "dp": 2
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -466,7 +650,7 @@
      "id": "KET1",
      "type": "recall",
      "ask": "Define or state: Key.",
-     "reveal": "A **key** is a temporary fastening inserted **parallel to the axis of the shaft**, between the shaft and the hub. It prevents relative rotation between the two, so that the full torque is transmitted.\n\n"
+     "reveal": "A **key** is a temporary fastening inserted **parallel to the axis of the shaft**, between the shaft and the hub. It prevents relative rotation between the two, so that the full torque is transmitted."
     },
     {
      "id": "KET2",
@@ -478,7 +662,7 @@
      "id": "KET3",
      "type": "recall",
      "ask": "Define or state: Coupling.",
-     "reveal": "A **coupling** is a mechanical device that connects two shafts together at their ends.\n\n"
+     "reveal": "A **coupling** is a mechanical device that connects two shafts together at their ends."
     },
     {
      "id": "KET4",
@@ -490,13 +674,13 @@
      "id": "KET5",
      "type": "recall",
      "ask": "Define or state: Saddle key.",
-     "reveal": "A **saddle key** has a keyway **in the hub only**. Its underside is curved to sit on the plain surface of the shaft.\n\n"
+     "reveal": "A **saddle key** has a keyway **in the hub only**. Its underside is curved to sit on the plain surface of the shaft."
     },
     {
      "id": "KET6",
      "type": "recall",
      "ask": "Define or state: Spline.",
-     "reveal": "**Splines** are several keys machined **integral with the shaft**, fitting into matching grooves in the hub. They are used when the torque is too high for a single key.\n\n"
+     "reveal": "**Splines** are several keys machined **integral with the shaft**, fitting into matching grooves in the hub. They are used when the torque is too high for a single key."
     },
     {
      "id": "KET7",
@@ -521,6 +705,24 @@
      "type": "recall",
      "ask": "Define or state: Protective-type flange coupling.",
      "reveal": "In a **protective-type** flange coupling the bolt heads and nuts are recessed inside a projecting rim on each flange, so that they cannot catch a worker's clothing."
+    },
+    {
+     "id": "KET11",
+     "type": "recall",
+     "ask": "Define or state: Kennedy (tangent) key.",
+     "reveal": "A **Kennedy (tangent) key** is a pair of tapered square keys placed 90° apart with their diagonals nearly circumferential, carrying heavy reversing loads in compression."
+    },
+    {
+     "id": "KET12",
+     "type": "recall",
+     "ask": "Define or state: Compression (split-cone) coupling.",
+     "reveal": "A **compression coupling** draws two split tapered cones together with bolts so their wedging action grips both shafts tightly."
+    },
+    {
+     "id": "KET13",
+     "type": "recall",
+     "ask": "Distinguish a coupling from a clutch.",
+     "reveal": "A **coupling** makes a permanent or semi-permanent shaft connection; a **clutch** allows rapid engagement and disengagement at the operator's will."
     }
    ]
   },
@@ -574,6 +776,18 @@
      "type": "recall",
      "ask": "A shaft transmits 90 kW at 250 rpm. The allowable shear stress is 40 MPa and the twist must not exceed 1° in 20 diameters. Taking $G = 84\\ \\text{GPa}$, find the diameter.",
      "reveal": "$T = 60(90\\,000)/(2\\pi \\times 250) = 3437.7\\ \\text{N·m}$. Strength: $d = \\sqrt[3]{16(3\\,437\\,700)/(\\pi \\times 40)} = 75.9\\ \\text{mm}$. Rigidity, with $L = 20d$ and $\\theta = \\pi/180$: $d^3 = \\dfrac{32\\,T(20)}{\\pi G\\theta} = \\dfrac{32(3\\,437\\,700)(20)}{\\pi(84\\,000)(0.017\\,453)}$, so $d = 78.2\\ \\text{mm}$. Rigidity governs; use 80 mm."
+    },
+    {
+     "id": "KEC9",
+     "type": "recall",
+     "ask": "Why are sunk keys normally made of mild steel rather than hardened alloy steel?",
+     "reveal": "A mild steel key acts as a sacrificial mechanical fuse that shears during a jam or overload before the expensive shaft or gear hub is damaged."
+    },
+    {
+     "id": "KEC10",
+     "type": "recall",
+     "ask": "What is the purpose of the spigot-and-recess feature on the mating faces of a rigid flange coupling?",
+     "reveal": "The circular projection (spigot) on one flange nests into the recess on the mating flange to hold both shafts concentric so the bolts carry shear rather than radial alignment loads."
     }
    ]
   }
