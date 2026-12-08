@@ -5,7 +5,7 @@ This is the single live context, status, open-items, and handoff document for Jo
 ## 1. Session Lock and Links
 
 - **Who is working now:** nobody
-- **Last updated:** 2026-12-08 15:42 by Antigravity (Gemini 4 Hydrogen)
+- **Last updated:** 2026-12-08 16:30 by Antigravity (Gemini 4 Hydrogen)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
   - `wildampharos9000-create/qbank` (private, main project, branch `main`)
@@ -42,16 +42,17 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 
 ---
 
-## 3. Current State Snapshot (2026-12-06)
+## 3. Current State Snapshot (2026-12-08)
 
 - **Question bank (`MASTER Question Bank.xlsx`):** **24,537 cards** across 154 sheets, last saved `2026-11-27 19:01`.
   - By group: `MD 7,451`, `MESL 7,939`, `PIPE 9,147`.
   - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
   - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics); reading packs use plain topic titles and `needs:` links in the universal Topic Web (2026-12-06, replacing `M`/`P`/`D` ladder codes).
 - **Study vault and phone app:**
-  - `READINGS\` on the PC now holds **159 reading packs** across **24 of 42 courses** (plus **1,716 WebP figures**, **46 lesson drills** in `QBank App\study\`, and **11 reviewer notes**).
-  - `PC-PENDING` (`39` Claude cloud packs, `566` figures, `8` Course Overviews) and remote PRs **#21** (`reading-pack-builder` skill fix), **#23** (Thermodynamics 2 `P2A.2`, `P2A.3`, `P2A.6` + 5 figures), and **#24** (Materials Science `D3D.3`–`D3D.5` + 57 figures + `D3D.0` overview) are all merged and filed into `READINGS\`.
-  - `build-data.js`, `qbank_lint.py` (0 hard violations), `test-logic.js` (ALL PASS), and `test-ui.js` (only the 2 known data-only failures) all ran cleanly after filing. John will run `SYNC.bat` himself to push to the phone app.
+  - `READINGS\` on the PC now holds **250 reading packs** across all **42 courses** (plus **2,029+ WebP figures**, **56 lesson drills** in `QBank App\study\`, and **11 reviewer notes**).
+  - All 52 new Gemini reading-pack drafts (`46` reviewed 2026-12-07 + `6` reviewed 2026-12-08) and all **39 retrofit packs** for the 4 priority subjects (`8` MD1, `14` MD2, `15` PPE, `2` older IPE ALCO packs, with companion `.drill.json` drills) have been reviewed via `reading-pack-review`, filed into `READINGS\` and `QBank App\study\`, and rebuilt.
+  - **Published live:** App version **`20261208-160407`** (`Synced from the PC`, 2,256 files) built and pushed to GitHub (`f7d3e8dd Notes and bank (20261208-160407)`).
+  - **Small remaining cleanup:** `Topic Web Roadmap.md` still shows 1 `planned` topic (`Advanced math: matrices, vectors & complex numbers`) due to the filename hyphen (`Advanced math- matrices, vectors & complex numbers.md` in `Advanced Engineering Mathematics\`) vs. colon in `TOPIC WEB.md`, and `Advanced Engineering Mathematics` / `ME Laws, Contracts, and Ethics` sit alongside the renamed folders in `MESL\`.
   - **Skipped/superseded remote PRs:** PR **#22** (superseded by #24; ready to close on GitHub) and PR **#15** (`STUDY-ROADMAP.md`, abandoned per John on 2026-12-06).
 - **Native Android app (`qbank-aistudio`):** Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` are complete. Next is Phase 10a (bank problem cards as keypad drill items), then 10b to 10d, coded by Google AI Studio. Its bundled data predates the 39 cloud packs (refresh with `tools/sync_from_qbank.py` when John wants).
 - **Local Git checkout (`QBANK`):** Repaired on `2026-12-06`. Google Drive had created duplicate conflict ref files inside `.git\refs\` (`main (1)`, `main(1)`, `remotes/origin/main (1)`, `remotes/origin/main(1)`), causing local `main` to sit on an orphan commit chain and `git-save.ps1` to fail every 30 minutes. The conflict refs were archived to `_Archive\Git-conflict-refs-2026-12-06\`, the old orphan head was saved on branch `backup/local-orphan-2026-12-06`, and local `main` was cleanly reset onto `origin/main` (`28ccc289`).
@@ -107,12 +108,12 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - `writing_ladder.py` (42 courses, 23 with packs), `qbank_lint.py` (0 hard violations), `build-data.js` (24,537 questions, 144 packs, 1,629 WebP figures), `test-logic.js` (ALL PASS), and `test-ui.js` (only the 2 known data-only failures) all ran cleanly.
 - **Pending user action:** John will run `QBANK\QBank App\SYNC.bat` himself to push the rebuilt data and packs to the phone app.
 
-### Step 4: Resume Priority Prerequisite Track (Remaining Order)
+### Step 4: Priority Prerequisite Track & Vault Status (Done 2026-12-08)
 1. ~~**Manufacturing and Industrial Processes**~~ (Done 2026-12-06: `D4B.1`–`D4B.8`, 49 PNG figures, `D4B.0` overview, all checks clean)
-2. ~~**Industrial Plant Engineering**~~ (Done 2026-12-07: 7 reading packs for `PIPE ROADMAP` §11.1, §11.3–§11.8 + 38 PNG figures + 7 lesson drills + Markdown copies, overview & topic web updated, all checks clean)
-3. **Power Plant Design with Renewable Energy** (13 remaining lesson-text drills and formula lists: 9.1–9.10, 9.13–9.15)
-4. **Machine Design 1** (`14.3`–`14.7` Khurmi additions/Solving Guides, 4 missing-figure sections, arithmetic second-check)
-5. Remaining topics down `READINGS\Topic Web Roadmap.md` (`## Next to write`, rebuilt by `QBank App\tools\topic_web.py`; plain topic titles, `needs:` in front matter, Appendix A formula sheet in each pack, and drills only for MD1, MD2, PPE, IPE).
+2. ~~**Industrial Plant Engineering**~~ (Done 2026-12-07 & 2026-12-08: 7 new packs + 2 retrofitted ALCO packs + drills, all checks clean)
+3. ~~**Power Plant Design with Renewable Energy**~~ (Done 2026-12-08: all 15 packs retrofitted with Axler + Physical-First + Quick Facts + companion drills via Gemini + `reading-pack-review`, filed and synced live)
+4. ~~**Machine Design 1 & Machine Design 2**~~ (Done 2026-12-08: MD1 `Introduction to Machine Design` + 8 retrofits, MD2 14 retrofits + drills filed and synced live)
+5. ~~**Remaining Topic Web courses**~~ (Done 2026-12-07/08: 52 new Gemini drafts reviewed via `reading-pack-review` and filed into `READINGS\`; only `Advanced math: matrices, vectors & complex numbers` filename/folder alignment left in `Topic Web Roadmap.md`).
 
 ---
 
@@ -156,6 +157,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - **Workbook safety:** Only the main session writes `MASTER Question Bank.xlsx` (one tool at a time, Excel closed, via `add_cards.py`, `apply_verdicts.py`, or `apply_tags.py`).
 
 ### Notes for the other tool
+- **2026-12-08 (Antigravity):** **All Gemini Spark drafts and 4-priority-subject retrofits reviewed, filed, and synced live (`20261208-160407`).** Added new project skills `reading-pack-review` and `reading-pack-retrofit` in `QBank App\skills\`. Filed all 52 new planned-topic packs (46 on 2026-12-07 + 6 on 2026-12-08) and all 39 priority retrofits (8 MD1, 14 MD2, 15 PPE, 2 IPE + drills) into `READINGS\` and `QBank App\study\`. `STATE.md` (`2026-12-08 16:15`) shows 250 reading packs, 11 reviewers, 56 drills, published live (`f7d3e8dd`). Remaining housekeeping: fix the `Advanced math-` vs `Advanced math:` mismatch in `Topic Web Roadmap.md` and verify whether duplicate MESL folders (`Advanced Engineering Mathematics`, `ME Laws, Contracts, and Ethics`) should be merged.
 - **2026-12-07 (Antigravity):** **Gemini Spark (`Task` mode) cloud reading-pack pipeline set up on Google Drive (`H:\My Drive\GEMINI-READING-PACKS-BUNDLE`, local copy at `Desktop\ME REVIEW\GEMINI-READING-PACKS-BUNDLE`).**
   - Bundle layout: `01-READING-PACKS\` (159 packs + figures + `Topic Web Roadmap.md`), `02-SKILLS\` (`reading-pack-builder`, `declauding`, `agents/study-writer.md`, `agents/qbank-textbook.md`, `.zip` packages), `03-CONTEXT-AND-RULES\` (`CLAUDE.md`, `AGENTS.md`, `HANDOFF.md`, `DECISIONS.md`, `CONTENT-TYPES.md`, `TOPIC WEB.md`, `TOPIC OUTLINE.md`, `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`), `04-SOURCES\` (full copy of `SOURCES\`), `05-DRAFTS\` (output drop folder), `README-START-HERE.md`, and `QUEUE.md`.
   - Updated Gemini's saved Skills (`https://gemini.google.com/customize/skills`) to match the 2026-12-06 PC masters: `reading-pack-builder` (35,753 chars), `declauding` (23,701 chars), and `study-writer` (6,966 chars).
