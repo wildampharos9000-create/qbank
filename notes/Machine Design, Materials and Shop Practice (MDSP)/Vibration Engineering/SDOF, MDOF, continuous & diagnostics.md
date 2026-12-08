@@ -42,7 +42,7 @@ tags:
   - reading-pack
 needs:
   - "[[Vibrations]]"
-  - "[[Advanced math: matrices, vectors & complex numbers]]"
+  - "[[Advanced math- matrices, vectors & complex numbers]]"
 ---
 
 # SDOF, MDOF, continuous & diagnostics
@@ -59,9 +59,9 @@ needs:
 
 **Sources.** Primary continuous and MDOF derivations come from Singiresu S. Rao, *Vibration of Continuous Systems* (2nd ed., John Wiley & Sons, 2019), Sections 1.10 to 1.11 (pp. 24 to 28), Sections 2.1.3 to 2.2.6 (pp. 41 to 60), and Chapters 8 to 11 (pp. 209 to 355), cited as *(Rao 2019, Sec. n.m, p. k)*. Discrete MDOF, absorber, and diagnostics methods follow Singiresu S. Rao, *Mechanical Vibrations* (6th ed., Pearson, 2017), Chapters 4 to 6 and 8 to 10 *(Rao MV, Sec. n.m)*; W. T. Thomson and M. D. Dahleh, *Theory of Vibration with Applications* (5th ed., Prentice Hall, 1998) *(Thomson & Dahleh, Sec. n.m)*; J. P. Den Hartog, *Mechanical Vibrations* (4th ed., Dover, 1985) *(Den Hartog, Sec. n.m)*; N. P. Yelve and S. Naskar (eds.), *Vibration Engineering* (CRC Press, 2024), Chapter 1 (pp. 1 to 11) *(Yelve & Naskar 2024, Ch. 1, p. k)*; and *ISO 20816-3:2022* *(ISO 20816-3)*.
 
-**How to read this pack.** Section 1 completes the single-degree-of-freedom (SDOF) theory started in [[Vibrations]] by lifting the restriction to pure sinusoidal forcing. Sections 2 through 4 scale the matrix eigenvalue methods from [[Advanced math: matrices, vectors & complex numbers]] to 2-DOF absorbers and general $n$-DOF modal analysis. Sections 5 and 6 pass to the continuum limit (infinite degrees of freedom) for bars, shafts, and beams. Section 7 translates those natural frequencies and forcing harmonics into plant-floor FFT diagnostics.
+**How to read this pack.** Section 1 completes the single-degree-of-freedom (SDOF) theory started in [[Vibrations]] by lifting the restriction to pure sinusoidal forcing. Sections 2 through 4 scale the matrix eigenvalue methods from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] to 2-DOF absorbers and general $n$-DOF modal analysis. Sections 5 and 6 pass to the continuum limit (infinite degrees of freedom) for bars, shafts, and beams. Section 7 translates those natural frequencies and forcing harmonics into plant-floor FFT diagnostics.
 
-**Assumed background.** Free undamped and damped SDOF vibration, harmonic magnification factor $M(r)$, phase lag $\phi(r)$, critical speed, and transmissibility $T_r$ from [[Vibrations]]; matrix multiplication, determinants, symmetric eigenvalues, eigenvectors, and the Spectral Theorem from [[Advanced math: matrices, vectors & complex numbers]]; and Laplace transforms of derivatives and convolution from [[Laplace Transforms]].
+**Assumed background.** Free undamped and damped SDOF vibration, harmonic magnification factor $M(r)$, phase lag $\phi(r)$, critical speed, and transmissibility $T_r$ from [[Vibrations]]; matrix multiplication, determinants, symmetric eigenvalues, eigenvectors, and the Spectral Theorem from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]]; and Laplace transforms of derivatives and convolution from [[Laplace Transforms]].
 
 ---
 
@@ -261,7 +261,7 @@ When a harmonic force $F_0\cos(\omega t)$ drives the primary mass $m_1$, the ste
 
 $$\begin{bmatrix} k_1 + k_2 - m_1\omega^2 & -k_2 \\ -k_2 & k_2 - m_2\omega^2 \end{bmatrix} \begin{Bmatrix} X_1 \\ X_2 \end{Bmatrix} = \begin{Bmatrix} F_0 \\ 0 \end{Bmatrix}$$
 
-Solving by Cramer's rule from [[Advanced math: matrices, vectors & complex numbers]] Section 1.4 yields the steady-state amplitudes *(Rao MV, Sec. 9.11; Den Hartog, Sec. 3.2)*:
+Solving by Cramer's rule from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] Section 1.4 yields the steady-state amplitudes *(Rao MV, Sec. 9.11; Den Hartog, Sec. 3.2)*:
 
 $$X_1 = \frac{(k_2 - m_2\omega^2)F_0}{(k_1 + k_2 - m_1\omega^2)(k_2 - m_2\omega^2) - k_2^2}, \qquad X_2 = \frac{k_2 F_0}{(k_1 + k_2 - m_1\omega^2)(k_2 - m_2\omega^2) - k_2^2}$$
 
@@ -338,7 +338,7 @@ An $n$-story industrial steel frame, a multi-rotor steam turbine shaft, or a fin
 
 $$[M]\ddot{\mathbf{x}} + [C]\dot{\mathbf{x}} + [K]\mathbf{x} = \mathbf{F}(t)$$
 
-Solving $n$ coupled second-order ODEs directly in physical coordinates is algebraically messy. **Modal analysis** applies the symmetric Spectral Theorem from [[Advanced math: matrices, vectors & complex numbers]] Section 2.3 to rotate the problem into **modal coordinates** $\boldsymbol{\eta}(t)$, splitting the coupled $n$-DOF system into $n$ completely independent SDOF oscillators that you already know how to solve. *(Rao 2019, Sec. 2.2, pp. 43 to 54)*
+Solving $n$ coupled second-order ODEs directly in physical coordinates is algebraically messy. **Modal analysis** applies the symmetric Spectral Theorem from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] Section 2.3 to rotate the problem into **modal coordinates** $\boldsymbol{\eta}(t)$, splitting the coupled $n$-DOF system into $n$ completely independent SDOF oscillators that you already know how to solve. *(Rao 2019, Sec. 2.2, pp. 43 to 54)*
 
 ### 4.1 Generalized eigenvalue problem and mode orthogonality
 
@@ -545,7 +545,7 @@ Separating variables $w(x, t) = W(x)T(t)$ with $T(t) = A\cos\omega t + B\sin\ome
 
 $$\frac{d^4 W}{dx^4} - \beta^4 W = 0, \qquad \beta^4 = \frac{\rho A \omega^2}{EI}$$
 
-Because $\beta^4$ yields four roots ($\pm\beta$ and $\pm i\beta$), the general spatial mode shape combines circular and hyperbolic functions (from [[Advanced math: matrices, vectors & complex numbers]] Section 6.1):
+Because $\beta^4$ yields four roots ($\pm\beta$ and $\pm i\beta$), the general spatial mode shape combines circular and hyperbolic functions (from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] Section 6.1):
 
 $$W(x) = C_1\cos(\beta x) + C_2\sin(\beta x) + C_3\cosh(\beta x) + C_4\sinh(\beta x)$$
 

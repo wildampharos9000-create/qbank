@@ -122,25 +122,25 @@ Pure substances follow the same general behavior during heating or cooling at co
 
 ### 2.1 The five fluid states at constant pressure
 
-1. **State 1 — Compressed (subcooled) liquid ($20\,^\circ\text{C},\ 1\text{ atm}$):** Water is a liquid that is not about to vaporize. Because its temperature is below the boiling temperature at $1\text{ atm}$, it is called a **subcooled liquid**; equivalently, because its pressure exceeds the saturation pressure at $20\,^\circ\text{C}$, it is called a **compressed liquid**.
-2. **State 2 — Saturated liquid ($100\,^\circ\text{C},\ 1\text{ atm}$):** As heat enters at constant pressure, temperature rises and specific volume increases slightly until the liquid reaches the verge of boiling. A liquid about to vaporize is a **saturated liquid** ($x = 0$).
-3. **State 3 — Saturated liquid–vapor mixture ($100\,^\circ\text{C},\ 1\text{ atm}$):** Once boiling starts, **both temperature and pressure remain constant** throughout the entire phase change until the last drop of liquid vaporizes. Liquid and vapor coexist in equilibrium as a **wet mixture** ($0 < x < 1$).
-4. **State 4 — Saturated vapor ($100\,^\circ\text{C},\ 1\text{ atm}$):** When the last drop of liquid vaporizes, the cylinder holds only vapor on the borderline of condensation. A vapor about to condense is a **saturated vapor** ($x = 1$).
-5. **State 5 — Superheated vapor ($300\,^\circ\text{C},\ 1\text{ atm}$):** Adding further heat after complete vaporization raises both the temperature and the specific volume again. A vapor not about to condense is a **superheated vapor**. *(Çengel & Boles, pp. 114–115)*
+1. **State 1 — Compressed (subcooled) liquid ($20^\circ\text{C},\ 1\text{ atm}$):** Water is a liquid that is not about to vaporize. Because its temperature is below the boiling temperature at $1\text{ atm}$, it is called a **subcooled liquid**; equivalently, because its pressure exceeds the saturation pressure at $20^\circ\text{C}$, it is called a **compressed liquid**.
+2. **State 2 — Saturated liquid ($100^\circ\text{C},\ 1\text{ atm}$):** As heat enters at constant pressure, temperature rises and specific volume increases slightly until the liquid reaches the verge of boiling. A liquid about to vaporize is a **saturated liquid** ($x = 0$).
+3. **State 3 — Saturated liquid–vapor mixture ($100^\circ\text{C},\ 1\text{ atm}$):** Once boiling starts, **both temperature and pressure remain constant** throughout the entire phase change until the last drop of liquid vaporizes. Liquid and vapor coexist in equilibrium as a **wet mixture** ($0 < x < 1$).
+4. **State 4 — Saturated vapor ($100^\circ\text{C},\ 1\text{ atm}$):** When the last drop of liquid vaporizes, the cylinder holds only vapor on the borderline of condensation. A vapor about to condense is a **saturated vapor** ($x = 1$).
+5. **State 5 — Superheated vapor ($300^\circ\text{C},\ 1\text{ atm}$):** Adding further heat after complete vaporization raises both the temperature and the specific volume again. A vapor not about to condense is a **superheated vapor**. *(Çengel & Boles, pp. 114–115)*
 
 Reversing the heat transfer cools the steam back along the same path and releases the exact same amount of heat at each stage. *(Çengel & Boles, p. 115)*
 
 > [!info] Compressed (subcooled) liquid
 > A **compressed liquid** (or **subcooled liquid**) is a liquid that is not about to vaporize: its pressure is higher than the saturation pressure for its temperature ($P > P_{\text{sat}@T}$), or equivalently its temperature is lower than the saturation temperature for its pressure ($T < T_{\text{sat}@P}$).
 >
-> Example: liquid water at $50\,^\circ\text{C}$ and $97.78\text{ kPa}$ ($T_{\text{sat}} = 99\,^\circ\text{C}$), or liquid water at $90\,^\circ\text{C}$ and $105\text{ kPa}$ ($P_{\text{sat}} = 70.18\text{ kPa}$).
+> Example: liquid water at $50^\circ\text{C}$ and $97.78\text{ kPa}$ ($T_{\text{sat}} = 99^\circ\text{C}$), or liquid water at $90^\circ\text{C}$ and $105\text{ kPa}$ ($P_{\text{sat}} = 70.18\text{ kPa}$).
 >
 > *(Çengel & Boles, p. 114; Capote & Mandawe, p. 18)*
 
 > [!info] Saturated liquid
 > A **saturated liquid** is a liquid that is about to vaporize: its temperature equals the saturation temperature at its pressure ($T = T_{\text{sat}@P}$), and it contains no vapor ($x = 0$).
 >
-> Example: liquid water at $50\,^\circ\text{C}$ and $12.35\text{ kPa}$.
+> Example: liquid water at $50^\circ\text{C}$ and $12.35\text{ kPa}$.
 >
 > *(Çengel & Boles, p. 114; Capote & Mandawe, p. 18)*
 
@@ -154,20 +154,20 @@ Reversing the heat transfer cools the steam back along the same path and release
 > [!info] Saturated vapor
 > A **saturated vapor** (or **dry saturated vapor**) is a vapor that is about to condense: its temperature and pressure lie on the saturation curve ($T = T_{\text{sat}@P}$), and it contains no liquid droplets ($x = 1$).
 >
-> Example: steam at $300\,^\circ\text{C}$ and $8.5879\text{ MPa}$ (Çengel Table A–4).
+> Example: steam at $300^\circ\text{C}$ and $8.5879\text{ MPa}$ (Çengel Table A–4).
 >
 > *(Çengel & Boles, p. 114; Capote & Mandawe, p. 18)*
 
 > [!info] Superheated vapor
 > A **superheated vapor** is a vapor that is not about to condense: its temperature exceeds the saturation temperature at its pressure ($T > T_{\text{sat}@P}$), or its pressure is lower than the saturation pressure at its temperature ($P < P_{\text{sat}@T}$).
 >
-> Example: steam at $350\,^\circ\text{C}$ and $11.88\text{ MPa}$ ($T_{\text{sat}} = 323.91\,^\circ\text{C}$).
+> Example: steam at $350^\circ\text{C}$ and $11.88\text{ MPa}$ ($T_{\text{sat}} = 323.91^\circ\text{C}$).
 >
 > *(Çengel & Boles, p. 115; Capote & Mandawe, p. 18)*
 
 ### 2.2 Saturation temperature and saturation pressure
 
-Stating that "water boils at $100\,^\circ\text{C}$" without naming the pressure is incomplete.[^tsat] The boiling temperature of every pure substance depends directly on pressure. At $101.325\text{ kPa}$ ($1\text{ atm}$), water boils at $99.97\,^\circ\text{C}$; raising pressure to $500\text{ kPa}$ raises the boiling temperature to $151.83\,^\circ\text{C}$; at $3976\text{ kPa}$ ($\approx 40\text{ atm}$), water boils at $250\,^\circ\text{C}$. Conversely, at $25\,^\circ\text{C}$, water boils if pressure is dropped to $3.17\text{ kPa}$. *(Çengel & Boles, pp. 115–116)*
+Stating that "water boils at $100^\circ\text{C}$" without naming the pressure is incomplete.[^tsat] The boiling temperature of every pure substance depends directly on pressure. At $101.325\text{ kPa}$ ($1\text{ atm}$), water boils at $99.97^\circ\text{C}$; raising pressure to $500\text{ kPa}$ raises the boiling temperature to $151.83^\circ\text{C}$; at $3976\text{ kPa}$ ($\approx 40\text{ atm}$), water boils at $250^\circ\text{C}$. Conversely, at $25^\circ\text{C}$, water boils if pressure is dropped to $3.17\text{ kPa}$. *(Çengel & Boles, pp. 115–116)*
 
 > [!info] Saturation temperature ($T_{\text{sat}}$) and saturation pressure ($P_{\text{sat}}$)
 > **Saturation temperature** $T_{\text{sat}}$ is the temperature at which a pure substance changes phase at a given pressure. **Saturation pressure** $P_{\text{sat}}$ is the pressure at which a pure substance changes phase at a given temperature.
@@ -197,8 +197,8 @@ Stating that "water boils at $100\,^\circ\text{C}$" without naming the pressure 
 
 > [!tip] Quick fact
 > - At $1\text{ atm}$, water's latent heat of fusion is $333.7\text{ kJ/kg}$ and its latent heat of vaporization is $2256.5\text{ kJ/kg}$ (about $6.8\times$ larger). *(Çengel & Boles, p. 116)*
-> - Atmospheric pressure drops with altitude, lowering the boiling point of water by roughly **$3\,^\circ\text{C}$ per $1000\text{ m}$** of elevation. *(Çengel & Boles, p. 116)*
-> - In a pressure cooker at $3\text{ atm}$ ($\approx 304\text{ kPa}$), water boils near $134\,^\circ\text{C}$ and cuts cooking time sharply; in **vacuum cooling** of leafy vegetables, pumping the chamber down to $0.61\text{ kPa}$ evaporates surface moisture and drops product temperature to $0\,^\circ\text{C}$ without external refrigeration. *(Çengel & Boles, pp. 116–117)*
+> - Atmospheric pressure drops with altitude, lowering the boiling point of water by roughly **$3^\circ\text{C}$ per $1000\text{ m}$** of elevation. *(Çengel & Boles, p. 116)*
+> - In a pressure cooker at $3\text{ atm}$ ($\approx 304\text{ kPa}$), water boils near $134^\circ\text{C}$ and cuts cooking time sharply; in **vacuum cooling** of leafy vegetables, pumping the chamber down to $0.61\text{ kPa}$ evaporates surface moisture and drops product temperature to $0^\circ\text{C}$ without external refrigeration. *(Çengel & Boles, pp. 116–117)*
 > - Use **MPa** and **kPa** (capital M, lowercase k); older Philippine reviewers inconsistently print "Mpa" or "Kpa".
 
 | Elevation (m) | Standard atmospheric pressure $P$ (kPa) | Water boiling temperature $T_{\text{sat}}$ ($^\circ\text{C}$) |
@@ -239,46 +239,46 @@ To classify any state of a pure substance, compare one given property against th
 >
 > | State given | Reference property | Lecture (Keenan–Keyes) | Çengel 8e | Comparison | Phase |
 > |---|---|---|---|---|---|
-> | Water at $101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100\,^\circ\text{C}$ | $99.97\,^\circ\text{C}$ (A–5) | boils at $T_{\text{sat}}$ | Saturation line |
-> | Steam at $10\text{ MPa}$ | $T_{\text{sat}}$ at $10\text{ MPa}$ | $311.06\,^\circ\text{C}$ | $311.00\,^\circ\text{C}$ (A–5) | condenses at $T_{\text{sat}}$ | Saturation line |
-> | Liquid water, $60\,^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100\,^\circ\text{C}$ | $99.97\,^\circ\text{C}$ (A–5) | $60 < T_{\text{sat}}$ | Subcooled liquid |
-> | Liquid water, $110\text{ kPa},\ 100\,^\circ\text{C}$ | $P_{\text{sat}}$ at $100\,^\circ\text{C}$ | $101.325\text{ kPa}$ | $101.42\text{ kPa}$ (A–4) | $110 > P_{\text{sat}}$ | Compressed liquid |
-> | Liquid water, $233.90\,^\circ\text{C},\ 3\text{ MPa}$ | $T_{\text{sat}}$ at $3\text{ MPa}$ | $233.90\,^\circ\text{C}$ | $233.85\,^\circ\text{C}$ (A–5) | $T = T_{\text{sat}}$ | Saturated liquid ($x=0$ from "liquid") |
-> | Steam, $212.42\,^\circ\text{C},\ 2\text{ MPa}$ | $T_{\text{sat}}$ at $2\text{ MPa}$ | $212.42\,^\circ\text{C}$ | $212.38\,^\circ\text{C}$ (A–5) | $T = T_{\text{sat}}$ | Saturated vapor ($x=1$ from "saturated vapor") |
-> | Steam, $300\,^\circ\text{C},\ 5\text{ MPa}$ | $T_{\text{sat}}$ at $5\text{ MPa}$ | $263.99\,^\circ\text{C}$ | $263.94\,^\circ\text{C}$ (A–5) | $300 > T_{\text{sat}}$ | Superheated vapor |
-> | Steam, $200\,^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100\,^\circ\text{C}$ | $99.97\,^\circ\text{C}$ (A–5) | $200 > T_{\text{sat}}$ | Superheated vapor |
-> | Liquid water, $90\,^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100\,^\circ\text{C}$ | $99.97\,^\circ\text{C}$ (A–5) | $90 < T_{\text{sat}}$ | Subcooled liquid |
+> | Water at $101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100^\circ\text{C}$ | $99.97^\circ\text{C}$ (A–5) | boils at $T_{\text{sat}}$ | Saturation line |
+> | Steam at $10\text{ MPa}$ | $T_{\text{sat}}$ at $10\text{ MPa}$ | $311.06^\circ\text{C}$ | $311.00^\circ\text{C}$ (A–5) | condenses at $T_{\text{sat}}$ | Saturation line |
+> | Liquid water, $60^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100^\circ\text{C}$ | $99.97^\circ\text{C}$ (A–5) | $60 < T_{\text{sat}}$ | Subcooled liquid |
+> | Liquid water, $110\text{ kPa},\ 100^\circ\text{C}$ | $P_{\text{sat}}$ at $100^\circ\text{C}$ | $101.325\text{ kPa}$ | $101.42\text{ kPa}$ (A–4) | $110 > P_{\text{sat}}$ | Compressed liquid |
+> | Liquid water, $233.90^\circ\text{C},\ 3\text{ MPa}$ | $T_{\text{sat}}$ at $3\text{ MPa}$ | $233.90^\circ\text{C}$ | $233.85^\circ\text{C}$ (A–5) | $T = T_{\text{sat}}$ | Saturated liquid ($x=0$ from "liquid") |
+> | Steam, $212.42^\circ\text{C},\ 2\text{ MPa}$ | $T_{\text{sat}}$ at $2\text{ MPa}$ | $212.42^\circ\text{C}$ | $212.38^\circ\text{C}$ (A–5) | $T = T_{\text{sat}}$ | Saturated vapor ($x=1$ from "saturated vapor") |
+> | Steam, $300^\circ\text{C},\ 5\text{ MPa}$ | $T_{\text{sat}}$ at $5\text{ MPa}$ | $263.99^\circ\text{C}$ | $263.94^\circ\text{C}$ (A–5) | $300 > T_{\text{sat}}$ | Superheated vapor |
+> | Steam, $200^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100^\circ\text{C}$ | $99.97^\circ\text{C}$ (A–5) | $200 > T_{\text{sat}}$ | Superheated vapor |
+> | Liquid water, $90^\circ\text{C},\ 101.325\text{ kPa}$ | $T_{\text{sat}}$ at $101.325\text{ kPa}$ | $100^\circ\text{C}$ | $99.97^\circ\text{C}$ (A–5) | $90 < T_{\text{sat}}$ | Subcooled liquid |
 >
-> **Step 1. Degrees of superheat at $300\,^\circ\text{C},\ 5\text{ MPa}$**
+> **Step 1. Degrees of superheat at $300^\circ\text{C},\ 5\text{ MPa}$**
 >
 > ${}^\circ\text{SH}_{5\text{ MPa}} = T_{\text{actual}} - T_{\text{sat}@5\text{ MPa}}$
 >
-> ${}^\circ\text{SH}_{5\text{ MPa}} = 300 - 263.94 = 36.06\,^\circ\text{C}$ (lecture Keenan–Keyes: $300 - 263.99 = 36.01\,^\circ\text{C}$)
+> ${}^\circ\text{SH}_{5\text{ MPa}} = 300 - 263.94 = 36.06^\circ\text{C}$ (lecture Keenan–Keyes: $300 - 263.99 = 36.01^\circ\text{C}$)
 >
-> **Step 2. Degrees of superheat at $200\,^\circ\text{C},\ 101.325\text{ kPa}$**
+> **Step 2. Degrees of superheat at $200^\circ\text{C},\ 101.325\text{ kPa}$**
 >
-> ${}^\circ\text{SH}_{101.325\text{ kPa}} = 200 - 99.97 = 100.03\,^\circ\text{C}$ (lecture Keenan–Keyes: $200 - 100 = 100\,^\circ\text{C}$)
+> ${}^\circ\text{SH}_{101.325\text{ kPa}} = 200 - 99.97 = 100.03^\circ\text{C}$ (lecture Keenan–Keyes: $200 - 100 = 100^\circ\text{C}$)
 >
-> **Step 3. Degrees of subcooling at $90\,^\circ\text{C},\ 101.325\text{ kPa}$**
+> **Step 3. Degrees of subcooling at $90^\circ\text{C},\ 101.325\text{ kPa}$**
 >
 > ${}^\circ\text{SB}_{101.325\text{ kPa}} = T_{\text{sat}@101.325\text{ kPa}} - T_{\text{actual}}$
 >
-> ${}^\circ\text{SB}_{101.325\text{ kPa}} = 99.97 - 90 = 9.97\,^\circ\text{C}$ (lecture Keenan–Keyes: $100 - 90 = 10\,^\circ\text{C}$)
+> ${}^\circ\text{SB}_{101.325\text{ kPa}} = 99.97 - 90 = 9.97^\circ\text{C}$ (lecture Keenan–Keyes: $100 - 90 = 10^\circ\text{C}$)
 >
 > > [!success] Answer
-> > Subcooled: $60\,^\circ\text{C}$ and $90\,^\circ\text{C}$ at $101.325\text{ kPa}$ (${}^\circ\text{SB} = 9.97\,^\circ\text{C}$); Compressed: $110\text{ kPa},\ 100\,^\circ\text{C}$; Saturated: $233.90\,^\circ\text{C}$ at $3\text{ MPa}$ (liquid) and $212.42\,^\circ\text{C}$ at $2\text{ MPa}$ (vapor); Superheated: $300\,^\circ\text{C}$ at $5\text{ MPa}$ (${}^\circ\text{SH} = 36.06\,^\circ\text{C}$) and $200\,^\circ\text{C}$ at $101.325\text{ kPa}$ (${}^\circ\text{SH} = 100.03\,^\circ\text{C}$).[^tables]
+> > Subcooled: $60^\circ\text{C}$ and $90^\circ\text{C}$ at $101.325\text{ kPa}$ (${}^\circ\text{SB} = 9.97^\circ\text{C}$); Compressed: $110\text{ kPa},\ 100^\circ\text{C}$; Saturated: $233.90^\circ\text{C}$ at $3\text{ MPa}$ (liquid) and $212.42^\circ\text{C}$ at $2\text{ MPa}$ (vapor); Superheated: $300^\circ\text{C}$ at $5\text{ MPa}$ (${}^\circ\text{SH} = 36.06^\circ\text{C}$) and $200^\circ\text{C}$ at $101.325\text{ kPa}$ (${}^\circ\text{SH} = 100.03^\circ\text{C}$).[^tables]
 
 ![[1.3-01-water-heating-curve-101kPa.png|480]]
-*Temperature against specific enthalpy for water heated at $101.325\text{ kPa}$ from $60\,^\circ\text{C}$ liquid to $200\,^\circ\text{C}$ steam, showing sensible liquid heating, the latent boiling plateau $h_{fg}$, sensible vapor heating, ${}^\circ\text{SB}$, and ${}^\circ\text{SH}$.*
+*Temperature against specific enthalpy for water heated at $101.325\text{ kPa}$ from $60^\circ\text{C}$ liquid to $200^\circ\text{C}$ steam, showing sensible liquid heating, the latent boiling plateau $h_{fg}$, sensible vapor heating, ${}^\circ\text{SB}$, and ${}^\circ\text{SH}$.*
 
-> [!example] Worked Example 2. Constant-pressure heating from $60\,^\circ\text{C}$ liquid to $200\,^\circ\text{C}$ steam *(Agulan L1.0, slides 21–26)*
-> Water at $60\,^\circ\text{C}$ and $101.325\text{ kPa}$ is heated at constant pressure until it becomes steam at $200\,^\circ\text{C}$. Find the sensible heat added to the liquid, the latent heat, the sensible heat added to the vapor, the total heat added per kilogram, the latent fraction, and the end-state ${}^\circ\text{SB}$ and ${}^\circ\text{SH}$.
+> [!example] Worked Example 2. Constant-pressure heating from $60^\circ\text{C}$ liquid to $200^\circ\text{C}$ steam *(Agulan L1.0, slides 21–26)*
+> Water at $60^\circ\text{C}$ and $101.325\text{ kPa}$ is heated at constant pressure until it becomes steam at $200^\circ\text{C}$. Find the sensible heat added to the liquid, the latent heat, the sensible heat added to the vapor, the total heat added per kilogram, the latent fraction, and the end-state ${}^\circ\text{SB}$ and ${}^\circ\text{SH}$.
 >
 > **Basis.** Constant-pressure heating with negligible $\Delta KE$ and $\Delta PE$ gives $q = \Delta h$. Properties from Çengel 8e, Tables A–4, A–5, and A–6.
 >
-> **Step 1. State 1 (subcooled liquid at $60\,^\circ\text{C},\ 101.325\text{ kPa}$)**
+> **Step 1. State 1 (subcooled liquid at $60^\circ\text{C},\ 101.325\text{ kPa}$)**
 >
-> Using the compressed-liquid approximation $h_1 \approx h_{f@60\,^\circ\text{C}}$ from Table A–4 ($P_{\text{sat}} = 19.947\text{ kPa}$, $v_f = 0.001017\text{ m}^3\text{/kg}$, $h_f = 251.18\text{ kJ/kg}$):
+> Using the compressed-liquid approximation $h_1 \approx h_{f@60^\circ\text{C}}$ from Table A–4 ($P_{\text{sat}} = 19.947\text{ kPa}$, $v_f = 0.001017\text{ m}^3\text{/kg}$, $h_f = 251.18\text{ kJ/kg}$):
 >
 > $h_1 = 251.18\text{ kJ/kg}$
 >
@@ -286,13 +286,13 @@ To classify any state of a pure substance, compare one given property against th
 >
 > **Step 2. States 2 and 3 (saturated liquid and vapor at $101.325\text{ kPa}$, Table A–5)**
 >
-> $T_{\text{sat}} = 99.97\,^\circ\text{C}$, $h_f = 419.06\text{ kJ/kg}$, $h_{fg} = 2256.5\text{ kJ/kg}$, $h_g = 2675.6\text{ kJ/kg}$.
+> $T_{\text{sat}} = 99.97^\circ\text{C}$, $h_f = 419.06\text{ kJ/kg}$, $h_{fg} = 2256.5\text{ kJ/kg}$, $h_g = 2675.6\text{ kJ/kg}$.
 >
-> **Step 3. State 4 (superheated vapor at $200\,^\circ\text{C},\ 101.325\text{ kPa}$, Table A–6)**
+> **Step 3. State 4 (superheated vapor at $200^\circ\text{C},\ 101.325\text{ kPa}$, Table A–6)**
 >
-> Interpolate in pressure at $200\,^\circ\text{C}$ between $0.10\text{ MPa}$ and $0.20\text{ MPa}$:
+> Interpolate in pressure at $200^\circ\text{C}$ between $0.10\text{ MPa}$ and $0.20\text{ MPa}$:
 >
-> | $P$ (MPa) | $h$ at $200\,^\circ\text{C}$ (kJ/kg) |
+> | $P$ (MPa) | $h$ at $200^\circ\text{C}$ (kJ/kg) |
 > |---|---|
 > | 0.10 | 2875.5 |
 > | **0.101325** | **2875.44** |
@@ -322,12 +322,12 @@ To classify any state of a pure substance, compare one given property against th
 >
 > **Step 8. Degrees of subcooling and superheat**
 >
-> ${}^\circ\text{SB}_1 = T_{\text{sat}} - T_1 = 99.97 - 60 = 39.97\,^\circ\text{C}$
+> ${}^\circ\text{SB}_1 = T_{\text{sat}} - T_1 = 99.97 - 60 = 39.97^\circ\text{C}$
 >
-> ${}^\circ\text{SH}_4 = T_4 - T_{\text{sat}} = 200 - 99.97 = 100.03\,^\circ\text{C}$
+> ${}^\circ\text{SH}_4 = T_4 - T_{\text{sat}} = 200 - 99.97 = 100.03^\circ\text{C}$
 >
 > > [!success] Answer
-> > Liquid sensible heat $= 167.88\text{ kJ/kg}$; latent heat $= 2256.5\text{ kJ/kg}$ ($86.0\%$ of total); vapor sensible heat $= 199.84\text{ kJ/kg}$; total heat $= 2624.26\text{ kJ/kg}$; ${}^\circ\text{SB}_1 = 39.97\,^\circ\text{C}$ and ${}^\circ\text{SH}_4 = 100.03\,^\circ\text{C}$.
+> > Liquid sensible heat $= 167.88\text{ kJ/kg}$; latent heat $= 2256.5\text{ kJ/kg}$ ($86.0\%$ of total); vapor sensible heat $= 199.84\text{ kJ/kg}$; total heat $= 2624.26\text{ kJ/kg}$; ${}^\circ\text{SB}_1 = 39.97^\circ\text{C}$ and ${}^\circ\text{SH}_4 = 100.03^\circ\text{C}$.
 
 ---
 
@@ -338,7 +338,7 @@ As pressure rises, the horizontal boiling plateau on a $T$–$v$ diagram becomes
 > [!info] Critical point
 > The **critical point** is the state at which the saturated liquid and saturated vapor states become identical ($v_{fg} = 0$, $h_{fg} = 0$, $s_{fg} = 0$), marking the highest temperature and pressure at which liquid and vapor can coexist in equilibrium.
 >
-> For water: $P_{\text{cr}} = 22.064\text{ MPa}$, $T_{\text{cr}} = 373.95\,^\circ\text{C}$ ($647.10\text{ K}$), $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$.[^cengel-pcr]
+> For water: $P_{\text{cr}} = 22.064\text{ MPa}$, $T_{\text{cr}} = 373.95^\circ\text{C}$ ($647.10\text{ K}$), $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$.[^cengel-pcr]
 >
 > *(Çengel & Boles, pp. 118–119, Table A–1; Capote & Mandawe, p. 20; Agulan L1.0, slide 26)*
 
@@ -352,7 +352,7 @@ Under specific conditions, **all three principal phases**—solid, liquid, and v
 > [!info] Triple point and triple line
 > The **triple point** is the unique state of temperature and pressure at which solid, liquid, and vapor phases of a pure substance **coexist in equilibrium**.[^triple] On $P$–$v$ and $T$–$v$ coordinates, these states share $T_{\text{tp}}$ and $P_{\text{tp}}$ across different specific volumes and form the **triple line**.
 >
-> For water: $T_{\text{tp}} = 0.01\,^\circ\text{C}$ ($273.16\text{ K}$), $P_{\text{tp}} = 0.6117\text{ kPa}$ ($0.61\text{ kPa}$).
+> For water: $T_{\text{tp}} = 0.01^\circ\text{C}$ ($273.16\text{ K}$), $P_{\text{tp}} = 0.6117\text{ kPa}$ ($0.61\text{ kPa}$).
 >
 > *(Çengel & Boles, pp. 121–122, Table A–4; Agulan L1.0, slide 26)*
 
@@ -364,9 +364,9 @@ Under specific conditions, **all three principal phases**—solid, liquid, and v
 > *(Çengel & Boles, p. 122)*
 
 > [!tip] Quick fact
-> - **Water critical point:** $P_{\text{cr}} = 22.064\text{ MPa}$ ($22{,}064\text{ kPa}$), $T_{\text{cr}} = 373.95\,^\circ\text{C}$ ($647.1\text{ K}$), $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$, $h_{fg} = 0$. *(Çengel Table A–4 / Table A–1)*
-> - **Water triple point:** $T_{\text{tp}} = 0.01\,^\circ\text{C}$ ($273.16\text{ K}$), $P_{\text{tp}} = 0.6117\text{ kPa}$. *(Çengel Table A–4)*
-> - **Expansion on freezing:** Most substances contract on freezing, so their solid–liquid fusion line slopes right on $P$–$T$. Water **expands on freezing** ($\rho_{\text{ice}} < \rho_{\text{liquid}}$), so its fusion line leans slightly left—raising pressure lowers water's melting temperature (ice stays liquid at $-20\,^\circ\text{C}$ under $200\text{ MPa}$). *(Çengel & Boles, pp. 121–122)*
+> - **Water critical point:** $P_{\text{cr}} = 22.064\text{ MPa}$ ($22{,}064\text{ kPa}$), $T_{\text{cr}} = 373.95^\circ\text{C}$ ($647.1\text{ K}$), $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$, $h_{fg} = 0$. *(Çengel Table A–4 / Table A–1)*
+> - **Water triple point:** $T_{\text{tp}} = 0.01^\circ\text{C}$ ($273.16\text{ K}$), $P_{\text{tp}} = 0.6117\text{ kPa}$. *(Çengel Table A–4)*
+> - **Expansion on freezing:** Most substances contract on freezing, so their solid–liquid fusion line slopes right on $P$–$T$. Water **expands on freezing** ($\rho_{\text{ice}} < \rho_{\text{liquid}}$), so its fusion line leans slightly left—raising pressure lowers water's melting temperature (ice stays liquid at $-20^\circ\text{C}$ under $200\text{ MPa}$). *(Çengel & Boles, pp. 121–122)*
 
 | Substance | Formula | Triple-point temp. $T_{\text{tp}}$ (K) | Triple-point press. $P_{\text{tp}}$ (kPa) |
 |---|---|---|---|
@@ -381,7 +381,7 @@ Under specific conditions, **all three principal phases**—solid, liquid, and v
 *Selected triple-point temperatures and pressures (Çengel & Boles, Table 3–3, p. 122).*
 
 ![[1.3-02-water-p-t-phase-diagram.png|480]]
-*$P$–$T$ phase diagram of water computed from IAPWS formulations. Sublimation, fusion, and vaporization curves meet at the triple point ($0.01\,^\circ\text{C},\ 0.6117\text{ kPa}$); the vaporization curve ends at the critical point ($373.95\,^\circ\text{C},\ 22.064\text{ MPa}$); the fusion curve leans slightly left because ice expands on freezing.*
+*$P$–$T$ phase diagram of water computed from IAPWS formulations. Sublimation, fusion, and vaporization curves meet at the triple point ($0.01^\circ\text{C},\ 0.6117\text{ kPa}$); the vaporization curve ends at the critical point ($373.95^\circ\text{C},\ 22.064\text{ MPa}$); the fusion curve leans slightly left because ice expands on freezing.*
 
 ---
 
@@ -399,7 +399,7 @@ Connecting all saturated liquid states across pressures forms the **saturated li
 
 On a **$T$–$v$ diagram**, constant-pressure lines (**isobars**) rise steeply through the compressed liquid region, run horizontally across the wet dome at $T_{\text{sat}}$, and slope upward to the right in the superheated vapor region. Higher pressures sit at higher saturation temperatures and shorter horizontal plateaus. *(Çengel & Boles, pp. 119–120)*
 
-On a **$P$–$v$ diagram**, the dome has the same bell-like outline, but constant-temperature lines (**isotherms**) trend **downward** from left to right. Lowering the pressure of compressed liquid water at constant temperature (for example, by removing weights from a piston at $150\,^\circ\text{C}$) causes volume to expand slightly until reaching $P_{\text{sat}}$ ($0.4762\text{ MPa}$), crossing the dome horizontally at constant $P$ and $T$, and then expanding downward as superheated vapor. *(Çengel & Boles, p. 120)*
+On a **$P$–$v$ diagram**, the dome has the same bell-like outline, but constant-temperature lines (**isotherms**) trend **downward** from left to right. Lowering the pressure of compressed liquid water at constant temperature (for example, by removing weights from a piston at $150^\circ\text{C}$) causes volume to expand slightly until reaching $P_{\text{sat}}$ ($0.4762\text{ MPa}$), crossing the dome horizontally at constant $P$ and $T$, and then expanding downward as superheated vapor. *(Çengel & Boles, p. 120)*
 
 When the solid phase is added to $P$–$v$ or $T$–$v$ coordinates, the horizontal **triple line** marks the boundary above which liquid–vapor mixtures exist and below which only **solid–vapor** mixtures exist. Substances that contract on freezing show a solid–liquid band leaning left of the liquid line, whereas substances that expand on freezing (such as water) show the solid phase overlapping at larger specific volume than liquid. *(Çengel & Boles, pp. 120–121)*
 
@@ -448,17 +448,17 @@ In control-volume energy balances (turbines, boilers, condensers, pumps), intern
 Tables A–4 and A–5 contain identical saturation data for water: **Table A–4** is indexed by temperature $T$, while **Table A–5** is indexed by pressure $P$. Enter Table A–4 when $T$ is given, and Table A–5 when $P$ is given. Subscript $f$ denotes saturated liquid, $g$ denotes saturated vapor, and $fg$ denotes the vaporization difference ($y_{fg} = y_g - y_f$). *(Çengel & Boles, p. 125)*
 
 > [!example] Worked Example 3. Pressure of saturated liquid in a tank *(Çengel & Boles, Example 3–1, p. 125)*
-> A rigid tank contains $50\text{ kg}$ of saturated liquid water at $90\,^\circ\text{C}$. Determine the pressure in the tank and the volume of the tank.
+> A rigid tank contains $50\text{ kg}$ of saturated liquid water at $90^\circ\text{C}$. Determine the pressure in the tank and the volume of the tank.
 >
-> **Basis.** Saturated liquid water ($x = 0$), $m = 50\text{ kg}$, $T = 90\,^\circ\text{C}$. Properties from Table A–4.
+> **Basis.** Saturated liquid water ($x = 0$), $m = 50\text{ kg}$, $T = 90^\circ\text{C}$. Properties from Table A–4.
 >
-> **Step 1. Read saturation pressure at $90\,^\circ\text{C}$ (Table A–4)**
+> **Step 1. Read saturation pressure at $90^\circ\text{C}$ (Table A–4)**
 >
-> $P = P_{\text{sat}@90\,^\circ\text{C}} = 70.183\text{ kPa}$
+> $P = P_{\text{sat}@90^\circ\text{C}} = 70.183\text{ kPa}$
 >
-> **Step 2. Read saturated liquid specific volume at $90\,^\circ\text{C}$ (Table A–4)**
+> **Step 2. Read saturated liquid specific volume at $90^\circ\text{C}$ (Table A–4)**
 >
-> $v = v_{f@90\,^\circ\text{C}} = 0.001036\text{ m}^3\text{/kg}$
+> $v = v_{f@90^\circ\text{C}} = 0.001036\text{ m}^3\text{/kg}$
 >
 > **Step 3. Compute tank volume**
 >
@@ -542,17 +542,17 @@ On a $P$–$v$ or $T$–$v$ diagram, $x = \overline{AB}/\overline{AC}$ is the ho
 *Geometric meaning of quality $x = \overline{AB}/\overline{AC} = (y - y_f)/y_{fg}$ on a saturation dome together with the three property-comparison regimes at fixed $T$ or $P$ (Çengel & Boles, Figs. 3–33 and 3–34, p. 128).*
 
 > [!example] Worked Example 6. Pressure and volume of a saturated mixture *(Çengel & Boles, Example 3–4, pp. 128–129)*
-> A rigid tank contains $10\text{ kg}$ of water at $90\,^\circ\text{C}$. If $8\text{ kg}$ is in the liquid form and the rest is in the vapor form, determine (a) the pressure in the tank and (b) the volume of the tank.
+> A rigid tank contains $10\text{ kg}$ of water at $90^\circ\text{C}$. If $8\text{ kg}$ is in the liquid form and the rest is in the vapor form, determine (a) the pressure in the tank and (b) the volume of the tank.
 >
-> **Basis.** Saturated mixture at $T = 90\,^\circ\text{C}$, $m_f = 8\text{ kg}$, $m_g = 2\text{ kg}$, $m_t = 10\text{ kg}$. Properties from Table A–4.
+> **Basis.** Saturated mixture at $T = 90^\circ\text{C}$, $m_f = 8\text{ kg}$, $m_g = 2\text{ kg}$, $m_t = 10\text{ kg}$. Properties from Table A–4.
 >
-> **Step 1. Tank pressure (Table A–4 at $90\,^\circ\text{C}$)**
+> **Step 1. Tank pressure (Table A–4 at $90^\circ\text{C}$)**
 >
-> $P = P_{\text{sat}@90\,^\circ\text{C}} = 70.183\text{ kPa}$
+> $P = P_{\text{sat}@90^\circ\text{C}} = 70.183\text{ kPa}$
 >
 > **Step 2. Tank volume (Method 1: sum of phase volumes)**
 >
-> From Table A–4 at $90\,^\circ\text{C}$: $v_f = 0.001036\text{ m}^3\text{/kg}$, $v_g = 2.3593\text{ m}^3\text{/kg}$.
+> From Table A–4 at $90^\circ\text{C}$: $v_f = 0.001036\text{ m}^3\text{/kg}$, $v_g = 2.3593\text{ m}^3\text{/kg}$.
 >
 > $V = m_f v_f + m_g v_g = (8\text{ kg})(0.001036\text{ m}^3\text{/kg}) + (2\text{ kg})(2.3593\text{ m}^3\text{/kg}) = 0.00829 + 4.7186 = 4.7269\text{ m}^3 \approx 4.73\text{ m}^3$
 >
@@ -576,9 +576,9 @@ On a $P$–$v$ or $T$–$v$ diagram, $x = \overline{AB}/\overline{AC}$ is the ho
 >
 > $v = \dfrac{V}{m_t} = \dfrac{0.080\text{ m}^3}{4\text{ kg}} = 0.0200\text{ m}^3\text{/kg}$
 >
-> From Table A–12 at $160\text{ kPa}$: $v_f = 0.0007435\text{ m}^3\text{/kg}$, $v_g = 0.12355\text{ m}^3\text{/kg}$, $h_f = 31.18\text{ kJ/kg}$, $h_{fg} = 209.96\text{ kJ/kg}$, $T_{\text{sat}} = -15.60\,^\circ\text{C}$. Since $v_f < v < v_g$, the state is a wet mixture:
+> From Table A–12 at $160\text{ kPa}$: $v_f = 0.0007435\text{ m}^3\text{/kg}$, $v_g = 0.12355\text{ m}^3\text{/kg}$, $h_f = 31.18\text{ kJ/kg}$, $h_{fg} = 209.96\text{ kJ/kg}$, $T_{\text{sat}} = -15.60^\circ\text{C}$. Since $v_f < v < v_g$, the state is a wet mixture:
 >
-> $T = T_{\text{sat}@160\text{ kPa}} = -15.60\,^\circ\text{C}$
+> $T = T_{\text{sat}@160\text{ kPa}} = -15.60^\circ\text{C}$
 >
 > **Step 2. Quality**
 >
@@ -595,7 +595,7 @@ On a $P$–$v$ or $T$–$v$ diagram, $x = \overline{AB}/\overline{AC}$ is the ho
 > $V_g = m_g v_g = (0.628\text{ kg})(0.12355\text{ m}^3\text{/kg}) = 0.0776\text{ m}^3 = 77.6\text{ L}$
 >
 > > [!success] Answer
-> > (a) $T = -15.60\,^\circ\text{C}$; (b) $x = 0.157$; (c) $h = 64.1\text{ kJ/kg}$; (d) $V_g = 0.0776\text{ m}^3$ ($77.6\text{ L}$; liquid occupies the remaining $2.4\text{ L}$).
+> > (a) $T = -15.60^\circ\text{C}$; (b) $x = 0.157$; (c) $h = 64.1\text{ kJ/kg}$; (d) $V_g = 0.0776\text{ m}^3$ ($77.6\text{ L}$; liquid occupies the remaining $2.4\text{ L}$).
 
 ### 5.4 Superheated vapor and linear interpolation (Table A–6)
 
@@ -637,7 +637,7 @@ If both $P$ and $T$ fall between listed grid entries, perform **double interpola
 >
 > **Step 1. Phase check**
 >
-> At $0.5\text{ MPa}$, $h_g = 2748.1\text{ kJ/kg}$ (Table A–6 `Sat.` row, $T_{\text{sat}} = 151.83\,^\circ\text{C}$). Since $h = 2890 > h_g$, the steam is superheated vapor.
+> At $0.5\text{ MPa}$, $h_g = 2748.1\text{ kJ/kg}$ (Table A–6 `Sat.` row, $T_{\text{sat}} = 151.83^\circ\text{C}$). Since $h = 2890 > h_g$, the steam is superheated vapor.
 >
 > **Step 2. Bracket $h = 2890\text{ kJ/kg}$ in Table A–6 under $P = 0.50\text{ MPa}$**
 >
@@ -651,10 +651,10 @@ If both $P$ and $T$ fall between listed grid entries, perform **double interpola
 >
 > $f = \dfrac{2890.0 - 2855.8}{2961.0 - 2855.8} = \dfrac{34.2}{105.2} = 0.3251$
 >
-> $T = 200 + (0.3251)(250 - 200) = 216.25\,^\circ\text{C} \approx 216.3\,^\circ\text{C}$
+> $T = 200 + (0.3251)(250 - 200) = 216.25^\circ\text{C} \approx 216.3^\circ\text{C}$
 >
 > > [!success] Answer
-> > $T = 216.3\,^\circ\text{C}$.
+> > $T = 216.3^\circ\text{C}$.
 
 ### 5.5 Compressed liquid approximations and reference states (Table A–7)
 
@@ -676,8 +676,8 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 > [!info] Reference state
 > Internal energy $u$, enthalpy $h$, and entropy $s$ cannot be measured directly; tables assign zero to convenient properties at a chosen **reference state**.
 >
-> - **Water (Çengel / IAPWS-95/97):** saturated liquid at the triple point ($0.01\,^\circ\text{C}$), where $u_f = 0$ and $s_f = 0$ (making $h_f = u_f + P_{\text{sat}} v_f = 0.001\text{ kJ/kg}$).
-> - **Refrigerant-134a:** saturated liquid at $-40\,^\circ\text{C}$, where $h_f = 0$ and $s_f = 0$.
+> - **Water (Çengel / IAPWS-95/97):** saturated liquid at the triple point ($0.01^\circ\text{C}$), where $u_f = 0$ and $s_f = 0$ (making $h_f = u_f + P_{\text{sat}} v_f = 0.001\text{ kJ/kg}$).
+> - **Refrigerant-134a:** saturated liquid at $-40^\circ\text{C}$, where $h_f = 0$ and $s_f = 0$.
 >
 > Because thermodynamic calculations use **differences** ($\Delta u, \Delta h, \Delta s$), any reference state cancels out provided you stay within one consistent table set.
 >
@@ -685,20 +685,20 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 
 > [!tip] Quick fact
 > - Always approximate a compressed liquid at **$T_{\text{given}}$** ($y \approx y_{f@T}$), **never** at $P_{\text{given}}$ ($y_{f@P}$). Using $h_{f@P}$ in a high-pressure boiler feedwater line produces massive error. *(Çengel & Boles, pp. 131, 134)*
-> - Some properties in tables (such as $u_f$ of R-134a below $-40\,^\circ\text{C}$, or $u_f$ of ice below $0.01\,^\circ\text{C}$) take **negative values** solely because of the chosen zero reference. *(Çengel & Boles, p. 132)*
+> - Some properties in tables (such as $u_f$ of R-134a below $-40^\circ\text{C}$, or $u_f$ of ice below $0.01^\circ\text{C}$) take **negative values** solely because of the chosen zero reference. *(Çengel & Boles, p. 132)*
 
 > [!example] Worked Example 10. Approximating compressed liquid as saturated liquid *(Çengel & Boles, Example 3–8, p. 132)*
-> Determine the internal energy of compressed liquid water at $80\,^\circ\text{C}$ and $5\text{ MPa}$ using (a) the compressed liquid table (Table A–7) and (b) the saturated liquid approximation (Table A–4). Find the percentage error of the approximation.
+> Determine the internal energy of compressed liquid water at $80^\circ\text{C}$ and $5\text{ MPa}$ using (a) the compressed liquid table (Table A–7) and (b) the saturated liquid approximation (Table A–4). Find the percentage error of the approximation.
 >
-> **Basis.** $T = 80\,^\circ\text{C}$, $P = 5\text{ MPa}$. At $80\,^\circ\text{C}$, $P_{\text{sat}} = 47.416\text{ kPa} < 5\text{ MPa}$, which confirms compressed liquid.
+> **Basis.** $T = 80^\circ\text{C}$, $P = 5\text{ MPa}$. At $80^\circ\text{C}$, $P_{\text{sat}} = 47.416\text{ kPa} < 5\text{ MPa}$, which confirms compressed liquid.
 >
-> **Step 1. Exact table value at $5\text{ MPa}$ and $80\,^\circ\text{C}$ (Table A–7)**
+> **Step 1. Exact table value at $5\text{ MPa}$ and $80^\circ\text{C}$ (Table A–7)**
 >
 > $u_{\text{exact}} = 333.82\text{ kJ/kg}$
 >
-> **Step 2. Saturated liquid approximation at $80\,^\circ\text{C}$ (Table A–4)**
+> **Step 2. Saturated liquid approximation at $80^\circ\text{C}$ (Table A–4)**
 >
-> $u_{\text{approx}} \approx u_{f@80\,^\circ\text{C}} = 334.97\text{ kJ/kg}$
+> $u_{\text{approx}} \approx u_{f@80^\circ\text{C}} = 334.97\text{ kJ/kg}$
 >
 > **Step 3. Percentage error**
 >
@@ -722,17 +722,17 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 >
 > **Case (a): $P = 200\text{ kPa},\ x = 0.6$**
 >
-> Since $0 < x < 1$, the state is a **saturated liquid–vapor mixture**. From Table A–5 at $200\text{ kPa}$: $T_{\text{sat}} = 120.21\,^\circ\text{C}$, $u_f = 504.50\text{ kJ/kg}$, $u_{fg} = 2024.6\text{ kJ/kg}$.
+> Since $0 < x < 1$, the state is a **saturated liquid–vapor mixture**. From Table A–5 at $200\text{ kPa}$: $T_{\text{sat}} = 120.21^\circ\text{C}$, $u_f = 504.50\text{ kJ/kg}$, $u_{fg} = 2024.6\text{ kJ/kg}$.
 >
-> $T = 120.21\,^\circ\text{C}$
+> $T = 120.21^\circ\text{C}$
 >
 > $u = u_f + x u_{fg} = 504.50 + (0.6)(2024.6) = 1719.26\text{ kJ/kg}$
 >
-> **Case (b): $T = 125\,^\circ\text{C},\ u = 1600\text{ kJ/kg}$**
+> **Case (b): $T = 125^\circ\text{C},\ u = 1600\text{ kJ/kg}$**
 >
-> From Table A–4 at $125\,^\circ\text{C}$: $P_{\text{sat}} = 232.23\text{ kPa}$, $u_f = 524.83\text{ kJ/kg}$, $u_{fg} = 2009.5\text{ kJ/kg}$, $u_g = 2534.3\text{ kJ/kg}$. Since $u_f < u < u_g$, the state is a **saturated liquid–vapor mixture**.
+> From Table A–4 at $125^\circ\text{C}$: $P_{\text{sat}} = 232.23\text{ kPa}$, $u_f = 524.83\text{ kJ/kg}$, $u_{fg} = 2009.5\text{ kJ/kg}$, $u_g = 2534.3\text{ kJ/kg}$. Since $u_f < u < u_g$, the state is a **saturated liquid–vapor mixture**.
 >
-> $P = P_{\text{sat}@125\,^\circ\text{C}} = 232.23\text{ kPa}$
+> $P = P_{\text{sat}@125^\circ\text{C}} = 232.23\text{ kPa}$
 >
 > $x = \dfrac{u - u_f}{u_{fg}} = \dfrac{1600 - 524.83}{2009.5} = 0.5350 \approx 0.535$
 >
@@ -748,19 +748,19 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 >
 > $f = \dfrac{2950.0 - 2875.7}{2957.9 - 2875.7} = \dfrac{74.3}{82.2} = 0.9039$
 >
-> $T = 350 + (0.9039)(400 - 350) = 395.19\,^\circ\text{C} \approx 395.2\,^\circ\text{C}$
+> $T = 350 + (0.9039)(400 - 350) = 395.19^\circ\text{C} \approx 395.2^\circ\text{C}$
 >
-> **Case (d): $T = 75\,^\circ\text{C},\ P = 500\text{ kPa}$**
+> **Case (d): $T = 75^\circ\text{C},\ P = 500\text{ kPa}$**
 >
-> From Table A–5 at $500\text{ kPa}$: $T_{\text{sat}} = 151.83\,^\circ\text{C}$. Since $T = 75\,^\circ\text{C} < T_{\text{sat}}$, the state is **compressed liquid** (quality $x$ is undefined). Because $500\text{ kPa} < 5\text{ MPa}$ (lowest pressure in Table A–7), approximate as saturated liquid at $T = 75\,^\circ\text{C}$ (Table A–4):
+> From Table A–5 at $500\text{ kPa}$: $T_{\text{sat}} = 151.83^\circ\text{C}$. Since $T = 75^\circ\text{C} < T_{\text{sat}}$, the state is **compressed liquid** (quality $x$ is undefined). Because $500\text{ kPa} < 5\text{ MPa}$ (lowest pressure in Table A–7), approximate as saturated liquid at $T = 75^\circ\text{C}$ (Table A–4):
 >
-> $u \approx u_{f@75\,^\circ\text{C}} = 313.99\text{ kJ/kg}$
+> $u \approx u_{f@75^\circ\text{C}} = 313.99\text{ kJ/kg}$
 >
 > **Case (e): $P = 850\text{ kPa},\ x = 0.0$**
 >
 > A quality of $x = 0.0$ defines **saturated liquid**. From Table A–5 at $850\text{ kPa}$:
 >
-> $T = T_{\text{sat}@850\text{ kPa}} = 172.94\,^\circ\text{C}$, $\quad u = u_{f@850\text{ kPa}} = 731.00\text{ kJ/kg}$
+> $T = T_{\text{sat}@850\text{ kPa}} = 172.94^\circ\text{C}$, $\quad u = u_{f@850\text{ kPa}} = 731.00\text{ kJ/kg}$
 >
 > > [!success] Answer
 > > | Case | $T$ ($^\circ\text{C}$) | $P$ (kPa) | $u$ (kJ/kg) | $x$ | Phase description |
@@ -779,23 +779,23 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 > > [!success]- Answer
 > > A pure substance requires homogeneous chemical composition across all phases present. Liquid water and steam are both $100\%\ \mathrm{H_2O}$. In liquid–gas air, oxygen and nitrogen condense at different saturation temperatures at a given pressure, so the liquid phase has a higher $\mathrm{O_2}$ mass fraction than the gas phase above it.
 
-> [!question]- 2. A rigid tank holds $2\text{ kg}$ of water at $120\,^\circ\text{C}$ and $198.67\text{ kPa}$ (the saturation pressure at $120\,^\circ\text{C}$). Can you determine its enthalpy from $T$ and $P$ alone?
+> [!question]- 2. A rigid tank holds $2\text{ kg}$ of water at $120^\circ\text{C}$ and $198.67\text{ kPa}$ (the saturation pressure at $120^\circ\text{C}$). Can you determine its enthalpy from $T$ and $P$ alone?
 > > [!success]- Answer
-> > No. At $120\,^\circ\text{C}$ and $P_{\text{sat}} = 198.67\text{ kPa}$, the state lies inside or on the boundaries of the wet region where $P$ and $T$ are dependent. Any enthalpy between $h_f = 503.81\text{ kJ/kg}$ and $h_g = 2706.0\text{ kJ/kg}$ satisfies that $(T, P)$ pair; you must also know $x$, $v$, $u$, or $s$.
+> > No. At $120^\circ\text{C}$ and $P_{\text{sat}} = 198.67\text{ kPa}$, the state lies inside or on the boundaries of the wet region where $P$ and $T$ are dependent. Any enthalpy between $h_f = 503.81\text{ kJ/kg}$ and $h_g = 2706.0\text{ kJ/kg}$ satisfies that $(T, P)$ pair; you must also know $x$, $v$, $u$, or $s$.
 
-> [!question]- 3. Why does a $2\text{ kg}$ steam and $8\text{ kg}$ water mixture at $90\,^\circ\text{C}$ ($x = 0.20$) have $99.8\%$ of its tank volume occupied by the vapor?
+> [!question]- 3. Why does a $2\text{ kg}$ steam and $8\text{ kg}$ water mixture at $90^\circ\text{C}$ ($x = 0.20$) have $99.8\%$ of its tank volume occupied by the vapor?
 > > [!success]- Answer
-> > At $90\,^\circ\text{C}$, $v_g = 2.3593\text{ m}^3\text{/kg}$ while $v_f = 0.001036\text{ m}^3\text{/kg}$, a volume ratio of about $2277:1$. Even though vapor is only $20\%$ of the mass, it takes up $4.7186 / 4.7269 = 99.82\%$ of the volume.
+> > At $90^\circ\text{C}$, $v_g = 2.3593\text{ m}^3\text{/kg}$ while $v_f = 0.001036\text{ m}^3\text{/kg}$, a volume ratio of about $2277:1$. Even though vapor is only $20\%$ of the mass, it takes up $4.7186 / 4.7269 = 99.82\%$ of the volume.
 
 > [!question]- 4. What happens to the latent heat of vaporization $h_{fg}$ as pressure increases up to $22.064\text{ MPa}$, and what happens when water is heated at $25\text{ MPa}$?
 > > [!success]- Answer
 > > As pressure increases toward $P_{\text{cr}} = 22.064\text{ MPa}$, $h_{fg}$ drops steadily and reaches $0$ at the critical point. At $25\text{ MPa} > P_{\text{cr}}$, no boiling plateau or phase boundary forms; density decreases smoothly from liquid-like to gas-like without discrete vaporization.
 
-> [!question]- 5. A student needs $h$ of liquid water at $60\,^\circ\text{C}$ and $2\text{ MPa}$ and reads $h_{f@2\text{ MPa}} = 908.47\text{ kJ/kg}$ instead of $h_{f@60\,^\circ\text{C}} = 251.18\text{ kJ/kg}$. What went wrong?
+> [!question]- 5. A student needs $h$ of liquid water at $60^\circ\text{C}$ and $2\text{ MPa}$ and reads $h_{f@2\text{ MPa}} = 908.47\text{ kJ/kg}$ instead of $h_{f@60^\circ\text{C}} = 251.18\text{ kJ/kg}$. What went wrong?
 > > [!success]- Answer
-> > Compressed liquid properties depend strongly on temperature and weakly on pressure. Reading $h_f$ at $2\text{ MPa}$ evaluates liquid water at $212.38\,^\circ\text{C}$ instead of $60\,^\circ\text{C}$ and yields nearly four times the true enthalpy. The right approximation is $h \approx h_{f@60\,^\circ\text{C}} + v_{f@60\,^\circ\text{C}}(2000 - 19.947) = 253.19\text{ kJ/kg}$.
+> > Compressed liquid properties depend strongly on temperature and weakly on pressure. Reading $h_f$ at $2\text{ MPa}$ evaluates liquid water at $212.38^\circ\text{C}$ instead of $60^\circ\text{C}$ and yields nearly four times the true enthalpy. The right approximation is $h \approx h_{f@60^\circ\text{C}} + v_{f@60^\circ\text{C}}(2000 - 19.947) = 253.19\text{ kJ/kg}$.
 
-> [!question]- 6. Solid $\mathrm{CO_2}$ (dry ice) melts at $-56.6\,^\circ\text{C}$ inside a high-pressure cylinder but turns directly to gas at $-78.5\,^\circ\text{C}$ on a laboratory bench. Why?
+> [!question]- 6. Solid $\mathrm{CO_2}$ (dry ice) melts at $-56.6^\circ\text{C}$ inside a high-pressure cylinder but turns directly to gas at $-78.5^\circ\text{C}$ on a laboratory bench. Why?
 > > [!success]- Answer
 > > $\mathrm{CO_2}$ has a triple-point pressure of $517\text{ kPa}$ ($5.1\text{ atm}$). At atmospheric pressure ($101.325\text{ kPa} < P_{\text{tp}}$), liquid $\mathrm{CO_2}$ cannot exist in equilibrium, so solid $\mathrm{CO_2}$ sublimes directly into vapor.
 
@@ -813,7 +813,7 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
   1. Convert pressure to $\text{kPa}$ or $\text{MPa}$ absolute (add $P_{\text{atm}}$ if gauge; watch psia vs. psig in English problems).
   2. Look up $T_{\text{sat}}$ at $P_{\text{given}}$ (or $P_{\text{sat}}$ at $T_{\text{given}}$).
   3. Compare: $T < T_{\text{sat}}$ $\to$ subcooled/compressed liquid (${}^\circ\text{SB} = T_{\text{sat}} - T$); $T = T_{\text{sat}}$ $\to$ saturated; $T > T_{\text{sat}}$ $\to$ superheated vapor (${}^\circ\text{SH} = T - T_{\text{sat}}$).
-- **Traps & conventions:** Board items often supply an old Keenan–Keyes value ($T_{\text{sat}@1\text{ atm}} = 100\,^\circ\text{C}$, $h_{fg} = 2257.0\text{ kJ/kg}$ vs. Çengel $99.97\,^\circ\text{C}$, $2256.5\text{ kJ/kg}$). Stick to the numbers given in the stem if provided; otherwise stay on one edition throughout.
+- **Traps & conventions:** Board items often supply an old Keenan–Keyes value ($T_{\text{sat}@1\text{ atm}} = 100^\circ\text{C}$, $h_{fg} = 2257.0\text{ kJ/kg}$ vs. Çengel $99.97^\circ\text{C}$, $2256.5\text{ kJ/kg}$). Stick to the numbers given in the stem if provided; otherwise stay on one edition throughout.
 - **Sanity check:** Higher $P$ always means higher $T_{\text{sat}}$; ${}^\circ\text{SH}$ and ${}^\circ\text{SB}$ are always positive magnitudes.
 
 ### Pattern 2: Wet Mixture Properties, Quality ($x$), and Moisture ($y$)
@@ -848,10 +848,10 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 ### Pattern 5: Critical Point, Triple Point, and Reference-Value Recall
 - **Spot it:** Conceptual MCQs on critical/triple point coordinates, $h_{fg}$ behavior, sublimation, or water's freezing behavior.
 - **3-Minute Steps:**
-  1. Recall water critical point: $373.95\,^\circ\text{C}$ ($647.1\text{ K}$), $22.064\text{ MPa}$, $0.003106\text{ m}^3\text{/kg}$; $h_{fg} = v_{fg} = s_{fg} = 0$.
-  2. Recall water triple point: $0.01\,^\circ\text{C}$ ($273.16\text{ K}$), $0.6117\text{ kPa}$ ($0.61\text{ kPa}$).
+  1. Recall water critical point: $373.95^\circ\text{C}$ ($647.1\text{ K}$), $22.064\text{ MPa}$, $0.003106\text{ m}^3\text{/kg}$; $h_{fg} = v_{fg} = s_{fg} = 0$.
+  2. Recall water triple point: $0.01^\circ\text{C}$ ($273.16\text{ K}$), $0.6117\text{ kPa}$ ($0.61\text{ kPa}$).
   3. Check pressure relative to $P_{\text{tp}}$ for sublimation questions ($P < P_{\text{tp}} \implies$ solid to vapor directly).
-- **Traps & conventions:** Confusing triple point (all **three** phases in equilibrium) with saturation curve (liquid + vapor in equilibrium), or confusing the critical point with any state on the dome. Older reviewers round $P_{\text{cr}}$ to $22.09\text{ MPa}$ ($374.14\,^\circ\text{C}$, Keenan–Keyes) vs. $22.064\text{ MPa}$ ($373.95\,^\circ\text{C}$, IAPWS-95/97).
+- **Traps & conventions:** Confusing triple point (all **three** phases in equilibrium) with saturation curve (liquid + vapor in equilibrium), or confusing the critical point with any state on the dome. Older reviewers round $P_{\text{cr}}$ to $22.09\text{ MPa}$ ($374.14^\circ\text{C}$, Keenan–Keyes) vs. $22.064\text{ MPa}$ ($373.95^\circ\text{C}$, IAPWS-95/97).
 
 ---
 
@@ -875,9 +875,9 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 | Constant-$P$ heating / cooling | $q = \Delta h = h_2 - h_1$ | $\text{kJ/kg}$ (negligible $\Delta KE, \Delta PE$) |
 
 **Benchmark water constants (Çengel 8e / IAPWS-95/97):**
-- Triple point: $T_{\text{tp}} = 0.01\,^\circ\text{C} = 273.16\text{ K}$, $P_{\text{tp}} = 0.6117\text{ kPa}$.
-- Normal boiling point ($101.325\text{ kPa}$): $T_{\text{sat}} = 99.97\,^\circ\text{C}$, $h_f = 419.06\text{ kJ/kg}$, $h_{fg} = 2256.5\text{ kJ/kg}$, $h_g = 2675.6\text{ kJ/kg}$.
-- Critical point: $T_{\text{cr}} = 373.95\,^\circ\text{C} = 647.10\text{ K}$, $P_{\text{cr}} = 22.064\text{ MPa}$, $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$.
+- Triple point: $T_{\text{tp}} = 0.01^\circ\text{C} = 273.16\text{ K}$, $P_{\text{tp}} = 0.6117\text{ kPa}$.
+- Normal boiling point ($101.325\text{ kPa}$): $T_{\text{sat}} = 99.97^\circ\text{C}$, $h_f = 419.06\text{ kJ/kg}$, $h_{fg} = 2256.5\text{ kJ/kg}$, $h_g = 2675.6\text{ kJ/kg}$.
+- Critical point: $T_{\text{cr}} = 373.95^\circ\text{C} = 647.10\text{ K}$, $P_{\text{cr}} = 22.064\text{ MPa}$, $v_{\text{cr}} = 0.003106\text{ m}^3\text{/kg}$.
 
 ---
 
@@ -889,8 +889,8 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 4. **Confusing quality $x$ with moisture $y$.** If a board problem states "$12\%$ wet steam" or "$12\%$ moisture," $y = 0.12$ and $x = 0.88$, not $x = 0.12$.
 5. **Assuming $P$ and $T$ fix a saturated state.** Inside the dome, $P$ and $T$ are dependent; you need a third cue ("saturated liquid," "saturated vapor," $x$, $v$, $u$, $h$, or $s$) to fix the state.
 6. **Using $Q = m c \Delta T$ across high-pressure superheated steam.** Near saturation and at high pressures, $c_p$ varies strongly with $T$ and $P$; use $\Delta h$ from the steam tables instead of constant $c_p$.
-7. **Mixing Keenan–Keyes and Çengel/IAPWS table editions in one problem.** Old Philippine reviewers list $T_{\text{sat}@1\text{ atm}} = 100\,^\circ\text{C}$ and $h_{fg}@100\,^\circ\text{C} = 2257.0\text{ kJ/kg}$ ($P_{\text{cr}} = 22.09\text{ MPa}$), while Çengel 8e lists $99.97\,^\circ\text{C}$, $2256.4\text{ kJ/kg}$, and $22.064\text{ MPa}$. Mixing editions across states shifts saturation checks by $0.03$ to $0.06\,^\circ\text{C}$.
-8. **Equating "three phases present" with the triple point.** Ice cubes in boiling water contain solid, liquid, and vapor together without being at equilibrium; the triple point requires equilibrium coexistence ($0.01\,^\circ\text{C},\ 0.6117\text{ kPa}$).
+7. **Mixing Keenan–Keyes and Çengel/IAPWS table editions in one problem.** Old Philippine reviewers list $T_{\text{sat}@1\text{ atm}} = 100^\circ\text{C}$ and $h_{fg}@100^\circ\text{C} = 2257.0\text{ kJ/kg}$ ($P_{\text{cr}} = 22.09\text{ MPa}$), while Çengel 8e lists $99.97^\circ\text{C}$, $2256.4\text{ kJ/kg}$, and $22.064\text{ MPa}$. Mixing editions across states shifts saturation checks by $0.03$ to $0.06^\circ\text{C}$.
+8. **Equating "three phases present" with the triple point.** Ice cubes in boiling water contain solid, liquid, and vapor together without being at equilibrium; the triple point requires equilibrium coexistence ($0.01^\circ\text{C},\ 0.6117\text{ kPa}$).
 9. **Assuming all substances contract on freezing.** Water expands on freezing ($\rho_{\text{ice}} < \rho_{\text{water}}$), so its fusion line slopes backward on the $P$–$T$ diagram.
 10. **Calling moist air or white kettle plumes "steam."** Steam is pure $\mathrm{H_2O}$ vapor and is invisible; visible mist is condensed liquid droplets suspended in air.
 11. **Forgetting unit conversion in $Pv$ or $v_f(P - P_{\text{sat}})$.** Multiplying $\text{m}^3\text{/kg}$ by $\text{MPa}$ yields $\text{MJ/kg}$, which is $1000\times$ larger than $\text{kJ/kg}$; convert pressure to $\text{kPa}$ first.
@@ -934,12 +934,12 @@ Compressed liquid properties vary very little with pressure: multiplying pressur
 
 [^steam]: The lecture defines steam as "water vapor suspended in the air." Water vapor mixed with air is **moist air** (the subject of psychrometrics), not steam; steam is $\mathrm{H_2O}$ vapor alone. The visible white plume above a kettle or cooling tower consists of liquid droplets condensed out of the vapor and carried by air. The lecture's second sentence, that steam "carries large quantities of heat within itself," is corrected to **steam holds a large enthalpy**, mostly the latent part $h_{fg}$, and gives it up as heat when it condenses; heat is energy in transit across a boundary, not a property stored inside a system ([[Energy, Work, Heat, and the First Law for Closed Systems]]). *(Agulan L1.0, slide 21; handout p. 2)*
 
-[^tsat]: The lecture's wording, "the temperature at which liquid starts to boil or the temperature at which vapors begin to condensate," omits the pressure. A saturation temperature is always paired with a stated pressure ($100\,^\circ\text{C}$ at $101.325\text{ kPa}$, $311.06\,^\circ\text{C}$ at $10\text{ MPa}$, as the lecture's own examples show). The verb is *condense*; *condensate* is the liquid formed. *(Agulan L1.0, slide 21)*
+[^tsat]: The lecture's wording, "the temperature at which liquid starts to boil or the temperature at which vapors begin to condensate," omits the pressure. A saturation temperature is always paired with a stated pressure ($100^\circ\text{C}$ at $101.325\text{ kPa}$, $311.06^\circ\text{C}$ at $10\text{ MPa}$, as the lecture's own examples show). The verb is *condense*; *condensate* is the liquid formed. *(Agulan L1.0, slide 21)*
 
-[^tables]: The lecture's saturation values ($311.06\,^\circ\text{C}$ at $10\text{ MPa}$, $233.90\,^\circ\text{C}$ at $3\text{ MPa}$, $212.42\,^\circ\text{C}$ at $2\text{ MPa}$, $263.99\,^\circ\text{C}$ at $5\text{ MPa}$, $h_{fg} = 2257.0\text{ kJ/kg}$ at $100\,^\circ\text{C}$, $T_{\text{sat}} = 100\,^\circ\text{C}$ at $101.325\text{ kPa}$) match the 1969 Keenan, Keyes, Hill, and Moore SI steam tables, the edition used in Capote & Mandawe. Çengel 8e, built on IAPWS-95/97 formulations and ITS-90, gives $311.00$, $233.85$, $212.38$, and $263.94\,^\circ\text{C}$, $h_{fg} = 2256.4\text{ kJ/kg}$ at $100\,^\circ\text{C}$ ($2256.5\text{ kJ/kg}$ at $101.325\text{ kPa}$), and $T_{\text{sat}} = 99.97\,^\circ\text{C}$ at $101.325\text{ kPa}$ (so $P_{\text{sat}} = 101.42\text{ kPa}$ at $100\,^\circ\text{C}$). Keep one table edition throughout a calculation.
+[^tables]: The lecture's saturation values ($311.06^\circ\text{C}$ at $10\text{ MPa}$, $233.90^\circ\text{C}$ at $3\text{ MPa}$, $212.42^\circ\text{C}$ at $2\text{ MPa}$, $263.99^\circ\text{C}$ at $5\text{ MPa}$, $h_{fg} = 2257.0\text{ kJ/kg}$ at $100^\circ\text{C}$, $T_{\text{sat}} = 100^\circ\text{C}$ at $101.325\text{ kPa}$) match the 1969 Keenan, Keyes, Hill, and Moore SI steam tables, the edition used in Capote & Mandawe. Çengel 8e, built on IAPWS-95/97 formulations and ITS-90, gives $311.00$, $233.85$, $212.38$, and $263.94^\circ\text{C}$, $h_{fg} = 2256.4\text{ kJ/kg}$ at $100^\circ\text{C}$ ($2256.5\text{ kJ/kg}$ at $101.325\text{ kPa}$), and $T_{\text{sat}} = 99.97^\circ\text{C}$ at $101.325\text{ kPa}$ (so $P_{\text{sat}} = 101.42\text{ kPa}$ at $100^\circ\text{C}$). Keep one table edition throughout a calculation.
 
 [^hfg]: The lecture's definition keeps temperature constant without mentioning pressure. For a pure substance, pressure and temperature remain locked together during a phase change, and the identity "heat added $= h_{fg}$" holds for a **constant-pressure** process where $q = \Delta h$. Vaporization along another path (such as constant volume) requires a different heat transfer. *(Agulan L1.0, slide 25)*
 
 [^triple]: The lecture defines the triple point as "the point where solid, liquid, and vapor are present." All three phases can be present together without being at the triple point (for instance, ice melting in boiling water at $101.325\text{ kPa}$), since that system is not in equilibrium. Coexistence **in equilibrium** is what fixes $T_{\text{tp}}$ and $P_{\text{tp}}$. *(Agulan L1.0, slide 26)*
 
-[^cengel-pcr]: Çengel & Boles write $P_{\text{cr}} = 22.06\text{ MPa}$ in the body text of §3–4 (p. 119) and list the more precise IAPWS value $22{,}064\text{ kPa}$ ($22.064\text{ MPa}$) in Table A–1 and Table A–4 (p. 905). Older Keenan–Keyes reviewers report $22.09\text{ MPa}$ and $374.14\,^\circ\text{C}$.
+[^cengel-pcr]: Çengel & Boles write $P_{\text{cr}} = 22.06\text{ MPa}$ in the body text of §3–4 (p. 119) and list the more precise IAPWS value $22{,}064\text{ kPa}$ ($22.064\text{ MPa}$) in Table A–1 and Table A–4 (p. 905). Older Keenan–Keyes reviewers report $22.09\text{ MPa}$ and $374.14^\circ\text{C}$.

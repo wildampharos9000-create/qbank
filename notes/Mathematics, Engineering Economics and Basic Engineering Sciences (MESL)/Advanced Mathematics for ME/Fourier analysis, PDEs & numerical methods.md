@@ -43,7 +43,7 @@ tags:
   - reading-pack
 needs:
   - "[[Higher-Order Linear ODEs]]"
-  - "[[Advanced math: matrices, vectors & complex numbers]]"
+  - "[[Advanced math- matrices, vectors & complex numbers]]"
 ---
 
 # Fourier analysis, PDEs & numerical methods
@@ -62,13 +62,13 @@ needs:
 
 **How to read this pack.** Sections 1 and 2 build frequency-domain decompositions for periodic, non-periodic, and discrete signals. Sections 3 and 4 apply those orthogonal series to solve the three canonical PDEs of mechanical engineering. Sections 5, 6, and 7 shift to numerical algorithms for equations that lack closed-form solutions. Work through the 14 worked examples with a calculator; Sections 4 and 7 directly reuse the orthogonal coefficients from Section 1 and the iterative matrix solvers from Section 5.
 
-**Assumed background.** Constant-coefficient second-order ODEs, characteristic roots, and superposition from [[Higher-Order Linear ODEs]]; matrix operations, eigenvalues, vector differential operators ($\nabla^2 u$), Euler's identity $e^{i\theta} = \cos\theta + i\sin\theta$, hyperbolic functions ($\sinh, \cosh$), and residues from [[Advanced math: matrices, vectors & complex numbers]]; basic Newton-Raphson tangent steps from [[Differentials, Newton-Raphson and Indeterminate Forms]]; and ODE time-marching concepts from [[Numerical Methods for ODEs]].
+**Assumed background.** Constant-coefficient second-order ODEs, characteristic roots, and superposition from [[Higher-Order Linear ODEs]]; matrix operations, eigenvalues, vector differential operators ($\nabla^2 u$), Euler's identity $e^{i\theta} = \cos\theta + i\sin\theta$, hyperbolic functions ($\sinh, \cosh$), and residues from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]]; basic Newton-Raphson tangent steps from [[Differentials, Newton-Raphson and Indeterminate Forms]]; and ODE time-marching concepts from [[Numerical Methods for ODEs]].
 
 ## 1. Fourier series and orthogonal expansions
 
 ### 1.1 Periodicity and orthogonality of trigonometric functions
 
-In [[Advanced math: matrices, vectors & complex numbers]], any vector in $\mathbb{R}^3$ was decomposed along mutually perpendicular unit vectors $\mathbf{i}, \mathbf{j}, \mathbf{k}$ by taking dot products. **Fourier analysis** extends that exact geometric idea to functions. Instead of summing component products, we define the **inner product** of two functions $f$ and $g$ on $[-L, L]$ as the definite integral $\langle f, g \rangle = \int_{-L}^{L} f(x)g(x)\,dx$. Two functions are **orthogonal** on $[-L, L]$ when this integral equals zero *(Kohler & Johnson Sec. 9.4, p. 590; Sec. 9.5, p. 600)*.
+In [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]], any vector in $\mathbb{R}^3$ was decomposed along mutually perpendicular unit vectors $\mathbf{i}, \mathbf{j}, \mathbf{k}$ by taking dot products. **Fourier analysis** extends that exact geometric idea to functions. Instead of summing component products, we define the **inner product** of two functions $f$ and $g$ on $[-L, L]$ as the definite integral $\langle f, g \rangle = \int_{-L}^{L} f(x)g(x)\,dx$. Two functions are **orthogonal** on $[-L, L]$ when this integral equals zero *(Kohler & Johnson Sec. 9.4, p. 590; Sec. 9.5, p. 600)*.
 
 > [!info] Periodic function and fundamental period
 > A function $f(x)$ is **periodic** with period $T > 0$ if $f(x + T) = f(x)$ for every $x$ in its domain.
@@ -173,7 +173,7 @@ When a physical problem (such as a finite metal bar or vibrating string on $0 \l
 
 ### 1.4 Complex Fourier series, Parseval's identity, and periodic forced vibrations
 
-Substituting Euler's identities $\cos\theta = \frac{1}{2}(e^{i\theta} + e^{-i\theta})$ and $\sin\theta = \frac{1}{2i}(e^{i\theta} - e^{-i\theta})$ from [[Advanced math: matrices, vectors & complex numbers]] combines the sine and cosine sums into one **complex (exponential) Fourier series**:
+Substituting Euler's identities $\cos\theta = \frac{1}{2}(e^{i\theta} + e^{-i\theta})$ and $\sin\theta = \frac{1}{2i}(e^{i\theta} - e^{-i\theta})$ from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] combines the sine and cosine sums into one **complex (exponential) Fourier series**:
 
 $$f(x) \sim \sum_{n=-\infty}^{\infty} c_n e^{i n \pi x / L}, \qquad c_n = \frac{1}{2L}\int_{-L}^{L} f(x) e^{-i n \pi x / L}\,dx$$
 
@@ -482,7 +482,7 @@ Unlike heat conduction, the wave equation does not damp high frequencies: a pluc
 
 When transient heat conduction reaches steady state ($u_t = 0$) with no internal heat generation, the temperature satisfies **Laplace's equation** $\nabla^2 u = 0$ (and **Poisson's equation** $\nabla^2 u = -\dot{q}/k$ when a source $\dot{q}$ is present). Solutions of Laplace's equation are **harmonic functions** and obey the **Maximum Principle**: a nonconstant harmonic function attains its maximum and minimum strictly on the boundary of the domain, never at an interior point *(Kohler & Johnson Sec. 9.7, p. 638)*.
 
-1. **Rectangle ($0 < x < a$, $0 < y < b$):** split a general four-sided Dirichlet problem into four subproblems, each with three zero sides and one nonzero side. On the homogeneous direction, $X'' + \lambda X = 0$ produces sines; on the perpendicular direction, $Y'' - \lambda Y = 0$ produces hyperbolic functions $\sinh(n\pi y/a)$ and $\cosh(n\pi y/a)$ from [[Advanced math: matrices, vectors & complex numbers]] *(Kohler & Johnson Sec. 9.7, pp. 631–633)*.
+1. **Rectangle ($0 < x < a$, $0 < y < b$):** split a general four-sided Dirichlet problem into four subproblems, each with three zero sides and one nonzero side. On the homogeneous direction, $X'' + \lambda X = 0$ produces sines; on the perpendicular direction, $Y'' - \lambda Y = 0$ produces hyperbolic functions $\sinh(n\pi y/a)$ and $\cosh(n\pi y/a)$ from [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]] *(Kohler & Johnson Sec. 9.7, pp. 631–633)*.
 2. **Circular disk ($0 \le r \le R$, $0 \le \theta \le 2\pi$):** in polar coordinates, $u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = 0$. Requiring $2\pi$-periodicity in $\theta$ gives $\cos(n\theta)$ and $\sin(n\theta)$, while the radial Cauchy-Euler ODE $r^2 R'' + r R' - n^2 R = 0$ from [[Higher-Order Linear ODEs]] has solutions $r^n$ and $r^{-n}$. Boundedness at the origin $r = 0$ discards $r^{-n}$ (and $\ln r$ for $n = 0$). The interior solution is *(Kohler & Johnson Sec. 9.7, p. 637)*:
 $$u(r, \theta) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left(\frac{r}{R}\right)^n \left(a_n \cos n\theta + b_n \sin n\theta\right)$$
 where $a_n, b_n$ are the ordinary $2\pi$-periodic Fourier coefficients of the boundary temperature $f(\theta) = u(R, \theta)$. Notice that at the center $r = 0$, all $n \ge 1$ terms vanish, so **$u(0, \theta) = a_0/2$ equals the exact average of the boundary temperature** (the Mean Value Property). In 3D spherical coordinates, radial separation yields Legendre polynomials $P_n(\cos\phi)$ and spherical harmonics; on infinite or semi-infinite domains, Fourier or Laplace transforms replace discrete Fourier series.
@@ -576,7 +576,7 @@ For a coupled nonlinear system $\mathbf{F}(\mathbf{x}) = \mathbf{0}$ (such as pi
 
 ### 5.3 Numerical linear algebra: direct, iterative, and eigenvalue solvers
 
-In [[Advanced math: matrices, vectors & complex numbers]], small $2 \times 2$ and $3 \times 3$ linear systems were solved by Cramer's rule and matrix inverses. For large $n \times n$ engineering systems ($n \sim 10^2$ to $10^6$), Cramer's rule requires $O(n!)$ operations and is completely unusable.
+In [[Advanced math- matrices, vectors & complex numbers|Advanced math: matrices, vectors & complex numbers]], small $2 \times 2$ and $3 \times 3$ linear systems were solved by Cramer's rule and matrix inverses. For large $n \times n$ engineering systems ($n \sim 10^2$ to $10^6$), Cramer's rule requires $O(n!)$ operations and is completely unusable.
 
 - **Direct methods (exact up to round-off):**
   1. **Gaussian elimination with partial pivoting:** swaps rows so the largest-magnitude entry in the current column sits on the pivot diagonal. This avoids division by zero and limits round-off growth. Cost: $O(\frac{2}{3}n^3)$ flops.
