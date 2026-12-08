@@ -20,7 +20,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 
 | Folder / File | Purpose |
 |---|---|
-| `QBANK\` | Git checkout of `qbank` (`main` branch). Holds `MASTER Question Bank.xlsx` (PC-only, not in Git), `TOPIC OUTLINE.md`, `TOPIC RULES.json`, `QBank App\` (web/Android app, scripts, skills, subagents, `study\` drills/reviewers, `backups\`), `Reports\`, `docs\archive-context\`, and `_CONTEXT\`. |
+| `QBANK\` | Git checkout of `qbank` (`main` branch). Holds `MASTER Question Bank.xlsx` (PC-only, not in Git), `TOPIC OUTLINE.md`, `QBank App\` (web/Android app, scripts, skills, subagents, `study\` drills/reviewers, `backups\`), `Reports\`, `docs\archive-context\`, and `_CONTEXT\`. |
 | `READINGS\` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`). Flat course layout: `<Course> Overview.md` + plain-title `<Title>.md` packs (with `needs:` front matter, no `M`/`P`/`D` codes) + `Images\`. `Topic Web Roadmap.md` sits at the root of `READINGS\`. Drills and reviewers live in `QBank App\study\<course>\`, never in `READINGS`. |
 | `SOURCES\` | Outside Git (linked to Google Drive by John): `INBOX\`, `To extract\`, `DONE\`, `Reference\`. Holds Gemini maps and the 4 book `PLAN.md` files under `To extract\_READ\gemini\`. |
 | `TUTORS\` | Tutor context files (`MATH TUTOR`, `MD TUTOR`, `PIPE TUTOR`). |
@@ -37,8 +37,6 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 | `CONTENT-TYPES.md`, `ROADMAP-ENGINEERING-MATH.md` | Active writing guides for reading packs. |
 | `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
 | `ANTIGRAVITY-HANDOVER\` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
-| `PC-PENDING\` | Staged 612 cloud files + `MANIFEST.json` waiting for `QBank App\APPLY-CLOUD-FILES.bat`. |
-| `cloud-results\` | Cloud deliverables (`REPORT.md`, `packs-*\`, verdict batches, `drill-recheck`, `bank-audit`). |
 
 ---
 
@@ -51,10 +49,11 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 - **Study vault and phone app:**
   - `READINGS\` on the PC now holds **250 reading packs** across all **42 courses** (plus **2,029+ WebP figures**, **56 lesson drills** in `QBank App\study\`, and **11 reviewer notes**).
   - All 52 new Gemini reading-pack drafts (`46` reviewed 2026-12-07 + `6` reviewed 2026-12-08) and all **39 retrofit packs** for the 4 priority subjects (`8` MD1, `14` MD2, `15` PPE, `2` older IPE ALCO packs, with companion `.drill.json` drills) have been reviewed via `reading-pack-review`, filed into `READINGS\` and `QBank App\study\`, and rebuilt.
-  - **Published live:** App version **`20261208-160407`** (`Synced from the PC`, 2,256 files) built and pushed to GitHub (`f7d3e8dd Notes and bank (20261208-160407)`).
+  - **Published live:** App version **`20261208-173035`** (`Synced from the PC`) built and pushed to GitHub.
   - **Complete Topic Web:** `Topic Web Roadmap.md` now shows **210 topics across 21 levels, 0 planned, 0 unplaced packs, 0 missing needs, 0 loops** (`topic_web.py` normalized `:` vs `-` in filenames, and merged duplicate MESL folders `Advanced Engineering Mathematics` -> `Advanced Mathematics for ME` and `ME Laws, Contracts, and Ethics` -> `ME Laws, Ethics, Codes and Standards`, old empty folders archived to `_Archive\Merged-MESL-folders-2026-12-08\`).
-  - **Skipped/superseded remote PRs:** PR **#22** (superseded by #24; ready to close on GitHub) and PR **#15** (`STUDY-ROADMAP.md`, abandoned per John on 2026-12-06).
-- **Native Android app (`qbank-aistudio`):** Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` are complete. Next is Phase 10a (bank problem cards as keypad drill items), then 10b to 10d, coded by Google AI Studio. Its bundled data predates the 39 cloud packs (refresh with `tools/sync_from_qbank.py` when John wants).
+  - **Cleanup & Git pruning (2026-12-08):** PR **#22** closed on GitHub (PRs #8-#24 are all merged or closed); 3 stale local branches (`backup/local-orphan-2026-12-06`, `claude/intelligent-golick-5a5686`, `claude/xenodochial-taussig-ee0592`) and 15 stale remote `origin/antigravity/*` and `origin/claude/*` branches pruned. Applied `PC-PENDING`, completed `cloud-results/`, older `backups/` (kept newest 10 `master-*.xlsx`), `TOPIC RULES.json`, 9 loose `QBank App\` files, 13 retired tools, 6 skill `.zip`s, 11 July 2026 `Reports\`, and 2 duplicate `lint-result.json` files archived to `_Archive\Cleanup-2026-12-08\`.
+  - **Dropped/deferred items (2026-12-08):** P2b (`intake` / remaining `UNCHECKED` / `oC` cards) set aside; P4a (page-number citations on chapter-only cloud packs) dropped; P5 (`qbank-aistudio` native Android app) set aside.
+- **Native Android app (`qbank-aistudio`):** Set aside (2026-12-08). Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` were completed earlier.
 - **Local Git checkout (`QBANK`):** Repaired on `2026-12-06`. Google Drive had created duplicate conflict ref files inside `.git\refs\` (`main (1)`, `main(1)`, `remotes/origin/main (1)`, `remotes/origin/main(1)`), causing local `main` to sit on an orphan commit chain and `git-save.ps1` to fail every 30 minutes. The conflict refs were archived to `_Archive\Git-conflict-refs-2026-12-06\`, the old orphan head was saved on branch `backup/local-orphan-2026-12-06`, and local `main` was cleanly reset onto `origin/main` (`28ccc289`).
 
 ---
@@ -123,22 +122,13 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - **642 UNCHECKED cards:** Every UNCHECKED card was examined once in `unchecked-pass` batches 1 to 7; remaining cards need reviewer tables, Philippine Mechanical Code / PSME text, or maker terms not found online.
 - **21 UNKNOWN cards:** Marked `[stem incomplete]` / `[question defect]`; not worked by default.
 - **3 weak-source cards held back for John (2026-11-26):** `PIPE Bank 1-2399 #2081` (key D to B, console AC has no cooling tower), `Refresher Set 7 #6`, `Refresher Set 9 #45` (assumed standard steel constants). Confirm or leave.
-- **Findings from cloud reading-pack jobs (unapplied to workbook; see `cloud-results\REPORT.md` Jobs 15–18 and `packs-materials-science\_work\card-findings.md`):**
-  - `Day Problems 1849`: bond yield keyed 4.375%, yield to maturity is 5.49%.
-  - `MESL Elements 1268`: minimum incorporators keyed 5 (old Corporation Code); RA 11232 allows 2.
-  - `PIPE Bank 2746`: stem fused from two questions.
-  - `Engineering Management.json` index 30 (speed of sound): stem missing "except" for key D.
-  - 19 `PIPE Bank 1-2399` cards misfiled under Management (`20, 445, 476, 563, 570, 573, 643, 696, 1238, 1270, 1323, 1567, 2094, 2362, 2367, 2745, 2746, 3288, 3429`) -> `topic-tagging`.
-  - 13 "twist drill" shop cards filed under Torsion -> `topic-tagging`.
-  - Materials Science findings in `packs-materials-science\_work\card-findings.md`: `MD Terms Refresher #54`, `MD Elements & MCQ #922, #969, #970, #808, #912, #1007`, `Pang Malakasang MD Elements 08 #3, #4`, `MDSP IBONG #887`.
-- **Older bank items:** `AERC Day Exams 2 #107` misfiled (Thread forms -> Sheet-metal & press work); `Feb 2022 Board Exam 51` and `PIPE Problems 4 #26` need a source; 8 phone-edited cards from 2026-11-12 have an area but no topic (leave unless John says); remaining `oC` cards outside the 20 polished subjects.
+- **Cloud reading-pack card findings (applied 2026-12-08):** All 6 verdicts and 33 topic-tag fixes from `cloud-results\REPORT.md` Jobs 15-18 and `packs-materials-science\_work\card-findings.md` have been applied to `MASTER Question Bank.xlsx`.
+- **Deferred/older bank items:** Remaining `UNCHECKED` / `oC` cards and `intake` (P2b) are set aside per John (2026-12-08). 8 phone-edited cards from 2026-11-12 have an area but no topic (leave unless John says).
 
 ### Known Small Problems and Housekeeping
-- **`test-ui.js` 2 old data-only failures:** `Calculus 2` row expected as an article (now has 6 packs); pack `P1.3` has a bad KaTeX string (`20\,^\circ\text{C}`).
-- **Chapter-only citations (from cloud jobs with missing/oversized PDFs):** Fluid Mechanics (189 MB Hibbeler PDF unreadable in cloud), Machine Elements `D4A.1`–`D4A.3`, Engineering Management, and Materials Science (`D3D.1`–`D3D.5`). Add page numbers on the PC when textbooks are on hand.
-- **Machine Design 1:** 4 sections lack a figure (`14.3` sections 2, 9, 12; `14.7` section 9); arithmetic not independently second-checked.
-- **Housekeeping:** `OJT` in `READINGS\Other Subjects` lacks a `semester` property; 9 `Other Subjects` overviews are unnumbered; loose notes in `QBank App\` (`CURRICULUM CROSS-REFERENCE.md`, `PHASE-2-DATA-MODEL-PLAN.md`, `GEMINI-SETUP.md`, unused `TOPIC RULES.json`); frozen test repo `QBank-clone` (2026-11-18) to refresh or retire; `QBANK\.git` should stay excluded from Google Drive sync if possible so Drive conflict refs do not reappear.
-- **Retrofit existing reading packs to Axler + Physical-First style (queued after current writing run, John 2026-12-06):** All 152 previously written reading packs in `READINGS\` need a pass to add physical-first openers (especially in Machine Design, PIPE, Power Plant, and other applied/hardware subjects) and tie practical details (materials, proportions, applications) to *why* they are used, matching the updated `reading-pack-builder\SKILL.md`.
+- **Image/figure & `test-ui.js` fixes (2026-12-08):** MD1 figure links and legacy PNG/`study/` leftovers cleaned up; `test-ui.js` updated.
+- **P3 Axler / Solving Guide audit (2026-12-08):** Audit showed 210/210 lesson packs are already on the Axler standard, with only 3 PIPE packs missing the `Solving Guide` heading.
+- **Housekeeping:** 9 `Other Subjects` overviews are unnumbered; frozen test repo `QBank-clone` (2026-11-18) to refresh or retire; `QBANK\.git` should stay excluded from Google Drive sync if possible so Drive conflict refs do not reappear.
 
 ---
 

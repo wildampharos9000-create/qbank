@@ -65,7 +65,7 @@ What `.gitignore` keeps off GitHub: `publish-token.txt`, `gemini-key.txt`, any `
 - Each course folder is flat: `<Course> Overview.md` first, then plain-title packs `<Title>.md` (no `M`/`P`/`D` codes, per 2026-12-06 Topic Web decision), then `Images\`. No `Reading Packs\` or `Notes\` subfolder.
 - Every pack lists its prerequisites across all subjects in YAML `needs:` (`[[...]]`, or `needs: []`). `QBank App\tools\topic_web.py` builds the single universal `READINGS\Topic Web Roadmap.md` and `QBank App\topic-web\order.json` from pack `needs:` and `QBANK\TOPIC WEB.md` (planned topics). Every filename is unique across Obsidian, Notion and the app.
 - Course Overviews are overviews only (fixed layout, rule of 2026-11-28; no formulas or worked examples).
-- Every note has frontmatter `area`, `subject`, `semester`, `board-subject`, `type`. Packs have `type: reading-pack`.
+- Every note has frontmatter `area`, `subject`, `board-subject`, `type` (`semester` is not required or used). Packs have `type: reading-pack`.
 - Reviewers, `.drill.json` drills and their Markdown copies live in `QBANK\QBank App\study\<course>\`, never in the vault.
 - GitHub `notes/` is a copy of the vault written by the sync (the PC) and, since 2026-11-30, also by a cloud pull request (PR 17). See `05-CURRENT-STATE.md` for why that matters.
 
@@ -102,10 +102,8 @@ When John says "qbank" he means the `qbank` repository and its app, never `qbank
 
 | File | Role |
 |---|---|
-| `START-HERE.md` | One screen: the projects, the flow, where to look. Read at the start of every thread. |
-| `HANDOFF.md` | Who is working now, where the last session stopped, half-done work, next step, notes for the other tool. Rewritten, not appended. |
+| `HANDOFF.md` | Single canonical context, state, open items, next steps, and turn-taking lock (replaced `START-HERE.md` and `OPEN.md`, archived in `QBANK\docs\archive-context\`). |
 | `DECISIONS.md` | Standing rules with dates. Change only when a rule changes. |
-| `OPEN.md` | Live to-dos only. Closed items go to the logs. |
 | `STATE.md` | Counts and versions, rewritten by `tools\context.py` at every save. Never edit by hand. |
 | `logs\` | `app.md`, `extraction.md`, `tools.md`, `study-material.md`, `auto-changes.md`: the history. |
 | `READINGS\Topic Web Roadmap.md` | Unified study/writing order across all topics (rebuilt by `tools\topic_web.py`; replaces `WRITING-LADDER.md`). |
@@ -119,6 +117,6 @@ When John says "qbank" he means the `qbank` repository and its app, never `qbank
 ## How a change travels
 
 - **A card fix:** helper writes a verdicts or cards file in a work folder -> main session checks it -> script writes the workbook with a backup -> closing check -> the "QBank Sync" job rebuilds and publishes -> phone downloads within 30 minutes (PC on).
-- **A new reading pack:** writer helper drafts it (Gemini first draft where possible) -> lint, Python number check, declauding -> filed in `READINGS\<group>\<course>\` with figures in `Images\` -> Course Overview updated -> `writing_ladder.py` -> build and tests -> sync carries it to the phone and to GitHub `notes/`.
+- **A new reading pack:** writer helper drafts it (Gemini first draft where possible) -> lint, Python number check, declauding -> filed in `READINGS\<group>\<course>\` with figures in `Images\` -> Course Overview updated -> `topic_web.py` -> build and tests -> sync carries it to the phone and to GitHub `notes/`.
 - **Cloud work** (Claude cloud or Antigravity "QBANK REMOTE"): own branch, outputs only in `_CONTEXT/cloud-results/<job>/` plus a `REPORT.md` section, pull request; the PC then files the outputs, writes cards and syncs.
 - **Project files** (rules, skills, code): saved to GitHub by `git-save.ps1`, every 30 minutes by itself and at once after any rule or skill change.

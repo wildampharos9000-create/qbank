@@ -5,10 +5,10 @@
 | Item | What it is |
 |---|---|
 | `MASTER Question Bank.xlsx` | The question bank. This file is the master copy. |
-| `TOPIC OUTLINE.md`, `TOPIC RULES.json` | The subject and topic outline the bank is filed under, and its keyword rules (the one taxonomy pair since W4, 2026-11-19; the older `TAXONOMY*.md` and `taxonomy.json` copies are in `..\_Archive\Taxonomy files 2026-11-19`). |
+| `TOPIC OUTLINE.md` | The subject and topic outline the bank is filed under (older `TAXONOMY*.md` and `TOPIC RULES.json` are archived). |
 | (outside this folder) `..\SOURCES\` | All source files: `INBOX\` (new), `To extract\` (waiting), `DONE\` (extracted), `Reference\` (kept for reading, with the old `_References` formula sheet and solutions PDFs). Since 2026-11-19. |
 | `TUTORS\` | Tutor notes and tutor context files. |
-| `Reports\` | Past reports: merges, repairs, fact-checks, topic list, and the running logs `ANSWER CONFLICTS.md` and `UNEXTRACTABLE ITEMS.md` (moved here 2026-11-19). |
+| `Reports\` | Past reports (July 2026 reports moved to `..\_Archive\Cleanup-2026-12-08\Reports\`). |
 | `QBank App\` | The phone app: its code, build scripts and backups. |
 | (outside this folder) `..\_Archive\` | Old copies kept for safety (moved here 2026-11-19): the original workbooks, older merges, old backups, LOOKSFAM, old work files. John clears it by hand. |
 

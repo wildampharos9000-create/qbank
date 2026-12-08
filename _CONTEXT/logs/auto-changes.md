@@ -2151,3 +2151,21 @@ One entry per sync in which an app or tool file, the bank count, the app version
 ## 2026-12-08 17:45
 - changed `tools/test-ui.js` (md5 fb629cf31208816870f15a3d5067786c, was df8ae535; file time 2026-12-08 17:39)
 - app published as version 20261208-173035 (was 20261208-170036); note: Synced from the PC
+
+## 2026-12-08 18:15
+- removed `APPLY-EDITS.bat`
+- removed `PREVIEW.bat`
+- removed `tools/apply-edits.py`
+- removed `tools/build-master.py`
+- removed `tools/phase1_inventory.py`
+- removed `tools/phase2-finish.ps1`
+- removed `tools/phase2.py`
+- removed `tools/preview-server.ps1`
+- removed `tools/qbank_batch.py`
+- removed `tools/qbank_reflag.py`
+- removed `tools/qbank_sweep_pdf.py`
+- removed `tools/qbank_sweep_xlsx.py`
+- removed `tools/quarantine.py`
+- removed `tools/reextract.py`
+- removed `tools/rename-to-me-review.ps1`
+- app published as version 20261208-180300 (was 20261208-173035); note: Synced from the PC

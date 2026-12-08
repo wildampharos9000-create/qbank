@@ -368,3 +368,10 @@ Stopped at the 5-hour limit (~02:10): batch 34 part 3, batch 35 (Capote Plant, p
 - **4-level `Sub-subtopic` completion (`fill_subsubtopics.py`):** Populated **1,009 blank `Sub-subtopic` cells** across 18 of the 20 subjects strictly from `TOPIC OUTLINE.md` Level-4 entries while skipping all 119 phone-locked cards (125 blank left = 119 locked + 6 with no Level-4 branch).
 - **Before/After (20 subjects):** Audit warnings dropped **277 -> 72** (remaining: 59 `DUP_OPTIONS` math-normalizer false positives, 8 phone-locked `TOPIC_MISSING`, 5 `OPTIONS_IN_ANSWER` false positives). Backups: `master-pre-polish-{b3,b4,b2,b1,a2,a3,a1,deg}-20261127-*.xlsx`, `master-pre-ssub-polish-20261127.xlsx`, `master-pre-clear-corr-20261127.xlsx`.
 - **Closing checks:** `outline_sync.py --folder QBANK` (0 missing), `qbank_lint.py` PASS (24,537 rows: 23,874 CONFIRMED, 642 UNCHECKED, 21 UNKNOWN; 0 HARD violations; 185 bank-wide warnings), `build-data.js` (24,537 questions), `test-logic.js` (ALL PASS).
+
+
+## 2026-12-08 (Antigravity): Cloud card findings applied; P2b set aside
+- **Applied cloud reading-pack card findings** from `cloud-results\REPORT.md` (Jobs 15-18) and `packs-materials-science\_work\card-findings.md` to `MASTER Question Bank.xlsx`:
+  - **6 verdicts** applied via `apply_verdicts.py` (backup `master-pre-cloud-findings-20261208-173643.xlsx`).
+  - **33 topic-tag fixes** applied (backup `master-pre-classify-20261208-173703.xlsx`).
+- **Deferred (P2b):** Remaining `UNCHECKED`, `oC`, and `intake` work set aside per John (2026-12-08).

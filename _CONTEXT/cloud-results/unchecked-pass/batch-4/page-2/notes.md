@@ -1,7 +1,0 @@
-# notes: cards with no verdict block (stay UNCHECKED)
-
-- MD|MDSP IBONG|918, 1022, 1280 (tool cycle, key C 1.2 min): "time charged to one cycle" has no formula found (searched Machinery's Handbook economics pages, tool-cost formulas). 12/10 = 1.2 is the only reading that lands on an option (12/11 = 1.09 is not offered; note options 2.2, 3.3, 4.4 are multiples of 1.1, so a printed 1.1 is possible). Same key on all three, none confirmed.
-- MD|MDSP IBONG|915 (milling power, key C 1.9 kW): MRR = 7,776 mm3/min; key implies 14.7 J/mm3, no unit-power value from the source found (searched Mitsubishi/Keyence milling power formulas, which need a specific cutting force not given).
-- MD|Machine Elements Past Board|19 (grinder motor power 11 to 15 kW): table of machine-tool motor power not online; searched cylindrical grinder 600 x 50 wheel catalogues, no match.
-- MD|MD Elements 09|6 (cold work 10 to 20 percent), 35 (Hard File, 600 Brinell), 168 (carburized case HB 550 to 700): searched exact phrases, handbook and hardness-table sources; only 167 (HRC to HB) could be settled. 600 HB is about HRC 60 (ASTM E140) but the term "file hard" was not found with a Brinell figure; carburized case is usually HRC 58 to 63 (HB about 600 to 700), inside the printed range but no source states the printed range.
-- MD|MD Hard Terms 3|61 (400 mm): needs Poisson's ratio; key only works for 0.25 (0.5 gives 200 mm, 0.3 gives 333 mm). Stem has no ratio and no source found, so not restored.

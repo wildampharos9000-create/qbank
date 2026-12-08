@@ -37,7 +37,7 @@ Rules around them:
 | `tools\classify.py` | Free card classifier: suggests Type, Topic, Subtopic; writes `classify\SUGGESTIONS.xlsx`. Topic and subtopic are never written without a Y / K decision | `--apply`, `--ask`, `--undo` (or `CLASSIFY-CARDS.bat`) |
 | `tools\outline_sync.py` | Keeps `TOPIC OUTLINE.md` in step with the workbook (adds app-made names) | `--folder <QBANK> [--write]` |
 | `tools\topic_brief.py` | Free bank pattern scan before writing a pack: MCQ and problem patterns, unit traps, flagged conflicts. Needs the workbook (fails in the cloud; there, scan `bank/*.json` directly) | `--list-topics "<Subject>"`, `--subject --topic [--subtopic] --out brief.md` |
-| `tools\writing_ladder.py` | Rebuilds `_CONTEXT\WRITING-LADDER.md` (courses in curriculum order, pack counts, next course) | `py writing_ladder.py [--print]` |
+| `tools\topic_web.py` | Rebuilds `READINGS\Topic Web Roadmap.md` and `QBank App\topic-web\order.json` from pack `needs:` and `QBANK\TOPIC WEB.md` (replaces `writing_ladder.py`) | `py topic_web.py` |
 | `tools\qbank_audit.py` | Deterministic audit of the bank (codes like `KEY_TEXT_MISMATCH`, `STEM_TRUNC_SOFT`, `OPTION_BLEED`); feeds `pick.py --audit` | |
 | `tools\qbank_lint.py` | The bank linter, first step of the closing check. 0 HARD violations required | `py qbank_lint.py "<QBANK>"` |
 | `tools\quarantine.py` | Moves unstudyable cards to `_QUARANTINE` | |

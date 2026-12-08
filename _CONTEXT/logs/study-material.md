@@ -365,3 +365,10 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
   - `topic_web.py`: PASS (211 topics on 21 levels; 0 unplaced packs, 0 missing needs, 0 loops).
   - `qbank_lint.py`: PASS (24,537 rows scanned; 0 HARD violations; 185 tracked warnings).
   - `build-data.js`: PASS (210 reading packs, 2,029 WebP figures, 52 drills / 2,195 items, 24,537 questions, 263 primers written to `web/data/`).
+
+
+## 2026-12-08 (Antigravity): Folder merge, figure cleanup, P3 audit, and semester rule removal
+- **MESL folder merge & `topic_web.py` fix:** Merged duplicate MESL folders (`Advanced Engineering Mathematics` into `Advanced Mathematics for ME`; `ME Laws, Contracts, and Ethics` into `ME Laws, Ethics, Codes and Standards`, old empty folders archived to `_Archive\Merged-MESL-folders-2026-12-08\`) and normalized colon/dash matching in `topic_web.py` (`210/210` topics placed across 21 levels, 0 planned, 0 missing needs, 0 loops).
+- **Figure & `study/` cleanup:** Fixed MD1 figure links and cleaned up legacy PNG and `study/` leftovers.
+- **P3 Axler / Solving Guide audit:** Audited all 210 lesson packs; 210/210 are already on the Axler standard, with only 3 PIPE packs missing the `Solving Guide` heading.
+- **Standing rule updates:** Removed `semester` property requirement from `reading-pack-builder\SKILL.md` (and `DECISIONS.md` / handover docs); dropped P4a (page-number citations on chapter-only cloud packs) per John.

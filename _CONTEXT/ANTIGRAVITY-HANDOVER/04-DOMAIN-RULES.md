@@ -66,7 +66,7 @@ Settled open questions (2026-11-25): inferred distractors for identical options 
 - Citations by page or slide. If no paged source exists, cite chapters only and accept the one lint error; never invent page numbers. Book errors go in footnotes.
 - Lesson drills (`.drill.json` + Markdown copy via `drill_to_md.py`) only for Machine Design 1, Machine Design 2, Power Plant Engineering (Power Plant Design with Renewable Energy) and Industrial Plant Engineering. Drill items never change an existing id; numbers are fresh each time (`vars`, `calc`, `ensure`).
 - Use full subject names, never course codes, in the prose.
-- After writing: `pack_lint.py` (0 errors), declauding pass (targeted edits), check numbers unchanged, file in the course folder with figures in `Images\`, update the `<Code>.0 Course Overview.md` pack table (overviews hold no lesson content), run `writing_ladder.py`, build and tests, tick Notion.
+- After writing: `pack_lint.py` (0 errors), declauding pass (targeted edits), check numbers unchanged, file in the course folder with figures in `Images\`, update the `<Course> Overview.md` pack table (overviews hold no lesson content), run `topic_web.py`, build and tests, tick Notion.
 - Retired: primers (content salvaged into packs), article pages, anki decks, study-material-builder.
 
 ## App rules (web app)

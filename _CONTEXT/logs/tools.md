@@ -438,3 +438,14 @@ Why: Google Drive conflict refs had broken `git-save.ps1` and left the PC on a s
 Files: `QBANK\_CONTEXT\HANDOFF.md`, `QBANK\docs\archive-context\`, `Desktop\ME REVIEW\AGENTS.md`, `QBANK\_CONTEXT\PC-PENDING\MANIFEST.json`, `QBANK\AGENTS.md`, `QBANK\CLAUDE.md`, `Desktop\ME REVIEW\CLAUDE.md`, `QBANK\_CONTEXT\ANTIGRAVITY-HANDOVER\README.md`.
 Checks: `apply_pc_pending.py` (check-only) 0 problems (`AGENTS.md` already in place); `qbank_lint.py` 0 HARD violations; `declaude_lint.py` on `HANDOFF.md`; `git-save.ps1` pushed to `origin/main`.
 Left open: Run `APPLY-CLOUD-FILES.bat` (`PC-PENDING`), merge open remote PRs #21, #23, #24 (close #22, optional #15) and file the new packs into `READINGS`, then run closing checks and `SYNC.bat` (with John's yes).
+
+
+## 2026-12-06 to 2026-12-08 - Topic Web rollout, new review skills, branch pruning, and workspace cleanup
+What:
+- Applied `PC-PENDING` (605 files, 8 overviews) via `apply_pc_pending.py` and merged remote PRs #21, #23, #24 (closed #22 on GitHub; #15 abandoned).
+- Rolled out `topic_web.py` and `rename_packs.py` for plain-title packs and `Topic Web Roadmap.md`; fixed colon/dash filename normalization in `topic_web.py`.
+- Added `reading-pack-review` and `reading-pack-retrofit` skills to `QBank App\skills\`.
+- Removed `semester` requirement from `reading-pack-builder\SKILL.md` (verified `pack_lint.py` does not require `semester`).
+- Pruned 3 stale local branches (`backup/local-orphan-2026-12-06`, `claude/intelligent-golick-5a5686`, `claude/xenodochial-taussig-ee0592`) and 15 stale remote `origin/antigravity/*` and `origin/claude/*` branches.
+- Archived verified safe clutter to `_Archive\Cleanup-2026-12-08\` (`PC-PENDING\`, `cloud-results\` contents, older `backups\` beyond newest 10 `master-*.xlsx`, `TOPIC RULES.json`, 9 loose `QBank App\` files, 13 retired scripts in `tools\`, 6 skill `.zip`s, 11 July 2026 `Reports\`, and 2 duplicate `lint-result.json` files). Kept `TOPIC WEB.md` and `QBANK\audit\lint-result.json`.
+- Added `QBank App/verification/_work/_conv/` to `.gitignore`; updated `DECISIONS.md`, `HANDOFF.md`, `README.md`, and `ANTIGRAVITY-HANDOVER\` docs.

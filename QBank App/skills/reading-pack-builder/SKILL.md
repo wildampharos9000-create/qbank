@@ -247,8 +247,8 @@ Write the plan and confirm it with the user before writing prose:
   `Reference\` (book notes, corrections registers) only where a course still has them.
   **Reviewers, lesson drills (`.drill.json`) and their Markdown copies are app
   material and never go in the vault**: they live in `QBANK\QBank App\study\<course folder name>\`.
-  Every note carries `area`, `subject`, `semester` and `type` properties (for
-  Obsidian views and a later Notion import). No colons in file names.
+  Every note carries `area`, `subject` and `type` properties (for
+  Obsidian views and a later Notion import; `semester` is not required or used). No colons in file names.
 - **Primers are retired** (John, 2026-11-24): the old weekly primers are in
   `_Archive\Vault reorganization 2026-11-24\Primers`; their useful content is
   folded into the reading pack of the same lesson when that pack is written.
