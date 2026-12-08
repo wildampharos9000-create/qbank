@@ -348,7 +348,7 @@ const GM_MATH = STUDYABLE.filter(q => q.subjectArea === 'General Mathematics' &&
     ok(screenText().includes('Physics for Engineers') && !screenText().includes('Physics for Engineers 1'), 'Physics is unified as Physics for Engineers');
     ok(screenText().includes('Calculus 1'), 'ladder lists Calculus 1');
     const calc2Head = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Calculus 2');
-    ok(!!calc2Head && calc2Head.textContent.includes('article'), 'Calculus 2 row is marked as an article');
+    ok(!!calc2Head && calc2Head.textContent.includes('6 reading packs'), 'Calculus 2 row is marked as 6 reading packs');
     const calcHead = $$('#screen details.year-group:not(.lib-rev-year) .acc-head').find(b => barTitle(b) === 'Calculus 1');
     ok(['Open', 'Pin', 'Edit'].every(l => calcHead.querySelector('.bar-ico[aria-label="' + l + '"]')), 'a subject bar carries Open, Pin and Edit icons');
     ok(!$$('#screen .btn').some(b => b.textContent.includes('Open the full page')), 'the old blue Open button is gone');

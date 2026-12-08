@@ -55,16 +55,16 @@ Full treatment, derivations and every worked step: [[Mechanical Springs]].
 | Series | $1/k_{eq} = 1/k_1 + 1/k_2$ |
 | Concentric, equal stress and index | $W_1/W_2 = d_1^2/d_2^2$ |
 
-![[14.7-07-helical-spring-dimensions.png|420]]
+![[14.7-07-helical-spring-dimensions.webp|420]]
 *Spring dimensions: wire diameter d, mean diameter D, pitch, free length. Slide 10.*
 
-![[14.7-10-stress-superposition-across-wire.png|420]]
+![[14.7-10-stress-superposition-across-wire.webp|420]]
 *Torsional plus direct shear: the peak is at the inner fibre of the coil. Slide 13.*
 
-![[14.7-01-wahl-factor-versus-spring-index.png|420]]
+![[14.7-01-wahl-factor-versus-spring-index.webp|420]]
 *Wahl factor and direct shear factor against spring index, redrawn from the formulas (slide 15 chart).*
 
-![[14.7-12-compression-spring-end-types.png|420]]
+![[14.7-12-compression-spring-end-types.webp|420]]
 *End types: plain, plain and ground, squared, squared and ground. Slide 17.*
 
 **Extension and torsion springs**
@@ -87,10 +87,10 @@ Full treatment, derivations and every worked step: [[Mechanical Springs]].
 | Bolt load | $W_b = \dfrac{2n_Fn_GW}{n(2n_G + 3n_F)}$ |
 | Stress with nipping | $\sigma = \dfrac{6WL}{nbt^2}$ |
 
-![[14.7-20-leaf-spring-parts.png|420]]
+![[14.7-20-leaf-spring-parts.webp|420]]
 *Leaf spring: master leaf with eyes, graduated leaves, central clamp, span 2L. Slide 30.*
 
-![[14.7-21-leaf-spring-nip.png|420]]
+![[14.7-21-leaf-spring-nip.webp|420]]
 *Nipping: the gap C between full-length and graduated leaves before clamping. Slide 32.*
 
 ## 3. Worked answers

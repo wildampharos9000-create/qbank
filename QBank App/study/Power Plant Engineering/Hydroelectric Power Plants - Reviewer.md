@@ -32,10 +32,10 @@ Full treatment, derivations and every worked step: [[Hydroelectric Power Plants]
 - **Pumped storage:** head-water and tail-water ponds with a reversible pump-turbine. Pumps off-peak, generates at peak. Round trip about 70 to 80 %.
 - **Plant head classes:** low below 30 m, medium 30 to 100 m, high above 100 m.
 
-![[9.10-12-heads-of-a-hydroelectric-plant.png|420]]
+![[9.10-12-heads-of-a-hydroelectric-plant.webp|420]]
 *Gross head, friction loss and net head. Lesson 9.10, Section 7.1.*
 
-![[9.10-05-main-components.png|420]]
+![[9.10-05-main-components.webp|420]]
 *Components: reservoir, dam, spillway, trash rack, surge chamber, penstock, turbine, draft tube, tailrace. Slide 19.*
 
 | Component | Function |
@@ -60,10 +60,10 @@ Full treatment, derivations and every worked step: [[Hydroelectric Power Plants]
 | Specific speed (metric) | 5 to 70 | 60 to 400 | 300 to 1100 |
 | Axis | Horizontal | Vertical | Vertical |
 
-![[9.10-06-pelton-wheel.png|420]]
+![[9.10-06-pelton-wheel.webp|420]]
 *Pelton runner and installation: nozzle, jet, buckets. Slide 27.*
 
-![[9.10-07-francis-turbine.png|420]]
+![[9.10-07-francis-turbine.webp|420]]
 *Francis turbine: spiral casing, guide vanes, runner, draft tube. Slide 29.*
 
 **Selection by head:** above about 300 m Pelton; 30 to 300 m Francis; below 30 m Kaplan or propeller. Lower head means higher specific speed. Propeller about 80 %, Kaplan about 93 %.

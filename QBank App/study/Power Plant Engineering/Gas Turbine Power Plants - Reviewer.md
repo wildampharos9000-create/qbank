@@ -29,10 +29,10 @@ Full treatment, derivations and every worked step: [[Gas Turbine Power Plants]].
 - **Open cycle:** atmospheric air is compressed, heated by fuel burned at constant pressure, expanded in the turbine and exhausted. Nearly all power units are open cycle.
 - **Closed cycle:** the working fluid (air, helium, nitrogen) is heated indirectly, expanded, cooled in a pre-cooler and recirculated. Load is set by the pressure and mass of the fluid.
 
-![[9.9-03-open-cycle-gas-turbine.png|420]]
+![[9.9-03-open-cycle-gas-turbine.webp|420]]
 *Open cycle: 1 air, 2 compressed air, 3 combustion gas, 4 exhaust. Slide 13.*
 
-![[9.9-04-closed-cycle-gas-turbine.png|420]]
+![[9.9-04-closed-cycle-gas-turbine.webp|420]]
 *Closed cycle: heater adds $Q_H$, pre-cooler rejects $Q_L$. Slide 17.*
 
 | Open cycle | Closed cycle |
@@ -50,7 +50,7 @@ Full treatment, derivations and every worked step: [[Gas Turbine Power Plants]].
 - **Starting motor:** the gas turbine is not self-starting.
 - **Combined cycle (CCGT):** gas turbine topping, heat recovery steam generator (HRSG), steam turbine bottoming. Exhaust of 450 to 600 °C carries about 60 % of the fuel energy; the stack leaves at 90 to 150 °C.
 
-![[9.9-13-regenerative-plant-schematic-and-ts.png|420]]
+![[9.9-13-regenerative-plant-schematic-and-ts.webp|420]]
 *Regenerative plant and its T-s diagram: exhaust 4 to 6 heats air 2 to 5. Mallare Deck 5, slides 29 to 30.*
 
 **Applications:** aircraft, trains, ships, generators, standby for hydro plants, pumps, pipeline compressors.

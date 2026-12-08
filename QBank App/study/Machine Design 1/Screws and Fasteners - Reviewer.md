@@ -51,13 +51,13 @@ Full treatment, derivations and every worked step: [[Screws and Fasteners]].
 | Joint constant | $K = a/(1 + a) = k_b/(k_b + k_m)$ |
 | Coupling bolts | $T = F \times R \times n$ |
 
-![[14.5-04-screw-thread-terms.png|420]]
+![[14.5-04-screw-thread-terms.webp|420]]
 *Thread terms: major, pitch and minor diameters, pitch, crest, root, depth. Slide 4.*
 
-![[14.5-22-thread-shear-section.png|420]]
+![[14.5-22-thread-shear-section.webp|420]]
 *Engaged threads: the screw thread shears at its root width, the nut thread at its own. Slide 15.*
 
-![[14.5-29-joint-force-extension-diagrams.png|420]]
+![[14.5-29-joint-force-extension-diagrams.webp|420]]
 *Force against extension for bolt and joint: how much of the external load the bolt takes. Slide 20.*
 
 | Thread | Angle |
@@ -66,10 +66,10 @@ Full treatment, derivations and every worked step: [[Screws and Fasteners]].
 | BA | 47.5° |
 | American National, Unified, Metric | 60° |
 
-![[14.5-05-bsw-and-ba-threads.png|420]]
+![[14.5-05-bsw-and-ba-threads.webp|420]]
 *BSW thread (55°) and BA thread (47.5°). Slide 5.*
 
-![[14.5-06-american-and-unified-threads.png|420]]
+![[14.5-06-american-and-unified-threads.webp|420]]
 *American National and Unified threads (60°). Slide 5.*
 
 ## 3. Worked answers

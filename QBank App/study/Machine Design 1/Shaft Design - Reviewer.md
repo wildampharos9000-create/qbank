@@ -46,10 +46,10 @@ Full treatment, derivations and every worked step: [[Shaft Design]].
 | Gear | $F_t = T/R$; $F_r = F_t \tan\phi$ |
 | Empirical, hp, in, rpm | main $D^3N/80$; line $D^3N/53.5$; short $D^3N/38$ |
 
-![[14.3-06-belt-drive-tensions.png|420]]
+![[14.3-06-belt-drive-tensions.webp|420]]
 *Belt drive: T1 + T2 bends the shaft, (T1 − T2)R turns it. Slide 8.*
 
-![[14.3-07-gear-tooth-force-components.png|420]]
+![[14.3-07-gear-tooth-force-components.webp|420]]
 *Gear force: tangential F_t (torque) and radial F_r (bending). Slide 8.*
 
 **Stress and sizing, solid shaft** (for hollow, replace $D^3$ by $D_o^3(1 - k^4)$)
@@ -62,7 +62,7 @@ Full treatment, derivations and every worked step: [[Shaft Design]].
 | Combined, normal stress theory | $S_t = 32M_e/(\pi D^3)$ | $M_e = \tfrac{1}{2}(k_mM + T_e)$ |
 | Transverse shear | $S_s = 4V/(3A)$ | |
 
-![[14.3-11-torsion-stress-solid-hollow.png|420]]
+![[14.3-11-torsion-stress-solid-hollow.webp|420]]
 *Torsional shear stress, solid and hollow shaft: zero at the centre, largest at the surface. Slide 23.*
 
 **Bending moments**
@@ -74,10 +74,10 @@ Full treatment, derivations and every worked step: [[Shaft Design]].
 | Overhung load | $Fa$ |
 | Two planes | $M = \sqrt{M_v^2 + M_h^2}$ at each station |
 
-![[14.3-12-sfd-bmd-simply-supported.png|420]]
+![[14.3-12-sfd-bmd-simply-supported.webp|420]]
 *Central load P on a simple span: shear ±P/2, bending moment PL/4. Slide 29.*
 
-![[14.3-23-gear-and-pulley-example-14.10.png|420]]
+![[14.3-23-gear-and-pulley-example-14.10.webp|420]]
 *Loads in two planes: gear C and pulley D between bearings A and B (Example 14.10). Slide 51.*
 
 **Rigidity and hollow shafts**
@@ -89,7 +89,7 @@ Full treatment, derivations and every worked step: [[Shaft Design]].
 | Hollow to solid, same $D_o$ | weight $1 - k^2$; strength and stiffness $1 - k^4$ |
 | Stress concentration | $\sigma_{max} = K_t\sigma_{nom}$; $\tau_{max} = K_{ts}\tau_{nom}$ |
 
-![[14.3-32-stress-flow-at-shoulder.png|420]]
+![[14.3-32-stress-flow-at-shoulder.webp|420]]
 *Stress concentration at a change of section. Slide 66.*
 
 ## 3. Worked answers
