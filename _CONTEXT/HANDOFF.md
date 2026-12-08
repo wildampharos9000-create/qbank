@@ -128,6 +128,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 ### Known Small Problems and Housekeeping
 - **Image/figure & `test-ui.js` fixes (2026-12-08):** MD1 figure links and legacy PNG/`study/` leftovers cleaned up; `test-ui.js` updated.
 - **P3 Axler / Solving Guide audit (2026-12-08):** Audit showed 210/210 lesson packs are on the Axler standard, and Solving Guides were appended to the final 3 PIPE packs (`Combustion and Flue Gas Analysis.md`, `Fuels and Their Properties.md`, `Fans and Blowers.md`) for 210/210 parity.
+- **Gemini Spark `04-SOURCES` pipeline (2026-12-08):** `QBank App\tools\source_pipeline.py` scanned `04-SOURCES` (104 Gemini batches queued in `GEMINI-READING-PACKS-BUNDLE\QUEUE-SOURCES.md`, 14 non-parsables moved to `_SET-ASIDE\`, 10 `LOCAL-EXCEL` files queued for local Python dedupe). `QBANK\_CONTEXT\gemini-quota-model.json` is in `learning` mode; first 3 calibration tasks (`Cal-1` 8:00 PM, `Cal-2` 9:00 PM, `Cal-3` 10:00 PM) are scheduled on `gemini.google.com/scheduled`.
 - **Housekeeping:** 9 `Other Subjects` overviews are unnumbered; frozen test repo `QBank-clone` (2026-11-18) to refresh or retire; `QBANK\.git` should stay excluded from Google Drive sync if possible so Drive conflict refs do not reappear.
 
 ---

@@ -449,3 +449,8 @@ What:
 - Pruned 3 stale local branches (`backup/local-orphan-2026-12-06`, `claude/intelligent-golick-5a5686`, `claude/xenodochial-taussig-ee0592`) and 15 stale remote `origin/antigravity/*` and `origin/claude/*` branches.
 - Archived verified safe clutter to `_Archive\Cleanup-2026-12-08\` (`PC-PENDING\`, `cloud-results\` contents, older `backups\` beyond newest 10 `master-*.xlsx`, `TOPIC RULES.json`, 9 loose `QBank App\` files, 13 retired scripts in `tools\`, 6 skill `.zip`s, 11 July 2026 `Reports\`, and 2 duplicate `lint-result.json` files). Kept `TOPIC WEB.md` and `QBANK\audit\lint-result.json`.
 - Added `QBank App/verification/_work/_conv/` to `.gitignore`; updated `DECISIONS.md`, `HANDOFF.md`, `README.md`, and `ANTIGRAVITY-HANDOVER\` docs.
+
+## 2026-12-08 (evening) - Gemini Spark Source-Parsing & Quota-Learning Pipeline (`source_pipeline.py`)
+- Built `QBank App\tools\source_pipeline.py` (`scan`, `set-aside`, `quota-log`, `plan-waves`) and `QBANK\_CONTEXT\gemini-quota-model.json` (starting in `learning` mode).
+- Scanned `h:\My Drive\GEMINI-READING-PACKS-BUNDLE\04-SOURCES\` (`To extract\` Priority 1, skipping 17 already-extracted files from `STATUS.md`, then `INBOX\` Priority 2): 104 Gemini Spark batches total (`REVIEW-EXTRACTION` + `BOOK-ENRICHMENT` for self-evolving Topic Web), plus 10 `LOCAL-EXCEL` files and 14 `SET-ASIDE` files.
+- Moved the 14 `SET-ASIDE` files (5 `.mp4` videos + 9 `(1)` duplicates) to `04-SOURCES\_SET-ASIDE\`, created `06-PARSED\` and `QUEUE-SOURCES.md`, recorded baseline Gemini Pro quota (`0% used, resets 11:32 PM; weekly 34% used, resets Dec 9 9:32 PM`), and scheduled the first 3 Learning Mode calibration tasks.
