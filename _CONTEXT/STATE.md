@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-08 18:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-08 18:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,33 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261208-180300** (built 2026-12-08T10:03:00.308Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261208-183039** (built 2026-12-08T10:30:39.195Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-08 18:09
-- phone-edits.json from 2026-12-08 18:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-08 18:30
+- phone-edits.json from 2026-12-08 18:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-08 18:07): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-08 18:35): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 250 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- removed `APPLY-EDITS.bat`
-- removed `PREVIEW.bat`
-- removed `tools/apply-edits.py`
-- removed `tools/build-master.py`
-- removed `tools/phase1_inventory.py`
-- removed `tools/phase2-finish.ps1`
-- removed `tools/phase2.py`
-- removed `tools/preview-server.ps1`
-- removed `tools/qbank_batch.py`
-- removed `tools/qbank_reflag.py`
-- removed `tools/qbank_sweep_pdf.py`
-- removed `tools/qbank_sweep_xlsx.py`
-- removed `tools/quarantine.py`
-- removed `tools/reextract.py`
-- removed `tools/rename-to-me-review.ps1`
-- app published as version 20261208-180300 (was 20261208-173035); note: Synced from the PC
+- app published as version 20261208-183039 (was 20261208-180300); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |

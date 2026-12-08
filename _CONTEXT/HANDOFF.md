@@ -127,7 +127,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 
 ### Known Small Problems and Housekeeping
 - **Image/figure & `test-ui.js` fixes (2026-12-08):** MD1 figure links and legacy PNG/`study/` leftovers cleaned up; `test-ui.js` updated.
-- **P3 Axler / Solving Guide audit (2026-12-08):** Audit showed 210/210 lesson packs are already on the Axler standard, with only 3 PIPE packs missing the `Solving Guide` heading.
+- **P3 Axler / Solving Guide audit (2026-12-08):** Audit showed 210/210 lesson packs are on the Axler standard, and Solving Guides were appended to the final 3 PIPE packs (`Combustion and Flue Gas Analysis.md`, `Fuels and Their Properties.md`, `Fans and Blowers.md`) for 210/210 parity.
 - **Housekeeping:** 9 `Other Subjects` overviews are unnumbered; frozen test repo `QBank-clone` (2026-11-18) to refresh or retire; `QBANK\.git` should stay excluded from Google Drive sync if possible so Drive conflict refs do not reappear.
 
 ---

@@ -372,3 +372,4 @@ Checks: `pack_lint.py` 0 errors on all 8 Physics packs; `writing_ladder.py` 42 c
 - **Figure & `study/` cleanup:** Fixed MD1 figure links and cleaned up legacy PNG and `study/` leftovers.
 - **P3 Axler / Solving Guide audit:** Audited all 210 lesson packs; 210/210 are already on the Axler standard, with only 3 PIPE packs missing the `Solving Guide` heading.
 - **Standing rule updates:** Removed `semester` property requirement from `reading-pack-builder\SKILL.md` (and `DECISIONS.md` / handover docs); dropped P4a (page-number citations on chapter-only cloud packs) per John.
+- **2026-12-08 (later) — Solving Guides appended to final 3 PIPE packs (210/210 parity):** Added `Solving Guide` sections before Appendix A in `Combustion and Flue Gas Analysis.md` (§13), `Fuels and Their Properties.md` (§8), and `Fans and Blowers.md` (§8). All 3 passed `pack_lint.py` (0 errors) and `build-data.js` rebuilt `web/data/` (263 primers, 2,155 WebP figures, 0 missing images).
