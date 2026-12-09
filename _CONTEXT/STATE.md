@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-09 16:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-09 19:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,18 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261209-163041** (built 2026-12-09T08:30:41.434Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261209-190044** (built 2026-12-09T11:00:44.980Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-09 16:31
-- phone-edits.json from 2026-12-09 16:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-09 19:01
+- phone-edits.json from 2026-12-09 19:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-09 16:35): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-09 19:05): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 250 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- app published as version 20261209-163041 (was 20261209-160028); note: Synced from the PC
+- app published as version 20261209-190044 (was 20261209-183040); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -70,7 +70,7 @@
 | tools/rename_packs.py | 9a3bec91fef732891b9e4e3c4dadbeef | 2026-12-06 21:38 |
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
-| tools/source_pipeline.py | ded258404d2740a01980333d26194e09 | 2026-12-08 19:30 |
+| tools/source_pipeline.py | 0a44076d23e4036067f1a45970e7a575 | 2026-12-09 17:07 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
 | tools/sync-antigravity-config.ps1 | 6a4147c931799656e51b7756a8b7802e | 2026-11-26 04:02 |
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
