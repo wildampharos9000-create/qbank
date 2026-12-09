@@ -402,35 +402,46 @@ def cmd_quota_log(batch_id: str, before: float, after: float, duration_min: floa
     print(json.dumps({"mode": model["mode"], "observations": len(model["observations"]), "coeffs": model["coeffs"]}, indent=2))
 
 
-def cmd_plan_waves(start_iso: str) -> None:
+def cmd_plan_waves(start_iso: str, current_used: float = 0.0) -> None:
     inv = json.loads(INVENTORY_JSON.read_text(encoding="utf-8"))
     model = json.loads(QUOTA_MODEL_JSON.read_text(encoding="utf-8"))
     per_eff = model["coeffs"].get("per_eff_page_pct", 0.35)
+    base_pct = model["coeffs"].get("base_per_task_pct", 2.0)
     cap_pct = model.get("wave_quota_cap_pct", 80.0)
-    done_ids = {o["batch_id"] for o in model.get("observations", [])}
+    done_ids = {o["batch_id"] for o in model.get("observations", [])} | set(model.get("completed_batch_ids", []))
     remaining = [b for b in inv["batches"] if b["batch_id"] not in done_ids]
 
+    first_cap = max(0.0, cap_pct - current_used)
     waves: list[list[dict]] = []
     cur: list[dict] = []
     cur_pct = 0.0
+    wave_cap = first_cap
+    shifted = False
     for b in remaining:
         eff = max(1.0, (b["total_pages"] * (2.5 if b["has_scanned"] else 1.0)) + 0.5 * b["total_mb"])
-        est = round(min(cap_pct, eff * per_eff + 2.0), 1)
+        est = round(min(cap_pct, eff * per_eff + base_pct), 1)
         b_copy = dict(b, est_quota_pct=est)
-        if cur and (cur_pct + est > cap_pct or len(cur) >= 7):
+        if not waves and not cur and est > wave_cap:
+            # Not enough headroom in current window after independent user chat usage: shift to next reset
+            shifted = True
+            wave_cap = cap_pct
+        if cur and (cur_pct + est > wave_cap or len(cur) >= 7):
             waves.append(cur)
             cur, cur_pct = [], 0.0
+            wave_cap = cap_pct
         cur.append(b_copy)
         cur_pct += est
     if cur:
         waves.append(cur)
 
     t0 = datetime.strptime(start_iso, "%Y-%m-%d %H:%M")
+    if shifted:
+        t0 = t0 + timedelta(minutes=model.get("wave_spacing_minutes", 315))
     for idx, w in enumerate(waves[:10], start=1):
-        wt = t0 + timedelta(minutes=315 * (idx - 1))
+        wt = t0 + timedelta(minutes=model.get("wave_spacing_minutes", 315) * (idx - 1))
         tot = round(sum(x["est_quota_pct"] for x in w), 1)
         print(f"Wave {idx} ({wt.strftime('%Y-%m-%d %H:%M')}, est {tot}%): " + ", ".join(x["batch_id"] for x in w))
-    print(f"Total waves planned: {len(waves)}")
+    print(f"Total waves planned: {len(waves)} (current_used={current_used}%, first_wave_headroom={first_cap}%)")
 
 
 def main() -> None:
@@ -446,6 +457,7 @@ def main() -> None:
     ql.add_argument("--duration", type=float, default=0.0)
     pw = sub.add_parser("plan-waves")
     pw.add_argument("--start", default=datetime.now().strftime("%Y-%m-%d %H:%M"))
+    pw.add_argument("--current-used", type=float, default=0.0)
     args = ap.parse_args()
     if args.cmd == "scan":
         cmd_scan()
@@ -454,7 +466,7 @@ def main() -> None:
     elif args.cmd == "quota-log":
         cmd_quota_log(args.batch_id, args.before, args.after, args.duration)
     elif args.cmd == "plan-waves":
-        cmd_plan_waves(args.start)
+        cmd_plan_waves(args.start, args.current_used)
 
 
 if __name__ == "__main__":
