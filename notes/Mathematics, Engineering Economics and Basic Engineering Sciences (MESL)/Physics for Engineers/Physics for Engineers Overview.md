@@ -65,4 +65,4 @@ Each pack's Board-Exam Solving Guide gives the three-minute route for its proble
 - Fluid mechanics continues at engineering level in [[Fluid Mechanics Overview|Fluid Mechanics]]; heat and the laws of thermodynamics continue in [[Thermodynamics 1 Overview|Thermodynamics 1]] and [[Heat Transfer Overview|Heat Transfer]].
 - Statics and dynamics of rigid bodies continue in [[Statics of Rigid Bodies Overview|Statics of Rigid Bodies]] and [[Dynamics of Rigid Bodies Overview|Dynamics of Rigid Bodies]].
 
-Full roadmap: `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\MESL ROADMAP.md` (section 8).
+Full study order: [[Topic Web Roadmap]].

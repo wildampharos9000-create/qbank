@@ -8,6 +8,7 @@ status: reference
 
 > [!tip] Start here
 > New to this setup, or forgot how it works? [[How To Use This Vault]].
+> [[Topic Web Roadmap]] is the live study order across all 42 board courses (every topic ordered by what it `needs:`).
 > [[Study Tracker.base|Study Tracker]] is the filterable view of every note. This page is the hand-written map.
 > [[Scratchpad]] is disposable working space.
 
@@ -17,22 +18,20 @@ Four group folders at the top of the vault: the three board groups, named in ful
 
 | Group | Folder | Entry points |
 |---|---|---|
-| Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) | `Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/` | [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/MESL ROADMAP|MESL ROADMAP]] (18 subjects) |
-| Power and Industrial Plant Engineering (PIPE) | `Power and Industrial Plant Engineering (PIPE)/` | [[Power and Industrial Plant Engineering (PIPE)/PIPE ROADMAP|PIPE ROADMAP]] · [[Power Plant Engineering Overview|Power Plant Engineering]] (12 subjects) |
-| Machine Design, Materials and Shop Practice (MDSP) | `Machine Design, Materials and Shop Practice (MDSP)/` | [[Machine Design, Materials and Shop Practice (MDSP)/MDSP ROADMAP|MDSP ROADMAP]] · [[Machine Design 1 Overview|Machine Design 1]] (12 subjects) |
+| Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) | `Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/` | [[MESL Topic Web]] · [[General Mathematics Overview|General Mathematics]] (18 subjects) |
+| Power and Industrial Plant Engineering (PIPE) | `Power and Industrial Plant Engineering (PIPE)/` | [[PIPE Topic Web]] · [[Power Plant Engineering Overview|Power Plant Engineering]] (12 subjects) |
+| Machine Design, Materials and Shop Practice (MDSP) | `Machine Design, Materials and Shop Practice (MDSP)/` | [[MDSP Topic Web]] · [[Machine Design 1 Overview|Machine Design 1]] (12 subjects) |
 | Other Subjects | `Other Subjects/` | labs, OJT, Research, Project Study, Technopreneurship |
 
-- [[ME BOARDS - Master Topic Index]]: the ladder every folder name follows
+- [[ME BOARDS - Master Topic Index]]: all 42 board-review subjects by semester
 
-Every course folder is laid out the same way (since 2026-11-24):
+Every course folder is laid out the same way (since 2026-12-06):
 
 | Part | What is in it |
 |---|---|
-| `N.0 Course Overview` | first file in the folder: description, units, prerequisites, the reading-pack list and the topic list (`N` is the group's ladder code: `M1A`–`M6` for MESL, `P1`–`P5B` for PIPE, `D1`–`D6` for MDSP) |
-| `N.1`, `N.2`, ... | the reading packs (or numbered topic notes), straight in the course folder, in study order (e.g. `M1A.1`, `P1.1`, `D5A.1`); each pack carries its own formula sheet as Appendix A (no standalone formula sheets) |
-| `Notes/` | topic notes, concept notes and question-bank cross-reference notes, where a course still has them |
-| `Images/` | every picture the course's notes show |
-| `Reference/` | book notes and corrections registers, where a course has them |
+| `<Course> Overview.md` | first file in the folder: description, units, prerequisites, the reading-pack list and the topic list |
+| `<Title>.md` | the reading packs in plain-title filenames, straight in the course folder, linked into the Topic Web by their `needs:` front matter; each pack carries its own formula sheet as Appendix A |
+| `Images/` | every picture the course's notes show (`.webp` / `.png`) |
 
 Reviewers and lesson drills belong to the phone app and are kept outside the vault, in `QBANK\QBank App\study\<course>\`.
 

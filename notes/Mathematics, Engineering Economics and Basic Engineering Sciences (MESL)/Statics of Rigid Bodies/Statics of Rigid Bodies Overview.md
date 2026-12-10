@@ -56,4 +56,4 @@ Each pack's Board-Exam Solving Guide gives the three-minute route for its proble
 ## Related courses and boundaries
 Hands on to [[Mechanics of Deformable Bodies Overview|Mechanics of Deformable Bodies]] (internal forces, shear and moment diagrams, area moments of inertia) and [[Dynamics of Rigid Bodies Overview|Dynamics of Rigid Bodies]] (free-body diagrams, friction, mass moment of inertia, virtual work).
 
-Full roadmap: `READINGS\Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)\MESL ROADMAP.md` (section 9).
+Full study order: [[Topic Web Roadmap]].

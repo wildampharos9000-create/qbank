@@ -60,4 +60,4 @@ Topics that start here and continue in another course:
 - Systems of equations and small determinants are here; matrix theory and eigenvalues are [[Advanced Engineering Mathematics Overview|Advanced Engineering Mathematics]], as is complex analysis.
 - Finite progressions are here; convergence of infinite series is Calculus 2.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (sections 1 to 4).
+Full study order: [[Topic Web Roadmap]].

@@ -63,4 +63,4 @@ Each pack's Board-Exam Solving Guide gives the three-minute route for its proble
 - Physics-level heat and thermodynamics come first in [[Heat, Kinetic Theory, and Thermodynamics (Physics Level)]].
 - A corrections register for the Capote and Mandawe book is in `Reference\Capote and Mandawe - Corrections Register.md`.
 
-Full roadmap: `READINGS\Power and Industrial Plant Engineering (PIPE)\PIPE ROADMAP.md` (sections 1.1 to 1.6).
+Full study order: [[Topic Web Roadmap]].

@@ -7,7 +7,7 @@ generated: topic_web
 
 Every topic placed after the topics it needs. Built by `QBank App\tools\topic_web.py` from the `needs:` list in each reading pack and from `QBANK\TOPIC WEB.md` (topics with no pack yet). Do not edit by hand: change a pack's `needs:` and run the program again.
 
-Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.
+Level 0 needs nothing in the vault. A topic's level is one more than the highest level among the topics it needs, so anything on one level can be read once the levels above it are done. By board group: [[MESL Topic Web]] · [[PIPE Topic Web]] · [[MDSP Topic Web]].
 
 Placed: 210 topics (210 with a pack, 0 planned). Packs not placed yet (no `needs:`): 0.
 

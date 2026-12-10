@@ -48,27 +48,26 @@ Restart Obsidian. You should land on Home + Scratchpad every time.
 
 ```
 Home.md                  <- the map. Start here.
+Topic Web Roadmap.md     <- live study order across all 42 courses (built from `needs:`)
 Study Tracker.base       <- the filterable database view
 Scratchpad.md            <- working space, disposable
 ME BOARDS - Master Topic Index.md
-(topic ladder: QBANK\TOPIC OUTLINE.md, outside the vault; course folder names follow it)
+(topic outline: QBANK\TOPIC OUTLINE.md, outside the vault; course folder names follow it)
 
 Power and Industrial Plant Engineering (PIPE)/                             <- board group (board-subject: PIPE)
 Machine Design, Materials and Shop Practice (MDSP)/                        <- board group (board-subject: MD)
 Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/  <- board group (board-subject: MESL)
 Other Subjects/          <- curriculum courses outside the board groups: labs, OJT, Project Study, Research
   <Course>/              <- the same layout in every course
-    N.0 Course Overview.md   <- first file: description, reading-pack list, topic list
-    N.1 ..., N.2 ...         <- the reading packs, in study order (formulas in each pack's Appendix A)
-    Notes/               <- topic, concept and cross-reference notes, where a course still has them
+    <Course> Overview.md <- first file: description, reading-pack list, topic list
+    <Title>.md           <- the reading packs, in plain-title filenames with `needs:` links (formulas in Appendix A)
     Images/              <- every picture
-    Reference/           <- book notes, corrections registers
 
 (reviewers and lesson drills for the phone app are not in the vault:
  they live in QBANK\QBank App\study\<course>\)
 
 _templates/              <- skeletons for new notes
-(old versions and the retired primers go to Desktop\ME REVIEW\_Archive, not into the vault;
+(old versions and the retired roadmaps/primers go to Desktop\ME REVIEW\_Archive, not into the vault;
  the tutor projects are in Desktop\ME REVIEW\TUTORS)
 ```
 
@@ -138,11 +137,11 @@ Bookmark `Home.md`, `Study Tracker.base`, and the course overviews you use most 
 ## 6. Adding new material
 
 1. **Pick the group and course.** Board courses go in their group; other curriculum courses in `Other Subjects`.
-2. **Put it in the right part of the course folder:** reading packs straight in the course folder (numbered `N.x Title`), other notes in `Notes/`, pictures in `Images/`, book notes in `Reference/`.
-3. **Insert the template** and fill the frontmatter. Don't skip this.
-4. **Link it from the course's `N.0 Course Overview`** so it's reachable by hand, not just by search.
+2. **Put it in the right part of the course folder:** reading packs straight in the course folder with a plain title (`<Title>.md`), pictures in `Images/`.
+3. **Insert the template** and fill the frontmatter (including `needs:` links for the Topic Web). Don't skip this.
+4. **Link it from the course's `<Course> Overview.md`** and rebuild `Topic Web Roadmap.md` (`QBank App\tools\topic_web.py`).
 
-On images: attachments now land beside the note that uses them. Embeds are wikilinks (`![[name.png]]`), which Obsidian resolves by filename across the whole vault, so moving a note doesn't break its pictures. **The exception is the 3-Day Steam pack**, which uses relative `images/` links — that note and its folder must move together or the figures break.
+On images: attachments land in each course's `Images/` folder. Embeds are wikilinks (`![[name.webp]]`), which Obsidian resolves by filename across the whole vault, so moving a note doesn't break its pictures.
 
 ---
 

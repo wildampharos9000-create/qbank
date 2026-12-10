@@ -49,4 +49,4 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 - Already covered earlier and not repeated: determinants and complex number forms ([[General Mathematics Overview|General Mathematics]]), partial derivatives ([[Calculus 1 Overview|Calculus 1]]), multiple integrals ([[Calculus 2 Overview|Calculus 2]]), Laplace transforms and numerical ODE methods ([[Differential Equations Overview|Differential Equations]]).
 - The CHED description names matrices, vectors and complex numbers; the roadmap places them in 8.1, 8.2 and 8.5.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 8).
+Full study order: [[Topic Web Roadmap]].

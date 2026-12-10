@@ -1,11 +1,8 @@
 # ME BOARDS - Master Topic Index
 
-All 42 curated board-review subjects in curriculum order across the three Philippine ME Board Exam pipelines (**MESL**, **PIPE**, **MDSP**).
+All 42 curated board-review subjects in curriculum order across the three Philippine ME Board Exam groups (**MESL**, **PIPE**, **MDSP**).
 
-Each group has its own prerequisite-based ladder starting from the base subject upward (with `A, B, C...` for branching successors and standalone subjects at their curriculum level):
-- **MESL spine (`M`):** [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/MESL ROADMAP|MESL ROADMAP]] (18 subjects: `M1A`–`M6`)
-- **PIPE spine (`P`):** [[Power and Industrial Plant Engineering (PIPE)/PIPE ROADMAP|PIPE ROADMAP]] (12 subjects: `P1`–`P5B`)
-- **MDSP spine (`D`):** [[Machine Design, Materials and Shop Practice (MDSP)/MDSP ROADMAP|MDSP ROADMAP]] (12 subjects: `D1`–`D6`)
+For the live prerequisite study order across all 210 topics, use [[Topic Web Roadmap]].
 
 ---
 
@@ -29,7 +26,7 @@ Each group has its own prerequisite-based ladder starting from the base subject 
 
 ## 2nd Year - 2nd Semester
 
-- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Advanced Engineering Mathematics/Advanced Engineering Mathematics Overview|Advanced Mathematics for ME]] (MESL)
+- [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Advanced Mathematics for ME/Advanced Mathematics for ME Overview|Advanced Mathematics for ME]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Basic Electrical Engineering/Basic Electrical Engineering Overview|Basic Electrical Engineering]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Computer Fundamentals and Programming/Computer Fundamentals and Programming Overview|Computer Fundamentals and Programming]] (MESL)
 - [[Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)/Engineering Data Analysis/Engineering Data Analysis Overview|Engineering Data Analysis]] (MESL)

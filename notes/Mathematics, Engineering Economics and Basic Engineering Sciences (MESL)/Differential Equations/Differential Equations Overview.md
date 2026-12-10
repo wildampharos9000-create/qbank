@@ -50,4 +50,4 @@ Counts are from `QBANK\TOPIC OUTLINE.md` (2026-11-28).
 - Needs from [[Calculus 2 Overview|Calculus 2]]: integration techniques, partial fractions, improper integrals, Gamma function and power series.
 - Hands on to [[Advanced Engineering Mathematics Overview|Advanced Engineering Mathematics]]: Fourier series and transforms, all PDEs, the Z-transform and other numerical methods.
 
-Full roadmap: `QBANK\_CONTEXT\ROADMAP-ENGINEERING-MATH.md` (section 7).
+Full study order: [[Topic Web Roadmap]].
