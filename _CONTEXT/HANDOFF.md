@@ -5,7 +5,7 @@ This is the single live context, status, open-items, and handoff document for Jo
 ## 1. Session Lock and Links
 
 - **Who is working now:** nobody
-- **Last updated:** 2026-12-08 18:24 by Antigravity (Gemini 4 Hydrogen)
+- **Last updated:** 2026-12-10 18:19 by Antigravity (Gemini 4 Hydrogen)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
   - `wildampharos9000-create/qbank` (private, main project, branch `main`)
@@ -34,7 +34,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 | `STATE.md` | Auto-rewritten by `QBank App\tools\context.py` at every sync (bank counts, app version, file md5s). Never edit by hand. |
 | `TOPIC WEB.md` (in `QBANK\`) | Planned topics for unwritten courses with their `needs:` lists; feeds `QBank App\tools\topic_web.py` -> `READINGS\Topic Web Roadmap.md` (replaces `WRITING-LADDER.md`, which is superseded as of 2026-12-06). |
 | `DECISIONS.md` | Standing technical decisions and domain rules (dated entries; newer wins). |
-| `CONTENT-TYPES.md`, `ROADMAP-ENGINEERING-MATH.md` | Active writing guides for reading packs. |
+| `CONTENT-TYPES.md` | Active writing guide for reading packs. |
 | `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
 | `ANTIGRAVITY-HANDOVER\` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
 
@@ -148,6 +148,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - **Workbook safety:** Only the main session writes `MASTER Question Bank.xlsx` (one tool at a time, Excel closed, via `add_cards.py`, `apply_verdicts.py`, or `apply_tags.py`).
 
 ### Notes for the other tool
+- **2026-12-10 (Antigravity):** Archived the 3 old group roadmaps (`MDSP ROADMAP.md`, `MESL ROADMAP.md`, `PIPE ROADMAP.md`), `WRITING-LADDER.md`, `ROADMAP-ENGINEERING-MATH.md`, and `tools\writing_ladder.py` to `_Archive\Old-Roadmaps-2026-12-10\`. Updated `READINGS\Home.md`, `How To Use This Vault.md`, `ME BOARDS - Master Topic Index.md`, and 9 Course Overviews to point to `Topic Web Roadmap.md` instead of the old roadmaps/ladder codes. Rebuilt `topic_web.py` (210/210), `qbank_lint.py` (0 hard violations), `build-data.js`, and `test-logic.js` (ALL PASS).
 - **2026-12-08 (Antigravity):** **All Gemini Spark drafts and 4-priority-subject retrofits reviewed, filed, and synced live (`20261208-160407`).** Added new project skills `reading-pack-review` and `reading-pack-retrofit` in `QBank App\skills\`. Filed all 52 new planned-topic packs (46 on 2026-12-07 + 6 on 2026-12-08) and all 39 priority retrofits (8 MD1, 14 MD2, 15 PPE, 2 IPE + drills) into `READINGS\` and `QBank App\study\`. Fixed `topic_web.py` (`:`/`-` normalization) and merged the two duplicate MESL folders (`Advanced Engineering Mathematics` -> `Advanced Mathematics for ME`, `ME Laws, Contracts, and Ethics` -> `ME Laws, Ethics, Codes and Standards`); `Topic Web Roadmap.md` is now **210/210 topics placed, 0 planned, 0 missing needs, 0 loops**. Note: `build-data.js` flags `pack image not found` on some `.webp` image links in 5 MD1 packs (`Cotter and Knuckle Joints`, `Keys and Couplings`, `Mechanical Springs`, `Shaft Design`, `Variable Stresses and Fatigue`) and 2 PPE packs (`Power Plant Economics`, `Variable Load Problems`) whose files in `Images\` are still `.png` or differently named — worth checking next.
 - **2026-12-07 (Antigravity):** **Gemini Spark (`Task` mode) cloud reading-pack pipeline set up on Google Drive (`H:\My Drive\GEMINI-READING-PACKS-BUNDLE`, local copy at `Desktop\ME REVIEW\GEMINI-READING-PACKS-BUNDLE`).**
   - Bundle layout: `01-READING-PACKS\` (159 packs + figures + `Topic Web Roadmap.md`), `02-SKILLS\` (`reading-pack-builder`, `declauding`, `agents/study-writer.md`, `agents/qbank-textbook.md`, `.zip` packages), `03-CONTEXT-AND-RULES\` (`CLAUDE.md`, `AGENTS.md`, `HANDOFF.md`, `DECISIONS.md`, `CONTENT-TYPES.md`, `TOPIC WEB.md`, `TOPIC OUTLINE.md`, `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`), `04-SOURCES\` (full copy of `SOURCES\`), `05-DRAFTS\` (output drop folder), `README-START-HERE.md`, and `QUEUE.md`.
