@@ -41,6 +41,11 @@ VAULT = ROOT / "READINGS"
 PLANNED = QBANK / "TOPIC WEB.md"
 OUT_MD = VAULT / "Topic Web Roadmap.md"
 OUT_JSON = APP / "topic-web" / "order.json"
+GROUP_FILES = {
+    "MESL": VAULT / "Mathematics, Engineering Economics and Basic Engineering Sciences (MESL)" / "MESL Topic Web.md",
+    "PIPE": VAULT / "Power and Industrial Plant Engineering (PIPE)" / "PIPE Topic Web.md",
+    "MDSP": VAULT / "Machine Design, Materials and Shop Practice (MDSP)" / "MDSP Topic Web.md",
+}
 
 CODE = re.compile(r"^[MPD]\d+[A-Z]?\.\d+ ")
 GROUPS = {"MESL": "MESL", "PIPE": "PIPE", "MD": "MDSP", "MDSP": "MDSP"}
@@ -161,42 +166,55 @@ def link(n):
     return f"[[{n['stem']}]]" if n["written"] else n["title"]
 
 
-def render(by_key, placed, level, order, missing, cycle, unplaced):
-    nxt = [k for k in order if not placed[k]["written"]
+def render(by_key, placed, level, order, missing, cycle, unplaced, group=None):
+    sub_order = [k for k in order if not group or placed[k]["group"] == group]
+    sub_unplaced = [n for n in unplaced if not group or n["group"] == group]
+    nxt = [k for k in sub_order if not placed[k]["written"]
            and all(key(x) in by_key and by_key[key(x)]["written"] for x in placed[k]["needs"])]
-    L = ["---", "type: index", "generated: topic_web", "---", "", "# Topic Web Roadmap", "",
+    title = f"{group} Topic Web" if group else "Topic Web Roadmap"
+    L = ["---", "type: index", "generated: topic_web", "---", "", f"# {title}", "",
          "Every topic placed after the topics it needs. Built by `QBank App\\tools\\topic_web.py` "
          "from the `needs:` list in each reading pack and from `QBANK\\TOPIC WEB.md` (topics with "
-         "no pack yet). Do not edit by hand: change a pack's `needs:` and run the program again.", "",
-         "Level 0 needs nothing in the vault. A topic's level is one more than the highest level "
-         "among the topics it needs, so anything on one level can be read once the levels above "
-         "it are done. Board groups (MESL, PIPE, MDSP) are shown only for grouping.", ""]
-    written = sum(1 for k in placed if placed[k]["written"])
-    L += [f"Placed: {len(placed)} topics ({written} with a pack, {len(placed) - written} planned). "
-          f"Packs not placed yet (no `needs:`): {len(unplaced)}.", ""]
+         "no pack yet). Do not edit by hand: change a pack's `needs:` and run the program again.", ""]
+    if group:
+        L += [f"Showing **{group}** topics only (using their global prerequisite levels, including "
+              f"cross-group prerequisites). Full cross-subject map: [[Topic Web Roadmap]].", ""]
+    else:
+        L += ["Level 0 needs nothing in the vault. A topic's level is one more than the highest level "
+              "among the topics it needs, so anything on one level can be read once the levels above "
+              "it are done. By board group: [[MESL Topic Web]] · [[PIPE Topic Web]] · [[MDSP Topic Web]].", ""]
+    written = sum(1 for k in sub_order if placed[k]["written"])
+    L += [f"Placed: {len(sub_order)} topics ({written} with a pack, {len(sub_order) - written} planned). "
+          f"Packs not placed yet (no `needs:`): {len(sub_unplaced)}.", ""]
     if nxt:
         L += ["## Next to write", "", "Planned topics whose needs all have packs:", ""]
         L += [f"- **{placed[k]['title']}** ({placed[k]['course']})" for k in nxt[:10]] + [""]
     cur = None
-    for k in order:
+    for idx, k in enumerate(sub_order):
         n = placed[k]
         if level[k] != cur:
             cur = level[k]
-            L += [f"## Level {cur}", "", "| Topic | Course | Group | Needs | Pack |", "|---|---|---|---|---|"]
+            if group:
+                L += [f"## Level {cur}", "", "| Topic | Course | Needs | Pack |", "|---|---|---|---|"]
+            else:
+                L += [f"## Level {cur}", "", "| Topic | Course | Group | Needs | Pack |", "|---|---|---|---|---|"]
         needs = ", ".join(link(by_key[key(x)]) if key(x) in by_key else f"{x} (not found)"
                           for x in n["needs"]) or "nothing"
-        L.append(f"| {link(n)} | {n['course']} | {n['group']} | {needs} | {'yes' if n['written'] else 'planned'} |")
-        if k == order[-1] or level[order[order.index(k) + 1]] != cur:
+        if group:
+            L.append(f"| {link(n)} | {n['course']} | {needs} | {'yes' if n['written'] else 'planned'} |")
+        else:
+            L.append(f"| {link(n)} | {n['course']} | {n['group']} | {needs} | {'yes' if n['written'] else 'planned'} |")
+        if idx == len(sub_order) - 1 or level[sub_order[idx + 1]] != cur:
             L.append("")
-    if unplaced:
+    if sub_unplaced:
         L += ["## Not placed yet", "", "Packs with no `needs:` list yet, by course:", ""]
         by_c = {}
-        for n in unplaced:
+        for n in sub_unplaced:
             by_c.setdefault(n["course"], []).append(n)
         for c in sorted(by_c):
             L.append(f"- **{c}**: " + ", ".join(link(n) for n in sorted(by_c[c], key=lambda n: (n["num"], n["title"]))))
         L.append("")
-    if missing or cycle:
+    if not group and (missing or cycle):
         L += ["## Problems", ""]
         L += [f"- {t} needs {x}, which is neither a pack nor a planned topic" for t, x in missing]
         L += [f"- Loop in needs: {placed[k]['title']}" for k in sorted(cycle)]
@@ -240,6 +258,10 @@ def main():
     by_key, placed, level, order, missing, cycle, unplaced = res
     if "--check" not in sys.argv:
         OUT_MD.write_text(text + "\n", encoding="utf-8")
+        for g, path in GROUP_FILES.items():
+            g_text, _ = render(*res, group=g)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(g_text + "\n", encoding="utf-8")
         OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
         OUT_JSON.write_text(json.dumps({"order": [placed[k]["stem"] for k in order if placed[k]["written"]]},
                                        indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
