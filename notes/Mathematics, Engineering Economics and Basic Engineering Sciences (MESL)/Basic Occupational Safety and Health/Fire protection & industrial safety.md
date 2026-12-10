@@ -31,14 +31,16 @@ sources:
 status: unread
 board-subject: MESL
 semester: 4th Year - 2nd Semester
-needs:
-  - "[[Combustion and Flue Gas Analysis]]"
-  - "[[Piping Systems]]"
 tags:
   - Fire-protection-and-industrial-safety
   - Fire-protection
   - Industrial-safety
   - Basic-Occupational-Safety-and-Health
+needs:
+  - "[[OSH legislation, HIRAC & industrial hygiene]]"
+  - "[[Energy, Thermochemistry, and Chemical Thermodynamics]]"
+  - "[[Fluid Statics]]"
+  - "[[Hand tools & bench work]]"
 ---
 
 # Fire protection & industrial safety

@@ -31,8 +31,10 @@ tags:
   - cop
 semester: 2nd Year - 2nd Semester
 needs:
+  - "[[Properties of Pure Compressible Substances]]"
+  - "[[First Law for Open Systems (Control Volumes)]]"
   - "[[The Second Law of Thermodynamics]]"
-  - "[[Thermodynamic Properties and Processes of Gases and Vapors]]"
+  - "[[Entropy]]"
 ---
 
 # Refrigeration and Heat Pump Cycles

@@ -35,7 +35,9 @@ tags:
 semester: 3rd Year - 2nd Semester
 needs:
   - "[[Turbomachinery Fundamentals]]"
-  - "[[Thermodynamic Properties and Processes of Gases and Vapors]]"
+  - "[[Equations of State; Ideal and Real Gases]]"
+  - "[[First Law for Open Systems (Control Volumes)]]"
+  - "[[Entropy]]"
 ---
 
 # Compressors

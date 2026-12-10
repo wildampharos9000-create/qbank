@@ -42,7 +42,8 @@ tags:
 semester: 3rd Year - 2nd Semester
 needs:
   - "[[Hydrocarbons, Engineering Materials, and Fuels]]"
-  - "[[Thermodynamic Properties and Processes of Gases and Vapors]]"
+  - "[[Equations of State; Ideal and Real Gases]]"
+  - "[[Energy, Work, Heat, and the First Law for Closed Systems]]"
 ---
 
 # Fuels and Their Properties

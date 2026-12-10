@@ -41,7 +41,9 @@ tags:
   - Air-standard-analysis
 semester: 2nd Year - 2nd Semester
 needs:
-  - "[[Thermodynamic Properties and Processes of Gases and Vapors]]"
+  - "[[Equations of State; Ideal and Real Gases]]"
+  - "[[First Law for Open Systems (Control Volumes)]]"
+  - "[[Entropy]]"
 ---
 
 # Gas Power Cycles

@@ -28,8 +28,6 @@ sources:
 status: unread
 board-subject: MESL
 semester: 4th Year - 2nd Semester
-needs:
-  - "[[Fire protection & industrial safety]]"
 tags:
   - OSH-legislation-HIRAC-and-industrial-hygiene
   - RA-11058
@@ -37,6 +35,9 @@ tags:
   - Industrial-hygiene
   - LOTO
   - Basic-Occupational-Safety-and-Health
+needs:
+  - "[[ME laws, codes & professional practice]]"
+  - "[[Chemical Equations, Stoichiometry, Gases, and Solutions]]"
 ---
 
 # OSH legislation, HIRAC & industrial hygiene
