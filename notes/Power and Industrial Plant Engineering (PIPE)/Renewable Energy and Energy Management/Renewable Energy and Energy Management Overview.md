@@ -33,7 +33,21 @@ This course carries PIPE roadmap section 10. The planned packs follow the roadma
 | 10.7 | Energy management, auditing and building conservation |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Energy storage & grid integration]]
+2. [[Energy resources & Philippine framework]]
+3. [[Solar energy engineering]]
+4. [[Wind energy engineering]]
+5. [[Energy management & auditing]]
+6. [[Micro-hydro, geothermal, biomass & ocean energy]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Facility Utility Billing, Power Factor Correction, and Thermal Energy Baselines** | needs: [[Power transmission & distribution]], [[Evaluating Engineering Alternatives]], [[Introduction to Power Plants]]
+
+**Optional further reading:**
+- **Green Hydrogen Electrolyzers, Ammonia Carriers, and Power-to-X Systems (optional)** | needs: [[Energy storage & grid integration]]
+- **Microgrid Dispatch Optimization, Net Metering, and Philippine WESM Market Operations (optional)** | needs: [[Energy storage & grid integration]], [[Energy management & auditing]]
 
 ## How it shows up on the board exam
 The question bank has no cards filed under this course yet.

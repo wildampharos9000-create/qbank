@@ -52,6 +52,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 
 Lesson drills for these packs (the phone app's Drill tab) are in `QBANK\QBank App\study\Power Plant Engineering\`.
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Boiler Water Treatment, Deaeration, Blowdown, and Steam Purity Control** | needs: [[Water and Environmental Chemistry]], [[Steam Generators (Boilers)]]
+
+**Optional further reading:**
+- **Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)** | needs: [[Steam Generators (Boilers)]], [[Steam Prime Movers (Nozzles, Turbines and Engines)]]
+- **Grid Stability, Governor Droop, Black-Start Procedures, and Dispatch Economics (optional)** | needs: [[Power Plant Economics]], [[Power transmission & distribution]]
+- **Carbon Capture, Utilization, and Storage (CCUS) in Thermal Power Plants (optional)** | needs: [[Combined Cycle Power Plants]]
+
 ## How it shows up on the board exam
 This course carries the largest share of the PIPE question bank (about 1,860 cards). The bank topics, largest first:
 

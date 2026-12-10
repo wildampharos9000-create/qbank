@@ -42,6 +42,15 @@ Each pack reads top to bottom and ends with self-checks, a 3-Minute Solving Guid
 | 8 | [[Unit Operations and Industrial Process Equipment]] | Crushers, mills, cyclones, baghouses, filters, mixers, dryers, evaporators, columns, silos |
 | 9 | [[Major Process Industries and Industrial Plants]] | Cement, iron and steel, sugar milling and bagasse CHP, pulp and paper, food, glass, petrochemicals |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Industrial Steam Distribution, Steam Traps, Flash Recovery, and Condensate Return** | needs: [[Piping Systems]], [[Properties of Pure Compressible Substances]]
+
+**Optional further reading:**
+- **Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)** | needs: [[Piping Systems]], [[Combined Loadings and Thin-Walled Pressure Vessels]]
+- **Reliability-Centered Maintenance (RCM), Root Cause Failure Analysis, and Turnaround Planning (optional)** | needs: [[Industrial Energy Management and Maintenance Engineering]]
+
 ## How it shows up on the board exam
 The question bank holds about 511 cards for this course. Bank topics, largest first:
 

@@ -20,7 +20,20 @@ Kinematics and kinetics of particles and rigid bodies: Newton's laws of motion, 
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Kinematics of particles]]
+2. [[Kinetics, work-energy & momentum]]
+3. [[Rotation & rigid-body dynamics]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Particle Kinetics - Work, Energy, Power, and Conservation** | needs: [[Kinematics of particles]], [[Work, Energy, Power, and Linear Momentum]]
+- **Linear and Angular Impulse, Momentum, and Impact (Coefficient of Restitution)** | needs: [[Particle Kinetics - Work, Energy, Power, and Conservation]]
+- **Planar Kinematics of Rigid Bodies - Instantaneous Centers and Relative Motion** | needs: [[Kinematics of particles]], [[Rotational Motion, Static Equilibrium, Elasticity, and Gravitation]]
+
+**Optional further reading:**
+- **Gyroscopic Motion and 3D Euler Equations of Rigid Bodies (optional)** | needs: [[Rotation & rigid-body dynamics]]
+- **Lagrangian and Hamiltonian Analytical Mechanics (optional)** | needs: [[Rotation & rigid-body dynamics]], [[Partial Differentiation]]
 
 ## How it shows up on the board exam
 The question bank holds about 730 cards for this course. Bank topics, largest first:

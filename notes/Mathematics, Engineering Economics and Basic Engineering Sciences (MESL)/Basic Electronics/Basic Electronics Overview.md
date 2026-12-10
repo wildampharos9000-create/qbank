@@ -19,7 +19,17 @@ Electronic devices and circuits: PN junction diode (LED, Zener), rectifier circu
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Electronics & instrumentation devices]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)** | needs: [[Electrical fundamentals & circuits]]
+- **Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates** | needs: [[Semiconductor Diodes, Rectifiers, Power Supplies, and Transistors (BJT and FET)]]
+
+**Optional further reading:**
+- **Switched-Mode Power Supplies and Inverter Topologies (optional)** | needs: [[Operational Amplifiers, Thyristors (SCR and TRIAC), and Digital Logic Gates]]
+- **Printed Circuit Board Layout, EMI Shielding, and Sensor Wiring Noise (optional)** | needs: [[Electronics & instrumentation devices]]
 
 ## How it shows up on the board exam
 The question bank holds about 31 cards for this course. Bank topics, largest first:

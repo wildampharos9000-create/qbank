@@ -32,6 +32,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 1 | [[Fuels and Their Properties]] | Fuel classes, coal analyses, liquid fuels and API gravity, gaseous fuels, heating value |
 | 2 | [[Combustion and Flue Gas Analysis]] | Combustion reactions, theoretical and excess air, Orsat analysis, dew point, energy of combustion, pollution control |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Thermochemistry of Reacting Systems, Heating Values, and Adiabatic Flame Temperature** | needs: [[Fuels and Their Properties]], [[Energy, Thermochemistry, and Chemical Thermodynamics]], [[First Law for Open Systems (Control Volumes)]]
+- **Industrial Burners, Solid-Liquid-Gas Firing Systems, and Flue-Gas Emission Control** | needs: [[Combustion and Flue Gas Analysis]]
+
+**Optional further reading:**
+- **Chemical Kinetics of Flame Propagation, Detonation, and Knocking (optional)** | needs: [[Thermochemistry of Reacting Systems, Heating Values, and Adiabatic Flame Temperature]]
+- **Hydrogen, Ammonia, and Synthetic Low-Carbon Fuel Combustion (optional)** | needs: [[Industrial Burners, Solid-Liquid-Gas Firing Systems, and Flue-Gas Emission Control]]
+
 ## How it shows up on the board exam
 The question bank holds about 488 cards for this course. Bank topics, largest first:
 

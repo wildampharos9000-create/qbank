@@ -19,7 +19,18 @@ Theory and application of mechanical vibrations: free vibration of single-degree
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Vibrations]]
+2. [[SDOF, MDOF, continuous & diagnostics]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Forced SDOF Vibration, Transmissibility, Isolation, and Shaft Critical Speed** | needs: [[Vibrations]]
+- **Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics** | needs: [[Forced SDOF Vibration, Transmissibility, Isolation, and Shaft Critical Speed]], [[Advanced math- matrices, vectors & complex numbers]]
+
+**Optional further reading:**
+- **Rotordynamics, Campbell Diagrams, and Oil-Whip Instability (optional)** | needs: [[Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics]]
+- **Experimental Modal Testing, Accelerometer Signal Processing, and Acoustic Emissions (optional)** | needs: [[Multi-DOF Modal Analysis, Tuned Vibration Absorbers, and Machinery Fault Diagnostics]]
 
 ## How it shows up on the board exam
 The question bank holds about 35 cards for this course. Bank topics, largest first:

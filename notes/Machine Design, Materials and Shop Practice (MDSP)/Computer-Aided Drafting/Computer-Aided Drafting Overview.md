@@ -19,7 +19,18 @@ Introduction to 2D and 3D CAD (AutoCAD, SolidWorks, or equivalent): basic and ad
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[2D CAD fundamentals]]
+2. [[3D parametric & assembly modeling]]
+3. [[Specialized CAD & GD&T]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Production Drawing Generation, Bill of Materials (BOM), and PDM Revision Control** | needs: [[3D parametric & assembly modeling]], [[Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings]]
+
+**Optional further reading:**
+- **Generative Design, Topology Optimization, and Lattice Modeling (optional)** | needs: [[Specialized CAD & GD&T]]
+- **Reverse Engineering with 3D Laser Scanning and Point-Cloud Mesh Surfacing (optional)** | needs: [[Specialized CAD & GD&T]]
 
 ## How it shows up on the board exam
 The question bank has no cards filed under this course yet.

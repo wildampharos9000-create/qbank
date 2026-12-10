@@ -35,6 +35,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 7 | [[External Flow, Boundary Layers, Drag and Lift]] | Boundary layers, drag on plates, cylinders and spheres, terminal velocity, lift and airfoils |
 | 8 | [[Open Channel Flow and Flow Measurement]] | Manning and Chezy, critical depth, hydraulic jump, pitot, venturi, orifices and tanks, weirs |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Linear and Angular Momentum in Control Volumes (Jets, Vanes, and Pipe Bends)** | needs: [[Fluid Kinematics, Bernoulli, Energy and Momentum]]
+
+**Optional further reading:**
+- **Water Hammer, Pressure Surge Transients, and Slurry-Two-Phase Pipe Flow (optional)** | needs: [[Pipe Flow, Losses and Networks]]
+- **Computational Fluid Dynamics (CFD) Discretization and Turbulence Modeling (optional)** | needs: [[External Flow, Boundary Layers, Drag and Lift]], [[Fourier analysis, PDEs & numerical methods]]
+
 ## How it shows up on the board exam
 The question bank holds about 764 cards for this course. Bank topics, largest first:
 

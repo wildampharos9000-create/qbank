@@ -19,7 +19,18 @@ Statistical methods for engineering: probability theory, discrete and continuous
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Probability & statistics]]
+2. [[Statistical inference, regression & DOE]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Combinatorics - Permutations, Combinations, and Counting Principles** | needs: [[Algebra and Equations]], [[Sequences, Series, and Progressions]]
+- **Random Variables and Discrete-Continuous Probability Distributions** | needs: [[Probability & statistics]], [[Foundations of Integration]]
+
+**Optional further reading:**
+- **Bayesian Inference, Markov Chains, and Monte Carlo Simulation (optional)** | needs: [[Random Variables and Discrete-Continuous Probability Distributions]], [[Statistical inference, regression & DOE]]
+- **Weibull Reliability Modeling and Survival Analysis of Machine Parts (optional)** | needs: [[Statistical inference, regression & DOE]]
 
 ## How it shows up on the board exam
 The question bank holds about 503 cards for this course. Bank topics, largest first:

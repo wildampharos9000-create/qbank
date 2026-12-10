@@ -2,7 +2,7 @@
 
 All 42 curated board-review subjects in curriculum order across the three Philippine ME Board Exam groups (**MESL**, **PIPE**, **MDSP**).
 
-For the live prerequisite study order across all 210 topics, use [[Topic Web Roadmap]].
+For the live prerequisite study order across all 376 topics (210 written, 79 required planned, 87 optional), use [[Topic Web Roadmap]].
 
 ---
 

@@ -34,7 +34,24 @@ This course carries roadmap section 7, Ordinary Differential Equations. The plan
 | 7.9 Numerical Methods for ODEs | Euler, Heun, Runge-Kutta |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[ODE Fundamentals and Qualitative Analysis]]
+2. [[First-Order ODEs]]
+3. [[Numerical Methods for ODEs]]
+4. [[Applications of First-Order ODEs]]
+5. [[Higher-Order Linear ODEs]]
+6. [[Applications of Higher-Order ODEs]]
+7. [[Laplace Transforms]]
+8. [[Series Solutions and Special Functions]]
+9. [[Systems of ODEs]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Formation of ODEs by Elimination of Arbitrary Constants and Orthogonal Trajectories** | needs: [[ODE Fundamentals and Qualitative Analysis]]
+
+**Optional further reading:**
+- **Nonlinear Dynamics, Phase Portraits, Bifurcations, and Chaos (optional)** | needs: [[Systems of ODEs]]
+- **Perturbation Methods and Asymptotic Approximations in Mechanics (optional)** | needs: [[Series Solutions and Special Functions]]
 
 ## How it shows up on the board exam
 The question bank holds about 301 cards for this course. Bank topics, largest first:

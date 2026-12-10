@@ -43,6 +43,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 8 | [[Entropy]] | Clausius inequality, T-s and h-s diagrams, isentropic efficiency, exergy (Cengel Ch. 7, 8) |
 | 9 | [[Thermodynamic Properties and Processes of Gases and Vapors]] | ALCO board problems: gas processes, specific heats and mixing, wet steam, Carnot and Otto |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Exergy, Availability, Irreversibility, and Second-Law Efficiency** | needs: [[Entropy]], [[First Law for Open Systems (Control Volumes)]]
+
+**Optional further reading:**
+- **Statistical Thermodynamics and Microscopic Origins of Entropy (optional)** | needs: [[Entropy]], [[Probability & statistics]]
+- **Non-Equilibrium Thermodynamics and Finite-Time Heat Engine Limits (optional)** | needs: [[Exergy, Availability, Irreversibility, and Second-Law Efficiency]]
+
 ## How it shows up on the board exam
 The question bank holds about 1,719 cards for this course. Bank topics, largest first:
 

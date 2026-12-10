@@ -28,6 +28,19 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | --- | --- | --- |
 | 1 | [[Conduction, Convection, Radiation and Heat Exchangers]] | Fourier's law, plane and composite walls, pipes and insulation, convection, radiation, LMTD, NTU and effectiveness |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Steady-State Conduction and Thermal Resistance Networks** | needs: [[Energy, Work, Heat, and the First Law for Closed Systems]], [[First-Order ODEs]]
+- **Extended Surfaces (Fins) and Transient Conduction (Biot and Heisler)** | needs: [[Steady-State Conduction and Thermal Resistance Networks]], [[Higher-Order Linear ODEs]]
+- **Forced and Natural Convection Correlations** | needs: [[Steady-State Conduction and Thermal Resistance Networks]], [[Pipe Flow, Losses and Networks]], [[External Flow, Boundary Layers, Drag and Lift]]
+- **Thermal Radiation, Blackbody Laws, and View Factor Enclosures** | needs: [[Steady-State Conduction and Thermal Resistance Networks]]
+- **Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU)** | needs: [[Forced and Natural Convection Correlations]], [[Thermal Radiation, Blackbody Laws, and View Factor Enclosures]], [[Properties of Pure Compressible Substances]]
+
+**Optional further reading:**
+- **Heat Pipes, Vapor Chambers, and Electronics Thermal Management (optional)** | needs: [[Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU)]]
+- **Pinch Analysis and Heat Exchanger Network Synthesis (optional)** | needs: [[Boiling, Condensation, and Heat Exchanger Sizing (LMTD and Effectiveness-NTU)]]
+
 ## How it shows up on the board exam
 The question bank holds about 421 cards for this course. Bank topics, largest first:
 

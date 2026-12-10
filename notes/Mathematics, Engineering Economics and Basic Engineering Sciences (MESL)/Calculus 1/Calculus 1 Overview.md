@@ -37,6 +37,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 5 | [[Differentials, Newton-Raphson and Indeterminate Forms]] | Differentials, linear approximation, error propagation, Newton-Raphson, L'Hopital's rule |
 | 6 | [[Partial Differentiation]] | Partial derivatives, total differential, multivariable chain rule, gradient, directional derivatives, extrema |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Transcendental Functions - Trigonometric, Exponential, Logarithmic, and Hyperbolic Derivatives** | needs: [[Differentiation Fundamentals and Techniques]], [[Plane and Spherical Trigonometry]]
+
+**Optional further reading:**
+- **Calculus of Variations and the Brachistochrone Problem (optional)** | needs: [[Curve Sketching, Rates and Optimization]]
+- **Automatic Differentiation and Sensitivity Analysis in Engineering (optional)** | needs: [[Partial Differentiation]], [[Differentials, Newton-Raphson and Indeterminate Forms]]
+
 ## How it shows up on the board exam
 The question bank holds about 860 cards for this course. Bank topics, largest first:
 

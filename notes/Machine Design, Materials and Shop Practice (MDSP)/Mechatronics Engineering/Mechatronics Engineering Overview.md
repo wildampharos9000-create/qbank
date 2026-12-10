@@ -33,7 +33,20 @@ This course carries MDSP roadmap section 12. The planned packs follow the roadma
 | 12.7 | Robot dynamics, trajectory planning and control |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Mechatronic architecture & interfacing]]
+2. [[Digital logic, microcontrollers & PLCs]]
+3. [[Sensors, encoders & signal conditioning]]
+4. [[Actuators, power electronics & drives]]
+5. [[Robotics kinematics, dynamics & control]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Pneumatic and Hydraulic Fluid Power Circuits and Electro-Pneumatic Actuation** | needs: [[Actuators, power electronics & drives]], [[Pipe Flow, Losses and Networks]], [[Digital logic, microcontrollers & PLCs]]
+
+**Optional further reading:**
+- **Machine Vision, Edge AI Inspection, and Collaborative Robotics (Cobots) (optional)** | needs: [[Robotics kinematics, dynamics & control]], [[Sensors, encoders & signal conditioning]]
+- **CAN Bus, Industrial Ethernet, and Real-Time Embedded RTOS Control (optional)** | needs: [[Digital logic, microcontrollers & PLCs]]
 
 ## How it shows up on the board exam
 The question bank has no cards filed under this course yet.

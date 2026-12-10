@@ -40,6 +40,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 7 | [[Centroids, Center of Gravity, and Moments of Inertia]] | Centroids, composite bodies, Pappus, area and mass moments of inertia (9.7) |
 | 8 | [[Principle of Virtual Work and Stability]] | Virtual work, potential energy and stability of equilibrium (9.8) |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Shear and Bending Moment Diagrams for Determinate Beams** | needs: [[Internal Forces, Beams, and Cables]]
+
+**Optional further reading:**
+- **Graphic Statics and Funicular Polygon Structural Design (optional)** | needs: [[Structural Analysis (Trusses, Frames, and Machines)]]
+- **Catenary Suspension Cables, Arch Thrust Lines, and Tensegrity Structures (optional)** | needs: [[Internal Forces, Beams, and Cables]], [[Principle of Virtual Work and Stability]]
+
 ## How it shows up on the board exam
 The question bank holds about 276 cards for this course. Bank topics, largest first:
 

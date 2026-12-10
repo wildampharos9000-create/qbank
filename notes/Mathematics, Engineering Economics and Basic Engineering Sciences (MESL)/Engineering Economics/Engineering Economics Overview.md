@@ -29,6 +29,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 4 | [[Replacement, Breakeven and Risk]] | Defender and challenger, economic service life, breakeven and make-or-buy, sensitivity, inflation, expected value, decision trees, Monte Carlo |
 | 5 | [[Financial Accounting and Capital Financing]] | Balance sheet, income and cash flow statements, financial ratios, stocks, loans and amortization, bonds and yield, WACC and MARR |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Annuities, Perpetuities, Capitalized Cost, and Bond Valuation** | needs: [[Time Value of Money, Interest and Cash Flow Equivalence]]
+
+**Optional further reading:**
+- **Project Finance, Power Purchase Agreements (PPAs), and Infrastructure Valuation (optional)** | needs: [[Financial Accounting and Capital Financing]], [[Replacement, Breakeven and Risk]]
+- **Real Options Valuation and Monte Carlo Risk Analysis in Capital Budgeting (optional)** | needs: [[Replacement, Breakeven and Risk]], [[Probability & statistics]]
+
 ## How it shows up on the board exam
 The question bank holds about 1,014 cards for this course. Bank topics, largest first:
 

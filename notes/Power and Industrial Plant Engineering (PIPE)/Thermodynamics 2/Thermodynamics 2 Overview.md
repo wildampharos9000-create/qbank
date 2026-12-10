@@ -40,6 +40,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 
 Short topic notes (not reading packs): [[2.1 Exergy (Availability) Analysis]], and [[2.4 Refrigeration and Heat Pump Cycles]] (now covered in full by [[Refrigeration and Heat Pump Cycles]]).
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Non-Reacting Gas Mixtures (Dalton and Amagat Laws)** | needs: [[Equations of State; Ideal and Real Gases]], [[Entropy]]
+- **Cogeneration, Binary Vapor, Stirling-Ericsson, and Jet Propulsion Cycles** | needs: [[Gas Power Cycles]], [[Vapor and Combined Power Cycles]], [[Introductory Compressible Flow]]
+
+**Optional further reading:**
+- **Equations of State for Real Fluid Mixtures and Fugacity-Activity Models (optional)** | needs: [[Thermodynamic Property Relations]], [[Non-Reacting Gas Mixtures (Dalton and Amagat Laws)]]
+- **Supersonic Aerothermodynamics, Oblique Shocks, and Fanno-Rayleigh Duct Flow (optional)** | needs: [[Introductory Compressible Flow]]
+
 ## How it shows up on the board exam
 The question bank holds about 404 cards for this course. Bank topics, largest first:
 

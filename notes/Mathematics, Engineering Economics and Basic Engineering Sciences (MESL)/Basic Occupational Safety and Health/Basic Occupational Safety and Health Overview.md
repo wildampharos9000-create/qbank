@@ -20,7 +20,17 @@ Philippine OSH standards and RA 11058: occupational health hazards (chemical, ph
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[OSH legislation, HIRAC & industrial hygiene]]
+2. [[Fire protection & industrial safety]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces** | needs: [[OSH legislation, HIRAC & industrial hygiene]], [[Hand tools & bench work]]
+
+**Optional further reading:**
+- **Process Safety Management (PSM), HAZOP, and Dust-Vapor Explosion Prevention (optional)** | needs: [[Fire protection & industrial safety]], [[Workplace Safety, Machine Guarding, Lockout-Tagout (LOTO), and Confined Spaces]]
+- **Ergonomics, Human Factors Engineering, and Biomechanical Load Limits (optional)** | needs: [[OSH legislation, HIRAC & industrial hygiene]], [[Equilibrium of Rigid Bodies]]
 
 ## How it shows up on the board exam
 The question bank holds about 87 cards for this course. Bank topics, largest first:

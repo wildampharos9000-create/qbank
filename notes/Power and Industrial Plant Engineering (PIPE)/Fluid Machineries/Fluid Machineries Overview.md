@@ -40,6 +40,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 5 | [[Hydraulic Turbines]] | Heads and efficiencies, Pelton, Francis and Kaplan turbines, velocity triangles, draft tubes and setting, specific speed and selection, governing |
 | 6 | [[Compressors]] | Reciprocating compressors (work, clearance, volumetric efficiency, multistaging, intercooling), centrifugal and axial stages, rotary screw and vane machines |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Pump Cavitation, NPSH, System Head Curves, and Series-Parallel Operation** | needs: [[Pumps]]
+
+**Optional further reading:**
+- **Compressor Surge, Choke Maps, and Anti-Surge Control Loops (optional)** | needs: [[Compressors]], [[Control systems]]
+- **Pump and Fan Acceptance Testing (HI and AMCA Standards) and Troubleshooting (optional)** | needs: [[Pump Cavitation, NPSH, System Head Curves, and Series-Parallel Operation]], [[Fans and Blowers]]
+
 ## How it shows up on the board exam
 The question bank holds about 663 cards for this course. Bank topics, largest first:
 

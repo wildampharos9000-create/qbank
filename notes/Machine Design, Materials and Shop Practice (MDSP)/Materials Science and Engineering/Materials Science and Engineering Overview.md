@@ -29,6 +29,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 4 | [[Phase Diagrams, Phase Transformations and Heat Treatment]] | Gibbs phase rule, isomorphous and eutectic systems, lever rule, Fe-Fe3C diagram, proeutectoid phases, nucleation and Avrami kinetics, TTT/CCT diagrams, annealing, normalizing, hardening, tempering, martempering, austempering, Jominy hardenability, case hardening, precipitation hardening |
 | 5 | [[Engineering Materials and Corrosion]] | Carbon and alloy steels, AISI/SAE numbering, stainless and tool steels, cast irons, aluminum/copper/titanium/nickel alloys, ceramics and glasses, polymers (MW, Tg, Tm), composites (rule of mixtures), electrochemical cells, EMF/galvanic series, forms of corrosion and cathodic protection |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Ferrous and Non-Ferrous Alloys - AISI-SAE Steel Numbering, Cast Irons, and Tool Steels** | needs: [[Phase Diagrams, Phase Transformations and Heat Treatment]]
+- **Polymers, Ceramics, Glasses, Refractories, and Composite Materials** | needs: [[Atomic Structure, Bonding and Crystallography]], [[Mechanical Properties, Dislocations and Strengthening]]
+
+**Optional further reading:**
+- **Fractography, Metallographic Failure Analysis, and Creep-Rupture Life (optional)** | needs: [[Ferrous and Non-Ferrous Alloys - AISI-SAE Steel Numbering, Cast Irons, and Tool Steels]], [[Engineering Materials and Corrosion]]
+- **Shape-Memory Alloys, Superalloys, and Nanostructured Coatings (optional)** | needs: [[Engineering Materials and Corrosion]], [[Polymers, Ceramics, Glasses, Refractories, and Composite Materials]]
+
 ## How it shows up on the board exam
 The question bank holds about 1,103 cards for this course. Bank topics, largest first:
 

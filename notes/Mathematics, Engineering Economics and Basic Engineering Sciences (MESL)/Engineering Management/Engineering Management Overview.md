@@ -29,6 +29,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 4 | [[Controlling and Project Management]] | Control process and types, budgets and variances, project life cycle, WBS, Gantt, CPM and float, PERT probability, crashing, resource leveling, earned value, risk |
 | 5 | [[Managing Engineering Operations and Innovation]] | Productivity, EOQ and inventory models, reorder point and safety stock, MRP, JIT and lean, TQM and quality gurus, control charts and capability, reliability and maintenance, innovation and R&D, RA 8293 intellectual property terms |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Engineering Microeconomics - Supply, Demand, Market Structures, and Business Organizations** | needs: [[Foundations of Engineering Management]], [[Time Value of Money, Interest and Cash Flow Equivalence]]
+- **Project Scheduling (CPM and PERT), Operations, and Inventory Control (EOQ)** | needs: [[Controlling and Project Management]], [[Probability & statistics]]
+
+**Optional further reading:**
+- **Lean Six Sigma, Theory of Constraints, and Kaizen Shop-Floor Systems (optional)** | needs: [[Managing Engineering Operations and Innovation]]
+- **Supply Chain Resilience, ERP Systems, and Engineering Maintenance Economics (optional)** | needs: [[Project Scheduling (CPM and PERT), Operations, and Inventory Control (EOQ)]]
+
 ## How it shows up on the board exam
 The question bank holds about 232 cards for this course. Bank topics, largest first:
 

@@ -19,7 +19,18 @@ Principles of technical drawing: orthographic projection (first- and third-angle
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Engineering drawing & standards]]
+2. [[Projections, sections & working drawings]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Descriptive Geometry, Intersections, and Sheet-Metal Developments** | needs: [[Projections, sections & working drawings]]
+- **Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings** | needs: [[Projections, sections & working drawings]]
+
+**Optional further reading:**
+- **Piping Isometrics, P&ID Drafting Symbols, and Plant Layout Drawings (optional)** | needs: [[Dimensioning Conventions, Welding-Fastener Symbols, and Assembly Working Drawings]]
+- **Industrial Design Sketching, Exploded Technical Illustrations, and Patent Drawings (optional)** | needs: [[Projections, sections & working drawings]]
 
 ## How it shows up on the board exam
 The question bank holds about 10 cards for this course. Bank topics, largest first:

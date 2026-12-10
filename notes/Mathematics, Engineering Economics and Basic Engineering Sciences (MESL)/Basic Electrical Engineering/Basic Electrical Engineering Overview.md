@@ -19,7 +19,17 @@ Fundamentals of electrical circuits: basic quantities (voltage, current, power),
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Electrical fundamentals & circuits]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits** | needs: [[Electrical fundamentals & circuits]]
+- **Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor** | needs: [[DC Network Theorems, Kirchhoff's Laws, Capacitors, Inductors, and Magnetic Circuits]], [[Plane and Spherical Trigonometry]]
+
+**Optional further reading:**
+- **Electrical Grounding, Arc-Flash Hazards, and Overcurrent Protection Basics (optional)** | needs: [[Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor]]
+- **Harmonics, Power Quality, and Non-Linear Industrial Loads (optional)** | needs: [[Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor]]
 
 ## How it shows up on the board exam
 The question bank holds about 86 cards for this course. Bank topics, largest first:

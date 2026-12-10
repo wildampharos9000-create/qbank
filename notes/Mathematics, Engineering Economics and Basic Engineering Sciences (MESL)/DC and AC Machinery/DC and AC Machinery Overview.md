@@ -19,7 +19,18 @@ Performance, operation, and characteristics of electrical machines: DC generator
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[DC & AC machinery]]
+2. [[Power transmission & distribution]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency** | needs: [[Single-Phase and Balanced Three-Phase AC Circuits, Phasors, and Power Factor]]
+- **Three-Phase Induction and Synchronous Machines, Motor Starting, and Selection** | needs: [[DC & AC machinery]], [[Single-Phase and Three-Phase Transformers - Equivalent Circuits, Regulation, and Efficiency]]
+
+**Optional further reading:**
+- **Variable Frequency Drives (VFDs), Soft Starters, and Motor Harmonics (optional)** | needs: [[Three-Phase Induction and Synchronous Machines, Motor Starting, and Selection]]
+- **Industrial Substation Switchgear, Protective Relays, and Emergency Generator Paralleling (optional)** | needs: [[Power transmission & distribution]]
 
 ## How it shows up on the board exam
 The question bank holds about 68 cards for this course. Bank topics, largest first:

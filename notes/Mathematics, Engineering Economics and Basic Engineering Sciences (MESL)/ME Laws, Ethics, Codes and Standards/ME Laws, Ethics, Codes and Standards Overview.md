@@ -23,6 +23,16 @@ Legal and ethical framework for ME practice in the Philippines: Republic Act No.
 1. [[ME laws, codes & professional practice]]
 2. [[RA 8495, contracts & international codes]]
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Engineering Contracts, Government Procurement (RA 9184), and Professional Liability** | needs: [[RA 8495, contracts & international codes]]
+- **Philippine Mechanical Code Technical Rules and Environmental Statutes (RA 8749, RA 9275, RA 9003)** | needs: [[RA 8495, contracts & international codes]]
+
+**Optional further reading:**
+- **Forensic Engineering, Expert Witness Practice, and Failure Investigation Ethics (optional)** | needs: [[Engineering Contracts, Government Procurement (RA 9184), and Professional Liability]]
+- **Patent Law, Trade Secrets, and Engineering Intellectual Property Strategy (optional)** | needs: [[Engineering Contracts, Government Procurement (RA 9184), and Professional Liability]]
+
 ## How it shows up on the board exam
 The question bank holds about 175 cards for this course. Bank topics, largest first:
 

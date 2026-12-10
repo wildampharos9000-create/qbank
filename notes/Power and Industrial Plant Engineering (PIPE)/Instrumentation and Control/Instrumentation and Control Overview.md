@@ -19,7 +19,18 @@ Fundamentals of automatic control: mathematical modeling of physical systems, La
 | Board subject | Power and Industrial Plant Engineering (PIPE) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Control systems]]
+2. [[Modeling, stability & PID controllers]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Process Instrumentation, Sensors, Transmitters, and Final Control Valves** | needs: [[Electronics & instrumentation devices]], [[Fluid Kinematics, Bernoulli, Energy and Momentum]]
+- **Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control** | needs: [[Modeling, stability & PID controllers]]
+
+**Optional further reading:**
+- **Model Predictive Control (MPC), Cascade Loops, and Feedforward Boiler Control (optional)** | needs: [[Frequency-Domain Analysis - Bode Plots, Nyquist Stability, and State-Space Control]]
+- **Distributed Control Systems (DCS), Industrial SCADA, and Safety Instrumented Systems (optional)** | needs: [[Process Instrumentation, Sensors, Transmitters, and Final Control Valves]], [[Modeling, stability & PID controllers]]
 
 ## How it shows up on the board exam
 The question bank holds about 7 cards for this course. Bank topics, largest first:

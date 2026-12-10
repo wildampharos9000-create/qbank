@@ -32,6 +32,19 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 1 | [[Vapor Compression Refrigeration]] | Circuit, standard cycle and COP, water side, reversed Carnot, displacement and volumetric efficiency, product load and ice plants |
 | 2 | [[Multi-Stage, Cascade, and Absorption Refrigeration]] | Two-stage flash intercooling, cascade, reversed Brayton, steam-jet, ammonia-water and lithium bromide absorption |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Thermodynamic Bridge to Refrigeration - Refrigerant Tables, p-h Charts, and Subcooling-Superheating** | needs: [[Properties of Pure Compressible Substances]], [[Thermodynamic Property Relations]], [[Refrigeration and Heat Pump Cycles]]
+- **Refrigerants - ASHRAE Numbering, Properties, Safety Groups, Brines, and Phase-Out Protocols** | needs: [[Thermodynamic Bridge to Refrigeration - Refrigerant Tables, p-h Charts, and Subcooling-Superheating]], [[Hydrocarbons, Engineering Materials, and Fuels]]
+- **Refrigeration Compressors, Condensers, and Evaporators** | needs: [[Vapor Compression Refrigeration]], [[Compressors]]
+- **Expansion Devices, Refrigerant Controls, Valves, and System Servicing** | needs: [[Vapor Compression Refrigeration]], [[Refrigeration Compressors, Condensers, and Evaporators]]
+- **Cold Storage, Ice Plants, and Refrigeration Load Estimation** | needs: [[Vapor Compression Refrigeration]], [[Conduction, Convection, Radiation and Heat Exchangers]]
+
+**Optional further reading:**
+- **Cryogenics, Claude-Linde Gas Liquefaction, and Air Separation Plants (optional)** | needs: [[Multi-Stage, Cascade, and Absorption Refrigeration]]
+- **Transcritical CO2 (R-744) and Industrial Ammonia Booster Systems (optional)** | needs: [[Multi-Stage, Cascade, and Absorption Refrigeration]], [[Refrigerants - ASHRAE Numbering, Properties, Safety Groups, Brines, and Phase-Out Protocols]]
+
 ## How it shows up on the board exam
 The question bank holds about 1,383 cards for this course. Bank topics, largest first:
 

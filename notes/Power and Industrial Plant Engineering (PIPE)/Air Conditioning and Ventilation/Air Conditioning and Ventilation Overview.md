@@ -29,6 +29,18 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | --- | --- | --- |
 | 1 | [[Psychrometrics and Air Conditioning Processes]] | Moist air properties, chart processes, sensible heat factor, mixing, bypass factor and ADP, cooling tower, dryers |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Moist Air Thermodynamics and Reading the Psychrometric Chart** | needs: [[Non-Reacting Gas Mixtures (Dalton and Amagat Laws)]], [[Properties of Pure Compressible Substances]]
+- **Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation** | needs: [[Psychrometrics and Air Conditioning Processes]], [[Conduction, Convection, Radiation and Heat Exchangers]]
+- **HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics** | needs: [[Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation]], [[Vapor Compression Refrigeration]]
+- **Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation** | needs: [[Thermal Comfort, Indoor Air Quality, and Cooling-Heating Load Estimation]], [[Fans and Blowers]], [[Pipe Flow, Losses and Networks]]
+
+**Optional further reading:**
+- **Cleanroom HVAC, Hospital Isolation Pressurization, and HEPA Filtration (optional)** | needs: [[Air Distribution, Ductwork Design, and Industrial Exhaust Ventilation]]
+- **Desiccant Dehumidification, Chilled Beams, and District Cooling Plants (optional)** | needs: [[HVAC System Configurations - Unitary, All-Air (CAV and VAV), and Chilled-Water Hydronics]]
+
 ## How it shows up on the board exam
 The question bank holds about 599 cards for this course. Bank topics, largest first:
 

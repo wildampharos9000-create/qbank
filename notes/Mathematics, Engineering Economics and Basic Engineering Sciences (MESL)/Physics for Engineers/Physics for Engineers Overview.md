@@ -41,6 +41,17 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 7 | [[Oscillations, Mechanical Waves, and Sound]] | SHM, pendulums, resonance, standing waves, decibels, pipes, beats, Doppler |
 | 8 | [[Heat, Kinetic Theory, and Thermodynamics (Physics Level)]] | Temperature, expansion, calorimetry, heat transfer modes, kinetic theory, the laws, Carnot |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Electrostatics, Electric Fields, Capacitance, and Direct-Current Physics** | needs: [[Work, Energy, Power, and Linear Momentum]], [[Foundations of Integration]]
+- **Magnetism, Electromagnetic Induction, and Maxwell's Equations** | needs: [[Electrostatics, Electric Fields, Capacitance, and Direct-Current Physics]]
+- **Geometric and Physical Optics, Wave Interference, and Modern Physics** | needs: [[Oscillations, Mechanical Waves, and Sound]]
+
+**Optional further reading:**
+- **Acoustics, Noise Propagation, and Architectural Sound Attenuation (optional)** | needs: [[Oscillations, Mechanical Waves, and Sound]]
+- **Laser Physics, Photonics, and Optical Metrology Principles (optional)** | needs: [[Geometric and Physical Optics, Wave Interference, and Modern Physics]]
+
 ## How it shows up on the board exam
 The question bank holds about 154 cards for this course. Bank topics, largest first:
 

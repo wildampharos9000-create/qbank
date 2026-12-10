@@ -33,6 +33,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 7 | [[Non-Traditional Machining and Additive Manufacturing]] | Mechanical (USM, WJM, AWJM, AJM), thermal (EDM, Wire-EDM, LBM, EBM, PAC) and chemical/electrochemical (CHM, PCM, ECM, ECG) NTM, plus all 7 ISO/ASTM 52900 additive manufacturing categories |
 | 8 | [[Surface Engineering, Automation, and Quality Systems]] | Shot peening, electroplating, anodizing, galvanizing, PVD/CVD, thermal spraying, NC/robotics, GT/FMS/CIM/Industry 4.0, SPC control charts, Cp/Cpk, Lean and Six Sigma |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Non-Destructive Testing (NDT), Weld-Casting Inspection, and Metrology Quality Control** | needs: [[Advanced Joining and Welding Processes]], [[Metal Casting Processes]], [[Measuring tools & metrology]]
+
+**Optional further reading:**
+- **Design for Manufacturability and Assembly (DFMA) and Cost-Driven Process Tolerance (optional)** | needs: [[Production Systems and Process Selection]], [[Tolerances and Manufacturing Allowances]]
+- **Semiconductor Wafer Microfabrication and Precision Cleanroom Manufacturing (optional)** | needs: [[Non-Traditional Machining and Additive Manufacturing]], [[Surface Engineering, Automation, and Quality Systems]]
+
 ## How it shows up on the board exam
 The question bank holds about 321 cards for this course. Bank topics, largest first:
 

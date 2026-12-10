@@ -36,6 +36,17 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 4 | [[Plane and Solid Geometry (Mensuration)]] | Triangles, polygons, circles, prisms, pyramids, cones, spheres, prismatoids, torus |
 | 5 | [[Analytic Geometry]] | Lines, conics, translation and rotation of axes, polar and special curves, solid analytic geometry |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Logarithms, Exponents, Binomial Theorem, and Number Theory** | needs: [[Algebra and Equations]]
+- **Algebraic Word Problems and Rate-Mixture-Clock Modeling** | needs: [[Algebra and Equations]]
+- **Conic Sections and General Second-Degree Curves** | needs: [[Analytic Geometry]]
+
+**Optional further reading:**
+- **Non-Euclidean Geometry and Projective Transformations (optional)** | needs: [[Plane and Solid Geometry (Mensuration)]], [[Analytic Geometry]]
+- **Cryptography, Modular Number Theory, and Error-Correcting Codes (optional)** | needs: [[Logarithms, Exponents, Binomial Theorem, and Number Theory]]
+
 ## How it shows up on the board exam
 The question bank holds about 3,041 cards for this course. Bank topics, largest first:
 

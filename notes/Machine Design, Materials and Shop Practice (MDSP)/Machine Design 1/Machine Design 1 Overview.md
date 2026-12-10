@@ -41,6 +41,16 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 8 | [[Variable Stresses and Fatigue]] | Endurance limit and its corrections, stress concentration, Goodman and Soderberg lines |
 | 9 | [[Cotter and Knuckle Joints]] | Socket and spigot, sleeve, gib and cotter joints, knuckle joint, turnbuckle |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Combined Stress, Notch Sensitivity, Stress Concentrations, and Failure Theories in Design** | needs: [[Introduction to Machine Design]], [[Stress and Strain Transformation]]
+
+**Optional further reading:**
+- **Fracture Mechanics, Crack Growth (Paris Law), and Damage-Tolerant Design (optional)** | needs: [[Variable Stresses and Fatigue]]
+- **Finite Element Stress Analysis (FEA) Verification, Mesh Convergence, and Singularity Pitfalls (optional)** | needs: [[Combined Stress, Notch Sensitivity, Stress Concentrations, and Failure Theories in Design]], [[Shaft Design]]
+- **Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)** | needs: [[Tolerances and Manufacturing Allowances]], [[Keys and Couplings]]
+
 ## How it shows up on the board exam
 The question bank holds about 1,558 cards for this course. Bank topics, largest first:
 

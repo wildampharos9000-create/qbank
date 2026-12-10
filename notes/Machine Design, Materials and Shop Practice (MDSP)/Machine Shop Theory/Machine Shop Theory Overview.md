@@ -19,7 +19,21 @@ Theory and practice of machining operations: cutting tool geometry and tool mate
 | Board subject | Machine Design, Materials and Shop Practice (MDSP) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Measuring tools & metrology]]
+2. [[Tolerances, fits & standards]]
+3. [[Machine tools & operations]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids** | needs: [[Tolerances, fits & standards]], [[Mechanical Properties, Dislocations and Strengthening]]
+- **Lathe Construction, Turning Operations, Taper Turning, and Screw Thread Cutting** | needs: [[Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids]]
+- **Drilling, Boring, Reaming, Shaping, Planing, and Broaching** | needs: [[Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids]]
+- **Milling Operations, Dividing-Head Indexing, Grinding, and CNC Fundamentals** | needs: [[Metal Cutting Mechanics, Tool Geometry, Tool Materials, and Cutting Fluids]]
+
+**Optional further reading:**
+- **Multi-Axis CAM Toolpaths, High-Speed Machining, and Chatter Suppression (optional)** | needs: [[Milling Operations, Dividing-Head Indexing, Grinding, and CNC Fundamentals]]
+- **Coordinate Measuring Machines (CMM), Optical Comparators, and Laser Interferometry (optional)** | needs: [[Measuring tools & metrology]], [[Tolerances, fits & standards]]
 
 ## How it shows up on the board exam
 The question bank holds about 829 cards for this course. Bank topics, largest first:

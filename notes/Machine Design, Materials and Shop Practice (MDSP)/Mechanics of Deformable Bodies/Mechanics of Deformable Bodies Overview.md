@@ -36,6 +36,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 9 | [[Deflection of Beams]] | Elastic curve, double integration, singularity functions, moment-area, deflection tables and superposition, indeterminate beams, Castigliano |
 | 1 | [[Columns and Struts]] | End conditions, Euler, Rankine and Johnson formulas, eccentric loading, piston and connecting rods |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories** | needs: [[Stress and Strain Transformation]], [[Deflection of Beams]]
+
+**Optional further reading:**
+- **Curved Beams, Unsymmetric Bending, and Shear Center of Thin-Walled Sections (optional)** | needs: [[Bending]], [[Transverse Shear]]
+- **Contact Mechanics (Hertzian Stress), Plastic Hinge Limit Analysis, and Viscoelastic Creep (optional)** | needs: [[Strain Energy, Castigliano's Theorem, Impact Loading, and Static Failure Theories]]
+
 ## How it shows up on the board exam
 The question bank holds about 881 cards for this course. Bank topics, largest first:
 

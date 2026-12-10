@@ -29,6 +29,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 4 | [[Gears and Gear Trains]] | Law of gearing, involute geometry, contact ratio, interference, helical, bevel and worm geometry, simple, compound, reverted and epicyclic trains, differential |
 | 5 | [[Force Analysis, Balancing and Flywheels]] | Static and dynamic force analysis, engine forces, one- and two-plane balancing, reciprocating balance, turning-moment diagrams and flywheel sizing |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Epicyclic (Planetary) Gear Trains, Differentials, and Intermittent Mechanisms** | needs: [[Gears and Gear Trains]]
+
+**Optional further reading:**
+- **Kinematic Synthesis of Four-Bar Linkages and Compliant Mechanisms (optional)** | needs: [[Position, Velocity and Acceleration Analysis]]
+- **Spatial Mechanisms, Universal Joints (Cardan Error), and Constant-Velocity Drives (optional)** | needs: [[Epicyclic (Planetary) Gear Trains, Differentials, and Intermittent Mechanisms]]
+
 ## How it shows up on the board exam
 The question bank holds about 207 cards for this course. Bank topics, largest first:
 

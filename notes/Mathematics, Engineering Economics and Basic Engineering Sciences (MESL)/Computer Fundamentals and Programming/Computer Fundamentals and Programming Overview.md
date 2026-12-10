@@ -19,7 +19,17 @@ Computer hardware and software concepts, number systems, algorithms and flowchar
 | Board subject | Mathematics, Engineering Economics and Basic Engineering Sciences (MESL) |
 
 ## Reading packs
-No reading packs written yet. Until they are, the bank topics below show what the course covers.
+1. [[Computer fundamentals]]
+2. [[Programming, data structures & engineering computing]]
+
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Number Systems, Binary Arithmetic, Boolean Algebra, and Flowcharting** | needs: [[Computer fundamentals]], [[Algebra and Equations]]
+
+**Optional further reading:**
+- **Scientific Python, MATLAB, and Engineering Simulation Workflows (optional)** | needs: [[Programming, data structures & engineering computing]]
+- **Machine Learning and Surrogate Modeling for Mechanical Systems (optional)** | needs: [[Programming, data structures & engineering computing]], [[Statistical inference, regression & DOE]]
 
 ## How it shows up on the board exam
 The question bank holds about 5 cards for this course. Bank topics, largest first:

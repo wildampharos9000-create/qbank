@@ -47,6 +47,17 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 13 | [[Helical, Bevel and Worm Gears]] | Helical, bevel and worm gear forces and strength (Ch. 29 to 31) |
 | 14 | [[Internal Combustion Engine Parts]] | Cylinder, piston, connecting rod, crankshaft, valve gear (Ch. 32) |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Lubricants, Viscosity Grades, Additives, and Hydrodynamic-Boundary Regimes** | needs: [[Fluid Properties and Fundamentals]], [[Introduction to Machine Design]]
+- **Wire Ropes, Hoisting Drums, Sheaves, and Roller Chain Drives** | needs: [[Flat Belt Drives and Pulleys]], [[Variable Stresses and Fatigue]]
+
+**Optional further reading:**
+- **Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)** | needs: [[Lubricants, Viscosity Grades, Additives, and Hydrodynamic-Boundary Regimes]], [[Sliding Contact Bearings]], [[Rolling Contact Bearings]]
+- **ASME Section VIII Pressure Vessel Nozzle Reinforcement and Saddle Support Design (optional)** | needs: [[Pressure Vessels]], [[Welded Joints]]
+- **Gearbox System Layout, Housing Stiffness, Thermal Rating, and Seal Selection (optional)** | needs: [[Helical, Bevel and Worm Gears]], [[Rolling Contact Bearings]]
+
 ## How it shows up on the board exam
 The question bank holds about 2,276 cards for this course. Bank topics, largest first:
 

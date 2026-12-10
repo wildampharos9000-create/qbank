@@ -37,6 +37,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 5 | [[Sequences and Infinite Series]] | Convergence tests, power series, Taylor and Maclaurin series |
 | 6 | [[Multiple Integrals]] | Double and triple integrals, Jacobian, applications |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Engineering Applications of Integration - Work, Fluid Force, Moments, and Pappus-Guldinus** | needs: [[Applications of Integration]]
+
+**Optional further reading:**
+- **Elliptic Integrals and Nonelementary Engineering Functions (optional)** | needs: [[Techniques of Integration]], [[Sequences and Infinite Series]]
+- **Fractional Calculus and Memory-Dependent Viscoelastic Models (optional)** | needs: [[Techniques of Integration]], [[Sequences and Infinite Series]]
+
 ## How it shows up on the board exam
 The question bank holds about 318 cards for this course. Bank topics, largest first:
 

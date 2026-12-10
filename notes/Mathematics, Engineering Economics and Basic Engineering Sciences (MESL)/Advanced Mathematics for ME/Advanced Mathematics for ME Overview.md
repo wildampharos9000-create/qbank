@@ -35,6 +35,18 @@ This course carries roadmap section 8, Advanced Engineering Mathematics. The pla
 1. [[Advanced math- matrices, vectors & complex numbers]]
 2. [[Fourier analysis, PDEs & numerical methods]]
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Matrix Algebra, Determinants, Eigenvalues, and Linear Systems** | needs: [[Algebra and Equations]]
+- **Vector Calculus - Gradient, Divergence, Curl, and Line-Surface Integrals** | needs: [[Partial Differentiation]], [[Multiple Integrals]], [[Vectors and Kinematics]]
+- **Complex Numbers, Analytic Functions, and Residue Calculus** | needs: [[Plane and Spherical Trigonometry]], [[Techniques of Integration]]
+- **Numerical Methods for Roots, Linear Systems, Interpolation, and Quadrature** | needs: [[Matrix Algebra, Determinants, Eigenvalues, and Linear Systems]], [[Differentials, Newton-Raphson and Indeterminate Forms]], [[Techniques of Integration]]
+
+**Optional further reading:**
+- **Tensor Calculus for Continuum Mechanics (optional)** | needs: [[Vector Calculus - Gradient, Divergence, Curl, and Line-Surface Integrals]], [[Matrix Algebra, Determinants, Eigenvalues, and Linear Systems]]
+- **Wavelets, Fast Fourier Transform Algorithms, and Digital Signal Filtering (optional)** | needs: [[Fourier analysis, PDEs & numerical methods]]
+
 ## How it shows up on the board exam
 The question bank holds about 279 cards for this course. Bank topics, largest first:
 

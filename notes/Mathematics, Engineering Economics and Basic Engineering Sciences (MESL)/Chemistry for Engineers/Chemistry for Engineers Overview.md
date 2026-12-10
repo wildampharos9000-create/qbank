@@ -40,6 +40,15 @@ Each pack reads top to bottom and ends with self-checks, Appendix A (formula she
 | 7 | [[Hydrocarbons, Engineering Materials, and Fuels]] | Hydrocarbon series, combustion and heating values, polymers, metallurgy, cement, semiconductors |
 | 8 | [[Water and Environmental Chemistry]] | Hardness, boiler water treatment, DO/BOD/COD, smog, acid rain, ozone, greenhouse gases |
 
+
+### Planned and optional topics (Topic Web)
+**Required planned topics (no pack yet):**
+- **Gas Laws, Non-Ideal Gas Chemistry, and Solution Concentrations (Molarity, Molality, Normality)** | needs: [[Chemical Equations, Stoichiometry, Gases, and Solutions]]
+
+**Optional further reading:**
+- **Polymer Chemistry, Lubricants, and Industrial Surfactants (optional)** | needs: [[Hydrocarbons, Engineering Materials, and Fuels]]
+- **Battery Chemistry, Fuel Cells, and Solid-State Electrolytes (optional)** | needs: [[Electrochemistry and Corrosion]]
+
 ## How it shows up on the board exam
 The question bank holds about 198 cards for this course. Bank topics, largest first:
 
