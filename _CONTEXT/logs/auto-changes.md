@@ -2412,3 +2412,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-12-10 18:15
 - app published as version 20261210-180041 (was 20261210-173039); note: Synced from the PC
+
+## 2026-12-10 18:45
+- changed `tools/topic_web.py` (md5 b3a9a2a7f02d89f70fb9b075edb6d250, was f1cbafb7; file time 2026-12-10 18:22)
+- removed `tools/writing_ladder.py`
+- app published as version 20261210-183037 (was 20261210-180041); note: Synced from the PC

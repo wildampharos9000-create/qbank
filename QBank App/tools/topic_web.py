@@ -162,6 +162,16 @@ def build(nodes):
     return by_key, placed, level, order, missing, cycle, unplaced
 
 
+def is_optional(n):
+    return "(optional)" in n["title"].lower()
+
+
+def pack_label(n):
+    if n["written"]:
+        return "yes"
+    return "optional" if is_optional(n) else "planned"
+
+
 def link(n):
     return f"[[{n['stem']}]]" if n["written"] else n["title"]
 
@@ -169,7 +179,7 @@ def link(n):
 def render(by_key, placed, level, order, missing, cycle, unplaced, group=None):
     sub_order = [k for k in order if not group or placed[k]["group"] == group]
     sub_unplaced = [n for n in unplaced if not group or n["group"] == group]
-    nxt = [k for k in sub_order if not placed[k]["written"]
+    nxt = [k for k in sub_order if not placed[k]["written"] and not is_optional(placed[k])
            and all(key(x) in by_key and by_key[key(x)]["written"] for x in placed[k]["needs"])]
     title = f"{group} Topic Web" if group else "Topic Web Roadmap"
     L = ["---", "type: index", "generated: topic_web", "---", "", f"# {title}", "",
@@ -184,10 +194,13 @@ def render(by_key, placed, level, order, missing, cycle, unplaced, group=None):
               "among the topics it needs, so anything on one level can be read once the levels above "
               "it are done. By board group: [[MESL Topic Web]] · [[PIPE Topic Web]] · [[MDSP Topic Web]].", ""]
     written = sum(1 for k in sub_order if placed[k]["written"])
-    L += [f"Placed: {len(sub_order)} topics ({written} with a pack, {len(sub_order) - written} planned). "
+    opt_planned = sum(1 for k in sub_order if not placed[k]["written"] and is_optional(placed[k]))
+    req_planned = len(sub_order) - written - opt_planned
+    opt_part = f", {opt_planned} optional" if opt_planned else ""
+    L += [f"Placed: {len(sub_order)} topics ({written} with a pack, {req_planned} planned{opt_part}). "
           f"Packs not placed yet (no `needs:`): {len(sub_unplaced)}.", ""]
     if nxt:
-        L += ["## Next to write", "", "Planned topics whose needs all have packs:", ""]
+        L += ["## Next to write", "", "Planned required topics whose needs all have packs:", ""]
         L += [f"- **{placed[k]['title']}** ({placed[k]['course']})" for k in nxt[:10]] + [""]
     cur = None
     for idx, k in enumerate(sub_order):
@@ -201,9 +214,9 @@ def render(by_key, placed, level, order, missing, cycle, unplaced, group=None):
         needs = ", ".join(link(by_key[key(x)]) if key(x) in by_key else f"{x} (not found)"
                           for x in n["needs"]) or "nothing"
         if group:
-            L.append(f"| {link(n)} | {n['course']} | {needs} | {'yes' if n['written'] else 'planned'} |")
+            L.append(f"| {link(n)} | {n['course']} | {needs} | {pack_label(n)} |")
         else:
-            L.append(f"| {link(n)} | {n['course']} | {n['group']} | {needs} | {'yes' if n['written'] else 'planned'} |")
+            L.append(f"| {link(n)} | {n['course']} | {n['group']} | {needs} | {pack_label(n)} |")
         if idx == len(sub_order) - 1 or level[sub_order[idx + 1]] != cur:
             L.append("")
     if sub_unplaced:

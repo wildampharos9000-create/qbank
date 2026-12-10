@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-10 18:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-10 18:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,18 +9,20 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261210-180041** (built 2026-12-10T10:00:41.890Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261210-183037** (built 2026-12-10T10:30:37.680Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-10 18:01
-- phone-edits.json from 2026-12-10 18:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-10 18:31
+- phone-edits.json from 2026-12-10 18:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-10 18:05): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-10 18:35): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 250 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- app published as version 20261210-180041 (was 20261210-173039); note: Synced from the PC
+- changed `tools/topic_web.py` (md5 b3a9a2a7f02d89f70fb9b075edb6d250, was f1cbafb7; file time 2026-12-10 18:22)
+- removed `tools/writing_ladder.py`
+- app published as version 20261210-183037 (was 20261210-180041); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -79,9 +81,8 @@
 | tools/test-logic.js | 154d61239ec2a5ad6b3d12c88f63dc47 | 2026-11-26 23:49 |
 | tools/test-ui.js | fb629cf31208816870f15a3d5067786c | 2026-12-08 17:39 |
 | tools/topic_brief.py | a667edac6d10e11931aad10d67bc9dbf | 2026-11-26 23:10 |
-| tools/topic_web.py | f1cbafb7093d74331b61afa3ab3049e4 | 2026-12-08 16:45 |
+| tools/topic_web.py | b3a9a2a7f02d89f70fb9b075edb6d250 | 2026-12-10 18:22 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
-| tools/writing_ladder.py | a928d92e4841571c7ad83b5286e202cc | 2026-11-26 23:10 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-12-06 20:14 |
 | web/css/reskin.css | 1ff781101612a16d32893a6bf6359e36 | 2026-12-06 20:14 |
