@@ -4,7 +4,7 @@ This is the single live context, status, open-items, and handoff document for Jo
 
 ## 1. Session Lock and Links
 
-- **Who is working now:** nobody
+- **Who is working now:** Antigravity (Gemini 4 Hydrogen), started 2026-12-10 19:41
 - **Last updated:** 2026-12-10 19:08 by Antigravity (Gemini 4 Carbon)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
