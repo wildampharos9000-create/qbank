@@ -40,7 +40,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 QBANK = os.path.dirname(APP)
 SOURCES = os.path.join(os.path.dirname(QBANK), 'SOURCES')      # moved out of QBANK in W3
-OUT_ROOT = os.path.join(SOURCES, 'To extract', '_READ', 'gemini')
+if os.path.isdir(SOURCES):
+    OUT_ROOT = os.path.join(SOURCES, 'To extract', '_READ', 'gemini')
+else:
+    # Cloud / QBANK REMOTE fallback: keep outputs inside the cloned repo so git push saves them
+    OUT_ROOT = os.path.join(QBANK, '_CONTEXT', 'cloud-results', '_gemini')
 KEY_FILE = os.path.join(APP, 'gemini-key.txt')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 DEFAULT_MODEL = 'gemini-flash-lite-latest'     # largest free daily allowance; use --model gemini-flash-latest for harder books
@@ -117,7 +121,7 @@ def need_fitz():
         import pymupdf as fitz  # PyMuPDF
         return fitz
     except ImportError:
-        sys.exit('PyMuPDF is missing. Run:  py -m pip install --user pymupdf')
+        sys.exit('PyMuPDF is missing. Run:  pip install pymupdf')
 
 
 def get_key():
@@ -126,10 +130,10 @@ def get_key():
         with open(KEY_FILE, encoding='utf-8-sig') as f:
             k = f.read().strip()
     if not k and os.environ.get('GEMINI_KEY_VIA_PROXY'):
-        return ''  # cloud session: Claude's project secret adds the key header itself
+        return ''  # cloud session: project secret adds the key header itself
     if not k:
-        sys.exit('No Gemini key found. Make a free key at aistudio.google.com (Get API key), then save it\n'
-                 'as one line in:  ' + KEY_FILE)
+        sys.exit('No Gemini key found. Set GEMINI_API_KEY in QBANK REMOTE Environment variables,\n'
+                 'or save it as one line in:  ' + KEY_FILE)
     return k
 
 
@@ -585,9 +589,14 @@ def main():
     ap.add_argument('--max-calls', type=int, default=0, help='stop after this many calls (0 = no limit)')
     ap.add_argument('--redo', action='store_true', help='read pieces again even if already done')
     ap.add_argument('--tag', default='', help='add a word to the output folder name (to keep a trial run apart)')
+    ap.add_argument('--out', default='', help='override output root folder (default: SOURCES/... on PC, _CONTEXT/cloud-results/_gemini in cloud)')
     ap.add_argument('--each', action='store_true', help='a folder: read every file as its own source (default: all together as one set)')
     ap.add_argument('--daily-cap', type=int, default=0, help='stop after this many calls today on this model (0 = careful default)')
     a = ap.parse_args()
+    if a.out:
+        global OUT_ROOT, LEDGER
+        OUT_ROOT = os.path.abspath(a.out)
+        LEDGER = os.path.join(OUT_ROOT, '_usage.json')
 
     if a.check:
         check(get_key())

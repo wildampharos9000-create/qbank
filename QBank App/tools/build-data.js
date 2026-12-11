@@ -15,15 +15,16 @@ const MASTER = 'MASTER Question Bank.xlsx';
 const WORKBOOKS = ['MATH Question Bank.xlsx', 'MD Question Bank.xlsx', 'PIPE Question Bank.xlsx'];
 
 // ---------- 1. Questions ----------
-// Prefer the consolidated master (Phase 2); the 3 originals are frozen backups.
-// Fall back to the 3 workbooks if the master hasn't been built yet.
+// Prefer the consolidated master workbook on PC; fall back to the 3 legacy workbooks,
+// or to GitHub bank/*.json (cloud / QBANK REMOTE mode, or QB_BANK env var).
 let allQ = [], allSheets = [];
 const masterPath = path.join(SRC, MASTER);
+const bankDir = process.env.QB_BANK || path.join(SRC, 'bank');
 if (fs.existsSync(masterPath)) {
   const res = parser.parseWorkbook(fs.readFileSync(masterPath), MASTER);
   allQ = res.questions;
   console.log(MASTER + ': ' + res.questions.length + ' questions (consolidated source of truth)');
-} else {
+} else if (WORKBOOKS.some(wbName => fs.existsSync(path.join(SRC, wbName)))) {
   for (const wbName of WORKBOOKS) {
     const p = path.join(SRC, wbName);
     if (!fs.existsSync(p)) { console.error('MISSING WORKBOOK: ' + p); continue; }
@@ -31,6 +32,20 @@ if (fs.existsSync(masterPath)) {
     allQ = allQ.concat(res.questions);
     console.log(wbName + ': ' + res.questions.length + ' questions in ' + res.sheets.length + ' sheets');
   }
+} else if (fs.existsSync(bankDir)) {
+  const files = fs.readdirSync(bankDir).filter(f => f.endsWith('.json')).sort();
+  for (const f of files) {
+    const arr = JSON.parse(fs.readFileSync(path.join(bankDir, f), 'utf8'));
+    if (!Array.isArray(arr)) continue;
+    for (const q of arr) {
+      const hasChoices = q.choices && Object.keys(q.choices).length > 0;
+      if (!q.kind) q.kind = (hasChoices && !/problem|solv|comput/i.test(q.type || '')) ? 'mcq' : 'open';
+      allQ.push(q);
+    }
+  }
+  console.log('bank/*.json (' + files.length + ' files): ' + allQ.length + ' questions (cloud/JSON source)');
+} else {
+  console.error('MISSING WORKBOOK AND bank/*.json: ' + masterPath);
 }
 
 // ---------- 2. Taxonomy from TOPIC OUTLINE.md ----------
@@ -153,7 +168,9 @@ if (fs.existsSync(wikiDir)) {
 // folder whose name starts with "_" (e.g. _Superseded) are left out.
 // Packs are filed under _packs/<subject>/ and listed under their subject area,
 // which is the frontmatter "subject" field and must match a course name.
-const PACK_ROOT = process.env.QB_PACKS || path.join(SRC, '..', 'READINGS');
+const _pcReadings = path.join(SRC, '..', 'READINGS');
+const _repoNotes = path.join(SRC, 'notes');
+const PACK_ROOT = process.env.QB_PACKS || (fs.existsSync(_pcReadings) ? _pcReadings : _repoNotes);
 // Reviewers written in the PIPE TUTOR project land in this folder (its delivery inbox).
 // Every note in it is listed on the app's Review screen, next to the reviewers in the vault.
 const TUTOR_ROOT = process.env.QB_TUTOR || path.join(SRC, '..', 'TUTORS', 'PIPE TUTOR');

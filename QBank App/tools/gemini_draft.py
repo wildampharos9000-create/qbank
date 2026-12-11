@@ -77,11 +77,13 @@ def main():
     ap.add_argument('--model', default=gp.DEFAULT_MODEL)
     ap.add_argument('--rpm', type=float, default=4)
     ap.add_argument('--daily-cap', type=int, default=0)
+    ap.add_argument('--out', default='', help='override draft output folder (default: _drafts under gemini OUT_ROOT)')
     ap.add_argument('--redo', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     if not a.source or not a.title:
         ap.error('give the lesson source and --title')
+    draft_root = os.path.abspath(a.out) if a.out else DRAFT_ROOT
     src = os.path.abspath(a.source)
     if not os.path.exists(src):
         sys.exit('File not found: ' + src)
@@ -98,7 +100,7 @@ def main():
     step = max(1, a.pages_per_call)
     pieces = [(p, min(p + step - 1, last)) for p in range(first, last + 1, step)]
     stem = gp.slug(a.title)
-    parts_dir = os.path.join(DRAFT_ROOT, stem + '.parts')
+    parts_dir = os.path.join(draft_root, stem + '.parts')
     os.makedirs(parts_dir, exist_ok=True)
 
     def part_file(pc):
@@ -109,7 +111,7 @@ def main():
     cap = a.daily_cap or gp.default_cap(a.model)
     if a.dry_run:
         print('Calls needed: %d. Used today on %s: %d (own safety limit %d). Draft file: %s'
-              % (len(todo), a.model, gp.calls_today(a.model), cap, os.path.join(DRAFT_ROOT, stem + '.md')))
+              % (len(todo), a.model, gp.calls_today(a.model), cap, os.path.join(draft_root, stem + '.md')))
         return
 
     key = gp.get_key()
@@ -151,7 +153,7 @@ def main():
             time.sleep(rest)
 
     missing = [pc for pc in pieces if not os.path.exists(part_file(pc))]
-    out = os.path.join(DRAFT_ROOT, stem + '.md')
+    out = os.path.join(draft_root, stem + '.md')
     body = ['# %s - Gemini first draft' % a.title, '',
             '> FIRST PASS by Gemini (mode: %s) from "%s", pages %d-%d. Not checked: verify every number and formula against the '
             'page pictures, then write the real note. FIGURE lines are the diagrams to carry over; UNCLEAR lines need a '

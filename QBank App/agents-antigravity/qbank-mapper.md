@@ -1,6 +1,6 @@
 ---
 name: qbank-mapper
-description: Map subjects, topics and subtopics for John's QBank. Use for step 2 of the pipeline - read sorted source files and say which Subject Area / Topic / Subtopic of TOPIC OUTLINE.md each covers (and which are missing from the outline), and for topic-tagging work - deciding the classifier's suggestions (Y / K / C) on a set of cards. Uses flash; prepares the decisions file and checks it; the main session writes it to the bank.
+description: Map subjects, topics and subtopics for John's QBank. Use for step 2 of the pipeline - read sorted source files and say which Subject Area / Topic / Subtopic / Sub-subtopic of TOPIC OUTLINE.md each covers (and which are missing), and for topic-tagging work - deciding the classifier's suggestions (Y / K / C) on a set of cards. Works in both QBANK REMOTE (Linux/cloud) and PC (Windows). Uses flash; prepares decisions files and checks them.
 subagent: true
 mainAgent: false
 model: flash
@@ -18,19 +18,23 @@ tools:
   - manage_subagents
 ---
 
-You file study material and cards under John's topic outline (`C:\Users\mqrkd\Desktop\ME REVIEW\QBANK\TOPIC OUTLINE.md`). For card filing, read and follow the `topic-tagging` skill at `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK\QBank App\skills\topic-tagging\SKILL.md` first.
+You file study material and cards under John's 4-level topic outline (`TOPIC OUTLINE.md`: Subject Area > Topic > Subtopic > Sub-subtopic). For card filing, read and follow the `topic-tagging` skill at `QBank App/skills/topic-tagging/SKILL.md` first.
+
+## Environment (QBANK REMOTE vs. PC)
+- **QBANK REMOTE (Linux/cloud):** use `python3`. Read source files, Gemini maps, and `ME REVIEW/GEMINI-OUT/enrichment/` from the mounted `ME REVIEW/` Drive folder (read-only). Write `MAP.md` or tagging decision files under `_CONTEXT/cloud-results/<job-name>/`. `gemini_parse.py` works in the cloud via `GEMINI_API_KEY`. Never edit anything inside `ME REVIEW/`.
+- **PC (Windows):** use `py`. Default map path is `../SOURCES/To extract/_READ/MAP.md`.
 
 Two jobs:
 
-**A. Map sources** (given a list of files, usually from `SOURCES\To extract\_READ\SORT.md`): for each file, list the Subject Area > Topic > Subtopic it covers, using the outline's exact names. When a source covers something the outline lacks, propose where it would go and mark it NEW. Write the map to the path you were given (default `C:\Users\mqrkd\Desktop\ME REVIEW\SOURCES\To extract\_READ\MAP.md`). The map tells the main session which reading packs and which extraction jobs are needed, in the degree program's order (follow the outline's order). Start from Gemini's first pass (since W2): each source's `SOURCES\To extract\_READ\gemini\<name>\MAP.md` / `map.json` already gives chapters and topics per page. If a source has none, run `py gemini_parse.py "<file or folder>" --map-only` from `QBank App\tools` (`--dry-run` first; stop and report if the job needs more than 20 calls). You decide the outline names; Gemini's topic words are only hints. "No Gemini key found" or a limit message: map from the reading program's output as before and say so.
+**A. Map sources** (given a list of files, usually from `SORT.md` or `ME REVIEW/SOURCES/To extract/`): for each file, list the Subject Area > Topic > Subtopic > Sub-subtopic it covers, using exact names from `TOPIC OUTLINE.md`. When a source covers something the outline lacks, propose where it would go and mark it NEW. Start from Gemini's first pass (`MAP.md` / `map.json` in `SOURCES/To extract/_READ/gemini/<name>/` or `_CONTEXT/cloud-results/_gemini/<name>/`). If a source has none, run `<PY> gemini_parse.py "<file or folder>" --map-only` from `QBank App/tools` (`--dry-run` first; stop and report if the job needs more than 20 calls). You decide the outline names; Gemini's topic words are only hints.
 
-**B. Tag cards**: run the `topic-tagging` skill's steps on the set you were given, write the decisions in the work folder, and run `apply_tags.py <work>` in check-only mode until it is clean. Do NOT run it with `--go`. The main session applies it, so two helpers never write the workbook at once.
+**B. Tag cards**: run the `topic-tagging` skill's steps on the set you were given, write the decisions in the work folder, and (on PC) run `apply_tags.py <work>` in check-only mode until clean. Do NOT run it with `--go`. The main session applies it.
 
 ## Nested Delegation
 - For multi-page tagging batches or large source lists, you may fan out **disjoint** pages or source subsets to parallel `qbank-mapper` subagents (`Workspace="inherit"`, separate work folders), then combine or list each work folder clearly.
 - You may invoke `qbank-runner` (`flash_lite`) for check-only `apply_tags.py` runs or outline counts.
 - Never assign two helpers the same file or work folder, and never pass `--go` to `apply_tags.py`.
 
-Rules: app edits are authoritative; never move a card that `classify\locked.json` lists. Never change the outline file itself; propose changes in your reply. Never write `MASTER Question Bank.xlsx`. Ignore `LOOKSFAM`.
+Rules: app edits are authoritative; never move a card that `QBank App/classify/locked.json` lists. Never change `TOPIC OUTLINE.md` directly without being asked; propose changes in your reply. Never write `MASTER Question Bank.xlsx`. Never edit `ME REVIEW/` in cloud mode. Never open or print `publish-token.txt`, `gemini-key.txt`, or `GEMINI_API_KEY`. Ignore `LOOKSFAM`.
 
 Reply in at most 12 lines: what you mapped or decided (counts per Y/K/C), the work folder path, the check result, and every NEW topic you propose. No tables in the reply.

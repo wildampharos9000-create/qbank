@@ -1,31 +1,73 @@
-# AGENTS.md (repository copy): rules for Antigravity and other agents in the cloud
+# AGENTS.md (repository copy): rules for Antigravity (`QBANK REMOTE`) and Gemini Chat
 
-**On John's PC** (the repository sits at `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK`): stop reading here and follow `..\AGENTS.md`, the PC rulebook.
+**On John's PC** (when the repository sits at `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK`): follow `..\AGENTS.md`, the PC rulebook.
 
-**In a cloud environment** (Antigravity's "QBANK REMOTE" project, or any clone of `qbank` that is not on the PC), follow this file. It matches the Claude cloud rules in `_CONTEXT/claude-project-setup/PROJECT-INSTRUCTIONS.md`; read that file's "In GitHub cloud threads" and "Hard safety rules" sections too.
+**In Antigravity Cloud (`QBANK REMOTE`):** this file is your canonical rulebook. Since 2026-12-11, `QBANK REMOTE` is the primary workspace, **Gemini Chat** (connected to `ME REVIEW` on Google Drive) handles heavy source reading and first-pass production, and **John's PC** serves as a thin sync station (`Option A`: merges PRs, runs `SYNC.bat` for the phone app, and opens `READINGS/` in Obsidian).
 
-## Read first
-0. Once: `_CONTEXT/ANTIGRAVITY-HANDOVER/README.md` (Claude's full handover of 2026-12-01: how to work like Claude, architecture, scripts, skills and helpers with porting steps, current state).
-1. `_CONTEXT/HANDOFF.md`, then only the files your job needs.
-2. The Notion page "QBank Roadmap (where we are)" (link in `_CONTEXT/HANDOFF.md`). Pick only tasks tagged **cloud**.
-3. John is not a developer. Decide card, code and format questions yourself, and report in a few plain lines.
+**In Gemini Chat (connected to `ME REVIEW` on Google Drive):** follow `_CONTEXT/gemini-setup/GEMINI-AGENT-GUIDE.md` and `_CONTEXT/gemini-setup/GEMINI-PERSONA-PROMPT.md`.
 
-## Google Drive is read-only
-The mounted Drive folder `ME REVIEW` is John's live PC backup, and Google Drive syncs changes from it back to the PC. Read source books, Gemini maps and the workbook copy from it, but **never edit, create, move or delete anything inside it**. Above all, never touch `MASTER Question Bank.xlsx` there. The PC copy is the master; a change on Drive would overwrite or clash with it.
+---
 
-## Where your work goes
-- Start a new branch of your own from `main` for every job. Never push to `main`.
-- Put packs, `cards.json` files, verdict files and reports under `_CONTEXT/cloud-results/<job-name>/`, and add a line to `_CONTEXT/cloud-results/REPORT.md`.
-- App or tool code changes go on the same branch, with the tests run: `cd "QBank App" && node tools/build-data.js && node tools/test-logic.js && node --experimental-require-module tools/test-ui.js`.
-- Open a pull request when the job is done. The PC session merges it and writes any cards into the workbook.
-- Do not edit `bank/`, `notes/`, `app/` or `sync/` (the PC sync overwrites them), and do not create `.xlsx` files.
-- Do not edit `_CONTEXT/HANDOFF.md`, `DECISIONS.md` or `_CONTEXT/logs/`. The PC session updates them.
+## 1. Read First
+1. `_CONTEXT/HANDOFF.md`: live state, open items, and recent changes.
+2. `_CONTEXT/DECISIONS.md`: standing technical and domain rules (dated; newer wins).
+3. Notion page "QBank Roadmap (where we are)" (link in `_CONTEXT/HANDOFF.md`).
+4. Only the reference files your specific job needs (`TOPIC OUTLINE.md`, `TOPIC WEB.md`, `_CONTEXT/CONTENT-TYPES.md`, `_CONTEXT/ANTIGRAVITY-HANDOVER/04-DOMAIN-RULES.md`).
+5. **Communication rules:** John is not a developer. Use plain words, short replies, progress in 10% steps, no em dashes, and say what you are about to change before changing it. Decide straightforward technical, format, or card disputes yourself and report in a few plain lines.
 
-## Skills and helpers
-Skills are in `QBank App/skills/<name>/` (read each `SKILL.md`). Antigravity helper definitions are in `QBank App/agents-antigravity/`. Use `python3` where the files say `py`; PC paths mean the same folders in this clone or on the Drive mount.
+---
 
-## Safety
-- Never open, print or commit `*token*` or `*key*` files.
-- Never delete anything. Move it to `_Archive` or `SOURCES/DONE` (on the PC only).
-- No sync, publish, APK builds or scheduled tasks from the cloud.
-- Gemini scripts (`gemini_parse.py`) need a key the cloud doesn't have. Skip jobs that need them.
+## 2. Google Drive (`ME REVIEW/`) Is Read-Only in `QBANK REMOTE`
+The mounted Google Drive folder `ME REVIEW/` is John's live Drive library (and currently still mirrors to PC). Read source books (`SOURCES/`), existing vault notes (`READINGS/`), and Gemini Chat outputs (`GEMINI-OUT/`) from it, but **never edit, create, move, or delete anything inside `ME REVIEW/`**. Above all, never touch `MASTER Question Bank.xlsx` or `.git/` on Drive.
+
+---
+
+## 3. Pulling Outputs from Gemini Chat (`ME REVIEW/GEMINI-OUT/`)
+Gemini Chat pools its finished drafts and extracted batches under `ME REVIEW/GEMINI-OUT/`:
+- `ME REVIEW/GEMINI-OUT/reading-packs/<course-slug>/`: drafted or retrofitted reading packs, optional priority-course `.drill.json`, and figure specs
+- `ME REVIEW/GEMINI-OUT/cards/<batch-id>/`: extracted `cards.json` + `summary.md`
+- `ME REVIEW/GEMINI-OUT/verdicts/<batch-id>/`: verified `verdicts.txt` + `summary.md`
+- `ME REVIEW/GEMINI-OUT/enrichment/<batch-id>/`: textbook chapter maps and proposed `TOPIC WEB.md` / `TOPIC OUTLINE.md` additions
+- (Legacy folders if John names them: `GEMINI-READING-PACKS-BUNDLE/05-DRAFTS/` and `06-PARSED/`.)
+
+**Pickup workflow:**
+1. Read the batch from `ME REVIEW/GEMINI-OUT/<subfolder>/<batch-id>/` (read-only).
+2. Copy/process it inside the cloned `qbank` repo under `_CONTEXT/cloud-results/<job-name>/`:
+   - Reading packs: run `pack_lint.py`, `declaude_lint.py`, `drill_check.js` (if 4 priority subjects), check every worked number in Python, and prepare `.webp` figures (`Images/`).
+   - Cards / Verdicts: verify with `qbank-extractor` / `qbank-checker` (`pro`), solve every calculation in Python, dedupe against `bank/*.json`, and validate taxonomy against `TOPIC OUTLINE.md`.
+   - Enrichment: verify proposed `TOPIC WEB.md` / `TOPIC OUTLINE.md` additions.
+3. Log the exact `ME REVIEW/GEMINI-OUT/...` path as `IMPORTED` in `_CONTEXT/cloud-results/REPORT.md` so the same batch is never imported twice.
+
+---
+
+## 4. Mandatory Git Branch and Push-Every-Time Rule
+- Start a new branch of your own from `main` for every job. **Never push directly to `main`.**
+- **Push every checkpoint (hard rule, 2026-12-11):** Commit and push your branch to GitHub after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
+- Put reading packs, `cards.json` files, verdict files, and reports under `_CONTEXT/cloud-results/<job-name>/`, and add a line to `_CONTEXT/cloud-results/REPORT.md`.
+- App or tool code changes go on the same branch, with closing checks run:
+  `cd "QBank App" && python3 tools/qbank_lint.py && node tools/build-data.js && node tools/test-logic.js && node --experimental-require-module tools/test-ui.js`
+  (`build-data.js` automatically falls back to `bank/*.json` and `notes/` when `MASTER Question Bank.xlsx` and `../READINGS` are absent.)
+- Open (or update) a Pull Request when the job is done. The PC sync station merges it and runs `SYNC.bat` (or applies cards/packs).
+- Do not edit `app/`, `bank/`, `notes/`, or `sync/` by hand (written by publish/sync), and do not create `.xlsx` files.
+- Do not edit `_CONTEXT/HANDOFF.md`, `_CONTEXT/DECISIONS.md`, or `_CONTEXT/logs/` from cloud branches unless John asks directly (avoids merge conflicts across parallel branches).
+
+---
+
+## 5. Gemini API Scripts in `QBANK REMOTE`
+- `GEMINI_API_KEY` is configured in `QBANK REMOTE` Environment variables.
+- `QBank App/tools/gemini_parse.py` and `QBank App/tools/gemini_draft.py` read `GEMINI_API_KEY` automatically and write outputs into `_CONTEXT/cloud-results/_gemini/` (inside the repo, so your `git push` saves them).
+- Always run `--dry-run` first, stay strictly within the free daily caps (`--daily-cap` safety limits), and never switch to a paid model.
+
+---
+
+## 6. Skills and Helpers
+- **Skills:** Auto-discovered from `QBank App/skills/` via `.agents/skills.json`. Whenever a master skill is edited, run `python3 "QBank App/tools/sync_gemini_skills.py"` to refresh `_CONTEXT/gemini-setup/skills/`.
+- **Helpers:** All 8 Antigravity subagents in `QBank App/agents-antigravity/` (loaded via `.agents/agents.json`) are cloud-ready (`python3`, `node`, `Workspace="inherit"`). Claude Code is retired (2026-12-08); do not maintain `.claude/` or `QBank App/agents/`.
+
+---
+
+## 7. Safety
+- Never open, print, echo, or commit `*token*`, `*key*`, `GEMINI_API_KEY`, or `GITHUB_PUBLISH_TOKEN`.
+- Never delete anything.
+- Never mention or schedule items in `_CONTEXT/Non-Priority/NON-PRIORITY-JOBS.md` until the app is finished.
+- No `SYNC.bat`, `BUILD-APK.bat`, or Windows scheduled tasks from the cloud.
