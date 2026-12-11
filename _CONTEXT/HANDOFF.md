@@ -38,7 +38,7 @@ Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
 | `CONTENT-TYPES.md` | Active writing guide for reading packs. |
 | `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
 | `ANTIGRAVITY-HANDOVER\` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
-| `gemini-setup\` | Complete Gemini Chat setup (`README.md`, `GEMINI-PERSONA-PROMPT.md`, `GEMINI-AGENT-GUIDE.md`, and 11 packaged skills in `skills\*.md` and `skills\zips\*.zip`, refreshed by `tools\sync_gemini_skills.py`). |
+| `gemini-setup\` | Complete Gemini Chat setup (`README.md`, `GEMINI-PERSONA-PROMPT.md`, `GEMINI-AGENT-GUIDE.md`, and 12 packaged skills in `skills\*.md` and `skills\zips\*.zip` including master persona skill `qbank-assistant.zip`, refreshed by `tools\sync_gemini_skills.py`). |
 
 ---
 

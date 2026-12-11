@@ -145,6 +145,22 @@ def main():
                 zf.writestr(slug + '/SKILL.md', raw.encode('utf-8'))
             packaged.append(slug)
 
+    # 3. Master persona skill (qbank-assistant = GEMINI-PERSONA-PROMPT.md + references/GEMINI-AGENT-GUIDE.md)
+    persona_src = os.path.join(QBANK, '_CONTEXT', 'gemini-setup', 'GEMINI-PERSONA-PROMPT.md')
+    guide_src = os.path.join(QBANK, '_CONTEXT', 'gemini-setup', 'GEMINI-AGENT-GUIDE.md')
+    if os.path.isfile(persona_src):
+        with open(persona_src, encoding='utf-8') as f:
+            persona_raw = f.read()
+        out_md = os.path.join(OUT_DIR, 'qbank-assistant.md')
+        with open(out_md, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(persona_raw)
+        zip_path = os.path.join(ZIP_DIR, 'qbank-assistant.zip')
+        with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr('qbank-assistant/SKILL.md', persona_raw.encode('utf-8'))
+            if os.path.isfile(guide_src):
+                zf.write(guide_src, 'qbank-assistant/references/GEMINI-AGENT-GUIDE.md')
+        packaged.append('qbank-assistant')
+
     print('Packaged %d Gemini-ready skills into %s (.md + zips/*.zip):' % (len(packaged), OUT_DIR))
     for s in packaged:
         print('  - ' + s)
