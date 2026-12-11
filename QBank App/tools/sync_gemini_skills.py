@@ -84,15 +84,14 @@ def inject_gemini_note(md_text, note):
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    if os.path.isdir(ZIP_DIR):
-        shutil.rmtree(ZIP_DIR)
     os.makedirs(ZIP_DIR, exist_ok=True)
 
-    # Clear old .md files in OUT_DIR so stale skills never linger
-    for name in os.listdir(OUT_DIR):
-        p = os.path.join(OUT_DIR, name)
-        if os.path.isfile(p) and name.endswith('.md'):
-            os.remove(p)
+    # Clear old .md and .zip files individually (avoids Google Drive directory-lock errors on Windows)
+    for folder, ext in ((OUT_DIR, '.md'), (ZIP_DIR, '.zip')):
+        for name in os.listdir(folder):
+            p = os.path.join(folder, name)
+            if os.path.isfile(p) and name.endswith(ext):
+                os.remove(p)
 
     packaged = []
 
