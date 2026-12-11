@@ -24,6 +24,9 @@ The mounted Drive folder `ME REVIEW` is John's live PC backup, and Google Drive 
 ## Skills and helpers
 Skills are in `QBank App/skills/<name>/` (read each `SKILL.md`). Antigravity helper definitions are in `QBank App/agents-antigravity/`. Use `python3` where the files say `py`; PC paths mean the same folders in this clone or on the Drive mount.
 
+## Gemini web chat
+When John offloads reading, drafting, or extraction to Gemini web chat (with `ME REVIEW` connected from Google Drive), Gemini follows `_CONTEXT/gemini-setup/GEMINI-INSTRUCTIONS.md` (and uses the Saved Info / starter prompt in `_CONTEXT/gemini-setup/GEMINI-PROMPT.md`). Its outputs (Markdown packs or `cards.json`) are reviewed, checked in Python, and committed on a branch in `QBANK REMOTE`.
+
 ## Safety
 - Never open, print or commit `*token*` or `*key*` files.
 - Never delete anything. Move it to `_Archive` or `SOURCES/DONE` (on the PC only).
