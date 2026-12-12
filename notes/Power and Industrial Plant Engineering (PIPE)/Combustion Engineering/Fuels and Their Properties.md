@@ -162,7 +162,7 @@ $$\text{peat} \rightarrow \text{lignite} \rightarrow \text{sub-bituminous coal} 
 
 Most coal mined in the Philippines, including the coal of Semirara Island, is sub-bituminous; the large coal-fired plants burn it alone or blended with imported sub-bituminous and bituminous coal.
 
-![[9.2-09-coal-storage-yard.jpg|450]]
+![[9.2-09-coal-storage-yard.webp|450]]
 *A coal storage yard with reclaiming equipment. Coal in open storage is exposed to weathering and to self-heating (Section 3.2); the plant layout is in [[Steam Power Plant Layout, Circuits and Components]].*
 
 ### 3.2 Properties of coal
