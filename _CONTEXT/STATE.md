@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-12 19:15; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-12 21:15; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,18 +9,19 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261212-190041** (built 2026-12-12T11:00:41.228Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261212-210035** (built 2026-12-12T13:00:35.855Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-12 19:00
-- phone-edits.json from 2026-12-12 19:00: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-12 21:00
+- phone-edits.json from 2026-12-12 21:00: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-12 19:05): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-12 21:05): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 210 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- app published as version 20261212-190041 (was 20261212-183054); note: Synced from the PC
+- added `tools/pack_aistudio_bundle.py` (md5 41d0b141a9681b2fa5cdbccbb09d3308)
+- app published as version 20261212-210035 (was 20261212-203036); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -56,6 +57,7 @@
 | tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:15 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
 | tools/outline_sync.py | f48d060977d4fdaec924c20753efaefb | 2026-11-26 23:49 |
+| tools/pack_aistudio_bundle.py | 41d0b141a9681b2fa5cdbccbb09d3308 | 2026-12-12 20:57 |
 | tools/pack_images.py | 2205b3c70fe75424fe11d18046f0af71 | 2026-10-07 19:19 |
 | tools/parse_item.py | c3eb0e344972b268287bcafb8e4da9ac | 2026-08-09 04:36 |
 | tools/preview-reskin.ps1 | 643051579c7ea778a66882c4c31d244c | 2026-11-26 02:35 |
