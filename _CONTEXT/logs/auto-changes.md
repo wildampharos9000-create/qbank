@@ -2574,3 +2574,64 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-12-11 20:45
 - app published as version 20261211-203040 (was 20261211-200037); note: Synced from the PC
+
+## 2026-12-11 21:15
+- added `tools/sync_gemini_skills.py` (md5 4f05f8acf4e4610cfd367ff91ed3355f)
+- changed `tools/build-data.js` (md5 6715932fe2e2a25e7974e15bfc06b69f, was 92ec3553; file time 2026-12-11 21:01)
+- changed `tools/gemini_draft.py` (md5 63ee8561f2d9b79dd8722b8bb0951cd7, was 0a30ea40; file time 2026-12-11 21:01)
+- changed `tools/gemini_parse.py` (md5 66b8542d0b8dd9a64dd96c7477f5ff8d, was 06bb70fc; file time 2026-12-11 21:01)
+- app published as version 20261211-210046 (was 20261211-203040); note: Synced from the PC
+
+## 2026-12-11 21:45
+- app published as version 20261211-213038 (was 20261211-210046); note: Synced from the PC
+
+## 2026-12-11 22:15
+- app published as version 20261211-220036 (was 20261211-213038); note: Synced from the PC
+
+## 2026-12-11 22:45
+- app published as version 20261211-223040 (was 20261211-220036); note: Synced from the PC
+
+## 2026-12-11 23:15
+- app published as version 20261211-230035 (was 20261211-223040); note: Synced from the PC
+
+## 2026-12-11 23:45
+- app published as version 20261211-233037 (was 20261211-230035); note: Synced from the PC
+
+## 2026-12-12 00:15
+- app published as version 20261212-000038 (was 20261211-233037); note: Synced from the PC
+
+## 2026-12-12 00:45
+- app published as version 20261212-003039 (was 20261212-000038); note: Synced from the PC
+
+## 2026-12-12 01:15
+- app published as version 20261212-010038 (was 20261212-003039); note: Synced from the PC
+
+## 2026-12-12 01:45
+- app published as version 20261212-013044 (was 20261212-010038); note: Synced from the PC
+
+## 2026-12-12 13:52
+- app published as version 20261212-134706 (was 20261212-013044); note: Synced from the PC
+
+## 2026-12-12 14:15
+- app published as version 20261212-140055 (was 20261212-134706); note: Synced from the PC
+
+## 2026-12-12 14:45
+- app published as version 20261212-143051 (was 20261212-140055); note: Synced from the PC
+
+## 2026-12-12 15:15
+- app published as version 20261212-150043 (was 20261212-143051); note: Synced from the PC
+
+## 2026-12-12 15:45
+- app published as version 20261212-153040 (was 20261212-150043); note: Synced from the PC
+
+## 2026-12-12 16:15
+- app published as version 20261212-160047 (was 20261212-153040); note: Synced from the PC
+
+## 2026-12-12 16:45
+- app published as version 20261212-163039 (was 20261212-160047); note: Synced from the PC
+
+## 2026-12-12 17:15
+- app published as version 20261212-170037 (was 20261212-163039); note: Synced from the PC
+
+## 2026-12-12 17:45
+- app published as version 20261212-173037 (was 20261212-170037); note: Synced from the PC

@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-11 20:45; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-12 17:45; do not edit, it is rewritten every sync)
 
 ## Question bank (MASTER Question Bank.xlsx)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-08 17:37
@@ -9,18 +9,18 @@
 - newest backup: `backups\master-pre-classify-20261208-173703.xlsx` (10 backups kept)
 
 ## App
-- web/manifest.json version **20261211-203040** (built 2026-12-11T12:30:40.852Z, minShell 2, 2266 files); note: Synced from the PC
+- web/manifest.json version **20261212-173037** (built 2026-12-12T09:30:37.077Z, minShell 2, 2266 files); note: Synced from the PC
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- last background sync: unfinished or running at 2026-12-11 20:31
-- phone-edits.json from 2026-12-11 20:30: 0 edits, 6 tag changes
+- last background sync: unfinished or running at 2026-12-12 17:30
+- phone-edits.json from 2026-12-12 17:30: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- reading program (To extract\_READ\STATUS.md, 2026-12-11 20:35): 6682 questions found, 661 already in the bank, 6013 new
+- reading program (To extract\_READ\STATUS.md, 2026-12-12 17:35): 6682 questions found, 661 already in the bank, 6013 new
 - card classifier last run 2026-12-08 18:02; nothing applied
 - study vault: 250 reading packs, 11 reviewers, 56 drills
 
 ## Changes seen at this run
-- app published as version 20261211-203040 (was 20261211-200037); note: Synced from the PC
+- app published as version 20261212-173037 (was 20261212-170037); note: Synced from the PC
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -42,16 +42,16 @@
 | tools/apply_pc_pending.py | 209161cfd057c88027e3adb93d26a1da | 2026-12-06 20:14 |
 | tools/bank_search.py | 4379d5ec19420759e3416141e9023e52 | 2026-11-26 23:49 |
 | tools/build-apk.ps1 | aa7ce2cc6228c340f759fe0cf60a6730 | 2026-11-07 00:03 |
-| tools/build-data.js | 92ec35533b6fa49bebb79a64393cc196 | 2026-12-06 21:50 |
+| tools/build-data.js | 6715932fe2e2a25e7974e15bfc06b69f | 2026-12-11 21:01 |
 | tools/classify-cards.ps1 | db6cb2d35f1a3006828c5c000bc8db24 | 2026-11-12 18:45 |
 | tools/classify.py | 8bec254b7d6723d80d17a106f723ee42 | 2026-11-26 23:49 |
 | tools/coltext.py | 0bbf3dd7476ad87cd8ab4e48f400b489 | 2026-08-09 04:36 |
 | tools/context.py | 1beb9afa4c8a059576091be80f07ec95 | 2026-11-24 22:15 |
 | tools/editor-launch.ps1 | 83616a875f0b59e41e9c0c5f7b1b1094 | 2026-10-11 01:35 |
-| tools/excel_inbox_dedupe.py | 99eac982b240d068dc2442693f1aea2f | 2026-12-08 19:44 |
+| tools/excel_inbox_dedupe.py | 99eac982b240d068dc2442693f1aea2f | 2026-12-11 21:01 |
 | tools/finish_batch.py | 12c73a529ad64b671a4a2b43e6805ba1 | 2026-11-24 17:45 |
-| tools/gemini_draft.py | 0a30ea40b26b6889e4074724002cefef | 2026-11-24 20:13 |
-| tools/gemini_parse.py | 06bb70fcc971417b42455ddbb04e4ce1 | 2026-11-25 22:39 |
+| tools/gemini_draft.py | 63ee8561f2d9b79dd8722b8bb0951cd7 | 2026-12-11 21:01 |
+| tools/gemini_parse.py | 66b8542d0b8dd9a64dd96c7477f5ff8d | 2026-12-11 21:01 |
 | tools/git-save.ps1 | 4f9250e111febd9ac66c29dd292246f7 | 2026-11-14 20:17 |
 | tools/intake.py | 9b3a482ffc0f8aef84ff75af086850b9 | 2026-11-24 16:15 |
 | tools/node-setup.ps1 | 202ade62310636819f6d3d8732a1b787 | 2026-11-07 00:03 |
@@ -70,16 +70,17 @@
 | tools/rename_packs.py | 9a3bec91fef732891b9e4e3c4dadbeef | 2026-12-06 21:38 |
 | tools/save-work.ps1 | e773b8ef7261a6bd5ec2df9f4e27b8f9 | 2026-11-15 02:16 |
 | tools/setup-auto-sync.ps1 | 43b7c4b7675bb4a8728dfc1b549b4765 | 2026-11-15 02:16 |
-| tools/source_pipeline.py | 0a44076d23e4036067f1a45970e7a575 | 2026-12-09 17:07 |
+| tools/source_pipeline.py | 0a44076d23e4036067f1a45970e7a575 | 2026-12-11 21:01 |
 | tools/srcmap.py | f75e4957443486dd12b15e5308172797 | 2026-08-09 04:36 |
 | tools/sync-antigravity-config.ps1 | 6a4147c931799656e51b7756a8b7802e | 2026-11-26 04:02 |
 | tools/sync-claude-config.ps1 | a76aecb8e1985972e6d823c73fbe2590 | 2026-11-24 21:15 |
 | tools/sync-pull.js | 1d401c610d58744a1ae149b5dd3c0748 | 2026-11-08 12:01 |
 | tools/sync.ps1 | e7446059b3243d0719b4d7ba7c19cadc | 2026-11-15 02:16 |
+| tools/sync_gemini_skills.py | 4f05f8acf4e4610cfd367ff91ed3355f | 2026-12-11 21:07 |
 | tools/test-logic.js | 154d61239ec2a5ad6b3d12c88f63dc47 | 2026-11-26 23:49 |
 | tools/test-ui.js | fb629cf31208816870f15a3d5067786c | 2026-12-08 17:39 |
 | tools/topic_brief.py | a667edac6d10e11931aad10d67bc9dbf | 2026-11-26 23:10 |
-| tools/topic_web.py | 969378da4b0432e8c944f83f403665fe | 2026-12-10 19:04 |
+| tools/topic_web.py | 969378da4b0432e8c944f83f403665fe | 2026-12-11 21:01 |
 | tools/with-progress.ps1 | 36c32eee7588f05e29f1214a1fdf4fcf | 2026-11-12 08:17 |
 | update-config.json | 9d1731314c82ebe94650443728b0fff6 | 2026-11-06 23:44 |
 | web/css/app.css | 9a1dc66a6a3ead8bd60aaa6dce025a17 | 2026-12-06 20:14 |
