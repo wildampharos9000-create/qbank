@@ -14,7 +14,7 @@ John is a reviewee, not a developer. Both projects serve his own study.
 | **John's PC** `C:\Users\mqrkd\Desktop\ME REVIEW\` | The master workbook, the vault, all source books, archives, the three scheduled jobs. The only place where the workbook is written. | Claude Code or Antigravity on the PC, one at a time; the scheduled jobs |
 | **GitHub** `wildampharos9000-create/qbank` (private, branch `main`) | The project files (app code, tools, skills, helpers, `_CONTEXT`), plus four folders the PC never checks out: `app/`, `bank/`, `notes/`, `sync/` | The PC's save job (every 30 min), the sync (publish), cloud threads through pull requests, the phone (`sync/`) |
 | **GitHub** `wildampharos9000-create/qbank-aistudio` | The native Android rewrite of the phone app (Kotlin, Jetpack Compose) | Google AI Studio writes the UI code; Claude/Antigravity write docs and refresh bundled content |
-| **Google Drive** (account `mqrkdelacruz.unifiles`) | A synced copy of the whole PC folder under Computers > My Laptop > Desktop > `ME REVIEW` (folder id `1ixjaKACE4MHtNl3_RRb_RAhYVV1t7YB2`). Drive syncs both ways with the PC. | The PC (Google Drive for desktop). Tools treat it as **read-only** (see below) |
+| **Google Drive** (account `mqrkdelacruz.unifiles`) | `My Drive/ME REVIEW` (moved out of `Computers > My Laptop > Desktop > ME REVIEW` on 2026-12-13; folder id `1ixjaKACE4MHtNl3_RRb_RAhYVV1t7YB2`). Holds `SOURCES/`, `READINGS/`, `GEMINI-OUT/`, and archives. | Gemini Chat drops finished outputs in `GEMINI-OUT/`; `QBANK REMOTE` treats `My Drive/ME REVIEW` as **read-only** via `gdrive` CLI (see below) |
 | **Notion** (John's space) | "QBank Roadmap (where we are)" (the task map with checkboxes) and "Handoff (cloud run while the PC is away)". Also John's Agent Operating Guide. | Any AI, at the start and end of each task |
 | **Phone** | The QBank app (web app in an Android WebView shell). It downloads `app/` from GitHub and uploads edits to `sync/` | The phone |
 
@@ -24,11 +24,9 @@ Links:
 - John's Agent Operating Guide (Notion, v0.0.6): https://app.notion.com/p/4226a668464681fda99df70bc3fd1e2e
 - Figma design file (old screen designs, light mode): https://www.figma.com/design/r49RIQ5Y8gzLxLIqcT1Gh2
 
-### Why Drive is read-only for tools
+### Why Drive is read-only for `QBANK REMOTE`
 
-Drive is John's live backup and it syncs back into the PC. An edit there lands on the PC, and an edit to `MASTER Question Bank.xlsx` there could clash with or overwrite the master. So: read sources, maps and the workbook copy from Drive; never edit, move or delete files there. The Drive connector also refuses edits to files it did not create (`canEdit=false`), so most writes fail anyway. The one exception so far is this handover: John asked for the docs to be put on Drive, so they went into a new folder of their own, outside `QBANK`.
-
-The Drive copy can lag the PC (the copy seen on 2026-11-29 dated from about 2026-11-28 05:00 UTC). Use it for reading only.
+`My Drive/ME REVIEW` (moved out of `Computers > My Laptop > Desktop > ME REVIEW` on 2026-12-13) is John's cloud library for large books (`SOURCES/`), Obsidian notes (`READINGS/`), and Gemini Chat drop-offs (`GEMINI-OUT/`). `QBANK REMOTE` reads files from it via the `gdrive` CLI (downloading into a local temp/work folder) and **never edits, uploads, moves, or deletes files on Drive**. Code, verified cards, and packs travel through GitHub (`qbank` repo PRs), not through Drive edits. Only Gemini Chat writes new outputs into the dedicated `My Drive/ME REVIEW/GEMINI-OUT/` pool.
 
 ## The PC folder, in detail
 

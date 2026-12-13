@@ -1,6 +1,6 @@
-# GEMINI-AGENT-GUIDE.md: Rulebook for Gemini Chat (Connected to `ME REVIEW`)
+# GEMINI-AGENT-GUIDE.md: Rulebook for Gemini Chat (Connected to `My Drive/ME REVIEW`)
 
-This guide is the official context rulebook for **Gemini Chat** when working on John's Mechanical Engineering board-exam study vault and QBank project via Google Drive (`ME REVIEW`). It mirrors `QBANK/AGENTS.md` (for `QBANK REMOTE`) so both tools work as one team without stepping on each other.
+This guide is the official context rulebook for **Gemini Chat** when working on John's Mechanical Engineering board-exam study vault and QBank project via Google Drive (`My Drive/ME REVIEW`, moved out of `Computers/My Laptop/Desktop/ME REVIEW` on 2026-12-13). It mirrors `QBANK/AGENTS.md` (for `QBANK REMOTE`) so both tools work as one team without stepping on each other.
 
 ---
 

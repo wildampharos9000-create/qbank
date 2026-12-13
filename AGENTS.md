@@ -17,8 +17,8 @@
 
 ---
 
-## 2. Google Drive (`ME REVIEW/`) Is Read-Only in `QBANK REMOTE`
-The mounted Google Drive folder `ME REVIEW/` is John's live Drive library (and currently still mirrors to PC). Read source books (`SOURCES/`), existing vault notes (`READINGS/`), and Gemini Chat outputs (`GEMINI-OUT/`) from it, but **never edit, create, move, or delete anything inside `ME REVIEW/`**. Above all, never touch `MASTER Question Bank.xlsx` or `.git/` on Drive.
+## 2. Google Drive (`My Drive/ME REVIEW/`) Is Read-Only in `QBANK REMOTE`
+John moved `ME REVIEW` into **`My Drive/ME REVIEW`** on Google Drive (2026-12-13, no longer under `Computers/My Laptop/Desktop/ME REVIEW`). In `QBANK REMOTE`, Google Drive is accessed via the `gdrive` CLI / connected Drive resource. Read source books (`SOURCES/`), existing vault notes (`READINGS/`), and Gemini Chat outputs (`GEMINI-OUT/`) by downloading them into a local temp/work folder when needed, but **never edit, upload, create, move, or delete anything inside `My Drive/ME REVIEW/`**. Above all, never touch `MASTER Question Bank.xlsx` or `.git/` on Drive.
 
 ---
 

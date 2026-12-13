@@ -29,7 +29,7 @@ Rule: change a skill or helper only in its master copy, then run the sync script
 2. The helper files name PC paths (`C:\Users\mqrkd\Desktop\ME REVIEW\QBANK\...`). In the cloud, read them as the same folders inside the clone, and use `python3` for `py`.
 3. Follow the repository `AGENTS.md` (cloud rules): own branch, outputs only under `_CONTEXT/cloud-results/<job>/`, pull request when done, never edit `bank/`, `notes/`, `app/`, `sync/`, never create `.xlsx`, Drive read-only, no sync or builds.
 4. No workbook, no `SOURCES`, no `READINGS`, no Gemini key in the cloud. Scripts that need the workbook (`topic_brief.py`, `add_cards.py --apply`, `apply_verdicts.py --apply`) do not run there; read `bank/*.json` instead and leave check-only outputs for the PC.
-5. Sources: read them from the Google Drive copy of `ME REVIEW` (Computers > My Laptop > Desktop > ME REVIEW). Very large PDFs cannot be pulled (Hibbeler Fluid Mechanics is 189 MB); look first for `.pdf.txt` text layers under `SOURCES/To extract/_READ/` on Drive.
+5. Sources: read them from `My Drive/ME REVIEW` on Google Drive (moved from `Computers > My Laptop > Desktop > ME REVIEW` on 2026-12-13) via the `gdrive` CLI / Drive resource (read-only). For very large PDFs (e.g., Hibbeler Fluid Mechanics at 189 MB), check first for `.pdf.txt` text layers under `SOURCES/To extract/_READ/` or let Gemini Chat read them directly on Drive and pool outputs in `My Drive/ME REVIEW/GEMINI-OUT/`.
 
 ### Model tiers (Claude to Antigravity)
 

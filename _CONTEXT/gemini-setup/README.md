@@ -9,7 +9,7 @@ Everything you need to run **Gemini Chat** alongside **`QBANK REMOTE`** lives in
 ## 1. Turn On Google Drive Connection (One Time)
 1. Open [gemini.google.com](https://gemini.google.com) -> **Menu -> Customize -> Connected Apps**.
 2. Make sure **Google Workspace / Google Drive** is enabled (and **Gemini Activity** is turned ON so Connected Apps can access your Drive files).
-3. Your workspace folder is on Google Drive at `Computers/My Laptop/Desktop/ME REVIEW` (or `My Drive/ME REVIEW` once you move it later).
+3. Your workspace folder is on Google Drive at **`My Drive/ME REVIEW`** (moved from `Computers/My Laptop/Desktop/ME REVIEW` on 2026-12-13).
 
 ---
 
