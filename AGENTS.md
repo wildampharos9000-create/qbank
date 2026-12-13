@@ -2,7 +2,7 @@
 
 **On John's PC** (when the repository sits at `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK`): follow `..\AGENTS.md`, the PC rulebook.
 
-**In Antigravity Cloud (`QBANK REMOTE`):** this file is your canonical rulebook. Since 2026-12-11, `QBANK REMOTE` is the primary workspace, **Gemini Chat** (connected to `ME REVIEW` on Google Drive) handles heavy source reading and first-pass production, and **John's PC** serves as a thin sync station (`Option A`: merges PRs, runs `SYNC.bat` for the phone app, and opens `READINGS/` in Obsidian).
+**In Antigravity Cloud (`QBANK REMOTE`):** this file is your canonical rulebook. Since 2026-12-11, `QBANK REMOTE` is the primary workspace (pushing directly to `main` and publishing phone updates directly via `GITHUB_PUBLISH_TOKEN`), **Gemini Chat** (connected to `ME REVIEW` on Google Drive) handles heavy source reading and first-pass production, and **John's PC** handles `MASTER Question Bank.xlsx`, `READINGS/` in Obsidian, and `SYNC.bat` when syncing local PC files.
 
 **In Gemini Chat (connected to `ME REVIEW` on Google Drive):** follow `_CONTEXT/gemini-setup/GEMINI-AGENT-GUIDE.md` and `_CONTEXT/gemini-setup/GEMINI-PERSONA-PROMPT.md`.
 
@@ -40,16 +40,18 @@ Gemini Chat pools its finished drafts and extracted batches under `ME REVIEW/GEM
 
 ---
 
-## 4. Mandatory Git Branch and Push-Every-Time Rule
-- Start a new branch of your own from `main` for every job. **Never push directly to `main`.**
-- **Push every checkpoint (hard rule, 2026-12-11):** Commit and push your branch to GitHub after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
+## 4. Direct Push to `main` and Direct Phone Publishing
+- Work directly on `main` and push directly to `origin/main` (no branches or Pull Requests unless John asks for one). Run `git pull --rebase origin main` before pushing so commits from the phone, PC, or `publish.js` stay cleanly in sync.
+- **Push every checkpoint (hard rule, 2026-12-11):** Commit and push to `main` after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
 - Put reading packs, `cards.json` files, verdict files, and reports under `_CONTEXT/cloud-results/<job-name>/`, and add a line to `_CONTEXT/cloud-results/REPORT.md`.
-- App or tool code changes go on the same branch, with closing checks run:
+- For app or tool code changes, run the closing checks before pushing:
   `cd "QBank App" && python3 tools/qbank_lint.py && node tools/build-data.js && node tools/test-logic.js && node --experimental-require-module tools/test-ui.js`
   (`build-data.js` automatically falls back to `bank/*.json` and `notes/` when `MASTER Question Bank.xlsx` and `../READINGS` are absent.)
-- Open (or update) a Pull Request when the job is done. The PC sync station merges it and runs `SYNC.bat` (or applies cards/packs).
-- Do not edit `app/`, `bank/`, `notes/`, or `sync/` by hand (written by publish/sync), and do not create `.xlsx` files.
-- Do not edit `_CONTEXT/HANDOFF.md`, `_CONTEXT/DECISIONS.md`, or `_CONTEXT/logs/` from cloud branches unless John asks directly (avoids merge conflicts across parallel branches).
+- **Direct phone publish from `QBANK REMOTE`:** After checks pass and your changes are pushed to `main`, publish phone app updates directly using `GITHUB_PUBLISH_TOKEN`:
+  `cd "QBank App" && GITHUB_TOKEN="$GITHUB_PUBLISH_TOKEN" node tools/publish.js --app-only --notes "<short note>"`
+  (Omit `--app-only` only when intentionally publishing rebuilt `bank/` data too; `publish.js` leaves `notes/` untouched when no local vault is present.) Because `publish.js` commits directly to `main` via the GitHub API, run `git pull --rebase origin main` afterward before making any further commits.
+- Do not edit `app/`, `bank/`, `notes/`, or `sync/` by hand (written by `publish.js` / sync), and do not create `.xlsx` files.
+- Do not edit `_CONTEXT/HANDOFF.md`, `_CONTEXT/DECISIONS.md`, or `_CONTEXT/logs/` unless John asks directly (or when a major workflow change requires it).
 
 ---
 
