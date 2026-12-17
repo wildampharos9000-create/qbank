@@ -1,0 +1,284 @@
+{
+  "id": "md2-wire-ropes-chains",
+  "title": "Wire Ropes, Hoisting Drums, Sheaves, and Roller Chain Drives",
+  "lesson": "Wire Ropes, Hoisting Drums, Sheaves, and Roller Chain Drives",
+  "subject": "Machine Design 2",
+  "reviewer": "Wire Ropes, Hoisting Drums, Sheaves, and Roller Chain Drives",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        { "id": "WRCF1", "type": "recall", "ask": "Wire rope bending stress and equivalent bending load (Khurmi SI)", "reveal": "$\\sigma_b = E_r d_w / D$, $W_b = \\sigma_b A$ with $E_r = 84\\text{ GPa}$" },
+        { "id": "WRCF2", "type": "recall", "ask": "Wire rope static factor of safety (Faires / Llovido US convention)", "reveal": "$N = (F_u - F_b) / F_t$, where $F_b = (E D_w / D_s) A_m$ and $E = 30 \\times 10^6\\text{ psi}$" },
+        { "id": "WRCF3", "type": "recall", "ask": "Hoisting rope acceleration load and no-slack starting load", "reveal": "$W_a = (W + w)a/g$ and $W_{st} = 2(W + w)$" },
+        { "id": "WRCF4", "type": "recall", "ask": "Wire rope elastic stretch and absorbed strain energy", "reveal": "$\\delta = F L / (A_m E_r)$ and $U = \\frac{1}{2} F \\delta$ ($E_r = 12 \\times 10^6\\text{ psi}$ for $6\\times 19$)" },
+        { "id": "WRCF5", "type": "recall", "ask": "Drum or sheave bearing pressure and Faires fatigue factor of safety", "reveal": "$p = 2 F_t / (D_r D_s)$ and $N_f = D_r D_s (p/\\sigma_u)\\sigma_u / (2 F_t)$" },
+        { "id": "WRCF6", "type": "recall", "ask": "Grooved hoisting drum length and fleet angle", "reveal": "$L_d = (\\lceil L_{\\text{rope}}/(\\pi D) \\rceil + n_{\\text{dead}}) p_g$; $\\tan\\alpha = (L_d/2)/L_{\\text{lead}}$ ($\\alpha \\le 2^\\circ$ grooved, $\\le 1.5^\\circ$ plain)" },
+        { "id": "WRCF7", "type": "recall", "ask": "Traction-sheave tension ratio and accelerating counterweight tension", "reveal": "$F_1 / F_2 = e^{f\\theta}$ ($\\theta$ in rad); $F_2 = W_{\\text{cw}}(1 - a/g)$ during upward car acceleration" },
+        { "id": "WRCF8", "type": "recall", "ask": "Exact sprocket pitch circle diameter and maximum allowable chain pitch", "reveal": "$D = p / \\sin(180^\\circ / T)$ and $p \\le (900/n)^{2/3}$ ($p$ in in, $n$ in rpm)" },
+        { "id": "WRCF9", "type": "recall", "ask": "Roller chain chordal speed fluctuation", "reveal": "$v_{\\min} = v_{\\max}\\cos(180^\\circ/T)$, fractional variation $= 1 - \\cos(180^\\circ/T)$" },
+        { "id": "WRCF10", "type": "recall", "ask": "Number of roller chain links (pitches) and fixed-center sag", "reveal": "$K = 2C_p + (T_1+T_2)/2 + [(T_2-T_1)/(2\\pi)]^2/C_p$ (round up even); $h = 0.433\\sqrt{S^2 - C^2}$" },
+        { "id": "WRCF11", "type": "recall", "ask": "ANSI link-plate fatigue and roller-bushing impact horsepower ratings", "reveal": "$H_1 = 0.004 N_1^{1.08} n_1^{0.9} p^{3 - 0.07p}$ and $H_2 = K_r(100 N_1 / n_1)^{1.5} p^{0.8}$ ($K_r = 29$ for No. 40-240)" },
+        { "id": "WRCF12", "type": "recall", "ask": "Roller chain pin-bushing bearing pressure", "reveal": "$p_b = F_{\\text{strand}} / [C_p(E + 2J)]$" }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "WRCP1",
+          "type": "numeric",
+          "vars": {
+            "W": { "pick": [40, 50, 60] },
+            "L": { "pick": [600, 800, 900] },
+            "d": { "pick": [32, 36, 38] },
+            "D": { "pick": [1800, 2000, 2200] },
+            "a": { "pick": [1.0, 1.2, 1.5] }
+          },
+          "calc": {
+            "dw": "0.05*d",
+            "A": "pi/4*dw^2*152",
+            "Wu": "1880*A",
+            "w": "0.0367*d^2*L",
+            "sb": "84000*dw/D",
+            "Wb": "sb*A",
+            "Wa": "(W*1000+w)*a/9.81",
+            "Wwork": "W*1000+w+Wb",
+            "Wacc": "Wwork+Wa",
+            "Wstart": "2*(W*1000+w)+Wb",
+            "FSwork": "Wu/Wwork",
+            "FSstart": "Wu/Wstart"
+          },
+          "ensure": [ "FSwork > 3.5", "FSstart > 2.0" ],
+          "stem": "An $8 \\times 19$ plow-steel wire rope ($d = {{d}}$ mm, $d_w = 0.05d$, $\\sigma_u = 1880$ MPa, $E_r = 84$ GPa, unit weight $0.0367d^2$ N/m) winds on a ${{D}}$ mm drum to lift $W = {{W}}$ kN from a depth of ${{L}}$ m at acceleration $a = {{a}}$ m/s$^2$.",
+          "parts": [
+            {
+              "ask": "Find the bending load $W_b$ (kN).",
+              "hint": "$W_b = (E_r d_w / D) A$, with $A = 152 (\\pi/4) d_w^2$",
+              "work": "$d_w = {{dw:2}}$ mm, $A = {{A:1}}$ mm$^2$, $\\sigma_b = {{sb:2}}$ MPa, $W_b = {{Wb:0}}$ N $= {{Wb:0}}/1000$ kN",
+              "answers": [ { "label": "W_b", "value": "Wb/1000", "unit": "kN", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the Khurmi factor of safety during normal working and during no-slack starting.",
+              "hint": "$\\text{FS}_{\\text{work}} = W_u / (W + w + W_b)$; $\\text{FS}_{\\text{start}} = W_u / [2(W + w) + W_b]$",
+              "work": "$W_u = {{Wu:0}}$ N, $w = {{w:0}}$ N, $W_{\\text{work}} = {{Wwork:0}}$ N, $W_{\\text{start}} = {{Wstart:0}}$ N",
+              "answers": [
+                { "label": "FS_work", "value": "FSwork", "unit": "", "dp": 2 },
+                { "label": "FS_start", "value": "FSstart", "unit": "", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "WRCP2",
+          "type": "numeric",
+          "vars": {
+            "Wh": { "pick": [16, 20, 24] },
+            "Lft": { "pick": [300, 400, 500] },
+            "vfpm": { "pick": [1200, 1600, 1800] },
+            "ts": { "pick": [5, 6, 8] },
+            "Dr": { "pick": [1.5, 1.75, 2.0] },
+            "Ds": { "pick": [84, 96, 108] }
+          },
+          "calc": {
+            "a": "vfpm/(60*ts)",
+            "wL": "1.6*Dr^2*Lft/1000",
+            "Ft": "(Wh+wL)*(1+a/32.2)",
+            "Fu": "2*42*Dr^2",
+            "Dw": "0.067*Dr",
+            "Am": "0.4*Dr^2",
+            "Fb": "30000*Dw/Ds*Am",
+            "Nstat": "(Fu-Fb)/Ft",
+            "p": "2*Ft*1000/(Dr*Ds)"
+          },
+          "ensure": [ "Nstat > 4.0", "p < 500" ],
+          "stem": "A single $6 \\times 19$ IPS wire rope ($D_r = {{Dr}}$ in, $F_u = 42 D_r^2$ tons, $w = 1.6 D_r^2$ lb/ft, $D_w = 0.067 D_r$, $A_m = 0.4 D_r^2$) lifts a ${{Wh}}$-kip cage from a ${{Lft}}$-ft shaft on a ${{Ds}}$-in drum, accelerating from rest to ${{vfpm}}$ fpm in ${{ts}}$ s.",
+          "parts": [
+            {
+              "ask": "Compute the Faires static factor of safety $N = (F_u - F_b)/F_t$.",
+              "hint": "Use $E = 30\\,000$ ksi for $F_b$ and convert $F_u$ from short tons to kips ($\\times 2$).",
+              "work": "$a = {{a:3}}$ ft/s$^2$, $F_t = {{Ft:2}}$ kips, $F_u = {{Fu:2}}$ kips, $F_b = {{Fb:2}}$ kips, $N = {{Nstat:2}}$",
+              "answers": [ { "label": "N", "value": "Nstat", "unit": "", "dp": 2 } ]
+            },
+            {
+              "ask": "Compute the rope bearing pressure $p$ on the drum (psi).",
+              "hint": "$p = 2 F_t / (D_r D_s)$",
+              "work": "$p = 2({{Ft:2}} \\times 1000)/({{Dr}} \\times {{Ds}}) = {{p:1}}$ psi",
+              "answers": [ { "label": "p", "value": "p", "unit": "psi", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "WRCP3",
+          "type": "numeric",
+          "vars": {
+            "Wcw": { "pick": [2800, 3220, 3600] },
+            "a": { "pick": [3.0, 4.0, 5.0] },
+            "deg": { "pick": [360, 540] },
+            "f": { "pick": [0.10, 0.12, 0.14] }
+          },
+          "calc": {
+            "F2": "Wcw*(1-a/32.2)",
+            "theta": "deg*pi/180",
+            "F1": "F2*exp(f*theta)",
+            "Dr": "sqrt(6*F1/64000)"
+          },
+          "ensure": [ "F1 > 4000", "Dr < 1.5" ],
+          "stem": "A traction elevator drive wraps ${{deg}}^\\circ$ around a driving sheave ($f = {{f}}$) with a ${{Wcw}}$-lb counterweight and upward car acceleration $a = {{a}}$ ft/s$^2$.",
+          "parts": [
+            {
+              "ask": "Find the counterweight tension $F_2$ and maximum tight-side tension $F_1$ without slip (lb).",
+              "hint": "$F_2 = W_{\\text{cw}}(1 - a/g)$ and $F_1 = F_2 e^{f\\theta}$ with $\\theta$ in radians.",
+              "work": "$F_2 = {{F2:1}}$ lb, $\\theta = {{theta:3}}$ rad, $F_1 = {{F1:1}}$ lb",
+              "answers": [
+                { "label": "F_2", "value": "F2", "unit": "lb", "dp": 1 },
+                { "label": "F_1", "value": "F1", "unit": "lb", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Neglecting bending, find the minimum $6 \\times 19$ MPS rope diameter $D_r$ ($F_u = 64\\,000 D_r^2$ lb) for $N = 6$.",
+              "hint": "$D_r = \\sqrt{6 F_1 / 64\\,000}$",
+              "work": "$D_r = \\sqrt{6({{F1:1}})/64000} = {{Dr:3}}$ in",
+              "answers": [ { "label": "D_r", "value": "Dr", "unit": "in", "dp": 3 } ]
+            }
+          ]
+        },
+        {
+          "id": "WRCP4",
+          "type": "numeric",
+          "vars": {
+            "Hlift": { "pick": [20, 25, 30] },
+            "np": { "pick": [2, 4] },
+            "d": { "pick": [14, 16, 18] },
+            "ndead": { "pick": [2, 3] }
+          },
+          "calc": {
+            "D": "30*d",
+            "Lrope": "np*Hlift",
+            "nact": "Lrope/(pi*D/1000)",
+            "ntot": "round(nact + 0.4999, 0) + ndead",
+            "pg": "d + 2",
+            "Ld": "ntot*pg",
+            "Llead": "(Ld/2)/tand(2)/1000"
+          },
+          "ensure": [ "Ld > 300", "Llead > 4" ],
+          "stem": "A crane hoists a load through ${{Hlift}}$ m using ${{np}}$-part reeving and a ${{d}}$ mm wire rope wound in a single layer on a helically grooved drum ($D = 30d$, groove pitch $p_g = d + 2$ mm, ${{ndead}}$ dead turns).",
+          "parts": [
+            {
+              "ask": "Find the required grooved drum length $L_d$ (mm).",
+              "hint": "$L_{\\text{rope}} = n_p H_{\\text{lift}}$, $n_{\\text{total}} = \\lceil L_{\\text{rope}}/(\\pi D) \\rceil + n_{\\text{dead}}$, $L_d = n_{\\text{total}} p_g$.",
+              "work": "$D = {{D}}$ mm, $L_{\\text{rope}} = {{Lrope}}$ m, $n_{\\text{active}} = {{nact:2}}$, $n_{\\text{total}} = {{ntot:0}}$, $L_d = {{Ld:0}}$ mm",
+              "answers": [ { "label": "L_d", "value": "Ld", "unit": "mm", "dp": 0 } ]
+            },
+            {
+              "ask": "Find the minimum lead distance $L_{\\text{lead}}$ (m) to keep the fleet angle within $2^\\circ$.",
+              "hint": "$L_{\\text{lead}} = (L_d/2)/\\tan 2^\\circ$",
+              "work": "$L_{\\text{lead}} = ({{Ld:0}}/2)/\\tan 2^\\circ = {{Llead:2}}$ m",
+              "answers": [ { "label": "L_lead", "value": "Llead", "unit": "m", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "WRCP5",
+          "type": "numeric",
+          "vars": {
+            "p": { "pick": [0.625, 0.75, 1.0] },
+            "N1": { "pick": [17, 19, 21] },
+            "VR": { "pick": [2, 3] },
+            "n1": { "pick": [600, 800, 900] }
+          },
+          "calc": {
+            "N2": "N1*VR",
+            "D1": "p/sind(180/N1)",
+            "vmax": "pi*D1*n1/12",
+            "fluct": "(1-cosd(180/N1))*100"
+          },
+          "ensure": [ "vmax > 400", "vmax < 2500" ],
+          "stem": "A roller chain of pitch $p = {{p}}$ in runs on a driving sprocket with $N_1 = {{N1}}$ teeth turning at $n_1 = {{n1}}$ rpm (velocity ratio ${{VR}}:1$).",
+          "parts": [
+            {
+              "ask": "Compute the exact small-sprocket pitch circle diameter $D_1$ (in) and maximum chain speed $v_{\\max}$ (fpm).",
+              "hint": "$D_1 = p/\\sin(180^\\circ/N_1)$ and $v_{\\max} = \\pi D_1 n_1 / 12$.",
+              "work": "$D_1 = {{D1:3}}$ in, $v_{\\max} = {{vmax:1}}$ fpm",
+              "answers": [
+                { "label": "D_1", "value": "D1", "unit": "in", "dp": 3 },
+                { "label": "v_max", "value": "vmax", "unit": "fpm", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Compute the percent chordal speed fluctuation.",
+              "hint": "$(1 - \\cos(180^\\circ/N_1)) \\times 100\\%$",
+              "work": "$\\Delta v / v_{\\max} = (1 - \\cos(180^\\circ/{{N1}})) \\times 100\\% = {{fluct:2}}\\%$",
+              "answers": [ { "label": "Fluctuation", "value": "fluct", "unit": "%", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "WRCP6",
+          "type": "numeric",
+          "vars": {
+            "Pnom": { "pick": [20, 30, 40] },
+            "SF": { "pick": [1.5, 2.0] },
+            "N1": { "pick": [19, 21, 23] },
+            "n1": { "pick": [800, 1000, 1200] },
+            "p": { "pick": [0.75, 1.0] }
+          },
+          "calc": {
+            "Pdes": "Pnom*SF",
+            "H1": "0.004*N1^1.08*n1^0.9*p^(3-0.07*p)",
+            "H2": "29*(100*N1/n1)^1.5*p^0.8",
+            "Hgov": "min(H1, H2)",
+            "strands": "Pdes/Hgov"
+          },
+          "ensure": [ "strands > 1.0", "strands < 5.0" ],
+          "stem": "An ANSI roller chain ($p = {{p}}$ in, $K_r = 29$) on a ${{N1}}$-tooth driving sprocket at ${{n1}}$ rpm transmits ${{Pnom}}$ hp with service factor ${{SF}}$.",
+          "parts": [
+            {
+              "ask": "Compute the link-plate fatigue rating $H_1$ and roller-bushing impact rating $H_2$ (hp/strand).",
+              "hint": "$H_1 = 0.004 N_1^{1.08} n_1^{0.9} p^{3 - 0.07p}$ and $H_2 = 29(100 N_1 / n_1)^{1.5} p^{0.8}$.",
+              "work": "$H_1 = {{H1:2}}$ hp/strand, $H_2 = {{H2:2}}$ hp/strand, governing $H_{\\text{rated}} = {{Hgov:2}}$ hp/strand",
+              "answers": [
+                { "label": "H_1", "value": "H1", "unit": "hp", "dp": 2 },
+                { "label": "H_2", "value": "H2", "unit": "hp", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the required ratio $H_{\\text{design}} / H_{\\text{rated}}$ (Faires straight strand count).",
+              "hint": "$H_{\\text{design}} = \\text{SF} \\times H_{\\text{nom}}$; divide by $\\min(H_1, H_2)$.",
+              "work": "$H_{\\text{design}} = {{Pdes:1}}$ hp, ratio $= {{Pdes:1}} / {{Hgov:2}} = {{strands:2}}$",
+              "answers": [ { "label": "Strands", "value": "strands", "unit": "", "dp": 2 } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        { "id": "WRCT1", "type": "recall", "ask": "Regular (cross) lay", "reveal": "Wire rope lay in which wires in each strand twist opposite to the strand helix around the core, balancing torque to resist untwisting." },
+        { "id": "WRCT2", "type": "recall", "ask": "Lang (parallel) lay", "reveal": "Wire rope lay in which wires and strands twist in the same direction, improving wear resistance but requiring guide ways to prevent spinning." },
+        { "id": "WRCT3", "type": "recall", "ask": "Preformed wire rope", "reveal": "Rope whose strands are mechanically shaped into their final helix before closing so residual internal stress is low and cut ends do not unlay." },
+        { "id": "WRCT4", "type": "recall", "ask": "IWRC (independent wire rope core)", "reveal": "Small steel wire rope used as the central core to resist radiant heat and multilayer drum crushing, adding ~7.5% strength and ~10% weight." },
+        { "id": "WRCT5", "type": "recall", "ask": "Fleet angle", "reveal": "Side lead angle between the rope line from the fixed lead sheave to the drum flange and the plane perpendicular to the drum axis (limit 1.5 deg plain, 2 deg grooved)." },
+        { "id": "WRCT6", "type": "recall", "ask": "Dead turns on a hoisting drum", "reveal": "Two to three permanent rope wraps kept on the drum at full pay-out so capstan friction relieves tension on the drum anchor clamp." },
+        { "id": "WRCT7", "type": "recall", "ask": "Multi-part reeving", "reveal": "Looping a hoisting rope through pulley sheaves to divide static load by $n_p$ supporting parts while multiplying wound rope length by $n_p$." },
+        { "id": "WRCT8", "type": "recall", "ask": "Chordal (polygonal) action", "reveal": "Cyclic linear speed pulsation of a roller chain as each rigid link rides between radius $D/2$ and $(D/2)\\cos(180^\\circ/T)$ once per sprocket tooth." },
+        { "id": "WRCT9", "type": "recall", "ask": "Silent (inverted-tooth) chain", "reveal": "Power chain with angled link flanks that ride farther out on sprocket teeth as pitch stretches, self-compensating for wear at speeds up to 40 m/s." },
+        { "id": "WRCT10", "type": "recall", "ask": "ANSI roller chain numbering", "reveal": "Drop the last digit (0 standard, 1 lightweight, 5 rollerless) and divide the remaining digits by 8 to obtain chain pitch in inches." }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        { "id": "WRCQ1", "type": "recall", "ask": "Where does a wire rope contact a sheave groove, and why?", "reveal": "It rests on the rounded groove bottom ($r_g \\approx 0.53d$) rather than wedging on the flanks, because sidewall pinching crushes steel wires and accelerates fatigue." },
+        { "id": "WRCQ2", "type": "recall", "ask": "How does cold-drawn wire diameter affect tensile strength?", "reveal": "Smaller wire diameter gives higher ultimate tensile strength because cold drawing refines and aligns the steel grain structure." },
+        { "id": "WRCQ3", "type": "recall", "ask": "Compare Khurmi and Faires/Llovido conventions for wire-rope static FS.", "reveal": "Khurmi uses $E_r = 84$ GPa and puts $W_b$ in the denominator ($W_u/(W+w+W_b)$); Faires uses $E = 30\\times 10^6$ psi and subtracts $F_b$ in the numerator ($(F_u - F_b)/F_t$)." },
+        { "id": "WRCQ4", "type": "recall", "ask": "What is the strength penalty of splicing a wire rope vs. using a zinc spelter socket?", "reveal": "Splicing reduces rope strength by 25 to 30%, whereas a zinc-filled spelter socket develops 100% of nominal breaking strength." },
+        { "id": "WRCQ5", "type": "recall", "ask": "Why does a wire rope absorb much more shock energy than a solid steel rod of equal outer diameter?", "reveal": "Higher cold-drawn wire strength and a lower axial rope modulus ($E_r \\approx 12\\times 10^6$ vs. $30\\times 10^6$ psi) allow much larger elastic stretch $\\delta$ and strain energy $U = \\frac{1}{2}F\\delta$." },
+        { "id": "WRCQ6", "type": "recall", "ask": "Why should roller chain link count be even and driving sprocket teeth be odd?", "reveal": "Even links eliminate weak cranked offset links, and odd pinion teeth distribute contact evenly across every roller to equalize wear." },
+        { "id": "WRCQ7", "type": "recall", "ask": "What are the three failure regimes of an ANSI roller chain as speed rises?", "reveal": "Link-plate fatigue at low-to-moderate speed, roller-bushing impact at moderate-to-high speed, and pin-bushing galling at extreme speed." },
+        { "id": "WRCQ8", "type": "recall", "ask": "State the chain speed ceilings for Lubrication Types I, II, III, and IV.", "reveal": "Type I manual $\\le 300$ fpm, Type II drip $\\le 1300$ fpm, Type III oil bath/disc $\\le 2300$ fpm, Type IV oil stream $> 2300$ fpm." }
+      ]
+    }
+  ]
+}

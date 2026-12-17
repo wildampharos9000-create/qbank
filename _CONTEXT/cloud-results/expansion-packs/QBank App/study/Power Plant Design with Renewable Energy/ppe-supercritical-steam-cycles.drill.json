@@ -1,0 +1,280 @@
+{
+  "id": "ppe-supercritical-steam-cycles",
+  "title": "Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)",
+  "lesson": "Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)",
+  "subject": "Power Plant Design with Renewable Energy",
+  "reviewer": "Supercritical Steam Cycles, Ultra-Supercritical Metallurgy, and Sliding-Pressure Operation (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        { "id": "SCF1", "type": "recall", "ask": "Critical point of water (pressure, temperature, density)", "reveal": "$P_{\\text{crit}} = 22.064\\text{ MPa}$, $T_{\\text{crit}} = 373.946\\ ^\\circ\\text{C}$, $\\rho_{\\text{crit}} = 322\\text{ kg/m}^3$, $h_{fg} = 0$" },
+        { "id": "SCF2", "type": "recall", "ask": "Mean temperature of heat addition", "reveal": "$T_{\\text{m,in}} = \\dfrac{q_{\\text{in}}}{\\Delta s_{\\text{in}}}$ (K)" },
+        { "id": "SCF3", "type": "recall", "ask": "Single-reheat Rankine cycle efficiency", "reveal": "$\\eta_{\\text{cycle}} = \\dfrac{(h_1 - h_2) + (h_3 - h_4) - w_p}{(h_1 - h_6) + (h_3 - h_2)}$" },
+        { "id": "SCF4", "type": "recall", "ask": "Net plant efficiency and net heat rate", "reveal": "$\\eta_{\\text{net}} = \\eta_{\\text{cycle}}\\,\\eta_b\\,\\eta_{mg}$; $\\text{HR}_{\\text{net}} = \\dfrac{3600}{\\eta_{\\text{net}}}$ (kJ/kWh)" },
+        { "id": "SCF5", "type": "recall", "ask": "Spiral-wound waterwall tube count and mass flux", "reveal": "$N_{\\text{spiral}} = \\dfrac{\\text{Perimeter}\\cdot\\sin\\theta}{p}$; $G = \\dfrac{4\\dot{m}}{N\\pi d_i^2}$" },
+        { "id": "SCF6", "type": "recall", "ask": "ASME Section I (PG-27) thick-wall pipe thickness", "reveal": "$t = \\dfrac{P D_o}{2 S E + 2 y P} + C_a$" },
+        { "id": "SCF7", "type": "recall", "ask": "Larson-Miller Parameter for creep rupture", "reveal": "$\\text{LMP} = T(\\log_{10} t_r + C)$, with $T$ in K, $t_r$ in h, $C \\approx 20$" },
+        { "id": "SCF8", "type": "recall", "ask": "Stodola cone law (high pressure ratio, constant inlet temp.)", "reveal": "$\\dfrac{\\dot{m}}{\\dot{m}_0} = \\dfrac{P_1}{P_{1,0}}\\sqrt{\\dfrac{T_{1,0}}{T_1}} \\approx \\dfrac{P_1}{P_{1,0}}$" },
+        { "id": "SCF9", "type": "recall", "ask": "Boiler feed pump shaft power", "reveal": "$\\dot{W}_{\\text{BFP}} = \\dfrac{\\dot{m}\\,v_{\\text{fw}}(P_{\\text{disch}} - P_{\\text{in}})}{\\eta_{\\text{BFP}}}$" },
+        { "id": "SCF10", "type": "recall", "ask": "Specific CO2 emissions from net plant efficiency", "reveal": "$e_{\\text{CO}_2} = \\dfrac{e_{\\text{fuel}}}{\\eta_{\\text{net}}}$ ($e_{\\text{fuel}} \\approx 340.6\\text{ kg CO}_2/\\text{MWh}_{\\text{th}}$ for bituminous coal, LHV)" }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "SCA1",
+          "type": "numeric",
+          "vars": {
+            "h1": { "pick": [3465.7, 3493.7, 3520.0] },
+            "h2": { "pick": [3049.0, 3072.9, 3090.0] },
+            "h3": { "pick": [3680.0, 3709.6, 3730.0] },
+            "h4": { "pick": [2390.0, 2417.3, 2440.0] },
+            "h5": { "pick": [173.9] },
+            "wp": { "pick": [30.0, 33.0, 36.0] },
+            "etab": { "pick": [0.89, 0.90, 0.91] },
+            "etamg": { "pick": [0.985] },
+            "Pnet": { "pick": [500, 600, 660] },
+            "LHV": { "pick": [24000, 25000, 26000] }
+          },
+          "calc": {
+            "h6": "h5 + wp",
+            "wnet": "(h1 - h2) + (h3 - h4) - wp",
+            "qin": "(h1 - h6) + (h3 - h2)",
+            "etacyc": "wnet / qin * 100",
+            "etanet": "wnet / qin * etab * etamg * 100",
+            "hr": "3600 / (etanet / 100)",
+            "mcoal": "Pnet * 1000 * hr / LHV / 1000"
+          },
+          "ensure": [ "etacyc > 39", "etacyc < 46" ],
+          "stem": "An ultra-supercritical single-reheat steam cycle has $h_1 = {{h1}}$ kJ/kg, $h_2 = {{h2}}$ kJ/kg, $h_3 = {{h3}}$ kJ/kg, $h_4 = {{h4}}$ kJ/kg, condenser exit $h_5 = {{h5}}$ kJ/kg, and actual feed pump work $w_p = {{wp}}$ kJ/kg. The boiler efficiency is {{etab}}, mechanical-generator efficiency is {{etamg}}, net plant output is {{Pnet}} MW, and coal LHV is {{LHV}} kJ/kg.",
+          "parts": [
+            {
+              "ask": "Find the cycle thermal efficiency.",
+              "hint": "$\\eta_{\\text{cycle}} = [(h_1 - h_2) + (h_3 - h_4) - w_p] / [(h_1 - h_6) + (h_3 - h_2)]$",
+              "work": "$w_{\\text{net}} = {{wnet:2}}$ kJ/kg; $q_{\\text{in}} = {{qin:2}}$ kJ/kg; $\\eta_{\\text{cycle}} = {{etacyc:2}}$ %",
+              "answers": [ { "label": "eta_cycle", "value": "etacyc", "unit": "%", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the net plant efficiency and net heat rate.",
+              "hint": "$\\eta_{\\text{net}} = \\eta_{\\text{cycle}}\\eta_b\\eta_{mg}$; $\\text{HR} = 3600/\\eta_{\\text{net}}$",
+              "work": "$\\eta_{\\text{net}} = {{etanet:2}}$ %; $\\text{HR}_{\\text{net}} = {{hr:1}}$ kJ/kWh",
+              "answers": [
+                { "label": "eta_net", "value": "etanet", "unit": "%", "dp": 2 },
+                { "label": "HR_net", "value": "hr", "unit": "kJ/kWh", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the coal firing rate in metric tons per hour.",
+              "hint": "$\\dot{m}_{\\text{coal}} = P_{\\text{net}}(\\text{kW}) \\times \\text{HR} / \\text{LHV} / 1000$",
+              "work": "$\\dot{m}_{\\text{coal}} = {{mcoal:2}}$ t/h",
+              "answers": [ { "label": "m_coal", "value": "mcoal", "unit": "t/h", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "SCA2",
+          "type": "numeric",
+          "vars": {
+            "mdot": { "pick": [450, 500, 550] },
+            "perim": { "pick": [60, 64, 68] },
+            "p": { "pick": [0.050] },
+            "di": { "pick": [0.0245, 0.0260] },
+            "theta": { "pick": [18, 20, 22, 24] }
+          },
+          "calc": {
+            "Ai": "pi * di * di / 4",
+            "Nvert": "round(perim / p, 0)",
+            "Gvert": "mdot / (Nvert * Ai)",
+            "Nspir": "round(perim * sind(theta) / p, 0)",
+            "Gspir": "mdot / (Nspir * Ai)"
+          },
+          "ensure": [ "Gspir > 1500", "Gspir < 3200" ],
+          "stem": "A supercritical once-through furnace has a perimeter of {{perim}} m and carries {{mdot}} kg/s of water through tubes of inside diameter {{di}} m at a pitch of {{p}} m. The spiral-wound wall is inclined at {{theta}} degrees from horizontal.",
+          "parts": [
+            {
+              "ask": "Find the internal mass flux if the tubes were arranged vertically.",
+              "hint": "$N_{\\text{vert}} = \\text{Perimeter}/p$; $G = \\dot{m}/(N A_i)$",
+              "work": "$N_{\\text{vert}} = {{Nvert:0}}$; $G_{\\text{vert}} = {{Gvert:1}}$ kg/(m^2*s)",
+              "answers": [ { "label": "G_vert", "value": "Gvert", "unit": "kg/(m^2*s)", "dp": 1 } ]
+            },
+            {
+              "ask": "Find the spiral-wound tube count and internal mass flux.",
+              "hint": "$N_{\\text{spiral}} = \\text{Perimeter}\\cdot\\sin\\theta / p$",
+              "work": "$N_{\\text{spiral}} = {{Nspir:0}}$; $G_{\\text{spiral}} = {{Gspir:1}}$ kg/(m^2*s)",
+              "answers": [
+                { "label": "N_spiral", "value": "Nspir", "unit": "tubes", "dp": 0 },
+                { "label": "G_spiral", "value": "Gspir", "unit": "kg/(m^2*s)", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA3",
+          "type": "numeric",
+          "vars": {
+            "P": { "pick": [25.0, 28.0, 30.0] },
+            "Do": { "pick": [355.6, 406.4, 457.2] },
+            "S": { "pick": [68.0, 86.0] },
+            "y": { "pick": [0.7] }
+          },
+          "calc": {
+            "t": "P * Do / (2 * S * 1.0 + 2 * y * P)",
+            "Di": "Do - 2 * t",
+            "mass": "7800 * pi / 4 * ((Do/1000)^2 - (Di/1000)^2)"
+          },
+          "ensure": [ "t > 35", "t < 90" ],
+          "stem": "A seamless USC main steam pipe ($E = 1.0$, $y = {{y}}$, $C_a = 0$, $\\rho = 7800$ kg/m^3) has outside diameter $D_o = {{Do}}$ mm, design pressure $P = {{P}}$ MPa, and ASME Section II-D allowable stress $S = {{S}}$ MPa at 600 deg C.",
+          "parts": [
+            {
+              "ask": "Find the minimum required wall thickness per ASME Section I (PG-27).",
+              "hint": "$t = P D_o / (2 S E + 2 y P)$",
+              "work": "$t = {{t:2}}$ mm; $D_i = {{Di:2}}$ mm",
+              "answers": [ { "label": "t", "value": "t", "unit": "mm", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the pipe mass per meter.",
+              "hint": "$m' = \\rho (\\pi/4)(D_o^2 - D_i^2)$",
+              "work": "$m' = {{mass:1}}$ kg/m",
+              "answers": [ { "label": "m_per_m", "value": "mass", "unit": "kg/m", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "SCA4",
+          "type": "numeric",
+          "vars": {
+            "T1c": { "pick": [590, 600, 610] },
+            "dT": { "pick": [10, 15, 20, 25] },
+            "C": { "pick": [20] }
+          },
+          "calc": {
+            "T1": "T1c + 273.15",
+            "T2": "T1c + dT + 273.15",
+            "LMP": "T1 * (5 + C)",
+            "logt2": "LMP / T2 - C",
+            "t2": "10^logt2",
+            "yrs": "t2 / 8760"
+          },
+          "ensure": [ "t2 > 10000", "t2 < 70000" ],
+          "stem": "A P91 superheater header is designed for 100,000 hours of creep rupture life at {{T1c}} deg C ($C = {{C}}$). Oxide scaling raises its sustained metal temperature by {{dT}} deg C at the same stress.",
+          "parts": [
+            {
+              "ask": "Find the design Larson-Miller Parameter (in K).",
+              "hint": "$\\text{LMP} = (T_1 + 273.15)(\\log_{10} 100000 + C)$",
+              "work": "$\\text{LMP} = {{LMP:2}}$ K",
+              "answers": [ { "label": "LMP", "value": "LMP", "unit": "K", "dp": 1 } ]
+            },
+            {
+              "ask": "Find the reduced creep rupture life in hours and years.",
+              "hint": "$\\log_{10} t_2 = \\text{LMP}/T_2 - C$",
+              "work": "$\\log_{10} t_2 = {{logt2:4}}$; $t_2 = {{t2:0}}$ h (${{yrs:2}}$ yr)",
+              "answers": [
+                { "label": "t_r", "value": "t2", "unit": "h", "dp": 0 },
+                { "label": "years", "value": "yrs", "unit": "yr", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA5",
+          "type": "numeric",
+          "vars": {
+            "m0": { "pick": [450, 500, 550] },
+            "P0": { "pick": [24.0, 25.0, 28.0] },
+            "dPf0": { "pick": [2.0, 2.5] },
+            "Pin": { "pick": [0.8] },
+            "vfw": { "pick": [0.001108] },
+            "etap": { "pick": [0.84] },
+            "frac": { "pick": [0.5, 0.6] }
+          },
+          "calc": {
+            "m": "m0 * frac",
+            "dPf": "dPf0 * frac * frac",
+            "Psp": "P0 * frac",
+            "Wcp": "m * vfw * (P0 + dPf - Pin) / etap",
+            "Wsp": "m * vfw * (Psp + dPf - Pin) / etap",
+            "Wsave": "Wcp - Wsp",
+            "pct": "Wsave / Wcp * 100"
+          },
+          "ensure": [ "Wsave > 2.0" ],
+          "stem": "A supercritical unit has full-load steam flow {{m0}} kg/s at {{P0}} MPa and full-load boiler friction drop {{dPf0}} MPa (scaling with flow squared). Feedwater ($v = {{vfw}}$ m^3/kg) enters the BFP at {{Pin}} MPa ($\\eta_p = {{etap}}$). Load drops to a flow fraction of {{frac}} at constant main steam temperature.",
+          "parts": [
+            {
+              "ask": "Find the sliding-pressure boiler pressure (Stodola law).",
+              "hint": "$P_{\\text{sp}} = P_0 \\times (\\dot{m}/\\dot{m}_0)$",
+              "work": "$P_{\\text{sp}} = {{Psp:2}}$ MPa",
+              "answers": [ { "label": "P_sp", "value": "Psp", "unit": "MPa", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the BFP shaft power under constant-pressure throttling and pure sliding pressure (MW), and the power saved.",
+              "hint": "$\\dot{W}_{\\text{BFP}} = \\dot{m} v (P_{\\text{boiler}} + \\Delta P_{\\text{fric}} - P_{\\text{in}}) / \\eta_p$",
+              "work": "$\\dot{W}_{\\text{cp}} = {{Wcp:2}}$ MW; $\\dot{W}_{\\text{sp}} = {{Wsp:2}}$ MW; saved ${{Wsave:2}}$ MW (${{pct:1}}$ %)",
+              "answers": [
+                { "label": "W_cp", "value": "Wcp", "unit": "MW", "dp": 2 },
+                { "label": "W_sp", "value": "Wsp", "unit": "MW", "dp": 2 },
+                { "label": "W_saved", "value": "Wsave", "unit": "MW", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SCA6",
+          "type": "numeric",
+          "vars": {
+            "eta1": { "pick": [35.0, 36.0] },
+            "eta2": { "pick": [43.0, 44.0, 45.0] },
+            "efuel": { "pick": [340.6] }
+          },
+          "calc": {
+            "co2_1": "efuel / (eta1 / 100)",
+            "co2_2": "efuel / (eta2 / 100)",
+            "diff": "co2_1 - co2_2",
+            "pct": "diff / co2_1 * 100"
+          },
+          "ensure": [ "pct > 15" ],
+          "stem": "A bituminous coal plant ($e_{\\text{fuel}} = {{efuel}}$ kg CO2/MWh_th, LHV basis) upgrades from a subcritical unit at {{eta1}} % net efficiency to an ultra-supercritical unit at {{eta2}} % net efficiency.",
+          "parts": [
+            {
+              "ask": "Find the specific CO2 emissions (kg/MWh_e) for both units and the percentage reduction.",
+              "hint": "$e_{\\text{CO}_2} = e_{\\text{fuel}} / \\eta_{\\text{net}}$",
+              "work": "Subcritical: ${{co2_1:1}}$ kg/MWh; USC: ${{co2_2:1}}$ kg/MWh; reduction: ${{pct:1}}$ %",
+              "answers": [
+                { "label": "CO2_sub", "value": "co2_1", "unit": "kg/MWh", "dp": 1 },
+                { "label": "CO2_USC", "value": "co2_2", "unit": "kg/MWh", "dp": 1 },
+                { "label": "reduction", "value": "pct", "unit": "%", "dp": 1 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        { "id": "SCT1", "type": "recall", "ask": "Critical point of water", "reveal": "The state ($22.064$ MPa, $373.95$ deg C) above which distinct liquid and vapor phases do not coexist and $h_{fg} = 0$." },
+        { "id": "SCT2", "type": "recall", "ask": "Pseudo-critical temperature ($T_{pc}$)", "reveal": "The temperature at a fixed supercritical pressure where isobaric specific heat $c_p$ reaches its peak and fluid density drops rapidly." },
+        { "id": "SCT3", "type": "recall", "ask": "Once-through (Benson) steam generator", "reveal": "A drumless boiler where the feed pump drives water in a single continuous pass through economizer, waterwall, and superheater with no recirculation above minimum load." },
+        { "id": "SCT4", "type": "recall", "ask": "Heat-transfer deterioration (HTD)", "reveal": "Supercritical wall overheating caused by a low-density, low-conductivity vapor-like boundary layer forming when wall temperature exceeds $T_{pc}$ at low mass flux." },
+        { "id": "SCT5", "type": "recall", "ask": "Spiral-wound furnace waterwall", "reveal": "Furnace tubes inclined $15$ to $25$ degrees from horizontal to reduce parallel tube count, raise internal mass flux, and equalize radiant heat absorption across all four walls." },
+        { "id": "SCT6", "type": "recall", "ask": "100,000-hour creep rupture strength", "reveal": "The sustained stress that causes creep fracture after 100,000 hours (11.4 years) at a given metal temperature; USC alloy screening uses a 100 MPa benchmark." },
+        { "id": "SCT7", "type": "recall", "ask": "Type IV weld cracking", "reveal": "Premature creep cavitation concentrated in the soft fine-grained heat-affected zone (FGHAZ) of 9-12% Cr ferritic-martensitic steel welds (P91/P92)." },
+        { "id": "SCT8", "type": "recall", "ask": "Solid-particle erosion (SPE)", "reveal": "Mechanical erosion of HP turbine first-stage nozzles and blades by hard magnetite/spinel oxide scale exfoliated from superheater tube inner walls." },
+        { "id": "SCT9", "type": "recall", "ask": "Stodola's cone law (ellipse law)", "reveal": "The relation showing that multistage turbine mass flow varies proportionally with inlet pressure and inversely with the square root of inlet absolute temperature when valves are wide open." },
+        { "id": "SCT10", "type": "recall", "ask": "Hybrid (modified) sliding-pressure operation", "reveal": "Sliding boiler pressure with load while keeping turbine governor valves slightly throttled (85-90% open) to retain 5-10% immediate spinning reserve for grid frequency control." }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        { "id": "SCQ1", "type": "recall", "ask": "Why can a natural-circulation drum boiler not operate at 25 MPa?", "reveal": "Above 22.064 MPa there is no liquid-vapor phase boundary ($h_{fg} = 0$), so gravity cannot separate steam in a drum and no two-phase buoyancy head exists." },
+        { "id": "SCQ2", "type": "recall", "ask": "Why do supercritical plants always require at least single reheat?", "reveal": "Expanding 28 MPa, 600 deg C steam directly to condenser pressure yields roughly 18-19% exhaust moisture, which destroys LP last-stage blades; reheat keeps moisture below 10-12%." },
+        { "id": "SCQ3", "type": "recall", "ask": "Why are austenitic steels (Super304H) used for thin superheater tubes but not thick USC headers?", "reveal": "Austenitic steels have ~40% higher thermal expansion and ~35% lower thermal conductivity than P91/P92, causing severe thermal-fatigue cracking in thick-walled headers." },
+        { "id": "SCQ4", "type": "recall", "ask": "Why does a Benson once-through boiler require full-flow condensate polishing (TDS < 20 ppb)?", "reveal": "Because it has no steam drum and zero blowdown; any dissolved solids entering the boiler either plate out in the furnace tubes or deposit on the HP turbine blades." },
+        { "id": "SCQ5", "type": "recall", "ask": "How does boiler feed pump power scale with load under pure sliding pressure versus constant-pressure throttling?", "reveal": "Under sliding pressure, both flow and discharge pressure fall linearly with load, so BFP power scales roughly with load squared (25% power at 50% load vs. ~50% under constant pressure)." },
+        { "id": "SCQ6", "type": "recall", "ask": "What happens to HP turbine first-stage temperature during constant-pressure throttling at 50% load?", "reveal": "Isenthalpic throttling of real high-pressure steam from 25 MPa to 12.5 MPa cools it by over 40 deg C (Joule-Thomson effect), imposing thermal fatigue on the HP rotor." }
+      ]
+    }
+  ]
+}

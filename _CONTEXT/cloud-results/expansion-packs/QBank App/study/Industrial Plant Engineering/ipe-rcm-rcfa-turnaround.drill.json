@@ -1,0 +1,357 @@
+{
+  "id": "ipe-rcm-rcfa-turnaround",
+  "title": "Reliability-Centered Maintenance (RCM), Root Cause Failure Analysis, and Turnaround Planning (optional)",
+  "lesson": "PIPE Optional: RCM, RCFA, and Turnaround Planning",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Reliability-Centered Maintenance (RCM), Root Cause Failure Analysis, and Turnaround Planning (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "RCMF1",
+          "type": "recall",
+          "ask": "PdM inspection spacing bound accounting for procurement and planning lead time",
+          "reveal": "$\\Delta t_{\\text{inspect}} \\le \\min\\!\\left(\\dfrac{\\text{P-F}}{2},\\; \\text{P-F} - t_{\\text{lead}}\\right)$"
+        },
+        {
+          "id": "RCMF2",
+          "type": "recall",
+          "ask": "Exact average unavailability of a hidden protective device tested at interval FFI",
+          "reveal": "$U_{\\text{avg}} = 1 - \\dfrac{\\text{MTIVE}}{\\text{FFI}}\\left(1 - e^{-\\text{FFI}/\\text{MTIVE}}\\right)$"
+        },
+        {
+          "id": "RCMF3",
+          "type": "recall",
+          "ask": "Moubray linear Failure-Finding Interval (FFI) approximation and validity range",
+          "reveal": "$\\text{FFI} \\approx 2\\,U_{\\text{req}}\\,\\text{MTIVE} = \\dfrac{2\\,\\text{MTIVE}\\cdot\\text{MTED}}{\\text{MMF}_{\\text{req}}}$, valid for $U_{\\text{req}} \\le 0.05$"
+        },
+        {
+          "id": "RCMF4",
+          "type": "recall",
+          "ask": "Risk Priority Number (RPN) and its scale bounds",
+          "reveal": "$\\text{RPN} = S \\times O \\times D$ ($1$ to $1{,}000$; $D = 10$ is hardest to detect)"
+        },
+        {
+          "id": "RCMF5",
+          "type": "recall",
+          "ask": "MIL-STD-1629A quantitative mode criticality number and item criticality",
+          "reveal": "$C_m = \\alpha\\,\\beta\\,\\lambda_p\\,t$, and $C_r = \\sum_{m=1}^{n} C_m$"
+        },
+        {
+          "id": "RCMF6",
+          "type": "recall",
+          "ask": "Fault Tree Analysis (FTA) OR-gate and AND-gate probabilities for independent events",
+          "reveal": "$P(\\text{OR}) = 1 - \\prod (1 - P_i)$; $P(\\text{AND}) = \\prod P_i$"
+        },
+        {
+          "id": "RCMF7",
+          "type": "recall",
+          "ask": "FTA rare-event approximation and Fussell-Vesely importance of a minimal cut set",
+          "reveal": "$P(T) \\approx \\sum_{j=1}^{m} P(M_j)$; $\\text{FV}_j \\approx P(M_j)/P(T)$"
+        },
+        {
+          "id": "RCMF8",
+          "type": "recall",
+          "ask": "CPM Total Float, Free Float, and Crash Cost Slope",
+          "reveal": "$TF_i = LS_i - ES_i = LF_i - EF_i$; $FF_i = \\min(ES_{\\text{succ}}) - EF_i$; $\\text{Slope} = (C_{\\text{crash}} - C_{\\text{norm}})/(t_{\\text{norm}} - t_{\\text{crash}})$"
+        },
+        {
+          "id": "RCMF9",
+          "type": "recall",
+          "ask": "Earned Value schedule and cost variances and performance indices",
+          "reveal": "$SV = EV - PV$, $CV = EV - AC$, $\\text{SPI} = EV/PV$, $\\text{CPI} = EV/AC$"
+        },
+        {
+          "id": "RCMF10",
+          "type": "recall",
+          "ask": "Earned Value EAC, ETC, and TCPI formulas",
+          "reveal": "$\\text{EAC} = \\text{BAC}/\\text{CPI}$, $\\text{ETC} = \\text{EAC} - AC$, $\\text{TCPI} = (\\text{BAC} - EV)/(\\text{BAC} - AC)$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "RCM1",
+          "type": "numeric",
+          "vars": {
+            "MTIVE": { "pick": [6, 8, 10, 12] },
+            "MTED": { "pick": [2, 4, 5] },
+            "MMF": { "pick": [100, 200, 250] }
+          },
+          "calc": {
+            "Ureq": "MTED / MMF",
+            "FFI_yr": "2 * Ureq * MTIVE",
+            "FFI_mo": "FFI_yr * 12",
+            "U_exact": "1 - (MTIVE / FFI_yr) * (1 - exp(-FFI_yr / MTIVE))"
+          },
+          "ensure": [ "Ureq <= 0.05", "Ureq >= 0.008" ],
+          "stem": "A boiler high-pressure trip switch (hidden protective device) has $\\text{MTIVE} = {{MTIVE}}$ yr. The primary firing-rate pressure controller fails high with $\\text{MTED} = {{MTED}}$ yr. Plant safety policy requires a mean time between overpressure multiple failures of at least $\\text{MMF}_{\\text{req}} = {{MMF}}$ yr.",
+          "parts": [
+            {
+              "ask": "Find the maximum tolerable unavailability $U_{\\text{req}}$ (as a percentage).",
+              "hint": "$U_{\\text{req}} = \\text{MTED} / \\text{MMF}_{\\text{req}}$",
+              "work": "$U_{\\text{req}} = {{MTED}} / {{MMF}} = {{Ureq:4}}$",
+              "answers": [ { "label": "U_req", "value": "Ureq * 100", "unit": "%", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the required Failure-Finding Interval (FFI) in months using Moubray's linear approximation.",
+              "hint": "$\\text{FFI} = 2\\,U_{\\text{req}}\\,\\text{MTIVE}$ (convert years to months by multiplying by 12)",
+              "work": "$\\text{FFI} = 2({{Ureq:4}})({{MTIVE}}) = {{FFI_yr:4}}$ yr $= {{FFI_mo:2}}$ months",
+              "answers": [ { "label": "FFI", "value": "FFI_mo", "unit": "months", "dp": 2 } ]
+            },
+            {
+              "ask": "Verify the exact exponential average unavailability $U_{\\text{exact}}$ (in %) at that linear FFI.",
+              "hint": "$U_{\\text{exact}} = 1 - (\\text{MTIVE}/\\text{FFI})(1 - e^{-\\text{FFI}/\\text{MTIVE}})$",
+              "work": "$U_{\\text{exact}} = 1 - ({{MTIVE}}/{{FFI_yr:4}})(1 - e^{-{{FFI_yr:4}}/{{MTIVE}}}) = {{U_exact:5}}$",
+              "answers": [ { "label": "U_exact", "value": "U_exact * 100", "unit": "%", "dp": 3 } ]
+            }
+          ]
+        },
+        {
+          "id": "RCM2",
+          "type": "numeric",
+          "vars": {
+            "t": { "pick": [6000, 8000, 8400] },
+            "lam1": { "pick": [12, 15, 18] },
+            "a1": { "pick": [0.40, 0.45, 0.50] },
+            "b1": { "pick": [0.75, 0.80, 0.90] },
+            "S1": { "pick": [8, 9] },
+            "O1": { "pick": [3, 4] },
+            "D1": { "pick": [4, 5] }
+          },
+          "calc": {
+            "RPN": "S1 * O1 * D1",
+            "Cm": "a1 * b1 * (lam1 * 1e-6) * t",
+            "Cm_milli": "Cm * 1000"
+          },
+          "ensure": [ "Cm > 0.01" ],
+          "stem": "A boiler feedwater pump operates $t = {{t}}$ h/yr. Its mechanical seal blowout mode has Severity $S = {{S1}}$, Occurrence $O = {{O1}}$, Detection $D = {{D1}}$, part failure rate $\\lambda_p = {{lam1}} \\times 10^{-6}\\ \\text{h}^{-1}$, mode ratio $\\alpha = {{a1}}$, and conditional effect probability $\\beta = {{b1}}$.",
+          "parts": [
+            {
+              "ask": "Compute the Risk Priority Number (RPN).",
+              "hint": "$\\text{RPN} = S \\times O \\times D$",
+              "work": "$\\text{RPN} = {{S1}} \\times {{O1}} \\times {{D1}} = {{RPN:0}}$",
+              "answers": [ { "label": "RPN", "value": "RPN", "unit": "", "dp": 0 } ]
+            },
+            {
+              "ask": "Compute the quantitative mode criticality number $C_m$ (expressed in $10^{-3}$ units).",
+              "hint": "$C_m = \\alpha\\,\\beta\\,\\lambda_p\\,t$",
+              "work": "$C_m = ({{a1}})({{b1}})({{lam1}} \\times 10^{-6})({{t}}) = {{Cm:5}} = {{Cm_milli:2}} \\times 10^{-3}$",
+              "answers": [ { "label": "C_m", "value": "Cm_milli", "unit": "x 10^-3", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "RCM3",
+          "type": "numeric",
+          "vars": {
+            "pA": { "pick": [0.0015, 0.0020, 0.0025] },
+            "pB": { "pick": [0.030, 0.040, 0.050] },
+            "pC": { "pick": [0.0040, 0.0050, 0.0060] },
+            "pD": { "pick": [0.040, 0.050, 0.060] }
+          },
+          "calc": {
+            "pBD": "pB * pD",
+            "pT_exact": "1 - (1 - pA) * (1 - pC) * (1 - pBD)",
+            "pT_rare": "pA + pC + pBD",
+            "FV_C": "(pC / pT_exact) * 100"
+          },
+          "ensure": [ "pT_exact > 0.005" ],
+          "stem": "A cooling-water fault tree has Top Event $T = A + (B + C)(D + C)$, where $A$ is header rupture ($P(A) = {{pA}}$), $B$ is duty pump mechanical fault ($P(B) = {{pB}}$), $D$ is standby pump start failure ($P(D) = {{pD}}$), and $C$ is a repeated shared MCC power-bus trip ($P(C) = {{pC}}$).",
+          "parts": [
+            {
+              "ask": "After Boolean reduction ($T = A + C + BD$), compute the exact Top Event probability $P(T)$ in percent.",
+              "hint": "$P(T) = 1 - (1 - P(A))(1 - P(C))(1 - P(B)P(D))$",
+              "work": "$P(BD) = {{pBD:5}}$; $P(T) = 1 - (1 - {{pA}})(1 - {{pC}})(1 - {{pBD:5}}) = {{pT_exact:6}}$",
+              "answers": [ { "label": "P(T)", "value": "pT_exact * 100", "unit": "%", "dp": 3 } ]
+            },
+            {
+              "ask": "Compute the Fussell-Vesely risk share (%) of the shared power-bus minimal cut set $\\{C\\}$.",
+              "hint": "$\\text{FV}_C = P(C) / P(T)$",
+              "work": "$\\text{FV}_C = {{pC}} / {{pT_exact:6}} = {{FV_C:1}}\\%$",
+              "answers": [ { "label": "FV_C", "value": "FV_C", "unit": "%", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "RCM4",
+          "type": "numeric",
+          "vars": {
+            "cB": { "pick": [150, 180, 200] },
+            "cD": { "pick": [220, 240, 260] },
+            "cF": { "pick": [280, 300, 320] },
+            "loss": { "pick": [400, 420, 480] }
+          },
+          "calc": {
+            "tot_crash": "cB + cD + cF",
+            "avoided": "3 * loss",
+            "net_sav": "avoided - tot_crash"
+          },
+          "ensure": [ "net_sav > 0", "cB < cD", "cD < cF", "cF < loss" ],
+          "stem": "A 15-day boiler turnaround has critical path A-B-D-F-G (15 d) and parallel path A-C-E-F-G (13 d). Crashing 3 days down to 12 days uses B (1 d at PHP {{cB}}k/d), D (1 d at PHP {{cD}}k/d), and shared activity F (1 d at PHP {{cF}}k/d, cheaper than crashing D + C together). Daily lost production margin is PHP {{loss}}k/d.",
+          "parts": [
+            {
+              "ask": "Find the total direct crash cost (in PHP thousands).",
+              "hint": "Sum the three 1-day crash costs along the optimal sequence.",
+              "work": "$\\text{Crash Cost} = {{cB}} + {{cD}} + {{cF}} = {{tot_crash:0}}$ k PHP",
+              "answers": [ { "label": "Crash Cost", "value": "tot_crash", "unit": "k PHP", "dp": 0 } ]
+            },
+            {
+              "ask": "Find the net economic savings of crashing 3 days (in PHP thousands).",
+              "hint": "$\\text{Net Savings} = 3(\\text{Daily Loss}) - \\text{Total Crash Cost}$",
+              "work": "$\\text{Net Savings} = 3({{loss}}) - {{tot_crash:0}} = {{net_sav:0}}$ k PHP",
+              "answers": [ { "label": "Net Savings", "value": "net_sav", "unit": "k PHP", "dp": 0 } ]
+            }
+          ]
+        },
+        {
+          "id": "RCM5",
+          "type": "numeric",
+          "vars": {
+            "BAC": { "pick": [15000, 18000, 20000] },
+            "pv_f": { "pick": [0.50, 0.5333, 0.55] },
+            "ev_f": { "pick": [0.45, 0.48] },
+            "ac_f": { "pick": [0.50, 0.52] }
+          },
+          "calc": {
+            "PV": "BAC * pv_f",
+            "EV": "BAC * ev_f",
+            "AC": "BAC * ac_f",
+            "SPI": "EV / PV",
+            "CPI": "EV / AC",
+            "EAC": "BAC / CPI",
+            "ETC": "EAC - AC"
+          },
+          "ensure": [ "SPI < 1.0", "CPI < 1.0" ],
+          "stem": "Midway through a process-unit turnaround with $\\text{BAC} = \\text{PHP } {{BAC}}$k, the control team reports $PV = \\text{PHP } {{PV:0}}$k, $EV = \\text{PHP } {{EV:0}}$k, and $AC = \\text{PHP } {{AC:0}}$k.",
+          "parts": [
+            {
+              "ask": "Compute the Schedule Performance Index (SPI) and Cost Performance Index (CPI).",
+              "hint": "$\\text{SPI} = EV/PV$; $\\text{CPI} = EV/AC$",
+              "work": "$\\text{SPI} = {{EV:0}}/{{PV:0}} = {{SPI:3}}$; $\\text{CPI} = {{EV:0}}/{{AC:0}} = {{CPI:3}}$",
+              "answers": [
+                { "label": "SPI", "value": "SPI", "unit": "", "dp": 3 },
+                { "label": "CPI", "value": "CPI", "unit": "", "dp": 3 }
+              ]
+            },
+            {
+              "ask": "Compute the forecast Estimate at Completion (EAC) in PHP thousands assuming current CPI holds.",
+              "hint": "$\\text{EAC} = \\text{BAC} / \\text{CPI}$",
+              "work": "$\\text{EAC} = {{BAC}} / {{CPI:4}} = {{EAC:0}}$ k PHP",
+              "answers": [ { "label": "EAC", "value": "EAC", "unit": "k PHP", "dp": 0 } ]
+            },
+            {
+              "ask": "Compute the Estimate to Complete (ETC) in PHP thousands.",
+              "hint": "$\\text{ETC} = \\text{EAC} - AC$",
+              "work": "$\\text{ETC} = {{EAC:0}} - {{AC:0}} = {{ETC:0}}$ k PHP",
+              "answers": [ { "label": "ETC", "value": "ETC", "unit": "k PHP", "dp": 0 } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "RCMT1",
+          "type": "recall",
+          "ask": "Operating context (SAE JA1011)",
+          "reveal": "The specific physical environment, duty cycle, redundancy, fluid corrosiveness, regulatory limits, and shift staffing under which an asset operates."
+        },
+        {
+          "id": "RCMT2",
+          "type": "recall",
+          "ask": "Hidden failure (RCM)",
+          "reveal": "A failure mode whose loss of function is not evident to the operating crew under normal running conditions (typical of protective devices), exposing the plant to a multiple failure."
+        },
+        {
+          "id": "RCMT3",
+          "type": "recall",
+          "ask": "Failure-Finding Task (FFI)",
+          "reveal": "A scheduled functional test performed on a hidden protective device at a calculated Failure-Finding Interval to verify it still works."
+        },
+        {
+          "id": "RCMT4",
+          "type": "recall",
+          "ask": "FMECA vs. FMEA",
+          "reveal": "FMEA identifies failure modes, effects, and controls; FMECA adds a formal qualitative or quantitative Criticality Analysis ranking modes by severity and failure probability."
+        },
+        {
+          "id": "RCMT5",
+          "type": "recall",
+          "ask": "Action Priority (AIAG-VDA 2019)",
+          "reveal": "A High/Medium/Low FMEA ranking method that evaluates Severity first, then Occurrence, then Detection, preventing low-severity RPN ties from outranking safety hazards."
+        },
+        {
+          "id": "RCMT6",
+          "type": "recall",
+          "ask": "Three root-cause levels in RCFA",
+          "reveal": "Physical root cause (tangible failure mechanism), Human root cause (triggering decision or omission), and Latent/Systemic root cause (organizational or procedural gap)."
+        },
+        {
+          "id": "RCMT7",
+          "type": "recall",
+          "ask": "Minimal Cut Set (MCS) in Fault Tree Analysis",
+          "reveal": "The smallest combination of basic events whose simultaneous occurrence guarantees the Top Event; a 1-event MCS is a Single Point of Failure (SPOF)."
+        },
+        {
+          "id": "RCMT8",
+          "type": "recall",
+          "ask": "Turnaround Scope Freeze and Discovery Work",
+          "reveal": "Scope Freeze locks the turnaround work list before detailed planning (target <10% late adds); Discovery Work is unexpected damage found only after opening equipment during execution."
+        },
+        {
+          "id": "RCMT9",
+          "type": "recall",
+          "ask": "Positive isolation and Master Blind List",
+          "reveal": "Physical line isolation using rated spades, spectacle blinds, or spool removal (never a closed valve alone) tracked on a numbered Master Blind List from installation through pre-startup removal."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "RCMQ1",
+          "type": "recall",
+          "ask": "What percentage of failure modes in Nowlan and Heap (1978) followed age-related wear-out vs. infant mortality (Pattern F)?",
+          "reveal": "Only 11% (Patterns A, B, and C) were age-related wear-out; 89% were random or early-life, with 68% in Pattern F (infant mortality), where calendar overhauls increase failure rates."
+        },
+        {
+          "id": "RCMQ2",
+          "type": "recall",
+          "ask": "Under SAE JA1011, what is the mandatory default action if no proactive task is feasible for an evident Safety/Environmental failure mode?",
+          "reveal": "Mandatory redesign (hardware, redundancy, or operating procedure change); run-to-failure is strictly prohibited."
+        },
+        {
+          "id": "RCMQ3",
+          "type": "recall",
+          "ask": "Why must Boolean absorption be applied before substituting probabilities into a Fault Tree with a repeated basic event?",
+          "reveal": "Plugging probabilities directly into gates treats the repeated common-cause event as independent and squares its probability, drastically underestimating Top Event risk."
+        },
+        {
+          "id": "RCMQ4",
+          "type": "recall",
+          "ask": "What happens in CPM turnaround crashing when a non-critical path loses all its Total Float?",
+          "reveal": "Both paths become simultaneously critical, so further outage reduction requires crashing either a shared common activity or one activity on each critical path together."
+        },
+        {
+          "id": "RCMQ5",
+          "type": "recall",
+          "ask": "In Earned Value Management, why does comparing Actual Cost (AC) against Planned Value (PV) mislead turnaround management?",
+          "reveal": "Because AC vs. PV ignores physical work completed (Earned Value, EV); spending equal to PV looks on budget even when physical progress lags and CPI < 1.0."
+        },
+        {
+          "id": "RCMQ6",
+          "type": "recall",
+          "ask": "What is the 10/80/10 rule in plant turnaround execution?",
+          "reveal": "Roughly 10% of outage duration is spent on shutdown and blinding, 80% on mechanical execution, and 10% on pressure testing, de-blinding, and startup."
+        }
+      ]
+    }
+  ]
+}

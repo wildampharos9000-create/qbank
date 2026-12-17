@@ -1,0 +1,233 @@
+{
+  "id": "md1-fea-verification",
+  "title": "Finite Element Stress Analysis (FEA) Verification, Mesh Convergence, and Singularity Pitfalls (optional)",
+  "lesson": "Machine Design 1",
+  "subject": "Machine Design 1",
+  "group": "Machine Design, Materials and Shop Practice",
+  "reviewer": "Finite Element Stress Analysis (FEA) Verification, Mesh Convergence, and Singularity Pitfalls (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "fea-f1",
+          "ask": "Write the convergence ratio $R$ and the observed order of accuracy $p$ for a three-mesh convergence study with constant refinement ratio $r = h_2/h_1 = h_3/h_2$.",
+          "reveal": "$$R = \\frac{\\phi_1 - \\phi_2}{\\phi_2 - \\phi_3}, \\qquad p = \\frac{\\ln|\\varepsilon_{32}/\\varepsilon_{21}|}{\\ln r}$$\nwhere $0 < R < 1$ indicates monotonic convergence and $R > 1$ indicates divergence.",
+          "type": "recall"
+        },
+        {
+          "id": "fea-f2",
+          "ask": "Write the Richardson extrapolation formula $\\phi_{\\text{ext}}^{21}$ and the fine-mesh Grid Convergence Index $\\text{GCI}_{\\text{fine}}^{21}$.",
+          "reveal": "$$\\phi_{\\text{ext}}^{21} = \\frac{r_{21}^p \\phi_1 - \\phi_2}{r_{21}^p - 1}, \\qquad \\text{GCI}_{\\text{fine}}^{21} = \\frac{F_s \\, e_a^{21}}{r_{21}^p - 1} \\times 100\\%$$\nwhere $e_a^{21} = |\\phi_1 - \\phi_2|/|\\phi_1|$ and $F_s = 1.25$ for three or more meshes ($F_s = 3.0$ for two meshes).",
+          "type": "recall"
+        },
+        {
+          "id": "fea-f3",
+          "ask": "Write the artificial transverse stress $\\sigma_y = \\sigma_z$ developed at the center of a fully clamped flat face under axial stress $\\sigma_x$ when Poisson contraction is blocked ($\\varepsilon_y = \\varepsilon_z = 0$).",
+          "reveal": "$$\\sigma_y = \\sigma_z = \\frac{\\nu}{1 - \\nu}\\sigma_x$$",
+          "type": "recall"
+        },
+        {
+          "id": "fea-f4",
+          "ask": "Write the ASME VIII-2 Stress Classification Line (SCL) integrals for membrane stress $\\sigma_m$, inside-surface bending stress $\\sigma_{b,\\text{in}}$, and nonlinear peak stress $F_{\\text{in}}$ across wall thickness $t$.",
+          "reveal": "$$\\sigma_m = \\frac{1}{t}\\int_0^t \\sigma(x)\\,dx, \\qquad \\sigma_{b,\\text{in}} = \\frac{6}{t^2}\\int_0^t \\sigma(x)\\left(\\frac{t}{2} - x\\right)dx$$\n$$F_{\\text{in}} = \\sigma(0) - (\\sigma_m + \\sigma_{b,\\text{in}})$$",
+          "type": "recall"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "fea-p1",
+          "vars": {
+            "d": {
+              "min": 32,
+              "max": 52,
+              "step": 4
+            },
+            "M": {
+              "min": 350,
+              "max": 650,
+              "step": 50
+            },
+            "T": {
+              "min": 450,
+              "max": 850,
+              "step": 50
+            },
+            "Kt": {
+              "min": 1.5,
+              "max": 1.9,
+              "step": 0.1
+            },
+            "Kts": {
+              "min": 1.25,
+              "max": 1.45,
+              "step": 0.05
+            }
+          },
+          "calc": {
+            "sig_nom": "32 * (M * 1000) / (pi * d^3)",
+            "tau_nom": "16 * (T * 1000) / (pi * d^3)",
+            "sig_max": "Kt * sig_nom",
+            "tau_max": "Kts * tau_nom",
+            "vm_nom": "sqrt(sig_nom^2 + 3 * tau_nom^2)",
+            "vm_loc": "sqrt(sig_max^2 + 3 * tau_max^2)"
+          },
+          "ensure": [
+            "vm_loc > 80",
+            "vm_loc < 450"
+          ],
+          "stem": "Before meshing a stepped steel shaft ($d = {{d}}\\text{ mm}$), an engineer runs a pre-FEA hand check at a shoulder fillet ($K_t = {{Kt:2}}$, $K_{ts} = {{Kts:2}}$) carrying bending moment $M = {{M}}\\text{ N}\\cdot\\text{m}$ and torque $T = {{T}}\\text{ N}\\cdot\\text{m}$.",
+          "parts": [
+            {
+              "ask": "Find the nominal von Mises stress away from the fillet (MPa).",
+              "hint": "Compute $\\sigma_{b,\\text{nom}} = 32M/(\\pi d^3)$ and $\\tau_{t,\\text{nom}} = 16T/(\\pi d^3)$, then combine via $\\sqrt{\\sigma^2 + 3\\tau^2}$.",
+              "work": "$\\sigma_{b,\\text{nom}} = {{sig_nom:2}}\\text{ MPa}$, $\\tau_{t,\\text{nom}} = {{tau_nom:2}}\\text{ MPa}$, so $\\sigma'_{\\text{nom}} = {{vm_nom:2}}\\text{ MPa}$.",
+              "answer": {
+                "value": "vm_nom",
+                "unit": "MPa",
+                "dp": 2
+              }
+            },
+            {
+              "ask": "Find the expected linear-elastic FEA peak von Mises stress at the fillet root (MPa).",
+              "hint": "Scale $\\sigma_{b,\\text{nom}}$ by $K_t$ and $\\tau_{t,\\text{nom}}$ by $K_{ts}$, then combine.",
+              "work": "$\\sigma_{\\max} = {{sig_max:2}}\\text{ MPa}$, $\\tau_{\\max} = {{tau_max:2}}\\text{ MPa}$, so $\\sigma'_{\\text{local}} = {{vm_loc:2}}\\text{ MPa}$.",
+              "answer": {
+                "value": "vm_loc",
+                "unit": "MPa",
+                "dp": 2
+              }
+            }
+          ],
+          "type": "numeric"
+        },
+        {
+          "id": "fea-p2",
+          "vars": {
+            "phi3": {
+              "min": 160,
+              "max": 200,
+              "step": 5
+            },
+            "e32": {
+              "min": 18,
+              "max": 28,
+              "step": 2
+            },
+            "R": {
+              "min": 0.25,
+              "max": 0.45,
+              "step": 0.05
+            },
+            "r": {
+              "pick": [
+                1.5,
+                2.0
+              ]
+            }
+          },
+          "calc": {
+            "e21": "R * e32",
+            "phi2": "phi3 + e32",
+            "phi1": "phi2 + e21",
+            "p": "ln(e32 / e21) / ln(r)",
+            "rp": "r^p",
+            "phi_ext": "(rp * phi1 - phi2) / (rp - 1)",
+            "ea21": "e21 / phi1",
+            "gci21": "1.25 * ea21 / (rp - 1) * 100"
+          },
+          "ensure": [
+            "p > 0.8",
+            "p < 3.0",
+            "gci21 < 10.0"
+          ],
+          "stem": "A 3-mesh convergence study with constant refinement ratio $r = {{r:1}}$ reports peak fillet stresses $\\phi_3 = {{phi3:1}}\\text{ MPa}$ (coarse), $\\phi_2 = {{phi2:1}}\\text{ MPa}$ (medium), and $\\phi_1 = {{phi1:1}}\\text{ MPa}$ (fine).",
+          "parts": [
+            {
+              "ask": "Find the observed order of accuracy $p$.",
+              "hint": "Compute $p = \\ln(|\\phi_2 - \\phi_3| / |\\phi_1 - \\phi_2|) / \\ln(r)$.",
+              "work": "$\\varepsilon_{32} = {{e32:2}}\\text{ MPa}$, $\\varepsilon_{21} = {{e21:2}}\\text{ MPa}$, so $p = {{p:3}}$.",
+              "answer": {
+                "value": "p",
+                "unit": "",
+                "dp": 3
+              }
+            },
+            {
+              "ask": "Find the Richardson extrapolated peak stress $\\phi_{\\text{ext}}^{21}$ (MPa).",
+              "hint": "Use $\\phi_{\\text{ext}}^{21} = (r^p \\phi_1 - \\phi_2)/(r^p - 1)$.",
+              "work": "$r^p = {{rp:4}}$, giving $\\phi_{\\text{ext}}^{21} = {{phi_ext:2}}\\text{ MPa}$.",
+              "answer": {
+                "value": "phi_ext",
+                "unit": "MPa",
+                "dp": 2
+              }
+            },
+            {
+              "ask": "Find the fine-mesh Grid Convergence Index $\\text{GCI}_{\\text{fine}}^{21}$ (%).",
+              "hint": "Use $F_s = 1.25$ and $e_a^{21} = |\\phi_1 - \\phi_2|/\\phi_1$.",
+              "work": "$e_a^{21} = {{ea21:4}}$, so $\\text{GCI}_{\\text{fine}}^{21} = {{gci21:2}}\\%$.",
+              "answer": {
+                "value": "gci21",
+                "unit": "%",
+                "dp": 2
+              }
+            }
+          ],
+          "type": "numeric"
+        },
+        {
+          "id": "fea-p3",
+          "vars": {
+            "sig_x": {
+              "min": 100,
+              "max": 220,
+              "step": 20
+            },
+            "nu": {
+              "pick": [
+                0.28,
+                0.3,
+                0.33
+              ]
+            }
+          },
+          "calc": {
+            "sig_y": "nu / (1 - nu) * sig_x",
+            "sig_vm": "sig_x - sig_y"
+          },
+          "ensure": [
+            "sig_vm > 40"
+          ],
+          "stem": "A steel tension bar ($\\nu = {{nu:2}}$) carrying axial stress $\\sigma_x = {{sig_x}}\\text{ MPa}$ has all translations fixed ($u_x = u_y = u_z = 0$) across its end face.",
+          "parts": [
+            {
+              "ask": "Find the artificial transverse stress $\\sigma_y = \\sigma_z$ at the clamped center (MPa).",
+              "hint": "Set $\\varepsilon_y = 0$ and $\\sigma_y = \\sigma_z$ in 3D Hooke's law.",
+              "work": "$\\sigma_y = \\frac{\\nu}{1-\\nu}\\sigma_x = {{sig_y:2}}\\text{ MPa}$.",
+              "answer": {
+                "value": "sig_y",
+                "unit": "MPa",
+                "dp": 2
+              }
+            },
+            {
+              "ask": "Find the resulting von Mises stress at the clamped center (MPa).",
+              "hint": "With $\\sigma_y = \\sigma_z$, $\\sigma' = |\\sigma_x - \\sigma_y|$.",
+              "work": "$\\sigma' = {{sig_x}} - {{sig_y:2}} = {{sig_vm:2}}\\text{ MPa}$.",
+              "answer": {
+                "value": "sig_vm",
+                "unit": "MPa",
+                "dp": 2
+              }
+            }
+          ],
+          "type": "numeric"
+        }
+      ]
+    }
+  ]
+}

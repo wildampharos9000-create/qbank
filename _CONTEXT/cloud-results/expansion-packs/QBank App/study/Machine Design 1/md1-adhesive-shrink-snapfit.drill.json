@@ -1,0 +1,267 @@
+{
+  "id": "md1-adhesive-shrink-snapfit",
+  "title": "Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)",
+  "lesson": "Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)",
+  "subject": "Machine Design 1",
+  "reviewer": "Adhesive Bonding, Interference Shrink Fits, and Snap-Fit Joint Design (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ASSF1",
+          "type": "recall",
+          "ask": "Nominal average shear stress in a single-lap adhesive joint",
+          "reveal": "$\\tau_{\\text{avg}} = \\dfrac{F}{b\\,L}$"
+        },
+        {
+          "id": "ASSF2",
+          "type": "recall",
+          "ask": "Volkersen shear-lag parameter $\\omega$ for a lap joint",
+          "reveal": "$\\omega = \\sqrt{\\dfrac{G_a}{t_a}\\left(\\dfrac{1}{E_1 t_1} + \\dfrac{1}{E_2 t_2}\\right)}$"
+        },
+        {
+          "id": "ASSF3",
+          "type": "recall",
+          "ask": "Balanced-lap peak end shear stress $\\tau_{\\max}$",
+          "reveal": "$\\tau_{\\max} = \\dfrac{F\\,\\omega}{2\\,b}\\,\\coth\\!\\left(\\dfrac{\\omega L}{2}\\right)$"
+        },
+        {
+          "id": "ASSF4",
+          "type": "recall",
+          "ask": "Lame contact pressure $p$ for a same-material solid shaft and hub",
+          "reveal": "$p = \\dfrac{E\\,\\delta}{2\\,d}\\left(1 - \\dfrac{d^2}{d_o^2}\\right)$"
+        },
+        {
+          "id": "ASSF5",
+          "type": "recall",
+          "ask": "Hub bore hoop tension $\\sigma_{\\theta,o}$ and radial stress $\\sigma_{r,o}$",
+          "reveal": "$\\sigma_{\\theta,o} = p\\,\\dfrac{d_o^2 + d^2}{d_o^2 - d^2}, \\quad \\sigma_{r,o} = -p$"
+        },
+        {
+          "id": "ASSF6",
+          "type": "recall",
+          "ask": "von Mises equivalent stress at the shrink-fit hub bore",
+          "reveal": "$\\sigma'_o = \\sqrt{\\sigma_{\\theta,o}^2 + \\sigma_{\\theta,o}\\,p + p^2}$"
+        },
+        {
+          "id": "ASSF7",
+          "type": "recall",
+          "ask": "Shrink-fit axial slip force $F_a$ and transmissible torque $T$",
+          "reveal": "$F_a = \\mu\\,p\\,(\\pi d L), \\quad T = \\dfrac{1}{2}\\,\\pi\\,\\mu\\,p\\,d^2\\,L$"
+        },
+        {
+          "id": "ASSF8",
+          "type": "recall",
+          "ask": "Cantilever snap-fit peak root strain (constant section vs. tapered to $h/2$)",
+          "reveal": "$\\varepsilon_{\\text{const}} = 1.5\\,\\dfrac{y\\,h}{L^2}, \\quad \\varepsilon_{\\text{taper}} = \\dfrac{y\\,h}{1.09\\,L^2}$"
+        },
+        {
+          "id": "ASSF9",
+          "type": "recall",
+          "ask": "Cantilever snap-fit deflection force $P$ and mating force $W$",
+          "reveal": "$P = \\dfrac{E_s\\,b\\,h^3\\,y}{4\\,L^3}, \\quad W = P\\,\\dfrac{\\mu + \\tan\\alpha}{1 - \\mu\\tan\\alpha}$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "ASS1",
+          "type": "numeric",
+          "vars": {
+            "F": { "pick": [10000, 12000, 15000] },
+            "b": { "pick": [25, 30] },
+            "L": { "pick": [30, 40, 50] },
+            "t": { "pick": [2.5, 3.0, 4.0] },
+            "Ga": { "pick": [700, 800, 900] },
+            "ta": { "pick": [0.12, 0.15, 0.20] }
+          },
+          "calc": {
+            "tau_avg": "F / (b * L)",
+            "omega": "sqrt((Ga / ta) * (2 / (200000 * t)))",
+            "x": "omega * L / 2",
+            "coth_x": "(exp(x) + exp(-x)) / (exp(x) - exp(-x))",
+            "tau_max": "(F * omega / (2 * b)) * coth_x"
+          },
+          "ensure": [ "tau_max < 120", "x > 0.5" ],
+          "stem": "Two {{t}} mm thick steel plates ($E = 200$ GPa) of width {{b}} mm are bonded in a single-lap joint with overlap {{L}} mm using an epoxy ($G_a = {{Ga}}$ MPa, $t_a = {{ta}}$ mm) under tensile load $F = {{F}}$ N.",
+          "parts": [
+            {
+              "ask": "Find the nominal average shear stress.",
+              "hint": "$\\tau_{\\text{avg}} = F / (b\\,L)$",
+              "work": "$\\tau_{\\text{avg}} = {{F}} / ({{b}} \\times {{L}}) = {{tau_avg:2}}$ MPa",
+              "answers": [ { "label": "tau_avg", "value": "tau_avg", "unit": "MPa", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the Volkersen peak end shear stress.",
+              "hint": "$\\omega = \\sqrt{(G_a/t_a)\\,[2/(Et)]}$, $\\tau_{\\max} = (F\\omega/(2b))\\coth(\\omega L/2)$",
+              "work": "$\\omega = {{omega:4}}$ mm$^{-1}$, $\\tau_{\\max} = {{tau_max:2}}$ MPa",
+              "answers": [ { "label": "tau_max", "value": "tau_max", "unit": "MPa", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "ASS2",
+          "type": "numeric",
+          "vars": {
+            "d": { "pick": [40, 50, 60] },
+            "do": { "pick": [80, 90, 110] },
+            "L": { "pick": [50, 60, 75] },
+            "delta": { "pick": [0.018, 0.025, 0.040, 0.059] },
+            "mu": { "pick": [0.12, 0.15, 0.18] }
+          },
+          "calc": {
+            "p": "(207000 * delta / (2 * d)) * (1 - (d / do)^2)",
+            "T_Nm": "0.5 * pi * mu * p * d^2 * L / 1000",
+            "sig_t": "p * (do^2 + d^2) / (do^2 - d^2)",
+            "sig_vm": "sqrt(sig_t^2 + sig_t * p + p^2)"
+          },
+          "ensure": [ "do > d + 20", "sig_vm < 350" ],
+          "stem": "A steel hub ($d_o = {{do}}$ mm, $L = {{L}}$ mm) is shrink-fitted onto a solid {{d}} mm steel shaft ($E = 207$ GPa) with diametral interference $\\delta = {{delta}}$ mm and friction coefficient $\\mu = {{mu}}$.",
+          "parts": [
+            {
+              "ask": "Find the contact pressure $p$ and transmissible torque $T$.",
+              "hint": "$p = (E\\delta/(2d))(1 - d^2/d_o^2)$, $T = 0.5\\pi\\mu p d^2 L$",
+              "work": "$p = {{p:2}}$ MPa; $T = {{T_Nm:1}}$ N*m",
+              "answers": [
+                { "label": "p", "value": "p", "unit": "MPa", "dp": 2 },
+                { "label": "T", "value": "T_Nm", "unit": "N*m", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the hub bore von Mises equivalent stress.",
+              "hint": "$\\sigma_{\\theta,o} = p(d_o^2+d^2)/(d_o^2-d^2)$, $\\sigma'_o = \\sqrt{\\sigma_{\\theta,o}^2 + \\sigma_{\\theta,o}p + p^2}$",
+              "work": "$\\sigma_{\\theta,o} = {{sig_t:2}}$ MPa, $\\sigma'_o = {{sig_vm:2}}$ MPa",
+              "answers": [ { "label": "sigma_vm", "value": "sig_vm", "unit": "MPa", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "ASS3",
+          "type": "numeric",
+          "vars": {
+            "d": { "pick": [40, 50, 60] },
+            "delta": { "pick": [0.035, 0.045, 0.059] },
+            "c_asm": { "pick": [0.020, 0.025, 0.030] }
+          },
+          "calc": {
+            "dT": "(delta + c_asm) / (0.000012 * d)",
+            "T_heat": "20 + dT"
+          },
+          "ensure": [ "T_heat < 260" ],
+          "stem": "A steel hub ($\\alpha = 12 \\times 10^{-6}$ /deg C) on a {{d}} mm shaft has a maximum diametral interference of {{delta}} mm at 20 deg C. It must be heated to provide a {{c_asm}} mm diametral assembly clearance.",
+          "parts": [
+            {
+              "ask": "Find the required hub heating temperature.",
+              "hint": "$\\Delta T = (\\delta_{\\max} + c_{\\text{asm}}) / (\\alpha d)$",
+              "work": "$\\Delta T = {{dT:1}}$ deg C, $T_{\\text{heat}} = {{T_heat:1}}$ deg C",
+              "answers": [ { "label": "T_heat", "value": "T_heat", "unit": "deg C", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "ASS4",
+          "type": "numeric",
+          "vars": {
+            "L": { "pick": [16, 18, 22] },
+            "h": { "pick": [1.4, 1.6, 1.8] },
+            "b": { "pick": [6, 8, 10] },
+            "y": { "pick": [1.6, 2.0, 2.4] },
+            "alpha": { "pick": [25, 30, 35] },
+            "mu": { "pick": [0.30, 0.35] }
+          },
+          "calc": {
+            "eps_pct": "100 * 1.5 * y * h / L^2",
+            "P": "2200 * b * h^3 * y / (4 * L^3)",
+            "W_in": "P * (mu + tand(alpha)) / (1 - mu * tand(alpha))"
+          },
+          "ensure": [ "eps_pct < 2.2", "L / h >= 10" ],
+          "stem": "A constant-section PC/ABS cantilever snap-fit ($E_s = 2200$ MPa, $\\mu = {{mu}}$) has length $L = {{L}}$ mm, thickness $h = {{h}}$ mm, width $b = {{b}}$ mm, undercut $y = {{y}}$ mm, and lead angle $\\alpha = {{alpha}}$ deg.",
+          "parts": [
+            {
+              "ask": "Find the peak root bending strain (%) and deflection force $P$.",
+              "hint": "$\\varepsilon = 1.5 y h / L^2$, $P = E_s b h^3 y / (4 L^3)$",
+              "work": "$\\varepsilon = {{eps_pct:2}}$ %, $P = {{P:2}}$ N",
+              "answers": [
+                { "label": "strain", "value": "eps_pct", "unit": "%", "dp": 2 },
+                { "label": "P", "value": "P", "unit": "N", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the mating insertion force $W_{\\text{in}}$.",
+              "hint": "$W_{\\text{in}} = P (\\mu + \\tan\\alpha) / (1 - \\mu\\tan\\alpha)$",
+              "work": "$W_{\\text{in}} = {{W_in:2}}$ N",
+              "answers": [ { "label": "W_in", "value": "W_in", "unit": "N", "dp": 2 } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ASST1",
+          "type": "recall",
+          "ask": "Volkersen shear-lag effect",
+          "reveal": "Differential elastic stretching of the adherends concentrates adhesive shear stress near the ends of a lap joint over a characteristic length $1/\\omega$."
+        },
+        {
+          "id": "ASST2",
+          "type": "recall",
+          "ask": "Anaerobic retaining compound",
+          "reveal": "A liquid methacrylate resin that cures into a hard thermoset plastic when oxygen is excluded between active metal surfaces."
+        },
+        {
+          "id": "ASST3",
+          "type": "recall",
+          "ask": "Diametral interference ($\\delta$)",
+          "reveal": "The difference between the shaft outside diameter and the hub bore diameter before assembly: $\\delta = d_{\\text{shaft}} - d_{\\text{hole}}$."
+        },
+        {
+          "id": "ASST4",
+          "type": "recall",
+          "ask": "Fretting fatigue in shrink fits",
+          "reveal": "Micro-slip and surface oxidation at the pinched hub edge under cyclic shaft bending, which lowers fatigue endurance unless relieved by hub grooves or raised seats."
+        },
+        {
+          "id": "ASST5",
+          "type": "recall",
+          "ask": "Snap-fit undercut ($y$)",
+          "reveal": "The transverse hook catch height that the flexible arm must deflect past during assembly before returning to zero strain."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ASSC1",
+          "type": "recall",
+          "ask": "Why does lengthening a long single-lap adhesive joint past $4/\\omega$ add almost no strength?",
+          "reveal": "Once $\\omega L/2 > 2.5$, $\\coth(\\omega L/2) \\approx 1$ and the peak end shear stress becomes independent of $L$."
+        },
+        {
+          "id": "ASSC2",
+          "type": "recall",
+          "ask": "Which interference extreme governs hub yielding, and which governs minimum torque capacity?",
+          "reveal": "Maximum interference $\\delta_{\\max}$ governs hub yielding and heating temperature; minimum interference $\\delta_{\\min}$ governs guaranteed minimum torque."
+        },
+        {
+          "id": "ASSC3",
+          "type": "recall",
+          "ask": "Why must a cast-iron hub be checked against $S_{ut}$ using $\\sigma_{\\theta,o}$ rather than von Mises yield?",
+          "reveal": "Gray cast iron is brittle and weak in tension, so maximum hoop tension at the bore causes brittle fracture before shear yielding."
+        },
+        {
+          "id": "ASSC4",
+          "type": "recall",
+          "ask": "Why does tapering a cantilever snap-fit arm to $h/2$ at the tip increase allowable deflection?",
+          "reveal": "Tapering spreads bending curvature along the arm instead of concentrating it at the root, raising allowable deflection by about 63 %."
+        }
+      ]
+    }
+  ]
+}

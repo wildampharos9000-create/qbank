@@ -1,0 +1,308 @@
+{
+  "id": "md2-asme-nozzle-saddle",
+  "title": "ASME Section VIII Pressure Vessel Nozzle Reinforcement and Saddle Support Design (optional)",
+  "lesson": "ASME VIII-1 UG-36 to UG-45, UW-15, and Zick Saddle Analysis",
+  "subject": "Machine Design 2",
+  "reviewer": "ASME Section VIII Pressure Vessel Nozzle Reinforcement and Saddle Support Design (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "ANF1",
+          "type": "recall",
+          "ask": "ASME UG-45 minimum nozzle neck thickness",
+          "reveal": "$t_{\\text{UG-45}} = \\max(t_a,\\; t_b)$, where $t_b = \\min[t_{b3},\\; \\max(t_{b1}, t_{b2})]$"
+        },
+        {
+          "id": "ANF2",
+          "type": "recall",
+          "ask": "Available wall thickness of seamless/welded pipe after mill under-tolerance (UG-16(d))",
+          "reveal": "$t_{\\text{avail}} = 0.875\\,t_{\\text{nom}}$ (corroded: $0.875\\,t_{\\text{nom}} - C$)"
+        },
+        {
+          "id": "ANF3",
+          "type": "recall",
+          "ask": "UG-40 reinforcement limits parallel and outward normal to the shell",
+          "reveal": "$L_{\\mathrm{par}} = \\max(d,\\; R_n + t_n + t)$; $L_H = \\min(2.5\\,t,\\; 2.5\\,t_n + t_e)$"
+        },
+        {
+          "id": "ANF4",
+          "type": "recall",
+          "ask": "UG-37 required reinforcement area in a cylindrical shell ($F = 1$)",
+          "reveal": "$A = d\\,t_r\\,F + 2\\,t_n\\,t_r\\,F\\,(1 - f_{r1})$"
+        },
+        {
+          "id": "ANF5",
+          "type": "recall",
+          "ask": "UG-37 reinforcing pad area $A_5$",
+          "reveal": "$A_5 = (D_p - d - 2\\,t_n)\\,t_e\\,f_{r4}$"
+        },
+        {
+          "id": "ANF6",
+          "type": "recall",
+          "ask": "UW-15(c) allowable stress factors for fillet shear, groove tension, and nozzle shear",
+          "reveal": "Fillet weld in shear: $0.49\\,S$ (on leg $\\ell$); groove weld in tension: $0.74\\,S$; nozzle wall in shear: $0.70\\,S_n$"
+        },
+        {
+          "id": "ANF7",
+          "type": "recall",
+          "ask": "UG-41 required total weld load $W_{\\text{req}}$",
+          "reveal": "$W_{\\text{req}} = (A - A_1)\\,S_v$"
+        },
+        {
+          "id": "ANF8",
+          "type": "recall",
+          "ask": "Zick effective shell bearing width over a saddle",
+          "reveal": "$b_{\\text{eff}} = b + 1.56\\sqrt{R\\,t_s}$"
+        },
+        {
+          "id": "ANF9",
+          "type": "recall",
+          "ask": "Zick tangential shear stress in an unstiffened shell ($A > 0.5\\,R$)",
+          "reveal": "$S_2 = \\dfrac{K_2\\,Q}{R\\,t_s}\\left(\\dfrac{L - 2A}{L + 4H/3}\\right) \\le 0.8\\,S_a$"
+        },
+        {
+          "id": "ANF10",
+          "type": "recall",
+          "ask": "Zick circumferential horn bending stress ($L \\ge 8\\,R$)",
+          "reveal": "$S_4 = -\\dfrac{Q}{4\\,t_s\\,b_{\\text{eff}}} - \\dfrac{3\\,K_6\\,Q}{2\\,t_s^2}$, $|S_4| \\le 1.5\\,S_a$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "AN1",
+          "type": "numeric",
+          "vars": {
+            "P": { "pick": [1.2, 1.5, 1.8] },
+            "Rnew": { "pick": [800, 900, 1000] },
+            "Sv": { "pick": [138] },
+            "C": { "pick": [3.0] },
+            "tb3_raw": { "pick": [8.33] }
+          },
+          "calc": {
+            "R": "Rnew + C",
+            "tb1": "P * R / (Sv - 0.6 * P) + C",
+            "tb3": "tb3_raw + C",
+            "tb": "min(tb3, tb1)"
+          },
+          "ensure": ["tb1 > 5", "tb > 0"],
+          "stem": "A cylindrical SA-516 Gr. 70 vessel ($S_v = {{Sv}}$ MPa, $E = 1.0$) has new inside radius {{Rnew}} mm, design pressure {{P}} MPa, and corrosion allowance {{C}} mm. An NPS 12 nozzle has Table UG-45 standard-wall thickness {{tb3_raw}} mm before corrosion.",
+          "parts": [
+            {
+              "ask": "Find the shell required thickness $t_{b1}$ (including corrosion allowance).",
+              "hint": "$t_{b1} = P(R_{\\text{new}} + C)/(S_v E - 0.6 P) + C$",
+              "work": "$R = {{R:1}}$ mm; $t_{b1} = {{tb1:2}}$ mm",
+              "answers": [
+                { "label": "t_{b1}", "value": "tb1", "unit": "mm", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the UG-45 structural floor $t_b$.",
+              "hint": "$t_b = \\min(t_{b3}, t_{b1})$ where $t_{b3} = {{tb3_raw}} + C$",
+              "work": "$t_{b3} = {{tb3:2}}$ mm; $t_b = {{tb:2}}$ mm",
+              "answers": [
+                { "label": "t_b", "value": "tb", "unit": "mm", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AN2",
+          "type": "numeric",
+          "vars": {
+            "P": { "pick": [1.2, 1.5, 1.8] },
+            "R": { "pick": [903, 1003] },
+            "Sv": { "pick": [138] },
+            "Sn": { "pick": [118, 138] },
+            "OD": { "pick": [323.85] },
+            "tn_nom": { "pick": [14.27, 17.48] },
+            "C": { "pick": [3.0] },
+            "Dp": { "pick": [460, 480] },
+            "te": { "pick": [16, 18] }
+          },
+          "calc": {
+            "tn": "0.875 * tn_nom - C",
+            "d": "OD - 2 * tn",
+            "tr": "P * R / (Sv - 0.6 * P)",
+            "fr1": "min(1.0, Sn / Sv)",
+            "A": "d * tr + 2 * tn * tr * (1 - fr1)",
+            "A5": "(Dp - d - 2 * tn) * te"
+          },
+          "ensure": ["tn > 5", "A > 1000", "A5 > 1000"],
+          "stem": "A cylindrical shell ($R = {{R}}$ mm corroded, $S_v = {{Sv}}$ MPa, $P = {{P}}$ MPa) has a radial nozzle ($OD = {{OD}}$ mm, nominal wall {{tn_nom}} mm, $12.5\\%$ mill tolerance, $C = {{C}}$ mm, $S_n = {{Sn}}$ MPa) with an SA-516 Gr. 70 reinforcing pad ($D_p = {{Dp}}$ mm, corroded $t_e = {{te}}$ mm).",
+          "parts": [
+            {
+              "ask": "Find the required reinforcement area $A$ per UG-37.",
+              "hint": "$A = d\\,t_r + 2\\,t_n\\,t_r(1 - f_{r1})$ with $E = 1.0$",
+              "work": "$t_n = {{tn:2}}$ mm, $d = {{d:2}}$ mm, $t_r = {{tr:2}}$ mm, $A = {{A:1}}$ mm$^2$",
+              "answers": [
+                { "label": "A", "value": "A", "unit": "mm^2", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the pad reinforcement area $A_5$.",
+              "hint": "$A_5 = (D_p - d - 2\\,t_n)\\,t_e$",
+              "work": "$A_5 = {{A5:1}}$ mm$^2$",
+              "answers": [
+                { "label": "A_5", "value": "A5", "unit": "mm^2", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AN3",
+          "type": "numeric",
+          "vars": {
+            "A": { "pick": [2800, 3039.2, 3400] },
+            "A1": { "pick": [800, 942.7, 1100] },
+            "Sv": { "pick": [138] },
+            "Dp": { "pick": [450, 460, 480] },
+            "leg42": { "pick": [10, 12] }
+          },
+          "calc": {
+            "Wreq": "(A - A1) * Sv / 1000",
+            "F42": "(pi / 2) * Dp * leg42 * (0.49 * Sv) / 1000"
+          },
+          "ensure": ["Wreq > 100", "F42 > 200"],
+          "stem": "A pad-reinforced nozzle ($S_v = {{Sv}}$ MPa) has required area $A = {{A}}$ mm$^2$ and excess shell area $A_1 = {{A1}}$ mm$^2$. The outer pad-to-shell fillet weld ($D_p = {{Dp}}$ mm) has leg size {{leg42}} mm.",
+          "parts": [
+            {
+              "ask": "Find the required weld load $W_{\\text{req}}$ per UG-41.",
+              "hint": "$W_{\\text{req}} = (A - A_1)\\,S_v$",
+              "work": "$W_{\\text{req}} = {{Wreq:1}}$ kN",
+              "answers": [
+                { "label": "W_{\\text{req}}", "value": "Wreq", "unit": "kN", "dp": 1 }
+              ]
+            },
+            {
+              "ask": "Find the shear capacity $F_{42}$ of the outer pad fillet weld.",
+              "hint": "$F_{42} = \\frac{\\pi}{2} D_p\\, \\ell_{42}\\, (0.49\\, S_v)$",
+              "work": "$F_{42} = {{F42:1}}$ kN",
+              "answers": [
+                { "label": "F_{42}", "value": "F42", "unit": "kN", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AN4",
+          "type": "numeric",
+          "vars": {
+            "R": { "pick": [1000, 1200] },
+            "L": { "pick": [8000, 9600] },
+            "H": { "pick": [500, 600] },
+            "ts": { "pick": [12, 14] },
+            "Q": { "pick": [200, 240] },
+            "A": { "pick": [1000, 1200] },
+            "b": { "pick": [200, 250] }
+          },
+          "calc": {
+            "S2": "(1.171 * Q * 1000 / (R * ts)) * ((L - 2 * A) / (L + 4 * H / 3))",
+            "beff": "b + 1.56 * sqrt(R * ts)",
+            "S5": "0.760 * Q * 1000 / (ts * beff)"
+          },
+          "ensure": ["A > 0.5 * R", "S2 > 0", "S5 > 0"],
+          "stem": "A horizontal vessel ($R = {{R}}$ mm, $L = {{L}}$ mm, $H = {{H}}$ mm, $t_s = {{ts}}$ mm) rests on two $120^\\circ$ saddles of width $b = {{b}}$ mm with overhang $A = {{A}}$ mm. Each saddle carries $Q = {{Q}}$ kN.",
+          "parts": [
+            {
+              "ask": "Find the tangential shear stress $S_2$ in the shell.",
+              "hint": "$S_2 = \\frac{1.171\\,Q}{R\\,t_s}\\left(\\frac{L - 2A}{L + 4H/3}\\right)$",
+              "work": "$S_2 = {{S2:2}}$ MPa",
+              "answers": [
+                { "label": "S_2", "value": "S2", "unit": "MPa", "dp": 2 }
+              ]
+            },
+            {
+              "ask": "Find the circumferential bottom compression stress $|S_5|$ over the saddle.",
+              "hint": "$b_{\\text{eff}} = b + 1.56\\sqrt{R\\,t_s}$; $|S_5| = 0.760\\,Q / (t_s\\,b_{\\text{eff}})$",
+              "work": "$b_{\\text{eff}} = {{beff:1}}$ mm; $|S_5| = {{S5:2}}$ MPa",
+              "answers": [
+                { "label": "|S_5|", "value": "S5", "unit": "MPa", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "ANT1",
+          "type": "recall",
+          "ask": "Area-replacement method (ASME UG-37)",
+          "reveal": "Design rule ensuring extra metal within the UG-40 boundary around an opening equals or exceeds the shell metal area removed ($d \\cdot t_r$)."
+        },
+        {
+          "id": "ANT2",
+          "type": "recall",
+          "ask": "UG-36(c)(3) exempt openings",
+          "reveal": "Single circular openings up to 89 mm in shells $\\le 10$ mm thick, or up to 60 mm in shells $> 10$ mm thick, that require no reinforcement calculation."
+        },
+        {
+          "id": "ANT3",
+          "type": "recall",
+          "ask": "Strength-reduction factors $f_{r1}, f_{r2}, f_{r4}$",
+          "reveal": "Ratios $\\min(1.0, S_n/S_v)$ and $\\min(1.0, S_p/S_v)$ that discount reinforcing credit when nozzle or pad material has lower allowable stress than the shell."
+        },
+        {
+          "id": "ANT4",
+          "type": "recall",
+          "ask": "UG-41 weld strength paths",
+          "reveal": "Possible fracture planes through attachment welds and nozzle wall (Path 1-1 and Path 2-2) that must each carry at least $W_{\\text{req}} = (A - A_1)S_v$."
+        },
+        {
+          "id": "ANT5",
+          "type": "recall",
+          "ask": "Zick saddle analysis",
+          "reveal": "Semi-empirical beam-and-ring method for longitudinal bending, tangential shear, and circumferential stresses in horizontal vessels on two saddles."
+        },
+        {
+          "id": "ANT6",
+          "type": "recall",
+          "ask": "Saddle horn",
+          "reveal": "The upper edge of a saddle cradle at $\\pm\\theta/2$ from bottom dead center where peak local circumferential bending ($S_4$) occurs."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "ANC1",
+          "type": "recall",
+          "ask": "Why does ASME UG-37 use $E = 1.0$ inside $t_r$ even when the shell has a spot-radiographed longitudinal weld ($E = 0.85$)?",
+          "reveal": "An opening in solid plate ($E_1 = 1.0$) has full plate strength, so $t_r$ uses $E = 1.0$ and the extra shell thickness $(t - t_r)$ counts as free reinforcement $A_1$."
+        },
+        {
+          "id": "ANC2",
+          "type": "recall",
+          "ask": "Why does UW-15(c) use $0.49\\,S$ directly on the fillet weld leg $\\ell$?",
+          "reveal": "It combines the $0.707$ fillet throat factor with the $0.70\\,S$ shear allowable ($0.707 \\times 0.70 \\approx 0.49$)."
+        },
+        {
+          "id": "ANC3",
+          "type": "recall",
+          "ask": "Why are horizontal vessels supported on two saddles rather than three?",
+          "reveal": "A third middle saddle creates a statically indeterminate beam where slight foundation settlement can overload one support."
+        },
+        {
+          "id": "ANC4",
+          "type": "recall",
+          "ask": "Why is the saddle contact angle $\\theta$ kept at $120^\\circ$ or larger?",
+          "reveal": "Angles below $120^\\circ$ concentrate the reaction $Q$ over a narrow bottom arc, spiking circumferential horn bending ($S_4$) and shear ($S_2$)."
+        },
+        {
+          "id": "ANC5",
+          "type": "recall",
+          "ask": "Why must longitudinal bending over an unstiffened saddle be checked with $P = 0$ as well as design pressure $P$?",
+          "reveal": "Internal pressure tension $P R/(2 t_s)$ offsets compressive bending; when $P = 0$ (empty/hydrotest), compressive buckling stress is highest."
+        }
+      ]
+    }
+  ]
+}
