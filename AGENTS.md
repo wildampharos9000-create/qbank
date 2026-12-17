@@ -17,8 +17,10 @@
 
 ---
 
-## 2. Google Drive (`My Drive/ME REVIEW/`) Is Read-Only in `QBANK REMOTE`
-John moved `ME REVIEW` into **`My Drive/ME REVIEW`** on Google Drive (2026-12-13, no longer under `Computers/My Laptop/Desktop/ME REVIEW`). In `QBANK REMOTE`, Google Drive is accessed via the `gdrive` CLI / connected Drive resource. Read source books (`SOURCES/`), existing vault notes (`READINGS/`), and Gemini Chat outputs (`GEMINI-OUT/`) by downloading them into a local temp/work folder when needed, but **never edit, upload, create, move, or delete anything inside `My Drive/ME REVIEW/`**. Above all, never touch `MASTER Question Bank.xlsx` or `.git/` on Drive.
+## 2. Google Drive (`My Drive/ME REVIEW/`) Rules in `QBANK REMOTE`
+John moved `ME REVIEW` into **`My Drive/ME REVIEW`** on Google Drive (2026-12-13, no longer under `Computers/My Laptop/Desktop/ME REVIEW`). In `QBANK REMOTE`, Google Drive is accessed via the `gdrive` CLI / connected Drive resource.
+- **Allowed direct writes (`My Drive/ME REVIEW/READINGS/` only):** `QBANK REMOTE` IS allowed to write/upload finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI.
+- **Strictly READ-ONLY on Google Drive:** Keep `My Drive/ME REVIEW/SOURCES/`, `My Drive/ME REVIEW/GEMINI-OUT/`, `My Drive/ME REVIEW/QBANK/MASTER Question Bank.xlsx`, and `My Drive/ME REVIEW/QBANK/.git/` strictly read-only. Download source books (`SOURCES/`), existing notes, or Gemini Chat outputs (`GEMINI-OUT/`) into a local temp/work folder when reading them, and never edit, upload, create, move, or delete anything in those read-only paths.
 
 ---
 
@@ -43,7 +45,10 @@ Gemini Chat pools its finished drafts and extracted batches under `ME REVIEW/GEM
 ## 4. Direct Push to `main` and Direct Phone Publishing
 - Work directly on `main` and push directly to `origin/main` (no branches or Pull Requests unless John asks for one). Run `git pull --rebase origin main` before pushing so commits from the phone, PC, or `publish.js` stay cleanly in sync.
 - **Push every checkpoint (hard rule, 2026-12-11):** Commit and push to `main` after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
-- Put reading packs, `cards.json` files, verdict files, and reports under `_CONTEXT/cloud-results/<job-name>/`, and add a line to `_CONTEXT/cloud-results/REPORT.md`.
+- **Where outputs go:**
+  - Finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` go directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI (see Section 2).
+  - Lesson drills (`.drill.json` and Markdown copies) go directly into `QBank App/study/<course>/` on your GitHub branch (no need to double-stage them in `_CONTEXT/cloud-results/`).
+  - Card changes (`cards.json` and `verdicts.txt`) and job reports still go under `_CONTEXT/cloud-results/<job-name>/` for the PC sync station to apply, with a line added to `_CONTEXT/cloud-results/REPORT.md`.
 - For app or tool code changes, run the closing checks before pushing:
   `cd "QBank App" && python3 tools/qbank_lint.py && node tools/build-data.js && node tools/test-logic.js && node --experimental-require-module tools/test-ui.js`
   (`build-data.js` automatically falls back to `bank/*.json` and `notes/` when `MASTER Question Bank.xlsx` and `../READINGS` are absent.)

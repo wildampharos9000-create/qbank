@@ -141,3 +141,9 @@ Full plan and batches W1 to W6: `_CONTEXT\WORKFLOW-2026-11-19.md` (canvas: `Desk
 - **2026-12-13 (John, Antigravity): Google Drive `ME REVIEW` moved to `My Drive/ME REVIEW`.**
   - John moved `ME REVIEW` out of `Computers/My Laptop/Desktop/ME REVIEW` into **`My Drive/ME REVIEW`** so Drive is no longer two-way tied to the PC laptop backup.
   - Updated all live references across `QBANK/AGENTS.md`, `Desktop/ME REVIEW/AGENTS.md`, `GEMINI-OUT/README.md`, `_CONTEXT/gemini-setup/*` (and rebuilt `qbank-assistant.zip`), and `_CONTEXT/ANTIGRAVITY-HANDOVER/*`. Clarified that `QBANK REMOTE` reads `My Drive/ME REVIEW/` via the `gdrive` CLI / Drive resource strictly read-only (never uploading or overwriting files back into Drive).
+- **2026-12-17 (John, Antigravity): `QBANK REMOTE` direct writes to `My Drive/ME REVIEW/READINGS/` and `QBank App/study/<course>/`.** Supersedes the read-only Drive rule for `READINGS/` (2026-12-13) and the `_CONTEXT/cloud-results/` double-staging rule for packs and drills (2026-12-11).
+  - `QBANK REMOTE` is allowed to write/upload finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI.
+  - `QBANK REMOTE` is allowed to write lesson drills (`.drill.json` and Markdown copies) directly into `QBank App/study/<course>/` on its GitHub branch (no need to double-stage them in `_CONTEXT/cloud-results/`).
+  - `My Drive/ME REVIEW/SOURCES/`, `My Drive/ME REVIEW/GEMINI-OUT/`, `My Drive/ME REVIEW/QBANK/MASTER Question Bank.xlsx`, and `My Drive/ME REVIEW/QBANK/.git/` remain strictly read-only on Google Drive.
+  - Card changes (`cards.json` / `verdicts.txt`) still go under `_CONTEXT/cloud-results/<job>/` for the PC sync station to apply.
+

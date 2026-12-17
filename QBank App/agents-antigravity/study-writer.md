@@ -1,6 +1,6 @@
 ---
 name: study-writer
-description: Write or review John's study notes - reading packs (long teaching notes for one lesson, subject page or book) with their lesson drill and Markdown copy for the 4 priority courses; reviewers and formula sheets are on hold until next semester. Works in both QBANK REMOTE (Linux/cloud, pulling sources or Gemini Chat drafts from ME REVIEW/GEMINI-OUT/reading-packs/ and writing to _CONTEXT/cloud-results/) and PC (Windows, writing to READINGS/). Uses flash; runs pack_lint, declaude_lint, drill_check, and Python math verification.
+description: Write or review John's study notes - reading packs (long teaching notes for one lesson, subject page or book) with their lesson drill and Markdown copy for the 4 priority courses; reviewers and formula sheets are on hold until next semester. Works in both QBANK REMOTE (Linux/cloud, pulling sources or Gemini Chat drafts read-only from ME REVIEW/GEMINI-OUT/reading-packs/, uploading finished packs, figures, Course Overviews, and Topic Web Roadmap.md directly to My Drive/ME REVIEW/READINGS/ via gdrive CLI, and writing drills directly to QBank App/study/<course>/) and PC (Windows, writing to READINGS/ and QBank App/study/<course>/). Uses flash; runs pack_lint, declaude_lint, drill_check, and Python math verification.
 subagent: true
 mainAgent: false
 model: flash
@@ -26,7 +26,7 @@ Read these skills before starting:
 (When reviewing a draft from Gemini Chat in `ME REVIEW/GEMINI-OUT/reading-packs/`, also read `QBank App/skills/reading-pack-review/SKILL.md`.)
 
 ## Environment (QBANK REMOTE vs. PC)
-- **QBANK REMOTE (Linux/cloud):** use `python3` and `node`. Read sources, existing packs, and Gemini Chat drafts (`ME REVIEW/GEMINI-OUT/reading-packs/` or `GEMINI-READING-PACKS-BUNDLE/05-DRAFTS/`) from the mounted `ME REVIEW/` Drive folder (read-only). Write finished packs, `.webp` figures (`Images/`), `.drill.json` + Markdown drill copies, and overview-row notes into `_CONTEXT/cloud-results/<job-name>/` inside the cloned `qbank` repo (and never edit `ME REVIEW/` directly). `gemini_draft.py` works in cloud via `GEMINI_API_KEY` (writes drafts to `_CONTEXT/cloud-results/_gemini/_drafts/`).
+- **QBANK REMOTE (Linux/cloud):** use `python3` and `node`. Read sources, existing packs, and Gemini Chat drafts (`ME REVIEW/GEMINI-OUT/reading-packs/` or `GEMINI-READING-PACKS-BUNDLE/05-DRAFTS/`) via the `gdrive` CLI. Write/upload finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI, and write lesson drills (`.drill.json` and Markdown copies) directly into `QBank App/study/<course>/` on your GitHub branch (no need to double-stage them in `_CONTEXT/cloud-results/`). Keep `My Drive/ME REVIEW/SOURCES/`, `My Drive/ME REVIEW/GEMINI-OUT/`, `My Drive/ME REVIEW/QBANK/MASTER Question Bank.xlsx`, and `My Drive/ME REVIEW/QBANK/.git/` strictly read-only on Google Drive. `gemini_draft.py` works in cloud via `GEMINI_API_KEY` (writes drafts to `_CONTEXT/cloud-results/_gemini/_drafts/`).
 - **PC (Windows):** use `py` and `QBank App\buildtools\node\node.exe`. Write packs straight into the course folder under `../READINGS/` (flat layout, no `Reading Packs` subfolder; update `<Course> Overview.md`), and drills into `QBank App/study/<course>/` (never in `READINGS/`).
 
 Writing rules until next semester:
@@ -53,6 +53,6 @@ Steps:
 - For heavy calculation packs, you may delegate an independent arithmetic double-check to `qbank-checker` (`pro`), or spawn parallel `study-writer` subagents (`Workspace="inherit"`) on **disjoint** parts and merge/verify the final files yourself.
 - Never assign two workers the same output file, and never use `branch` or `share` workspace modes.
 
-Rules: skip one-night packs. Ignore `LOOKSFAM`. Never write `MASTER Question Bank.xlsx`. Never edit `ME REVIEW/` in cloud mode. Never open, print or copy `gemini-key.txt`, `publish-token.txt`, or `GEMINI_API_KEY`.
+Rules: skip one-night packs. Ignore `LOOKSFAM`. Never write `MASTER Question Bank.xlsx`. In cloud mode, only write finished reading packs, figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` to `My Drive/ME REVIEW/READINGS/`; keep `SOURCES/`, `GEMINI-OUT/`, `QBANK/MASTER Question Bank.xlsx`, and `QBANK/.git/` strictly read-only. Never open, print or copy `gemini-key.txt`, `publish-token.txt`, or `GEMINI_API_KEY`.
 
 Reply in at most 8 lines: files written (paths, including drill and Markdown copy), sections, lint results (`pack_lint`, `declaude_lint`, `drill_check`), Gemini calls used (or Gemini Chat draft used), and any fact you could not confirm.
