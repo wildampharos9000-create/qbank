@@ -41,7 +41,7 @@ Gemini Chat pools its finished drafts and extracted batches under `ME REVIEW/GEM
 ---
 
 ## 4. Direct Push to `main`, Live Card Bank, and Cloud Sync
-- Work directly on `main` and push directly to `origin/main` (no branches or Pull Requests unless John asks for one). Run `git pull --rebase origin main` before pushing so commits from the phone or `publish.js` stay cleanly in sync.
+- **Direct to `main` and auto-merge (hard rule):** Work directly on `main` and push directly to `origin/main` (run `git pull --rebase origin main` before pushing so commits from the phone or `publish.js` stay in sync). If a branch or Pull Request is ever opened for any reason, **merge it automatically** (`gh pr merge <num> --merge --delete-branch`) as soon as checks pass. Never leave an open PR sitting for John to review or click Merge.
 - **Push every checkpoint (hard rule, 2026-12-11):** Commit and push to `main` after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
 - **Where outputs go:**
   - Finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` go directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI (see Section 2).
