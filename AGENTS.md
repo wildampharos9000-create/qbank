@@ -1,8 +1,6 @@
 # AGENTS.md (repository copy): rules for Antigravity (`QBANK REMOTE`) and Gemini Chat
 
-**On John's PC** (when the repository sits at `C:\Users\mqrkd\Desktop\ME REVIEW\QBANK`): follow `..\AGENTS.md`, the PC rulebook.
-
-**In Antigravity Cloud (`QBANK REMOTE`):** this file is your canonical rulebook. Since 2026-12-11, `QBANK REMOTE` is the primary workspace (pushing directly to `main` and publishing phone updates directly via `GITHUB_PUBLISH_TOKEN`), **Gemini Chat** (connected to `ME REVIEW` on Google Drive) handles heavy source reading and first-pass production, and **John's PC** handles `MASTER Question Bank.xlsx`, `READINGS/` in Obsidian, and `SYNC.bat` when syncing local PC files.
+**In Antigravity Cloud (`QBANK REMOTE`):** this file is your canonical rulebook. Since 2026-12-17, the PC is retired completely (no local PC folder, no `SYNC.bat`). `QBANK REMOTE` is the sole workspace (treating `bank/*.json` in GitHub as the live master card bank, writing directly to `My Drive/ME REVIEW/READINGS/` and `QBank App/study/<course>/`, and syncing/publishing phone updates via `QBank App/tools/cloud_sync.py`), while **Gemini Chat** (connected to `ME REVIEW` on Google Drive) handles heavy source reading and first-pass production.
 
 **In Gemini Chat (connected to `ME REVIEW` on Google Drive):** follow `_CONTEXT/gemini-setup/GEMINI-AGENT-GUIDE.md` and `_CONTEXT/gemini-setup/GEMINI-PERSONA-PROMPT.md`.
 
@@ -20,7 +18,7 @@
 ## 2. Google Drive (`My Drive/ME REVIEW/`) Rules in `QBANK REMOTE`
 John moved `ME REVIEW` into **`My Drive/ME REVIEW`** on Google Drive (2026-12-13, no longer under `Computers/My Laptop/Desktop/ME REVIEW`). In `QBANK REMOTE`, Google Drive is accessed via the `gdrive` CLI / connected Drive resource.
 - **Allowed direct writes (`My Drive/ME REVIEW/READINGS/` only):** `QBANK REMOTE` IS allowed to write/upload finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI.
-- **Strictly READ-ONLY on Google Drive:** Keep `My Drive/ME REVIEW/SOURCES/`, `My Drive/ME REVIEW/GEMINI-OUT/`, `My Drive/ME REVIEW/QBANK/MASTER Question Bank.xlsx`, and `My Drive/ME REVIEW/QBANK/.git/` strictly read-only. Download source books (`SOURCES/`), existing notes, or Gemini Chat outputs (`GEMINI-OUT/`) into a local temp/work folder when reading them, and never edit, upload, create, move, or delete anything in those read-only paths.
+- **Strictly READ-ONLY on Google Drive:** Keep `My Drive/ME REVIEW/SOURCES/`, `My Drive/ME REVIEW/GEMINI-OUT/`, and `My Drive/ME REVIEW/QBANK/` strictly read-only on Google Drive. Download source books (`SOURCES/`), existing notes, or Gemini Chat outputs (`GEMINI-OUT/`) into a local temp/work folder when reading them, and never edit, upload, create, move, or delete anything in those read-only paths.
 
 ---
 
@@ -42,20 +40,21 @@ Gemini Chat pools its finished drafts and extracted batches under `ME REVIEW/GEM
 
 ---
 
-## 4. Direct Push to `main` and Direct Phone Publishing
-- Work directly on `main` and push directly to `origin/main` (no branches or Pull Requests unless John asks for one). Run `git pull --rebase origin main` before pushing so commits from the phone, PC, or `publish.js` stay cleanly in sync.
+## 4. Direct Push to `main`, Live Card Bank, and Cloud Sync
+- Work directly on `main` and push directly to `origin/main` (no branches or Pull Requests unless John asks for one). Run `git pull --rebase origin main` before pushing so commits from the phone or `publish.js` stay cleanly in sync.
 - **Push every checkpoint (hard rule, 2026-12-11):** Commit and push to `main` after every completed chunk of work, and **always before ending a turn**, so work is never trapped inside a cloud chat transcript.
 - **Where outputs go:**
   - Finished reading packs (`<Title>.md`), figures (`Images/*.webp`), `<Course> Overview.md`, and `Topic Web Roadmap.md` go directly into `My Drive/ME REVIEW/READINGS/` via the `gdrive` CLI (see Section 2).
   - Lesson drills (`.drill.json` and Markdown copies) go directly into `QBank App/study/<course>/` on your GitHub branch (no need to double-stage them in `_CONTEXT/cloud-results/`).
-  - Card changes (`cards.json` and `verdicts.txt`) and job reports still go under `_CONTEXT/cloud-results/<job-name>/` for the PC sync station to apply, with a line added to `_CONTEXT/cloud-results/REPORT.md`.
+  - **Live master card bank (`bank/*.json`):** `bank/*.json` in GitHub is the live master card bank (no Excel workbook and no PC sync station). Phone edits, verified cards, and verdicts are applied directly to `bank/*.json` (and `TOPIC OUTLINE.md` if needed). Job reports and batch logs stay under `_CONTEXT/cloud-results/<job-name>/` with a line added to `_CONTEXT/cloud-results/REPORT.md`.
 - For app or tool code changes, run the closing checks before pushing:
   `cd "QBank App" && python3 tools/qbank_lint.py && node tools/build-data.js && node tools/test-logic.js && node --experimental-require-module tools/test-ui.js`
-  (`build-data.js` automatically falls back to `bank/*.json` and `notes/` when `MASTER Question Bank.xlsx` and `../READINGS` are absent.)
-- **Direct phone publish from `QBANK REMOTE`:** After checks pass and your changes are pushed to `main`, publish phone app updates directly using `GITHUB_PUBLISH_TOKEN`:
+- **Cloud sync & phone publish (`cloud_sync.py`, replacing `SYNC.bat`):** Run a full sync (pull `sync/phone-edits.json`, apply phone edits to `bank/*.json` and `TOPIC OUTLINE.md`, download `My Drive/ME REVIEW/READINGS/` via `gdrive` into a temp folder, run `build-data.js` and `test-logic.js`, and publish via `publish.js`):
+  `python3 "QBank App/tools/cloud_sync.py" --dry-run` (check first) then `python3 "QBank App/tools/cloud_sync.py" --notes "<short note>"`
+  For app-only updates without re-syncing Drive notes, you can also run:
   `cd "QBank App" && GITHUB_TOKEN="$GITHUB_PUBLISH_TOKEN" node tools/publish.js --app-only --notes "<short note>"`
-  (Omit `--app-only` only when intentionally publishing rebuilt `bank/` data too; `publish.js` leaves `notes/` untouched when no local vault is present.) Because `publish.js` commits directly to `main` via the GitHub API, run `git pull --rebase origin main` afterward before making any further commits.
-- Do not edit `app/`, `bank/`, `notes/`, or `sync/` by hand (written by `publish.js` / sync), and do not create `.xlsx` files.
+  Because `publish.js` commits directly to `main` via the GitHub API, run `git pull --rebase origin main` afterward before making any further commits.
+- Do not edit `app/`, `notes/`, or `sync/` by hand (written by `cloud_sync.py` / `publish.js` / phone), and do not create `.xlsx` files.
 - Do not edit `_CONTEXT/HANDOFF.md`, `_CONTEXT/DECISIONS.md`, or `_CONTEXT/logs/` unless John asks directly (or when a major workflow change requires it).
 
 ---

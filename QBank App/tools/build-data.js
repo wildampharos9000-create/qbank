@@ -5,7 +5,6 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const parser = require('../web/js/parser.js');
 
 const SRC = process.argv[2] || path.join(__dirname, '..', '..');
 const OUT = path.join(__dirname, '..', 'web', 'data');
@@ -21,10 +20,12 @@ let allQ = [], allSheets = [];
 const masterPath = path.join(SRC, MASTER);
 const bankDir = process.env.QB_BANK || path.join(SRC, 'bank');
 if (fs.existsSync(masterPath)) {
+  const parser = require('../web/js/parser.js');
   const res = parser.parseWorkbook(fs.readFileSync(masterPath), MASTER);
   allQ = res.questions;
   console.log(MASTER + ': ' + res.questions.length + ' questions (consolidated source of truth)');
 } else if (WORKBOOKS.some(wbName => fs.existsSync(path.join(SRC, wbName)))) {
+  const parser = require('../web/js/parser.js');
   for (const wbName of WORKBOOKS) {
     const p = path.join(SRC, wbName);
     if (!fs.existsSync(p)) { console.error('MISSING WORKBOOK: ' + p); continue; }
