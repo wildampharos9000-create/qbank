@@ -1,0 +1,239 @@
+{
+  "id": "gearbox-system-layout",
+  "title": "Gearbox System Layout, Housing Stiffness, Thermal Rating, and Seal Selection (optional)",
+  "subject": "Machine Design 2",
+  "area": "Machine Design, Materials and Shop Practice",
+  "solvingGuide": [
+    "Multiply stage ratios (i_total = i_1 * i_2) and stage efficiencies (eta_total = eta_1 * eta_2); use T = 9550 * P / N at the input.",
+    "Check differential shaft thermal growth dL_diff = L * alpha * (dT_shaft - dT_housing) with alpha = 12e-6 /K.",
+    "Compute tooth face tilt offset Delta = b * theta (theta in rad) and scale elastic deflection inversely with Young's modulus E.",
+    "Equate heat generated P_V = P_A*(1 - eta) + P_N to housing heat dissipation P_Q = k * A_c * (T_sump - T_amb) with 95 C mineral-oil limit (ISO/TR 14179-1).",
+    "Check seal lip surface speed v = pi * d_s * N / 60000 against 12 m/s (NBR) and 38 m/s (FKM)."
+  ],
+  "sections": [
+    {
+      "title": "Formulas and key concepts",
+      "items": [
+        {
+          "id": "gsl-rec-1",
+          "type": "recall",
+          "ask": "State the differential axial thermal growth equation for a steel shaft relative to its gearbox housing.",
+          "reveal": "$$\\Delta L_{\\text{diff}} = L \\,\\alpha\\, (\\Delta T_{\\text{shaft}} - \\Delta T_{\\text{housing}})$$, where $\\alpha \\approx 12 \\times 10^{-6}\\ \\text{K}^{-1}$ for steel and $L$ is the bearing span."
+        },
+        {
+          "id": "gsl-rec-2",
+          "type": "recall",
+          "ask": "Why does double-locating a double-helical (herringbone) gear shaft cause premature gear failure?",
+          "reveal": "A double-helical mesh centers itself axially at the apex. Locking the shaft at both bearings over-constrains the mesh and forces one helix to carry disproportionate load."
+        },
+        {
+          "id": "gsl-rec-3",
+          "type": "recall",
+          "ask": "What are the ISO/TR 14179-1 / ANSI/AGMA 6013 standard sump and ambient temperatures for enclosed mineral-oil gear drives?",
+          "reveal": "Maximum oil sump temperature $T_{\\text{sump}} = 95\\ ^\\circ\\text{C}$ at $T_{\\text{amb}} = 25\\ ^\\circ\\text{C}$ ($\\Delta T = 70\\ \\text{K}$) in indoor air ($\\le 1.4\\ \\text{m/s}$), sea level, continuous duty."
+        },
+        {
+          "id": "gsl-rec-4",
+          "type": "recall",
+          "ask": "Why must a radial lip seal shaft journal be plunge-ground ($R_a = 0.2$ to $0.8\\ \\mu\\text{m}$) rather than traverse-ground?",
+          "reveal": "Traverse grinding leaves spiral feed marks (axial lead) that act like a screw pump and force oil past the elastomer lip."
+        }
+      ]
+    },
+    {
+      "title": "Practice problems",
+      "items": [
+        {
+          "id": "gsl-num-1",
+          "type": "numeric",
+          "stem": "A two-stage helical gearbox receives {{P}} kW at {{Nin}} rpm with stage ratios i1 = {{i1}} and i2 = {{i2}}, and stage efficiency eta = {{eta}} per mesh.",
+          "vars": {
+            "P": {
+              "min": 20,
+              "max": 60,
+              "step": 2
+            },
+            "Nin": {
+              "min": 1200,
+              "max": 1800,
+              "step": 100
+            },
+            "i1": {
+              "min": 3.5,
+              "max": 5.5,
+              "step": 0.5
+            },
+            "i2": {
+              "min": 2.5,
+              "max": 4.0,
+              "step": 0.5
+            },
+            "eta": {
+              "min": 0.97,
+              "max": 0.98,
+              "step": 0.01
+            }
+          },
+          "ensure": [
+            "i1 >= i2"
+          ],
+          "parts": [
+            {
+              "ask": "Compute the output shaft torque T_out (N*m).",
+              "hint": "Find T_in = 9550 * P / Nin, then multiply by i1 * i2 * eta^2.",
+              "work": "T_in = 9550 * {{P}} / {{Nin}}; T_out = T_in * {{i1}} * {{i2}} * ({{eta}})^2.",
+              "answers": [
+                {
+                  "label": "T_out",
+                  "unit": "N*m",
+                  "value": "(9550 * P / Nin) * i1 * i2 * (eta ^ 2)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gsl-num-2",
+          "type": "numeric",
+          "stem": "A steel shaft spans L = {{L}} mm between bearings. In service the shaft warms by dTs = {{dTs}} K while the housing warms by dTh = {{dTh}} K (alpha = 12e-6 /K).",
+          "vars": {
+            "L": {
+              "min": 600,
+              "max": 1200,
+              "step": 50
+            },
+            "dTs": {
+              "min": 40,
+              "max": 65,
+              "step": 5
+            },
+            "dTh": {
+              "min": 15,
+              "max": 30,
+              "step": 5
+            }
+          },
+          "ensure": [
+            "dTs > dTh + 10"
+          ],
+          "parts": [
+            {
+              "ask": "Compute the differential axial thermal expansion dL_diff (mm).",
+              "hint": "dL_diff = L * 12e-6 * (dTs - dTh).",
+              "work": "dL_diff = {{L}} * 12e-6 * ({{dTs}} - {{dTh}}).",
+              "answers": [
+                {
+                  "label": "dL_diff",
+                  "unit": "mm",
+                  "value": "L * 0.000012 * (dTs - dTh)",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gsl-num-3",
+          "type": "numeric",
+          "stem": "An enclosed helical gearbox transmits P_A = {{PA}} kW continuously at efficiency eta = {{eta}} with no-load losses P_N = {{PN}} kW. Housing area is A_c = {{Ac}} m^2, natural heat transfer coefficient is k = {{k}} kW/(m^2*K), ambient temperature is T_amb = {{Tamb}} C, and max sump temperature is 95 C.",
+          "vars": {
+            "PA": {
+              "min": 100,
+              "max": 220,
+              "step": 10
+            },
+            "eta": {
+              "min": 0.96,
+              "max": 0.98,
+              "step": 0.01
+            },
+            "PN": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "Ac": {
+              "min": 2.0,
+              "max": 3.2,
+              "step": 0.2
+            },
+            "k": {
+              "min": 0.014,
+              "max": 0.018,
+              "step": 0.002
+            },
+            "Tamb": {
+              "min": 25,
+              "max": 35,
+              "step": 5
+            }
+          },
+          "ensure": [
+            "PA * (1 - eta) + PN > k * Ac * (95 - Tamb)"
+          ],
+          "parts": [
+            {
+              "ask": "Compute the required auxiliary cooling capacity Q_cool (kW) to hold the sump at 95 C.",
+              "hint": "Compute P_V = PA*(1 - eta) + PN and P_Q = k * Ac * (95 - Tamb), then Q_cool = P_V - P_Q.",
+              "work": "P_V = {{PA}} * (1 - {{eta}}) + {{PN}}; P_Q = {{k}} * {{Ac}} * (95 - {{Tamb}}); Q_cool = P_V - P_Q.",
+              "answers": [
+                {
+                  "label": "Q_cool",
+                  "unit": "kW",
+                  "value": "PA * (1 - eta) + PN - k * Ac * (95 - Tamb)",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gsl-num-4",
+          "type": "numeric",
+          "stem": "A gearbox shaft of diameter d_s = {{ds}} mm rotates at N = {{N}} rpm.",
+          "vars": {
+            "ds": {
+              "min": 60,
+              "max": 140,
+              "step": 10
+            },
+            "N": {
+              "min": 900,
+              "max": 1800,
+              "step": 150
+            }
+          },
+          "parts": [
+            {
+              "ask": "Compute the shaft circumferential surface speed v (m/s) at the lip seal.",
+              "hint": "v = pi * d_s * N / 60000.",
+              "work": "v = pi * {{ds}} * {{N}} / 60000.",
+              "answers": [
+                {
+                  "label": "v",
+                  "unit": "m/s",
+                  "value": "pi * ds * N / 60000",
+                  "dp": 2
+                }
+              ]
+            },
+            {
+              "ask": "Estimate the radial lip seal friction power loss P_S (W) using P_S = 7.69e-6 * d_s^2 * N.",
+              "hint": "Substitute d_s in mm and N in rpm directly into 7.69e-6 * d_s^2 * N.",
+              "work": "P_S = 7.69e-6 * ({{ds}})^2 * {{N}}.",
+              "answers": [
+                {
+                  "label": "P_S",
+                  "unit": "W",
+                  "value": "0.00000769 * (ds ^ 2) * N",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

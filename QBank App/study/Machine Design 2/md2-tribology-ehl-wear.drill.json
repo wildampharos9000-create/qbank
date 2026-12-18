@@ -1,0 +1,490 @@
+{
+  "id": "md2-tribology-ehl-wear",
+  "title": "Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)",
+  "lesson": "Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)",
+  "subject": "Machine Design 2",
+  "reviewer": "Tribology, Elastohydrodynamic Lubrication (EHL), and Surface Wear Mechanisms (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "TRF1",
+          "type": "recall",
+          "ask": "Real area of contact and Bowden-Tabor adhesive friction coefficient",
+          "reveal": "$A_r = W/H$; $\\mu = \\tau_i / H$"
+        },
+        {
+          "id": "TRF2",
+          "type": "recall",
+          "ask": "Greenwood-Williamson plasticity index and elastic/plastic thresholds",
+          "reveal": "$\\psi = (E^*/H)\\sqrt{\\sigma_s/\\beta}$; elastic $\\psi < 0.6$, plastic $\\psi > 1.0$"
+        },
+        {
+          "id": "TRF3",
+          "type": "recall",
+          "ask": "Reduced elastic modulus $E^*$ vs Hamrock-Dowson $E'$ and reduced radius $R_x$",
+          "reveal": "$1/E^* = (1-\\nu_1^2)/E_1 + (1-\\nu_2^2)/E_2$; $E' = 2E^*$; $1/R_x = 1/r_1 + 1/r_2$ (negative for concave)"
+        },
+        {
+          "id": "TRF4",
+          "type": "recall",
+          "ask": "Hertzian line-contact half-width $b$, peak pressure $p_{\\max}$, and subsurface $\\tau_{\\max}$ depth",
+          "reveal": "$b = \\sqrt{4FR_x/(\\pi L E^*)}$; $p_{\\max} = 2F/(\\pi b L)$; $\\tau_{\\max} \\approx 0.30\\,p_{\\max}$ at $z = 0.786\\,b$"
+        },
+        {
+          "id": "TRF5",
+          "type": "recall",
+          "ask": "Barus piezoviscosity equation",
+          "reveal": "$\\eta(p) = \\eta_0 e^{\\alpha p}$ ($\\alpha \\approx 15\\text{--}25\\ \\text{GPa}^{-1}$ for mineral oil)"
+        },
+        {
+          "id": "TRF6",
+          "type": "recall",
+          "ask": "Dowson-Higginson line-contact EHL minimum film thickness",
+          "reveal": "$H_{\\min} = h_{\\min}/R_x = 2.65\\,U^{0.70}\\,G^{0.54}\\,W_L^{-0.13}$"
+        },
+        {
+          "id": "TRF7",
+          "type": "recall",
+          "ask": "Hamrock-Dowson point-contact EHL minimum film thickness",
+          "reveal": "$H_{\\min} = h_{\\min}/R_x = 3.63\\,U^{0.68}\\,G^{0.49}\\,W^{-0.073}(1 - e^{-0.68 k})$"
+        },
+        {
+          "id": "TRF8",
+          "type": "recall",
+          "ask": "ISO 281 viscosity ratio $\\kappa$ and reference viscosity $\\nu_1$ ($N \\ge 1000$ rpm)",
+          "reveal": "$\\kappa = \\nu/\\nu_1$; $\\nu_1 = 4500\\,N^{-0.5}\\,d_m^{-0.5}$ (capped at $\\kappa = 4.0$)"
+        },
+        {
+          "id": "TRF9",
+          "type": "recall",
+          "ask": "Holm-Archard adhesive wear volume and specific wear rate",
+          "reveal": "$V = K W s / H$; $k_s = V/(W s) = K/H$"
+        },
+        {
+          "id": "TRF10",
+          "type": "recall",
+          "ask": "Bushing pressure-velocity factor $pV$ (and why diameter cancels)",
+          "reveal": "$pV = (W/(dL))(\\pi d N / 60) = \\pi W N / (60 L)$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "TRP1",
+          "type": "numeric",
+          "vars": {
+            "d1": {
+              "pick": [
+                14,
+                16,
+                18,
+                20
+              ]
+            },
+            "d2": {
+              "pick": [
+                50,
+                60,
+                70
+              ]
+            },
+            "L": {
+              "pick": [
+                16,
+                18,
+                20,
+                22
+              ]
+            },
+            "F": {
+              "min": 3500,
+              "max": 5500,
+              "step": 500
+            }
+          },
+          "calc": {
+            "Estar": "207e9 / (2 * (1 - 0.30^2))",
+            "Rx": "((d1/2)*(d2/2)) / ((d1/2) + (d2/2))",
+            "b": "sqrt(4 * F * (Rx/1000) / (pi * (L/1000) * Estar)) * 1000",
+            "pmax": "2 * F / (pi * b * L)",
+            "zcrit": "0.786 * b * 1000",
+            "taumax": "0.30 * pmax"
+          },
+          "ensure": [
+            "pmax > 500",
+            "pmax < 2500"
+          ],
+          "stem": "A cylindrical steel roller of diameter {{d1}} mm and length {{L}} mm presses against a convex inner raceway of diameter {{d2}} mm under radial load {{F}} N ($E = 207$ GPa, $\\nu = 0.30$).",
+          "parts": [
+            {
+              "ask": "Find the contact half-width $b$ (in mm) and peak Hertzian pressure $p_{\\max}$ (in MPa).",
+              "hint": "$1/E^* = 2(1-\\nu^2)/E$; $R_x = r_1 r_2/(r_1 + r_2)$; $b = \\sqrt{4FR_x/(\\pi L E^*)}$; $p_{\\max} = 2F/(\\pi b L)$.",
+              "work": "$R_x = {{Rx:3}}$ mm; $b = {{b:4}}$ mm; $p_{\\max} = {{pmax:1}}$ MPa",
+              "answers": [
+                {
+                  "label": "b",
+                  "value": "b",
+                  "unit": "mm",
+                  "dp": 4
+                },
+                {
+                  "label": "p_max",
+                  "value": "pmax",
+                  "unit": "MPa",
+                  "dp": 1
+                }
+              ]
+            },
+            {
+              "ask": "Find the subsurface maximum shear stress $\\tau_{\\max}$ (MPa) and its depth $z$ ($\\mu$m).",
+              "hint": "$\\tau_{\\max} = 0.30\\,p_{\\max}$ at $z = 0.786\\,b$.",
+              "work": "$\\tau_{\\max} = {{taumax:1}}$ MPa at $z = {{zcrit:1}}$ um",
+              "answers": [
+                {
+                  "label": "tau_max",
+                  "value": "taumax",
+                  "unit": "MPa",
+                  "dp": 1
+                },
+                {
+                  "label": "z",
+                  "value": "zcrit",
+                  "unit": "um",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRP2",
+          "type": "numeric",
+          "vars": {
+            "eta0": {
+              "pick": [
+                0.025,
+                0.03,
+                0.04
+              ]
+            },
+            "alpha": {
+              "pick": [
+                18,
+                20,
+                22
+              ]
+            },
+            "pGPa": {
+              "pick": [
+                1.2,
+                1.4,
+                1.5
+              ]
+            }
+          },
+          "calc": {
+            "ap": "alpha * pGPa",
+            "etap": "eta0 * exp(ap)"
+          },
+          "ensure": [
+            "ap > 15"
+          ],
+          "stem": "A mineral oil has atmospheric dynamic viscosity $\\eta_0 = {{eta0}}$ Pa\u00b7s and pressure-viscosity coefficient $\\alpha = {{alpha}}$ GPa$^{-1}$ inside a contact at $p = {{pGPa}}$ GPa.",
+          "parts": [
+            {
+              "ask": "Compute the Barus exponent $\\alpha p$ and the theoretical Barus viscosity $\\eta(p)$ in Pa\u00b7s.",
+              "hint": "$\\eta(p) = \\eta_0 e^{\\alpha p}$.",
+              "work": "$\\alpha p = {{ap:1}}$; $\\eta(p) = {{etap:0}}$ Pa\u00b7s",
+              "answers": [
+                {
+                  "label": "alpha*p",
+                  "value": "ap",
+                  "unit": "",
+                  "dp": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRP3",
+          "type": "numeric",
+          "vars": {
+            "dm": {
+              "pick": [
+                55,
+                65,
+                75,
+                85
+              ]
+            },
+            "N": {
+              "pick": [
+                1200,
+                1500,
+                1800,
+                2400
+              ]
+            },
+            "nu_op": {
+              "pick": [
+                18.0,
+                22.0,
+                28.0,
+                32.0
+              ]
+            }
+          },
+          "calc": {
+            "nu1": "4500 * (N^-0.5) * (dm^-0.5)",
+            "kappa": "nu_op / nu1"
+          },
+          "ensure": [
+            "kappa > 0.5",
+            "kappa < 4.0"
+          ],
+          "stem": "A rolling bearing with mean diameter $d_m = {{dm}}$ mm rotates at $N = {{N}}$ rpm using an oil whose kinematic viscosity at operating temperature is $\\nu = {{nu_op}}$ cSt.",
+          "parts": [
+            {
+              "ask": "Find the ISO 281 reference viscosity $\\nu_1$ (cSt) and the viscosity ratio $\\kappa$.",
+              "hint": "$\\nu_1 = 4500 N^{-0.5} d_m^{-0.5}$ for $N \\ge 1000$ rpm; $\\kappa = \\nu / \\nu_1$.",
+              "work": "$\\nu_1 = {{nu1:2}}$ cSt; $\\kappa = {{kappa:2}}$",
+              "answers": [
+                {
+                  "label": "nu_1",
+                  "value": "nu1",
+                  "unit": "cSt",
+                  "dp": 2
+                },
+                {
+                  "label": "kappa",
+                  "value": "kappa",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRP4",
+          "type": "numeric",
+          "vars": {
+            "W": {
+              "pick": [
+                40,
+                50,
+                60
+              ]
+            },
+            "D": {
+              "pick": [
+                50,
+                60,
+                70
+              ]
+            },
+            "N": {
+              "pick": [
+                250,
+                300,
+                360
+              ]
+            },
+            "tmin": {
+              "pick": [
+                90,
+                120,
+                150
+              ]
+            },
+            "dm_g": {
+              "pick": [
+                0.15,
+                0.18,
+                0.21
+              ]
+            }
+          },
+          "calc": {
+            "s": "pi * (D/1000) * N * tmin",
+            "V_mm3": "(dm_g / 8.5) * 1000",
+            "ks_e5": "(V_mm3 / (W * s)) * 1e5",
+            "K_e5": "((V_mm3 * 1e-9 * 950e6) / (W * s)) * 1e5"
+          },
+          "ensure": [
+            "K_e5 > 1",
+            "K_e5 < 20"
+          ],
+          "stem": "In a pin-on-disc test, a brass pin ($H = 950$ MPa, $\\rho = 8500$ kg/m$^3$) carries $W = {{W}}$ N on a track diameter $D = {{D}}$ mm at $N = {{N}}$ rpm for {{tmin}} min, losing {{dm_g}} g.",
+          "parts": [
+            {
+              "ask": "Find the wear volume $V$ ($\\text{mm}^3$) and the Archard coefficient $K$ (expressed as $K \\times 10^5$).",
+              "hint": "$s = \\pi D N t$; $V = \\Delta m / \\rho$; $K = V H / (W s)$.",
+              "work": "$s = {{s:1}}$ m; $V = {{V_mm3:2}}$ mm$^3$; $K = {{K_e5:2}} \\times 10^{-5}$",
+              "answers": [
+                {
+                  "label": "V",
+                  "value": "V_mm3",
+                  "unit": "mm^3",
+                  "dp": 2
+                },
+                {
+                  "label": "K x 10^5",
+                  "value": "K_e5",
+                  "unit": "",
+                  "dp": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRP5",
+          "type": "numeric",
+          "vars": {
+            "d": {
+              "pick": [
+                25,
+                30,
+                35,
+                40
+              ]
+            },
+            "L": {
+              "pick": [
+                20,
+                25,
+                30
+              ]
+            },
+            "W": {
+              "pick": [
+                900,
+                1200,
+                1500
+              ]
+            },
+            "N": {
+              "pick": [
+                200,
+                240,
+                300
+              ]
+            }
+          },
+          "calc": {
+            "p": "W / (d * L)",
+            "V": "pi * (d/1000) * N / 60",
+            "pV": "p * V"
+          },
+          "ensure": [
+            "pV < 1.8"
+          ],
+          "stem": "A dry PTFE-bronze sleeve bushing ($d = {{d}}$ mm, $L = {{L}}$ mm) carries $W = {{W}}$ N at $N = {{N}}$ rpm.",
+          "parts": [
+            {
+              "ask": "Find the projected pressure $p$ (MPa), sliding speed $V$ (m/s), and operating $pV$ ($\\text{MPa}\\cdot\\text{m/s}$).",
+              "hint": "$p = W/(dL)$, $V = \\pi d N / 60$.",
+              "work": "$p = {{p:2}}$ MPa; $V = {{V:4}}$ m/s; $pV = {{pV:3}}$ MPa\u00b7m/s",
+              "answers": [
+                {
+                  "label": "p",
+                  "value": "p",
+                  "unit": "MPa",
+                  "dp": 2
+                },
+                {
+                  "label": "V",
+                  "value": "V",
+                  "unit": "m/s",
+                  "dp": 4
+                },
+                {
+                  "label": "pV",
+                  "value": "pV",
+                  "unit": "MPa.m/s",
+                  "dp": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "TRT1",
+          "type": "recall",
+          "ask": "Real area of contact ($A_r$)",
+          "reveal": "The sum of microscopic asperity contact patches actually carrying normal load; $A_r = W/H$."
+        },
+        {
+          "id": "TRT2",
+          "type": "recall",
+          "ask": "Piezoviscosity",
+          "reveal": "Exponential increase of liquid lubricant viscosity under GPa-level Hertzian contact pressure."
+        },
+        {
+          "id": "TRT3",
+          "type": "recall",
+          "ask": "Petrusevich pressure spike",
+          "reveal": "Sharp localized pressure peak near the exit of an EHL contact just ahead of the minimum-film constriction."
+        },
+        {
+          "id": "TRT4",
+          "type": "recall",
+          "ask": "True brinelling vs false brinelling",
+          "reveal": "True brinelling is plastic denting from static overload (grinding marks intact); false brinelling is vibration fretting wear (grinding marks erased, red oxide debris)."
+        },
+        {
+          "id": "TRT5",
+          "type": "recall",
+          "ask": "Electrical fluting",
+          "reveal": "Washboard corrugation across a bearing raceway caused by VFD shaft-current arcing through the EHL film."
+        },
+        {
+          "id": "TRT6",
+          "type": "recall",
+          "ask": "Two-body vs three-body abrasion",
+          "reveal": "Two-body abrasion is plowing by hard asperities on a mating surface; three-body abrasion is cutting by loose hard grit trapped between surfaces."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "TRQ1",
+          "type": "recall",
+          "ask": "Why does doubling radial load on a ball bearing cut EHL $h_{\\min}$ by less than 5%?",
+          "reveal": "The Hamrock-Dowson load exponent is $-0.073$; extra load widens the elastic footprint rather than squeezing out the piezoviscous oil."
+        },
+        {
+          "id": "TRQ2",
+          "type": "recall",
+          "ask": "Why must bearing raceway case hardening extend deeper than $0.786\\,b$?",
+          "reveal": "Maximum Hertzian shear stress $\\tau_{\\max} \\approx 0.30\\,p_{\\max}$ peaks at $z = 0.786\\,b$; a thinner case risks subsurface core yielding and spalling."
+        },
+        {
+          "id": "TRQ3",
+          "type": "recall",
+          "ask": "Why does enlarging shaft diameter $d$ fail to lower a bushing's $pV$ factor?",
+          "reveal": "Because $p = W/(dL)$ drops as $1/d$ while $V = \\pi d N / 60$ rises as $d$, so $d$ cancels out of $pV = \\pi W N / (60 L)$."
+        },
+        {
+          "id": "TRQ4",
+          "type": "recall",
+          "ask": "Why does ISO 281 cap $\\kappa$ at $4.0$?",
+          "reveal": "Beyond $\\kappa = 4$, full-film EHL separation is already achieved and thicker oil adds churning heat without raising fatigue life."
+        }
+      ]
+    }
+  ]
+}

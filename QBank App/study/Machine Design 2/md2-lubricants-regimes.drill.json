@@ -1,0 +1,392 @@
+{
+  "id": "md2-lubricants-regimes",
+  "title": "Lubricants, Viscosity Grades, Additives, and Hydrodynamic-Boundary Regimes",
+  "lesson": "Lubricants, Viscosity Grades, Additives, and Hydrodynamic-Boundary Regimes",
+  "subject": "Machine Design 2",
+  "reviewer": "Lubricants, Viscosity Grades, Additives, and Hydrodynamic-Boundary Regimes",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "LUBF1",
+          "type": "recall",
+          "ask": "Newton's law of viscosity for uniform film shear stress and drag power",
+          "reveal": "$\\tau = \\mu V/h$, $F = \\tau A$, $P = F V$"
+        },
+        {
+          "id": "LUBF2",
+          "type": "recall",
+          "ask": "Kinematic viscosity from dynamic viscosity (SI and cSt/cP forms)",
+          "reveal": "$\\nu = \\mu / \\rho$; $Z_{\\text{cP}} = SG \\times \\nu_{\\text{cSt}}$"
+        },
+        {
+          "id": "LUBF3",
+          "type": "recall",
+          "ask": "Saybolt Universal Seconds (S > 100 s) to kinematic viscosity (cSt) and dynamic viscosity (kg/m·s)",
+          "reveal": "$\\nu_{\\text{cSt}} = 0.22 S - 180/S$; $Z = SG_t(0.00022 S - 0.18/S)$"
+        },
+        {
+          "id": "LUBF4",
+          "type": "recall",
+          "ask": "Specific gravity temperature correction for mineral oil (in °C and °F)",
+          "reveal": "$SG_t = SG_{15.5} - 0.000657(t_{^\\circ\\text{C}} - 15.5)$ or $SG_{60} - 0.00035(t_{^\\circ\\text{F}} - 60)$"
+        },
+        {
+          "id": "LUBF5",
+          "type": "recall",
+          "ask": "Conversion between Pa·s, cP, and reyns",
+          "reveal": "$1\\ \\text{Pa}\\cdot\\text{s} = 1000\\ \\text{cP}$; $1\\ \\text{reyn} = 6894.76\\ \\text{Pa}\\cdot\\text{s} \\approx 6.9 \\times 10^6\\ \\text{cP}$"
+        },
+        {
+          "id": "LUBF6",
+          "type": "recall",
+          "ask": "ASTM D2270 Viscosity Index formula (for VI <= 100)",
+          "reveal": "$\\text{VI} = [(L - U)/(L - H)] \\times 100$ (with $U, L, H$ in cSt at $40^\\circ\\text{C}$)"
+        },
+        {
+          "id": "LUBF7",
+          "type": "recall",
+          "ask": "Arrhenius 10 °C oxidation oil-life rule (above ~60–65 °C)",
+          "reveal": "$L(T) = L_0 \\cdot 2^{-(T - T_0)/10}$"
+        },
+        {
+          "id": "LUBF8",
+          "type": "recall",
+          "ask": "Specific film thickness ratio (Lambda) and the three regime thresholds",
+          "reveal": "$\\Lambda = h_{\\min} / \\sqrt{R_{q1}^2 + R_{q2}^2}$; $\\Lambda < 1$ boundary, $1 \\le \\Lambda < 3$ mixed, $\\Lambda \\ge 3$ full-film"
+        },
+        {
+          "id": "LUBF9",
+          "type": "recall",
+          "ask": "Petroff's friction coefficient and Sommerfeld number",
+          "reveal": "$f = 2\\pi^2(\\mu n_s / p)(r/c_r)$; $S = (r/c_r)^2(\\mu n_s / p)$"
+        },
+        {
+          "id": "LUBF10",
+          "type": "recall",
+          "ask": "McKee's friction equation (Khurmi units) and safe bearing-modulus limits",
+          "reveal": "$\\mu = (33/10^8)(ZN/p)(d/c) + k$ ($k = 0.002$); $ZN/p \\ge 3K$ steady, $\\ge 15K$ shock"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "LUBP1",
+          "type": "numeric",
+          "vars": {
+            "S": { "min": 160, "max": 320, "step": 20 },
+            "t": { "pick": [50, 60, 70, 80] },
+            "SG15": { "pick": [0.885, 0.895, 0.905] }
+          },
+          "calc": {
+            "SGt": "SG15 - 0.000657*(t - 15.5)",
+            "nu": "0.22*S - 180/S",
+            "ZcP": "SGt*nu",
+            "Zsi": "ZcP/1000",
+            "ureyn": "Zsi*1000000/6894.76"
+          },
+          "ensure": [ "SGt > 0.80", "nu > 30" ],
+          "stem": "A mineral oil has a Saybolt Universal viscosity of {{S}} SSU at {{t}} °C and a specific gravity of {{SG15:3}} at 15.5 °C.",
+          "parts": [
+            {
+              "ask": "Find the kinematic viscosity in cSt and dynamic viscosity in cP and micro-reyns at {{t}} °C.",
+              "hint": "Correct $SG_t$ to {{t}} °C first, then compute $\\nu = 0.22 S - 180/S$ and $Z_{\\text{cP}} = SG_t \\nu$.",
+              "work": "$SG_t = {{SG15:3}} - 0.000657({{t}} - 15.5) = {{SGt:4}}$; $\\nu = 0.22({{S}}) - 180/{{S}} = {{nu:2}}$ cSt; $Z = {{SGt:4}} \\times {{nu:2}} = {{ZcP:2}}$ cP $= {{ureyn:2}}\\ \\mu\\text{reyn}$",
+              "answers": [
+                { "label": "nu", "value": "nu", "unit": "cSt", "dp": 2 },
+                { "label": "Z", "value": "ZcP", "unit": "cP", "dp": 2 },
+                { "label": "mu", "value": "ureyn", "unit": "u-reyn", "dp": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP2",
+          "type": "numeric",
+          "vars": {
+            "d": { "pick": [60, 80, 100] },
+            "L": { "pick": [80, 100, 120] },
+            "N": { "pick": [1200, 1500, 1800] },
+            "cd": { "pick": [0.12, 0.16, 0.20] },
+            "Z": { "pick": [0.014, 0.020, 0.034, 0.046] }
+          },
+          "calc": {
+            "V": "pi*(d/1000)*N/60",
+            "A": "pi*(d/1000)*(L/1000)",
+            "h": "(cd/2)/1000",
+            "tau": "Z*V/h",
+            "F": "tau*A",
+            "P": "F*V"
+          },
+          "ensure": [ "P > 30", "P < 1500" ],
+          "stem": "A concentric journal of diameter {{d}} mm and length {{L}} mm turns at {{N}} rpm with diametral clearance {{cd:2}} mm using oil of dynamic viscosity {{Z:3}} Pa·s.",
+          "parts": [
+            {
+              "ask": "Find the viscous shear drag force and power lost to fluid shear.",
+              "hint": "$V = \\pi d N / 60$, $A = \\pi d L$, $h = c_d / 2$, $F = (Z V / h) A$, $P = F V$.",
+              "work": "$V = {{V:3}}$ m/s, $A = {{A:5}}$ m$^2$, $\\tau = {{tau:1}}$ Pa, $F = {{F:2}}$ N, $P = {{P:1}}$ W",
+              "answers": [
+                { "label": "F", "value": "F", "unit": "N", "dp": 2 },
+                { "label": "P", "value": "P", "unit": "W", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP3",
+          "type": "numeric",
+          "vars": {
+            "U": { "min": 64, "max": 88, "step": 2 },
+            "Lref": { "pick": [123.3] },
+            "Href": { "pick": [68.78] }
+          },
+          "calc": {
+            "VI": "(Lref - U)/(Lref - Href)*100"
+          },
+          "ensure": [ "VI > 60", "VI < 100" ],
+          "stem": "A lubricating oil has kinematic viscosity $U = {{U}}$ cSt at 40 °C and $Y = 8.60$ cSt at 100 °C. ASTM D2270 reference values at $Y = 8.60$ cSt are $L = 123.3$ cSt and $H = 68.78$ cSt.",
+          "parts": [
+            {
+              "ask": "Calculate the Viscosity Index (VI).",
+              "hint": "$\\text{VI} = [(L - U)/(L - H)] \\times 100$",
+              "work": "$\\text{VI} = (123.3 - {{U}})/(123.3 - 68.78) \\times 100 = {{VI:1}}$",
+              "answers": [
+                { "label": "VI", "value": "VI", "unit": "", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP4",
+          "type": "numeric",
+          "vars": {
+            "Zsi": { "pick": [0.028, 0.040, 0.060, 0.088, 0.130] },
+            "SG": { "pick": [0.870, 0.875, 0.885] }
+          },
+          "calc": {
+            "ZcP": "Zsi*1000",
+            "nu40": "ZcP/SG"
+          },
+          "ensure": [ "nu40 > 25" ],
+          "stem": "A bearing analysis specifies a dynamic viscosity of {{Zsi:3}} kg/m·s at 40 °C for a mineral oil with specific gravity {{SG:3}} at 40 °C.",
+          "parts": [
+            {
+              "ask": "Find the required kinematic viscosity at 40 °C in cSt (to select the ISO VG grade).",
+              "hint": "Convert $Z$ to cP ($\\times 1000$) and divide by $SG_{40}$.",
+              "work": "$Z_{\\text{cP}} = {{ZcP:1}}$ cP; $\\nu_{40} = {{ZcP:1}} / {{SG:3}} = {{nu40:1}}$ cSt",
+              "answers": [
+                { "label": "nu_40", "value": "nu40", "unit": "cSt", "dp": 1 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP5",
+          "type": "numeric",
+          "vars": {
+            "L0": { "pick": [3000, 4000, 5000, 6000] },
+            "T0": { "pick": [60, 65] },
+            "dT": { "pick": [10, 20, 30, 40] }
+          },
+          "calc": {
+            "T": "T0 + dT",
+            "L": "L0 / (2^(dT/10))"
+          },
+          "ensure": [ "L >= 200" ],
+          "stem": "A circulating mineral oil has a rated service life of {{L0}} hours at a bulk temperature of {{T0}} °C. Fouled cooling coils raise the sump temperature to {{T}} °C.",
+          "parts": [
+            {
+              "ask": "Estimate the reduced oil service life using the Arrhenius 10 °C oxidation rule.",
+              "hint": "$L(T) = L_0 \\cdot 2^{-(T - T_0)/10}$",
+              "work": "$\\Delta T = {{dT}}$ °C; $L = {{L0}} / 2^{({{dT}}/10)} = {{L:0}}$ h",
+              "answers": [
+                { "label": "L", "value": "L", "unit": "h", "dp": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP6",
+          "type": "numeric",
+          "vars": {
+            "d": { "pick": [60, 75, 90] },
+            "l": { "pick": [80, 100, 120] },
+            "W": { "pick": [10, 12, 15] },
+            "N": { "pick": [800, 900, 1200] },
+            "c": { "pick": [0.10, 0.12, 0.15] },
+            "Z": { "pick": [0.020, 0.034, 0.046] }
+          },
+          "calc": {
+            "p": "W*1000/(d*l)",
+            "ZNp": "Z*N/p",
+            "mu": "33/100000000*ZNp*(d/c) + 0.002",
+            "ns": "N/60",
+            "S": "(d/c)^2*(Z*ns)/(p*1000000)"
+          },
+          "ensure": [ "l/d >= 0.75", "l/d <= 2.8", "ZNp >= 5", "ZNp <= 45" ],
+          "stem": "A journal bearing ($d = {{d}}$ mm, $l = {{l}}$ mm, diametral clearance $c = {{c:2}}$ mm) carries $W = {{W}}$ kN at $N = {{N}}$ rpm with oil dynamic viscosity $Z = {{Z:3}}$ kg/m·s ($k = 0.002$).",
+          "parts": [
+            {
+              "ask": "Find the bearing characteristic number $ZN/p$, the McKee friction coefficient $\\mu$, and the Sommerfeld number $S$.",
+              "hint": "$p = W/(dl)$ in N/mm$^2$; $\\mu = (33/10^8)(ZN/p)(d/c) + 0.002$; $S = (d/c)^2(Z n_s / p_{\\text{Pa}})$.",
+              "work": "$p = {{p:2}}$ MPa, $ZN/p = {{ZNp:2}}$, $\\mu = {{mu:5}}$, $S = {{S:4}}$",
+              "answers": [
+                { "label": "ZN/p", "value": "ZNp", "unit": "", "dp": 2 },
+                { "label": "mu", "value": "mu", "unit": "", "dp": 5 },
+                { "label": "S", "value": "S", "unit": "", "dp": 4 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LUBP7",
+          "type": "numeric",
+          "vars": {
+            "Rq1": { "pick": [0.30, 0.40, 0.50] },
+            "Rq2": { "pick": [0.60, 0.80, 1.00] },
+            "hmin": { "pick": [1.40, 1.60, 2.00, 2.40] }
+          },
+          "calc": {
+            "Rq": "sqrt(Rq1^2 + Rq2^2)",
+            "lam": "hmin/Rq",
+            "hreq": "3.0*Rq"
+          },
+          "ensure": [ "lam >= 1.0", "lam < 3.0" ],
+          "stem": "A journal with RMS roughness $R_{q1} = {{Rq1:2}}\\ \\mu$m runs in a bushing with $R_{q2} = {{Rq2:2}}\\ \\mu$m at minimum film thickness $h_{\\min} = {{hmin:2}}\\ \\mu$m.",
+          "parts": [
+            {
+              "ask": "Find the specific film thickness ratio $\\Lambda$ and the minimum film thickness required for guaranteed full-film separation ($\\Lambda = 3.0$).",
+              "hint": "$R_q = \\sqrt{R_{q1}^2 + R_{q2}^2}$; $\\Lambda = h_{\\min}/R_q$; $h_{\\min,\\text{req}} = 3.0 R_q$.",
+              "work": "$R_q = {{Rq:4}}\\ \\mu$m; $\\Lambda = {{lam:2}}$ (mixed); $h_{\\min,\\text{req}} = {{hreq:2}}\\ \\mu$m",
+              "answers": [
+                { "label": "Lambda", "value": "lam", "unit": "", "dp": 2 },
+                { "label": "h_req", "value": "hreq", "unit": "um", "dp": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "LUBT1",
+          "type": "recall",
+          "ask": "Viscosity Index (VI)",
+          "reveal": "Dimensionless number measuring how little an oil's viscosity changes with temperature (originally intended to indicate degree of refining); higher VI means less thinning when heated."
+        },
+        {
+          "id": "LUBT2",
+          "type": "recall",
+          "ask": "Pour point vs. cloud point",
+          "reveal": "Cloud point is where dissolved paraffin wax first clouds the oil; pour point is the lowest temperature at which the oil still flows under gravity."
+        },
+        {
+          "id": "LUBT3",
+          "type": "recall",
+          "ask": "Flash point vs. fire point",
+          "reveal": "Flash point is the lowest temperature where oil vapor ignites momentarily; fire point (20–30 °C higher) is where vapor sustains continuous burning."
+        },
+        {
+          "id": "LUBT4",
+          "type": "recall",
+          "ask": "Neutralization number (TAN and TBN)",
+          "reveal": "TAN (mg KOH/g) measures acid buildup from oxidation; TBN measures the alkaline detergent reserve left to neutralize combustion acids."
+        },
+        {
+          "id": "LUBT5",
+          "type": "recall",
+          "ask": "Demulsibility",
+          "reveal": "The ability of an oil to separate rapidly from entrained water, critical in steam turbines and circulating bearing sumps."
+        },
+        {
+          "id": "LUBT6",
+          "type": "recall",
+          "ask": "Oiliness (lubricity)",
+          "reveal": "The tendency of polar lubricant molecules to adsorb tightly onto metal surfaces, governing friction in boundary lubrication."
+        },
+        {
+          "id": "LUBT7",
+          "type": "recall",
+          "ask": "Detergent vs. dispersant additives",
+          "reveal": "Detergents are metallic, ash-forming additives that neutralize acids on hot surfaces; dispersants are ashless additives that keep soot and sludge suspended in bulk oil."
+        },
+        {
+          "id": "LUBT8",
+          "type": "recall",
+          "ask": "Rust inhibitor vs. anti-corrosion inhibitor",
+          "reveal": "Rust inhibitors protect ferrous metals (iron/steel) from moisture; anti-corrosion inhibitors passivate non-ferrous alloys (babbitt, bronze, copper) against oil acids."
+        },
+        {
+          "id": "LUBT9",
+          "type": "recall",
+          "ask": "NLGI consistency grade and dropping point",
+          "reveal": "NLGI (000 fluid to 6 block; NLGI 2 standard) classifies grease stiffness via ASTM D217 cone penetration; dropping point is the temperature where grease turns liquid and drips."
+        },
+        {
+          "id": "LUBT10",
+          "type": "recall",
+          "ask": "Bearing modulus (K)",
+          "reveal": "The value of $ZN/p$ at minimum friction on the Stribeck curve; marks the instability boundary where lower $ZN/p$ triggers thermal runaway."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "LUBQ1",
+          "type": "recall",
+          "ask": "Why does raising temperature decrease liquid oil viscosity but increase gas viscosity?",
+          "reveal": "Heating weakens intermolecular cohesion in liquids (lowering viscosity) but speeds up random molecular collisions and momentum exchange in gases (raising viscosity)."
+        },
+        {
+          "id": "LUBQ2",
+          "type": "recall",
+          "ask": "Two ISO VG 68 oils have VI = 95 and VI = 145. Which is thicker at 40 °C, and which is thicker at 100 °C?",
+          "reveal": "Both have the same ISO VG 68 viscosity band at 40 °C (61.2–74.8 cSt); the VI = 145 oil is thicker at 100 °C because it thins less with heat."
+        },
+        {
+          "id": "LUBQ3",
+          "type": "recall",
+          "ask": "Why does SAE 90 gear oil have nearly the same viscosity as SAE 40–50 engine oil?",
+          "reveal": "SAE J306 (gear oils) and SAE J300 (engine oils) use intentionally offset numbering scales so mechanics do not confuse EP gear oil with crankcase oil."
+        },
+        {
+          "id": "LUBQ4",
+          "type": "recall",
+          "ask": "Why should active-sulfur automotive hypoid EP oils be avoided in bronze worm gears?",
+          "reveal": "Active sulfur compounds react chemically with copper-bearing yellow metals (bronze, brass) at operating temperature, causing chemical corrosion and rapid tooth wear."
+        },
+        {
+          "id": "LUBQ5",
+          "type": "recall",
+          "ask": "Why does over-packing a rolling-element bearing 100% full of grease cause overheating?",
+          "reveal": "Rolling elements continuously plow through excess grease with no expansion space, generating severe churning heat that oxidizes oil and blows seals."
+        },
+        {
+          "id": "LUBQ6",
+          "type": "recall",
+          "ask": "Why does graphite fail in a space vacuum while MoS2 still lubricates?",
+          "reveal": "Graphite needs absorbed water vapor between carbon layers to shear easily, whereas MoS2 has weak intrinsic van der Waals bonds between sulfur layers."
+        },
+        {
+          "id": "LUBQ7",
+          "type": "recall",
+          "ask": "How does elastohydrodynamic (EHL) lubrication keep rolling-bearing balls separated under GPa pressures?",
+          "reveal": "Extreme Hertzian pressure elastically flattens the metal contact into a small land while spiking oil viscosity exponentially (piezoviscosity), trapping a thin film."
+        },
+        {
+          "id": "LUBQ8",
+          "type": "recall",
+          "ask": "Why is operating a journal bearing at minimum friction (ZN/p = K) thermally unstable?",
+          "reveal": "Any temperature rise lowers Z and pushes ZN/p left of K up the steep mixed/boundary wall, spiking friction and heat in a positive-feedback loop until seizure."
+        }
+      ]
+    }
+  ]
+}

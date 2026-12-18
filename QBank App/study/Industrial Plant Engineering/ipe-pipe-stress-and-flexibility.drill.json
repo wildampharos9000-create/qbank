@@ -1,0 +1,346 @@
+{
+  "id": "ipe-pipe-stress-and-flexibility",
+  "title": "Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)",
+  "lesson": "Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)",
+  "subject": "Industrial Plant Engineering",
+  "reviewer": "Pipe Stress Analysis, Thermal Expansion Loops, and ASME B31.1-B31.3 Flexibility (optional)",
+  "sections": [
+    {
+      "title": "Formulas from memory",
+      "items": [
+        {
+          "id": "PSAF1",
+          "type": "recall",
+          "ask": "Free thermal expansion and fully restrained axial thermal stress and anchor thrust.",
+          "reveal": "$$\\Delta L = \\alpha\\,L\\,\\Delta T, \\qquad \\sigma_{\\text{th}} = E\\,\\alpha\\,\\Delta T, \\qquad F_{\\text{th}} = E\\,A\\,\\alpha\\,\\Delta T$$"
+        },
+        {
+          "id": "PSAF2",
+          "type": "recall",
+          "ask": "ASME B31.1 and B31.3 basic and liberal allowable displacement stress range $S_A$ and cyclic factor $f$.",
+          "reveal": "$$S_A = f(1.25\\,S_c + 0.25\\,S_h), \\qquad S_{A,\\text{liberal}} = f[1.25(S_c + S_h) - S_L], \\qquad f = 6.0\\,N^{-0.2}$$\nCap: $f \\le 1.0$ in B31.1 ($N \\le 7,000$), $f \\le 1.2$ in B31.3 ($N \\le 3,125$)."
+        },
+        {
+          "id": "PSAF3",
+          "type": "recall",
+          "ask": "ASME B31.3 computed displacement stress range $S_E$ combining bending and torsion.",
+          "reveal": "$$S_E = \\sqrt{S_b^2 + 4\\,S_t^2}, \\qquad S_b = \\dfrac{\\sqrt{(i_i M_i)^2 + (i_o M_o)^2}}{Z}, \\qquad S_t = \\dfrac{M_t}{2\\,Z}$$"
+        },
+        {
+          "id": "PSAF4",
+          "type": "recall",
+          "ask": "Elbow flexibility characteristic $h$, flexibility factor $k$, and SIFs $i_i, i_o$ (ASME B31.3 Appendix D).",
+          "reveal": "$$h = \\dfrac{\\bar{T}\\,R_1}{r_2^2}, \\qquad k = \\dfrac{1.65}{h} \\ge 1.0, \\qquad i_i = \\dfrac{0.9}{h^{2/3}} \\ge 1.0, \\qquad i_o = \\dfrac{0.75}{h^{2/3}} \\ge 1.0$$"
+        },
+        {
+          "id": "PSAF5",
+          "type": "recall",
+          "ask": "ASME B31.1 and B31.3 formal flexibility screening criterion (Para. 119.7.1 / 319.4.1).",
+          "reveal": "$$\\dfrac{D\\,Y}{(L - U)^2} \\le K_1$$\n$K_1 = 208.3\\ \\text{mm/m}^2$ (SI: $D, Y$ in mm; $L, U$ in m) or $0.03\\ \\text{in/ft}^2$ (USCS: $D, Y$ in in; $L, U$ in ft)."
+        },
+        {
+          "id": "PSAF6",
+          "type": "recall",
+          "ask": "Guided cantilever bending stress, anchor reaction force, and symmetric U-loop leg height $H$.",
+          "reveal": "$$\\sigma_b = \\dfrac{3\\,E\\,D\\,\\Delta_{\\text{leg}}}{L_{\\text{leg}}^2}, \\qquad F = \\dfrac{12\\,E\\,I\\,\\Delta_{\\text{leg}}}{L_{\\text{leg}}^3}, \\qquad H = \\sqrt{\\dfrac{3\\,E_c\\,D\\,\\Delta L}{2\\,S_A}}$$"
+        },
+        {
+          "id": "PSAF7",
+          "type": "recall",
+          "ask": "Continuous pipe support span limits for mid-span sag and weight bending stress.",
+          "reveal": "$$L_{\\text{sag}} = \\left(\\dfrac{185\\,E\\,I\\,\\delta_{\\max}}{w}\\right)^{1/4}, \\qquad L_{\\text{stress}} = \\sqrt{\\dfrac{10\\,S_{b,\\text{wt}}\\,Z}{w}}$$"
+        },
+        {
+          "id": "PSAF8",
+          "type": "recall",
+          "ask": "Variable spring hanger variability factor $V$ and cold load $F_C$ for upward thermal travel.",
+          "reveal": "$$V = \\dfrac{|F_C - F_H|}{F_H} \\times 100\\% = \\dfrac{k_s\\,|\\Delta_v|}{F_H} \\times 100\\% \\le 25\\%, \\qquad F_C = F_H + k_s\\,\\Delta_v \\text{ (upward)}$$"
+        }
+      ]
+    },
+    {
+      "title": "Problems with fresh numbers",
+      "items": [
+        {
+          "id": "PSAP1",
+          "type": "numeric",
+          "vars": {
+            "L": { "min": 30, "max": 60, "step": 5 },
+            "T0": { "pick": [20, 25, 30] },
+            "T1": { "min": 220, "max": 340, "step": 20 },
+            "D": { "pick": [168.3, 219.1, 273.0] },
+            "t": { "pick": [7.11, 8.18, 9.27] },
+            "alpha_u": { "pick": [12.4, 12.8, 13.0] },
+            "Eh": { "pick": [183.4, 188.0, 192.0] }
+          },
+          "calc": {
+            "dT": "T1 - T0",
+            "dL": "alpha_u * 1e-6 * (L * 1000) * dT",
+            "Di": "D - 2 * t",
+            "A": "pi / 4 * (D^2 - Di^2)",
+            "sig": "Eh * 1000 * alpha_u * 1e-6 * dT",
+            "F_kN": "sig * A / 1000"
+          },
+          "ensure": [ "dT >= 180", "Di > 100", "dL > 50" ],
+          "stem": "A straight {{L}} m carbon-steel steam main ($D = {{D}}$ mm OD, $t = {{t}}$ mm wall) is installed at ${{T0}}\\ ^\\circ\\text{C}$ and operates at ${{T1}}\\ ^\\circ\\text{C}$. Take $\\alpha = {{alpha_u}} \\times 10^{-6}\\ /^\\circ\\text{C}$ and $E_h = {{Eh}}$ GPa.",
+          "parts": [
+            {
+              "ask": "Find the free thermal expansion $\\Delta L$ (mm).",
+              "hint": "$\\Delta L = \\alpha L \\Delta T$ with $L$ in mm.",
+              "work": "$\\Delta L = ({{alpha_u}}\\times 10^{-6})({{L}}\\times 10^3)({{dT}}) = {{dL:2}}$ mm",
+              "answers": [ { "label": "dL", "value": "dL", "unit": "mm", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the theoretical elastic axial stress if fully restrained (MPa).",
+              "hint": "$\\sigma_{\\text{th}} = E_h \\alpha \\Delta T$.",
+              "work": "$\\sigma_{\\text{th}} = ({{Eh}}\\times 10^3)({{alpha_u}}\\times 10^{-6})({{dT}}) = {{sig:1}}$ MPa",
+              "answers": [ { "label": "sigma_th", "value": "sig", "unit": "MPa", "dp": 1 } ]
+            },
+            {
+              "ask": "Find the fully restrained anchor thrust force $F_{\\text{th}}$ (kN).",
+              "hint": "Compute steel area $A = \\frac{\\pi}{4}(D^2 - d_i^2)$ and multiply by $\\sigma_{\\text{th}}$.",
+              "work": "$A = {{A:1}}\\ \\text{mm}^2$; $F_{\\text{th}} = ({{sig:1}})({{A:1}})/1000 = {{F_kN:1}}$ kN",
+              "answers": [ { "label": "F_th", "value": "F_kN", "unit": "kN", "dp": 1 } ]
+            }
+          ]
+        },
+        {
+          "id": "PSAP2",
+          "type": "numeric",
+          "vars": {
+            "Sc": { "pick": [138, 138, 120] },
+            "Sh": { "pick": [120, 125, 115] },
+            "SL": { "min": 55, "max": 90, "step": 5 },
+            "N": { "pick": [8000, 9125, 12000, 18000] }
+          },
+          "calc": {
+            "f": "min(1.0, 6.0 * N^(-0.2))",
+            "SA_basic": "f * (1.25 * Sc + 0.25 * Sh)",
+            "SA_lib": "f * (1.25 * (Sc + Sh) - SL)"
+          },
+          "ensure": [ "SL < Sh", "SA_lib > SA_basic" ],
+          "stem": "An ASME B31.3 carbon-steel piping system has cold allowable stress $S_c = {{Sc}}$ MPa, hot allowable stress $S_h = {{Sh}}$ MPa, sustained longitudinal stress $S_L = {{SL}}$ MPa, and $N = {{N}}$ equivalent full thermal displacement cycles.",
+          "parts": [
+            {
+              "ask": "Find the cyclic stress range reduction factor $f$.",
+              "hint": "$f = 6.0 N^{-0.2} \\le 1.0$.",
+              "work": "$f = 6.0({{N}})^{-0.2} = {{f:4}}$",
+              "answers": [ { "label": "f", "value": "f", "unit": "", "dp": 4 } ]
+            },
+            {
+              "ask": "Find the basic allowable displacement stress range $S_{A,\\text{basic}}$ (MPa).",
+              "hint": "$S_A = f(1.25 S_c + 0.25 S_h)$.",
+              "work": "$S_{A,\\text{basic}} = {{f:4}}[1.25({{Sc}}) + 0.25({{Sh}})] = {{SA_basic:2}}$ MPa",
+              "answers": [ { "label": "SA_basic", "value": "SA_basic", "unit": "MPa", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the liberal allowable displacement stress range $S_{A,\\text{liberal}}$ (MPa).",
+              "hint": "$S_{A,\\text{liberal}} = f[1.25(S_c + S_h) - S_L]$.",
+              "work": "$S_{A,\\text{liberal}} = {{f:4}}[1.25({{Sc}} + {{Sh}}) - {{SL}}] = {{SA_lib:2}}$ MPa",
+              "answers": [ { "label": "SA_liberal", "value": "SA_lib", "unit": "MPa", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "PSAP3",
+          "type": "numeric",
+          "vars": {
+            "D": { "pick": [114.3, 168.3, 219.1] },
+            "T": { "pick": [6.02, 7.11, 8.18, 10.97] },
+            "R1": { "pick": [152.4, 228.6, 304.8] }
+          },
+          "calc": {
+            "r2": "(D - T) / 2",
+            "h": "T * R1 / (r2^2)",
+            "k": "max(1.0, 1.65 / h)",
+            "ii": "max(1.0, 0.9 / (h^(2/3)))",
+            "io": "max(1.0, 0.75 / (h^(2/3)))"
+          },
+          "ensure": [ "h >= 0.15", "h <= 0.65", "ii > 1.1" ],
+          "stem": "A 90-degree long-radius welding elbow has outside diameter $D = {{D}}$ mm, nominal wall thickness $\\bar{T} = {{T}}$ mm, and bend radius $R_1 = {{R1}}$ mm.",
+          "parts": [
+            {
+              "ask": "Find the flexibility characteristic $h$.",
+              "hint": "$r_2 = (D - \\bar{T})/2$ and $h = \\bar{T} R_1 / r_2^2$.",
+              "work": "$r_2 = {{r2:2}}$ mm; $h = ({{T}})({{R1}})/({{r2:2}})^2 = {{h:4}}$",
+              "answers": [ { "label": "h", "value": "h", "unit": "", "dp": 4 } ]
+            },
+            {
+              "ask": "Find the flexibility factor $k$.",
+              "hint": "$k = 1.65 / h \\ge 1.0$.",
+              "work": "$k = 1.65 / {{h:4}} = {{k:2}}$",
+              "answers": [ { "label": "k", "value": "k", "unit": "", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the ASME B31.3 in-plane stress intensification factor $i_i$.",
+              "hint": "$i_i = 0.9 / h^{2/3} \\ge 1.0$.",
+              "work": "$i_i = 0.9 / ({{h:4}})^{2/3} = {{ii:3}}$",
+              "answers": [ { "label": "ii", "value": "ii", "unit": "", "dp": 3 } ]
+            }
+          ]
+        },
+        {
+          "id": "PSAP4",
+          "type": "numeric",
+          "vars": {
+            "D": { "pick": [168.3, 219.1, 273.0] },
+            "dL": { "min": 80, "max": 180, "step": 10 },
+            "Ec": { "pick": [195.0, 200.0, 203.4] },
+            "SA": { "min": 170, "max": 220, "step": 10 }
+          },
+          "calc": {
+            "H_mm": "sqrt(3 * (Ec * 1000) * D * dL / (2 * SA))",
+            "H_m": "H_mm / 1000",
+            "W_m": "H_m / 2"
+          },
+          "ensure": [ "H_m >= 3.5", "H_m <= 12.0" ],
+          "stem": "A straight steam main ($D = {{D}}$ mm OD, $E_c = {{Ec}}$ GPa) has total free thermal expansion $\\Delta L = {{dL}}$ mm between anchors and allowable displacement stress range $S_A = {{SA}}$ MPa.",
+          "parts": [
+            {
+              "ask": "Using the guided cantilever method, find the minimum leg height $H$ (m) of a symmetric U-shaped expansion loop.",
+              "hint": "Each leg absorbs $\\Delta L / 2$: $H = \\sqrt{3 E_c D \\Delta L / (2 S_A)}$.",
+              "work": "$H = \\sqrt{3({{Ec}}\\times 10^3)({{D}})({{dL}}) / [2({{SA}})]} = {{H_mm:1}}\\ \\text{mm} = {{H_m:2}}$ m",
+              "answers": [ { "label": "H", "value": "H_m", "unit": "m", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the corresponding loop width $W$ (m) for a standard $2:1$ proportion ($W = H/2$).",
+              "hint": "$W = H / 2$.",
+              "work": "$W = {{H_m:2}} / 2 = {{W_m:2}}$ m",
+              "answers": [ { "label": "W", "value": "W_m", "unit": "m", "dp": 2 } ]
+            }
+          ]
+        },
+        {
+          "id": "PSAP5",
+          "type": "numeric",
+          "vars": {
+            "FH": { "min": 10, "max": 22, "step": 2 },
+            "dv": { "min": 20, "max": 45, "step": 5 },
+            "ks": { "min": 50, "max": 110, "step": 10 }
+          },
+          "calc": {
+            "FC": "FH + ks * dv / 1000",
+            "V": "(ks * dv) / (FH * 1000) * 100",
+            "kmax": "0.25 * (FH * 1000) / dv"
+          },
+          "ensure": [ "V >= 10", "V <= 35" ],
+          "stem": "A vertical steam header moves upward by $\\Delta_v = {{dv}}$ mm from cold to hot operation. The hot operating load is $F_H = {{FH}}$ kN, and a candidate variable spring hanger has stiffness $k_s = {{ks}}$ N/mm.",
+          "parts": [
+            {
+              "ask": "Find the cold (installed) load $F_C$ (kN).",
+              "hint": "Upward thermal travel decompresses the spring: $F_C = F_H + k_s \\Delta_v$.",
+              "work": "$F_C = {{FH}} + ({{ks}})({{dv}})/1000 = {{FC:2}}$ kN",
+              "answers": [ { "label": "F_C", "value": "FC", "unit": "kN", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the spring variability factor $V$ (%).",
+              "hint": "$V = (k_s \\Delta_v / F_H) \\times 100\\%$.",
+              "work": "$V = ({{ks}})({{dv}}) / ({{FH}}\\times 10^3) \\times 100\\% = {{V:2}}\\%$",
+              "answers": [ { "label": "V", "value": "V", "unit": "%", "dp": 2 } ]
+            },
+            {
+              "ask": "Find the maximum allowable spring rate $k_{\\max}$ (N/mm) to keep $V \\le 25\\%$.",
+              "hint": "$k_{\\max} = 0.25 F_H / \\Delta_v$.",
+              "work": "$k_{\\max} = 0.25({{FH}}\\times 10^3)/{{dv}} = {{kmax:1}}$ N/mm",
+              "answers": [ { "label": "k_max", "value": "kmax", "unit": "N/mm", "dp": 1 } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terms",
+      "items": [
+        {
+          "id": "PSAT1",
+          "type": "recall",
+          "ask": "Primary (load-controlled) stress",
+          "reveal": "Stress required to satisfy static equilibrium against imposed external loads or internal pressure; it is not self-limiting and causes gross plastic collapse if yield is exceeded across the section."
+        },
+        {
+          "id": "PSAT2",
+          "type": "recall",
+          "ask": "Secondary (displacement-controlled) stress",
+          "reveal": "Self-limiting stress produced by constraint against a fixed thermal expansion or anchor displacement; local yielding relieves the load, so failure is governed by cyclic fatigue stress range."
+        },
+        {
+          "id": "PSAT3",
+          "type": "recall",
+          "ask": "Shakedown (self-springing)",
+          "reveal": "The process in which localized first-cycle thermal yielding leaves residual cold stress so that all later startup-shutdown cycles stay purely elastic within a $2 S_y$ stress range."
+        },
+        {
+          "id": "PSAT4",
+          "type": "recall",
+          "ask": "Karman effect (elbow ovalization)",
+          "reveal": "Flattening of a curved pipe elbow's circular cross-section into an oval under bending, which increases bending flexibility ($k > 1$) while concentrating hoop bending stress at the elbow flanks ($i > 1$)."
+        },
+        {
+          "id": "PSAT5",
+          "type": "recall",
+          "ask": "Cold spring",
+          "reveal": "Cutting a pipe short during installation to reduce hot reaction forces on equipment nozzles (max $2/3$ code credit); it gives zero reduction in cyclic displacement stress range $S_E$."
+        },
+        {
+          "id": "PSAT6",
+          "type": "recall",
+          "ask": "Bellows pressure thrust ($F_p = P A_{\\text{eff}}$)",
+          "reveal": "Axial force generated by internal pressure across the effective corrugation area of an untied expansion joint, which must be carried directly by main pipe anchors."
+        },
+        {
+          "id": "PSAT7",
+          "type": "recall",
+          "ask": "Variable vs. constant spring hanger",
+          "reveal": "A variable spring supports vertical travel up to about 50 mm with variability $V \\le 25\\%$; a constant-effort spring uses a lever-cam linkage to hold load within $\\pm 6\\%$ for large travel or sensitive nozzles."
+        },
+        {
+          "id": "PSAT8",
+          "type": "recall",
+          "ask": "Pipe snubber",
+          "reveal": "A dynamic restraint that permits slow thermal movement freely but locks rigid under sudden shock loads such as earthquakes, water hammer, or safety-valve discharge."
+        }
+      ]
+    },
+    {
+      "title": "Theory check",
+      "items": [
+        {
+          "id": "PSAQ1",
+          "type": "recall",
+          "ask": "Why does ASME B31 allow thermal stress range $S_A$ to exceed $S_h$ while capping sustained stress $S_L$ at $S_h$?",
+          "reveal": "Thermal expansion is self-limiting and shakes down to elastic cycling within $2 S_y$, whereas sustained pressure and weight loads are load-controlled and cause plastic collapse if they exceed yield."
+        },
+        {
+          "id": "PSAQ2",
+          "type": "recall",
+          "ask": "How does upgrading an elbow from Schedule 40 to Schedule 80 affect both its SIF and the system's nozzle loads?",
+          "reveal": "Thicker wall raises $h$ and lowers the elbow SIF $i$, but also lowers flexibility $k$ and raises $I$, stiffening the loop and increasing thermal moments and nozzle loads."
+        },
+        {
+          "id": "PSAQ3",
+          "type": "recall",
+          "ask": "If you halve the leg height $H$ of a U-loop, by what factors do bending stress and anchor thrust increase?",
+          "reveal": "Bending stress multiplies by $4$ ($\\propto 1/H^2$) and anchor reaction force multiplies by $8$ ($\\propto 1/H^3$)."
+        },
+        {
+          "id": "PSAQ4",
+          "type": "recall",
+          "ask": "Which wall thickness (nominal or corroded) does ASME B31.3 use for sustained stress $S_L$ vs. thermal displacement stress $S_E$?",
+          "reveal": "ASME B31.3 uses corroded thickness ($t - c$, $Z_{\\text{corr}}$) for sustained stress $S_L$, and nominal thickness ($Z$) for thermal displacement stress range $S_E$."
+        },
+        {
+          "id": "PSAQ5",
+          "type": "recall",
+          "ask": "What four conditions must hold before using the ASME B31.3 formal flexibility screening equation $DY/(L-U)^2 \\le 208.3$?",
+          "reveal": "Uniform pipe size, no more than two anchors, no intermediate restraints, and non-severe cyclic service."
+        },
+        {
+          "id": "PSAQ6",
+          "type": "recall",
+          "ask": "Which equipment standards govern allowable piping nozzle loads on centrifugal pumps, steam turbines, and pressure vessels?",
+          "reveal": "API 610 for centrifugal pumps, NEMA SM 23 for steam turbines, and WRC 107 / WRC 537 for pressure-vessel nozzles."
+        }
+      ]
+    }
+  ]
+}

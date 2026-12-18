@@ -1,0 +1,513 @@
+{
+  "id": "md1-fracture-mechanics",
+  "title": "Fracture Mechanics, Crack Growth (Paris Law), and Damage-Tolerant Design (optional)",
+  "subject": "Machine Design 1",
+  "lesson": "Design stress, factor of safety & fatigue",
+  "reviewer": "Fracture Mechanics, Crack Growth (Paris Law), and Damage-Tolerant Design (optional)",
+  "sections": [
+    {
+      "title": "Part 1. Formula & Concept Recall",
+      "items": [
+        {
+          "type": "recall",
+          "id": "R1",
+          "ask": "Write the Mode I stress intensity factor formula $K_I$ and state the units and meaning of each symbol.",
+          "reveal": "$$K_I = Y \\sigma \\sqrt{\\pi a}$$\n\nwhere $K_I$ is the Mode I stress intensity factor ($\\text{MPa}\\sqrt{\\text{m}}$), $Y$ is the dimensionless geometry factor, $\\sigma$ is the remote nominal tensile stress (MPa), and $a$ is the crack length in meters (half-length for a center crack of total length $2a$; full depth for an edge crack)."
+        },
+        {
+          "type": "recall",
+          "id": "R2",
+          "ask": "State the critical fracture stress $\\sigma_c$ and critical crack length $a_c$ from LEFM.",
+          "reveal": "$$\\sigma_c = \\frac{K_{Ic}}{Y\\sqrt{\\pi a}}, \\qquad a_c = \\frac{1}{\\pi}\\left(\\frac{K_{Ic}}{Y\\sigma}\\right)^2$$"
+        },
+        {
+          "type": "recall",
+          "id": "R3",
+          "ask": "Give the standard geometry factor $Y$ for: (a) infinite-plate center crack, (b) semi-infinite edge crack, and (c) internal penny-shaped crack.",
+          "reveal": "- Center crack (infinite plate): $Y = 1.0$ (using half-length $a$)\n- Edge crack (semi-infinite plate): $Y = 1.12$ (using full depth $a$)\n- Internal penny-shaped crack: $Y = 2/\\pi \\approx 0.637$ (using radius $a$)"
+        },
+        {
+          "type": "recall",
+          "id": "R4",
+          "ask": "Write the Feddersen finite-width geometry factor $Y$ for a center crack of total length $2a$ in a plate of width $W$.",
+          "reveal": "$$Y = \\sqrt{\\sec\\left(\\frac{\\pi a}{W}\\right)} \\qquad \\left(\\frac{2a}{W} \\le 0.8\\right)$$"
+        },
+        {
+          "type": "recall",
+          "id": "R5",
+          "ask": "Write Irwin's crack-tip plastic zone radius $r_p$ for plane stress and plane strain.",
+          "reveal": "$$r_p(\\text{plane stress}) = \\frac{1}{2\\pi}\\left(\\frac{K_I}{\\sigma_y}\\right)^2, \\qquad r_p(\\text{plane strain}) = \\frac{1}{6\\pi}\\left(\\frac{K_I}{\\sigma_y}\\right)^2$$"
+        },
+        {
+          "type": "recall",
+          "id": "R6",
+          "ask": "State the ASTM E399 minimum thickness and crack-length criterion for valid plane-strain $K_{Ic}$.",
+          "reveal": "$$B \\ge 2.5\\left(\\frac{K_{Ic}}{\\sigma_y}\\right)^2 \\qquad \\text{and} \\qquad a \\ge 2.5\\left(\\frac{K_{Ic}}{\\sigma_y}\\right)^2$$"
+        },
+        {
+          "type": "recall",
+          "id": "R7",
+          "ask": "Write the Paris-Erdogan fatigue crack growth law and the definition of $\\Delta K$.",
+          "reveal": "$$\\frac{da}{dN} = C(\\Delta K)^m, \\qquad \\Delta K = Y\\,\\Delta\\sigma\\,\\sqrt{\\pi a}$$"
+        },
+        {
+          "type": "recall",
+          "id": "R8",
+          "ask": "Write the integrated Paris-law cycles to failure $N_f$ for constant $Y$ when $m \\neq 2$ and when $m = 2$.",
+          "reveal": "$$N_f = \\frac{a_c^{1 - m/2} - a_i^{1 - m/2}}{C(1 - m/2)(Y\\,\\Delta\\sigma\\,\\sqrt{\\pi})^m} \\quad (m \\neq 2)$$\n$$N_f = \\frac{1}{C(Y\\,\\Delta\\sigma\\,\\sqrt{\\pi})^2}\\ln\\left(\\frac{a_c}{a_i}\\right) \\quad (m = 2)$$"
+        },
+        {
+          "type": "recall",
+          "id": "R9",
+          "ask": "How is $\\Delta\\sigma_{\\text{eff}}$ computed when a cyclic load has $R < 0$ ($\\sigma_{\\min} < 0$)?",
+          "reveal": "Compressive stress closes the crack faces, so only the tensile portion opens the crack tip: $\\Delta\\sigma_{\\text{eff}} = \\sigma_{\\max} - 0 = \\sigma_{\\max}$."
+        },
+        {
+          "type": "recall",
+          "id": "R10",
+          "ask": "State the damage-tolerant inspection interval $N_{\\text{insp}}$ and the Leak-Before-Break (LBB) criterion.",
+          "reveal": "- Inspection interval: $N_{\\text{insp}} = N_f / S.F.$ (integrating from NDI limit $a_0$ to $a_c$)\n- Leak-Before-Break: $a_c = \\frac{1}{\\pi}\\left(\\frac{K_{Ic}}{Y\\sigma_h}\\right)^2 > t$, where $\\sigma_h = p r_i / t$"
+        }
+      ]
+    },
+    {
+      "title": "Part 2. Numeric Problems",
+      "items": [
+        {
+          "type": "numeric",
+          "id": "P1",
+          "title": "Critical Stress and Critical Crack Length",
+          "stem": "A wide plate of high-strength steel has plane-strain fracture toughness $K_{Ic} = {{K_Ic}} \\text{ MPa}\\sqrt{\\text{m}}$ and yield strength $\\sigma_y = {{sig_y}} \\text{ MPa}$.",
+          "given": "Part (a): The plate contains a central through-crack of total length $2a = {{two_a_mm}} \\text{ mm}$ ($Y = 1.0$). Part (b): The same steel has an edge crack ($Y = 1.12$) under uniform tension $\\sigma = {{sig_op}} \\text{ MPa}$.",
+          "vars": {
+            "K_Ic": {
+              "min": 45,
+              "max": 75,
+              "step": 5
+            },
+            "sig_y": {
+              "min": 950,
+              "max": 1500,
+              "step": 50
+            },
+            "two_a_mm": {
+              "min": 10,
+              "max": 24,
+              "step": 2
+            },
+            "sig_op": {
+              "min": 250,
+              "max": 420,
+              "step": 10
+            }
+          },
+          "calc": {
+            "a_half_m": "two_a_mm / 2000",
+            "sig_c": "K_Ic / (1.0 * sqrt(pi * a_half_m))",
+            "a_c_m": "(1 / pi) * (K_Ic / (1.12 * sig_op))^2",
+            "a_c_mm": "a_c_m * 1000"
+          },
+          "ensure": [
+            "sig_c < sig_y",
+            "sig_op < sig_y"
+          ],
+          "parts": [
+            {
+              "ask": "Find the critical remote tensile stress $\\sigma_c$ (MPa) for the central crack in Part (a).",
+              "hint": "Use half-length $a = (2a)/2$ in meters and $Y = 1.0$.",
+              "work": "$a = {{two_a_mm}} / 2 = {{a_half_m:4}} \\text{ m}$\n\n$\\sigma_c = \\dfrac{K_{Ic}}{Y\\sqrt{\\pi a}} = \\dfrac{{{K_Ic}}}{1.0\\sqrt{\\pi({{a_half_m:4}})}} = {{sig_c:2}} \\text{ MPa}$",
+              "answers": [
+                {
+                  "label": "\\sigma_c",
+                  "value": "sig_c",
+                  "dp": 1,
+                  "unit": "MPa"
+                }
+              ]
+            },
+            {
+              "ask": "Find the critical edge crack length $a_c$ (mm) in Part (b).",
+              "hint": "Solve $K_{Ic} = 1.12\\,\\sigma\\sqrt{\\pi a_c}$ for $a_c$ in meters, then convert to mm.",
+              "work": "$a_c = \\dfrac{1}{\\pi}\\left(\\dfrac{{{K_Ic}}}{1.12 \\times {{sig_op}}}\\right)^2 = {{a_c_m:5}} \\text{ m} = {{a_c_mm:2}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "a_c",
+                  "value": "a_c_mm",
+                  "dp": 2,
+                  "unit": "mm"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "P2",
+          "title": "ASTM E399 Plane-Strain Thickness and Plastic Zone",
+          "stem": "An engineering alloy has yield strength $\\sigma_y = {{sig_y}} \\text{ MPa}$ and plane-strain fracture toughness $K_{Ic} = {{K_Ic}} \\text{ MPa}\\sqrt{\\text{m}}$.",
+          "vars": {
+            "sig_y": {
+              "min": 450,
+              "max": 1400,
+              "step": 50
+            },
+            "K_Ic": {
+              "min": 24,
+              "max": 60,
+              "step": 4
+            }
+          },
+          "calc": {
+            "ratio_sq": "(K_Ic / sig_y)^2",
+            "B_min_mm": "2.5 * ratio_sq * 1000",
+            "rp_stress_mm": "(1 / (2 * pi)) * ratio_sq * 1000",
+            "rp_strain_mm": "(1 / (6 * pi)) * ratio_sq * 1000"
+          },
+          "ensure": [
+            "B_min_mm > 0.5"
+          ],
+          "parts": [
+            {
+              "ask": "Compute the minimum plate thickness $B_{\\min}$ (mm) required for valid plane-strain $K_{Ic}$ conditions per ASTM E399.",
+              "hint": "$B_{\\min} = 2.5(K_{Ic}/\\sigma_y)^2$ in meters.",
+              "work": "$B_{\\min} = 2.5\\left(\\dfrac{{{K_Ic}}}{{{sig_y}}}\\right)^2 \\times 1000 = {{B_min_mm:2}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "B_{\\min}",
+                  "value": "B_min_mm",
+                  "dp": 2,
+                  "unit": "mm"
+                }
+              ]
+            },
+            {
+              "ask": "Compute the Irwin plane-strain plastic-zone radius $r_p$ (mm) at fracture ($K_I = K_{Ic}$).",
+              "hint": "Use $r_p = \\frac{1}{6\\pi}(K_{Ic}/\\sigma_y)^2$.",
+              "work": "$r_p(\\text{plane strain}) = \\dfrac{1}{6\\pi}\\left(\\dfrac{{{K_Ic}}}{{{sig_y}}}\\right)^2 \\times 1000 = {{rp_strain_mm:3}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "r_p",
+                  "value": "rp_strain_mm",
+                  "dp": 3,
+                  "unit": "mm"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "P3",
+          "title": "Paris Law Remaining Life (Tension-Tension)",
+          "stem": "A steel plate ($K_{Ic} = {{K_Ic}} \\text{ MPa}\\sqrt{\\text{m}}$, $C = 6.9 \\times 10^{-12} \\text{ (m/cycle)/(MPa}\\sqrt{\\text{m}})^3$, $m = 3.0$) contains an edge crack ($Y = 1.12$) of initial depth $a_i = {{a_i_mm}} \\text{ mm}$.",
+          "given": "The plate cycles in tension between $\\sigma_{\\min} = {{sig_min}} \\text{ MPa}$ and $\\sigma_{\\max} = {{sig_max}} \\text{ MPa}$.",
+          "vars": {
+            "K_Ic": {
+              "min": 55,
+              "max": 85,
+              "step": 5
+            },
+            "a_i_mm": {
+              "min": 1.5,
+              "max": 3.5,
+              "step": 0.5
+            },
+            "sig_min": {
+              "min": 20,
+              "max": 60,
+              "step": 10
+            },
+            "sig_max": {
+              "min": 160,
+              "max": 240,
+              "step": 20
+            }
+          },
+          "calc": {
+            "dsig": "sig_max - sig_min",
+            "a_i_m": "a_i_mm / 1000",
+            "a_c_m": "(1 / pi) * (K_Ic / (1.12 * sig_max))^2",
+            "a_c_mm": "a_c_m * 1000",
+            "N_f": "(a_c_m^(-0.5) - a_i_m^(-0.5)) / (6.9e-12 * (-0.5) * (1.12 * dsig * sqrt(pi))^3)"
+          },
+          "ensure": [
+            "a_c_mm > a_i_mm + 5"
+          ],
+          "parts": [
+            {
+              "ask": "Determine the critical crack length $a_c$ (mm) at $\\sigma_{\\max}$.",
+              "hint": "Use $\\sigma_{\\max}$, not $\\Delta\\sigma$, to find $a_c$.",
+              "work": "$a_c = \\dfrac{1}{\\pi}\\left(\\dfrac{{{K_Ic}}}{1.12 \\times {{sig_max}}}\\right)^2 = {{a_c_m:5}} \\text{ m} = {{a_c_mm:2}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "a_c",
+                  "value": "a_c_mm",
+                  "dp": 2,
+                  "unit": "mm"
+                }
+              ]
+            },
+            {
+              "ask": "Compute the remaining fatigue life $N_f$ (cycles) from $a_i$ to $a_c$.",
+              "hint": "$\\Delta\\sigma = \\sigma_{\\max} - \\sigma_{\\min}$ and $1 - m/2 = -0.5$.",
+              "work": "$\\Delta\\sigma = {{sig_max}} - {{sig_min}} = {{dsig}} \\text{ MPa}$\n\n$N_f = \\dfrac{{{a_c_m:5}}^{-0.5} - {{a_i_m:4}}^{-0.5}}{(6.9\\times 10^{-12})(-0.5)(1.12 \\times {{dsig}} \\times \\sqrt{\\pi})^3} = {{N_f:0}} \\text{ cycles}$",
+              "answers": [
+                {
+                  "label": "N_f",
+                  "value": "N_f",
+                  "int": 1,
+                  "unit": "cycles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "P4",
+          "title": "Reversed Cyclic Loading (R < 0) with Crack Closure",
+          "stem": "A structural plate ($K_{Ic} = {{K_Ic}} \\text{ MPa}\\sqrt{\\text{m}}$, $C = 6.9 \\times 10^{-12} \\text{ (m/cycle)/(MPa}\\sqrt{\\text{m}})^3$, $m = 3.0$) has an edge crack ($Y = 1.12$) of initial depth $a_i = {{a_i_mm}} \\text{ mm}$.",
+          "given": "The plate experiences reversed loading between $\\sigma_{\\min} = -{{sig_comp}} \\text{ MPa}$ and $\\sigma_{\\max} = +{{sig_max}} \\text{ MPa}$.",
+          "vars": {
+            "K_Ic": {
+              "min": 55,
+              "max": 80,
+              "step": 5
+            },
+            "a_i_mm": {
+              "min": 1.5,
+              "max": 3.0,
+              "step": 0.5
+            },
+            "sig_comp": {
+              "min": 60,
+              "max": 120,
+              "step": 20
+            },
+            "sig_max": {
+              "min": 140,
+              "max": 200,
+              "step": 20
+            }
+          },
+          "calc": {
+            "a_i_m": "a_i_mm / 1000",
+            "a_c_m": "(1 / pi) * (K_Ic / (1.12 * sig_max))^2",
+            "a_c_mm": "a_c_m * 1000",
+            "N_f": "(a_c_m^(-0.5) - a_i_m^(-0.5)) / (6.9e-12 * (-0.5) * (1.12 * sig_max * sqrt(pi))^3)"
+          },
+          "ensure": [
+            "a_c_mm > a_i_mm + 5"
+          ],
+          "parts": [
+            {
+              "ask": "State the effective stress range $\\Delta\\sigma_{\\text{eff}}$ (MPa) and find $a_c$ (mm).",
+              "hint": "Because $\\sigma_{\\min} < 0$, set $\\Delta\\sigma_{\\text{eff}} = \\sigma_{\\max}$.",
+              "work": "$\\Delta\\sigma_{\\text{eff}} = \\sigma_{\\max} = {{sig_max}} \\text{ MPa}$\n\n$a_c = \\dfrac{1}{\\pi}\\left(\\dfrac{{{K_Ic}}}{1.12 \\times {{sig_max}}}\\right)^2 = {{a_c_mm:2}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "\\Delta\\sigma_{\\text{eff}}",
+                  "value": "sig_max",
+                  "dp": 0,
+                  "unit": "MPa"
+                },
+                {
+                  "label": "a_c",
+                  "value": "a_c_mm",
+                  "dp": 2,
+                  "unit": "mm"
+                }
+              ]
+            },
+            {
+              "ask": "Calculate the remaining life $N_f$ (cycles).",
+              "hint": "Integrate the Paris Law using $\\Delta\\sigma_{\\text{eff}} = \\sigma_{\\max}$.",
+              "work": "$N_f = \\dfrac{{{a_c_m:5}}^{-0.5} - {{a_i_m:4}}^{-0.5}}{(6.9\\times 10^{-12})(-0.5)(1.12 \\times {{sig_max}} \\times \\sqrt{\\pi})^3} = {{N_f:0}} \\text{ cycles}$",
+              "answers": [
+                {
+                  "label": "N_f",
+                  "value": "N_f",
+                  "int": 1,
+                  "unit": "cycles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "P5",
+          "title": "Damage-Tolerant Inspection Interval",
+          "stem": "An aluminum 7075-T651 lug ($K_{Ic} = 28 \\text{ MPa}\\sqrt{\\text{m}}$, $C = 2.0 \\times 10^{-11} \\text{ (m/cycle)/(MPa}\\sqrt{\\text{m}})^{3.4}$, $m = 3.4$, $Y = 1.15$) cycles between $\\sigma_{\\min} = {{sig_min}} \\text{ MPa}$ and $\\sigma_{\\max} = {{sig_max}} \\text{ MPa}$.",
+          "given": "NDI reliably detects flaws of size $a_0 \\ge {{a_0_mm}} \\text{ mm}$, and the required cycle safety factor is $S.F. = {{sf}}$.",
+          "vars": {
+            "sig_min": {
+              "min": 10,
+              "max": 30,
+              "step": 5
+            },
+            "sig_max": {
+              "min": 100,
+              "max": 140,
+              "step": 10
+            },
+            "a_0_mm": {
+              "min": 1.0,
+              "max": 2.0,
+              "step": 0.25
+            },
+            "sf": {
+              "pick": [
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "calc": {
+            "dsig": "sig_max - sig_min",
+            "a_0_m": "a_0_mm / 1000",
+            "a_c_m": "(1 / pi) * (28 / (1.15 * sig_max))^2",
+            "a_c_mm": "a_c_m * 1000",
+            "exp_p": "1 - 3.4 / 2",
+            "N_f": "(a_c_m^(exp_p) - a_0_m^(exp_p)) / (2.0e-11 * exp_p * (1.15 * dsig * sqrt(pi))^3.4)",
+            "N_insp": "N_f / sf"
+          },
+          "ensure": [
+            "a_c_mm > a_0_mm + 3"
+          ],
+          "parts": [
+            {
+              "ask": "Find the total fatigue life $N_f$ (cycles) from $a_0$ to $a_c$.",
+              "hint": "Compute $a_c$ at $\\sigma_{\\max}$, then integrate with $1 - m/2 = -0.7$.",
+              "work": "$a_c = {{a_c_mm:2}} \\text{ mm} = {{a_c_m:5}} \\text{ m}$\n\n$N_f = \\dfrac{{{a_c_m:5}}^{-0.7} - {{a_0_m:4}}^{-0.7}}{(2.0\\times 10^{-11})(-0.7)(1.15 \\times {{dsig}} \\times \\sqrt{\\pi})^{3.4}} = {{N_f:0}} \\text{ cycles}$",
+              "answers": [
+                {
+                  "label": "N_f",
+                  "value": "N_f",
+                  "int": 1,
+                  "unit": "cycles"
+                }
+              ]
+            },
+            {
+              "ask": "Determine the maximum safe inspection interval $N_{\\text{insp}}$ (cycles).",
+              "hint": "$N_{\\text{insp}} = N_f / S.F.$",
+              "work": "$N_{\\text{insp}} = \\dfrac{{{N_f:0}}}{{{sf}}} = {{N_insp:0}} \\text{ cycles}$",
+              "answers": [
+                {
+                  "label": "N_{\\text{insp}}",
+                  "value": "N_insp",
+                  "int": 1,
+                  "unit": "cycles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "P6",
+          "title": "Pressure-Vessel Leak-Before-Break Check",
+          "stem": "A cylindrical pressure vessel has inner radius $r_i = {{r_i}} \\text{ m}$, wall thickness $t = {{t_mm}} \\text{ mm}$, and internal pressure $p = {{p_mpa}} \\text{ MPa}$. Assume $Y = 1.0$ for a through-wall axial crack.",
+          "given": "The candidate vessel steel has fracture toughness $K_{Ic} = {{K_Ic}} \\text{ MPa}\\sqrt{\\text{m}}$.",
+          "vars": {
+            "r_i": {
+              "min": 0.8,
+              "max": 1.6,
+              "step": 0.2
+            },
+            "t_mm": {
+              "min": 20,
+              "max": 35,
+              "step": 5
+            },
+            "p_mpa": {
+              "min": 4.0,
+              "max": 8.0,
+              "step": 0.5
+            },
+            "K_Ic": {
+              "min": 90,
+              "max": 140,
+              "step": 10
+            }
+          },
+          "calc": {
+            "t_m": "t_mm / 1000",
+            "sig_h": "p_mpa * r_i / t_m",
+            "a_c_m": "(1 / pi) * (K_Ic / sig_h)^2",
+            "a_c_mm": "a_c_m * 1000",
+            "K_req": "sig_h * sqrt(pi * t_m)"
+          },
+          "ensure": [
+            "sig_h < 500"
+          ],
+          "parts": [
+            {
+              "ask": "Compute the operating hoop stress $\\sigma_h$ (MPa) and the critical through-wall half-length $a_c$ (mm).",
+              "hint": "$\\sigma_h = p r_i / t$ and $a_c = (K_{Ic}/\\sigma_h)^2 / \\pi$.",
+              "work": "$\\sigma_h = \\dfrac{{{p_mpa}} \\times {{r_i}}}{{{t_m:4}}} = {{sig_h:1}} \\text{ MPa}$\n\n$a_c = \\dfrac{1}{\\pi}\\left(\\dfrac{{{K_Ic}}}{{{sig_h:1}}}\\right)^2 = {{a_c_m:5}} \\text{ m} = {{a_c_mm:2}} \\text{ mm}$",
+              "answers": [
+                {
+                  "label": "\\sigma_h",
+                  "value": "sig_h",
+                  "dp": 1,
+                  "unit": "MPa"
+                },
+                {
+                  "label": "a_c",
+                  "value": "a_c_mm",
+                  "dp": 2,
+                  "unit": "mm"
+                }
+              ]
+            },
+            {
+              "ask": "Find the minimum $K_{Ic,\\text{req}}$ ($\\text{MPa}\\sqrt{\\text{m}}$) needed to satisfy Leak-Before-Break ($a_c > t$).",
+              "hint": "Set $a_c = t$ so $K_{Ic,\\text{req}} = \\sigma_h \\sqrt{\\pi t}$.",
+              "work": "$K_{Ic,\\text{req}} = {{sig_h:1}} \\sqrt{\\pi ({{t_m:4}})} = {{K_req:1}} \\text{ MPa}\\sqrt{\\text{m}}$",
+              "answers": [
+                {
+                  "label": "K_{Ic,\\text{req}}",
+                  "value": "K_req",
+                  "dp": 1,
+                  "unit": "MPa\\sqrt{m}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 3. Terms & Theory Check",
+      "items": [
+        {
+          "type": "recall",
+          "id": "T1",
+          "ask": "Define Mode I, Mode II, and Mode III fracture loading.",
+          "reveal": "- **Mode I (Opening):** Tensile stress normal to the crack plane pulls the crack faces apart (lowest toughness, governs most designs).\n- **Mode II (In-plane shear):** Shear stress slides the crack faces parallel to the crack plane and perpendicular to the crack front.\n- **Mode III (Out-of-plane tearing):** Shear stress tears the faces parallel to both the crack plane and crack front (e.g., torsion)."
+        },
+        {
+          "type": "recall",
+          "id": "T2",
+          "ask": "Explain why a thick plate fractures at a lower apparent toughness ($K_{Ic}$) than a thin sheet ($K_c$) of the same alloy.",
+          "reveal": "A thick plate restricts through-thickness contraction ($\\varepsilon_{zz} = 0$, plane strain), creating tensile triaxiality $\\sigma_{zz}$ that suppresses $45^\\circ$ shear yielding and shrinks the plastic zone by a factor of $3$. Less energy is absorbed by plastic deformation, resulting in flat, brittle fracture at the lower-bound toughness $K_{Ic}$."
+        },
+        {
+          "type": "recall",
+          "id": "T3",
+          "ask": "Name the three regions of a log-log $da/dN$ vs. $\\Delta K$ curve and state which region the Paris Law models.",
+          "reveal": "- **Region I:** Near-threshold regime below $\\Delta K_{\\text{th}}$ where cracks do not grow measurably.\n- **Region II:** Stable linear log-log growth modeled by the Paris Law, $da/dN = C(\\Delta K)^m$.\n- **Region III:** Rapid acceleration as $K_{\\max} \\to K_{Ic}$ leading to unstable fracture."
+        },
+        {
+          "type": "recall",
+          "id": "T4",
+          "ask": "Contrast Safe-Life design with Damage-Tolerant design.",
+          "reveal": "Safe-life assumes an initially defect-free part and keeps stresses below $\\sigma_e$ (or limits total cycles). Damage-tolerant design assumes an initial flaw of size $a_0$ (equal to the NDI detection limit) already exists and schedules periodic inspections at $N_{\\text{insp}} = N_f / S.F.$ before the crack can reach $a_c$."
+        }
+      ]
+    }
+  ]
+}
