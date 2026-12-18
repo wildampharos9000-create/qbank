@@ -64,8 +64,10 @@ GEMINI_ADAPTER_NOTE = {
         '`ME REVIEW/GEMINI-OUT/verdicts/<batch-id>/` for `QBANK REMOTE`.'
     ),
     'reviewer-builder': (
-        'Gemini Chat note: ON HOLD until next semester per DECISIONS.md. Only invoke when John explicitly '
-        'asks for a short reviewer or standalone formula sheet; drop output in `ME REVIEW/GEMINI-OUT/reading-packs/`.'
+        'Gemini Chat note: Active (hold lifted 2026-12-18). Distill short exam-focused reviewers (500 to 1,700 words) '
+        'from existing reading packs in `ME REVIEW/READINGS/` (read-only), reuse their `.webp` diagrams (width 420), '
+        'check every worked number in Python, run a targeted `declauding` pass, and drop `<Title> - Reviewer.md` + '
+        '`handoff.md` into `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/` for `QBANK REMOTE` to lint and file.'
     ),
 }
 

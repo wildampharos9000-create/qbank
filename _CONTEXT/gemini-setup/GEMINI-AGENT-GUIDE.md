@@ -34,7 +34,7 @@ This guide is the official context rulebook for **Gemini Chat** when working on 
 | `SOURCES/DONE/` | Already-extracted sources | **Read-only** |
 | `READINGS/` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`; 42 courses, flat layout: `<Course> Overview.md`, plain-title `<Title>.md` packs, `Images/`) | **Read-only** (never overwrite live vault directly; drop new/retrofitted packs in `GEMINI-OUT/reading-packs/`) |
 | `QBANK/` | Project repo files (`TOPIC OUTLINE.md`, `TOPIC WEB.md`, `_CONTEXT/`, `QBank App/skills/`) | **Read-only** (never touch `MASTER Question Bank.xlsx` or `.git/`) |
-| `GEMINI-OUT/` | **Dedicated output pool** for everything Gemini Chat produces | **Write / Drop outputs here** |
+| `GEMINI-OUT/` | **Dedicated output pool** (`reading-packs/`, `reviewers/`, `cards/`, `verdicts/`, `enrichment/`) where Gemini Chat drops finished drafts/batches | **Write / Drop outputs here** |
 | `_Archive/` | Retired files (includes `LOOKSFAM`, ignored everywhere) | **Ignore / never touch** |
 
 ---
@@ -48,11 +48,11 @@ Install the Gemini-ready skills from `QBANK/_CONTEXT/gemini-setup/skills/` (or `
 | Write a new reading pack (from textbook, lecture, or topic) | `reading-pack-builder` + `declauding` | `GEMINI-OUT/reading-packs/<course-slug>/` |
 | Upgrade an existing pack to Axler + Physical-First + Topic Web | `reading-pack-retrofit` + `declauding` | `GEMINI-OUT/reading-packs/<course-slug>/` |
 | Review/audit a drafted reading pack before handoff | `reading-pack-review` + `declauding` | `GEMINI-OUT/reading-packs/<course-slug>/` |
+| Distill a short exam-focused reviewer from an existing reading pack | `reviewer-builder` + `declauding` | `GEMINI-OUT/reviewers/<course-slug>/` |
 | Audit a textbook for missing Topic Web topics or pack enrichments | `book-enrichment-topic-web` | `GEMINI-OUT/enrichment/<batch-id>/` |
 | Extract, solve, verify, and 4-level tag cards from a source file | `source-extraction-and-verify` (or `question-extraction` + `card-builder`) | `GEMINI-OUT/cards/<batch-id>/` |
 | Verify existing bank cards (question first, then key) | `verification` | `GEMINI-OUT/verdicts/<batch-id>/` |
 | File or re-tag cards under `TOPIC OUTLINE.md` | `topic-tagging` | `GEMINI-OUT/verdicts/<batch-id>/` |
-| Short reviewer or standalone formula sheet | **ON HOLD** until next semester (inform John; offer a reading pack instead) | n/a |
 
 ---
 
@@ -95,6 +95,9 @@ Every finished job must land in a **unique folder** under `ME REVIEW/GEMINI-OUT/
   - Optional (4 priority courses only): `<id>.drill.json`
   - Optional: `figures.md` (list of page numbers / figure redraw specs) or `Images/`
   - `handoff.md` (source pages used, `needs:` links, any new Topic Web nodes or convention splits)
+- **Reviewers:** `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/`
+  - `<Title> - Reviewer.md` (500 to 1,700 words, distilled from its reading pack in `READINGS/`)
+  - `handoff.md` (source reading pack path, reused `.webp` diagram filenames, matching `drill:` id if any, and Python math checks)
 - **Cards:** `ME REVIEW/GEMINI-OUT/cards/<batch-id>/`
   - `cards.json` (array of objects with `source_file`, `source_item`, `subject_area`, `topic`, `subtopic`, `sub_subtopic`, `card_type`, `question`, `a`, `b`, `c`, `d`, `answer`, `answer_text`, `status`, `basis`, `notes`)
   - `summary.md` (file classification, counts, changed keys, skipped items, proposed new outline nodes)

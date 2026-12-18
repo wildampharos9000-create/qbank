@@ -3,22 +3,18 @@ name: reviewer-builder
 description: Write a reviewer for one lesson or topic of John's ME board study - a short, exam-focused note (terms, formulas, worked answers, traps) plus its lesson drill file (formulas from memory, problems with fresh numbers, terms, theory check) that the QBank phone app lists on the Review tab. Also covers formula sheets and the drill sets the PIPE TUTOR project writes. Use when the user asks for a reviewer, a formula sheet, a lesson drill, "something to review before the quiz", or exam prep for a lesson. Replaces study-material-builder. Long teaching notes go to reading-pack-builder; bank cards go to card-builder.
 ---
 
-> **Gemini Chat Handoff:** Gemini Chat note: ON HOLD until next semester per DECISIONS.md. Only invoke when John explicitly asks for a short reviewer or standalone formula sheet; drop output in `ME REVIEW/GEMINI-OUT/reading-packs/`.
+> **Gemini Chat Handoff:** Gemini Chat note: Active (hold lifted 2026-12-18). Distill short exam-focused reviewers (500 to 1,700 words) from existing reading packs in `ME REVIEW/READINGS/` (read-only), reuse their `.webp` diagrams (width 420), check every worked number in Python, run a targeted `declauding` pass, and drop `<Title> - Reviewer.md` + `handoff.md` into `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/` for `QBANK REMOTE` to lint and file.
 
 # Reviewer Builder
 
-> **On hold until next semester (John, 2026-11-19; updated 2026-11-24).** The semester has ended, so
-> only reading packs are written now (`reading-pack-builder`, in the order of
-> `QBANK\_CONTEXT\WRITING-LADDER.md`). Do not write a reviewer or a standalone
-> formula sheet unless John asks for one in that same message; formula sheets stay
-> inside each reading pack (`Appendix A`). Lesson drills (`.drill.json` + Markdown
-> copy) are active now **only** for the four priority subjects: `Machine Design 1`,
-> `Machine Design 2`, `Power Plant Engineering` (`Power Plant Design with Renewable Energy`),
-> and `Industrial Plant Engineering` (paused until next semester for all other subjects).
-> When reviewers resume next semester, they will draw directly from each reading pack
-> and its `Board-Exam Solving Guide (Under 3 Minutes)`. The lesson drill format
-> below is still the reference for pack drills; `reading-pack-builder` says how a
-> pack's drill and its Markdown copy are made.
+> **Active (hold lifted 2026-12-18):** The new semester is starting, so short exam-focused
+> reviewers (`<Title> - Reviewer.md`) are now active across all courses. Distill each
+> reviewer directly from its existing reading pack in `ME REVIEW/READINGS/` (especially
+> its main sections, `Board-Exam Solving Guide (Under 3 Minutes)`, Appendix A formulas,
+> and Appendix B traps). When produced in Gemini Chat, drop outputs into
+> `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/` (`<Title> - Reviewer.md` + `handoff.md`),
+> never overwriting `READINGS/` or `QBANK/` directly. Standalone formula sheets stay
+> inside each reading pack (`Appendix A`) unless John asks for one.
 
 A reviewer is what John reads the night before a quiz or exam: the lesson
 boiled down to what gets asked, with every formula and the traps. It sits
