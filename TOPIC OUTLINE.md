@@ -405,11 +405,11 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Euler, RK4 & power series / Frobenius methods — concepts & definitions (0)
         - Euler, RK4 & power series / Frobenius methods — calculations & applications (0)
 
-### Thermodynamics 1  (1727)
+### Thermodynamics 1  (1732)
 > Group: PIPE
 > NEUST: Thermodynamics 1
-- **Thermodynamic fundamentals & properties** (495)
-    - Properties, state & systems (132)
+- **Thermodynamic fundamentals & properties** (496)
+    - Properties, state & systems (133)
         - Properties and State (131)
         - Systems of equations (1)
     - Heat, work & energy forms (138)
@@ -474,18 +474,18 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Constant-temperature (isothermal) process (18)
         - Reversible adiabatic (isentropic) process (Pv^k = C) (1)
         - Polytropic process (Pv^n = C, polytropic specific heat c_n) (22)
-- **Second law, entropy & availability** (249)
+- **Second law, entropy & availability** (255)
     - Entropy & availability (96)
         - Entropy change of ideal gases & substances (94)
         - Availability, exergy & irreversibility (6)
-    - Second-law statements & PMM (45)
+    - Second-law statements & PMM (48)
         - Reversibility & Carnot Cycle (8)
         - Entropy (29)
         - Entropy Change Calculations (10)
-    - Carnot cycles (91)
+    - Carnot cycles (93)
         - Carnot heat engine efficiency & work (87)
         - Carnot refrigerator & heat pump COP (39)
-    - Heat engines & thermal efficiency (17)
+    - Heat engines & thermal efficiency (18)
         - Second Law Statements (17)
 
 ## 2nd Year - 2nd Semester
@@ -715,7 +715,7 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
     - Centroids & moments of inertia (37)
         - Moments of Inertia (37)
 
-### Thermodynamics 2  (404)
+### Thermodynamics 2  (399)
 > Group: PIPE
 > NEUST: Thermodynamics 2
 - **Gas power cycles** (298)
@@ -915,6 +915,7 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Payback Period (simple and discounted) (10)
 - **Terminologies** (1)
 
+    - Terminologies (1)  <!-- added by outline_sync -->
 ### Fluid Mechanics  (769)
 > Group: PIPE
 > NEUST: Fluid Mechanics
@@ -943,8 +944,8 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
     - Buoyancy & flotation (41)
         - Buoyancy & flotation — concepts & definitions (7)
         - Buoyancy & flotation — calculations & applications (34)
-- **Fluid flow & energy equations** (220)
-    - Continuity & Bernoulli (134)
+- **Fluid flow & energy equations** (221)
+    - Continuity & Bernoulli (135)
         - Continuity equation & mass/volume flow rate (98)
         - Bernoulli's equation & energy grade line (24)
         - Torricelli's theorem & orifice discharge (11)
@@ -1791,7 +1792,7 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Types, components, and layout — calculations & applications (1)
         - Reservoir — concepts & definitions (1)
         - Set up and operation — concepts & definitions (2)
-        - Types & schemes — concepts & definitions (2)  <!-- added by outline_sync -->
+        - Types & schemes — concepts & definitions (2)
 - **Nonconventional & nuclear energy** (95)
     - Nuclear power (39)
         - Nuclear power — concepts & definitions (38)
@@ -1823,17 +1824,17 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Vibration & isolation — concepts & definitions (5)
         - Vibration & isolation — calculations & applications (1)
 - **Combined Cycle Power Plants** (11)
-    - Set up and operation (2)
+    - Set up and operation (5)
         - Set up and operation — concepts & definitions (2)
         - Set up and operation — calculations & applications (0)
-    - Types, components, and layout (1)
+    - Types, components, and layout (6)
         - Types, components, and layout — concepts & definitions (1)
         - Types, components, and layout — calculations & applications (0)
 - **Geothermal Power Plants** (46)
-    - Geothermal resources & plant types (6)
+    - Geothermal resources & plant types (12)
         - Dry steam, single-flash & double-flash plants (2)
         - Binary-cycle & Kalina/ORC geothermal plants (4)
-    - Geothermal cycle performance & analysis (30)
+    - Geothermal cycle performance & analysis (34)
         - Flash steam fraction, brine flow & turbine power (22)
         - Geothermal plant efficiency & cooling (18)
 
@@ -2141,4 +2142,4 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Welding — concepts & definitions (11)
         - Welding — calculations & applications (1)
 
-**Totals: 42 subject areas / 144 topics / 476 subtopics / 1333 sub-subtopics / 24537 questions.**
+**Totals: 42 subject areas / 144 topics / 477 subtopics / 1333 sub-subtopics / 24537 questions.**

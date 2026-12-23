@@ -2748,3 +2748,6 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-12-13 21:15
 - app published as version 20261213-210038 (was 20261213-203038); note: Synced from the PC
+
+## 2026-12-23 01:07
+- first run: fingerprints recorded as the starting point

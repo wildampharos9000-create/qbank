@@ -1,8 +1,7 @@
-# Question bank (read-only copy)
+# Question bank (live master bank)
 
-Written by the PC from `MASTER Question Bank.xlsx`, one file per subject area, one card per line.
-Do not edit these files: edit a card in the QBank app (it uploads to `sync/`) or in the workbook,
-then run SYNC.bat on the PC.
+One JSON file per subject area, one card per line. Maintained in `QBANK REMOTE` (PC and Excel workbook retired 2026-12-17).
+Phone edits uploaded to `sync/` are applied by `QBank App/tools/cloud_sync.py`.
 
 - Advanced Mathematics for ME: 279 cards
 - Air-conditioning and Ventilation Systems: 600 cards
@@ -39,7 +38,7 @@ then run SYNC.bat on the PC.
 - Power Plant Design with Renewable Energy: 1860 cards
 - Refrigeration Systems: 1383 cards
 - Statics of Rigid Bodies: 276 cards
-- Thermodynamics 1: 1727 cards
-- Thermodynamics 2: 404 cards
+- Thermodynamics 1: 1732 cards
+- Thermodynamics 2: 399 cards
 - Vibration Engineering: 35 cards
 - Workshop Theory and Practice: 140 cards
