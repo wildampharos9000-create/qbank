@@ -70,7 +70,7 @@ Full treatment: [[ME laws, codes & professional practice]].
 
 ## 3. Worked answers
 
-**1. RME pass/fail (Sec. 18).** Given (MESL, PIPE, MDSP): A $(85, 82, 48)\%$; B $(78, 76, 58)\%$; C $(68, 71, 69)\%$. $$\text{GWA}*A = 0.35(85\%) + 0.35(82\%) + 0.30(48\%) = 72.85\%,\ S*{\text{MDSP}} = 48\% < 50\% \implies \boxed{\text{A: Fail}}$$ $$\text{GWA}_B = 0.35(78\%) + 0.35(76\%) + 0.30(58\%) = 71.30\%,\ \text{all } S_i \ge 50\% \implies \boxed{\text{B: Pass}}$$ $$\text{GWA}_C = 0.35(68\%) + 0.35(71\%) + 0.30(69\%) = 69.35\% < 70\% \implies \boxed{\text{C: Fail}}$$
+**1. RME pass/fail (Sec. 18).** Given (MESL, PIPE, MDSP): A $(85, 82, 48)\%$; B $(78, 76, 58)\%$; C $(68, 71, 69)\%$. $$\text{GWA}_A = 0.35(85\%) + 0.35(82\%) + 0.30(48\%) = 72.85\%,\ S_{\text{MDSP}} = 48\% < 50\% \implies \boxed{\text{A: Fail}}$$ $$\text{GWA}_B = 0.35(78\%) + 0.35(76\%) + 0.30(58\%) = 71.30\%,\ \text{all } S_i \ge 50\% \implies \boxed{\text{B: Pass}}$$ $$\text{GWA}_C = 0.35(68\%) + 0.35(71\%) + 0.30(69\%) = 69.35\% < 70\% \implies \boxed{\text{C: Fail}}$$
 
 **2. Plant capacity and shifts (Secs. 3d, 34).** Given: two $120\text{ kW}$ gensets (1 standby), one $100\text{ hp}$ motor, $3$ shifts/day. $$P_{\text{motor}} = (100\text{ hp})(0.7457\text{ kW/hp}) = 74.57\text{ kW}$$ $$P_{\text{total}} = 2(120\text{ kW}) + 74.57\text{ kW} = \boxed{314.57\text{ kW}}$$ Tier $> 300$ to $2000\text{ kW}$ (Sec. 34b), $3$ shifts $\implies$ $\boxed{3\text{ RMEs or PMEs (1/shift)}}$
 

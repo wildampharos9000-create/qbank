@@ -92,7 +92,7 @@ $$E_0=\sqrt{(V_p\cos\phi+I_aR_a)^2+(V_p\sin\phi\pm I_aX_s)^2},\qquad \text{VR}=\
 
 $$T,[\text{N}\cdot\text{m}]=\frac{9549.3,P_{\text{kW}}}{N},\qquad T,[\text{lb}\cdot\text{ft}]=\frac{5252.1,P_{\text{hp}}}{N},\qquad T,[\text{lb}\cdot\text{in}]=\frac{63,025,P_{\text{hp}}}{N}$$
 
-$$N_2=\frac{N_1}{\text{VR}},\qquad v=\pi D\frac{N_2}{60},\qquad F_t=\frac{T}{D/2}=\frac{P_{\text{out}}}{v},\qquad P_e=S\cos\phi,\qquad P_b=\frac{P_e}{\eta_{\text{gen}}},\qquad \dot{Q}*{\text{fuel}}=\frac{P_e}{\eta*{\text{plant}}}$$
+$$N_2=\frac{N_1}{\text{VR}},\qquad v=\pi D\frac{N_2}{60},\qquad F_t=\frac{T}{D/2}=\frac{P_{\text{out}}}{v},\qquad P_e=S\cos\phi,\qquad P_b=\frac{P_e}{\eta_{\text{gen}}},\qquad \dot{Q}_{\text{fuel}}=\frac{P_e}{\eta_{\text{plant}}}$$
 
 ![[mach-07-motor-drive-and-plant-chain.webp|420]]
 *Motor-gear-blade drive schematic and engine-generator power chain. Board synthesis.*
@@ -124,6 +124,6 @@ $$N_2=\frac{N_1}{\text{VR}},\qquad v=\pi D\frac{N_2}{60},\qquad F_t=\frac{T}{D/2
 7. **Open CT secondary:** Saturation induces hazardous voltages; short the secondary before disconnecting meters.
 8. **3-phase motor reversal:** Swap any **two** leads; cycling all three leaves direction unchanged.
 9. **Induction motor $T_d$ and $Y$-$\Delta$:** Divide $P_{\text{ag}}$ by $\omega_s$ (not $\omega_r$), and apply $s$ to $P_{\text{ag}}$ (not $P_{\text{in}}$). $Y$-$\Delta$ cuts current and torque to $1/3$, not $1/\sqrt{3}$.
-10. **Overall plant efficiency:** $\dot{Q}*{\text{fuel}}=P_e/\eta*{\text{plant}}$ directly; never divide by $\eta_{\text{gen}}$ again.
+10. **Overall plant efficiency:** $\dot{Q}_{\text{fuel}}=P_e/\eta_{\text{plant}}$ directly; never divide by $\eta_{\text{gen}}$ again.
 11. **50 Hz vs. 60 Hz:** British/Indian texts list $3000/1500\text{ rpm}$ ($50\text{ Hz}$); Philippine $60\text{ Hz}$ equivalents are $3600/1800\text{ rpm}$.
 12. **Tangential force radius:** Use $r=D/2$ in $F_t=T/r$, and match $5252.1$ ($\text{lb}\cdot\text{ft}$) vs. $63,025$ ($\text{lb}\cdot\text{in}$).

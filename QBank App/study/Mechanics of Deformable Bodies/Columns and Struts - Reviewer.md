@@ -58,7 +58,7 @@ $$W_{cr}=\frac{C\pi^2EI}{l^2}=\frac{\pi^2EI}{L^2}=\frac{\pi^2EA}{(L/k)^2}, \qqua
 
 - Radius of gyration: $k=\sqrt{I_{\min}/A}$; solid circle $k=d/4$; hollow circle $k=\frac{1}{4}\sqrt{D^2+d^2}$.
 - Khurmi mild-steel limit ($\sigma_c=330\text{ MPa}$, $E=210\text{ GPa}$): Euler valid for $L/k \ge 80$.
-- Board/Faires transition: $(L/k)*{\text{trans}}=\sqrt{2\pi^2E/\sigma_y}$. Use Euler when $L/k > (L/k)*{\text{trans}}$.
+- Board/Faires transition: $(L/k)_{\text{trans}}=\sqrt{2\pi^2E/\sigma_y}$. Use Euler when $L/k > (L/k)_{\text{trans}}$.
 
 ### Rankine-Gordon and J.B. Johnson formulas
 

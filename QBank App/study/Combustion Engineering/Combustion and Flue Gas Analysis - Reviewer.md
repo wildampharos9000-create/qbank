@@ -27,7 +27,7 @@ Full treatment, derivations, and every worked step: [[Combustion and Flue Gas An
 - **Combustion:** Rapid oxidation of C, H, and S requiring fuel, oxygen, and temperature at or above ignition temperature. Good furnace combustion needs the three T's: time, temperature, and turbulence.
 - **Complete vs. incomplete combustion:** Complete burning forms $\text{CO}_2$, $\text{H}_2\text{O}$, and $\text{SO}_2$. Incomplete burning leaves CO, soot, or unburned carbon; burning C only to CO loses $23{,}560$ of $32{,}800\text{ kJ/kg}$ ($72\%$).
 - **Ignition terms:** Autoignition temperature is the lowest temperature for self-sustained burning without an external spark. Flashback happens when mixture velocity falls below flame speed; blow-off happens when it exceeds flame speed.
-- **Dry air:** $21\%\ \text{O}_2$ and $79\%\ \text{N}_2$ by volume ($\text{N}_2/\text{O}*2=3.76$, $M*{\text{air}}=28.97\text{ kg/kmol}$), and $23.2\%\ \text{O}_2$ (rounded to $23\%$) by mass.
+- **Dry air:** $21\%\ \text{O}_2$ and $79\%\ \text{N}_2$ by volume ($\text{N}_2/\text{O}_2=3.76$, $M_{\text{air}}=28.97\text{ kg/kmol}$), and $23.2\%\ \text{O}_2$ (rounded to $23\%$) by mass.
 - **Excess air:** Air supplied above stoichiometric for imperfect mixing (natural gas $5\%$ to $10\%$, oil $10\%$ to $20\%$, pulverized coal and fluidized bed $15\%$ to $25\%$, chain-grate stoker $25\%$ to $50\%$, spreader stoker $30\%$ to $60\%$).
 
 ![[5.2-05-losses-vs-excess-air-schematic.png|420]]
@@ -59,13 +59,13 @@ Full treatment, derivations, and every worked step: [[Combustion and Flue Gas An
 
 Constants: C 12, H 1, O 16, N 14, S 32; $M_{\text{air}}=28.97\text{ kg/kmol}$; $R_u=8.314\text{ kJ/kmol}\cdot\text{K}$.
 
-**Solid fuels (mass fractions $C,H,O,S,M,A$)** $$\text{O}*{2,\text{req}} = 2.667C + 8(H - O/8) + S \quad (\text{kg O}2/\text{kg fuel})$$ $$W{ta} = 11.5C + 34.5(H - O/8) + 4.3S \quad (\text{kg air}/\text{kg fuel, }23.2\%\ \text{O}2)$$ Rounded $23\%\ \text{O}2$ rule (BEE): $W{ta}=11.6C+34.8(H-O/8)+4.35S$. From HHV: $W{ta}=Q_h/3117$ (kJ/kg) $=Q_h/745$ (kcal/kg) $=Q_h/1340$ (Btu/lb). $$W*{aa} = W_{ta}\left(1 + \frac{\%\text{EA}}{100}\right), \qquad \%\text{EA} = \frac{W_{aa}-W_{ta}}{W_{ta}}\times 100$$
+**Solid fuels (mass fractions $C,H,O,S,M,A$)** $$\text{O}_{2,\text{req}} = 2.667C + 8(H - O/8) + S \quad (\text{kg O}2/\text{kg fuel})$$ $$W{ta} = 11.5C + 34.5(H - O/8) + 4.3S \quad (\text{kg air}/\text{kg fuel, }23.2\%\ \text{O}2)$$ Rounded $23\%\ \text{O}2$ rule (BEE): $W{ta}=11.6C+34.8(H-O/8)+4.35S$. From HHV: $W{ta}=Q_h/3117$ (kJ/kg) $=Q_h/745$ (kcal/kg) $=Q_h/1340$ (Btu/lb). $$W_{aa} = W_{ta}\left(1 + \frac{\%\text{EA}}{100}\right), \qquad \%\text{EA} = \frac{W_{aa}-W_{ta}}{W_{ta}}\times 100$$
 
 **Hydrocarbon and gaseous fuels ($\text{C}_n\text{H}_m$)** $$\text{C}_n\text{H}_m + a(\text{O}_2 + 3.76\text{N}_2) \to n\text{CO}_2 + \tfrac{m}{2}\text{H}_2\text{O} + 3.76a\text{N}_2, \quad a = n + m/4$$ $$\left(\frac{A}{F}\right)_t = \frac{32a+28(3.76a)}{12n+m}, \qquad \phi = \frac{(A/F)_t}{(A/F)_a}, \qquad \lambda = \frac{1}{\phi}$$ Molal A/F $=4.76a$ kmol/kmol ($\text{m}^3/\text{m}^3$ at equal $T,P$). Percent theoretical air $=100+\%\text{EA}=100\lambda$.
 
 **Orsat / dry flue gas (volume percentages)** $$W_{aa} = \frac{1}{32.72}\frac{C,\text{N}_2}{\text{CO}_2+\text{CO}};(C\text{ in \%}) = 3.056\frac{C,\text{N}_2}{\text{CO}_2+\text{CO}};(C\text{ in kg/kg})$$ $$\%\text{EA} = \frac{\text{O}_2-\text{CO}/2}{0.264\text{N}_2-(\text{O}_2-\text{CO}/2)}\times 100 = \frac{7900[(\text{CO}_2)_t-(\text{CO}_2)_a]}{(\text{CO}_2)_a[100-(\text{CO}_2)_t]}$$
 
-**Flue gas mass, dew point, and energy** $$w_{fg} = W_{aa}+1-A, \qquad W_{dg} = W_{aa}+1-(9H+M+A)$$ $$W_{dg} = \frac{11\text{CO}_2+8\text{O}*2+7(\text{N}2+\text{CO})}{3(\text{CO}2+\text{CO})}\left(C_b+\frac{S}{2.67}\right)$$ $$P_v = y{\text{H}2\text{O}}P, \qquad T{dp}=T{\text{sat}}(P_v), \qquad \bar{h}R = \sum n_p\bar{h}{f,p}^\circ - \sum n_r\bar{h}*{f,r}^\circ$$ $$\sum n_p(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_p = \sum n_r(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_r$$
+**Flue gas mass, dew point, and energy** $$w_{fg} = W_{aa}+1-A, \qquad W_{dg} = W_{aa}+1-(9H+M+A)$$ $$W_{dg} = \frac{11\text{CO}_2+8\text{O}_2+7(\text{N}2+\text{CO})}{3(\text{CO}2+\text{CO})}\left(C_b+\frac{S}{2.67}\right)$$ $$P_v = y{\text{H}2\text{O}}P, \qquad T{dp}=T{\text{sat}}(P_v), \qquad \bar{h}R = \sum n_p\bar{h}{f,p}^\circ - \sum n_r\bar{h}_{f,r}^\circ$$ $$\sum n_p(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_p = \sum n_r(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_r$$
 
 ## 3. Worked answers
 
@@ -76,14 +76,14 @@ Constants: C 12, H 1, O 16, N 14, S 32; $M_{\text{air}}=28.97\text{ kg/kmol}$; $
 - $W_{ta,\text{HHV}}=31{,}199/3117=\boxed{10.01\text{ kg/kg}}$
 - $W_{aa}=10.287(1.20)=\boxed{12.34\text{ kg/kg}}$
 
-**2. Octane ($\text{C}*8\text{H}*{18}$), theoretical air, 101.325 kPa.**
+**2. Octane ($\text{C}_8\text{H}_{18}$), theoretical air, 101.325 kPa.**
 
 - $a=8+18/4=12.5$, $3.76a=47.0\text{ kmol N}_2$
 - $(A/F)_t=[12.5(32)+47(28)]/114=\boxed{15.05\text{ kg/kg}}$
 - Dry ($55\text{ kmol}$): $\text{CO}_2=8/55=\boxed{14.55\%}$, $\text{N}_2=47/55=\boxed{85.45\%}$
 - $P_v=(9/64)(101.325)=14.25\text{ kPa}\Rightarrow T_{dp}=\boxed{52.7\ ^\circ\text{C}}$
 
-**3. Fuel oil ($\text{C}*{16}\text{H}*{32}$), 20% EA, 101.325 kPa.**
+**3. Fuel oil ($\text{C}_{16}\text{H}_{32}$), 20% EA, 101.325 kPa.**
 
 - $a_t=24$, $a=28.8$, $d=4.8$, $\text{N}_2=108.29$
 - $(A/F)_t=14.71\text{ kg/kg}$; $(A/F)_a=[28.8(32)+108.29(28)]/224=\boxed{17.65\text{ kg/kg}}$; $\phi=\boxed{0.833}$
@@ -114,7 +114,7 @@ Constants: C 12, H 1, O 16, N 14, S 32; $M_{\text{air}}=28.97\text{ kg/kmol}$; $
 **7. Unknown fuel from Orsat.** $\text{CO}_2$ 11.85%, CO 0.62%, $\text{O}_2$ 3.24%, $\text{N}_2$ 84.29%.
 
 - $a=84.29/3.76=22.418$, $x=12.47$, $w=14.035$, $y=28.07$
-- $y/x=\boxed{2.25}$ ($\text{C}*8\text{H}*{18}$); $\%\text{TA}=22.418/19.488\times 100=\boxed{115.0\%}$
+- $y/x=\boxed{2.25}$ ($\text{C}_8\text{H}_{18}$); $\%\text{TA}=22.418/19.488\times 100=\boxed{115.0\%}$
 - $(A/F)_a=[32(22.418)+28(84.29)]/[12(12.47)+28.07]=\boxed{17.32\text{ kg/kg}}$
 
 **8. Methane HHV, LHV, and $T_{ad}$** (theoretical air, $25\ ^\circ\text{C}$).
@@ -127,11 +127,11 @@ Constants: C 12, H 1, O 16, N 14, S 32; $M_{\text{air}}=28.97\text{ kg/kmol}$; $
 
 1. **Available hydrogen is $H-O/8$,** not $H$; in gas mixtures, subtract fuel $\text{O}_2$ from $\text{O}_2$ needed.
 2. **Theoretical-air constants:** $11.5,34.5,4.3$ assumes $23.2\%\ \text{O}_2$; $11.6,34.8,4.35$ assumes $23\%\ \text{O}_2$.
-3. **Air molar mass:** $32/28$ for $\text{O}_2/\text{N}*2$ runs $0.4\%$ below $M*{\text{air}}=28.97$; never mix them in one problem.
+3. **Air molar mass:** $32/28$ for $\text{O}_2/\text{N}_2$ runs $0.4\%$ below $M_{\text{air}}=28.97$; never mix them in one problem.
 4. **Actual-air Orsat constant:** Use $1/32.72$ for $C$ in percent (76.4); use $3.056$ for $C$ as a fraction (0.764).
 5. **Orsat is dry and folds $\text{SO}_2$ into $\text{CO}_2$.** Find water vapor by oxygen or hydrogen balance before computing dew point or wet fractions.
 6. **In the $\text{O}_2$ excess-air formula, subtract $\text{CO}/2$ from $\text{O}_2$.**
 7. **Equivalence ratio $\phi=(A/F)_t/(A/F)_a$:** Below 1 is lean; above 1 is rich. Percent theoretical air $=100+\%\text{EA}$.
 8. **Equal mole and volume ratios need equal $T$ and $P$.** Convert flue gas volume to stack temperature for fan and chimney sizing.
-9. **Printed Capote & Mandawe slips:** Example 4 (p. 261) prints $b=1.28$ then uses $1.18$; dry gas balance (p. 258) omits $M$ and subtracts $\text{SO}*2$. Use $W*{dg}=W_{aa}+1-(9H+M+A)$.
+9. **Printed Capote & Mandawe slips:** Example 4 (p. 261) prints $b=1.28$ then uses $1.18$; dry gas balance (p. 258) omits $M$ and subtracts $\text{SO}_2$. Use $W_{dg}=W_{aa}+1-(9H+M+A)$.
 10. **Inconsistent Orsat data:** If a fuel formula is given and $\text{O}_2$ and C-N methods disagree sharply, follow the C-N route to match the board key.

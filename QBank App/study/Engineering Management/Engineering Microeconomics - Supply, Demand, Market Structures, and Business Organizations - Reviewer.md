@@ -79,7 +79,7 @@ Full treatment, derivations and every worked step: [[Engineering Microeconomics 
 ![[em-micro-04-cost-curves-mr-mc.webp|420]]
 *Short-run unit costs: MC cuts $ATC_{\min}$ at (300, 400); profit max at (400, 500). Pack Fig. 4.*
 
-**Linear monopoly and double taxation** ($t_c,t_d$ decimal) $$P=a-bQ\implies MR=a-2bQ,\qquad \text{DWL}*{\text{mono}}=\frac{1}{2}(P_m-MC)(Q_c-Q_m)$$ $$t*{\text{eff}}=1-(1-t_c)(1-t_d)$$ With constant $MC$ and linear demand, $Q_m=Q_c/2$.
+**Linear monopoly and double taxation** ($t_c,t_d$ decimal) $$P=a-bQ\implies MR=a-2bQ,\qquad \text{DWL}_{\text{mono}}=\frac{1}{2}(P_m-MC)(Q_c-Q_m)$$ $$t_{\text{eff}}=1-(1-t_c)(1-t_d)$$ With constant $MC$ and linear demand, $Q_m=Q_c/2$.
 
 ![[em-micro-05-pc-vs-monopoly.webp|420]]
 *PC (320, 40) vs. monopoly (160, 120): P12,800 profit and P6,400 DWL. Pack Fig. 5.*

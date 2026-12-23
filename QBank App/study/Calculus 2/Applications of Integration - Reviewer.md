@@ -81,7 +81,7 @@ Full treatment, derivations, and every worked step: [[Applications of Integratio
 **Centroids, Pappus-Guldinus, and moments of inertia:** $$\bar{x}=\frac{1}{A}\int x_c,dA,\quad \bar{y}=\frac{1}{A}\int y_c,dA,\quad \bar{y}_{\text{solid}}=\frac{1}{V}\int y_c,dV$$ $$S=2\pi\bar{r}L,\quad V=2\pi\bar{r}A,\quad d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$$ $$I_x=\int y^2,dA,\quad I_y=\int x^2,dA,\quad I=\bar{I}+Ad^2,\quad k=\sqrt{\frac{I}{A}}$$
 
 - Strip rules ($0 \le y \le y(x)$ or $0 \le x \le x(y)$): vertical strip $dI_x = \frac{1}{3}y^3,dx$, $dI_y = x^2y,dx$; horizontal strip $dI_x = y^2x,dy$, $dI_y = \frac{1}{3}x^3,dy$.
-- Standard $\bar{I}*x$: rectangle $\frac{bh^3}{12}$ ($I*{\text{base}}=\frac{bh^3}{3}$); triangle $\frac{bh^3}{36}$ ($I_{\text{base}}=\frac{bh^3}{12}$, $I_{\text{vertex}}=\frac{bh^3}{4}$); circle $\frac{\pi r^4}{4}$ ($I_{\text{tan}}=\frac{5\pi r^4}{4}$).
+- Standard $\bar{I}_x$: rectangle $\frac{bh^3}{12}$ ($I_{\text{base}}=\frac{bh^3}{3}$); triangle $\frac{bh^3}{36}$ ($I_{\text{base}}=\frac{bh^3}{12}$, $I_{\text{vertex}}=\frac{bh^3}{4}$); circle $\frac{\pi r^4}{4}$ ($I_{\text{tan}}=\frac{5\pi r^4}{4}$).
 
 ![[c2-3-06.png|420]]
 *Centroid, oblique-axis Pappus ($d=6$), and triangle inertia shifts. DAY 13 Lecture #13, #15-17.*
@@ -118,7 +118,7 @@ Full treatment, derivations, and every worked step: [[Applications of Integratio
 
 - (a) Parabolic trough ($b=8\text{ ft}$, $h=4\text{ ft}$, $\gamma=45\text{ lb/ft}^3$): $F = (45\text{ lb/ft}^3)\left(\frac{2}{5}\cdot 4\text{ ft}\right)\left(\frac{2}{3}\cdot 8\cdot 4\text{ ft}^2\right) = \boxed{1536\text{ lb}}$
 - (b) Circle $x^2+y^2-4x-6y-12=0$ about $3x+4y-48=0$: $C(2,3),\quad r=5,\quad A=25\pi,\quad d=\frac{|6+12-48|}{5}=6$ $V = 2\pi(6)(25\pi) = \boxed{300\pi^2\approx 2960.88\text{ cu. units}}$
-- (c) Triangle ($b=10\text{ cm}$, $h=16.2\text{ cm}$, $A=81\text{ cm}^2$): $\bar{I}*x = \frac{10(16.2)^3}{36} = \boxed{1180.98\text{ cm}^4},\quad I*{\text{base}} = \frac{10(16.2)^3}{12} = \boxed{3542.94\text{ cm}^4}$ $I_{\text{vertex}} = \bar{I}_x + A(2h/3)^2 = \boxed{10{,}628.82\text{ cm}^4},\quad k_c = \sqrt{\frac{1180.98}{81}} = \boxed{3.82\text{ cm}}$
+- (c) Triangle ($b=10\text{ cm}$, $h=16.2\text{ cm}$, $A=81\text{ cm}^2$): $\bar{I}_x = \frac{10(16.2)^3}{36} = \boxed{1180.98\text{ cm}^4},\quad I_{\text{base}} = \frac{10(16.2)^3}{12} = \boxed{3542.94\text{ cm}^4}$ $I_{\text{vertex}} = \bar{I}_x + A(2h/3)^2 = \boxed{10{,}628.82\text{ cm}^4},\quad k_c = \sqrt{\frac{1180.98}{81}} = \boxed{3.82\text{ cm}}$
 
 ## 4. Traps
 

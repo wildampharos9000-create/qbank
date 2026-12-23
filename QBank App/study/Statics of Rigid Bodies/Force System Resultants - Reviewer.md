@@ -35,7 +35,7 @@ Full treatment, derivations and every worked step: [[Force System Resultants]].
 - **Moment about a specified axis ($M_a$):** The component of $\mathbf{M}_O = \mathbf{r} \times \mathbf{F}$ projected onto the unit vector $\mathbf{u}_a$ along a constrained line such as a hinge or shaft. A force that intersects or runs parallel to axis $a$ produces zero moment about it.
 - **Couple:** Two parallel, equal, opposite, non-collinear forces separated by distance $d$. A couple produces zero net force and pure rotation, so its moment vector is a free vector that can be moved anywhere on the rigid body without adding an extra moment.
 - **Equivalent force-couple system:** A single resultant force $\mathbf{F}_R$ at reference point $O$ paired with a resultant couple moment $(\mathbf{M}_R)_O$ that gives the same external translation, rotation, and support reactions as the original loads.
-- **Wrench (screw):** The simplest equivalent form of a general 3D force-couple system when $\mathbf{F}_R$ and $(\mathbf{M}_R)_O$ are not perpendicular. It consists of $\mathbf{F}*R$ and a collinear couple $\mathbf{M}*\parallel$ acting along the same axis through point $P$.
+- **Wrench (screw):** The simplest equivalent form of a general 3D force-couple system when $\mathbf{F}_R$ and $(\mathbf{M}_R)_O$ are not perpendicular. It consists of $\mathbf{F}_R$ and a collinear couple $\mathbf{M}_\parallel$ acting along the same axis through point $P$.
 - **Distributed load intensity ($w(x)$):** Load per unit length along a beam, found from surface pressure $p(x)$ multiplied by constant width $b$. It reduces to one force equal to the load-diagram area acting through its centroid.
 
 ## 2. Formulas
@@ -56,9 +56,9 @@ $$\mathbf{M}_O = \mathbf{r} \times \mathbf{F} = \begin{vmatrix} \mathbf{i} & \ma
 
 ### Moment About a Specified Axis
 
-$$M_a = F,d_a = \mathbf{u}*a \cdot (\mathbf{r} \times \mathbf{F}) = \begin{vmatrix} u*{ax} & u_{ay} & u_{az} \ r_x & r_y & r_z \ F_x & F_y & F_z \end{vmatrix}, \qquad \mathbf{M}_a = M_a,\mathbf{u}_a$$
+$$M_a = F,d_a = \mathbf{u}_a \cdot (\mathbf{r} \times \mathbf{F}) = \begin{vmatrix} u_{ax} & u_{ay} & u_{az} \ r_x & r_y & r_z \ F_x & F_y & F_z \end{vmatrix}, \qquad \mathbf{M}_a = M_a,\mathbf{u}_a$$
 
-- $\mathbf{u}*a = \mathbf{r}*{AB} / |\mathbf{r}_{AB}|$ is dimensionless; $\mathbf{r}$ runs from any point on axis $a$ to any point on $\mathbf{F}$.
+- $\mathbf{u}_a = \mathbf{r}_{AB} / |\mathbf{r}_{AB}|$ is dimensionless; $\mathbf{r}$ runs from any point on axis $a$ to any point on $\mathbf{F}$.
 
 ![[stat-2-02.png|420]]
 *Projection of $\mathbf{M}_O$ onto axis unit vector $\mathbf{u}_a$ and cube diagonal geometry. Source pack Fig. 2 (Hibbeler §4.5; DAY 19 Lec #5).*
@@ -76,7 +76,7 @@ $$R = \sqrt{\left(\sum F_x\right)^2 + \left(\sum F_y\right)^2}, \qquad \theta = 
 - Coplanar beam intercept: $d = |(M_R)_O| / (F_R)_y$ (or $R,d = \sum M_O$ when $R$ is perpendicular to $d$).
 - Parallel 3D slab ($F_R$ along $z$): $y = \sum M_x / F_R$ and $x = \sum M_y / F_R$ (check signs with right-hand rule).
 
-$$M_\parallel = (\mathbf{M}*R)O \cdot \mathbf{u}{F_R}, \qquad \mathbf{M}*\parallel = M_\parallel,\mathbf{u}*{F_R}, \qquad \mathbf{M}*\perp = (\mathbf{M}*R)O - \mathbf{M}\parallel, \qquad d = \frac{|\mathbf{M}*\perp|}{F_R}$$
+$$M_\parallel = (\mathbf{M}_R)O \cdot \mathbf{u}{F_R}, \qquad \mathbf{M}_\parallel = M_\parallel,\mathbf{u}_{F_R}, \qquad \mathbf{M}_\perp = (\mathbf{M}_R)O - \mathbf{M}\parallel, \qquad d = \frac{|\mathbf{M}_\perp|}{F_R}$$
 
 ![[stat-2-03.png|420]]
 *Couple pair, shifting a central force to absorb a couple, and 3D couple addition. Source pack Fig. 3 (Hibbeler §4.6; DAY 19 Lec #12).*
@@ -110,7 +110,7 @@ Given: $\mathbf{F}_1 = {-60\mathbf{i} + 40\mathbf{j} + 20\mathbf{k}}\ \text{lb}$
 
 ### 3. Moment About Cube Body Diagonal $AB$ (DAY 19 Lec #5)
 
-Given: Cube of side $a$; axis $AB$ from $(0,0,0)$ to $(a,a,a)$; force $F$ from $(a,a,0)$ to $(0,a,a)$. $\mathbf{u}*{AB} = \frac{1}{\sqrt{3}}(\mathbf{i} + \mathbf{j} + \mathbf{k})$, $\mathbf{r} = a\mathbf{i} + a\mathbf{j}$, $\mathbf{F} = \frac{F}{\sqrt{2}}(-\mathbf{i} + \mathbf{k})$ $M*{AB} = \frac{aF}{\sqrt{6}}\begin{vmatrix} 1 & 1 & 1 \ 1 & 1 & 0 \ -1 & 0 & 1 \end{vmatrix} = \frac{aF}{\sqrt{6}}[1(1) - 1(1) + 1(1)]$ $$\boxed{|M_{AB}| = \frac{1}{\sqrt{6}},aF \approx 0.408,aF}$$
+Given: Cube of side $a$; axis $AB$ from $(0,0,0)$ to $(a,a,a)$; force $F$ from $(a,a,0)$ to $(0,a,a)$. $\mathbf{u}_{AB} = \frac{1}{\sqrt{3}}(\mathbf{i} + \mathbf{j} + \mathbf{k})$, $\mathbf{r} = a\mathbf{i} + a\mathbf{j}$, $\mathbf{F} = \frac{F}{\sqrt{2}}(-\mathbf{i} + \mathbf{k})$ $M_{AB} = \frac{aF}{\sqrt{6}}\begin{vmatrix} 1 & 1 & 1 \ 1 & 1 & 0 \ -1 & 0 & 1 \end{vmatrix} = \frac{aF}{\sqrt{6}}[1(1) - 1(1) + 1(1)]$ $$\boxed{|M_{AB}| = \frac{1}{\sqrt{6}},aF \approx 0.408,aF}$$
 
 ### 4. Shifting a Central Force to Absorb a Couple (DAY 19 Lec #12 / TH #13)
 
@@ -133,13 +133,13 @@ Given: $9\ \text{ft}$ beam; $100\ \text{lb/ft}$ at wall $A$ ($x = 0$) tapering l
 - **Garbled Capote & Mandawe printout (p. 342):** The printed formula displays `R = (2Fx)+(2F)F` and `Rd = 2M` due to missing summation/root symbols. Use $R = \sqrt{(\sum F_x)^2 + (\sum F_y)^2}$ and $Rd = \sum M$.
 - **Swapping $\mathbf{r}$ and $\mathbf{F}$ in the cross product:** Putting $\mathbf{F}$ in Row 2 and $\mathbf{r}$ in Row 3 negates all three moment components. Always put position vector $\mathbf{r}$ (from $O$ to the line of action) in Row 2.
 - **Dropping the minus sign on the $\mathbf{j}$ cofactor:** In $3\times 3$ determinant expansion, the middle term is $-(r_x F_z - r_z F_x)\mathbf{j}$.
-- **Using an unnormalized axis vector in $M_a$:** Putting $\mathbf{r}*{AB}$ instead of $\mathbf{u}*{AB} = \mathbf{r}*{AB}/L*{AB}$ in Row 1 inflates the answer by a factor of $L_{AB}$.
+- **Using an unnormalized axis vector in $M_a$:** Putting $\mathbf{r}_{AB}$ instead of $\mathbf{u}_{AB} = \mathbf{r}_{AB}/L_{AB}$ in Row 1 inflates the answer by a factor of $L_{AB}$.
 - **Adding couple forces to $\sum \mathbf{F}$:** Equal and opposite parallel forces cancel in $\mathbf{F}_R$. Include couples only in $\sum \mathbf{M}$.
 - **Mixing $\text{cm}$ or $\text{mm}$ arms with $\text{N}\cdot\text{m}$ couples:** Convert all lengths to meters before summing moments (DAY 19 #13 mixes cm arms with a $50\ \text{N}\cdot\text{m}$ couple).
 - **Quadrant error on $\tan^{-1}(R_y / R_x)$:** A calculator returns $-5.9^\circ$ for $R_x = -290\ \text{N}, R_y = +30\ \text{N}$, which is Quadrant IV. Check component signs to place it in Quadrant II ($174.1^\circ$).
 - **Dividing $(M_R)_O$ by $F_R$ instead of $(F_R)_y$ for beam intercept:** On a horizontal beam along $x$, only $(F_R)_y$ creates moment about $O$, so $d = (M_R)_O / (F_R)_y$.
 - **Assuming every 3D system reduces to a single force:** Only systems with $\mathbf{F}_R \cdot (\mathbf{M}_R)_O = 0$ reduce to one force. General 3D systems reduce to a wrench.
-- **Hibbeler wrench shorthand (p. 179):** The text writes $\mathbf{M}*\parallel = (\mathbf{M}R)\cdot \mathbf{u}{F_R}$ before subtracting $\mathbf{M}*\perp = \mathbf{M}*R - \mathbf{M}*\parallel$. Multiply the scalar dot product by $\mathbf{u}*{F_R}$ first to form the vector $\mathbf{M}*\parallel$.
+- **Hibbeler wrench shorthand (p. 179):** The text writes $\mathbf{M}_\parallel = (\mathbf{M}R)\cdot \mathbf{u}{F_R}$ before subtracting $\mathbf{M}_\perp = \mathbf{M}_R - \mathbf{M}_\parallel$. Multiply the scalar dot product by $\mathbf{u}_{F_R}$ first to form the vector $\mathbf{M}_\parallel$.
 - **Triangular centroid from the wrong end:** Place the resultant $\frac{1}{3}L$ from the tall side, which is $\frac{2}{3}L$ from the pointed tip.
 - **Omitting beam width $b$ on pressure loads:** Multiply pressure $p(x)$ in $\text{Pa}$ ($\text{N/m}^2$) by width $b$ ($\text{m}$) to get line load $w(x)$ in $\text{N/m}$.
 - **DAY 19 Lec #5 typo:** The handout prints "moment of F about the diagram AB"; read this as diagonal $AB$ matching the cube figure.

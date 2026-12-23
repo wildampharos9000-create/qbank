@@ -59,7 +59,7 @@ Full treatment, derivations, and every worked step: [[Engineering Materials and 
 
 **Steels, cast iron, and alloy density** ($\rho_{\text{steel}}=0.2836\text{ lb/in}^3\approx 7850\text{ kg/m}^3$)
 
-$$\text{CE}*{\text{IIW}} = \%\text{C} + \frac{\%\text{Mn}}{6} + \frac{\%\text{Cr}+\%\text{Mo}+\%\text{V}}{5} + \frac{\%\text{Ni}+\%\text{Cu}}{15} \qquad \text{CE}*{\text{cast}} = \%\text{C} + \frac{\%\text{Si}+\%\text{P}}{3}$$
+$$\text{CE}_{\text{IIW}} = \%\text{C} + \frac{\%\text{Mn}}{6} + \frac{\%\text{Cr}+\%\text{Mo}+\%\text{V}}{5} + \frac{\%\text{Ni}+\%\text{Cu}}{15} \qquad \text{CE}_{\text{cast}} = \%\text{C} + \frac{\%\text{Si}+\%\text{P}}{3}$$
 
 - Weldability: $\text{CE}_{\text{IIW}}\le 0.40\%$ no preheat; $0.40$ to $0.60\%$ preheat; $>0.60\%$ cracking risk.
 - Steel UTS: $\text{UTS}(\text{ksi})\approx 0.50,\text{HB}$, $\text{UTS}(\text{MPa})\approx 3.45,\text{HB}$. Alloy density: $\rho_{\text{alloy}}=(\sum w_i/\rho_i)^{-1}$.
@@ -95,7 +95,7 @@ $$\text{CPR} = \frac{K W}{\rho A t} \qquad \text{PBR} = \frac{M_{\text{ox}}\rho_
 
 - Given: 4140 (0.40C, 0.85Mn, 0.95Cr, 0.20Mo %); gray iron (3.40C, 2.00Si, 0.20P %).
 - $\text{CE}_{4140} = 0.40+0.85/6+(0.95+0.20)/5 = \boxed{0.772\%}$ (needs preheat).
-- $\text{CE}*{\text{cast}} = 3.40+(2.00+0.20)/3 = \boxed{4.13\%}$; $C*{\text{eut}} = 4.30-0.7333 = \boxed{3.57\%\text{ C}}$.
+- $\text{CE}_{\text{cast}} = 3.40+(2.00+0.20)/3 = \boxed{4.13\%}$; $C_{\text{eut}} = 4.30-0.7333 = \boxed{3.57\%\text{ C}}$.
 
 **2. Steel plate weight and Brinell-to-UTS**
 
@@ -125,7 +125,7 @@ $$\text{CPR} = \frac{K W}{\rho A t} \qquad \text{PBR} = \frac{M_{\text{ox}}\rho_
 
 **6. Nernst potential, CPR, PBR, and Zn anode life**
 
-- Given: Zn-Cu ($E^\circ_{\text{Cu}}=+0.340\text{ V}$, $E^\circ_{\text{Zn}}=-0.763\text{ V}$, $n=2$, $[\text{Zn}^{2+}]=0.10\text{ M}$, $[\text{Cu}^{2+}]=0.0010\text{ M}$); steel ($W=2500\text{ mg}$, $\rho=7.87\text{ g/cm}^3$, $A=100\text{ cm}^2=15.500\text{ in}^2$, $t=1000\text{ h}$); $\text{Al}*2\text{O}3$ ($M=101.96$, $\rho=3.97$, $n=2$, $M{\text{Al}}=26.98$, $\rho*{\text{Al}}=2.70$); 10 kg Zn ($M=65.38$, $n=2$, $I=0.20\text{ A}$, $\eta=0.90$).
+- Given: Zn-Cu ($E^\circ_{\text{Cu}}=+0.340\text{ V}$, $E^\circ_{\text{Zn}}=-0.763\text{ V}$, $n=2$, $[\text{Zn}^{2+}]=0.10\text{ M}$, $[\text{Cu}^{2+}]=0.0010\text{ M}$); steel ($W=2500\text{ mg}$, $\rho=7.87\text{ g/cm}^3$, $A=100\text{ cm}^2=15.500\text{ in}^2$, $t=1000\text{ h}$); $\text{Al}_2\text{O}3$ ($M=101.96$, $\rho=3.97$, $n=2$, $M{\text{Al}}=26.98$, $\rho_{\text{Al}}=2.70$); 10 kg Zn ($M=65.38$, $n=2$, $I=0.20\text{ A}$, $\eta=0.90$).
 - $E^\circ_{\text{cell}} = 0.340-(-0.763) = \boxed{1.103\text{ V}}$; $E_{\text{cell}} = 1.103-(0.05916/2)\log_{10}(0.10/0.0010) = \boxed{1.044\text{ V}}$.
 - $\text{CPR} = 87.6(2500)/[(7.87)(100)(1000)] = \boxed{0.278\text{ mm/yr}}$; $\text{CPR} = 534(2500)/[(7.87)(15.500)(1000)] = \boxed{10.94\text{ mpy}}$.
 - $\text{PBR}_{\text{Al}} = (101.96)(2.70)/[2(26.98)(3.97)] = \boxed{1.29}$ (protective; Mg $\text{PBR}=0.81$, porous).

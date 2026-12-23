@@ -94,7 +94,7 @@ Here $D$ = large dia, $d$ = small dia, $l$ = tapered length, $L$ = **total lengt
 
 $$L_t=kp,\qquad \tan\lambda=\frac{L_t}{\pi D_p},\qquad d_{\text{comp}}=\frac{h_{\text{ext}}}{\cos 29.5^\circ}\approx 1.149,h_{\text{ext}}$$
 
-$$\frac{\text{Drivers}}{\text{Driven}}=\frac{L_t}{L_{\text{ls}}}=\frac{\text{TPI}*{\text{ls}}}{\text{TPI}*{\text{work}}}\ (\text{1-start inch}),\qquad \frac{\text{Drivers}}{\text{Driven}}=\frac{5,L_t,\text{TPI}_{\text{ls}}}{127}\ (\text{metric on inch})$$
+$$\frac{\text{Drivers}}{\text{Driven}}=\frac{L_t}{L_{\text{ls}}}=\frac{\text{TPI}_{\text{ls}}}{\text{TPI}_{\text{work}}}\ (\text{1-start inch}),\qquad \frac{\text{Drivers}}{\text{Driven}}=\frac{5,L_t,\text{TPI}_{\text{ls}}}{127}\ (\text{metric on inch})$$
 
 Here $k$ = starts, $p$ = pitch, $L_t$ = lead (mm in metric formula; $25.4=127/5$), $D_p$ = pitch dia, $\lambda$ = helix angle. ISO $60^\circ$ external: $H=0.86603p$, $h_{\text{ext}}=0.61343p$, $D_p=D-0.64952p$ (compound at $29^\circ$ to $29.5^\circ$). Whitworth ($55^\circ$): $0.6403p$; Acme ($29^\circ$): $0.5p+\text{clearance}$; Square: $0.5p$.
 
@@ -107,7 +107,7 @@ $$N=\frac{1000V}{\pi D}\ (\text{SI}),\qquad N=\frac{12V}{\pi D}\approx\frac{4V}{
 
 $$t_m=\frac{L+A+O}{fN},\qquad t_{\text{face}}=\frac{D/2+A}{fN}\ (\text{solid})\ \text{or}\ \frac{(D_o-D_i)/2+A}{fN}\ (\text{tube}),\qquad t_{\text{thread}}=n_{\text{passes}}!\left(\frac{L+A+O}{L_t N_{\text{thread}}}\right)$$
 
-$$\text{MRR}*{\text{exact}}=\pi D*{\text{avg}}d_{\text{cut}}fN,\qquad \text{MRR}*{\text{approx}}=1000Vfd*{\text{cut}},\qquad P_c=u\cdot\text{MRR},\qquad P_m=\frac{P_c}{\eta_m}$$
+$$\text{MRR}_{\text{exact}}=\pi D_{\text{avg}}d_{\text{cut}}fN,\qquad \text{MRR}_{\text{approx}}=1000Vfd_{\text{cut}},\qquad P_c=u\cdot\text{MRR},\qquad P_m=\frac{P_c}{\eta_m}$$
 
 $$R_{\max}\approx\frac{f^2}{8r_n},\qquad R_a\approx\frac{f^2}{32r_n}$$
 
@@ -174,7 +174,7 @@ Given: $u=2.4\text{ J/mm}^3$, $D_1=60\to D_2=48\text{ mm}$, $L=240\text{ mm}$, $
 3. **"Contraction mandrel" distractor:** Valid mandrels are solid, expanding, gang, and taper; contraction mandrel does not exist.
 4. **Knurling as cutting:** Knurling is **cold plastic forming** (no chips) and slightly increases OD.
 5. **Full diameter $D$ in facing time:** Solid-bar facing travels only the radius $D/2+A$, not $D+A$.
-6. **Inverted change-gear ratio:** Put lead screw TPI on top ($\text{TPI}*{\text{ls}}/\text{TPI}*{\text{work}}$); finer threads give ratio $<1$.
+6. **Inverted change-gear ratio:** Put lead screw TPI on top ($\text{TPI}_{\text{ls}}/\text{TPI}_{\text{work}}$); finer threads give ratio $<1$.
 7. **Pitch $p$ instead of lead $L_t=kp$:** Multi-start change gears and threading time always use lead $L_t$.
 8. **Opening the half-nut on metric-on-inch threading:** Keep the half-nut locked and reverse the spindle between passes.
 9. **Using the lead screw for routine turning:** Use the **feed rod** for normal feeds so the lead screw stays accurate.

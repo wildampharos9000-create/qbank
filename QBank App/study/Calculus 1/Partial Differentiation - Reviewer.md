@@ -46,9 +46,9 @@ Full treatment, derivations, and all worked steps: [[Partial Differentiation]].
 - Mixed second partials: $f_{xy} = \dfrac{\partial}{\partial y}!\left(\dfrac{\partial f}{\partial x}\right) = \dfrac{\partial^2 f}{\partial y,\partial x}$, equal to $f_{yx}$ under Clairaut's Theorem.
 - 2D Laplace's equation: $u_{xx} + u_{yy} = 0$.
 
-**Total differential, linearization, and error propagation**: $$dz = f_x,dx + f_y,dy, \qquad dw = f_x,dx + f_y,dy + f_z,dz$$ $$L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$$ $$|dQ|*{\max} = \sum*{i=1}^{n} \left|\frac{\partial Q}{\partial x_i}\right| |\Delta x_i|$$
+**Total differential, linearization, and error propagation**: $$dz = f_x,dx + f_y,dy, \qquad dw = f_x,dx + f_y,dy + f_z,dz$$ $$L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$$ $$|dQ|_{\max} = \sum_{i=1}^{n} \left|\frac{\partial Q}{\partial x_i}\right| |\Delta x_i|$$
 
-- Power-law percentage error for $Q = C\prod x_i^{p_i}$: $\left|\dfrac{dQ}{Q}\right|*{\max} = \displaystyle\sum*{i=1}^{n} |p_i|\left|\frac{\Delta x_i}{x_i}\right| \times 100\%$.
+- Power-law percentage error for $Q = C\prod x_i^{p_i}$: $\left|\dfrac{dQ}{Q}\right|_{\max} = \displaystyle\sum_{i=1}^{n} |p_i|\left|\frac{\Delta x_i}{x_i}\right| \times 100\%$.
 - Units of $dz$ and $|dQ|_{\max}$ match $Q$; keep $dx_i$ in the same units as $x_i$.
 
 ![[c1-6-02.png|420]]
@@ -102,9 +102,9 @@ Full treatment, derivations, and all worked steps: [[Partial Differentiation]].
 
 (b) Estimate $\sqrt{(3.02)^2 + (3.97)^2}$ near $(3, 4)$: $f(3, 4) = 5$, $\Delta x = 0.02$, $\Delta y = -0.03$ $f_x(3, 4) = 3/5 = 0.6$, $f_y(3, 4) = 4/5 = 0.8$ $L(3.02, 3.97) = 5 + 0.6(0.02) + 0.8(-0.03) = \boxed{4.988}$
 
-**4. Multivariable error propagation** (a) Cone $V = \frac{1}{3}\pi r^2 h$ with $r = 10 \pm 0.05\text{ cm}$, $h = 24 \pm 0.1\text{ cm}$: $V_r = \frac{2}{3}\pi(10\text{ cm})(24\text{ cm}) = 160\pi\text{ cm}^2$, $V_h = \frac{1}{3}\pi(10\text{ cm})^2 = \frac{100\pi}{3}\text{ cm}^2$ $|dV|*{\max} = (160\pi\text{ cm}^2)(0.05\text{ cm}) + (\frac{100\pi}{3}\text{ cm}^2)(0.1\text{ cm}) = \boxed{\dfrac{34\pi}{3} \approx 35.60\text{ cm}^3}$ $|dV/V|*{\max} = 2(0.05\text{ cm}/10\text{ cm}) + 1(0.1\text{ cm}/24\text{ cm}) = \boxed{1.42\%}$
+**4. Multivariable error propagation** (a) Cone $V = \frac{1}{3}\pi r^2 h$ with $r = 10 \pm 0.05\text{ cm}$, $h = 24 \pm 0.1\text{ cm}$: $V_r = \frac{2}{3}\pi(10\text{ cm})(24\text{ cm}) = 160\pi\text{ cm}^2$, $V_h = \frac{1}{3}\pi(10\text{ cm})^2 = \frac{100\pi}{3}\text{ cm}^2$ $|dV|_{\max} = (160\pi\text{ cm}^2)(0.05\text{ cm}) + (\frac{100\pi}{3}\text{ cm}^2)(0.1\text{ cm}) = \boxed{\dfrac{34\pi}{3} \approx 35.60\text{ cm}^3}$ $|dV/V|_{\max} = 2(0.05\text{ cm}/10\text{ cm}) + 1(0.1\text{ cm}/24\text{ cm}) = \boxed{1.42\%}$
 
-(b) Resistor $P = V^2 / R$ with $V = 120 \pm 1.5\text{ V}$, $R = 24 \pm 0.3\ \Omega$: $P_0 = (120\text{ V})^2 / 24\ \Omega = 600\text{ W}$ $P_V = 2(120\text{ V}) / 24\ \Omega = 10\text{ W/V}$, $P_R = -(120\text{ V})^2 / (24\ \Omega)^2 = -25\text{ W}/\Omega$ $|dP|*{\max} = |10\text{ W/V}|(1.5\text{ V}) + |-25\text{ W}/\Omega|(0.3\ \Omega) = \boxed{22.5\text{ W}}$ $|dP/P|*{\max} = 2(1.5\text{ V}/120\text{ V}) + 1(0.3\ \Omega/24\ \Omega) = \boxed{3.75\%}$
+(b) Resistor $P = V^2 / R$ with $V = 120 \pm 1.5\text{ V}$, $R = 24 \pm 0.3\ \Omega$: $P_0 = (120\text{ V})^2 / 24\ \Omega = 600\text{ W}$ $P_V = 2(120\text{ V}) / 24\ \Omega = 10\text{ W/V}$, $P_R = -(120\text{ V})^2 / (24\ \Omega)^2 = -25\text{ W}/\Omega$ $|dP|_{\max} = |10\text{ W/V}|(1.5\text{ V}) + |-25\text{ W}/\Omega|(0.3\ \Omega) = \boxed{22.5\text{ W}}$ $|dP/P|_{\max} = 2(1.5\text{ V}/120\text{ V}) + 1(0.3\ \Omega/24\ \Omega) = \boxed{3.75\%}$
 
 **5. Multivariable chain rule** (a) $z = x^2 y + 3xy^4$, $x = \sin(2t)$, $y = \cos t$ at $t = 0$: $x(0) = 0$, $y(0) = 1$, $dx/dt = 2\cos 0 = 2$, $dy/dt = -\sin 0 = 0$ $z_x(0, 1) = 2(0)(1) + 3(1)^4 = 3$, $z_y(0, 1) = 0$ $dz/dt|_{t=0} = (3)(2) + (0)(0) = \boxed{6}$
 
@@ -126,7 +126,7 @@ Full treatment, derivations, and all worked steps: [[Partial Differentiation]].
 2. **Source symbol mismatch.** Capote & Mandawe (pp. 178 to 179) state $z = x^2 + y^3$ and print $\partial f/\partial x = 2x$ next to $\partial z/\partial y = 3y^2$.[^1] Keep one symbol ($z$ or $f$).
 3. **Mixed-partial order.** $f_{xy}$ and $\partial^2 f / (\partial y,\partial x)$ both differentiate $x$ first, then $y$.
 4. **Concluding a 2D limit exists from two paths.** Matching values along $y = 0$ and $y = x$ prove nothing; differing values prove the limit does not exist.
-5. **Letting negative partials subtract in error bounds.** Always take absolute values in $|dQ|*{\max} = \sum |Q*{x_i}||\Delta x_i|$ so tolerances add in the worst case.
+5. **Letting negative partials subtract in error bounds.** Always take absolute values in $|dQ|_{\max} = \sum |Q_{x_i}||\Delta x_i|$ so tolerances add in the worst case.
 6. **Chain rule notation and evaluation.** Use $\partial$ for multivariable dependencies and evaluate $(x_0, y_0)$ at $t_0$ or $(u_0, v_0)$ before substituting.
 7. **Missing the minus sign or zero form in $-F_x/F_z$.** Move every term to one side ($F = 0$) before taking partials.
 8. **Euler's cyclic product is $-1$, not $+1$.** $(\partial P/\partial V)_T (\partial V/\partial T)_P (\partial T/\partial P)_V = -1$.

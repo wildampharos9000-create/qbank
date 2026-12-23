@@ -71,7 +71,7 @@ $$Q=m_w c_p \Delta t, \qquad \Delta t,(^\circ\text{C})=\frac{5}{9}\Delta t,(^\ci
 
 **Reversed Carnot** ($T$ in K; add 273 on ALCO items):
 
-$$\text{COP}*R=\frac{Q_L}{W}=\frac{T_L}{T_H-T_L}, \qquad \text{COP}*{\text{HP}}=\frac{Q_H}{W}=\frac{T_H}{T_H-T_L}=\text{COP}_R+1$$
+$$\text{COP}_R=\frac{Q_L}{W}=\frac{T_L}{T_H-T_L}, \qquad \text{COP}_{\text{HP}}=\frac{Q_H}{W}=\frac{T_H}{T_H-T_L}=\text{COP}_R+1$$
 
 - Entropy form: $Q_L=T_L\Delta s$, $Q_H=T_H\Delta s$, $W=(T_H-T_L)\Delta s$.
 

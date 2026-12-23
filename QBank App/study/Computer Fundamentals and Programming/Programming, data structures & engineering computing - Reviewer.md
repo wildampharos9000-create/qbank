@@ -54,7 +54,7 @@ Base address $B$, element size $s$ (bytes), $M \times N$ matrix, 0-based $(i, j)
 
 $$\text{Addr}(A[k]) = B + k,s, \qquad \text{Addr}(p + k) = \text{Addr}(p) + k \cdot \texttt{sizeof}(T)$$
 
-$$\text{Addr}*{\text{row-major}}(i, j) = B + (i,N + j),s, \qquad \text{Addr}*{\text{col-major}}(i, j) = B + (j,M + i),s$$
+$$\text{Addr}_{\text{row-major}}(i, j) = B + (i,N + j),s, \qquad \text{Addr}_{\text{col-major}}(i, j) = B + (j,M + i),s$$
 
 C string of $L$ characters: $\text{Bytes} = L + 1$.
 

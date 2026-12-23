@@ -40,7 +40,7 @@ Full treatment, derivations, and self-checks: [[Refrigerants - ASHRAE Numbering,
 ![[ref-prop-05-zeotropic-vs-azeotropic-txy.webp|420]]
 *Constant-pressure $T$-$x$-$y$ diagrams for 400-series zeotrope and 500-series azeotrope (Arora Ch. 4, Fig. 4.7).*
 
-- **Brines and glycols:** Eutectic points: $\text{CaCl}*2$ = $29.9\text{ wt\%}$ at $-55.0{}^\circ\text{C}$ (floor $-40{}^\circ\text{C}$, inedible); $\text{NaCl}$ = $23.3\text{ wt\%}$ at $-21.1{}^\circ\text{C}$[^2] (floor $-18{}^\circ\text{C}$, food-safe). Keep pH $7.0\text{-}8.5$ with inhibitors and freeze point $5\text{-}8{}^\circ\text{C}$ below $T*{\text{evap}}$. Inhibited **ethylene glycol** ($c_p\approx 2.35\text{ kJ/(kg}\cdot\text{K)}$ pure[^3]) is toxic (non-food HVAC); **propylene glycol** ($c_p\approx 2.48\text{ kJ/(kg}\cdot\text{K)}$ pure[^4]) is food-grade.
+- **Brines and glycols:** Eutectic points: $\text{CaCl}_2$ = $29.9\text{ wt\%}$ at $-55.0{}^\circ\text{C}$ (floor $-40{}^\circ\text{C}$, inedible); $\text{NaCl}$ = $23.3\text{ wt\%}$ at $-21.1{}^\circ\text{C}$[^2] (floor $-18{}^\circ\text{C}$, food-safe). Keep pH $7.0\text{-}8.5$ with inhibitors and freeze point $5\text{-}8{}^\circ\text{C}$ below $T_{\text{evap}}$. Inhibited **ethylene glycol** ($c_p\approx 2.35\text{ kJ/(kg}\cdot\text{K)}$ pure[^3]) is toxic (non-food HVAC); **propylene glycol** ($c_p\approx 2.48\text{ kJ/(kg}\cdot\text{K)}$ pure[^4]) is food-grade.
 
 ![[ref-prop-06-brine-eutectic-phase-diagram.webp|420]]
 *Freezing curves, eutectic points, and $c_p$/SG trade-off for $\text{CaCl}_2$ and $\text{NaCl}$ brines (Arora Tables 4.27-4.28, corrected per ASHRAE Fundamentals).*
@@ -98,7 +98,7 @@ Given: $\dot{Q}_L=100(3.516)=351.6\text{ kW}$ at $30{}^\circ\text{C}/-15{}^\circ
 - R-134a ($148.0$, $0.1214$): $\dot{m}=2.376\text{ kg/s}$, $\text{VRC}=1219\text{ kJ/m}^3$, $\dot{V}=0.2884\text{ m}^3/\text{s}\implies\boxed{10.38\text{ m}^3/(\text{h}\cdot\text{TR})\text{, screw/recip.}}$[^6]
 - R-717 ($1103.1$, $0.512$): $\dot{m}=0.3187\text{ kg/s}$, $\text{VRC}=2155\text{ kJ/m}^3$, $\dot{V}=0.1632\text{ m}^3/\text{s}\implies\boxed{5.87\text{ m}^3/(\text{h}\cdot\text{TR})\text{, recip./screw}}$[^7]
 - R-410A ($167.9$, $0.0545$): $\dot{m}=2.094\text{ kg/s}$, $\text{VRC}=3081\text{ kJ/m}^3$, $\dot{V}=0.1141\text{ m}^3/\text{s}\implies\boxed{4.11\text{ m}^3/(\text{h}\cdot\text{TR})\text{, scroll/recip.}}$
-- R-134a at $30{}^\circ\text{C}$ ($T_s=247.08\text{ K}$, $T_{\text{amb}}=303.15\text{ K}$, $(h_{fg})*s=217.0\text{ kJ/kg}$, $M=102.03\text{ kg/kmol}$): $R=8.3145/102.03=0.08149\text{ kJ/(kg}\cdot\text{K)}$ $P*{\text{est}}=1.01325\exp!\left[\frac{217.0}{0.08149}\left(\frac{1}{247.08}-\frac{1}{303.15}\right)\right]=\boxed{7.44\text{ bar}}$ ($-3.4\%$ vs. $7.702\text{ bar}$)
+- R-134a at $30{}^\circ\text{C}$ ($T_s=247.08\text{ K}$, $T_{\text{amb}}=303.15\text{ K}$, $(h_{fg})_s=217.0\text{ kJ/kg}$, $M=102.03\text{ kg/kmol}$): $R=8.3145/102.03=0.08149\text{ kJ/(kg}\cdot\text{K)}$ $P_{\text{est}}=1.01325\exp!\left[\frac{217.0}{0.08149}\left(\frac{1}{247.08}-\frac{1}{303.15}\right)\right]=\boxed{7.44\text{ bar}}$ ($-3.4\%$ vs. $7.702\text{ bar}$)
 
 ### 3. Blend mole fractions and $M_{\text{eff}}$ (basis $1\text{ kg}$)
 
@@ -118,7 +118,7 @@ Given: $\dot{Q}=50(3.516)=175.80\text{ kW}$, $\Delta T=4.0\text{ K}$, $T_{\text{
 
 ### 5. Lifetime TEWI (R-410A vs. R-32)
 
-Given: $\dot{Q}=100\text{ kW}$, $3{,}000\text{ h/yr}$, $n=15\text{ yr}$, $\beta=0.70\text{ kg CO}*2/\text{kWh}$, $L=0.05$, $\alpha*{\text{rec}}=0.75$.
+Given: $\dot{Q}=100\text{ kW}$, $3{,}000\text{ h/yr}$, $n=15\text{ yr}$, $\beta=0.70\text{ kg CO}_2/\text{kWh}$, $L=0.05$, $\alpha_{\text{rec}}=0.75$.
 
 - R-410A ($\text{GWP}=2088$, $m=25\text{ kg}$, $\text{COP}=3.5$): $\text{Direct}=(2088)(25)[0.05(15)+0.25]=52{,}200\text{ kg CO}_2\text{e}$ $\text{Indirect}=(100/3.5)(3000)(0.70)(15)=900{,}000\text{ kg CO}_2\text{e}\implies\boxed{952.2\text{ t CO}_2\text{e}}$ ($5.5\%$ direct, $94.5\%$ indirect)
 - R-32 ($\text{GWP}=675$, $m=18\text{ kg}$, $\text{COP}=3.8$): $\text{Direct}=(675)(18)[0.05(15)+0.25]=12{,}150\text{ kg CO}_2\text{e}$ $\text{Indirect}=(100/3.8)(3000)(0.70)(15)=828{,}947\text{ kg CO}_2\text{e}\implies\boxed{841.1\text{ t CO}_2\text{e}}$ ($-111.1\text{ t CO}_2\text{e}$, $-11.7\%$)

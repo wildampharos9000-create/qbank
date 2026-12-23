@@ -74,16 +74,16 @@ $$d\mathbf{B}=\frac{\mu_0}{4\pi}\frac{I,d\mathbf{l}\times\hat{\mathbf{r}}}{r^2},
 ![[phys2-9-03-faraday-motional-emf.webp|420]]
 *Motional emf on sliding rails and 90-degree flux-emf shift in an AC generator. Source: Theraja Ch. 7; University Physics Ch. 29.*
 
-$$\mathcal{E}=-N\frac{d\Phi_B}{dt},\quad \oint\mathbf{E}\cdot d\mathbf{l}=-\frac{d\Phi_B}{dt}$$ $$|\mathcal{E}|*{\text{rod}}=BLv,\quad |\mathcal{E}|*{\text{pivot}}=\frac{1}{2}B\omega L^2,\quad \mathcal{E}(t)=NBA\omega\sin(\omega t)$$
+$$\mathcal{E}=-N\frac{d\Phi_B}{dt},\quad \oint\mathbf{E}\cdot d\mathbf{l}=-\frac{d\Phi_B}{dt}$$ $$|\mathcal{E}|_{\text{rod}}=BLv,\quad |\mathcal{E}|_{\text{pivot}}=\frac{1}{2}B\omega L^2,\quad \mathcal{E}(t)=NBA\omega\sin(\omega t)$$
 
-Sliding rod closed by $R$: $I=BLv/R$, $F_B=B^2L^2v/R$, $P_{\text{mech}}=F_Bv=I^2R$. Generator: $\omega=2\pi(\text{rpm}/60)$, $\mathcal{E}*{\text{rms}}=\mathcal{E}*{\max}/\sqrt{2}$.
+Sliding rod closed by $R$: $I=BLv/R$, $F_B=B^2L^2v/R$, $P_{\text{mech}}=F_Bv=I^2R$. Generator: $\omega=2\pi(\text{rpm}/60)$, $\mathcal{E}_{\text{rms}}=\mathcal{E}_{\max}/\sqrt{2}$.
 
 ### Inductance, energy, and transients
 
 ![[phys2-9-04-rl-transient-lc-oscillation.webp|420]]
 *Normalized RL growth/decay curves and LC versus damped RLC oscillations. Source: Theraja Ch. 22; University Physics Ch. 30.*
 
-$$L=\frac{N\Phi_B}{i}=\frac{\mu_0\mu_r N^2 A}{\ell},\quad \mathcal{E}*L=-L\frac{di}{dt},\quad M=k\sqrt{L_1 L_2},\quad L*{\text{eq}}=L_1+L_2\pm 2M$$ $$U_B=\frac{1}{2}LI^2,\quad u_B=\frac{B^2}{2\mu_0\mu_r},\quad \tau=\frac{L}{R}$$ $$i_{\text{growth}}(t)=\frac{\mathcal{E}}{R}(1-e^{-t/\tau}),\quad i_{\text{decay}}(t)=I_0 e^{-t/\tau}$$ $$f_0=\frac{1}{2\pi\sqrt{LC}},\quad R_{\text{crit}}=2\sqrt{\frac{L}{C}},\quad \omega'=\sqrt{\frac{1}{LC}-\left(\frac{R}{2L}\right)^2}$$
+$$L=\frac{N\Phi_B}{i}=\frac{\mu_0\mu_r N^2 A}{\ell},\quad \mathcal{E}_L=-L\frac{di}{dt},\quad M=k\sqrt{L_1 L_2},\quad L_{\text{eq}}=L_1+L_2\pm 2M$$ $$U_B=\frac{1}{2}LI^2,\quad u_B=\frac{B^2}{2\mu_0\mu_r},\quad \tau=\frac{L}{R}$$ $$i_{\text{growth}}(t)=\frac{\mathcal{E}}{R}(1-e^{-t/\tau}),\quad i_{\text{decay}}(t)=I_0 e^{-t/\tau}$$ $$f_0=\frac{1}{2\pi\sqrt{LC}},\quad R_{\text{crit}}=2\sqrt{\frac{L}{C}},\quad \omega'=\sqrt{\frac{1}{LC}-\left(\frac{R}{2L}\right)^2}$$
 
 At $t=\tau$: $63.2\%$ growth, $36.8\%$ decay. At $t=5\tau$: $99.3\%$ complete. Use $+$ for aiding, $-$ for opposing.
 

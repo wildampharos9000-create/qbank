@@ -119,7 +119,7 @@ Combined: $Q \propto ND^3$, $\Delta P \propto \rho N^2D^2$, $P \propto \rho N^3D
 - $\rho_2/\rho_1 = (21 + 273)/(65 + 273) = 294/338 = 0.8698$
 - $P_2 = 6.537(0.8698) = \boxed{5.69\ \text{kW}}$ (ALCO prints $5.68\ \text{kW}$)
 
-**5. Fan efficiency with signed readings (ME Board Oct. 1994).** Inlet: $6.3\ \text{m/s}$, $-2.5\ \text{cm H}_2\text{O}$. Outlet: $11.25\ \text{m/s}$, $+7.62\ \text{cm H}*2\text{O}$. $\rho_a = 1.20\ \text{kg/m}^3$, $Q = 9.45\ \text{m}^3/\text{s}$, $P*{\text{brake}} = 13.75\ \text{kW}$.
+**5. Fan efficiency with signed readings (ME Board Oct. 1994).** Inlet: $6.3\ \text{m/s}$, $-2.5\ \text{cm H}_2\text{O}$. Outlet: $11.25\ \text{m/s}$, $+7.62\ \text{cm H}_2\text{O}$. $\rho_a = 1.20\ \text{kg/m}^3$, $Q = 9.45\ \text{m}^3/\text{s}$, $P_{\text{brake}} = 13.75\ \text{kW}$.
 
 - $h_s = [0.0762 - (-0.025)](http://1000/1.20) = 84.33\ \text{m air}$
 - $h_v = (11.25^2 - 6.3^2)/[2(9.81)] = 4.428\ \text{m air}$

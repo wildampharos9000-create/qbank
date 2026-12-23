@@ -73,7 +73,7 @@ $P_{\text{jet}} = \frac{1}{2}\dot{m}V^2$, $P = F_x u$.
 ![[cv-mom-04-moving-vane-efficiency.webp|420]]
 *Figure 4. Hydraulic efficiency versus speed ratio for single and series vanes.*
 
-**Accelerating CV and sluice gate:** $$ma_{\text{CV}} = \rho A(V-u)^2(1-\cos\theta), \qquad T_{\text{rocket}} = \dot{m}*e V_e + (p_e - p*{\text{atm}})A_e$$ $$F_g = \frac{1}{2}\gamma b(y_1^2 - y_2^2) - \rho Q(V_2 - V_1), \qquad V_2 = \sqrt{\frac{2g(y_1 - y_2)}{1-(y_2/y_1)^2}}$$
+**Accelerating CV and sluice gate:** $$ma_{\text{CV}} = \rho A(V-u)^2(1-\cos\theta), \qquad T_{\text{rocket}} = \dot{m}_e V_e + (p_e - p_{\text{atm}})A_e$$ $$F_g = \frac{1}{2}\gamma b(y_1^2 - y_2^2) - \rho Q(V_2 - V_1), \qquad V_2 = \sqrt{\frac{2g(y_1 - y_2)}{1-(y_2/y_1)^2}}$$
 
 ![[cv-mom-05-propulsion-sluice.webp|420]]
 *Figure 5. Accelerating water-jet cart and rectangular sluice gate.*

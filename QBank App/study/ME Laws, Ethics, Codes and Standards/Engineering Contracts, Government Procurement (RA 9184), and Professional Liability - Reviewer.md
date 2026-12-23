@@ -70,7 +70,7 @@ $$\text{NFCC}=[(\text{CA}-\text{CL})\times 15]-\text{Ongoing}\ge\text{ABC}$$ $$\
 | Warranty: Infra | TCP | 5% | 10% | 30% |
 | Warranty: Goods | TCP | 1% | 1% | N/A |
 
-$$\text{Slippage}=w_{\text{actual}}-w_{\text{planned}},\quad \text{LD}*{\text{daily}}=0.001C*{\text{unperformed}},\quad \text{LD}_{\text{cap}}=0.10C$$ Slippage tiers: $-5\%$ early warning, $-10\%$ warning, $-15\%$ terminal (rescission, forfeiture, blacklisting).
+$$\text{Slippage}=w_{\text{actual}}-w_{\text{planned}},\quad \text{LD}_{\text{daily}}=0.001C_{\text{unperformed}},\quad \text{LD}_{\text{cap}}=0.10C$$ Slippage tiers: $-5\%$ early warning, $-10\%$ warning, $-15\%$ terminal (rescission, forfeiture, blacklisting).
 
 **Art. 1723, E&O payout, and delays:** $S$ = share, $D$ = deductible, $L$ = limit.
 

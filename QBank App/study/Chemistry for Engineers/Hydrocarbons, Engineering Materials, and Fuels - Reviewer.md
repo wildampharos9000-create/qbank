@@ -31,17 +31,17 @@ Full treatment, derivations, and self-checks: [[Hydrocarbons, Engineering Materi
 
 | Family | Synonym | Formula | Bonding | Examples |
 | :---- | :---- | :---- | :---- | :---- |
-| **Alkanes** | Paraffins | $\text{C}*n\text{H}*{2n+2}$ ($n\ge 1$) | Single ($sp^3$), saturated | $\text{CH}_4$, $\text{C}_2\text{H}_6$, $\text{C}*3\text{H}8$, $\text{C}8\text{H}{18}$, $\text{C}{15}\text{H}*{32}$ |
-| **Alkenes** | Olefins | $\text{C}*n\text{H}*{2n}$ ($n\ge 2$) | One $\text{C=C}$ ($sp^2$) | Ethene ($\text{C}_2\text{H}_4$)[^1], propene, hexene |
-| **Cycloalkanes** | Naphthenes | $\text{C}*n\text{H}*{2n}$ ($n\ge 3$) | Single-bond ring, saturated | Cyclopropane, cyclohexane ($\text{C}*6\text{H}*{12}$) |
-| **Alkynes** | Acetylene series | $\text{C}*n\text{H}*{2n-2}$ ($n\ge 2$) | One $\text{C}\equiv\text{C}$ ($sp$) | Ethyne ($\text{C}_2\text{H}_2$)[^2], propyne ($\text{C}_3\text{H}_4$) |
-| **Diolefins** | Alkadienes | $\text{C}*n\text{H}*{2n-2}$ ($n\ge 3$) | Two $\text{C=C}$ bonds | 1,3-Butadiene ($\text{C}_4\text{H}_6$), isoprene |
-| **Aromatics** | Benzene series | $\text{C}*n\text{H}*{2n-6}$ ($n\ge 6$) | Conjugated 6-C ring | Benzene ($\text{C}_6\text{H}_6$), toluene ($\text{C}_7\text{H}_8$), xylenes |
+| **Alkanes** | Paraffins | $\text{C}_n\text{H}_{2n+2}$ ($n\ge 1$) | Single ($sp^3$), saturated | $\text{CH}_4$, $\text{C}_2\text{H}_6$, $\text{C}_3\text{H}8$, $\text{C}8\text{H}{18}$, $\text{C}{15}\text{H}_{32}$ |
+| **Alkenes** | Olefins | $\text{C}_n\text{H}_{2n}$ ($n\ge 2$) | One $\text{C=C}$ ($sp^2$) | Ethene ($\text{C}_2\text{H}_4$)[^1], propene, hexene |
+| **Cycloalkanes** | Naphthenes | $\text{C}_n\text{H}_{2n}$ ($n\ge 3$) | Single-bond ring, saturated | Cyclopropane, cyclohexane ($\text{C}_6\text{H}_{12}$) |
+| **Alkynes** | Acetylene series | $\text{C}_n\text{H}_{2n-2}$ ($n\ge 2$) | One $\text{C}\equiv\text{C}$ ($sp$) | Ethyne ($\text{C}_2\text{H}_2$)[^2], propyne ($\text{C}_3\text{H}_4$) |
+| **Diolefins** | Alkadienes | $\text{C}_n\text{H}_{2n-2}$ ($n\ge 3$) | Two $\text{C=C}$ bonds | 1,3-Butadiene ($\text{C}_4\text{H}_6$), isoprene |
+| **Aromatics** | Benzene series | $\text{C}_n\text{H}_{2n-6}$ ($n\ge 6$) | Conjugated 6-C ring | Benzene ($\text{C}_6\text{H}_6$), toluene ($\text{C}_7\text{H}_8$), xylenes |
 
 ![[chem-7-01-hydrocarbon-families.png|420]]
 *Hydrocarbon families, general formulas, bonding motifs, and atmospheric state bands by carbon count.*
 
-- **Ambient state by carbon count ($1\text{ atm}$, $20\text{ to }25\ ^\circ\text{C}$):** $\text{C}*1\text{ to }\text{C}4$ gases; $\text{C}5\text{ to }\text{C}{15}$ volatile light oils (gasoline $\text{C}5\text{ to }\text{C}{12}$, kerosene/jet $\text{C}{10}\text{ to }\text{C}*{15}$); $\text{C}*{16}\text{ to }\text{C}*{26}$ heavy oils (diesel, lube oils); above $\text{C}_{26}$ waxes and asphalt.
+- **Ambient state by carbon count ($1\text{ atm}$, $20\text{ to }25\ ^\circ\text{C}$):** $\text{C}_1\text{ to }\text{C}4$ gases; $\text{C}5\text{ to }\text{C}{15}$ volatile light oils (gasoline $\text{C}5\text{ to }\text{C}{12}$, kerosene/jet $\text{C}{10}\text{ to }\text{C}_{15}$); $\text{C}_{16}\text{ to }\text{C}_{26}$ heavy oils (diesel, lube oils); above $\text{C}_{26}$ waxes and asphalt.
 - **Halocarbons and functional groups:** Methylene chloride is $\text{CH}_2\text{Cl}_2$; R-12 is $\text{CCl}_2\text{F}_2$ (ozone-depleting CFC). Groups: alcohol ($\text{R-OH}$), ether ($\text{R-O-R}'$), aldehyde ($\text{R-CHO}$), ketone ($\text{R-CO-R}'$), carboxylic acid ($\text{R-COOH}$), ester ($\text{R-COO-R}'$), amine ($\text{R-NH}_2$), urea ($(\text{NH}_2)_2\text{CO}$, fertilizers and diesel SCR).
 - **Structural isomers:** Same molecular formula, different connectivity and boiling points: $n$-butane ($-0.5\ ^\circ\text{C}$) vs. isobutane ($-11.7\ ^\circ\text{C}$, higher octane); ethanol ($78.4\ ^\circ\text{C}$, H-bonded) vs. dimethyl ether ($-24.8\ ^\circ\text{C}$).
 - **Fuels and coal weatherability:** Combustible elements are $\text{C}$, $\text{H}$, and $\text{S}$; fuel-bound $\text{O}$ is non-combustible. Coal rank rises from peat, lignite, sub-bituminous, and bituminous to anthracite. **Weatherability** is coal's resistance to crumbling (slacking) outdoors. Natural gas is $80\text{ to }95\%$ $\text{CH}_4$; LPG is propane and butane. Biomass yields bioethanol, biodiesel (FAME), and biogas ($\text{CH}_4+\text{CO}_2$).
@@ -66,32 +66,32 @@ Full treatment, derivations, and self-checks: [[Hydrocarbons, Engineering Materi
 
 Ideal-gas molar mass ($R_u=8.3145\text{ kJ}/(\text{kmol}\cdot\text{K})$, $T$ in $\text{K}$): $$R=\frac{PV}{mT}, \qquad M=\frac{R_u}{R}$$
 
-Hydrocarbon combustion (dry air $=\text{O}_2+3.76,\text{N}*2$, $M*{\text{air}}=28.97\text{ kg/kmol}$): $$\text{C}_x\text{H}*y+a*{\text{th}}(\text{O}_2+3.76,\text{N}_2)\longrightarrow x,\text{CO}_2+\frac{y}{2},\text{H}*2\text{O}+3.76,a*{\text{th}},\text{N}*2, \qquad a*{\text{th}}=x+\frac{y}{4}$$
+Hydrocarbon combustion (dry air $=\text{O}_2+3.76,\text{N}_2$, $M_{\text{air}}=28.97\text{ kg/kmol}$): $$\text{C}_x\text{H}_y+a_{\text{th}}(\text{O}_2+3.76,\text{N}_2)\longrightarrow x,\text{CO}_2+\frac{y}{2},\text{H}_2\text{O}+3.76,a_{\text{th}},\text{N}_2, \qquad a_{\text{th}}=x+\frac{y}{4}$$
 
-Air-fuel ratio and excess air ($\text{EA}=\%\text{EA}/100=\%\text{TA}/100-1$): $$\text{AF}*{\text{mol, th}}=4.76,a*{\text{th}}, \qquad \text{AF}*{\text{mass, th}}=\frac{4.76,a*{\text{th}},M_{\text{air}}}{M_{\text{fuel}}}, \qquad a_{\text{act}}=(1+\text{EA}),a_{\text{th}}$$
+Air-fuel ratio and excess air ($\text{EA}=\%\text{EA}/100=\%\text{TA}/100-1$): $$\text{AF}_{\text{mol, th}}=4.76,a_{\text{th}}, \qquad \text{AF}_{\text{mass, th}}=\frac{4.76,a_{\text{th}},M_{\text{air}}}{M_{\text{fuel}}}, \qquad a_{\text{act}}=(1+\text{EA}),a_{\text{th}}$$
 
 ![[chem-7-02-combustion-orsat-flow.png|420]]
 *Combustion mass balance with atmospheric air, Orsat dry-gas basis, and HHV versus LHV latent-heat split.*
 
 Orsat back-calculation (basis: $100\text{ kmol}$ dry gas, no fuel $\text{O}$ or $\text{N}$): $$x=\%\text{CO}_2+\%\text{CO}, \qquad a=\frac{\%\text{N}_2}{3.76}, \qquad \frac{b}{2}=a-(\%\text{CO}_2+0.5,\%\text{CO}+\%\text{O}_2), \qquad y=2b$$
 
-Heating values ($h_{fg}(25\ ^\circ\text{C})\approx 2442\text{ kJ/kg H}*2\text{O}$, $w*{\text{H}}=$ fuel hydrogen mass fraction): $$\text{LHV}=\text{HHV}-\left(\frac{m_{\text{H}*2\text{O}}}{m*{\text{fuel}}}\right)h_{fg}, \qquad \frac{m_{\text{H}*2\text{O}}}{m*{\text{fuel}}}=\frac{(y/2),M_{\text{H}*2\text{O}}}{M*{\text{fuel}}}\approx 9,w_{\text{H}}$$
+Heating values ($h_{fg}(25\ ^\circ\text{C})\approx 2442\text{ kJ/kg H}_2\text{O}$, $w_{\text{H}}=$ fuel hydrogen mass fraction): $$\text{LHV}=\text{HHV}-\left(\frac{m_{\text{H}_2\text{O}}}{m_{\text{fuel}}}\right)h_{fg}, \qquad \frac{m_{\text{H}_2\text{O}}}{m_{\text{fuel}}}=\frac{(y/2),M_{\text{H}_2\text{O}}}{M_{\text{fuel}}}\approx 9,w_{\text{H}}$$
 
-Degree of polymerization and $\text{C}*3\text{S}$ hydration ($M*{\text{C}*3\text{S}}=228.314\text{ g/mol}$, $M*{\text{H}_2\text{O}}=18.015\text{ g/mol}$): $$DP=\frac{\overline{M}_n}{M_0}, \qquad 2,\text{Ca}_3\text{SiO}_5+6,\text{H}_2\text{O}\longrightarrow 3,\text{CaO}\cdot 2,\text{SiO}_2\cdot 3,\text{H}_2\text{O}+3,\text{Ca(OH)}_2+\text{heat}$$
+Degree of polymerization and $\text{C}_3\text{S}$ hydration ($M_{\text{C}_3\text{S}}=228.314\text{ g/mol}$, $M_{\text{H}_2\text{O}}=18.015\text{ g/mol}$): $$DP=\frac{\overline{M}_n}{M_0}, \qquad 2,\text{Ca}_3\text{SiO}_5+6,\text{H}_2\text{O}\longrightarrow 3,\text{CaO}\cdot 2,\text{SiO}_2\cdot 3,\text{H}_2\text{O}+3,\text{Ca(OH)}_2+\text{heat}$$
 
 ## 3. Worked answers
 
 **1. Formulas, molar masses, and tank alkane ID.** Given: heptane, hexene, propyne, toluene ($\text{C}=12.011$, $\text{H}=1.008\text{ g/mol}$); $m=2.00\text{ kg}$ alkane, $V=1.00\text{ m}^3$, $P=200.0\text{ kPa}$, $T=88.0\ ^\circ\text{C}$.
 
-- Heptane $\text{C}*7\text{H}*{16}$: $M=7(12.011)+16(1.008)=\boxed{100.21\text{ g/mol}}$
-- Hexene $\text{C}*6\text{H}*{12}$: $M=6(12.011)+12(1.008)=\boxed{84.16\text{ g/mol}}$
+- Heptane $\text{C}_7\text{H}_{16}$: $M=7(12.011)+16(1.008)=\boxed{100.21\text{ g/mol}}$
+- Hexene $\text{C}_6\text{H}_{12}$: $M=6(12.011)+12(1.008)=\boxed{84.16\text{ g/mol}}$
 - Propyne $\text{C}_3\text{H}_4$: $M=3(12.011)+4(1.008)=\boxed{40.07\text{ g/mol}}$
 - Toluene $\text{C}_7\text{H}_8$: $M=7(12.011)+8(1.008)=\boxed{92.14\text{ g/mol}}$
 - $T=88.0+273.15=361.15\text{ K}$
 - $R=\dfrac{(200.0\text{ kPa})(1.00\text{ m}^3)}{(2.00\text{ kg})(361.15\text{ K})}=0.27689\text{ kJ}/(\text{kg}\cdot\text{K})$
 - $M=\dfrac{8.3145}{0.27689}=30.03\text{ kg/kmol}\implies 14.027n+2.016=30.03\implies n\approx 2.00\implies \boxed{\text{Ethane (C}_2\text{H}_6)}$
 
-**2. Stoichiometric $\text{AF}$ of octane ($\text{C}*8\text{H}*{18}$).** Given: $1\text{ kmol }\text{C}*8\text{H}*{18}$ ($M=114.232\text{ kg/kmol}$), $M_{\text{air}}=28.97\text{ kg/kmol}$.
+**2. Stoichiometric $\text{AF}$ of octane ($\text{C}_8\text{H}_{18}$).** Given: $1\text{ kmol }\text{C}_8\text{H}_{18}$ ($M=114.232\text{ kg/kmol}$), $M_{\text{air}}=28.97\text{ kg/kmol}$.
 
 - $a_{\text{th}}=8+18/4=12.5\text{ kmol O}_2/\text{kmol fuel}$
 - $\text{AF}_{\text{mol, th}}=4.76(12.5)=\boxed{59.5\text{ kmol air/kmol fuel}}$
@@ -99,14 +99,14 @@ Degree of polymerization and $\text{C}*3\text{S}$ hydration ($M*{\text{C}*3\text
 
 **3. Methane ($\text{CH}_4$) with $20\%$ excess air.** Given: $1\text{ kmol }\text{CH}_4$ ($M=16.043\text{ kg/kmol}$), $\text{EA}=0.20$.
 
-- $a_{\text{th}}=1+4/4=2.00\text{ kmol O}*2$; $a*{\text{act}}=1.20(2.00)=2.40\text{ kmol O}_2$
-- $n_{\text{N}*2}=3.76(2.40)=9.024\text{ kmol}$; $n*{\text{air, act}}=4.76(2.40)=11.424\text{ kmol}$
+- $a_{\text{th}}=1+4/4=2.00\text{ kmol O}_2$; $a_{\text{act}}=1.20(2.00)=2.40\text{ kmol O}_2$
+- $n_{\text{N}_2}=3.76(2.40)=9.024\text{ kmol}$; $n_{\text{air, act}}=4.76(2.40)=11.424\text{ kmol}$
 - $\text{AF}_{\text{mass, act}}=\dfrac{(11.424\text{ kmol})(28.97\text{ kg/kmol})}{16.043\text{ kg}}=\boxed{20.63\text{ kg air/kg CH}_4}$
 - $n_{\text{dry}}=1.00+0.40+9.024=10.424\text{ kmol}\implies \boxed{9.59\%\ \text{CO}_2,\ 3.84\%\ \text{O}_2,\ 86.57\%\ \text{N}_2}$
 
 **4. HHV to LHV for propane ($\text{C}_3\text{H}_8$).** Given: $\text{HHV}=50,350\text{ kJ/kg}$, $h_{fg}=2442\text{ kJ/kg}$, $M_{\text{C}_3\text{H}_8}=44.097\text{ kg/kmol}$.
 
-- $m_{\text{H}*2\text{O}}/m*{\text{fuel}}=(4\times 18.015)/44.097=1.6341\text{ kg H}_2\text{O/kg fuel}$
+- $m_{\text{H}_2\text{O}}/m_{\text{fuel}}=(4\times 18.015)/44.097=1.6341\text{ kg H}_2\text{O/kg fuel}$
 - $\text{LHV}=50,350-(1.6341)(2442)=\boxed{46,360\text{ kJ/kg}}$
 - $\overline{\text{LHV}}=(46,359.5\text{ kJ/kg})(44.097\text{ kg/kmol})=\boxed{2.044\times 10^6\text{ kJ/kmol}}$
 
@@ -128,15 +128,15 @@ Degree of polymerization and $\text{C}*3\text{S}$ hydration ($M*{\text{C}*3\text
 **7. Silicon doping and $\text{C}_3\text{S}$ hydration.** Given: $N_{\text{Si}}=5.00\times 10^{22}\text{ cm}^{-3}$, $N_d=1.00\times 10^{17}\text{ P cm}^{-3}$; $100.0\text{ g }\text{C}_3\text{S}$ ($M=228.314\text{ g/mol}$).
 
 - $\text{ppm}=\dfrac{1.00\times 10^{17}}{5.00\times 10^{22}}\times 10^6=\boxed{2.00\text{ ppm}}$; $\text{P}$ (Group V) $\implies \boxed{n\text{-type, }e^-\text{ majority}}$
-- $n_{\text{C}*3\text{S}}=100.0/228.314=0.4380\text{ mol}$; $n*{\text{H}_2\text{O}}=3(0.4380)=1.3140\text{ mol}$
+- $n_{\text{C}_3\text{S}}=100.0/228.314=0.4380\text{ mol}$; $n_{\text{H}_2\text{O}}=3(0.4380)=1.3140\text{ mol}$
 - $m_{\text{H}_2\text{O}}=(1.3140\text{ mol})(18.015\text{ g/mol})=\boxed{23.67\text{ g H}_2\text{O}}$; $w/c=\boxed{0.237}$
 
 ## 4. Traps
 
 - **Thermal stability:** Organic matter is unstable at very high temperatures and decomposes well below ceramic or metal melting points.
-- **Shared formulas:** Alkenes and cycloalkanes both follow $\text{C}*n\text{H}*{2n}$; alkynes and diolefins both follow $\text{C}*n\text{H}*{2n-2}$. Aromatic $\text{C}*n\text{H}*{2n-6}$ holds only for monocyclic alkylbenzenes ($n\ge 6$), not naphthalene ($\text{C}_{10}\text{H}_8$).
+- **Shared formulas:** Alkenes and cycloalkanes both follow $\text{C}_n\text{H}_{2n}$; alkynes and diolefins both follow $\text{C}_n\text{H}_{2n-2}$. Aromatic $\text{C}_n\text{H}_{2n-6}$ holds only for monocyclic alkylbenzenes ($n\ge 6$), not naphthalene ($\text{C}_{10}\text{H}_8$).
 - **Methylene chloride:** Correct formula is $\text{CH}_2\text{Cl}_2$; reject $\text{CH}_2\text{Cl}_3$ (carbon forms 4 bonds, not 5).
-- **State cutoffs:** Volatile light oils span $\text{C}*5\text{ to }\text{C}*{15}$; gasoline is the $\text{C}*5\text{ to }\text{C}*{12}$ subset.
+- **State cutoffs:** Volatile light oils span $\text{C}_5\text{ to }\text{C}_{15}$; gasoline is the $\text{C}_5\text{ to }\text{C}_{12}$ subset.
 - **Excess vs. theoretical air:** $120\%$ theoretical air is $20\%$ excess air ($\text{EA}=0.20$), never $120\%$ excess air.
 - **Orsat $\text{CO}$ and dry basis:** One mole of $\text{CO}$ carries $0.5\text{ mol O}_2$, not $1.0$. Restore $b\text{ kmol H}_2\text{O}$ before finding fuel $\text{H/C}$ or wet flue-gas mass.
 - **HHV vs. LHV:** $\text{HHV}>\text{LHV}$ (liquid vs. vapor water). Match $\text{kJ/kg}$ and $\text{kJ/kmol}$ units before subtracting $h_{fg}$.

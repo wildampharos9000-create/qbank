@@ -52,23 +52,23 @@ Full treatment, derivations, and every worked step: [[Boiler Water Treatment, De
 
 ## 2. Formulas
 
-**External RO and resin** ($Q$ in $\text{m}^3/\text{h}$, $C$ in $\text{mg/L}=10^{-3}\text{ kg/m}^3$, $\text{Cap}$ in $\text{kg CaCO}*3/\text{m}^3$): $$R = \frac{Q_p}{Q_f}, \qquad \text{SR} = 1 - \frac{C_p}{C_f}, \qquad C_r = \frac{Q_f C_f - Q_p C_p}{Q_r}, \qquad t*{\text{run}} = \frac{V_{\text{resin}}\cdot\text{Cap}}{Q_p C_p \times 10^{-3}}$$
+**External RO and resin** ($Q$ in $\text{m}^3/\text{h}$, $C$ in $\text{mg/L}=10^{-3}\text{ kg/m}^3$, $\text{Cap}$ in $\text{kg CaCO}_3/\text{m}^3$): $$R = \frac{Q_p}{Q_f}, \qquad \text{SR} = 1 - \frac{C_p}{C_f}, \qquad C_r = \frac{Q_f C_f - Q_p C_p}{Q_r}, \qquad t_{\text{run}} = \frac{V_{\text{resin}}\cdot\text{Cap}}{Q_p C_p \times 10^{-3}}$$
 
-**Deaerator balance and BFP elevation** ($\dot m$ in $\text{kg/s}$, $h$ in $\text{kJ/kg}$, heads in $\text{m}$; Henry's law $C_i = k_H(T)p_i$): $$\dot m_s = \frac{\dot m_{fw}(h_{f,\text{da}} - h_c) + \dot m_v(h_{g,\text{da}} - h_c)}{h_s - h_c}, \qquad \dot m_c = \dot m_{fw} + \dot m_v - \dot m_s$$ $$\text{NPSH}*A = Z*{\text{da}} - h_{\text{loss}} \ge \text{NPSH}*R + \Delta Z*{\text{margin}}$$ Saturated storage ($p_{\text{da}} = p_v$) makes the pressure-head margin zero.
+**Deaerator balance and BFP elevation** ($\dot m$ in $\text{kg/s}$, $h$ in $\text{kJ/kg}$, heads in $\text{m}$; Henry's law $C_i = k_H(T)p_i$): $$\dot m_s = \frac{\dot m_{fw}(h_{f,\text{da}} - h_c) + \dot m_v(h_{g,\text{da}} - h_c)}{h_s - h_c}, \qquad \dot m_c = \dot m_{fw} + \dot m_v - \dot m_s$$ $$\text{NPSH}_A = Z_{\text{da}} - h_{\text{loss}} \ge \text{NPSH}_R + \Delta Z_{\text{margin}}$$ Saturated storage ($p_{\text{da}} = p_v$) makes the pressure-head margin zero.
 
 ![[bwt-02-deaerator-cutaway-balance.webp|420]]
 *Pressurized spray-tray deaerator cutaway, control-volume balance, and BFP elevation $Z_{\text{da}}$.*
 
 **Scavenger stoichiometry:** $7.88\text{ mg Na}_2\text{SO}_3/\text{mg O}_2$ (forms $8.88\text{ mg Na}_2\text{SO}_4/\text{mg O}_2$); $1.00\text{ mg N}_2\text{H}_4/\text{mg O}_2$ (zero solids). Multiply by $(1+\text{excess})$.
 
-**Blowdown and efficiency penalty** ($\dot m$ in $\text{kg/h}$, $h, Q_h$ in $\text{kJ/kg}$, $\dot Q$ in $\text{kW}$): $$\text{COC}*{\text{gov}} = \min_i\left(\frac{C*{B,i}}{C_{F,i}}\right), \qquad b = \frac{1}{\text{COC}*{\text{gov}}}, \qquad \dot m*{bo} = \dot m_s\frac{b}{1-b} = \frac{\dot m_s}{\text{COC}*{\text{gov}}-1}$$ $$\dot Q*{bo} = \frac{\dot m_{bo}(h_{f,\text{drum}} - h_{fw})}{3{,}600}, \qquad \eta_{b,\text{useful}} = \frac{\dot m_s(h_s - h_{fw})}{\dot m_f Q_h}$$
+**Blowdown and efficiency penalty** ($\dot m$ in $\text{kg/h}$, $h, Q_h$ in $\text{kJ/kg}$, $\dot Q$ in $\text{kW}$): $$\text{COC}_{\text{gov}} = \min_i\left(\frac{C_{B,i}}{C_{F,i}}\right), \qquad b = \frac{1}{\text{COC}_{\text{gov}}}, \qquad \dot m_{bo} = \dot m_s\frac{b}{1-b} = \frac{\dot m_s}{\text{COC}_{\text{gov}}-1}$$ $$\dot Q_{bo} = \frac{\dot m_{bo}(h_{f,\text{drum}} - h_{fw})}{3{,}600}, \qquad \eta_{b,\text{useful}} = \frac{\dot m_s(h_s - h_{fw})}{\dot m_f Q_h}$$
 
 **Two-stage blowdown heat recovery** ($c_p$ in $\text{kJ/(kg}\cdot\text{K)}$, $N_{\text{hr}}$ in $\text{h/yr}$): $$x_f = \frac{h_{f,\text{drum}} - h_{f,\text{fl}}}{h_{fg,\text{fl}}}, \qquad \dot m_{\text{flash}} = x_f\dot m_{bo}, \qquad \dot m_{\text{drain}} = (1-x_f)\dot m_{bo}$$ $$\dot Q_{\text{rec}} = \frac{\dot m_{\text{flash}}(h_{g,\text{fl}} - h_{mu,\text{in}}) + \dot m_{\text{drain}}(h_{f,\text{fl}} - h_{\text{drain,out}})}{3{,}600}, \qquad \Delta m_{f,\text{yr}} = \frac{\dot Q_{\text{rec}}\times 3{,}600\times N_{\text{hr}}}{\eta_b Q_h}$$ Heat exchanger rise: $\dot Q_{\text{hx}} = \dot m_{mu}c_p(T_{mu,\text{out}} - T_{mu,\text{in}})/3{,}600$.
 
 ![[bwt-05-blowdown-heat-recovery-loop.webp|420]]
 *Two-stage continuous blowdown heat recovery: flash tank and counterflow heat exchanger.*
 
-**Carryover and attemperator spray** (turbine limits: $\text{SiO}*2 \le 20\text{ ppb}$, $\text{Na} \le 5$ to $10\text{ ppb}$, cation cond. $\le 0.2\ \mu\text{S/cm}$): $$C*{s,\text{total}} = (m_c + K)C_B, \qquad C_{s,\text{final}} = (1 - f_{\text{spray}})C_{s,\text{drum}} + f_{\text{spray}}C_{\text{spray}}$$
+**Carryover and attemperator spray** (turbine limits: $\text{SiO}_2 \le 20\text{ ppb}$, $\text{Na} \le 5$ to $10\text{ ppb}$, cation cond. $\le 0.2\ \mu\text{S/cm}$): $$C_{s,\text{total}} = (m_c + K)C_B, \qquad C_{s,\text{final}} = (1 - f_{\text{spray}})C_{s,\text{drum}} + f_{\text{spray}}C_{\text{spray}}$$
 
 ![[bwt-06-drum-internals-and-silica-volatility.webp|420]]
 *High-pressure steam drum internals and silica distribution ratio $K_{\text{SiO}_2}$ versus pressure.*
@@ -81,7 +81,7 @@ Full treatment, derivations, and every worked step: [[Boiler Water Treatment, De
 - $C_p = 320(1-0.975) = \boxed{8.00\text{ mg/L}}$; $C_r = [22.50(320)-18.0(8.00)]/4.50 = \boxed{1{,}568\text{ mg/L}}$
 - $t_{\text{run}} = (2.0\times 30.0)/(18.0\times 8.00\times 10^{-3}) = \boxed{416.7\text{ h}}$ ($17.36\text{ d}$; $40\times$ longer than $10.42\text{ h}$ without RO)
 
-**2. Deaerator balance and BFP head.** Given: $\dot m_{fw}=85.0\text{ kg/s}$, $\dot m_v=0.2125\text{ kg/s}$, $h_{f,\text{da}}=604.72$, $h_{g,\text{da}}=2{,}738.06$, $h_s=2{,}818.64$, $h_c=272.39\text{ kJ/kg}$, $\text{NPSH}*R=7.5\text{ m}$, $h*{\text{loss}}=1.8\text{ m}$, $\Delta Z=2.5\text{ m}$.
+**2. Deaerator balance and BFP head.** Given: $\dot m_{fw}=85.0\text{ kg/s}$, $\dot m_v=0.2125\text{ kg/s}$, $h_{f,\text{da}}=604.72$, $h_{g,\text{da}}=2{,}738.06$, $h_s=2{,}818.64$, $h_c=272.39\text{ kJ/kg}$, $\text{NPSH}_R=7.5\text{ m}$, $h_{\text{loss}}=1.8\text{ m}$, $\Delta Z=2.5\text{ m}$.
 
 - $\dot m_s = [85.0(604.72-272.39)+0.2125(2{,}738.06-272.39)]/(2{,}818.64-272.39) = \boxed{11.30\text{ kg/s}}$
 - $\dot m_c = 85.0 + 0.2125 - 11.30 = \boxed{73.91\text{ kg/s}}$
@@ -90,12 +90,12 @@ Full treatment, derivations, and every worked step: [[Boiler Water Treatment, De
 **3. Scavenger dosing.** Given: $\dot m_{fw}=50{,}000\text{ kg/h}$, $\text{O}_2=0.015\text{ mg/kg}$, $\text{Na}_2\text{SO}_3$ ($15\%$ excess, $r=7.878$), $\text{N}_2\text{H}_4$ ($20\%$ excess, $r=1.002$), $\text{COC}=20$.
 
 - $\dot m_{\text{O}_2} = 50{,}000(24)(0.015)(10^{-3}) = \boxed{18.00\text{ g/day}}$
-- $\text{Na}_2\text{SO}*3$: $0.015(7.878)(1.15) = \boxed{0.1359\text{ ppm}}$ ($\boxed{0.163\text{ kg/day}}$); $\Delta\text{TDS}*{\text{drum}} = 20[0.015(8.878)+0.015(7.878)(0.15)] = \boxed{3.02\text{ ppm}}$
+- $\text{Na}_2\text{SO}_3$: $0.015(7.878)(1.15) = \boxed{0.1359\text{ ppm}}$ ($\boxed{0.163\text{ kg/day}}$); $\Delta\text{TDS}_{\text{drum}} = 20[0.015(8.878)+0.015(7.878)(0.15)] = \boxed{3.02\text{ ppm}}$
 - $\text{N}_2\text{H}_4$: $0.015(1.002)(1.20) = \boxed{0.0180\text{ ppm}}$ ($\boxed{0.0216\text{ kg/day}}$); $\Delta\text{TDS} = \boxed{0\text{ ppm}}$
 
 **4. Multi-constraint blowdown.** Given: $\dot m_s=25{,}000\text{ kg/h}$, $h_s=3{,}261.36$, $h_{bo}=1{,}087.43$, $h_{fw}=548.92\text{ kJ/kg}$, $Q_h=42{,}500\text{ kJ/kg}$, $\eta_{\text{abs}}=0.86$; TDS $120/2{,}000$, $\text{SiO}_2$ $2.5/30$, Alk $35/400\text{ ppm}$.
 
-- $\text{COC}*{\text{TDS}}=16.67$, $\text{COC}*{\text{SiO}*2}=12.00$, $\text{COC}*{\text{Alk}}=400/35 = \boxed{11.43}$ (alkalinity governs, $b=8.75\%$)
+- $\text{COC}_{\text{TDS}}=16.67$, $\text{COC}_{\text{SiO}_2}=12.00$, $\text{COC}_{\text{Alk}}=400/35 = \boxed{11.43}$ (alkalinity governs, $b=8.75\%$)
 - $\dot m_{bo} = 25{,}000(0.0875)/(1-0.0875) = \boxed{2{,}397\text{ kg/h}}$; $\dot m_{fw} = \boxed{27{,}397\text{ kg/h}}$
 - $\dot Q_{bo} = 2{,}397.3(1{,}087.43-548.92)/3{,}600 = \boxed{358.6\text{ kW}}$; $\dot m_{f,bo} = 358.6(3{,}600)/(0.86\times 42{,}500) = \boxed{35.3\text{ kg/h}}$
 - $\dot Q_{\text{steam}} = 18{,}836.4\text{ kW}$; $\dot m_f = 1{,}890.6\text{ kg/h}$; $\eta_{b,\text{useful}} = 18{,}836.4(3{,}600)/(1{,}890.6\times 42{,}500) = \boxed{84.39\%}$
@@ -107,7 +107,7 @@ Full treatment, derivations, and every worked step: [[Boiler Water Treatment, De
 - $T_{mu,\text{out}} = 25.0 + 172.6(3{,}600)/(4{,}800\times 4.184) = \boxed{55.95\ ^\circ\text{C}}$; $\dot Q_{\text{rec}} = \boxed{613.3\text{ kW}}$ ($\eta_{\text{rec}}=\boxed{93.6\%}$)
 - $\Delta m_{f,\text{yr}} = 613.3(3{,}600)(8{,}000)/(0.85\times 42{,}500) = \boxed{488.9\text{ tonnes/yr}}$
 
-**6. Silica carryover and spray water.** Given: $\dot m_s=180{,}000\text{ kg/h}$ ($8{,}000\text{ h/yr}$), drum $\text{TDS}=60\text{ ppm}$, $\text{SiO}*2=1.8\text{ ppm}$, $m_c=0.0005$, $K*{\text{SiO}*2}=0.010$, $f*{\text{spray}}=0.04$.
+**6. Silica carryover and spray water.** Given: $\dot m_s=180{,}000\text{ kg/h}$ ($8{,}000\text{ h/yr}$), drum $\text{TDS}=60\text{ ppm}$, $\text{SiO}_2=1.8\text{ ppm}$, $m_c=0.0005$, $K_{\text{SiO}_2}=0.010$, $f_{\text{spray}}=0.04$.
 
 - $C_{s,\text{TDS,mech}} = 0.0005(60) = \boxed{30.0\text{ ppb}}$; $C_{s,\text{SiO}_2,\text{tot}} = (0.0005+0.010)(1.8) = \boxed{18.90\text{ ppb}}$ ($\le 20\text{ ppb}$, pass)
 - Pure spray ($0.05\text{ ppm}$): $C_{s,\text{final}} = 0.96(0.0300)+0.04(0.05) = \boxed{30.8\text{ ppb}}$ ($\boxed{44.4\text{ kg/yr}}$)
@@ -119,7 +119,7 @@ Full treatment, derivations, and every worked step: [[Boiler Water Treatment, De
 - **Single-impurity check:** Always compute COC for every listed impurity (TDS, silica, alkalinity) and pick the smallest COC.
 - **Zeolite TDS myth:** Sodium-zeolite swaps $\text{Ca}^{2+}$ and $\text{Mg}^{2+}$ for $\text{Na}^+$; TDS stays nearly constant and blowdown does not drop.
 - **Sulfite ceiling:** Above $6.2\text{ MPa}$ ($900\text{ psig}$), $\text{Na}_2\text{SO}_3$ decomposes into corrosive $\text{SO}_2$ and $\text{H}_2\text{S}$; use hydrazine or volatile organics.
-- **Deaerator NPSH pressure term:** Stored deaerator water is saturated ($p_{\text{da}} = p_v$), so static height $Z_{\text{da}}$ must supply all of $\text{NPSH}*R + h*{\text{loss}}$.
+- **Deaerator NPSH pressure term:** Stored deaerator water is saturated ($p_{\text{da}} = p_v$), so static height $Z_{\text{da}}$ must supply all of $\text{NPSH}_R + h_{\text{loss}}$.
 - **Feedline valve order:** Feed-stop valve sits closest to the boiler; feed-check valve sits upstream on the pump side.
 - **Bottom blowdown timing and routing:** Blow down at lightest load into a vented blowdown tank, never at peak load or into a CBD heat exchanger.
 - **Uncooled drum samples:** Cool salinometer-cock water to $\sim 25\ ^\circ\text{C}$ before testing; flashing inflates TDS and shifts pH.

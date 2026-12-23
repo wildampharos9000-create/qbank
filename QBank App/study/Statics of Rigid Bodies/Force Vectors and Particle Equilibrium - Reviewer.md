@@ -68,11 +68,11 @@ $$\mathbf{A}=A_x\mathbf{i}+A_y\mathbf{j}+A_z\mathbf{k},\qquad A=\sqrt{A_x^2+A_y^
 
 $$\mathbf{u}_A=\frac{\mathbf{A}}{A}=\cos\alpha,\mathbf{i}+\cos\beta,\mathbf{j}+\cos\gamma,\mathbf{k},\qquad \cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$$
 
-$$\mathbf{r}*{AB}=(x_B-x_A)\mathbf{i}+(y_B-y_A)\mathbf{j}+(z_B-z_A)\mathbf{k},\qquad \mathbf{F}=F\frac{\mathbf{r}*{AB}}{r_{AB}}$$
+$$\mathbf{r}_{AB}=(x_B-x_A)\mathbf{i}+(y_B-y_A)\mathbf{j}+(z_B-z_A)\mathbf{k},\qquad \mathbf{F}=F\frac{\mathbf{r}_{AB}}{r_{AB}}$$
 
 $$\mathbf{A}\cdot\mathbf{B}=A_xB_x+A_yB_y+A_zB_z=AB\cos\theta$$
 
-$$A_a=\mathbf{A}\cdot\mathbf{u}_a,\qquad \mathbf{A}_a=A_a\mathbf{u}*a,\qquad A*\perp=\sqrt{A^2-A_a^2}$$
+$$A_a=\mathbf{A}\cdot\mathbf{u}_a,\qquad \mathbf{A}_a=A_a\mathbf{u}_a,\qquad A_\perp=\sqrt{A^2-A_a^2}$$
 
 - Orthogonal test: $\mathbf{A}\cdot\mathbf{B}=0$ (nonzero vectors) means $\theta=90^\circ$.
 - Scalar triple product: $(\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}=\det[\mathbf{A};\mathbf{B};\mathbf{C}]$.
@@ -111,7 +111,7 @@ Given: (a) $30\angle0^\circ, 45\angle30^\circ, 60\angle60^\circ, 75\angle90^\cir
 
 ### 4. 3D Cables, Projection & Triple Product (Hibbeler Ex. 2.12, 2.15a; Day 19 Lec #4)
 
-Given: (a) $F_{AB}=100\ \text{N}$ to $B(4,0,0)\ \text{m}$, $F_{AC}=120\ \text{N}$ to $C(4,2,0)\ \text{m}$ from $A(0,0,4)\ \text{m}$; (b) $\mathbf{F}=300\mathbf{j}\ \text{N}$ onto $B(2,6,3)\ \text{m}$; (c) $\mathbf{A}=(3,2,0),\mathbf{B}=(2,3,1),\mathbf{C}=(5,0,2)$. $$\mathbf{F}*{AB}=100\left(\frac{4\mathbf{i}-4\mathbf{k}}{\sqrt{32}}\right)={70.71\mathbf{i}-70.71\mathbf{k}}\ \text{N},\quad \mathbf{F}*{AC}=120\left(\frac{4\mathbf{i}+2\mathbf{j}-4\mathbf{k}}{6}\right)={80\mathbf{i}+40\mathbf{j}-80\mathbf{k}}\ \text{N}$$ $$\mathbf{F}*R=\boxed{{150.7\mathbf{i}+40.0\mathbf{j}-150.7\mathbf{k}}\ \text{N}},\quad |\mathbf{F}R|=\boxed{216.9\ \text{N}}$$ $$(\text{b})\ F{AB}=(300\ \text{N})\left(\frac{6}{7}\right)=\boxed{257.1\ \text{N}},\quad F*\perp=\sqrt{300^2-257.14^2}=\boxed{154.5\ \text{N}}$$ $$(\text{c})\ \mathbf{A}\times\mathbf{B}=2\mathbf{i}-3\mathbf{j}+5\mathbf{k},\quad (\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}=(2)(5)+(-3)(0)+(5)(2)=\boxed{20}$$
+Given: (a) $F_{AB}=100\ \text{N}$ to $B(4,0,0)\ \text{m}$, $F_{AC}=120\ \text{N}$ to $C(4,2,0)\ \text{m}$ from $A(0,0,4)\ \text{m}$; (b) $\mathbf{F}=300\mathbf{j}\ \text{N}$ onto $B(2,6,3)\ \text{m}$; (c) $\mathbf{A}=(3,2,0),\mathbf{B}=(2,3,1),\mathbf{C}=(5,0,2)$. $$\mathbf{F}_{AB}=100\left(\frac{4\mathbf{i}-4\mathbf{k}}{\sqrt{32}}\right)={70.71\mathbf{i}-70.71\mathbf{k}}\ \text{N},\quad \mathbf{F}_{AC}=120\left(\frac{4\mathbf{i}+2\mathbf{j}-4\mathbf{k}}{6}\right)={80\mathbf{i}+40\mathbf{j}-80\mathbf{k}}\ \text{N}$$ $$\mathbf{F}_R=\boxed{{150.7\mathbf{i}+40.0\mathbf{j}-150.7\mathbf{k}}\ \text{N}},\quad |\mathbf{F}R|=\boxed{216.9\ \text{N}}$$ $$(\text{b})\ F{AB}=(300\ \text{N})\left(\frac{6}{7}\right)=\boxed{257.1\ \text{N}},\quad F_\perp=\sqrt{300^2-257.14^2}=\boxed{154.5\ \text{N}}$$ $$(\text{c})\ \mathbf{A}\times\mathbf{B}=2\mathbf{i}-3\mathbf{j}+5\mathbf{k},\quad (\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}=(2)(5)+(-3)(0)+(5)(2)=\boxed{20}$$
 
 ### 5. 2D Equilibrium: Spring, Rope & Spheres (Hibbeler Ex. 3.4; Day 19 Lec #9, #11)
 

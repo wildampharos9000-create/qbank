@@ -56,7 +56,7 @@ Full treatment, derivations and every worked step: [[Hydraulic Turbines]].
 
 **Euler head and velocity triangles**
 
-- Blade speed $u=\pi DN/60$; $\vec{V}=\vec{u}+\vec{V}*r$; whirl $V_u=u+V_f\cot\beta$ ($\beta$ from direction of $u$). $$H_e=\frac{u_1V*{u1}-u_2V_{u2}}{g}, \qquad e_h=\frac{H_e}{h}, \qquad R=1-\frac{V_1^2-V_2^2}{2gH_e}$$
+- Blade speed $u=\pi DN/60$; $\vec{V}=\vec{u}+\vec{V}_r$; whirl $V_u=u+V_f\cot\beta$ ($\beta$ from direction of $u$). $$H_e=\frac{u_1V_{u1}-u_2V_{u2}}{g}, \qquad e_h=\frac{H_e}{h}, \qquad R=1-\frac{V_1^2-V_2^2}{2gH_e}$$
 - Best outlet has zero whirl ($V_{u2}=0$), giving $H_e=u_1V_{u1}/g$.
 
 ![[5.4-02-euler-velocity-triangles.png|420]]

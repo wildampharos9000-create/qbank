@@ -27,7 +27,7 @@ Full treatment, derivations, and all 18 worked examples: [[Kinetics, work-energy
 ## 1. Terms
 
 - **Kinetics:** Relates unbalanced external forces on a body to its acceleration, velocity, or momentum.
-- **Reversed effective force (REF):** Inertia vector $\mathbf{F}*{\text{REF}}=-m\mathbf{a}=-(W/g)\mathbf{a}$ drawn opposite to acceleration for dynamic equilibrium ($\sum\mathbf{F}+\mathbf{F}*{\text{REF}}=\mathbf{0}$).
+- **Reversed effective force (REF):** Inertia vector $\mathbf{F}_{\text{REF}}=-m\mathbf{a}=-(W/g)\mathbf{a}$ drawn opposite to acceleration for dynamic equilibrium ($\sum\mathbf{F}+\mathbf{F}_{\text{REF}}=\mathbf{0}$).
 - **Centripetal vs. centrifugal force:** Centripetal is the real inward net force ($\sum F_n=mv^2/\rho$). Centrifugal ($F_c=mv^2/\rho=mr\omega^2$) is its outward REF.
 - **Work ($U_{1\to 2}$):** Scalar integral $\int\mathbf{F}\cdot d\mathbf{r}$; $W$ is reserved for weight ($mg$).
 - **Mass moment of inertia ($I$):** Rotational resistance $\int r^2,dm=mk^2$; **radius of gyration** $k=\sqrt{I/m}$.
@@ -47,7 +47,7 @@ Full treatment, derivations, and all 18 worked examples: [[Kinetics, work-energy
 
 $$\sum F_x=ma_x,\quad \sum F_y=ma_y,\quad \sum F_z=ma_z,\quad F_{\text{REF}}=ma=\frac{W}{g}a$$
 
-Units: SI $g=9.81\ \text{m/s}^2$, $\text{N}$, $\text{kg}$; English $g=32.2\ \text{ft/s}^2$, $\text{lb}*f$, $m=W/g$ ($\text{slug}$). System mass center: $\sum\mathbf{F}*{\text{ext}}=m_{\text{tot}}\mathbf{a}_G$.
+Units: SI $g=9.81\ \text{m/s}^2$, $\text{N}$, $\text{kg}$; English $g=32.2\ \text{ft/s}^2$, $\text{lb}_f$, $m=W/g$ ($\text{slug}$). System mass center: $\sum\mathbf{F}_{\text{ext}}=m_{\text{tot}}\mathbf{a}_G$.
 
 ![[dyn-2-01-fbd-kinetic-diagram-pulley.webp|420]]
 *Rough $30^\circ$ incline FBD with REF and coupled two-block pulley-constraint FBD (Examples 2 and 3).*
@@ -85,11 +85,11 @@ Power and efficiency: $P=Fv\cos\theta=2\pi\tau N_{\text{rps}}=\gamma QH$, $\eta=
 
 ### Impulse, impact, fluid jets, and angular momentum
 
-$$m\mathbf{v}*1+\sum\int*{t_1}^{t_2}\mathbf{F},dt=m\mathbf{v}*2,\qquad e=\frac{(v*{B2})*n-(v*{A2})*n}{(v*{A1})*n-(v*{B1})_n}$$
+$$m\mathbf{v}_1+\sum\int_{t_1}^{t_2}\mathbf{F},dt=m\mathbf{v}_2,\qquad e=\frac{(v_{B2})_n-(v_{A2})_n}{(v_{A1})_n-(v_{B1})_n}$$
 
-Smooth 2D oblique impact: $(v_{A2})*t=(v*{A1})*t$, $(v*{B2})*t=(v*{B1})_t$; apply momentum conservation and $e$ along $n$ only.
+Smooth 2D oblique impact: $(v_{A2})_t=(v_{A1})_t$, $(v_{B2})_t=(v_{B1})_t$; apply momentum conservation and $e$ along $n$ only.
 
-Fluid jet on vane: $\mathbf{F}*{\text{on vane}}=\dot{m}(\mathbf{v}*{\text{in}}-\mathbf{v}_{\text{out}})$, with $\dot{m}=\rho A(v_j-u)$ for a single moving vane and $\dot{m}=\rho A v_j$ for a Pelton bucket series.
+Fluid jet on vane: $\mathbf{F}_{\text{on vane}}=\dot{m}(\mathbf{v}_{\text{in}}-\mathbf{v}_{\text{out}})$, with $\dot{m}=\rho A(v_j-u)$ for a single moving vane and $\dot{m}=\rho A v_j$ for a Pelton bucket series.
 
 ![[dyn-2-05-oblique-impact-geometry.webp|420]]
 *2D oblique impact decomposed along line of impact ($n$) and contact plane ($t$) (Example 15).*
@@ -111,9 +111,9 @@ Angular momentum: $\mathbf{H}_O=\mathbf{r}\times m\mathbf{v}$, $\sum\mathbf{M}_O
 
 **5. Spring-launched collar on loop (Ex. 12).** $m=2.0\ \text{kg}$, $k=800\ \text{N/m}$, $\delta=0.40\ \text{m}$, $R=0.80\ \text{m}$. $$V_{e1}=\frac{1}{2}(800)(0.40)^2=64.00\ \text{J},\quad V_{g2}=(2.0)(9.81)(1.60)=31.392\ \text{J}$$ $$T_2=64.00-31.392=32.608\ \text{J}\implies v_{\text{top}}=\sqrt{\frac{2(32.608)}{2.0}}=\boxed{5.71\ \text{m/s}}$$ $$N_{\text{top}}=\frac{(2.0)(5.710)^2}{0.80}-(2.0)(9.81)=81.52-19.62=\boxed{61.9\ \text{N}}$$
 
-**6. 2D oblique impact (Ex. 15).** $m_A=2.0\ \text{kg}$, $v_{A1}=6.0\ \text{m/s}$ at $30^\circ$; $m_B=3.0\ \text{kg}$, $v_{B1}=4.0\ \text{m/s}$ at $120^\circ$; $e=0.75$. $$(v_{A1})*n=5.196,\ (v*{A1})*t=3.000,\ (v*{B1})*n=-2.000,\ (v*{B1})*t=3.464\ \text{m/s}$$ $$2(v*{A2})*n+3(v*{B2})*n=4.392,\quad (v*{B2})*n-(v*{A2})*n=0.75[5.196-(-2.000)]=5.397$$ $$(v*{A2})*n=-2.360\ \text{m/s},\quad (v*{B2})*n=+3.037\ \text{m/s}$$ $$v*{A2}=\boxed{3.82\ \text{m/s}\ @\ 128.2^\circ},\quad v_{B2}=\boxed{4.61\ \text{m/s}\ @\ 48.8^\circ}$$ $$T_1=60.00\ \text{J},\ T_2=46.41\ \text{J}\implies\text{loss}=\boxed{13.59\ \text{J}\ (22.7\%)}$$
+**6. 2D oblique impact (Ex. 15).** $m_A=2.0\ \text{kg}$, $v_{A1}=6.0\ \text{m/s}$ at $30^\circ$; $m_B=3.0\ \text{kg}$, $v_{B1}=4.0\ \text{m/s}$ at $120^\circ$; $e=0.75$. $$(v_{A1})_n=5.196,\ (v_{A1})_t=3.000,\ (v_{B1})_n=-2.000,\ (v_{B1})_t=3.464\ \text{m/s}$$ $$2(v_{A2})_n+3(v_{B2})_n=4.392,\quad (v_{B2})_n-(v_{A2})_n=0.75[5.196-(-2.000)]=5.397$$ $$(v_{A2})_n=-2.360\ \text{m/s},\quad (v_{B2})_n=+3.037\ \text{m/s}$$ $$v_{A2}=\boxed{3.82\ \text{m/s}\ @\ 128.2^\circ},\quad v_{B2}=\boxed{4.61\ \text{m/s}\ @\ 48.8^\circ}$$ $$T_1=60.00\ \text{J},\ T_2=46.41\ \text{J}\implies\text{loss}=\boxed{13.59\ \text{J}\ (22.7\%)}$$
 
-**7. Water jet on curved vane (Ex. 16).** $\rho=1{,}000\ \text{kg/m}^3$, $A=0.0020\ \text{m}^2$, $v_j=20\ \text{m/s}$, $60^\circ$ up; $u=5.0\ \text{m/s}$. $$\dot{m}=(1{,}000)(0.0020)(20)=40.0\ \text{kg/s}$$ $$F_x=40.0(20-20\cos 60^\circ)=\boxed{400\ \text{N}},\quad F_y=40.0(0-20\sin 60^\circ)=\boxed{-693\ \text{N}}$$ $$v_{\text{rel}}=20-5.0=15.0\ \text{m/s},\quad \dot{m}*{\text{rel}}=(1{,}000)(0.0020)(15.0)=30.0\ \text{kg/s}$$ $$F*{x,\text{moving}}=(30.0)(15.0)(1-\cos 60^\circ)=\boxed{225\ \text{N}},\quad P=(225)(5.0)=\boxed{1.125\ \text{kW}}$$
+**7. Water jet on curved vane (Ex. 16).** $\rho=1{,}000\ \text{kg/m}^3$, $A=0.0020\ \text{m}^2$, $v_j=20\ \text{m/s}$, $60^\circ$ up; $u=5.0\ \text{m/s}$. $$\dot{m}=(1{,}000)(0.0020)(20)=40.0\ \text{kg/s}$$ $$F_x=40.0(20-20\cos 60^\circ)=\boxed{400\ \text{N}},\quad F_y=40.0(0-20\sin 60^\circ)=\boxed{-693\ \text{N}}$$ $$v_{\text{rel}}=20-5.0=15.0\ \text{m/s},\quad \dot{m}_{\text{rel}}=(1{,}000)(0.0020)(15.0)=30.0\ \text{kg/s}$$ $$F_{x,\text{moving}}=(30.0)(15.0)(1-\cos 60^\circ)=\boxed{225\ \text{N}},\quad P=(225)(5.0)=\boxed{1.125\ \text{kW}}$$
 
 ## 4. Traps
 

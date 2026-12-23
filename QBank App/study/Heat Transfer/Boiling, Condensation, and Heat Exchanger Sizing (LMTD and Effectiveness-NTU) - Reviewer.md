@@ -61,17 +61,17 @@ Full treatment, derivations, and every worked step: [[Boiling, Condensation, and
 
 ### Boiling
 
-- **Rohsenow nucleate boiling** (properties at $T_{\text{sat}}$; $n=1.0$ water, $1.7$ others; $\sigma$ in $\text{N/m}$): $$q''*{\text{nucleate}}=\mu_f h*{fg}\left[\frac{g(\rho_f-\rho_g)}{\sigma}\right]^{1/2}\left[\frac{c_{pf}(T_s-T_{\text{sat}})}{C_{sf}h_{fg}Pr_f^n}\right]^3$$
+- **Rohsenow nucleate boiling** (properties at $T_{\text{sat}}$; $n=1.0$ water, $1.7$ others; $\sigma$ in $\text{N/m}$): $$q''_{\text{nucleate}}=\mu_f h_{fg}\left[\frac{g(\rho_f-\rho_g)}{\sigma}\right]^{1/2}\left[\frac{c_{pf}(T_s-T_{\text{sat}})}{C_{sf}h_{fg}Pr_f^n}\right]^3$$
 - **Simplified water pool boiling ($1,\text{atm}$, $h$ in $\text{W/m}^2\cdot{}^\circ\text{C}$, $\Delta T_e$ in $^\circ\text{C}$):**
   - Horizontal: $h=1042(\Delta T_e)^{1/3}$ ($q''<16,\text{kW/m}^2$); $h=5.56(\Delta T_e)^3$ ($16<q''<240,\text{kW/m}^2$).
   - Vertical: $h=537(\Delta T_e)^{1/7}$ ($q''<3,\text{kW/m}^2$); $h=7.96(\Delta T_e)^3$ ($3<q''<63,\text{kW/m}^2$).
 - **Pressure scaling ($p_1=0.101325,\text{MPa}$):** $h_p=h_1(p/p_1)^{0.4}$.
-- **Zuber CHF** (large horizontal plate, $C_{cr}=0.131$): $q''*{\max}=0.131,h*{fg}[\sigma g\rho_g^2(\rho_f-\rho_g)]^{1/4}$.
+- **Zuber CHF** (large horizontal plate, $C_{cr}=0.131$): $q''_{\max}=0.131,h_{fg}[\sigma g\rho_g^2(\rho_f-\rho_g)]^{1/4}$.
 - **Water flow boiling in smooth tubes** ($0.5$ to $14,\text{MPa}$, $p$ in $\text{MPa}$): $h=2.54(\Delta T_e)^3 e^{p/1.551}$.
 
 ### Condensation
 
-Evaluate $\rho_f,\mu_f,k_f$ at $T_f=(T_{\text{sat}}+T_s)/2$ and $h_{fg}$ at $T_{\text{sat}}$ (subcooling: $h'*{fg}=h*{fg}+0.68,c_{pf}(T_{\text{sat}}-T_s)$; if $\rho_f\gg\rho_g$, $\rho_f(\rho_f-\rho_g)\approx\rho_f^2$).
+Evaluate $\rho_f,\mu_f,k_f$ at $T_f=(T_{\text{sat}}+T_s)/2$ and $h_{fg}$ at $T_{\text{sat}}$ (subcooling: $h'_{fg}=h_{fg}+0.68,c_{pf}(T_{\text{sat}}-T_s)$; if $\rho_f\gg\rho_g$, $\rho_f(\rho_f-\rho_g)\approx\rho_f^2$).
 
 - **Vertical plate/cylinder ($Re_f<1800$; McAdams wavy uses $1.13$):** $$\bar h_{\text{vert}}=0.943\left[\frac{\rho_f(\rho_f-\rho_g)g h_{fg}k_f^3}{\mu_f L(T_{\text{sat}}-T_s)}\right]^{1/4}$$
 - **Horizontal cylinder ($D$) and $N$-tier bank** (Holman uses $0.725$; Çengel uses $0.729$): $$\bar h_{\text{horiz},N}=0.729\left[\frac{\rho_f(\rho_f-\rho_g)g h_{fg}k_f^3}{\mu_f(ND)(T_{\text{sat}}-T_s)}\right]^{1/4}=\frac{\bar h_{\text{horiz},1}}{N^{1/4}}$$
@@ -80,7 +80,7 @@ Evaluate $\rho_f,\mu_f,k_f$ at $T_f=(T_{\text{sat}}+T_s)/2$ and $h_{fg}$ at $T_{
 
 ### Overall coefficient $U$ and LMTD
 
-- **Five-resistance cylindrical wall** ($A_i=\pi D_i L$, $A_o=\pi D_o L$, $U_i A_i=U_o A_o=1/R_{\text{total}}$): $$R_{\text{total}}=\frac{1}{U_i A_i}=\frac{1}{U_o A_o}=\frac{1}{h_i A_i}+\frac{R''*{f,i}}{A_i}+\frac{\ln(D_o/D_i)}{2\pi k L}+\frac{R''*{f,o}}{A_o}+\frac{1}{h_o A_o}$$ Thin, high-$k$ wall: $1/U\approx 1/h_i+R''*{f,i}+R''*{f,o}+1/h_o$.
+- **Five-resistance cylindrical wall** ($A_i=\pi D_i L$, $A_o=\pi D_o L$, $U_i A_i=U_o A_o=1/R_{\text{total}}$): $$R_{\text{total}}=\frac{1}{U_i A_i}=\frac{1}{U_o A_o}=\frac{1}{h_i A_i}+\frac{R''_{f,i}}{A_i}+\frac{\ln(D_o/D_i)}{2\pi k L}+\frac{R''_{f,o}}{A_o}+\frac{1}{h_o A_o}$$ Thin, high-$k$ wall: $1/U\approx 1/h_i+R''_{f,i}+R''_{f,o}+1/h_o$.
 - **Energy balances:** $\dot Q=C_h(T_{h,i}-T_{h,o})=C_c(T_{c,o}-T_{c,i})$, or $\dot Q=\dot m h_{fg}$.
 - **LMTD rate equation** ($F=1$ for pure counterflow, condensers, boilers; keep $F\ge 0.75$): $$\dot Q=UA_s F\Delta T_{lm,\text{cf}},\qquad \Delta T_{lm}=\frac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$$ Parallel: $\Delta T_1=T_{h,i}-T_{c,i}$, $\Delta T_2=T_{h,o}-T_{c,o}$. Counterflow: $\Delta T_1=T_{h,i}-T_{c,o}$, $\Delta T_2=T_{h,o}-T_{c,i}$ (if $\Delta T_1=\Delta T_2$, $\Delta T_{lm}=\Delta T_1$). Chart parameters ($T$ shell, $t$ tube): $P=(t_2-t_1)/(T_1-t_1)$, $R=(T_1-T_2)/(t_2-t_1)$.
 
@@ -116,7 +116,7 @@ $$\dot Q_{\max}=C_{\min}(T_{h,i}-T_{c,i}),\quad \varepsilon=\frac{\dot Q}{\dot Q
 - $\dot Q/L=(12{,}609)(3.990)(2)=\boxed{100.6,\text{kW/m}}$
 - $\dot m/L=(100{,}610,\text{J/(s}\cdot\text{m)})/(2.255\times 10^6,\text{J/kg})=\boxed{160.6,\text{kg/(h}\cdot\text{m)}}$
 
-**3. Overall $U_i$ and $U_o$ with fouling (per meter of tube)** Given: $D_i=0.015,\text{m}$, $D_o=0.019,\text{m}$, $k=15.1,\text{W/(m}\cdot{}^\circ\text{C)}$, $h_i=800$, $h_o=1200,\text{W/m}^2\cdot{}^\circ\text{C}$, $R''*{f,i}=0.0004$, $R''*{f,o}=0.0001,\text{m}^2\cdot{}^\circ\text{C/W}$, $L=1,\text{m}$.
+**3. Overall $U_i$ and $U_o$ with fouling (per meter of tube)** Given: $D_i=0.015,\text{m}$, $D_o=0.019,\text{m}$, $k=15.1,\text{W/(m}\cdot{}^\circ\text{C)}$, $h_i=800$, $h_o=1200,\text{W/m}^2\cdot{}^\circ\text{C}$, $R''_{f,i}=0.0004$, $R''_{f,o}=0.0001,\text{m}^2\cdot{}^\circ\text{C/W}$, $L=1,\text{m}$.
 
 - $A_i=\pi(0.015)=0.04712,\text{m}^2$, $A_o=\pi(0.019)=0.05969,\text{m}^2$
 - $R_i=1/(800\times 0.04712)=0.02653$, $R_{f,i}=0.0004/0.04712=0.00849,^\circ\text{C/W}$

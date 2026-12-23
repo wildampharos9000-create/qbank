@@ -84,9 +84,9 @@ $$h_a = \frac{\ell}{g}\frac{A}{a}\omega^2 r\cos\theta, \qquad h_{a,\max} = \frac
 
 $$h_f = \frac{f\ell}{d_p}\frac{v_p^2}{2g}, \qquad v_p = \frac{A}{a}r\omega\sin\theta \ (\text{peaks at }\theta=90^\circ)$$
 
-$$\text{NPSH}*A = \frac{p_0 - p_v}{\gamma} + z_s - h*{f,s} - h_{a,s}$$
+$$\text{NPSH}_A = \frac{p_0 - p_v}{\gamma} + z_s - h_{f,s} - h_{a,s}$$
 
-Here $z_s < 0$ for a lift; for a boiling liquid in a closed tank, $p_0 = p_v$ so $\text{NPSH}*A = z_s - h*{f,s}$ (no $h_{a,s}$ for rotary pumps).
+Here $z_s < 0$ for a lift; for a boiling liquid in a closed tank, $p_0 = p_v$ so $\text{NPSH}_A = z_s - h_{f,s}$ (no $h_{a,s}$ for rotary pumps).
 
 ![[5.3-05-air-vessel.png|420]]
 *Air vessel storing excess stroke volume (left) and shortening the accelerated suction pipe to $\ell_1$ (right).*

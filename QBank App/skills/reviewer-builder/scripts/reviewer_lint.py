@@ -82,6 +82,13 @@ def lint(path, notes, files):
         if t2.count('$') % 2:
             errs.append(f'odd $ count: {l[:70]}')
             break
+    for i, l in enumerate(body.split('\n'), 1):
+        parts = re.sub(r'(?<!\\)\$\$', '', l).replace('\\$', '').split('$')
+        for idx in range(1, len(parts) - 1, 2):
+            seg = re.sub(r'\^\*?|\{\*\}|\\ast|\\star', '', parts[idx])
+            if re.search(r'(?<!\^)(?<!\{)(?<=[A-Za-z0-9}\])\'|])\*(?=\{|\\(?:text|log|ln|lim|max|min|infty|parallel|perp|Delta|theta|rho|phi))', seg):
+                errs.append(f'L{i}: corrupted "*" subscript in math (expected "_"): ${parts[idx][:70]}$')
+                break
     if re.search(r'[\x08\x0c]', s):
         errs.append('control character in text (TeX written from a non-raw Python string?)')
 

@@ -41,24 +41,24 @@ Full treatment, derivations, and every worked step: [[Single-Phase and Three-Pha
 
 ## 2. Formulas
 
-**EMF, ideal ratios, and no-load** ($f$ Hz, $\Phi_m$ Wb, $B_m$ T, $A_c$ $\text{m}^2$, $P_0$ W): $$E=4.44fN\Phi_m=4.44fNB_mA_c,\quad a=\frac{N_1}{N_2}=\frac{V_1}{V_2}=\frac{I_2}{I_1},\quad \mathbf{Z}*2'=a^2\mathbf{Z}2$$ $$I_w=I_0\cos\phi_0=\frac{P_0}{V_1},\quad I\mu=\sqrt{I_0^2-I_w^2},\quad R_c=\frac{V*{oc}^2}{P_{oc}},\quad X_m=\frac{V_{oc}}{I_{oc}\sin\phi_0}$$
+**EMF, ideal ratios, and no-load** ($f$ Hz, $\Phi_m$ Wb, $B_m$ T, $A_c$ $\text{m}^2$, $P_0$ W): $$E=4.44fN\Phi_m=4.44fNB_mA_c,\quad a=\frac{N_1}{N_2}=\frac{V_1}{V_2}=\frac{I_2}{I_1},\quad \mathbf{Z}_2'=a^2\mathbf{Z}2$$ $$I_w=I_0\cos\phi_0=\frac{P_0}{V_1},\quad I\mu=\sqrt{I_0^2-I_w^2},\quad R_c=\frac{V_{oc}^2}{P_{oc}},\quad X_m=\frac{V_{oc}}{I_{oc}\sin\phi_0}$$
 
 **Equivalent circuit, SC test, and per-unit** ($R,X,Z$ $\Omega$, $I$ A, $V$ V): $$R_{e1}=R_1+a^2R_2,\quad X_{e1}=X_1+a^2X_2,\quad Z_{e2}=Z_{e1}/a^2$$ $$Z_e=\frac{V_{sc}}{I_{sc}},\quad R_e=\frac{P_{sc}}{I_{sc}^2},\quad X_e=\sqrt{Z_e^2-R_e^2},\quad P_{\text{cu,FL}}=P_{sc}\left(\frac{I_{\text{FL}}}{I_{sc}}\right)^2$$ $$\%R=\frac{I_1R_{e1}}{V_1}\times100\%,\quad \%Z=\sqrt{(\%R)^2+(\%X)^2},\quad I_{\text{fault}}=\frac{I_{\text{FL}}}{Z_{\text{pu}}}$$
 
 ![[tx-02-equivalent-circuit-oc-sc.webp|420]]
 *Approximate LV-referred equivalent circuit and OC/SC test summary. Theraja Ch. 32, pp. 1146-1152.*
 
-**Voltage regulation** ($x=S/S_{\text{rated}}$, $+$ lag, $-$ lead): $$\Delta V_2\approx I_2(R_{e2}\cos\phi_2\pm X_{e2}\sin\phi_2),\quad \text{VR}\approx x(\%R\cos\phi\pm\%X\sin\phi)$$ $$\text{VR}*{\max}=\%Z\text{ at }\tan\phi*{\text{lag}}=X_e/R_e,\quad \text{VR}=0\text{ at }\tan\phi_{\text{lead}}=R_e/X_e$$
+**Voltage regulation** ($x=S/S_{\text{rated}}$, $+$ lag, $-$ lead): $$\Delta V_2\approx I_2(R_{e2}\cos\phi_2\pm X_{e2}\sin\phi_2),\quad \text{VR}\approx x(\%R\cos\phi\pm\%X\sin\phi)$$ $$\text{VR}_{\max}=\%Z\text{ at }\tan\phi_{\text{lag}}=X_e/R_e,\quad \text{VR}=0\text{ at }\tan\phi_{\text{lead}}=R_e/X_e$$
 
 ![[tx-03-phasor-and-regulation-vs-pf.webp|420]]
 *Lagging-PF phasor projection and regulation vs. load phase angle. Theraja Ch. 32, pp. 1140-1142.*
 
-**Losses and efficiency** ($P$ W/kW, $S$ VA/kVA, $t_k$ h): $$P_i=P_h+P_e=Af+Bf^2\quad(\text{constant }V/f)$$ $$\eta=\frac{xS_{\text{rated}}\cos\phi}{xS_{\text{rated}}\cos\phi+P_i+x^2P_{\text{cu,FL}}}\times100\%,\quad x_{\max}=\sqrt{\frac{P_i}{P_{\text{cu,FL}}}},\quad \eta_{\max}=\frac{S_{\max}\cos\phi}{S_{\max}\cos\phi+2P_i}\times100\%$$ $$\eta_{\text{all-day}}=\frac{\sum P_kt_k}{\sum P_kt_k+24P_i+\sum x_k^2P_{\text{cu,FL}}t_k}\times100\%,\quad x_k=\frac{P_k/\text{PF}*k}{S*{\text{rated}}}$$
+**Losses and efficiency** ($P$ W/kW, $S$ VA/kVA, $t_k$ h): $$P_i=P_h+P_e=Af+Bf^2\quad(\text{constant }V/f)$$ $$\eta=\frac{xS_{\text{rated}}\cos\phi}{xS_{\text{rated}}\cos\phi+P_i+x^2P_{\text{cu,FL}}}\times100\%,\quad x_{\max}=\sqrt{\frac{P_i}{P_{\text{cu,FL}}}},\quad \eta_{\max}=\frac{S_{\max}\cos\phi}{S_{\max}\cos\phi+2P_i}\times100\%$$ $$\eta_{\text{all-day}}=\frac{\sum P_kt_k}{\sum P_kt_k+24P_i+\sum x_k^2P_{\text{cu,FL}}t_k}\times100\%,\quad x_k=\frac{P_k/\text{PF}_k}{S_{\text{rated}}}$$
 
 ![[tx-04-losses-and-efficiency-curves.webp|420]]
 *Efficiency vs. fractional load and 24-hour energy-loss breakdown. Theraja Ch. 32, pp. 1170-1182.*
 
-**Autotransformer, parallel sharing, and open-delta** ($V_H>V_L$ V): $$S_{\text{auto}}=S_{2\text{w}}\frac{V_H}{V_H-V_L},\quad S_{\text{cond}}=\frac{V_L}{V_H}S_{\text{auto}},\quad S_{\text{ind}}=S_{2\text{w}},\quad \text{Cu saving}=\frac{V_L}{V_H}\times100\%$$ $$\mathbf{S}*A=\mathbf{S}L\left(\frac{\mathbf{Z}B}{\mathbf{Z}A+\mathbf{Z}B}\right)^*,\quad \%Z{\text{new}}=\%Z{\text{old}}\frac{S{\text{base}}}{S{\text{unit}}}$$ $$S*{V\text{-}V}=\sqrt{3}S_{\text{unit}}=0.5774S_{\Delta\text{-}\Delta},\quad S_{\text{unit,}V\text{-}V}=\frac{S_L}{\sqrt{3}},\quad \text{Utilization}=\frac{\sqrt{3}}{2}=86.60\%$$
+**Autotransformer, parallel sharing, and open-delta** ($V_H>V_L$ V): $$S_{\text{auto}}=S_{2\text{w}}\frac{V_H}{V_H-V_L},\quad S_{\text{cond}}=\frac{V_L}{V_H}S_{\text{auto}},\quad S_{\text{ind}}=S_{2\text{w}},\quad \text{Cu saving}=\frac{V_L}{V_H}\times100\%$$ $$\mathbf{S}_A=\mathbf{S}L\left(\frac{\mathbf{Z}B}{\mathbf{Z}A+\mathbf{Z}B}\right)^*,\quad \%Z{\text{new}}=\%Z{\text{old}}\frac{S{\text{base}}}{S{\text{unit}}}$$ $$S_{V\text{-}V}=\sqrt{3}S_{\text{unit}}=0.5774S_{\Delta\text{-}\Delta},\quad S_{\text{unit,}V\text{-}V}=\frac{S_L}{\sqrt{3}},\quad \text{Utilization}=\frac{\sqrt{3}}{2}=86.60\%$$
 
 ![[tx-05-autotransformer-and-parallel.webp|420]]
 *Step-down autotransformer winding currents and parallel impedance sharing. Theraja Ch. 32, pp. 1191-1192, 1199.*
@@ -72,7 +72,7 @@ Full treatment, derivations, and every worked step: [[Single-Phase and Three-Pha
 
 **2. OC/SC tests** *(Theraja Ex. 32.36)* $200/400\text{ V}$ ($a=0.50$); OC (LV): $200\text{ V},0.70\text{ A},70\text{ W}$; SC (HV): $15\text{ V},10\text{ A},85\text{ W}$; load $5\text{ kW}$, $0.80$ lag: $$\cos\phi_0=\frac{70}{200(0.70)}=0.5000,\quad R_c=\frac{200}{0.3500}=\boxed{571.4\ \Omega},\quad X_m=\frac{200}{0.6062}=\boxed{329.9\ \Omega}$$ $$Z_{e2}=15/10=1.500\ \Omega,\quad R_{e2}=85/10^2=0.8500\ \Omega,\quad X_{e2}=\sqrt{1.5^2-0.85^2}=1.236\ \Omega$$ $$R_{e1}=0.5^2(0.8500)=\boxed{0.2125\ \Omega},\quad X_{e1}=0.5^2(1.236)=\boxed{0.3090\ \Omega}$$ $$I_2=\frac{5000}{400(0.80)}=15.625\text{ A},\quad V_2=400-15.625[0.85(0.80)+1.236(0.60)]=\boxed{377.8\text{ V}}$$
 
-**3. Voltage regulation** *(Theraja Ex. 32.23, extended)* $\%R=2.5\%$, $\%X=5.0\%$: $$\text{VR}*{0.8\text{ lag}}=2.5(0.8)+5.0(0.6)=\boxed{+5.00\%},\quad \text{VR}*{\text{unity}}=\boxed{+2.50\%},\quad \text{VR}*{0.8\text{ lead}}=2.0-3.0=\boxed{-1.00\%}$$ $$\text{VR}*{\max}=\sqrt{2.5^2+5.0^2}=\boxed{5.59\%}\text{ at }\cos(\arctan 2.0)=\boxed{0.447\text{ lag}},\quad \text{PF}_{\text{zero}}=\cos(\arctan 0.5)=\boxed{0.894\text{ lead}}$$
+**3. Voltage regulation** *(Theraja Ex. 32.23, extended)* $\%R=2.5\%$, $\%X=5.0\%$: $$\text{VR}_{0.8\text{ lag}}=2.5(0.8)+5.0(0.6)=\boxed{+5.00\%},\quad \text{VR}_{\text{unity}}=\boxed{+2.50\%},\quad \text{VR}_{0.8\text{ lead}}=2.0-3.0=\boxed{-1.00\%}$$ $$\text{VR}_{\max}=\sqrt{2.5^2+5.0^2}=\boxed{5.59\%}\text{ at }\cos(\arctan 2.0)=\boxed{0.447\text{ lag}},\quad \text{PF}_{\text{zero}}=\cos(\arctan 0.5)=\boxed{0.894\text{ lead}}$$
 
 **4. Loss separation and efficiency** *(Theraja Ex. 32.29, 32.61)*[^1] (a) $52\text{ W}$ at $40\text{ Hz}$, $90\text{ W}$ at $60\text{ Hz}$ (constant $B_m$): $$B=\frac{90/60-52/40}{60-40}=0.0100\text{ W/Hz}^2,\quad A=1.30-40(0.0100)=0.9000\text{ W/Hz}$$ $$P_h(50)=0.9000(50)=\boxed{45.0\text{ W}},\quad P_e(50)=0.0100(50^2)=\boxed{25.0\text{ W}}$$ (b) $150\text{ kVA}$, $P_i=1.4\text{ kW}$, $P_{\text{cu,FL}}=1.6\text{ kW}$: $$x_{\max}=\sqrt{1.4/1.6}=0.9354,\quad S_{\max}=0.9354(150)=\boxed{140.3\text{ kVA}},\quad \eta_{\max}=\frac{140.31}{140.31+2.8}\times100\%=\boxed{98.04\%}$$ $$\eta(0.5,,0.8\text{ lead})=\frac{0.5(150)(0.80)}{60+1.4+0.25(1.6)}\times100\%=\boxed{97.09\%}$$
 

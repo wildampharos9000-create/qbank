@@ -57,9 +57,9 @@ Full treatment, derivations and every worked step: [[Engineering Applications of
 ![[eai-01-work-pumping-cables.webp|420]]
 *Pumping cistern, full hemisphere, and cable tension profile. DAY 13 Lecture #26, Take-Home #44.*
 
-**Hydrostatic force and center of pressure** ($F$ in $\text{kN}$ or $\text{lb}$; depths in $\text{m}$ or $\text{ft}$): $$F=\gamma\int_a^b h(y)w(y),dy=\gamma\sin\theta\int_{s_1}^{s_2}s,w(s),ds=\gamma\bar{h}A$$ $$s_{\text{cp}}=\bar{s}+\frac{\bar{I}*x}{\bar{s}A}\qquad (\text{vertical: } h*{\text{cp}}=\bar{h}+\frac{\bar{I}_x}{\bar{h}A})$$
+**Hydrostatic force and center of pressure** ($F$ in $\text{kN}$ or $\text{lb}$; depths in $\text{m}$ or $\text{ft}$): $$F=\gamma\int_a^b h(y)w(y),dy=\gamma\sin\theta\int_{s_1}^{s_2}s,w(s),ds=\gamma\bar{h}A$$ $$s_{\text{cp}}=\bar{s}+\frac{\bar{I}_x}{\bar{s}A}\qquad (\text{vertical: } h_{\text{cp}}=\bar{h}+\frac{\bar{I}_x}{\bar{h}A})$$
 
-- Rectangle: $\bar{I}*x=bh^3/12$. Top edge at surface: $s*{\text{cp}}=\frac{2}{3}L$.
+- Rectangle: $\bar{I}_x=bh^3/12$. Top edge at surface: $s_{\text{cp}}=\frac{2}{3}L$.
 
 ![[eai-02-hydrostatic-force-cp.webp|420]]
 *Pressure prism on vertical plate and inclined trapezoidal gate. DAY 13 Take-Home #5.*
@@ -98,7 +98,7 @@ Full treatment, derivations and every worked step: [[Engineering Applications of
 
 **2(b) Spring and leaking bucket** ($L_0=12\text{ in}$, $20\text{ lb}$ at $2\text{ in}$; bucket $200\text{ lb}$, $40\text{ ft}$, leak $2\text{ lb/ft}$): $k=10\text{ lb/in}$, $W_{\text{spring}}=\frac{1}{2}(10)(6^2-2^2)=160\text{ in}\cdot\text{lb}=\boxed{13.33\text{ ft}\cdot\text{lb}}$ $W_{\text{bucket}}=\int_0^{40}(200-2y),dy=8000-1600=\boxed{6400\text{ ft}\cdot\text{lb}}$
 
-**3(a) Vertical rectangle** ($4\text{ ft}\times 2\text{ ft}$, top $3\text{ ft}$ below): $A=8\text{ ft}^2$, $\bar{h}=4\text{ ft}$, $\bar{I}*x=4(2)^3/12=8/3\text{ ft}^4$ $F=62.4(4)(8)=\boxed{1996.8\text{ lb}}$, $h*{\text{cp}}=4+\frac{8/3}{32}=\boxed{4.083\text{ ft}}$
+**3(a) Vertical rectangle** ($4\text{ ft}\times 2\text{ ft}$, top $3\text{ ft}$ below): $A=8\text{ ft}^2$, $\bar{h}=4\text{ ft}$, $\bar{I}_x=4(2)^3/12=8/3\text{ ft}^4$ $F=62.4(4)(8)=\boxed{1996.8\text{ lb}}$, $h_{\text{cp}}=4+\frac{8/3}{32}=\boxed{4.083\text{ ft}}$
 
 **3(b) Vertical square** ($2\text{ m}\times 2\text{ m}$, top $1\text{ m}$ below): $F=9.81(2)(4)=\boxed{78.48\text{ kN}}$, $h_{\text{cp}}=2+\frac{4/3}{8}=\boxed{2.167\text{ m}}$
 

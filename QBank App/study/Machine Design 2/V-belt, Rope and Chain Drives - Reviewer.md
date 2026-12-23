@@ -137,7 +137,7 @@ Given: $W=55\text{ kN}$, depth $300\text{ m}$, $v=500\text{ m/min}$ in $t=10\tex
 - $w=0.0363(38)^2(300)=15,725\text{ N}$; $W_b=(84,000\text{ MPa})(2.394\text{ mm})(548.7\text{ mm}^2)/(3800\text{ mm})=29,038\text{ N}$
 - $a=500/(60\times 10)=0.8333\text{ m/s}^2$; $W_a=(70,725/9.81)(0.8333)=6008\text{ N}$; $W_{st}=2(70,725)=141,450\text{ N}$
 - $W_{\text{work}}=99,763\text{ N}$, $W_{\text{acc}}=105,771\text{ N}$, $W_{\text{start}}=170,488\text{ N}$
-- Against $W_{\text{des}}=825,000\text{ N}$: $\boxed{\text{FS}*{\text{work}}=8.27}$, $\boxed{\text{FS}*{\text{acc}}=7.80}$, $\boxed{\text{FS}_{\text{start}}=4.84}$[^2]
+- Against $W_{\text{des}}=825,000\text{ N}$: $\boxed{\text{FS}_{\text{work}}=8.27}$, $\boxed{\text{FS}_{\text{acc}}=7.80}$, $\boxed{\text{FS}_{\text{start}}=4.84}$[^2]
 
 ### 5. Roller chain drive for a compressor (Khurmi Ex. 21.1)
 

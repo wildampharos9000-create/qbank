@@ -62,7 +62,7 @@ Full treatment, derivations and every worked step: [[Hand tools & bench work]].
 
 - **Bolt-circle chord:** $c = 2R\sin(\pi/n) = D\sin(180^\circ/n)$ ($D=2R$ PCD, $n$ holes).
 - **Torque wrench (in-line extension):** $T_{\text{actual}} = T_{\text{set}},\frac{L+E}{L}$ and $T_{\text{set}} = T_{\text{actual}},\frac{L}{L+E}$ ($L$ drive-to-grip, $E$ extension; if at $90^\circ$, $T_{\text{set}}=T_{\text{actual}}$).
-- **Hacksaw 3-tooth rule & time:** $\text{TPI}*{\min} = \frac{3}{t*{\text{in.}}} = \frac{76.2}{t_{\text{mm}}}$ and $t = \frac{L}{N\times f}$ ($L$ cut length, $N$ strokes/min, $f$ feed/stroke; 1 cut stroke per rev).
+- **Hacksaw 3-tooth rule & time:** $\text{TPI}_{\min} = \frac{3}{t_{\text{in.}}} = \frac{76.2}{t_{\text{mm}}}$ and $t = \frac{L}{N\times f}$ ($L$ cut length, $N$ strokes/min, $f$ feed/stroke; 1 cut stroke per rev).
 - **Cold chisel angles:** $\alpha + \beta + \gamma = 90^\circ$, $\theta = \gamma + \beta/2$ ($\gamma=5^\circ\text{–}10^\circ$; $\beta$: Al $30^\circ\text{–}40^\circ$, Cu/brass $45^\circ\text{–}50^\circ$, mild steel $55^\circ\text{–}60^\circ$, cast iron $60^\circ\text{–}65^\circ$, alloy steel $65^\circ\text{–}70^\circ$).
 - **Tap drill size ($60^\circ$):** $\text{TDS} = D - 0.01299(\%T)P$ (metric, mm); shop rule $\text{TDS}\approx D-P$ ($\approx 77\ \%$ thread). Unified: $\text{TDS}=D-\frac{0.01299(\%T)}{n}$ (default $\%T=75$).
 - **Sheet bend allowance & gas:** $BA = \frac{\pi}{180}\theta(R+Kt)$, $L_{\text{flat}}=(A-R-t)+(B-R-t)+BA$ ($K=0.33\text{–}0.45$, $SB=R+t$ for $90^\circ$). Gas: $V_{\text{total}}=(V_o+V_a)L$.

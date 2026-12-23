@@ -68,7 +68,7 @@ Full treatment: [[RA 8495, contracts & international codes]].
 
 - **RA 8495 capacity (Sec. 3d):** $P_{\text{total}}=\sum P_{\text{prime movers}}$ ($1\ \text{hp}=0.7457\ \text{kW}$; include standby units).
 - **CPIF with GMP cap:** $$F=F_T+s_c(C_T-C_{\text{actual}}),\qquad P_{\text{owner}}=\min(C_{\text{actual}}+F,\ \text{GMP})$$ $s_c$ contractor share fraction; if capped, $F_{\text{eff}}=\text{GMP}-C_{\text{actual}}$.
-- **RA 9184 / RA 12009 LD (Sec. 68):** $\text{LD}*{\text{daily}}=0.001,C*{\text{unperformed}}$, $\text{LD}*{\text{cap}}=0.10,C*{\text{total}}$.
+- **RA 9184 / RA 12009 LD (Sec. 68):** $\text{LD}_{\text{daily}}=0.001,C_{\text{unperformed}}$, $\text{LD}_{\text{cap}}=0.10,C_{\text{total}}$.
 - **Labor Code OT and NSD (10 PM to 6 AM, DOLE compound rule):** $$r_{\text{hr}}=\frac{\text{Daily Wage}}{8\ \text{h}},\qquad r_{\text{OT}}=1.25,r_{\text{hr}},\qquad r_{\text{OT+NSD}}=1.10,r_{\text{OT}}=1.375,r_{\text{hr}}$$ Rest-day or holiday OT uses $1.30\times$ that day's hourly rate.
 - **ASME Sec. VIII Div. 1 (`UG-27`, `UG-99`):** $$t_{\min}=\frac{PR}{SE-0.6P},\qquad t_{\text{req}}=t_{\min}+c,\qquad P_{\text{test}}=1.3,\text{MAWP}\frac{S_{\text{test}}}{S_{\text{design}}}$$ Valid for $P\le 0.385SE$. $R$ corroded inside radius, $E$ joint efficiency ($1.00/0.85/0.70$), $c$ corrosion allowance. Sec. I, B31.3, and pre-1999 Sec. VIII use $1.5\times$.
 - **NFPA 20 fire pump:** $1.01P_{\text{rated}}\le P_{\text{churn}}\le 1.40P_{\text{rated}}$, $P_{100\%}\ge P_{\text{rated}}$, $P_{150\%}\ge 0.65P_{\text{rated}}$, $P_{\text{sys,max}}=P_{\text{churn}}+P_{\text{suction,max}}\le 175\ \text{psi}$.

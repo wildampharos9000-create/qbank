@@ -167,7 +167,7 @@ $$\text{LAC} = \text{NPV}\times\text{CRF}(r,n), \qquad P_{\text{elec}} = \frac{P
 2. **CF vs. LF:** Capacity factor multiplies installed capacity; load factor multiplies maximum demand.
 3. **Sinking fund full life $n$:** Compute deposit $A$ with full life $n$, never evaluation age $m$ (using $m$ forces $\text{BV}_m=S$).
 4. **Diminishing value $x$ and $S>0$:** Apply $x$ to remaining book value, not $P$; avoid early rounding of $x$, or use $P(S/P)^{m/n}$. Requires $S>0$.
-5. **Mid-life book value order:** At $0<m<n$, $\text{BV}*{\text{diminishing}} < \text{BV}*{\text{straight-line}} < \text{BV}_{\text{sinking-fund}}$.
+5. **Mid-life book value order:** At $0<m<n$, $\text{BV}_{\text{diminishing}} < \text{BV}_{\text{straight-line}} < \text{BV}_{\text{sinking-fund}}$.
 6. **Unit conversions:** $1\ \text{kg}=2.20462\ \text{lb}$, $1\ \text{short ton}=2000\ \text{lb}$, $1\ \text{metric ton}=1000\ \text{kg}$, $1\ \text{¢}=\text{\$}0.01$; g/mL equals kg/L.
 7. **NPV vs. LAC lifetimes:** NPV requires equal lives (or LCM study period); LAC compares unequal lives directly.
 8. **Motor electrical input:** Always divide mechanical output by efficiency ($P_{\text{elec}}=P_{\text{mech}}/\eta$), never multiply.

@@ -43,9 +43,9 @@ Speed conversion ($N$ in rpm): $\omega=2\pi N/60\ \text{rad/s}$.
 
 Constant-$\alpha$ ($\theta$ in rad, $\omega$ in rad/s, $\alpha$ in $\text{rad/s}^2$): $$\omega_f=\omega_0+\alpha t,\qquad \theta=\omega_0 t+\frac{1}{2}\alpha t^2,\qquad \omega_f^2=\omega_0^2+2\alpha\theta,\qquad \theta=\frac{\omega_0+\omega_f}{2}t$$
 
-Point kinematics ($r$ in m): $v=r\omega$, $a_t=r\alpha$, $a_n=r\omega^2=v^2/r$. Relative velocity and IC: $\mathbf{v}*B=\mathbf{v}A+\boldsymbol{\omega}\times\mathbf{r}{B/A}$, $v_P=\omega r*{P/\text{IC}}$.
+Point kinematics ($r$ in m): $v=r\omega$, $a_t=r\alpha$, $a_n=r\omega^2=v^2/r$. Relative velocity and IC: $\mathbf{v}_B=\mathbf{v}A+\boldsymbol{\omega}\times\mathbf{r}{B/A}$, $v_P=\omega r_{P/\text{IC}}$.
 
-Relative and rotating-frame acceleration ($\text{m/s}^2$): $$\mathbf{a}*B=\mathbf{a}A+\boldsymbol{\alpha}\times\mathbf{r}{B/A}-\omega^2\mathbf{r}*{B/A}$$ $$\mathbf{a}*B=\mathbf{a}A+\dot{\boldsymbol{\Omega}}\times\mathbf{r}{B/A}+\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r}*{B/A})+2\boldsymbol{\Omega}\times\mathbf{v}*{\text{rel}}+\mathbf{a}*{\text{rel}}$$
+Relative and rotating-frame acceleration ($\text{m/s}^2$): $$\mathbf{a}_B=\mathbf{a}A+\boldsymbol{\alpha}\times\mathbf{r}{B/A}-\omega^2\mathbf{r}_{B/A}$$ $$\mathbf{a}_B=\mathbf{a}A+\dot{\boldsymbol{\Omega}}\times\mathbf{r}{B/A}+\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r}_{B/A})+2\boldsymbol{\Omega}\times\mathbf{v}_{\text{rel}}+\mathbf{a}_{\text{rel}}$$
 
 ![[dyn-3-02-translation-fixed-axis-fbd.webp|420]]
 *Accelerating crate normal shift $x_N$ (left) and pivoted rod pin reactions with $q=2L/3$ (right). Basis: Hibbeler Sec. 17.3-17.4.*
@@ -74,12 +74,12 @@ Flywheel fluctuation: $\Delta E=\frac{1}{2}I(\omega_{\max}^2-\omega_{\min}^2)=I\
 ![[dyn-3-04-rigid-body-energy-flywheel.webp|420]]
 *Pivoted rod with spring (left) and coupled rolling-system energy partition (right). Basis: Hibbeler Sec. 18.4-18.5.*
 
-Angular impulse-momentum: $I_O\omega_1+\sum\int M_O,dt=I_O\omega_2$. Contact-point restitution: $e=[(v_{C,B})*2-(v*{C,A})*2]/[(v*{C,A})*1-(v*{C,B})_1]$.
+Angular impulse-momentum: $I_O\omega_1+\sum\int M_O,dt=I_O\omega_2$. Contact-point restitution: $e=[(v_{C,B})_2-(v_{C,A})_2]/[(v_{C,A})_1-(v_{C,B})_1]$.
 
 ![[dyn-3-05-angular-impulse-eccentric-impact.webp|420]]
 *Coaxial clutch engagement (left) and eccentric impact on a pivoted slender rod (right). Basis: Hibbeler Sec. 19.3-19.4.*
 
-3D angular acceleration, principal-axis Euler (cyclic), and steady orthogonal gyroscopic moment (on rotor; hull reaction $-\mathbf{M}*G$): $$\boldsymbol{\alpha}=(\dot{\boldsymbol{\omega}})*{xyz}+\boldsymbol{\Omega}\times\boldsymbol{\omega},\qquad \sum M_x=I_x\dot{\omega}_x-(I_y-I_z)\omega_y\omega_z,\qquad M_G=I_s\omega_s\Omega_p$$
+3D angular acceleration, principal-axis Euler (cyclic), and steady orthogonal gyroscopic moment (on rotor; hull reaction $-\mathbf{M}_G$): $$\boldsymbol{\alpha}=(\dot{\boldsymbol{\omega}})_{xyz}+\boldsymbol{\Omega}\times\boldsymbol{\omega},\qquad \sum M_x=I_x\dot{\omega}_x-(I_y-I_z)\omega_y\omega_z,\qquad M_G=I_s\omega_s\Omega_p$$
 
 ![[dyn-3-06-3d-kinematics-gyroscope.webp|420]]
 *Spinning disk on rotating vertical shaft (left) and marine turbine gyroscopic bearing loads (right). Basis: Hibbeler Sec. 20.2-20.3, 21.5.*
@@ -130,8 +130,8 @@ Angular impulse-momentum: $I_O\omega_1+\sum\int M_O,dt=I_O\omega_2$. Contact-poi
 ## 4. Traps
 
 1. **Raw rpm in radian equations:** Always convert via $\omega=2\pi N/60$.
-2. **IC used for acceleration:** $\mathbf{v}*{\text{IC}}=\mathbf{0}$, but $\mathbf{a}*{\text{IC}}\ne\mathbf{0}$ ($a_C=R\omega^2$ upward for a rolling wheel).
-3. **Missing factor of 2 in Coriolis:** Use $2\boldsymbol{\Omega}\times\mathbf{v}*{\text{rel}}$, not $\boldsymbol{\Omega}\times\mathbf{v}*{\text{rel}}$.
+2. **IC used for acceleration:** $\mathbf{v}_{\text{IC}}=\mathbf{0}$, but $\mathbf{a}_{\text{IC}}\ne\mathbf{0}$ ($a_C=R\omega^2$ upward for a rolling wheel).
+3. **Missing factor of 2 in Coriolis:** Use $2\boldsymbol{\Omega}\times\mathbf{v}_{\text{rel}}$, not $\boldsymbol{\Omega}\times\mathbf{v}_{\text{rel}}$.
 4. **Assuming $f=\mu_s N$ on a rolling wheel:** Solve with $a_G=R\alpha$ first, then check $|f|\le\mu_s N$. Drop $a_G=R\alpha$ once slipping starts.
 5. **Using $I_G$ about a fixed pin $O$:** Use $I_O=I_G+mr_G^2$ in $\sum M_O=I_O\alpha$ and $T=\frac{1}{2}I_O\omega^2$.
 6. **Dropping rotational KE when rolling:** Include both $\frac{1}{2}mv_G^2$ and $\frac{1}{2}I_G\omega^2$ (omitting it overestimates a cylinder's speed by about $22\%$).

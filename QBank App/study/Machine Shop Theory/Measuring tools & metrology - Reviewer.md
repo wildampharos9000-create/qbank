@@ -72,7 +72,7 @@ Error relations ($d$ offset, $\theta$ tilt in rad, $\phi$ misalignment, $T_{\tex
 ![[mt-02-vernier-caliper-and-scale-reading.webp|420]]
 *Vernier caliper modes and magnified $0.02\text{ mm}$ reading ($28.68\text{ mm}$). Krar Sec. 3; Jain Ch. 3.*
 
-Vernier, micrometer, and bevel protractor ($n$ VSD $=m$ MSD; subtract $+\text{ZE}$, add magnitude of $-\text{ZE}$): $$\text{LC}*{\text{vernier}}=\text{MSD}\left(\frac{n-m}{n}\right),\qquad R*{\text{true}}=\text{MSR}+(\text{VSR}\times\text{LC})-\text{ZE}$$ $$\text{LC}*{\text{mic}}=\frac{p}{N*{\text{thimble}}},\qquad \text{LC}_{\text{protractor}}=2^\circ-\frac{23^\circ}{12}=5'$$
+Vernier, micrometer, and bevel protractor ($n$ VSD $=m$ MSD; subtract $+\text{ZE}$, add magnitude of $-\text{ZE}$): $$\text{LC}_{\text{vernier}}=\text{MSD}\left(\frac{n-m}{n}\right),\qquad R_{\text{true}}=\text{MSR}+(\text{VSR}\times\text{LC})-\text{ZE}$$ $$\text{LC}_{\text{mic}}=\frac{p}{N_{\text{thimble}}},\qquad \text{LC}_{\text{protractor}}=2^\circ-\frac{23^\circ}{12}=5'$$
 
 ![[mt-03-micrometer-anatomy-and-reading.webp|420]]
 *Outside micrometer anatomy and $0.01\text{ mm}$ metric reading ($11.82\text{ mm}$). Krar Sec. 3; Jain Ch. 3.*

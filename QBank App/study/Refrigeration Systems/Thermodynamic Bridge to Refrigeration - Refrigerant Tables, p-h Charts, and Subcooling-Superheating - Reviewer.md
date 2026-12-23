@@ -67,7 +67,7 @@ Symbols: $P$ = absolute pressure ($\text{kPa}$ or $\text{bar}$); $T$ = absolute 
 
 ### Chart slopes, throttling, and cycle metrics
 
-$$\frac{dP_{\text{sat}}}{dT}=\frac{h_{fg}}{T,v_{fg}}, \qquad \left(\frac{\partial P}{\partial h}\right)*s=\frac{1}{v}, \qquad h(T,P)\approx h_f(T)+v_f,[P-P*{\text{sat}}(T)]\approx h_f(T)$$
+$$\frac{dP_{\text{sat}}}{dT}=\frac{h_{fg}}{T,v_{fg}}, \qquad \left(\frac{\partial P}{\partial h}\right)_s=\frac{1}{v}, \qquad h(T,P)\approx h_f(T)+v_f,[P-P_{\text{sat}}(T)]\approx h_f(T)$$
 
 $$h_4=h_3, \qquad x_4=\frac{h_3-h_{f4}}{h_{g4}-h_{f4}}, \qquad s_{\text{gen},3\text{-}4}=s_4-s_3, \qquad q_L=h_1-h_4=(1-x_4),h_{fg4}$$
 
@@ -82,7 +82,7 @@ PRC board constants ($1,\text{TR}=3.516,\text{kW}=211,\text{kJ/min}=12{,}000,\te
 ![[ref-bridge-05-subcooling-ph-ts.webp|420]]
 *Liquid subcooling ($6^\circ\text{C}$) on R-134a: $q_L$ grows by $h_3-h_{3'}$ while states 1 and 2 stay fixed (Arora Sec. 3.5.4).*
 
-$$\Delta q_L=h_3-h_{3'}\approx c_{p,f}(T_c-T_{3'}), \qquad \text{COP}*{\text{sub}}=\text{COP}*{\text{base}}\left(1+\frac{h_3-h_{3'}}{h_1-h_4}\right)$$
+$$\Delta q_L=h_3-h_{3'}\approx c_{p,f}(T_c-T_{3'}), \qquad \text{COP}_{\text{sub}}=\text{COP}_{\text{base}}\left(1+\frac{h_3-h_{3'}}{h_1-h_4}\right)$$
 
 Useful superheat raises COP if and only if $\Delta q_L/q_L > \Delta w_c/w_c$.
 

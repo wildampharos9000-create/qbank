@@ -96,23 +96,23 @@ $$V_{\text{signed}} = -b_{n-1}2^{n-1} + \sum_{i=0}^{n-2} b_i 2^i, \qquad C = C_n
 
 **1. Repeating binary fraction, octal-to-hex, duodecimal, and Gray code**
 
-- (a) $0.2_{10}$ to 8 binary bits: $0.2\times 2=0.4\ (0)\to 0.8\ (0)\to 1.6\ (1)\to 1.2\ (1)$, repeating `0011` $\implies \boxed{(0.00110011)*2}$ $N*{\text{approx}}=2^{-3}+2^{-4}+2^{-7}+2^{-8}=0.19921875_{10}$; $E_{\text{abs}}=|0.2-0.19921875|=\boxed{0.00078125_{10}}$
-- (b) $(375.46)_8=(011\ 111\ 101.100\ 110)_2=(1111\ 1101.1001\ 1000)*2=\boxed{(\text{FD}.98)*{16}}$
-- (c) $(1\text{A}8)*{12}$ ($\text{A}=10$): $N*{10}=((1\times 12)+10)\times 12+8=22\times 12+8=\boxed{272_{10}}$
+- (a) $0.2_{10}$ to 8 binary bits: $0.2\times 2=0.4\ (0)\to 0.8\ (0)\to 1.6\ (1)\to 1.2\ (1)$, repeating `0011` $\implies \boxed{(0.00110011)_2}$ $N_{\text{approx}}=2^{-3}+2^{-4}+2^{-7}+2^{-8}=0.19921875_{10}$; $E_{\text{abs}}=|0.2-0.19921875|=\boxed{0.00078125_{10}}$
+- (b) $(375.46)_8=(011\ 111\ 101.100\ 110)_2=(1111\ 1101.1001\ 1000)_2=\boxed{(\text{FD}.98)_{16}}$
+- (c) $(1\text{A}8)_{12}$ ($\text{A}=10$): $N_{10}=((1\times 12)+10)\times 12+8=22\times 12+8=\boxed{272_{10}}$
 - (d) Binary `1011` $\to$ Gray: $G_3=1,\ G_2=1\oplus 0=1,\ G_1=0\oplus 1=1,\ G_0=1\oplus 1=0\implies\boxed{1110_{\text{Gray}}}$ Gray `1101` $\to$ binary: $B_3=1,\ B_2=1\oplus 1=0,\ B_1=0\oplus 0=0,\ B_0=0\oplus 1=1\implies\boxed{1001_2=9_{10}}$
 
 **2. Binary multiply/divide, hex addition, and 10's complement subtraction**
 
 - (a) $1101_2\times 1011_2=00001101_2+00011010_2+01101000_2=\boxed{10001111_2\ (143_{10})}$
 - (b) $1011101_2\div 1010_2$ ($93\div 10$): $10\times 9+3=93\implies\boxed{Q=1001_2\ (9_{10}),\ R=11_2\ (3_{10})}$
-- (c) $\text{3F9A}*{16}+\text{2B7C}*{16}$: col 0: $10+12=22$ (`6`, c1); col 1: $9+7+1=17$ (`1`, c1); col 2: $15+11+1=27$ (`B`, c1); col 3: $3+2+1=6\implies\boxed{\text{6B16}_{16}}$
+- (c) $\text{3F9A}_{16}+\text{2B7C}_{16}$: col 0: $10+12=22$ (`6`, c1); col 1: $9+7+1=17$ (`1`, c1); col 2: $15+11+1=27$ (`B`, c1); col 3: $3+2+1=6\implies\boxed{\text{6B16}_{16}}$
 - (d) $72532-03250$ (5-digit 10's comp): $N_{10}=(99999-03250)+1=96750$; $72532+96750=169282$, drop carry `1` $\implies\boxed{69282_{10}}$
 
 **3. Signed 8-bit two's complement, sign extension, BCD, and IEEE 754**
 
 - (a) $(-75)+(-68)$: $10110101_2+10111100_2=(1)\ 01110001_2$; $C_7=0, C_8=1\implies V=0\oplus 1=1\implies\boxed{01110001_2,\ C_8=1,\ V=1\text{ (overflow)}}$ Sign-extend $-42_{10}$: $+42=00101010_2\implies -42=11010110_2=\text{0xD6}\implies\boxed{\text{0xFFD6 (16-bit)}}$
 - (b) Packed BCD $58+79$: ones $8+9=1\ 0001_2$ (c1), $+0110\to 0111_2$ (`7`, c1); tens $5+7+1=1101_2$ ($>9$), $+0110\to 1\ 0011_2$ (`3`, c1) $\implies\boxed{0001\ 0011\ 0111_{\text{BCD}}\ (137)}$
-- (c) `0x42C88000`: $S=0,\ E=133\ (e=6),\ 1.F=(1.10010001)_2\implies (+1)(1.10010001)*2\times 2^6=\boxed{+100.25*{10}}$ `0xBE200000`: $S=1,\ E=124\ (e=-3),\ 1.F=(1.01)*2=1.25\implies (-1)(1.25)\times 2^{-3}=\boxed{-0.15625*{10}}$
+- (c) `0x42C88000`: $S=0,\ E=133\ (e=6),\ 1.F=(1.10010001)_2\implies (+1)(1.10010001)_2\times 2^6=\boxed{+100.25_{10}}$ `0xBE200000`: $S=1,\ E=124\ (e=-3),\ 1.F=(1.01)_2=1.25\implies (-1)(1.25)\times 2^{-3}=\boxed{-0.15625_{10}}$
 
 **4. Boolean simplification, De Morgan complement, and canonical forms**
 
@@ -134,7 +134,7 @@ $$V_{\text{signed}} = -b_{n-1}2^{n-1} + \sum_{i=0}^{n-2} b_i 2^i, \qquad C = C_n
 
 ## 4. Traps
 
-- **Left-padding fractional bits:** Pad binary-to-hex fractional groups on the **right** (`0.101` $\to$ `0.1010` $=0.\text{A}*{16}$, never `0.0101` $=0.5*{16}$).
+- **Left-padding fractional bits:** Pad binary-to-hex fractional groups on the **right** (`0.101` $\to$ `0.1010` $=0.\text{A}_{16}$, never `0.0101` $=0.5_{16}$).
 - **Assuming terminating decimals terminate in binary:** $0.1_{10}$ and $0.2_{10}$ repeat infinitely in binary because $5$ does not divide $2^n$.
 - **Confusing pure binary with 8421 BCD:** $15_{10}$ is `1111` in pure binary, but `0001 0101` in BCD; `1111` is illegal in BCD.
 - **Equating carry out $C_n=1$ with signed overflow:** In two's complement, $C_n=1$ occurs in valid sums like $(-1)+(-1)=-2$; signed overflow requires $V=C_{n-1}\oplus C_n=1$.

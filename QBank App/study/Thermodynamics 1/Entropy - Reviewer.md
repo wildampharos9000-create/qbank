@@ -48,7 +48,7 @@ Symbols: $T, T_0$ absolute temperature (K or $^\circ$R); $P$ absolute pressure (
 
 ### Clausius inequality, Increase of Entropy, and pure substances
 
-$$\oint \frac{\delta Q}{T} \le 0, \qquad dS = \left(\frac{\delta Q}{T}\right)*{\text{int rev}}, \qquad \Delta S*{\text{isothermal}} = \frac{Q}{T_0}$$
+$$\oint \frac{\delta Q}{T} \le 0, \qquad dS = \left(\frac{\delta Q}{T}\right)_{\text{int rev}}, \qquad \Delta S_{\text{isothermal}} = \frac{Q}{T_0}$$
 
 $$S_{\text{gen}} = \Delta S_{\text{total}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} \ge 0$$
 
@@ -140,17 +140,17 @@ $$I = X_{\text{destroyed}} = W_{\text{rev}} - W_u = T_0 S_{\text{gen}}, \qquad X
 - Two-stage interstage pressure: $P_x = \sqrt{(100)(900)} = 300\ \text{kPa}$.
 - Two-stage polytropic: $w_{\text{in}} = 2 \cdot \frac{1.3(0.287)(300)}{0.3}[(3)^{0.3/1.3} - 1] = \boxed{215.3\ \text{kJ/kg}}$.
 
-**6. Heat engine irreversibility rate (Çengel Ex. 8-3).** An engine receives $500\ \text{kW}$ at $1200\ \text{K}$, rejects heat to $300\ \text{K}$, and delivers $180\ \text{kW}$. Find $\dot{W}*{\text{rev,out}}$, $\dot{I}$, and $\eta*{II}$.
+**6. Heat engine irreversibility rate (Çengel Ex. 8-3).** An engine receives $500\ \text{kW}$ at $1200\ \text{K}$, rejects heat to $300\ \text{K}$, and delivers $180\ \text{kW}$. Find $\dot{W}_{\text{rev,out}}$, $\dot{I}$, and $\eta_{II}$.
 
 - Reversible power: $\dot{W}_{\text{rev,out}} = (1 - 300/1200)(500\ \text{kW}) = \boxed{375\ \text{kW}}$.
 - Irreversibility rate: $\dot{I} = 375.0 - 180.0 = \boxed{195\ \text{kW}}$.
-- Gouy-Stodola check: $\dot{S}*{\text{gen}} = 320/300 - 500/1200 = 0.6500\ \text{kW/K}$, so $T_0 \dot{S}*{\text{gen}} = 300(0.6500) = 195\ \text{kW}$.
+- Gouy-Stodola check: $\dot{S}_{\text{gen}} = 320/300 - 500/1200 = 0.6500\ \text{kW/K}$, so $T_0 \dot{S}_{\text{gen}} = 300(0.6500) = 195\ \text{kW}$.
 - Second-Law efficiency: $\eta_{II} = 180/375 = \boxed{48.0\%}$.
 
 ## 4. Traps
 
 - **Adiabatic vs. isentropic:** Adiabatic means $Q = 0$ only. Throttling valves and real adiabatic turbines have $Q = 0$ yet generate entropy ($s_2 > s_1$). Isentropic requires both adiabatic and internally reversible.
-- **Evaluating $\int \delta Q/T$ on an irreversible path:** Only $\int (\delta Q/T)*{\text{int rev}}$ equals $\Delta S$. For irreversible processes, $\Delta S > \int \delta Q/T$ by $S*{\text{gen}}$.
+- **Evaluating $\int \delta Q/T$ on an irreversible path:** Only $\int (\delta Q/T)_{\text{int rev}}$ equals $\Delta S$. For irreversible processes, $\Delta S > \int \delta Q/T$ by $S_{\text{gen}}$.
 - **Assuming $\Delta S_{\text{sys}}$ cannot be negative:** Cooling a closed system lowers $\Delta S_{\text{sys}}$. Only total entropy generation $S_{\text{gen}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}}$ must be $\ge 0$.
 - **One-term ideal-gas formula misuse:** $\Delta s = c\ln(T_2/T_1)$ applies only to incompressible solids/liquids, isometric ($c_v$), or isobaric ($c_p$) gas paths. General gas processes need the $R\ln(v_2/v_1)$ or $-R\ln(P_2/P_1)$ term [^2].
 - **Using Celsius or Fahrenheit inside ratios:** Always convert to Kelvin or Rankine for $Q/T$, $\ln(T_2/T_1)$, $(P_2/P_1)^{(k-1)/k}$, and $I = T_0 S_{\text{gen}}$.

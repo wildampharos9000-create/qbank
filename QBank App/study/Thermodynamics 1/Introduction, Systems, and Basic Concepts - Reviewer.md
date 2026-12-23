@@ -42,7 +42,7 @@ Full treatment, derivations, and every worked step: [[Introduction, Systems, and
 *Equilibrium states and why $(T, P)$ fixes a single-phase state but fails in a two-phase mixture. Cengel & Boles, Figs. 1-26 to 1-28.*
 
 - **Process, quasi-equilibrium, and cycle:** A **process** changes state along a **path**. A **quasi-equilibrium** process stays near equilibrium (solid line; nonquasi-equilibrium is dashed). Named processes: **isothermal** ($T = \text{const}$), **isobaric** ($P = \text{const}$), **isochoric** ($v = \text{const}$), **adiabatic** ($Q = 0$), **isentropic** ($s = \text{const}$, reversible adiabatic). A **cycle** returns to its initial state ($\Delta U = \Delta H = 0$, $W_{\text{net}} = Q_{\text{net}}$).
-- **Steady-flow vs. transient:** **Steady** means $\partial/\partial t = 0$; **uniform** means no change with position. In **steady-flow**, $m_{\text{CV}}$ and $E_{\text{CV}}$ stay constant ($\dot{m}*{\text{in}} = \dot{m}*{\text{out}}$); in **transient** flow, CV conditions change with time.
+- **Steady-flow vs. transient:** **Steady** means $\partial/\partial t = 0$; **uniform** means no change with position. In **steady-flow**, $m_{\text{CV}}$ and $E_{\text{CV}}$ stay constant ($\dot{m}_{\text{in}} = \dot{m}_{\text{out}}$); in **transient** flow, CV conditions change with time.
 - **Pressure and instruments:** Fluid pressure $P = F_n/A$ is a scalar acting equally in all directions. A **barometer** measures local $P_{\text{atm}}$; a **manometer** measures $\Delta P$ via fluid columns; a **Bourdon tube** reads gage pressure; a **deadweight tester** calibrates high pressure via $P = F/A_e$.
 
 ## 2. Formulas
@@ -62,7 +62,7 @@ Conversions: $1\text{ lbm} = 0.45359\text{ kg}$, $1\text{ slug} = 32.174\text{ l
 
 $$\rho = \frac{m}{V}, \qquad v = \frac{1}{\rho}, \qquad \text{SG} = \frac{\rho}{\rho_{\text{H}_2\text{O}}}, \qquad \gamma_s = \rho g$$
 
-Water ($4^\circ\text{C}$): $\rho_{\text{H}*2\text{O}} = 1000\text{ kg/m}^3 = 62.4\text{ lbm/ft}^3$. Mercury ($0^\circ\text{C}$): $\text{SG}*{\text{Hg}} = 13.6$ ($\rho_{\text{Hg}} = 13{,}600\text{ kg/m}^3$).
+Water ($4^\circ\text{C}$): $\rho_{\text{H}_2\text{O}} = 1000\text{ kg/m}^3 = 62.4\text{ lbm/ft}^3$. Mercury ($0^\circ\text{C}$): $\text{SG}_{\text{Hg}} = 13.6$ ($\rho_{\text{Hg}} = 13{,}600\text{ kg/m}^3$).
 
 ### Pressure scales, hydrostatics, Pascal's law, and manometers
 

@@ -79,7 +79,7 @@ Full treatment, derivations and every worked step: [[Advanced Joining and Weldin
 
 ## 2. Formulas
 
-- **Cutting/welding time & gas:** $t=L/v$; $V_{\text{tot}}=L_{\text{ft}}(\dot{v}_{\text{O}*2}+\dot{v}*{\text{C}_2\text{H}_2})$. $1\text{ ft}=12\text{ in}=30.48\text{ cm}=304.8\text{ mm}$; $1\text{ m}^3=35.3147\text{ ft}^3$ ($1\text{ ft}^3=0.028317\text{ m}^3$).
+- **Cutting/welding time & gas:** $t=L/v$; $V_{\text{tot}}=L_{\text{ft}}(\dot{v}_{\text{O}_2}+\dot{v}_{\text{C}_2\text{H}_2})$. $1\text{ ft}=12\text{ in}=30.48\text{ cm}=304.8\text{ mm}$; $1\text{ m}^3=35.3147\text{ ft}^3$ ($1\text{ ft}^3=0.028317\text{ m}^3$).
 - **Arc heat input & weld area (Groover, Ch. 29):** $V$ ($\text{V}$), $I$ ($\text{A}$), $v$ ($\text{mm/s}$), $\eta$ ($0.60\text{ to }0.99$), $\eta_m$ ($0.30\text{ to }0.65$), $u_m$ ($\sim 10.0\text{ J/mm}^3$ steel, $2.9\text{ J/mm}^3$ Al): $$P_{\text{gross}}=VI, \qquad H_{\text{nom}}=\frac{VI}{v}, \qquad H_{\text{net}}=\frac{\eta VI}{v}, \qquad A_w=\frac{\eta_m H_{\text{net}}}{u_m}$$
 - **Resistance spot welding (Groover, Ch. 30):** $I$ ($\text{A}$), $R$ ($\Omega$), $t$ ($\text{s}$; $N_{\text{cycles}}/60$ at $60\text{ Hz}$), nugget $d,h$ ($\text{mm}$): $$H=I^2Rt, \qquad V_n=\frac{\pi}{4}d^2h, \qquad H_{\text{melt}}=u_m V_n, \qquad H_{\text{lost}}=H-H_{\text{melt}}$$
 - **IIW Carbon Equivalent (wt% directly):** $\le 0.40\%$ good; $0.40\text{ to }0.60\%$ moderate (preheat + low-H); $>0.60\%$ poor (high preheat + low-H + PWHT): $$CE=\%\text{C}+\frac{\%\text{Mn}}{6}+\frac{\%\text{Cr}+\%\text{Mo}+\%\text{V}}{5}+\frac{\%\text{Ni}+\%\text{Cu}}{15}$$
@@ -92,7 +92,7 @@ Full treatment, derivations and every worked step: [[Advanced Joining and Weldin
 
 ### 2. Oxy-acetylene gas consumption
 
-**Given:** $\dot{v}_{\text{O}*2}=9$, $\dot{v}*{\text{C}_2\text{H}_2}=7\text{ ft}^3/\text{ft}$; (a) $L_a=5\text{ ft}$; (b) $L_b=42\text{ in}$. $$V_a=(5\text{ ft})(9+7\text{ ft}^3/\text{ft})=\boxed{80.0\text{ ft}^3}$$ $$V_b=\left(\frac{42\text{ in}}{12\text{ in/ft}}\right)(16\text{ ft}^3/\text{ft})(0.0283168\text{ m}^3/\text{ft}^3)=\boxed{1.59\text{ m}^3}$$
+**Given:** $\dot{v}_{\text{O}_2}=9$, $\dot{v}_{\text{C}_2\text{H}_2}=7\text{ ft}^3/\text{ft}$; (a) $L_a=5\text{ ft}$; (b) $L_b=42\text{ in}$. $$V_a=(5\text{ ft})(9+7\text{ ft}^3/\text{ft})=\boxed{80.0\text{ ft}^3}$$ $$V_b=\left(\frac{42\text{ in}}{12\text{ in/ft}}\right)(16\text{ ft}^3/\text{ft})(0.0283168\text{ m}^3/\text{ft}^3)=\boxed{1.59\text{ m}^3}$$
 
 ### 3. Electric arc welding travel time
 

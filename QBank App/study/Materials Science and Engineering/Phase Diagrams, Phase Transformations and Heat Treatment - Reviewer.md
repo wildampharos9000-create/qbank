@@ -15,7 +15,7 @@ tags:
 
 > [!abstract] What this lesson asks for
 > - Read binary isomorphous and eutectic diagrams, apply the Gibbs phase rule, and compute phase and microconstituent fractions with the lever rule.
-> - Identify Fe-Fe$*3$C phases, invariant reactions, critical lines ($A_1$, $A_3$, $A*{\text{cm}}$), and slow-cooled steel microstructures.
+> - Identify Fe-Fe$_3$C phases, invariant reactions, critical lines ($A_1$, $A_3$, $A_{\text{cm}}$), and slow-cooled steel microstructures.
 > - Compute critical nucleation radius, Avrami times, Arrhenius activation energy, Andrews' $M_s$, and induction skin depth.
 > - Match TTT/CCT paths, industrial heat treatments, Jominy hardenability, case hardening, and precipitation hardening to temperatures, cooling media, and properties.
 
@@ -82,7 +82,7 @@ $$P+F=C+N\ (N=1), \qquad W_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha}, \qquad W
 
 $$V_\alpha=\frac{W_\alpha/\rho_\alpha}{W_\alpha/\rho_\alpha+W_\beta/\rho_\beta}, \qquad \rho_{\text{phase}}=\frac{100}{C_1/\rho_1+C_2/\rho_2}$$
 
-$$W_{\alpha'}=\frac{0.76-C_0}{0.76-0.022}\ (C_0<0.76), \qquad W_{\text{Fe}*3\text{C}'}=\frac{C_0-0.76}{6.70-0.76}\ (C_0>0.76), \qquad W_p=1-W*{\text{pro}}$$
+$$W_{\alpha'}=\frac{0.76-C_0}{0.76-0.022}\ (C_0<0.76), \qquad W_{\text{Fe}_3\text{C}'}=\frac{C_0-0.76}{6.70-0.76}\ (C_0>0.76), \qquad W_p=1-W_{\text{pro}}$$
 
 - $P$ phases, $C$ components, $F$ degrees of freedom; $C_0, C_\alpha, C_\beta$ in wt%; $W$ mass fraction; $V$ volume fraction; $\rho$ in g/cm$^3$. Reverse hypoeutectoid carbon: $C_0=0.022+W_p(0.76-0.022)$.
 

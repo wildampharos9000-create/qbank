@@ -16,7 +16,7 @@ tags:
 > - Cascade refrigeration: cascade condenser energy balance, loop mass flows, total power, and overall COP.
 > - Air-cycle (reversed Brayton / reversed Joule): absolute temperatures, refrigerating effect, net work, and ideal COP.
 > - Steam-jet vacuum refrigeration: chilled-water flow, flashed-vapor mass flow, and vapor volume flow.
-> - Vapor-absorption refrigeration: fluid pairs ($\text{NH}_3$-$\text{H}_2\text{O}$, $\text{H}*2\text{O}$-$\text{LiBr}$), component roles, generator heat input, actual COP, and $\text{COP}*{\max}$.
+> - Vapor-absorption refrigeration: fluid pairs ($\text{NH}_3$-$\text{H}_2\text{O}$, $\text{H}_2\text{O}$-$\text{LiBr}$), component roles, generator heat input, actual COP, and $\text{COP}_{\max}$.
 
 Full treatment, derivations, and self-checks: [[Multi-Stage, Cascade, and Absorption Refrigeration]].
 
@@ -84,7 +84,7 @@ $$W_{\text{net}} = W_C - W_E, \qquad \text{COP}_{\text{ideal}} = \frac{T_1 - T_4
 ![[ref-11-steam-jet-refrigeration.png|420]]
 *Steam-jet vacuum refrigeration layout. Capote, p. V-23.*
 
-$$Q_A = \dot{m}*c c_w (t*{\text{return}} - t_{\text{chilled}}), \qquad \dot{n} = \frac{Q_A}{h_3 - h_4}, \qquad \dot{V}_{\text{vap}} = \dot{n} v_3$$
+$$Q_A = \dot{m}_c c_w (t_{\text{return}} - t_{\text{chilled}}), \qquad \dot{n} = \frac{Q_A}{h_3 - h_4}, \qquad \dot{V}_{\text{vap}} = \dot{n} v_3$$
 
 Use $c_w = 4.187\ \text{kJ/(kg}\cdot\text{K)}$, $h_3 = h_f + x(h_g - h_f)$ at flash temperature, $h_4 = h_f$ at makeup temperature, and $v_3 \approx x v_g$ (wet) or $v_g$ (dry).[^2]
 
@@ -115,9 +115,9 @@ $$m_1 = \frac{50\ \text{kW}}{(225.9 - 50.1)\ \text{kJ/kg}} = \boxed{0.2844\ \tex
 
 $$T_1 = 509.7\ ^\circ\text{R}, \quad T_2 = 619.7\ ^\circ\text{R}, \quad T_4 = 459.7\ ^\circ\text{R} \quad (+459.7)$$ $$T_3 = (459.7\ ^\circ\text{R})\left(\frac{619.7\ ^\circ\text{R}}{509.7\ ^\circ\text{R}}\right) = 558.9\ ^\circ\text{R}$$ $$t_3 = 558.9 - 459.7 = \boxed{99.2\ ^\circ\text{F}}$$ $$\text{COP} = \frac{1}{(619.7 / 509.7) - 1} = \boxed{4.63}$$
 
-**4. Steam-jet vacuum refrigeration.** Given $Q_A = 100\ \text{TR} = 351.6\ \text{kW}$, return water $13\ ^\circ\text{C}$, chilled water $4\ ^\circ\text{C}$ ($h_f = 16.8$, $h_g = 2508.7\ \text{kJ/kg}$, $v_g = 157.23\ \text{m}^3/\text{kg}$), $x = 0.97$, makeup water $13\ ^\circ\text{C}$ ($h_4 = 54.6\ \text{kJ/kg}$). Find $\dot{V}*c$ ($\text{m}^3/\text{min}$) and $\dot{V}*{\text{vap}}$ ($\text{m}^3/\text{s}$).
+**4. Steam-jet vacuum refrigeration.** Given $Q_A = 100\ \text{TR} = 351.6\ \text{kW}$, return water $13\ ^\circ\text{C}$, chilled water $4\ ^\circ\text{C}$ ($h_f = 16.8$, $h_g = 2508.7\ \text{kJ/kg}$, $v_g = 157.23\ \text{m}^3/\text{kg}$), $x = 0.97$, makeup water $13\ ^\circ\text{C}$ ($h_4 = 54.6\ \text{kJ/kg}$). Find $\dot{V}_c$ ($\text{m}^3/\text{min}$) and $\dot{V}_{\text{vap}}$ ($\text{m}^3/\text{s}$).
 
-$$\dot{m}_c = \frac{351.6\ \text{kW}}{[4.187\ \text{kJ/(kg}\cdot\text{K)}](13 - 4)\ \text{K}} = 9.330\ \text{kg/s}$$ $$\dot{V}*c = \frac{9.330\ \text{kg/s}}{1000\ \text{kg/m}^3} \times 60\ \text{s/min} = \boxed{0.560\ \text{m}^3/\text{min}}$$ $$h_3 = 16.8 + 0.97(2508.7 - 16.8) = 2433.9\ \text{kJ/kg}$$ $$\dot{n} = \frac{351.6\ \text{kW}}{(2433.9 - 54.6)\ \text{kJ/kg}} = 0.1478\ \text{kg/s}$$ $$\dot{V}*{\text{vap}} = (0.1478\ \text{kg/s})(0.97)(157.23\ \text{m}^3/\text{kg}) = \boxed{22.5\ \text{m}^3/\text{s}} \quad (\text{or } \dot{n} v_g = 23.2\ \text{m}^3/\text{s})$$
+$$\dot{m}_c = \frac{351.6\ \text{kW}}{[4.187\ \text{kJ/(kg}\cdot\text{K)}](13 - 4)\ \text{K}} = 9.330\ \text{kg/s}$$ $$\dot{V}_c = \frac{9.330\ \text{kg/s}}{1000\ \text{kg/m}^3} \times 60\ \text{s/min} = \boxed{0.560\ \text{m}^3/\text{min}}$$ $$h_3 = 16.8 + 0.97(2508.7 - 16.8) = 2433.9\ \text{kJ/kg}$$ $$\dot{n} = \frac{351.6\ \text{kW}}{(2433.9 - 54.6)\ \text{kJ/kg}} = 0.1478\ \text{kg/s}$$ $$\dot{V}_{\text{vap}} = (0.1478\ \text{kg/s})(0.97)(157.23\ \text{m}^3/\text{kg}) = \boxed{22.5\ \text{m}^3/\text{s}} \quad (\text{or } \dot{n} v_g = 23.2\ \text{m}^3/\text{s})$$
 
 **5. Absorption chiller.** Given $Q_E = 100\ \text{kW}$, $T_E = 5\ ^\circ\text{C} = 278.15\ \text{K}$, $T_0 = 30\ ^\circ\text{C} = 303.15\ \text{K}$, $T_G = 120\ ^\circ\text{C} = 393.15\ \text{K}$, actual $\text{COP} = 0.65$. Find $Q_G$ and $\text{COP}_{\max}$.
 

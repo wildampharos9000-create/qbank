@@ -35,7 +35,7 @@ Full treatment, derivations, and every worked step: [[Power transmission & distr
 - **Transposition:** Rotating unsymmetrical phase positions along a line so all three phases share equal average $L$ and $C$.
 - **Line classes (50/60 Hz):** Short ($<80\text{ km}$, neglect $C$), medium ($80\text{ to }240\text{ km}$, Nominal-T or Nominal-$\pi$), long ($>240\text{ km}$, distributed hyperbolic model).
 - **Ferranti effect:** Leading charging current through series inductance makes $V_R > V_S$ on lightly loaded medium/long lines; countered with shunt reactors.
-- **Corona:** Air ionization when surface gradient exceeds $g_0 = 21.1\text{ kV}*{\text{rms}}/\text{cm}$ ($30\text{ kV}*{\text{max}}/\text{cm}$ at $25^\circ\text{C}$, $76\text{ cm Hg}$), causing violet glow, hissing, ozone, power loss, and radio interference. Suppressed using ACSR, hollow, or bundled conductors.
+- **Corona:** Air ionization when surface gradient exceeds $g_0 = 21.1\text{ kV}_{\text{rms}}/\text{cm}$ ($30\text{ kV}_{\text{max}}/\text{cm}$ at $25^\circ\text{C}$, $76\text{ cm Hg}$), causing violet glow, hissing, ozone, power loss, and radio interference. Suppressed using ACSR, hollow, or bundled conductors.
 - **Overhead insulators:** **Pin** ($\le 33\text{ kV}$); **suspension** ($\sim 11\text{ kV}$/disc strings, $33\text{ to }500+\text{ kV}$); **strain** (horizontal dead-end/corner strings); **shackle** ($<1\text{ kV}$).
 - **String efficiency:** Ratio of phase voltage to $n$ times line-end disc voltage; always $<100\%$ under AC due to pin-to-tower shunt capacitance $C_s$. Improved by longer cross-arms, capacitance grading, or guard rings.
 - **Catenary and sag:** A hanging wire forms a catenary (parabola if sag $<10\%$ of span). Sag keeps tension safe under cold contraction, wind, and ice.
@@ -54,7 +54,7 @@ Full treatment, derivations, and every worked step: [[Power transmission & distr
 ![[ptd-02-short-line-phasor.webp|420]]
 *Short-line and Nominal-$\pi$ models with lagging-PF phasor diagram. Adapted from Theraja Ch. 41, pp. 1618, 1632.*
 
-- Short line ($+$ lag, $-$ lead), regulation ($V_{R0}=V_S$ short; $V_S/|A|$ medium/long), and efficiency: $$\mathbf{V}*S=\mathbf{V}R+\mathbf{I}(R+jX_L), \qquad V_S\approx V_R+I(R\cos\phi_R\pm X_L\sin\phi_R)$$ $$\%\text{Reg}=\frac{V{R0}-V_R}{V_R}\times 100\%, \qquad \eta*{\text{tx}}=\frac{P_R}{P_R+3I^2 R}\times 100\%$$
+- Short line ($+$ lag, $-$ lead), regulation ($V_{R0}=V_S$ short; $V_S/|A|$ medium/long), and efficiency: $$\mathbf{V}_S=\mathbf{V}R+\mathbf{I}(R+jX_L), \qquad V_S\approx V_R+I(R\cos\phi_R\pm X_L\sin\phi_R)$$ $$\%\text{Reg}=\frac{V{R0}-V_R}{V_R}\times 100\%, \qquad \eta_{\text{tx}}=\frac{P_R}{P_R+3I^2 R}\times 100\%$$
 - $ABCD$ constants ($\mathbf{V}_S=A\mathbf{V}_R+B\mathbf{I}_R$, $\mathbf{I}_S=C\mathbf{V}_R+D\mathbf{I}_R$, $A=D$, $AD-BC=1$): Short ($1,Z,0$); Nominal-T ($1+\frac{YZ}{2},Z(1+\frac{YZ}{4}),Y$); Nominal-$\pi$ ($1+\frac{YZ}{2},Z,Y(1+\frac{YZ}{4})$). Ferranti rise: $\Delta V\approx\frac{1}{2}\omega^2 LCl^2 V_S$.
 
 ### Corona
@@ -87,10 +87,10 @@ Full treatment, derivations, and every worked step: [[Power transmission & distr
 **1. Short 3-phase line (Theraja Ex. 41.16).** Given: $20\text{ km}$, $10\text{ MW}$, $11\text{ kV}$, $r=0.02\ \Omega/\text{km}$, $x=0.07\ \Omega/\text{km}$, at (i) $0.707$ lag and (ii) $0.90$ lag.
 
 - $V_R=11{,}000/\sqrt{3}=6{,}350.85\text{ V/ph}$; $R=0.40\ \Omega$, $X_L=1.40\ \Omega$
-- (i) $I_1=\frac{10\times 10^6}{\sqrt{3}(11{,}000)(0.707)}=742.38\text{ A}$; $\mathbf{V}*{S1}=6{,}350.85+742.38(0.707-j0.7072)(0.40+j1.40)=7{,}295.83+j524.80\text{ V}\implies V*{S1}=7{,}314.68\text{ V}$
-- $\%\text{Reg}*1=\frac{7{,}314.68-6{,}350.85}{6{,}350.85}\times 100\%=\boxed{15.18\%}$; $P*{\text{loss},1}=3(742.38)^2(0.40)=661.36\text{ kW}\implies\eta_1=\boxed{93.80\%}$
+- (i) $I_1=\frac{10\times 10^6}{\sqrt{3}(11{,}000)(0.707)}=742.38\text{ A}$; $\mathbf{V}_{S1}=6{,}350.85+742.38(0.707-j0.7072)(0.40+j1.40)=7{,}295.83+j524.80\text{ V}\implies V_{S1}=7{,}314.68\text{ V}$
+- $\%\text{Reg}_1=\frac{7{,}314.68-6{,}350.85}{6{,}350.85}\times 100\%=\boxed{15.18\%}$; $P_{\text{loss},1}=3(742.38)^2(0.40)=661.36\text{ kW}\implies\eta_1=\boxed{93.80\%}$
 - (ii) $I_2=\frac{10\times 10^6}{\sqrt{3}(11{,}000)(0.90)}=583.18\text{ A}$; $V_{S2}=|6{,}350.85+583.18(0.90-j0.4359)(0.40+j1.40)|=6{,}945.60\text{ V}$
-- $\%\text{Reg}*2=\boxed{9.36\%}$; $P*{\text{loss},2}=408.12\text{ kW}\implies\eta_2=\boxed{96.08\%}$
+- $\%\text{Reg}_2=\boxed{9.36\%}$; $P_{\text{loss},2}=408.12\text{ kW}\implies\eta_2=\boxed{96.08\%}$
 
 **2. Corona (Theraja Ex. 41.34).**[^1] Given: $60\text{ Hz}$, $132\text{ kV}$, $d=1.9\text{ cm}$, $D=3.81\text{ m}$, $t=44^\circ\text{C}$, $b=73.7\text{ cm Hg}$, $m_0=0.80$, $m_v=0.66$.
 

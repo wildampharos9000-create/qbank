@@ -121,7 +121,7 @@ $$\omega_1=\frac{c_{p,a}(T_2-T_1)+\omega_2 h_{fg2}}{h_{g1}-h_{f2}} \qquad \omega
 1. **Using total pressure $P$ in $v=R_a T/P_a$.** Subtract $P_v$ first; using $P$ underestimates $v$ by $2\%$ to $5\%$ in humid air.
 2. **Taking moist-air density as $1/v$.** Chart $v$ is per kilogram of dry air ($V/m_a$); total density is $\rho=(1+\omega)/v$.
 3. **Treating humid air as heavier than dry air.** Water vapor has lower molar mass than dry air, so $\rho_{\text{moist}}<\rho_{\text{dry}}$ at the same $(T,P)$.
-4. **Adding $32$ when converting WBD to ${}^\circ\text{F}$.** WBD is a temperature difference, so $\text{WBD}*{{}^\circ\text{F}}=1.8,\text{WBD}*{{}^\circ\text{C}}$ (for $35,{}^\circ\text{C}-18,{}^\circ\text{C}=17,{}^\circ\text{C}$, $\text{WBD}=30.6,{}^\circ\text{F}$).
+4. **Adding $32$ when converting WBD to ${}^\circ\text{F}$.** WBD is a temperature difference, so $\text{WBD}_{{}^\circ\text{F}}=1.8,\text{WBD}_{{}^\circ\text{C}}$ (for $35,{}^\circ\text{C}-18,{}^\circ\text{C}=17,{}^\circ\text{C}$, $\text{WBD}=30.6,{}^\circ\text{F}$).
 5. **Mixing Celsius and Kelvin.** Use Kelvin ($T+273.15$) in $v=R_a T/P_a$, and Celsius in $h=1.005T+\omega h_g$ and Carrier or Apjohn equations.
 6. **Using a sea-level chart at non-standard $P$.** At $P=95$, $90$, or $85\text{ kPa}$, sea-level chart values of $\omega$ and $v$ are off by up to $20\%$; compute by equation.
 7. **Reading $P_g$ at the wrong temperature.** Relative humidity uses $P_g(T_{\text{db}})$, while adiabatic saturation $\omega_2$ and Carrier's equation use $P_g(T_{\text{wb}})$.

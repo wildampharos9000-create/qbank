@@ -76,7 +76,7 @@ Centroidal $\bar{I}$ in the plate plane: rectangle $bh^3/12$, triangle $bh^3/36$
 ![[3.2-11-curved-surface-components.png|420]]
 *Quarter-circle gate resolved into horizontal force $F_H$ and vertical force $F_V$ through center O.*
 
-$$F_H=\gamma\bar{h}*{\text{proj}}A*{\text{proj}}, \qquad F_V=\gamma V_{\text{above}}, \qquad F=\sqrt{F_H^2+F_V^2}, \qquad \tan\alpha=\frac{F_V}{F_H}$$
+$$F_H=\gamma\bar{h}_{\text{proj}}A_{\text{proj}}, \qquad F_V=\gamma V_{\text{above}}, \qquad F=\sqrt{F_H^2+F_V^2}, \qquad \tan\alpha=\frac{F_V}{F_H}$$
 
 $A_{\text{proj}}$ is the vertical projection; $V_{\text{above}}$ is the real or imaginary fluid volume to the free surface. On a circular arc, $F$ passes through the arc center.
 

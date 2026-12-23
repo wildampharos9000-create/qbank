@@ -66,7 +66,7 @@ $$A_{CL}=\frac{A_{OL}}{1+A_{OL}\beta}, \qquad A_{v,\text{inv}}=-\frac{R_f}{R_1},
 ![[be-otd-03-opamp-bode-and-slewrate.webp|420]]
 *LM741 Bode magnitude plots ($\text{GBW}=1\text{ MHz}$) and slew-rate distortion above full-power bandwidth. Reading pack Fig. 3.*
 
-$$\text{CMRR}*{\text{dB}}=20\log*{10}\left(\frac{A_d}{A_{cm}}\right), \qquad |A_{CL}|\cdot f_{3\text{dB}}=\text{GBW}, \qquad f_{\max}=\frac{\text{SR}}{2\pi V_p}$$
+$$\text{CMRR}_{\text{dB}}=20\log_{10}\left(\frac{A_d}{A_{cm}}\right), \qquad |A_{CL}|\cdot f_{3\text{dB}}=\text{GBW}, \qquad f_{\max}=\frac{\text{SR}}{2\pi V_p}$$
 
 - Offset: $V_{\text{out(offset)}}=(1+R_f/R_1)V_{IO}$. Compensation: $R_{\text{comp}}=R_1\parallel R_f$. Convert $\text{SR}$ from $\text{V}/\mu\text{s}$ to $\text{V/s}$ ($\times10^6$).
 
@@ -91,7 +91,7 @@ $$V_{\text{rms,TRIAC/FW}}=V_m\sqrt{\frac{1}{2\pi}\left[(\pi-\alpha)+\frac{\sin 2
 ![[be-otd-06-logic-gates-and-kmap.webp|420]]
 *5 V TTL versus 5 V CMOS noise margins and 3-variable Gray-code K-map for $F=C+AB$. Reading pack Fig. 6.*
 
-- Noise margins: $\text{NM}*H=V*{OH}-V_{IH}$, $\text{NM}*L=V*{IL}-V_{OL}$.
+- Noise margins: $\text{NM}_H=V_{OH}-V_{IH}$, $\text{NM}_L=V_{IL}-V_{OL}$.
 - De Morgan: $\overline{A+B}=\overline{A}\cdot\overline{B}$, $\overline{A\cdot B}=\overline{A}+\overline{B}$. XOR: $A\oplus B=\overline{A}B+A\overline{B}$.
 - Full adder: $S=A\oplus B\oplus C_{\text{in}}$, $C_{\text{out}}=AB+C_{\text{in}}(A\oplus B)$ (half adder sets $C_{\text{in}}=0$).
 - Counters: natural $n$-bit $\text{MOD}=2^n$, max count $2^n-1$, $f_{\text{out}}=f_{\text{clk}}/2^n$. Truncated MOD-$N$: $n=\lceil\log_2 N\rceil$, skipped states $2^n-N$, $f_{\text{out}}=f_{\text{clk}}/N$.
@@ -116,7 +116,7 @@ $$V_{\text{rms,TRIAC/FW}}=V_m\sqrt{\frac{1}{2\pi}\left[(\pi-\alpha)+\frac{\sin 2
 **3. LM741 limits** ($\text{GBW}=1\text{ MHz},\text{SR}=0.5\text{ V}/\mu\text{s},\text{CMRR}=90\text{ dB},V_{IO}=2\text{ mV},A_{CL}=25,R_1=1\text{ k}\Omega,R_f=24\text{ k}\Omega,V_p=8\text{ V},v_{cm}=2\text{ V}_{\text{rms}}$):
 
 - $f_{3\text{dB}}=10^6/25=\boxed{40.0\text{ kHz}}$; $f_{\max}=0.5\times10^6/(2\pi\cdot8.0)=\boxed{9.95\text{ kHz}}$.
-- $\text{CMRR}=10^{4.5}=31,623$; $v_{cm,\text{out}}=(25/31,623)(2.0\text{ V}*{\text{rms}})=\boxed{1.58\text{ mV}*{\text{rms}}}$.
+- $\text{CMRR}=10^{4.5}=31,623$; $v_{cm,\text{out}}=(25/31,623)(2.0\text{ V}_{\text{rms}})=\boxed{1.58\text{ mV}_{\text{rms}}}$.
 - $V_{\text{out(offset)}}=25(2\text{ mV})=\boxed{50.0\text{ mV}}$; $R_{\text{comp}}=24/25\text{ k}\Omega=\boxed{960,\Omega}$.
 
 **4. SCR DC latch and gate resistor** ($V_S=48\text{ V},V_{\text{on}}=1.2\text{ V},R_L=120,\Omega,I_L=40\text{ mA},I_H=15\text{ mA},V_{G,\text{src}}=12\text{ V},V_{GT}=0.8\text{ V},I_G=50\text{ mA}$):

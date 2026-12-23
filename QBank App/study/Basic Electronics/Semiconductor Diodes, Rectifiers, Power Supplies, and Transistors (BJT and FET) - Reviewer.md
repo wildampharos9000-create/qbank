@@ -93,8 +93,8 @@ $$I_E = I_B + I_C, \qquad \beta = \frac{\alpha}{1 - \alpha}, \qquad \alpha = \fr
 
 $$S = \frac{\beta + 1}{1 + \beta\left(\dfrac{R_E}{R_E + R_B}\right)}, \qquad r'_e = \frac{25\text{ mV}}{I_E}, \qquad r_L = R_C \parallel R_L$$
 
-- Bypassed CE ($C_E$ installed): $|A_v| = r_L / r'*e$, $r*{\text{in}} = R_B \parallel (\beta r'_e)$.
-- Unbypassed CE ($C_E$ removed): $|A_v| = r_L / (r'*e + R_E)$, $r*{\text{in}} = R_B \parallel [\beta(r'_e + R_E)]$.
+- Bypassed CE ($C_E$ installed): $|A_v| = r_L / r'_e$, $r_{\text{in}} = R_B \parallel (\beta r'_e)$.
+- Unbypassed CE ($C_E$ removed): $|A_v| = r_L / (r'_e + R_E)$, $r_{\text{in}} = R_B \parallel [\beta(r'_e + R_E)]$.
 
 ### Field-Effect Transistors (JFET and E-MOSFET)
 

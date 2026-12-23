@@ -56,7 +56,7 @@ Full treatment and all 12 worked examples: [[Systems of ODEs]].
 - **Complex pair ($\lambda=\alpha\pm i\beta$, $\mathbf{x}=\mathbf{a}+i\mathbf{b}$):** $$\mathbf{u}=e^{\alpha t}(\mathbf{a}\cos\beta t-\mathbf{b}\sin\beta t),\qquad \mathbf{v}=e^{\alpha t}(\mathbf{a}\sin\beta t+\mathbf{b}\cos\beta t)$$
 - **Defective repeated ($2\times 2$):** $\mathbf{y}_1=e^{\alpha t}\mathbf{v}_1$, $\mathbf{y}_2=e^{\alpha t}(t\mathbf{v}_1+\mathbf{v}_2)$ with $(A-\alpha I)\mathbf{v}_1=\mathbf{0}$, $(A-\alpha I)\mathbf{v}_2=\mathbf{v}_1$.
 - **Matrix exponential:** $e^{At}=\Phi(t)\Phi^{-1}(0)$; diagonalizable: $Te^{Dt}T^{-1}$; $2\times 2$ nilpotent ($N=A-\alpha I$, $N^2=0$): $e^{\alpha t}(I+tN)$.
-- **Variation of parameters:** $\mathbf{y}(t)=\Phi(t)\Phi^{-1}(t_0)\mathbf{y}*0+\Phi(t)\int*{t_0}^{t}\Phi^{-1}(s)\mathbf{g}(s),ds$.
+- **Variation of parameters:** $\mathbf{y}(t)=\Phi(t)\Phi^{-1}(t_0)\mathbf{y}_0+\Phi(t)\int_{t_0}^{t}\Phi^{-1}(s)\mathbf{g}(s),ds$.
 
 ![[sys-03-eigenvalue-solution-modes.webp|420]]
 *Time-domain response modes: distinct real, damped spiral, and defective repeated. Source: Systems of ODEs, Sec. 3.4.*

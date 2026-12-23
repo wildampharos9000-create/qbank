@@ -90,7 +90,7 @@ A mineral oil has atmospheric dynamic viscosity $\eta_0 = 0.025$ Pa·s and press
 >
 > $\alpha p = 21.6$; $\eta(p) = 60075974$ Pa·s
 >
-> **Answer:** $alpha*p = 21.6$
+> **Answer:** $alpha_p = 21.6$
 
 ### TRP3
 

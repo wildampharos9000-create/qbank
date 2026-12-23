@@ -132,7 +132,7 @@ All examples are dimensionless.
 
 **7. $\int_2^4\frac{x}{(x+1)(x+2)},dx$ (Case 1 + cover-up)**
 
-- $A=\left.\frac{x}{x+2}\right|*{-1}=-1$, $B=\left.\frac{x}{x+1}\right|*{-2}=2$.
+- $A=\left.\frac{x}{x+2}\right|_{-1}=-1$, $B=\left.\frac{x}{x+1}\right|_{-2}=2$.
 - $\left[\ln\frac{(x+2)^2}{x+1}\right]_2^4 = \ln\frac{36}{5}-\ln\frac{16}{3} = \boxed{\ln\frac{27}{20}\approx 0.300}$.
 
 **8. $\int\frac{x^3+2x+5}{(x-1)^2},dx$ (long division + Case 2)**

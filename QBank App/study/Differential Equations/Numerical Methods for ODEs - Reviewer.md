@@ -53,7 +53,7 @@ For $y'=f(t,y)$, $y(t_0)=y_0$ (same under $t\leftrightarrow x$), with $h=(t_N-t_
 ![[numode-02-heun-midpoint-comparison.webp|420]]
 *Figure 2.1. Geometry and $h=0.05$ accuracy of Euler, Heun, and Modified Euler on $y'=y^2$. Kohler & Johnson Sec. 7.2, pp. 475-476.*
 
-- **Taylor method (order $p$):** $y_{n+1}=y_n+hy'*n+\frac{h^2}{2!}y''n+\dots+\frac{h^p}{p!}y^{(p)}n$, with $y''=f_t+f_yf$ and $y'''=f{tt}+2f{ty}f+f*{yy}f^2+f_yf_t+f_y^2f$.
+- **Taylor method (order $p$):** $y_{n+1}=y_n+hy'_n+\frac{h^2}{2!}y''n+\dots+\frac{h^p}{p!}y^{(p)}n$, with $y''=f_t+f_yf$ and $y'''=f{tt}+2f{ty}f+f_{yy}f^2+f_yf_t+f_y^2f$.
 - **Classical RK3 (order 3, 3 evals):** $K_1=f(t_n,y_n)$, $K_2=f(t_n+\frac{h}{2},y_n+\frac{h}{2}K_1)$, $K_3=f(t_n+h,y_n-hK_1+2hK_2)$, $y_{n+1}=y_n+\frac{h}{6}(K_1+4K_2+K_3)$.
 - **Classical RK4 (order 4, 4 evals/step):** $$K_1=f(t_n,y_n),\quad K_2=f!\left(t_n+\frac{h}{2},y_n+\frac{h}{2}K_1\right),\quad K_3=f!\left(t_n+\frac{h}{2},y_n+\frac{h}{2}K_2\right)$$ $$K_4=f(t_n+h,y_n+hK_3),\quad y_{n+1}=y_n+\frac{h}{6}(K_1+2K_2+2K_3+K_4)$$ For $y'=f(t)$: Euler = left Riemann, Heun = trapezoidal, Midpoint = midpoint, RK4 = Simpson's $1/3$ rule.
 
@@ -151,7 +151,7 @@ Pure-math IVPs (dimensionless variables).
 3. **Naming conflict:** Kohler & Johnson define Heun = Improved Euler (trapezoidal) and Modified Euler = Midpoint (half-step). Other texts swap "Modified Euler"; state the formula you use.
 4. **RK4 stage slips:** Use $h/2$ in $K_2,K_3$ (full $h$ in $K_4$), feed $K_2$ into $K_3$, and divide by $6$ ($2$ in Heun).
 5. **Missing $f_yf$ in Taylor:** $y''=f_t+f_yf$, not $f_t$.
-6. **Updating one system component early:** Compute all components of $\mathbf{K}*j$ before moving to $\mathbf{K}*{j+1}$ or updating $\mathbf{y}_n$.
+6. **Updating one system component early:** Compute all components of $\mathbf{K}_j$ before moving to $\mathbf{K}_{j+1}$ or updating $\mathbf{y}_n$.
 7. **Heavy rounding in RK4:** Carry 5 to 6 decimals during hand steps so round-off does not ruin $O(h^4)$ accuracy.
 8. **Tiny $h$ on computers:** Round-off ($\propto 1/h$) eventually overtakes truncation error ($\propto h^p$).
 9. **Using $|\lambda_{\min}|$ for stability:** $|\lambda_{\max}|$ always sets $h_{\text{crit}}$ for explicit solvers.

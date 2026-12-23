@@ -52,7 +52,7 @@ Full treatment: [[Philippine Mechanical Code Technical Rules and Environmental S
 
 **Roller-chain (ANSI B29.1) and elevator rope FS**
 
-$$F_m = \max(18\text{ lb},; 125p^2\text{ lb}), \qquad \text{UTS}*{\text{single}} = 12{,}500p^2\text{ lb}, \qquad \Delta L*{\max} = (0.99\text{ mm/m})L$$
+$$F_m = \max(18\text{ lb},; 125p^2\text{ lb}), \qquad \text{UTS}_{\text{single}} = 12{,}500p^2\text{ lb}, \qquad \Delta L_{\max} = (0.99\text{ mm/m})L$$
 
 $p$ in inches, $L$ in meters; floor $18\text{ lb} \approx 8.2\text{ kg}$. Passenger elevator wire-rope minimum $\text{FS}$: $7.6$ ($50\text{ fpm}$), $9.2$ ($300\text{ fpm}$), $10.7$ ($600\text{ fpm}$), $11.9$ ($1500\text{ fpm}$).
 
@@ -70,7 +70,7 @@ Modern ASME Sec. VIII Div. 1 unfired vessels only: $P_{\text{test}} = 1.3\times\
 
 **RA 8749 stack gas normalization (DAO 2000-81)**
 
-$$C_{\text{dry,N}} = C_{\text{wet,act}}\left(\frac{1}{1-B_{ws}}\right)\left(\frac{P_n}{P_s}\right)\left(\frac{T_s}{T_n}\right), \qquad C_{\text{ref}} = C_{\text{dry,N}}\left(\frac{20.9-\text{O}*{2,\text{ref}}}{20.9-\text{O}*{2,\text{meas}}}\right)$$
+$$C_{\text{dry,N}} = C_{\text{wet,act}}\left(\frac{1}{1-B_{ws}}\right)\left(\frac{P_n}{P_s}\right)\left(\frac{T_s}{T_n}\right), \qquad C_{\text{ref}} = C_{\text{dry,N}}\left(\frac{20.9-\text{O}_{2,\text{ref}}}{20.9-\text{O}_{2,\text{meas}}}\right)$$
 
 $T_n = 298.15\text{ K}$, $P_n = 101.325\text{ kPa}$, $B_{ws}$ = moisture vol. fraction, $\text{O}_{2,\text{ref}} = 7\%$. Limits ($\text{mg/Ncm}$), **new** (existing): PM $150$ ($200$), $\text{SO}_2$ $700$ ($1500$), $\text{NO}_x$ $1000$ ($1500$), CO $500$ ($500$).
 
@@ -81,7 +81,7 @@ $T_n = 298.15\text{ K}$, $P_n = 101.325\text{ kPa}$, $B_{ws}$ = moisture vol. fr
 
 $$T_{\text{mix}} = \frac{Q_rT_r + Q_eT_e}{Q_r + Q_e}, \qquad \Delta T = T_{\text{mix}} - T_r \le 3.0^\circ\text{C}$$
 
-$$\eta_{\text{BOD}} = \frac{\text{BOD}*{\text{in}}-\text{BOD}*{\text{out}}}{\text{BOD}*{\text{in}}}\times 100\%, \qquad \dot{m}*{\text{BOD}} = \frac{C_{\text{BOD}}Q_{\text{day}}}{1000}, \qquad \text{DR} = \frac{m_{\text{diverted}}}{m_{\text{SW,total}}}\times 100\% \ge 25\%$$
+$$\eta_{\text{BOD}} = \frac{\text{BOD}_{\text{in}}-\text{BOD}_{\text{out}}}{\text{BOD}_{\text{in}}}\times 100\%, \qquad \dot{m}_{\text{BOD}} = \frac{C_{\text{BOD}}Q_{\text{day}}}{1000}, \qquad \text{DR} = \frac{m_{\text{diverted}}}{m_{\text{SW,total}}}\times 100\% \ge 25\%$$
 
 $C$ in $\text{mg/L}$, $Q_{\text{day}}$ in $\text{m}^3/\text{day}$, $\dot{m}$ in $\text{kg/day}$. **Class C** (Class B): $\text{BOD}_5$ $50$ ($30$), COD $100$ ($60$), TSS $100$ ($65$), O&G $5$ ($5\text{ mg/L}$), Fecal Coliform $400$ ($200\text{ MPN/100 mL}$), pH $6.0$ to $9.5$ ($6.0$ to $9.0$).
 
@@ -94,9 +94,9 @@ $C$ in $\text{mg/L}$, $Q_{\text{day}}$ in $\text{m}^3/\text{day}$, $\dot{m}$ in 
 
 **2. Boiler class and hydrotest ($\text{MAWP} = 1.50\text{ MPa}\text{g}$)** $\text{MAWP} = 1500/98.0665 = 15.30\text{ kg/cm}^2\text{g} > 1.055 \implies \boxed{\text{Power boiler}}$. $P_{\text{test,PMEC}} = 1.5(1.50) = \boxed{2.25\text{ MPa}\text{g}}$ (ASME VIII-1 $1.3\times$: $1.95\text{ MPa}\text{g}$). $P_{\text{accum,max}} = 1.06(1.50) = \boxed{1.59\text{ MPa}\text{g}}$.
 
-**3. Stack normalization (RA 8749, new oil boiler, $15\text{ days}$)** Given: $T_s = 453.15\text{ K}$, $P_s = 100.5\text{ kPa}$, $B_{ws} = 0.08$, $\text{O}*{2,\text{meas}} = 9\%$, $\text{O}*{2,\text{ref}} = 7\%$; PM $85$, $\text{SO}*2$ $390$, $\text{NO}x$ $280\text{ mg/acm}$. $K{\text{dry,N}} = \frac{1}{0.92}\cdot\frac{101.325}{100.5}\cdot\frac{453.15}{298.15} = 1.6656$; $K*{\text{O}_2} = \frac{20.9-7}{20.9-9} = 1.1681$. PM $= 85(1.6656)(1.1681) = \boxed{165.37\text{ mg/Ncm}}$ ($>150$, fail). $\text{SO}_2 = 390(1.6656)(1.1681) = \boxed{758.76\text{ mg/Ncm}}$ ($>700$, fail). $\text{NO}_x = 280(1.6656)(1.1681) = \boxed{544.75\text{ mg/Ncm}}$ ($\le 1000$, pass). 15-day fine $= (\text{PHP }10\text{k to }100\text{k})\times 15 = \boxed{\text{PHP }150{,}000\text{ to }1{,}500{,}000}$.
+**3. Stack normalization (RA 8749, new oil boiler, $15\text{ days}$)** Given: $T_s = 453.15\text{ K}$, $P_s = 100.5\text{ kPa}$, $B_{ws} = 0.08$, $\text{O}_{2,\text{meas}} = 9\%$, $\text{O}_{2,\text{ref}} = 7\%$; PM $85$, $\text{SO}_2$ $390$, $\text{NO}x$ $280\text{ mg/acm}$. $K{\text{dry,N}} = \frac{1}{0.92}\cdot\frac{101.325}{100.5}\cdot\frac{453.15}{298.15} = 1.6656$; $K_{\text{O}_2} = \frac{20.9-7}{20.9-9} = 1.1681$. PM $= 85(1.6656)(1.1681) = \boxed{165.37\text{ mg/Ncm}}$ ($>150$, fail). $\text{SO}_2 = 390(1.6656)(1.1681) = \boxed{758.76\text{ mg/Ncm}}$ ($>700$, fail). $\text{NO}_x = 280(1.6656)(1.1681) = \boxed{544.75\text{ mg/Ncm}}$ ($\le 1000$, pass). 15-day fine $= (\text{PHP }10\text{k to }100\text{k})\times 15 = \boxed{\text{PHP }150{,}000\text{ to }1{,}500{,}000}$.
 
-**4. Thermal mixing and STP BOD (RA 9275, Class C)** Given: $Q_r = 1.20\text{ m}^3/\text{s}$ at $28^\circ\text{C}$, $Q_e = 0.15\text{ m}^3/\text{s}$ at $46^\circ\text{C}$; STP $Q_{\text{day}} = 180\text{ m}^3/\text{day}$, $\text{BOD}*{\text{in}} = 420\text{ mg/L}$. $T*{\text{mix}} = \frac{1.20(28)+0.15(46)}{1.35} = 30.00^\circ\text{C}$; $\Delta T = \boxed{2.00^\circ\text{C}}$ ($\le 3.0^\circ\text{C}$, pass). $T_{e,\max} = 28 + 3.0(1.35/0.15) = \boxed{55.0^\circ\text{C}}$. $\eta_C = \frac{420-50}{420}\times 100\% = \boxed{88.10\%}$; $\eta_B = \frac{420-30}{420}\times 100\% = \boxed{92.86\%}$. $\dot{m}_{\text{BOD}} = 50(180)/1000 = \boxed{9.00\text{ kg/day}}$.
+**4. Thermal mixing and STP BOD (RA 9275, Class C)** Given: $Q_r = 1.20\text{ m}^3/\text{s}$ at $28^\circ\text{C}$, $Q_e = 0.15\text{ m}^3/\text{s}$ at $46^\circ\text{C}$; STP $Q_{\text{day}} = 180\text{ m}^3/\text{day}$, $\text{BOD}_{\text{in}} = 420\text{ mg/L}$. $T_{\text{mix}} = \frac{1.20(28)+0.15(46)}{1.35} = 30.00^\circ\text{C}$; $\Delta T = \boxed{2.00^\circ\text{C}}$ ($\le 3.0^\circ\text{C}$, pass). $T_{e,\max} = 28 + 3.0(1.35/0.15) = \boxed{55.0^\circ\text{C}}$. $\eta_C = \frac{420-50}{420}\times 100\% = \boxed{88.10\%}$; $\eta_B = \frac{420-30}{420}\times 100\% = \boxed{92.86\%}$. $\dot{m}_{\text{BOD}} = 50(180)/1000 = \boxed{9.00\text{ kg/day}}$.
 
 **5. Solid-waste diversion and Mixture Rule (RA 9003 / RA 6969)** Given: bio $1400\text{ kg/mo}$ ($85\%$ composted), recyclable $2200\text{ kg/mo}$ ($90\%$ recycled), residual $2800\text{ kg/mo}$, used oil $350\text{ kg/mo}$, oily rags $150\text{ kg/mo}$. Hazardous (Mixture Rule): $m_{\text{haz}} = 350 + 150 = \boxed{500\text{ kg/mo}}$. Solid waste: $m_{\text{SW}} = 1400+2200+2800 = 6400\text{ kg/mo}$; diverted $= 0.85(1400)+0.90(2200) = 3170\text{ kg/mo}$. $\text{DR} = (3170/6400)\times 100\% = \boxed{49.53\%}$ ($\ge 25\%$, pass).
 

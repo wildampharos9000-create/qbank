@@ -53,7 +53,7 @@ Working units: forces in $\text{N}$, lengths in $\text{mm}$, stresses in $\text{
 
 $$\sigma_m = \frac{\sigma_{\max} + \sigma_{\min}}{2} \qquad \sigma_v = \frac{\sigma_{\max} - \sigma_{\min}}{2} \qquad R = \frac{\sigma_{\min}}{\sigma_{\max}} \qquad \sigma'_e = \frac{3\sigma_e}{2 - R}$$
 
-$$\sigma'*e = \sigma_e,K*{\text{load}},K_{\text{sur}},K_{\text{sz}},K_r,K_t,K_i \qquad F.S. = \frac{\sigma'_e}{\sigma_d};\text{(reversed)}$$
+$$\sigma'_e = \sigma_e,K_{\text{load}},K_{\text{sur}},K_{\text{sz}},K_r,K_t,K_i \qquad F.S. = \frac{\sigma'_e}{\sigma_d};\text{(reversed)}$$
 
 - **Estimates from $\sigma_u$:** steel $0.5\sigma_u$; cast steel $0.4\sigma_u$; cast iron $0.35\sigma_u$; non-ferrous $0.3\sigma_u$.
 - **Load factors:** bending $K_b = 1$; axial $K_a = 0.8$; torsion $K_s = 0.55$ (ductile), $0.8$ (brittle).
@@ -90,7 +90,7 @@ $$\textbf{Soderberg:}\quad \frac{1}{F.S.} = \frac{\sigma_m}{\sigma_y} + \frac{\s
 
 ### Combined variable normal and shear stress
 
-$$\sigma_{ne} = \sigma_m + \sigma_v,\frac{\sigma_y K_f}{\sigma'*e} \qquad \tau*{es} = \tau_m + \tau_v,\frac{\tau_y K_{fs}}{\tau'_e}$$
+$$\sigma_{ne} = \sigma_m + \sigma_v,\frac{\sigma_y K_f}{\sigma'_e} \qquad \tau_{es} = \tau_m + \tau_v,\frac{\tau_y K_{fs}}{\tau'_e}$$
 
 $$\textbf{Ductile (Tresca):}\quad \frac{1}{2}\sqrt{\sigma_{ne}^2 + 4\tau_{es}^2} = \frac{\tau_y}{F.S.} \qquad \textbf{Brittle (Rankine):}\quad \frac{\sigma_{ne}}{2} + \frac{1}{2}\sqrt{\sigma_{ne}^2 + 4\tau_{es}^2} = \frac{\sigma_y}{F.S.}$$
 

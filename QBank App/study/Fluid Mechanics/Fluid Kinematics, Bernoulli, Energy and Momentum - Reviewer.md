@@ -60,7 +60,7 @@ Constants: $g=9.81\text{ m/s}^2$, $\rho_w=1000\text{ kg/m}^3$, $\gamma_w=9.81\te
 ![[3.3-08-energy-equation-pump-hgl-egl.png|420]]
 *Pump between reservoirs: EGL drops with loss, jumps by $h_p$, and falls to B.*
 
-**Momentum and Moment of Momentum** $$\sum\vec{F}=\sum\dot{m}\vec{V}*{\text{out}}-\sum\dot{m}\vec{V}*{\text{in}},\qquad T=\dot{m}(r_2V_{t2}-r_1V_{t1})$$
+**Momentum and Moment of Momentum** $$\sum\vec{F}=\sum\dot{m}\vec{V}_{\text{out}}-\sum\dot{m}\vec{V}_{\text{in}},\qquad T=\dot{m}(r_2V_{t2}-r_1V_{t1})$$
 
 - Normal plate: $F=\rho QV=\rho AV^2$. Jet power: $P=\tfrac{1}{2}\rho QV^2=\tfrac{1}{2}\rho AV^3$.
 - Vane (turn $\theta$): $F_x=\rho QV(1-\cos\theta)$, $F_y=\rho QV\sin\theta$; 180° vane $=2\rho AV^2$.

@@ -1771,8 +1771,8 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
     - Hydro plant fundamentals (8)
         - Hydro plant fundamentals — concepts & definitions (0)
         - Hydro plant fundamentals — calculations & applications (8)
-    - Types & schemes (2)
-        - Types & schemes — concepts & definitions (2)
+    - Types & schemes (0)
+        - Types & schemes — concepts & definitions (0)
         - Types & schemes — calculations & applications (0)
     - Metrics and performance (14)
         - Metrics and performance — concepts & definitions (13)
@@ -1786,11 +1786,12 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Set up and operation — calculations & applications (0)
         - Metrics and performance — concepts & definitions (1)
         - Types, components, and layout — concepts & definitions (1)
-    - Types, components, and layout (23)
+    - Types, components, and layout (25)
         - Types, components, and layout — concepts & definitions (19)
         - Types, components, and layout — calculations & applications (1)
         - Reservoir — concepts & definitions (1)
         - Set up and operation — concepts & definitions (2)
+        - Types & schemes — concepts & definitions (2)  <!-- added by outline_sync -->
 - **Nonconventional & nuclear energy** (95)
     - Nuclear power (39)
         - Nuclear power — concepts & definitions (38)
@@ -2140,4 +2141,4 @@ Subject area > topic > subtopic > sub-subtopic, with question counts. Same order
         - Welding — concepts & definitions (11)
         - Welding — calculations & applications (1)
 
-**Totals: 42 subject areas / 144 topics / 476 subtopics / 1332 sub-subtopics / 24537 questions.**
+**Totals: 42 subject areas / 144 topics / 476 subtopics / 1333 sub-subtopics / 24537 questions.**

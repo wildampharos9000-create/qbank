@@ -30,11 +30,11 @@ Full treatment, derivations, and complete worked steps: [[Thermodynamic Property
 - **Exact differential:** Differential of a point function (property), where mixed partial derivatives are equal; this condition yields the four Maxwell relations.
 - **Helmholtz ($a$) and Gibbs ($g$) functions:** Combination properties $a = u - Ts$ and $g = h - Ts$ ($\text{kJ/kg}$). At phase equilibrium along a saturation line, $g_f = g_g$.
 - **Maxwell relations:** Four identities from the Gibbs equations that replace unmeasurable entropy derivatives with measurable $P$, $v$, and $T$ derivatives for simple compressible systems.
-- **Clapeyron equation:** Exact phase-equilibrium relation linking the saturation-curve slope $(dP/dT)*{\text{sat}}$ on a $P$-$T$ diagram to latent enthalpy $h*{12}$ and volume change $v_{12}$ for vaporization, melting, or sublimation.
+- **Clapeyron equation:** Exact phase-equilibrium relation linking the saturation-curve slope $(dP/dT)_{\text{sat}}$ on a $P$-$T$ diagram to latent enthalpy $h_{12}$ and volume change $v_{12}$ for vaporization, melting, or sublimation.
 - **Clapeyron-Clausius equation:** Low-pressure integrated form of Clapeyron assuming $v_f \approx 0$, ideal-gas vapor ($v_g = RT/P$), and constant $h_{fg}$ over a small temperature span.
 - **Volume expansivity ($\beta$):** Fractional volume rise per kelvin at constant pressure, $\beta = (1/v)(\partial v/\partial T)_P$ ($\text{K}^{-1}$). Liquid water has $\beta = 0$ near $4\ ^\circ\text{C}$ and $\beta < 0$ below $4\ ^\circ\text{C}$.
 - **Isothermal compressibility ($\alpha$):** Fractional volume drop per unit pressure rise at constant temperature, $\alpha = -(1/v)(\partial v/\partial P)_T$ ($\text{kPa}^{-1}$ or $\text{Pa}^{-1}$); always positive.
-- **Joule-Thomson coefficient ($\mu_{JT}$):** Slope $(\partial T/\partial P)*h$ of an isenthalpic line on a $T$-$P$ diagram during steady adiabatic throttling ($h_1 = h_2$). Because $\Delta P < 0$, $\mu*{JT} > 0$ cools, $\mu_{JT} = 0$ keeps $T$ constant (ideal gas), and $\mu_{JT} < 0$ warms.
+- **Joule-Thomson coefficient ($\mu_{JT}$):** Slope $(\partial T/\partial P)_h$ of an isenthalpic line on a $T$-$P$ diagram during steady adiabatic throttling ($h_1 = h_2$). Because $\Delta P < 0$, $\mu_{JT} > 0$ cools, $\mu_{JT} = 0$ keeps $T$ constant (ideal gas), and $\mu_{JT} < 0$ warms.
 - **Inversion line and $T_{\text{inv,max}}$:** Locus of $\mu_{JT} = 0$ points on a $T$-$P$ diagram; its $P = 0$ intercept is $T_{\text{inv,max}}$. Throttling can cool a gas only below $T_{\text{inv,max}}$ (about $205\ \text{K}$ for $\text{H}_2$, $608\ \text{K}$ for $\text{N}_2$).
 - **Departure factors ($Z_h$, $Z_s$):** Dimensionless chart factors measuring how far real-gas enthalpy or entropy lies below the ideal-gas value at the same $T$ (and $P$ for $s$); both are zero for an ideal gas.
 
@@ -67,12 +67,12 @@ Key Maxwell pair: $(\partial s/\partial v)_T = (\partial P/\partial T)_v$ and $(
 
 ### Clapeyron and Clapeyron-Clausius equations
 
-$$\left(\frac{dP}{dT}\right)*{\text{sat}} = \frac{s*{fg}}{v_{fg}} = \frac{h_{fg}}{T,v_{fg}}, \qquad \text{general: } \left(\frac{dP}{dT}\right)*{\text{sat}} = \frac{h*{12}}{T,v_{12}}$$
+$$\left(\frac{dP}{dT}\right)_{\text{sat}} = \frac{s_{fg}}{v_{fg}} = \frac{h_{fg}}{T,v_{fg}}, \qquad \text{general: } \left(\frac{dP}{dT}\right)_{\text{sat}} = \frac{h_{12}}{T,v_{12}}$$
 
 ![[2.7-03-pt-diagram-clapeyron-slopes.png|420]]
 *Phase-boundary slopes on a $P$-$T$ diagram; water's melting line slopes backward because $v_{if} < 0$. After Cengel Fig. 12-8, p. 663.*
 
-$$\ln\frac{P_2}{P_1} \approx \frac{h_{fg}}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)*{\text{sat}}, \qquad \frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{h*{fg}}\ln\frac{P_2}{P_1}$$
+$$\ln\frac{P_2}{P_1} \approx \frac{h_{fg}}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)_{\text{sat}}, \qquad \frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{h_{fg}}\ln\frac{P_2}{P_1}$$
 
 ![[2.7-04-ln-p-vs-inverse-t-water.png|420]]
 *Linear trend of $\ln P$ against $1/T$ for water with slope $-h_{fg}/R$. IAPWS-95 data.*
@@ -90,15 +90,15 @@ Because $\alpha > 0$ and $\beta^2 \ge 0$, $c_p \ge c_v$ always; for an ideal gas
 ![[2.7-05-water-expansivity-cp-cv.png|420]]
 *Volume expansivity $\beta$ and $c_p - c_v$ of liquid water at $101.325\ \text{kPa}$, both hitting zero near $4\ ^\circ\text{C}$. IAPWS-95 data.*
 
-$$\mu_{JT} = \left(\frac{\partial T}{\partial P}\right)_h = -\frac{1}{c_p}\left[v - T\left(\frac{\partial v}{\partial T}\right)*P\right], \qquad \Delta T \approx \mu*{JT},\Delta P$$
+$$\mu_{JT} = \left(\frac{\partial T}{\partial P}\right)_h = -\frac{1}{c_p}\left[v - T\left(\frac{\partial v}{\partial T}\right)_P\right], \qquad \Delta T \approx \mu_{JT},\Delta P$$
 
 Low-pressure van der Waals estimates: $\mu_{JT} \approx (2a/(R_u T) - b)/c_p$ and $T_{\text{inv,max}} = 2a/(R_u b)$.
 
 ### Real-gas departure equations
 
-$$Z_h = \frac{(\bar{h}^* - \bar{h})*T}{R_u T*{\text{cr}}}, \qquad Z_s = \frac{(\bar{s}^* - \bar{s})_{T,P}}{R_u}$$
+$$Z_h = \frac{(\bar{h}^* - \bar{h})_T}{R_u T_{\text{cr}}}, \qquad Z_s = \frac{(\bar{s}^* - \bar{s})_{T,P}}{R_u}$$
 
-$$h_2 - h_1 = (h_2 - h_1)*{\text{ideal}} - R T*{\text{cr}}(Z_{h2} - Z_{h1}), \qquad s_2 - s_1 = (s_2 - s_1)*{\text{ideal}} - R(Z*{s2} - Z_{s1})$$
+$$h_2 - h_1 = (h_2 - h_1)_{\text{ideal}} - R T_{\text{cr}}(Z_{h2} - Z_{h1}), \qquad s_2 - s_1 = (s_2 - s_1)_{\text{ideal}} - R(Z_{s2} - Z_{s1})$$
 
 $$u_2 - u_1 = (h_2 - h_1) - R(Z_2 T_2 - Z_1 T_1)$$
 
@@ -137,7 +137,7 @@ $$u_2 - u_1 = (h_2 - h_1) - R(Z_2 T_2 - Z_1 T_1)$$
 ## 4. Traps
 
 - **Celsius in Clapeyron-Clausius or potentials:** Every $T$ in $(1/T_1 - 1/T_2)$, $g = h - Ts$, and $a = u - Ts$ must be absolute ($\text{K}$ or $\text{R}$).
-- **Clapeyron vs. Clapeyron-Clausius:** Exact Clapeyron uses $v_{fg}$ and $(dP/dT)*{\text{sat}}$; Clapeyron-Clausius assumes $v_f \approx 0$, ideal vapor, and constant $h*{fg}$, failing near the critical point.
+- **Clapeyron vs. Clapeyron-Clausius:** Exact Clapeyron uses $v_{fg}$ and $(dP/dT)_{\text{sat}}$; Clapeyron-Clausius assumes $v_f \approx 0$, ideal vapor, and constant $h_{fg}$, failing near the critical point.
 - **Mass $R$ vs. molar $R_u$:** Match mass $h_{fg}$ ($\text{kJ/kg}$) with $R = R_u / M$, or molar $\bar{h}_{fg}$ with $R_u = 8.314$.
 - **Endpoint $h_{fg}$:** Reading $h_{fg}$ at one endpoint instead of the midpoint shifts water vapor-pressure estimates by $1$ to $2\ \%$ over $20\ \text{K}$.
 - **Throttling signs:** Because $\Delta P < 0$, $\mu_{JT} > 0$ cools ($\Delta T < 0$) and $\mu_{JT} < 0$ warms ($\Delta T > 0$). An ideal gas has $\mu_{JT} = 0$ and never cools.

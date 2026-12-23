@@ -30,8 +30,8 @@ Full treatment, derivations, and every worked step: [[Laplace Transforms]].
 - **Unit step (Heaviside) function $u(t-a)$:** Equals $0$ for $0 \le t < a$ and $1$ for $t \ge a$; the window $u(t-a)-u(t-b)$ equals $1$ on $[a,b)$ and $0$ elsewhere.
 - **Poles of $F(s)$:** Roots of $D(s)=0$. Poles with $\operatorname{Re}(s)<0$ decay, poles on $\operatorname{Re}(s)=0$ oscillate, and poles with $\operatorname{Re}(s)>0$ grow.
 - **System transfer function $\Phi(s)$:** Ratio $Y(s)/F(s)$ for an initially quiescent LTI system (zero ICs); depends only on internal parameters ($m,\gamma,k$ or $R,L,C$).
-- **Convolution $(f*g)(t)$:** Integral $\int_0^t f(t-\tau)g(\tau),d\tau$, matching $F(s)G(s)$ in the $s$-domain; commutative, associative, and distributive.
-- **Dirac delta $\delta(t-t_0)$ and impulse response $h(t)$:** Unit-area impulse at $t_0 \ge 0$ with sifting property $\int_0^\infty f(t)\delta(t-t_0),dt = f(t_0)$. Its zero-state output is $h(t)=\mathcal{L}^{-1}{\Phi(s)}$, and any zero-state response is $y(t)=(h*f)(t)$.
+- **Convolution $(f_g)(t)$:** Integral $\int_0^t f(t-\tau)g(\tau),d\tau$, matching $F(s)G(s)$ in the $s$-domain; commutative, associative, and distributive.
+- **Dirac delta $\delta(t-t_0)$ and impulse response $h(t)$:** Unit-area impulse at $t_0 \ge 0$ with sifting property $\int_0^\infty f(t)\delta(t-t_0),dt = f(t_0)$. Its zero-state output is $h(t)=\mathcal{L}^{-1}{\Phi(s)}$, and any zero-state response is $y(t)=(h_f)(t)$.
 
 ![[lt-01-transform-workflow.webp|420]]
 *Two-domain IVP workflow and exponential-order bounds. Kohler & Johnson Sec. 5.1, pp. 318-324.*
@@ -91,7 +91,7 @@ Heaviside cover-up for a simple root: $A = \lim_{s\to a}(s-a)F(s)$. For $s^2+ps+
 ![[lt-05-periodic-waveforms-and-transfer.webp|420]]
 *Square wave of period $T$ and black-box responses. Kohler & Johnson Sec. 5.4, pp. 351-355.*
 
-- **Convolution Theorem:** $\mathcal{L}{f*g} = F(s)G(s)$
+- **Convolution Theorem:** $\mathcal{L}{f_g} = F(s)G(s)$
 - **Impulse velocity jump:** $my''+\gamma y'+ky = F_0\delta(t-t_0)$ keeps $y(t)$ continuous and adds $\Delta y' = F_0/m$ at $t_0$.
 
 ![[lt-06-impulse-pulse-limit.webp|420]]
@@ -115,7 +115,7 @@ $$\mathcal{L}{t^2 u(t-2) - t^2 u(t-5)} = e^{-2s}\mathcal{L}{(t+2)^2} - e^{-5s}\m
 
 Find $\mathcal{L}^{-1}{F(s)}$ for $F(s) = \dfrac{s^2+s-1}{(s^2+4s+4)(s^2+2s+5)}$.
 
-$$F(s) = \frac{s^2+s-1}{(s+2)^2[(s+1)^2+4]} = \frac{A_2}{(s+2)^2} + \frac{A_1}{s+2} + \frac{Bs+C}{(s+1)^2+4}$$ $$A_2 = \left.\frac{s^2+s-1}{s^2+2s+5}\right|*{s=-2} = \frac{1}{5}, \qquad A_1 = \left.\frac{d}{ds}!\left(\frac{s^2+s-1}{s^2+2s+5}\right)\right|*{s=-2} = -\frac{13}{25}$$ $$s=0 \implies C = \frac{4}{5}; \qquad s^3\text{ coeff} \implies B = -A_1 = \frac{13}{25}$$ $$\frac{\frac{13}{25}s+\frac{4}{5}}{(s+1)^2+4} = \frac{13}{25}\frac{s+1}{(s+1)^2+2^2} + \frac{7}{50}\frac{2}{(s+1)^2+2^2}$$ $$f(t) = \boxed{\frac{1}{5}te^{-2t} - \frac{13}{25}e^{-2t} + \frac{13}{25}e^{-t}\cos 2t + \frac{7}{50}e^{-t}\sin 2t} \quad (t\ge 0)$$
+$$F(s) = \frac{s^2+s-1}{(s+2)^2[(s+1)^2+4]} = \frac{A_2}{(s+2)^2} + \frac{A_1}{s+2} + \frac{Bs+C}{(s+1)^2+4}$$ $$A_2 = \left.\frac{s^2+s-1}{s^2+2s+5}\right|_{s=-2} = \frac{1}{5}, \qquad A_1 = \left.\frac{d}{ds}!\left(\frac{s^2+s-1}{s^2+2s+5}\right)\right|_{s=-2} = -\frac{13}{25}$$ $$s=0 \implies C = \frac{4}{5}; \qquad s^3\text{ coeff} \implies B = -A_1 = \frac{13}{25}$$ $$\frac{\frac{13}{25}s+\frac{4}{5}}{(s+1)^2+4} = \frac{13}{25}\frac{s+1}{(s+1)^2+2^2} + \frac{7}{50}\frac{2}{(s+1)^2+2^2}$$ $$f(t) = \boxed{\frac{1}{5}te^{-2t} - \frac{13}{25}e^{-2t} + \frac{13}{25}e^{-t}\cos 2t + \frac{7}{50}e^{-t}\sin 2t} \quad (t\ge 0)$$
 
 ### 4. Second-order IVP and piecewise-forced IVP
 

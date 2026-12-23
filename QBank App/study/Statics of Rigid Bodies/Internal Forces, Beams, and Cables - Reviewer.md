@@ -150,7 +150,7 @@ Hibbeler's vertex origin uses $y_{\text{Hib}} = y - c = c[\cosh(x/c) - 1]$. Clos
 - $y_B = (3\ \text{m})(12.00 / 6.333) = 5.68\ \text{m}$, $y_D = (2\ \text{m})(10.00 / 6.333) = 3.16\ \text{m}$
 - $\boxed{F_H = 6.33\ \text{kN},\quad T_{\max} = T_{AB} = 13.6\ \text{kN},\quad y_B = 5.68\ \text{m},\quad y_D = 3.16\ \text{m}}$
 
-**6. Parabolic pipeline cable** *(DAY 19 Lec #21 / TH #61)* Given: $L = 100\text{ m}$, $d = 2\text{ m}$, $w_0 = 15\ \text{kg}*f/\text{m}$ horizontal. Find $T*{\max}$ and cable length $S$.
+**6. Parabolic pipeline cable** *(DAY 19 Lec #21 / TH #61)* Given: $L = 100\text{ m}$, $d = 2\text{ m}$, $w_0 = 15\ \text{kg}_f/\text{m}$ horizontal. Find $T_{\max}$ and cable length $S$.
 
 - $H = (15\ \text{kg}_f/\text{m})(100\ \text{m})^2 / [8(2\ \text{m})] = 9{,}375\ \text{kg}_f$
 - $V_{\max} = (15\ \text{kg}_f/\text{m})(100\ \text{m}) / 2 = 750\ \text{kg}_f$

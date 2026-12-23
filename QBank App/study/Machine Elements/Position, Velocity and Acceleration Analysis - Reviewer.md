@@ -66,9 +66,9 @@ where $\mu$ is the acute angle at pin $B$ and $\gamma$ is the angle between cran
 
 **Relative velocity, acceleration, and four-bar rates**
 
-$$\mathbf{v}*B = \mathbf{v}A + \mathbf{v}{B/A}, \qquad v*{B/A} = \omega,\overline{AB}$$
+$$\mathbf{v}_B = \mathbf{v}A + \mathbf{v}{B/A}, \qquad v_{B/A} = \omega,\overline{AB}$$
 
-$$\mathbf{a}*B = \mathbf{a}A + \mathbf{a}{B/A}^n + \mathbf{a}*{B/A}^t, \qquad a_{B/A}^n = \omega^2,\overline{AB}, \qquad a_{B/A}^t = \alpha,\overline{AB}$$
+$$\mathbf{a}_B = \mathbf{a}A + \mathbf{a}{B/A}^n + \mathbf{a}_{B/A}^t, \qquad a_{B/A}^n = \omega^2,\overline{AB}, \qquad a_{B/A}^t = \alpha,\overline{AB}$$
 
 $$\omega_3 = \frac{a\omega_2\sin(\theta_4 - \theta_2)}{b\sin(\theta_3 - \theta_4)}, \qquad \omega_4 = \frac{a\omega_2\sin(\theta_2 - \theta_3)}{c\sin(\theta_4 - \theta_3)}$$
 

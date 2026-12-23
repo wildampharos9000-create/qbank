@@ -122,7 +122,7 @@ On $[-a,a]$ for continuous $f$: $\int_{-a}^a f(x),dx = 2\int_0^a f(x),dx$ (even)
 
 **4. Signed area, total area, and reversed limits** *(DAY 12 Take-Home #17, #94)*
 
-- $\int_0^{2\pi}\sin x,dx=[-\cos x]*0^{2\pi}=\boxed{0}$ (signed); total area $=\int_0^{\pi}\sin x,dx-\int*{\pi}^{2\pi}\sin x,dx=\boxed{4}$
+- $\int_0^{2\pi}\sin x,dx=[-\cos x]_0^{2\pi}=\boxed{0}$ (signed); total area $=\int_0^{\pi}\sin x,dx-\int_{\pi}^{2\pi}\sin x,dx=\boxed{4}$
 - $\int_{-6}^{-10}\frac{dx}{x+2}=[\ln|x+2|]_{-6}^{-10}=\ln 8-\ln 4=\boxed{\ln 2\approx 0.6931}$
 
 **5. FTC Part 1 and Net Change** *(DAY 12 Take-Home #59)*

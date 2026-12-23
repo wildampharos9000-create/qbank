@@ -61,7 +61,7 @@ $$w_{\text{flow}} = Pv, \qquad h = u + Pv, \qquad \theta = h + \frac{V^2}{2} + g
 
 $$\dot{Q} - \dot{W} = \sum_{\text{out}}\dot{m}\left(h + \frac{V^2}{2} + gz\right) - \sum_{\text{in}}\dot{m}\left(h + \frac{V^2}{2} + gz\right)$$
 
-Single stream ($\dot{Q} = \dot{Q}*{\text{in}} - \dot{Q}*{\text{out}}$, $\dot{W} = \dot{W}*{\text{out}} - \dot{W}*{\text{in}}$):
+Single stream ($\dot{Q} = \dot{Q}_{\text{in}} - \dot{Q}_{\text{out}}$, $\dot{W} = \dot{W}_{\text{out}} - \dot{W}_{\text{in}}$):
 
 $$q - w = (h_2 - h_1) + \frac{V_2^2 - V_1^2}{2C} + \frac{g(z_2 - z_1)}{C}$$
 
@@ -78,11 +78,11 @@ Conversion factor $C$: $1000\ \text{m}^2/\text{s}^2$ per kJ/kg (SI, $g = 9.81\ \
 | :---- | :---- |
 | Nozzle / Diffuser | $h_1 + \frac{V_1^2}{2C} = h_2 + \frac{V_2^2}{2C} + q_{\text{out}}$ |
 | Turbine (adiabatic) | $\dot{W}_{\text{out}} = \dot{m}(h_1 - h_2)$ |
-| Compressor / Pump | $\dot{W}*{\text{in}} = \dot{m}(h_2 - h_1) + \dot{Q}*{\text{out}}$ (pump: $\Delta h \approx v\Delta P$) |
+| Compressor / Pump | $\dot{W}_{\text{in}} = \dot{m}(h_2 - h_1) + \dot{Q}_{\text{out}}$ (pump: $\Delta h \approx v\Delta P$) |
 | Throttling valve | $h_2 = h_1$ (wet: $x_2 = \frac{h_1 - h_{f2}}{h_{fg2}}$; ideal gas: $T_2 = T_1$) |
 | Mixing chamber | $\dot{m}_1 + \dot{m}_2 = \dot{m}_3$, $\dot{m}_1 h_1 + \dot{m}_2 h_2 = \dot{m}_3 h_3$ |
-| Heat exchanger (full) | $\dot{m}*A(h*{A2} - h_{A1}) = \dot{m}*B(h*{B1} - h_{B2})$ ($\dot{Q}_{\text{CV}} = 0$) |
-| Pipe / Duct | $\dot{Q}*{\text{net}} + \dot{W}*{\text{net,in}} = \dot{m}(h_2 - h_1)$ (gas: $c_p\Delta T$) |
+| Heat exchanger (full) | $\dot{m}_A(h_{A2} - h_{A1}) = \dot{m}_B(h_{B1} - h_{B2})$ ($\dot{Q}_{\text{CV}} = 0$) |
+| Pipe / Duct | $\dot{Q}_{\text{net}} + \dot{W}_{\text{net,in}} = \dot{m}(h_2 - h_1)$ (gas: $c_p\Delta T$) |
 
 ![[1.6-04-nozzle-diffuser-turbomachinery.png|420]]
 *Subsonic nozzle and diffuser (top) alongside adiabatic turbine and compressor/pump control volumes (bottom). Çengel §5-4.1, §5-4.2.*
@@ -109,11 +109,11 @@ Adiabatic evacuated rigid tank charging ($Q = W = m_1 = m_e = 0$): $u_2 = h_i$; 
 
 **4. Cooled compressor (Ex. 5-6).** Given: $\dot{m} = 0.02\ \text{kg/s}$, $h_1 = 280.13$, $h_2 = 400.98$, $q_{\text{out}} = 16\ \text{kJ/kg}$. $$\dot{W}_{\text{in}} = 0.02(16 + 400.98 - 280.13) = \boxed{2.74\ \text{kW}}$$
 
-**5. Steam turbine (Ex. 5-7).** Given: $\dot{W}*{\text{out}} = 5000\ \text{kW}$, $h_1 = 3248.4$, $h_2 = 225.94 + 0.90(2372.3) = 2361.01\ \text{kJ/kg}$, $V_1 = 50$, $V_2 = 180\ \text{m/s}$, $z_1 = 10$, $z_2 = 6\ \text{m}$. $$\Delta\text{ke} = \frac{180^2 - 50^2}{2000} = 14.95\ \text{kJ/kg}, \quad \Delta\text{pe} = \frac{9.81(6-10)}{1000} = -0.04\ \text{kJ/kg}$$ $$w*{\text{out}} = 3248.4 - 2361.01 - 14.95 + 0.04 = \boxed{872.48\ \text{kJ/kg}}, \quad \dot{m} = \frac{5000}{872.48} = \boxed{5.73\ \text{kg/s}}$$
+**5. Steam turbine (Ex. 5-7).** Given: $\dot{W}_{\text{out}} = 5000\ \text{kW}$, $h_1 = 3248.4$, $h_2 = 225.94 + 0.90(2372.3) = 2361.01\ \text{kJ/kg}$, $V_1 = 50$, $V_2 = 180\ \text{m/s}$, $z_1 = 10$, $z_2 = 6\ \text{m}$. $$\Delta\text{ke} = \frac{180^2 - 50^2}{2000} = 14.95\ \text{kJ/kg}, \quad \Delta\text{pe} = \frac{9.81(6-10)}{1000} = -0.04\ \text{kJ/kg}$$ $$w_{\text{out}} = 3248.4 - 2361.01 - 14.95 + 0.04 = \boxed{872.48\ \text{kJ/kg}}, \quad \dot{m} = \frac{5000}{872.48} = \boxed{5.73\ \text{kg/s}}$$
 
 **6. R-134a throttle (Ex. 5-8).** Given: $h_1 = h_f(0.8\ \text{MPa}) = 95.48\ \text{kJ/kg}$, $T_1 = 31.31^\circ\text{C}$; at $0.12\ \text{MPa}$: $h_f = 22.47, h_g = 236.99, T_{\text{sat}} = -22.32^\circ\text{C}$. $$x_2 = \frac{95.48 - 22.47}{236.99 - 22.47} = \boxed{0.340}, \quad \Delta T = -22.32 - 31.31 = \boxed{-53.63^\circ\text{C}}$$
 
-**7. Shower mixer (Ex. 5-9) and condenser (Ex. 5-10).** $$y = \frac{\dot{m}_1}{\dot{m}_2} = \frac{78.02 - 18.07}{107.99 - 78.02} = \boxed{2.00}$$ $$\dot{m}*w = \frac{6(303.87 - 100.88)}{104.83 - 62.982} = \boxed{29.1\ \text{kg/min}}, \quad \dot{Q}*{w,\text{in}} = 29.10(104.83 - 62.982) = \boxed{1218\ \text{kJ/min}\ (20.3\ \text{kW})}$$
+**7. Shower mixer (Ex. 5-9) and condenser (Ex. 5-10).** $$y = \frac{\dot{m}_1}{\dot{m}_2} = \frac{78.02 - 18.07}{107.99 - 78.02} = \boxed{2.00}$$ $$\dot{m}_w = \frac{6(303.87 - 100.88)}{104.83 - 62.982} = \boxed{29.1\ \text{kg/min}}, \quad \dot{Q}_{w,\text{in}} = 29.10(104.83 - 62.982) = \boxed{1218\ \text{kJ/min}\ (20.3\ \text{kW})}$$
 
 **8. Evacuated tank charging (Ex. 5-12) and constant-$T$ discharge (Ex. 5-13).** $$u_2 = h_i = 3051.6\ \text{kJ/kg} \xrightarrow{\text{1 MPa, A-6}} T_2 = 400 + \frac{3051.6 - 2957.9}{3125.0 - 2957.9}(100) = \boxed{456.1^\circ\text{C}}$$ $$m_1 = 41.81\ \text{kg}, \quad m_2 = 13.94\ \text{kg}, \quad m_e = 27.87\ \text{kg}$$ $$W_{e,\text{in}} = 27.87(400.98) + 13.94(286.16) - 41.81(286.16) = \boxed{3201\ \text{kJ}\ (0.889\ \text{kWh})}$$ *Footnote: Ideal-gas shortcut $m_e R T$ gives $3200\ \text{kJ}$; the $0.6\ \text{kJ}$ gap comes from Table A-17 rounding.*
 
@@ -123,7 +123,7 @@ Adiabatic evacuated rigid tank charging ($Q = W = m_1 = m_e = 0$): $u_2 = h_i$; 
 - **Missing $1000$ or $25{,}037$:** $V^2/2$ in $\text{m}^2/\text{s}^2$ equals J/kg, not kJ/kg (a $1000\times$ error).
 - **Specific versus rate units:** Always multiply $\Delta h$ (kJ/kg) by $\dot{m}$ (kg/s) to get kW.
 - **Using $c_v$ in open systems:** Flowing ideal gases change enthalpy, so use $\Delta h = c_p\Delta T$.
-- **Sign errors on $\dot{Q}$ and $\dot{W}$:** Writing $\dot{E}*{\text{in}} = \dot{E}*{\text{out}}$ avoids double-negative slips on heat loss and compressor input.
+- **Sign errors on $\dot{Q}$ and $\dot{W}$:** Writing $\dot{E}_{\text{in}} = \dot{E}_{\text{out}}$ avoids double-negative slips on heat loss and compressor input.
 - **Throttling misconceptions:** Constant $h$, never constant $s$ ($s_2 > s_1$). Two-phase fluids cool sharply; only ideal gases stay isothermal.
 - **Double-counting $\dot{Q}$ in heat exchangers:** Over the whole insulated shell, heat stays internal ($\dot{Q}_{\text{CV}} = 0$).
 - **Compressed-liquid lookup:** Approximate enthalpy by $h_f(T)$, not $h_f(P)$.

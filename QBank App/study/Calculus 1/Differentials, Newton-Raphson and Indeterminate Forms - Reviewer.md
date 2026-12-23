@@ -55,7 +55,7 @@ Small-angle and standard linearizations near $a = 0$ ($x$ in radians, $1^\circ =
 
 Single variable $Q = f(x)$: absolute error $dQ = f'(x),dx$, relative error $\dfrac{dQ}{Q}$, percentage error $\dfrac{dQ}{Q} \times 100\%$.
 
-Multi-variable maximum error bound: $$|dQ|*{\max} = \sum*{i=1}^{k} \left|\frac{\partial Q}{\partial x_i}\right| |\Delta x_i|$$
+Multi-variable maximum error bound: $$|dQ|_{\max} = \sum_{i=1}^{k} \left|\frac{\partial Q}{\partial x_i}\right| |\Delta x_i|$$
 
 Power-law product $Q = c,x^m y^n z^{-p}$ (take absolute values of every term for worst-case bound): $$\frac{dQ}{Q} = m\frac{dx}{x} + n\frac{dy}{y} - p\frac{dz}{z}$$
 

@@ -52,9 +52,9 @@ Full treatment: [[Linear and Angular Impulse, Momentum, and Impact (Coefficient 
 
 ### Linear impulse and momentum
 
-$$m\mathbf{v}*1+\sum\int*{t_1}^{t_2}\mathbf{F},dt=m\mathbf{v}*2,\quad \mathbf{I}=\mathbf{F}*{\text{avg}}\Delta t,\quad L=\frac{W}{g}v$$
+$$m\mathbf{v}_1+\sum\int_{t_1}^{t_2}\mathbf{F},dt=m\mathbf{v}_2,\quad \mathbf{I}=\mathbf{F}_{\text{avg}}\Delta t,\quad L=\frac{W}{g}v$$
 
-Divide $\text{lb}*m$ or $\text{lb}f$ by $g_c=32.2\text{ ft/s}^2$ for English momentum. With zero external impulse: $\sum m_i\mathbf{v}{i1}=\sum m_i\mathbf{v}*{i2}$, and from rest $m_1\Delta x_1+m_2\Delta x_2=0$ (weights $W_i$ may replace $m_i$).
+Divide $\text{lb}_m$ or $\text{lb}f$ by $g_c=32.2\text{ ft/s}^2$ for English momentum. With zero external impulse: $\sum m_i\mathbf{v}{i1}=\sum m_i\mathbf{v}_{i2}$, and from rest $m_1\Delta x_1+m_2\Delta x_2=0$ (weights $W_i$ may replace $m_i$).
 
 ![[dyn-imp-01-impulse-force-time.webp|420]]
 *Trapezoidal braking $F(t)$ area versus $F_{\text{avg}}$ (left) and two-barge center-of-mass invariance (right).*
@@ -76,7 +76,7 @@ $$e=\sqrt{\frac{h_1}{h_0}},\quad h_n=e^{2n}h_0,\quad S_{\text{total}}=h_0\frac{1
 
 ### Oblique impact and wall rebound
 
-Smooth 2D impact: $(v_{A2})*t=(v*{A1})*t$, $(v*{B2})*t=(v*{B1})_t$; apply 1D momentum and restitution along $n$.
+Smooth 2D impact: $(v_{A2})_t=(v_{A1})_t$, $(v_{B2})_t=(v_{B1})_t$; apply 1D momentum and restitution along $n$.
 
 Floor rebound: $e=\tan\theta\cot\beta$ for angles from the **floor** (Capote & Mandawe); $e=\tan\alpha_1/\tan\alpha_2$ for angles from the **normal** (Hibbeler).
 
@@ -85,20 +85,20 @@ Floor rebound: $e=\tan\theta\cot\beta$ for angles from the **floor** (Capote & M
 
 ### Fluid jets, conveyors, and rockets
 
-$$\mathbf{F}*{\text{on vane}}=\dot{m}(\mathbf{v}*{\text{in}}-\mathbf{v}*{\text{out}}),\quad F_x=\dot{m}*{\text{eff}}v_{\text{rel}}(1-\cos\theta_{\text{def}}),\quad F_y=-\dot{m}*{\text{eff}}v*{\text{rel}}\sin\theta_{\text{def}}$$
+$$\mathbf{F}_{\text{on vane}}=\dot{m}(\mathbf{v}_{\text{in}}-\mathbf{v}_{\text{out}}),\quad F_x=\dot{m}_{\text{eff}}v_{\text{rel}}(1-\cos\theta_{\text{def}}),\quad F_y=-\dot{m}_{\text{eff}}v_{\text{rel}}\sin\theta_{\text{def}}$$
 
 With $v_{\text{rel}}=v_j-u$: single moving vane uses $\dot{m}_{\text{rel}}=\rho A(v_j-u)$ (max power at $u=v_j/3$); Pelton series uses $\dot{m}=\rho Av_j$ (max power at $u=v_j/2$).
 
-Conveyor accretion: $F=\dot{m}*{\text{in}}v$, $P=\dot{m}*{\text{in}}v^2$ (half becomes kinetic energy, half heat). Rocket ($t_b=(m_0-m_f)/\dot{m}_e$):
+Conveyor accretion: $F=\dot{m}_{\text{in}}v$, $P=\dot{m}_{\text{in}}v^2$ (half becomes kinetic energy, half heat). Rocket ($t_b=(m_0-m_f)/\dot{m}_e$):
 
-$$T=\dot{m}*ev_e,\quad v*{\text{burnout}}=v_0+v_e\ln!\left(\frac{m_0}{m_f}\right)-gt_b$$
+$$T=\dot{m}_ev_e,\quad v_{\text{burnout}}=v_0+v_e\ln!\left(\frac{m_0}{m_f}\right)-gt_b$$
 
 ![[dyn-imp-04-jet-vane-rocket.webp|420]]
 *$150^\circ$ vane control volume (left) and Tsiolkovsky rocket speed ratio with gravity loss (right).*
 
 ### Angular momentum and eccentric impact
 
-$$(\mathbf{H}_O)*1+\sum\int*{t_1}^{t_2}\mathbf{M}_O,dt=(\mathbf{H}_O)_2,\quad H_O=mrv\sin\phi$$
+$$(\mathbf{H}_O)_1+\sum\int_{t_1}^{t_2}\mathbf{M}_O,dt=(\mathbf{H}_O)_2,\quad H_O=mrv\sin\phi$$
 
 Rigid body: $H_G=I_G\omega$; fixed pivot $H_O=I_O\omega$; rolling without slipping about contact $C$, $H_C=I_C\omega=(I_G+mR^2)\omega$.
 
@@ -119,7 +119,7 @@ $$\omega_2=\frac{m_sv_{s1}d(1+e)}{I_O+m_sd^2},\quad v_{s2}=d\omega_2-ev_{s1},\qu
 - $I_{\text{brake}}=\frac{1}{2}(10{,}000)(0.40)+10{,}000(0.80)+\frac{1}{2}(10{,}000)(0.40)=12{,}000\text{ N}\cdot\text{s}$
 - $v_2=\frac{1{,}200(18.0)-12{,}000}{1{,}200}=\boxed{8.00\text{ m/s}}$, $F_{\text{avg}}=\frac{12{,}000}{1.60}=\boxed{7.50\text{ kN}}$
 - $v=420\times\frac{5{,}280}{3{,}600}=616.0\text{ ft/s}$, $m=\frac{40}{32.2}=1.2422\text{ slug}$
-- $L=1.2422(616.0)=\boxed{765.2\text{ lb}*f\cdot\text{s}}$, $F*{\text{avg}}=\frac{765.2}{0.025}=\boxed{30.6\text{ kips}}$
+- $L=1.2422(616.0)=\boxed{765.2\text{ lb}_f\cdot\text{s}}$, $F_{\text{avg}}=\frac{765.2}{0.025}=\boxed{30.6\text{ kips}}$
 
 **2. Direct central impact (Ex. 3)** Given: $m_A=4.0\text{ kg}$, $v_{A1}=+8.0\text{ m/s}$; $m_B=6.0\text{ kg}$, $v_{B1}=-2.0\text{ m/s}$; $e=0.65$.
 

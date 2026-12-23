@@ -68,14 +68,14 @@ Full treatment and derivations: [[Expansion Devices, Refrigerant Controls, Valve
 ![[refrig-exp-02-capillary-fanno-profile.webp|420]]
 *Velocity surge and friction vs. acceleration drop along a $2.66\text{ m}$ R-22 capillary tube.*
 
-**Controls, motors, relief, and piping** ($V_p$ in $\text{m}^3$, $p$ in Pa; $D, L$ in m; $C$ in $\text{kg/s}$ air): $$\text{Diff} = |\text{Cut-in}-\text{Cut-out}|, \qquad \Delta p_{\text{oil}} = p_{\text{oil}} - p_{\text{suct}}, \qquad T \propto I_m I_a \sin\phi, \qquad T_{\text{req}} \approx \frac{1}{2}V_p(p_k - p_0)$$ $$C = f D L \quad (f_{\text{NH}*3}=0.041,; f*{\text{R-22/134a/404A}}=0.131,; f_{\text{R-410A/CO}_2}=0.204;\text{kg}/(\text{s}\cdot\text{m}^2))$$
+**Controls, motors, relief, and piping** ($V_p$ in $\text{m}^3$, $p$ in Pa; $D, L$ in m; $C$ in $\text{kg/s}$ air): $$\text{Diff} = |\text{Cut-in}-\text{Cut-out}|, \qquad \Delta p_{\text{oil}} = p_{\text{oil}} - p_{\text{suct}}, \qquad T \propto I_m I_a \sin\phi, \qquad T_{\text{req}} \approx \frac{1}{2}V_p(p_k - p_0)$$ $$C = f D L \quad (f_{\text{NH}_3}=0.041,; f_{\text{R-22/134a/404A}}=0.131,; f_{\text{R-410A/CO}_2}=0.204;\text{kg}/(\text{s}\cdot\text{m}^2))$$
 
 - Lift subcooling: $\Delta T_{\text{sub,min}} = (\Delta p_{\text{static}} + \Delta p_{\text{fric}})(dT/dp)_{\text{sat}}$.
 - Halocarbon suction oil return: $u_{\text{horiz}} \ge 3.8\text{ m/s}$ ($750\text{ fpm}$), $u_{\text{riser}} \ge 7.6\text{ m/s}$ ($1500\text{ fpm}$), pitch $\ge 1:200$.
 
 ## 3. Worked answers
 
-**1. Flash-gas quality and subcooling** Given: (a) NH$*3$: $h_3=303.6$, $h*{f4}=190.4$, $h_{g4}=1445.6\text{ kJ/kg}$. (b) R-134a: $h_{3,\text{sat}}=108.25$, $h_{3,\text{sub}}=96.36$, $h_{f4}=38.55$, $h_{g4}=244.51\text{ kJ/kg}$.
+**1. Flash-gas quality and subcooling** Given: (a) NH$_3$: $h_3=303.6$, $h_{f4}=190.4$, $h_{g4}=1445.6\text{ kJ/kg}$. (b) R-134a: $h_{3,\text{sat}}=108.25$, $h_{3,\text{sub}}=96.36$, $h_{f4}=38.55$, $h_{g4}=244.51\text{ kJ/kg}$.
 
 - (a) $h_{fg4} = 1445.6-190.4 = 1255.20\text{ kJ/kg}$; $x_4 = (303.6-190.4)/1255.20 = \boxed{9.02\%}$
 - (b) $h_{fg4} = 244.51-38.55 = 205.96\text{ kJ/kg}$

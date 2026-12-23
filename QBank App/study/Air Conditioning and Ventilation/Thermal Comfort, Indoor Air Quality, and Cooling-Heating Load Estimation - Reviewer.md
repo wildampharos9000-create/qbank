@@ -56,9 +56,9 @@ Full treatment, derivations, and worked steps: [[Thermal Comfort, Indoor Air Qua
 **Comfort and IAQ** $$\text{PPD}=100-95\exp(-0.03353,\text{PMV}^4-0.2179,\text{PMV}^2)$$ $$V_{bz}=R_p P_z+R_a A_z,\qquad V_{oz}=\frac{V_{bz}}{E_z},\qquad C_s=C_o+\frac{N\times10^6}{V_o}$$
 
 - ASHRAE 62.1 office/conference: $R_p=5\text{ cfm/person}$ ($2.5\text{ L/(s}\cdot\text{person)}$), $R_a=0.06\text{ cfm/ft}^2$ ($0.30\text{ L/(s}\cdot\text{m}^2\text{)}$); classroom $7.5/0.06$; dining $7.5/0.18$; $E_z=1.0$ cool ceiling, $0.8$ warm ceiling. Arora single-rate: $0.20\text{ cmm/person}$ min, $0.28$ office, $0.4$ to $0.7$ smoking.
-- $\text{CO}*2$ & dilution: $1\%=10{,}000\text{ ppm}$; $N_p\approx0.0052\text{ L/s}$ per seated adult; $Q*{\text{dil}}=K G_{\text{vap}}\times10^6/\text{TLV}$ ($K=3$ to $10$); mixture rule $\sum(C_i/\text{TLV}*i)\le1.0$. Machinery room (charge $G$): $Q=100\sqrt{G*{\text{lb}}}\text{ cfm}=0.07\sqrt{G_{\text{kg}}}\text{ m}^3/\text{s}$; $A_{\text{free}}=0.138\sqrt{G_{\text{kg}}}\text{ m}^2$.
+- $\text{CO}_2$ & dilution: $1\%=10{,}000\text{ ppm}$; $N_p\approx0.0052\text{ L/s}$ per seated adult; $Q_{\text{dil}}=K G_{\text{vap}}\times10^6/\text{TLV}$ ($K=3$ to $10$); mixture rule $\sum(C_i/\text{TLV}_i)\le1.0$. Machinery room (charge $G$): $Q=100\sqrt{G_{\text{lb}}}\text{ cfm}=0.07\sqrt{G_{\text{kg}}}\text{ m}^3/\text{s}$; $A_{\text{free}}=0.138\sqrt{G_{\text{kg}}}\text{ m}^2$.
 
-**Envelope and fenestration** $$t_e=t_o+\frac{\alpha I_t}{h_o}-\frac{\varepsilon\Delta R}{h_o},\qquad Q_{\text{opaque}}=UA,\text{CLTD}*{\text{corr}}$$ $$\text{CLTD}*{\text{corr}}=\text{CLTD}*{\text{table}}+(25.5-t_i)+(t*{om}-29.4)\ [^\circ\text{C}],\qquad t_{om}=t_o-\frac{\text{DR}}{2}$$ $$Q_{\text{glass}}=A(\text{SHGF}\cdot\text{SC}\cdot\text{CLF})+UA(t_o-t_i)$$
+**Envelope and fenestration** $$t_e=t_o+\frac{\alpha I_t}{h_o}-\frac{\varepsilon\Delta R}{h_o},\qquad Q_{\text{opaque}}=UA,\text{CLTD}_{\text{corr}}$$ $$\text{CLTD}_{\text{corr}}=\text{CLTD}_{\text{table}}+(25.5-t_i)+(t_{om}-29.4)\ [^\circ\text{C}],\qquad t_{om}=t_o-\frac{\text{DR}}{2}$$ $$Q_{\text{glass}}=A(\text{SHGF}\cdot\text{SC}\cdot\text{CLF})+UA(t_o-t_i)$$
 
 - IP CLTD uses $(78-t_i)+(t_{om}-85)\ ^\circ\text{F}$. Sky term $\varepsilon\Delta R/h_o=0$ (walls) or $3.9\ ^\circ\text{C}$ (roofs); $h_o\approx23\text{ W/(m}^2\cdot\text{K)}$. Glass: $\tau+\rho+\alpha=1$; $N_i=h_i/(h_i+h_o)$; $\text{SHGC}\approx0.87,\text{SC}$.
 
@@ -72,14 +72,14 @@ Full treatment, derivations, and worked steps: [[Thermal Comfort, Indoor Air Qua
 ![[ac-load-07-draw-vs-blow-through.webp|420]]
 *Draw-through vs. blow-through fan heat placement and three electric motor location cases (Arora 3e Sec. 19.2.3, 19.3.2).*
 
-- Infiltration: $\dot{V}*{\text{inf}}=\text{ACH}\cdot V/3600\text{ m}^3/\text{s}$ ($\text{ACH}=60,Q*{\text{cfm}}/V_{\text{ft}^3}$); blower door $Q=C(\Delta P)^n$ ($n\approx0.65$); wind $\Delta p=0.00047,C_{\text{km/h}}^2\text{ cm H}*2\text{O}$. $$Q_s=1.21,\dot{V}*{\text{m}^3/\text{s}}\Delta t=0.0204,(\text{cmm})\Delta t\text{ kW}\quad(\text{IP: }1.08,\text{cfm},\Delta t\text{ Btu/h})$$ $$Q_L=3000,\dot{V}_{\text{m}^3/\text{s}}\Delta W=50,(\text{cmm})\Delta W\text{ kW}\quad(\text{IP: }4840,\text{cfm},\Delta W\text{ Btu/h})$$
+- Infiltration: $\dot{V}_{\text{inf}}=\text{ACH}\cdot V/3600\text{ m}^3/\text{s}$ ($\text{ACH}=60,Q_{\text{cfm}}/V_{\text{ft}^3}$); blower door $Q=C(\Delta P)^n$ ($n\approx0.65$); wind $\Delta p=0.00047,C_{\text{km/h}}^2\text{ cm H}_2\text{O}$. $$Q_s=1.21,\dot{V}_{\text{m}^3/\text{s}}\Delta t=0.0204,(\text{cmm})\Delta t\text{ kW}\quad(\text{IP: }1.08,\text{cfm},\Delta t\text{ Btu/h})$$ $$Q_L=3000,\dot{V}_{\text{m}^3/\text{s}}\Delta W=50,(\text{cmm})\Delta W\text{ kW}\quad(\text{IP: }4840,\text{cfm},\Delta W\text{ Btu/h})$$
 
-**Applied load psychrometrics and coil sizing** $$\text{ERSH}=\text{RSH}+(\text{OASH})(\text{BF}),\quad \text{ERLH}=\text{RLH}+(\text{OALH})(\text{BF}),\quad \text{ESHF}=\frac{\text{ERSH}}{\text{ERSH}+\text{ERLH}}$$ $$\text{GTH}=\text{TSH}+\text{TLH}=\text{RSH}+\text{RLH}+\text{OASH}+\text{OALH}+Q_{\text{after-room}},\quad \text{GSHF}=\frac{\text{TSH}}{\text{GTH}}$$ $$\text{cmm}*d=\frac{\text{ERSH}*{\text{W}}}{20.4(t_i-t_{\text{ADP}})(1-\text{BF})}=\frac{\text{RSH}*{\text{W}}}{20.4(t_i-t_s)},\qquad \text{TR}=\frac{\text{GTH}*{\text{kW}}}{3.517}$$
+**Applied load psychrometrics and coil sizing** $$\text{ERSH}=\text{RSH}+(\text{OASH})(\text{BF}),\quad \text{ERLH}=\text{RLH}+(\text{OALH})(\text{BF}),\quad \text{ESHF}=\frac{\text{ERSH}}{\text{ERSH}+\text{ERLH}}$$ $$\text{GTH}=\text{TSH}+\text{TLH}=\text{RSH}+\text{RLH}+\text{OASH}+\text{OALH}+Q_{\text{after-room}},\quad \text{GSHF}=\frac{\text{TSH}}{\text{GTH}}$$ $$\text{cmm}_d=\frac{\text{ERSH}_{\text{W}}}{20.4(t_i-t_{\text{ADP}})(1-\text{BF})}=\frac{\text{RSH}_{\text{W}}}{20.4(t_i-t_s)},\qquad \text{TR}=\frac{\text{GTH}_{\text{kW}}}{3.517}$$
 
 ![[ac-load-05-ershf-gshf-psychrometric.webp|420]]
 *Psychrometric chart lines for RSHF (2 to i), ESHF (ADP to i), and GSHF (1 to 2 to ADP) with BF geometry (Arora 3e Fig. 19.2).*
 
-**Winter heating and annual energy** $$Q_{\text{heat}}=\sum UA(t_i-t_o)+F_2 P(t_i-t_o)+\dot{m}*{\text{inf}}c_p(t_i-t_o)$$ $$E*{\text{fuel}}=\frac{Q_d}{\Delta t_d}\cdot\frac{24,\text{HDD},C_D}{\eta_f},\quad P_{\text{W}}=\frac{Q_{\text{Btu/h}}}{\text{SEER}},\quad \text{COP}=\frac{\text{EER}}{3.412},\quad \frac{\text{kW}}{\text{TR}}=\frac{12.0}{\text{EER}}$$
+**Winter heating and annual energy** $$Q_{\text{heat}}=\sum UA(t_i-t_o)+F_2 P(t_i-t_o)+\dot{m}_{\text{inf}}c_p(t_i-t_o)$$ $$E_{\text{fuel}}=\frac{Q_d}{\Delta t_d}\cdot\frac{24,\text{HDD},C_D}{\eta_f},\quad P_{\text{W}}=\frac{Q_{\text{Btu/h}}}{\text{SEER}},\quad \text{COP}=\frac{\text{EER}}{3.412},\quad \frac{\text{kW}}{\text{TR}}=\frac{12.0}{\text{EER}}$$
 
 - $P$: exposed slab perimeter; $F_2$: slab-edge coefficient ($0.8$ to $1.4\text{ W/(m}\cdot\text{K)}$); $\text{HDD}$ base $18.3\ ^\circ\text{C}$ ($65\ ^\circ\text{F}$); $C_D=0.6$ to $0.8$.
 

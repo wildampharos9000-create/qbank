@@ -53,7 +53,7 @@ Constants: $g=9.81\ \text{m/s}^2=32.174\ \text{ft/s}^2$, $g_c=32.174\ \text{lb}_
 ![[phys1-4-01-work-variable-force.png|420]]
 *Left: $F\cos\theta$ along displacement $s$. Right: spring work as area under $F_{\text{ext}}(x)=kx$.*
 
-$$W=\mathbf{F}\cdot\mathbf{s}=Fs\cos\theta,\qquad W=\int_{\mathbf{r}*1}^{\mathbf{r}2}\mathbf{F}\cdot d\mathbf{r}$$ $$F_s=-kx,\qquad W_s=\frac{1}{2}k(x_1^2-x_2^2),\qquad W{\text{ext}}=\frac{1}{2}k(x_2^2-x_1^2)$$ $$W*{\text{lift}}=mgh\ \text{(SI)},\quad \frac{mgh}{g_c}\ \text{(}\text{lb}*m\text{)},\qquad P*{\text{avg}}=\frac{W}{\Delta t},\quad P=\mathbf{F}\cdot\mathbf{v},\quad \eta=\frac{P_{\text{out}}}{P_{\text{in}}}$$
+$$W=\mathbf{F}\cdot\mathbf{s}=Fs\cos\theta,\qquad W=\int_{\mathbf{r}_1}^{\mathbf{r}2}\mathbf{F}\cdot d\mathbf{r}$$ $$F_s=-kx,\qquad W_s=\frac{1}{2}k(x_1^2-x_2^2),\qquad W{\text{ext}}=\frac{1}{2}k(x_2^2-x_1^2)$$ $$W_{\text{lift}}=mgh\ \text{(SI)},\quad \frac{mgh}{g_c}\ \text{(}\text{lb}_m\text{)},\qquad P_{\text{avg}}=\frac{W}{\Delta t},\quad P=\mathbf{F}\cdot\mathbf{v},\quad \eta=\frac{P_{\text{out}}}{P_{\text{in}}}$$
 
 Accelerating incline: $F_{\text{tractive}}=ma+mg\sin\theta+F_d+F_{\text{rolling}}$. Units: $W$ in $\text{J}$, $\text{erg}$, or $\text{ft}\cdot\text{lb}_f$; $P$ in $\text{W}$, $\text{kW}$, $\text{hp}$, or $\text{MHP}$.
 
@@ -62,14 +62,14 @@ Accelerating incline: $F_{\text{tractive}}=ma+mg\sin\theta+F_d+F_{\text{rolling}
 ![[phys1-4-02-energy-diagram.png|420]]
 *Potential energy curve $U(x)$ with turning points $x_a, x_b$ and equilibrium points.*
 
-$$K=\frac{1}{2}mv^2\ \text{(SI, slug)},\qquad K=\frac{mv^2}{2g_c}=\frac{W_gv^2}{2g}\ \text{(}\text{lb}*m\text{)}$$ $$W*{\text{net}}=K_2-K_1,\qquad U_g=mgy\ \text{(or }mgh/g_c\text{)},\qquad U_s=\frac{1}{2}kx^2,\qquad F_x=-\frac{dU}{dx}$$ $$K_1+U_1+W_{\text{nc}}=K_2+U_2$$
+$$K=\frac{1}{2}mv^2\ \text{(SI, slug)},\qquad K=\frac{mv^2}{2g_c}=\frac{W_gv^2}{2g}\ \text{(}\text{lb}_m\text{)}$$ $$W_{\text{net}}=K_2-K_1,\qquad U_g=mgy\ \text{(or }mgh/g_c\text{)},\qquad U_s=\frac{1}{2}kx^2,\qquad F_x=-\frac{dU}{dx}$$ $$K_1+U_1+W_{\text{nc}}=K_2+U_2$$
 
 ### Momentum, impulse, and collisions
 
 ![[phys1-4-03-impulse-force-time.png|420]]
 *Impulse $J$ as area under $F(t)$, equal to $F_{\text{avg}}\Delta t$.*
 
-$$\mathbf{p}=m\mathbf{v}\ \text{(SI, slug)},\quad \frac{m\mathbf{v}}{g_c}\ \text{(}\text{lb}*f\cdot\text{s}\text{)},\qquad \mathbf{F}*{\text{net}}=\frac{d\mathbf{p}}{dt}$$ $$\mathbf{J}=\int_{t_1}^{t_2}\mathbf{F}*{\text{net}},dt=\mathbf{F}*{\text{avg}}\Delta t=m(\mathbf{v}*f-\mathbf{v}i),\qquad \sum m_k\mathbf{v}{k,i}=\sum m_k\mathbf{v}*{k,f}$$ $$e=\frac{v_{2f}-v_{1f}}{v_{1i}-v_{2i}},\qquad \Delta K_{\text{lost}}=\frac{1}{2}\frac{m_1m_2}{m_1+m_2}(1-e^2)(v_{1i}-v_{2i})^2$$
+$$\mathbf{p}=m\mathbf{v}\ \text{(SI, slug)},\quad \frac{m\mathbf{v}}{g_c}\ \text{(}\text{lb}_f\cdot\text{s}\text{)},\qquad \mathbf{F}_{\text{net}}=\frac{d\mathbf{p}}{dt}$$ $$\mathbf{J}=\int_{t_1}^{t_2}\mathbf{F}_{\text{net}},dt=\mathbf{F}_{\text{avg}}\Delta t=m(\mathbf{v}_f-\mathbf{v}i),\qquad \sum m_k\mathbf{v}{k,i}=\sum m_k\mathbf{v}_{k,f}$$ $$e=\frac{v_{2f}-v_{1f}}{v_{1i}-v_{2i}},\qquad \Delta K_{\text{lost}}=\frac{1}{2}\frac{m_1m_2}{m_1+m_2}(1-e^2)(v_{1i}-v_{2i})^2$$
 
 Elastic hit on stationary $m_2$: $m_1=m_2$ gives $v_{1f}=0$; $m_1<m_2$ rebounds $m_1$; $m_1>m_2$ keeps both moving forward.
 
@@ -83,7 +83,7 @@ $$e=\sqrt{\frac{h_2}{h_1}},\quad h_n=e^{2(n-1)}h_1,\quad H_{\text{total}}=h_1\fr
 ![[phys1-4-05-cm-and-rocket.png|420]]
 *Left: CM of a non-uniform rod. Right: rocket exhaust momentum balance.*
 
-$$\mathbf{r}*{\text{cm}}=\frac{\sum m_i\mathbf{r}i}{M}=\frac{1}{M}\int\mathbf{r},dm,\qquad \mathbf{P}{\text{tot}}=M\mathbf{v}*{\text{cm}},\qquad \sum\mathbf{F}*{\text{ext}}=M\mathbf{a}*{\text{cm}}$$ $$F_{\text{th}}=v_{\text{ex}}\left|\frac{dm}{dt}\right|,\qquad v_f-v_i=v_{\text{ex}}\ln\left(\frac{m_i}{m_f}\right)-gt_b,\qquad t_b=\frac{m_i-m_f}{|dm/dt|}$$
+$$\mathbf{r}_{\text{cm}}=\frac{\sum m_i\mathbf{r}i}{M}=\frac{1}{M}\int\mathbf{r},dm,\qquad \mathbf{P}{\text{tot}}=M\mathbf{v}_{\text{cm}},\qquad \sum\mathbf{F}_{\text{ext}}=M\mathbf{a}_{\text{cm}}$$ $$F_{\text{th}}=v_{\text{ex}}\left|\frac{dm}{dt}\right|,\qquad v_f-v_i=v_{\text{ex}}\ln\left(\frac{m_i}{m_f}\right)-gt_b,\qquad t_b=\frac{m_i-m_f}{|dm/dt|}$$
 
 ## 3. Worked answers
 

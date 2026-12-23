@@ -105,7 +105,7 @@ Full treatment, derivations, and every worked step: [[Curve Sketching, Rates and
 
 **6. Rectangle in ellipse** *(DAY 11 Take-Home #13)* $4x^2 + 9y^2 = 36 \implies \frac{x^2}{9} + \frac{y^2}{4} = 1$ ($a = 3, b = 2$). $A_{\max} = 2ab = 2(3)(2)$. $$\boxed{A_{\max} = 12\text{ sq. units}}$$
 
-**7. Locomotive cost per mile** *(DAY 11 Take-Home #19)* Fuel $v^2/25$ PHP/h; fixed $100$ PHP/h. $C_{\text{mi}} = \frac{v}{25} + \frac{100}{v} \implies C'*{\text{mi}} = \frac{1}{25} - \frac{100}{v^2} = 0 \implies v^2 = 2500$. $$\boxed{v = 50\text{ mph}\quad (C*{\min} = \text{PHP } 4/\text{mi})}$$
+**7. Locomotive cost per mile** *(DAY 11 Take-Home #19)* Fuel $v^2/25$ PHP/h; fixed $100$ PHP/h. $C_{\text{mi}} = \frac{v}{25} + \frac{100}{v} \implies C'_{\text{mi}} = \frac{1}{25} - \frac{100}{v^2} = 0 \implies v^2 = 2500$. $$\boxed{v = 50\text{ mph}\quad (C_{\min} = \text{PHP } 4/\text{mi})}$$
 
 **8. Shortest distance to parabola** *(DAY 11 Take-Home #29)* Point $(6, 0)$, curve $y^2 = 8x$. $D^2 = (x - 6)^2 + 8x = x^2 - 4x + 36$. $(D^2)' = 2x - 4 = 0 \implies x = 2 \implies D^2 = 32$. $$\boxed{D_{\min} = 4\sqrt{2} \approx 5.657\text{ units}}$$
 

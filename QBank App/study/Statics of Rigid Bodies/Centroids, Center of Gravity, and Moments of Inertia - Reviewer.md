@@ -82,7 +82,7 @@ $$p = \gamma z = \rho g z, \qquad F_R = \gamma,\bar{z},A, \qquad h = \frac{1}{3}
 
 ### Area moments of inertia, product of inertia, and Mohr's Circle
 
-$$I_x = \bar{I}*{x'} + A d_y^2, \qquad I_y = \bar{I}*{y'} + A d_x^2, \qquad J_O = \bar{J}*C + A d^2 = I_x + I_y, \qquad k = \sqrt{\frac{I}{A}}$$ $$I*{xy} = \bar{I}*{x'y'} + A d_x d_y, \qquad \tan 2\theta_p = \frac{-I*{xy}}{(I_x - I_y)/2}, \qquad I_{\max,\min} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2}$$
+$$I_x = \bar{I}_{x'} + A d_y^2, \qquad I_y = \bar{I}_{y'} + A d_x^2, \qquad J_O = \bar{J}_C + A d^2 = I_x + I_y, \qquad k = \sqrt{\frac{I}{A}}$$ $$I_{xy} = \bar{I}_{x'y'} + A d_x d_y, \qquad \tan 2\theta_p = \frac{-I_{xy}}{(I_x - I_y)/2}, \qquad I_{\max,\min} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2}$$
 
 - Units: $I_x, I_y, J_O, I_{xy}$ in $\text{m}^4, \text{mm}^4, \text{ft}^4, \text{in.}^4$; $k$ in length units.
 - Mohr's Circle: center $O = \left((I_x+I_y)/2,, 0\right)$, point $A = (I_x, I_{xy})$, radius $R = \sqrt{((I_x-I_y)/2)^2 + I_{xy}^2}$. Always check $I_{\max} + I_{\min} = I_x + I_y$.

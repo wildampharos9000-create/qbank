@@ -140,7 +140,7 @@ Full treatment and derivations: [[Non-conventional and Nuclear Power Plants]].
 - $w_T=0.90(2765.64-2322.83)=398.53\ \text{kJ/kg}$
 - $E=\dfrac{(350{,}150\ \text{kg})(398.53\ \text{kJ/kg})(0.97)}{3600\ \text{kJ/kWh}}=\boxed{37{,}600\ \text{kWh}}$
 
-**7. Nuclear PWR heat balance.** Given: $P_e=900\ \text{MW}*e$, $\eta*{\text{th}}=33\%$, $\Delta T=10\ \text{K}$, $c_p=4.00\ \text{kJ/kg}\cdot\text{K}$, $\rho=1025\ \text{kg/m}^3$.
+**7. Nuclear PWR heat balance.** Given: $P_e=900\ \text{MW}_e$, $\eta_{\text{th}}=33\%$, $\Delta T=10\ \text{K}$, $c_p=4.00\ \text{kJ/kg}\cdot\text{K}$, $\rho=1025\ \text{kg/m}^3$.
 
 - $P_{\text{th}}=\dfrac{900\ \text{MW}}{0.33}=\boxed{2727\ \text{MW}_{\text{th}}}$
 - $\dot Q_{\text{rej}}=2727.27-900=\boxed{1827\ \text{MW}}$

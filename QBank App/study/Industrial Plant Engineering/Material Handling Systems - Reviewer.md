@@ -59,7 +59,7 @@ Full treatment, derivations, and worked steps: [[Material Handling Systems]].
 ![[ipe-mh-01-belt-conveyor-geometry.png|420]]
 *Inclined belt conveyor, 3-roll troughed load cross-section ($\beta, \alpha$), and head-pulley wrap ($T_1, T_2, \theta$).*
 
-**Screw conveyors & bucket elevators** $$Q_v = 60\frac{\pi}{4}(D^2-d^2)pN\phi\ [\text{m}^3/\text{h}], \quad P_m = \frac{\dot{m}*{\text{kg/s}}gLF_m}{1000}\ [\text{kW}]$$ $$N_1 T_1 = N_2 T_2, \quad v*{\text{chain}} = \frac{pT_1 N_1}{12}\ [\text{fpm}], \quad N_c = \frac{30}{\pi}\sqrt{\frac{g}{R}}\ [\text{rpm}]$$ $D,d,p$ ($\text{m}$, or $p$ in $\text{in}$ for $v_{\text{chain}}$), $N$ ($\text{rpm}$), $\phi$ ($0.15\text{--}0.45$), $F_m$ material factor, $T$ teeth, $R$ ($\text{m}$).
+**Screw conveyors & bucket elevators** $$Q_v = 60\frac{\pi}{4}(D^2-d^2)pN\phi\ [\text{m}^3/\text{h}], \quad P_m = \frac{\dot{m}_{\text{kg/s}}gLF_m}{1000}\ [\text{kW}]$$ $$N_1 T_1 = N_2 T_2, \quad v_{\text{chain}} = \frac{pT_1 N_1}{12}\ [\text{fpm}], \quad N_c = \frac{30}{\pi}\sqrt{\frac{g}{R}}\ [\text{rpm}]$$ $D,d,p$ ($\text{m}$, or $p$ in $\text{in}$ for $v_{\text{chain}}$), $N$ ($\text{rpm}$), $\phi$ ($0.15\text{--}0.45$), $F_m$ material factor, $T$ teeth, $R$ ($\text{m}$).
 
 **Cranes & hoists** $$P_{\text{hp}} = \frac{Wh}{550t}\ [\text{hp}], \qquad P_{\text{W}} = \frac{mgh}{t}\ [\text{W}]$$ $W$ ($\text{lb}$), $h$ ($\text{ft}$ or $\text{m}$), $t$ ($\text{s}$), $m$ ($\text{kg}$), $1\ \text{hp} = 550\ \text{ft}\cdot\text{lb/s}$.
 

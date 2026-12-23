@@ -39,7 +39,7 @@ Full treatment, derivations, and self-checks: [[Cold Storage, Ice Plants, and Re
 - **Heat of respiration:** Metabolic heat from living fresh fruits and vegetables oxidizing sugars into $\text{CO}_2$ and water; rises steeply with temperature. Meat, dairy, and frozen foods have zero respiration heat.
 - **Freezer burn:** Surface dehydration of frozen food when ice sublimes into dry air. Chilled produce and unpackaged meat require $85\%$ to $95\%$ RH against shrinkage.
 - **Commercial ice systems:**
-  - **Can (block) ice plant:** Galvanized cans in agitated $-10$ to $-12,^\circ\text{C}$ brine cooled by an $\text{NH}*3$ evaporator ($24$ to $48\text{ h}$ freeze; $t*{\text{freeze}} \propto \delta^2/(0 - t_{\text{brine}})$). Low-pressure air agitation removes trapped bubbles for clear ice; a warm-water dip tank releases blocks.
+  - **Can (block) ice plant:** Galvanized cans in agitated $-10$ to $-12,^\circ\text{C}$ brine cooled by an $\text{NH}_3$ evaporator ($24$ to $48\text{ h}$ freeze; $t_{\text{freeze}} \propto \delta^2/(0 - t_{\text{brine}})$). Low-pressure air agitation removes trapped bubbles for clear ice; a warm-water dip tank releases blocks.
   - **Flake ice machine:** Water sprays on a refrigerated rotating drum; a blade scrapes $1.5$ to $3\text{ mm}$ flakes continuously without a brine tank.
   - **Tube or plate ice maker:** Water freezes on vertical evaporator tubes or plates and harvests by hot-gas defrost.
 
@@ -62,12 +62,12 @@ Full treatment, derivations, and self-checks: [[Cold Storage, Ice Plants, and Re
 
 $$\dot{Q}_{\text{tr}} = U A (t_o - t_i), \qquad U = \left(\frac{1}{h_o} + \sum_j \frac{x_j}{k_j} + \frac{1}{h_i}\right)^{-1}$$
 
-$$Q_{\text{inf,24h}} = V_{\text{room}} N_{\text{ac}} \Delta h_{\text{vol}}, \qquad q_p = 272 - 6,t_i \text{ (W/person)}, \qquad \dot{Q}*{\text{motor}} = \frac{P*{\text{shaft}}}{\eta_m}$$
+$$Q_{\text{inf,24h}} = V_{\text{room}} N_{\text{ac}} \Delta h_{\text{vol}}, \qquad q_p = 272 - 6,t_i \text{ (W/person)}, \qquad \dot{Q}_{\text{motor}} = \frac{P_{\text{shaft}}}{\eta_m}$$
 
-$$\dot{Q}*{\text{equip}} = \frac{Q*{24\text{h}}(1 + f_{\text{SF}})}{N_{\text{op}} \times 3,600}, \qquad \text{TR} = \frac{\dot{Q}\text{ (kW)}}{3.516}$$
+$$\dot{Q}_{\text{equip}} = \frac{Q_{24\text{h}}(1 + f_{\text{SF}})}{N_{\text{op}} \times 3,600}, \qquad \text{TR} = \frac{\dot{Q}\text{ (kW)}}{3.516}$$
 
 - $U$ in $\text{W/(m}^2\cdot\text{K)}$, $A$ in $\text{m}^2$, $x_j$ in $\text{m}$, $k_j$ in $\text{W/(m}\cdot\text{K)}$, $V_{\text{room}}$ in $\text{m}^3$, $\Delta h_{\text{vol}}$ in $\text{kJ/m}^3$.
-- Use $\dot{Q}*{\text{motor}} = P*{\text{shaft}}/\eta_m$ when the motor sits inside the room; use $P_{\text{shaft}}$ only if mounted outside.
+- Use $\dot{Q}_{\text{motor}} = P_{\text{shaft}}/\eta_m$ when the motor sits inside the room; use $P_{\text{shaft}}$ only if mounted outside.
 - $Q_{24\text{h}}$ in $\text{kJ/day}$, $f_{\text{SF}} = 0.10$ typical, runtime $N_{\text{op}} = 16$ to $18\text{ h/day}$ (coolers) or $18$ to $20\text{ h/day}$ (freezers).
 - Board constant: $1\text{ TR} = 3.516\text{ kW} = 211\text{ kJ/min} = 12,000\text{ Btu/h} = 200\text{ Btu/min}$.
 
@@ -82,7 +82,7 @@ $$q_{\text{ice}} = 4.187(t_w - 0) + 335 + 2.093(0 - t_{\text{ice}}) \text{ (kJ/k
 
 $$q_{\text{bunker}} = c_{\text{ice}}(0 - t_{\text{ice}}) + L_f + c_w(t_b - 0)$$
 
-$$\dot{Q}_b = \dot{m}_b c_b \Delta t_b = (\rho_b \dot{V}*b) c_b \Delta t_b, \qquad \dot{m}*{\text{ref}} = \frac{\dot{Q}_e}{h_1 - h_4}$$
+$$\dot{Q}_b = \dot{m}_b c_b \Delta t_b = (\rho_b \dot{V}_b) c_b \Delta t_b, \qquad \dot{m}_{\text{ref}} = \frac{\dot{Q}_e}{h_1 - h_4}$$
 
 - Omit $L$ and $c_2$ if $t_2 > t_f$. Siebel estimate: $L \approx 335,w$ ($w =$ water mass fraction).
 - Liquid density: $\rho_b = \text{SG} \times 1,000\text{ kg/m}^3 = \text{SG} \times 1.0\text{ kg/L}$.
@@ -102,7 +102,7 @@ $$\dot{Q}_b = \dot{m}_b c_b \Delta t_b = (\rho_b \dot{V}*b) c_b \Delta t_b, \qqu
 
 **4. Ice-bunker vegetable cooling (Sta. Maria Ex. 11-3)** Given: $114\text{ kg}$ vegetables ($29 \to 7,^\circ\text{C}$, $c=3.35\text{ kJ/(kg}\cdot\text{K)}$), $30\%$ wall gain; ice at $-4,^\circ\text{C}$ drains at $7,^\circ\text{C}$ ($c_{\text{ice}}=1.9387$, $L_f=335$, $c_w=4.2292$). $$q_{\text{bunker}} = 1.9387(4) + 335 + 4.2292(7) = 372.36\text{ kJ/kg}$$ $$Q_{\text{load}} = 1.30(114\text{ kg})(3.35\text{ kJ/(kg}\cdot\text{K)})(22\text{ K}) = 10,922.3\text{ kJ}$$[^1] $$m_{\text{ice}} = \frac{10,922.3\text{ kJ}}{372.36\text{ kJ/kg}} = \boxed{29.33\text{ kg}}$$
 
-**5. Ice plant coupled to ammonia cycle (Sta. Maria Ex. 2-6)** Given: $5,000\text{ kg}$ ice at $-12,^\circ\text{C}$ from $29,^\circ\text{C}$ water in $20\text{ h}$, $20\%$ losses ($c_{\text{ice}}=2.094$); $\text{NH}*3$: $h_1=1,437.2$, $h_2=1,735$, $h_3=h_4=366.1\text{ kJ/kg}$. $$q*{\text{act}} = 1.20\left[4.187(29) + 335 + 2.094(12)\right] = 577.86\text{ kJ/kg}$$ $$\dot{Q}_e = \frac{(5,000\text{ kg})(577.86\text{ kJ/kg})}{(20\text{ h})(3,600\text{ s/h})} = 40.13\text{ kW}$$ $$\dot{m} = \frac{40.13\text{ kW}}{(1,437.2 - 366.1)\text{ kJ/kg}} = \boxed{0.03747\text{ kg/s}}$$ $$\dot{Q}_c = (0.03747\text{ kg/s})(1,735 - 366.1)\text{ kJ/kg} = \boxed{51.29\text{ kW}}$$ $$W_c = (0.03747\text{ kg/s})(1,735 - 1,437.2)\text{ kJ/kg} = \boxed{11.16\text{ kW}}$$
+**5. Ice plant coupled to ammonia cycle (Sta. Maria Ex. 2-6)** Given: $5,000\text{ kg}$ ice at $-12,^\circ\text{C}$ from $29,^\circ\text{C}$ water in $20\text{ h}$, $20\%$ losses ($c_{\text{ice}}=2.094$); $\text{NH}_3$: $h_1=1,437.2$, $h_2=1,735$, $h_3=h_4=366.1\text{ kJ/kg}$. $$q_{\text{act}} = 1.20\left[4.187(29) + 335 + 2.094(12)\right] = 577.86\text{ kJ/kg}$$ $$\dot{Q}_e = \frac{(5,000\text{ kg})(577.86\text{ kJ/kg})}{(20\text{ h})(3,600\text{ s/h})} = 40.13\text{ kW}$$ $$\dot{m} = \frac{40.13\text{ kW}}{(1,437.2 - 366.1)\text{ kJ/kg}} = \boxed{0.03747\text{ kg/s}}$$ $$\dot{Q}_c = (0.03747\text{ kg/s})(1,735 - 366.1)\text{ kJ/kg} = \boxed{51.29\text{ kW}}$$ $$W_c = (0.03747\text{ kg/s})(1,735 - 1,437.2)\text{ kJ/kg} = \boxed{11.16\text{ kW}}$$
 
 **6. Beef chilling via salt brine (Capote Ch. 5 Prob. 27)** Given: $250,000\text{ kg}$ beef ($40 \to 5,^\circ\text{C}$ in $18\text{ h}$, $c=3.14\text{ kJ/(kg}\cdot\text{K)}$); brine $0 \to 3,^\circ\text{C}$ ($c_b=3.76\text{ kJ/(kg}\cdot\text{K)}$, $\text{SG}=1.05$). $$\dot{Q}_{\text{beef}} = \frac{(250,000\text{ kg})(3.14\text{ kJ/(kg}\cdot\text{K)})(35\text{ K})}{(18\text{ h})(3,600\text{ s/h})} = 424.00\text{ kW}$$ $$\dot{m}_b = \frac{424.00\text{ kW}}{(3.76\text{ kJ/(kg}\cdot\text{K)})(3\text{ K})} = \boxed{37.59\text{ kg/s}}$$ $$\dot{V}_b = \frac{37.59\text{ kg/s}}{1.05\text{ kg/L}} = \boxed{35.80\text{ L/s}}$$[^2]
 

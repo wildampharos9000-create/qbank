@@ -25,7 +25,7 @@ Full treatment, derivations and every worked step: [[Industrial Energy Managemen
 ## 1. Terms
 
 - **Energy audit (ASHRAE Std 211 / RA 11285):** Survey of energy flows for ECMs. **Level 1** (Walk-Through, $\pm 20\text{--}30\%$): bills, low-cost fixes. **Level 2** (Energy Survey, $\pm 10\text{--}15\%$): end-use breakdown, spot checks, payback. **Level 3** (Investment-Grade, $\pm 5\%$): sub-metering, simulation, vendor bids.
-- **RA 11285 Designated Establishments (DEs):** **Type 1** ($500{,}000\text{--}4{,}000{,}000\ \text{kWh}*{\text{eq}}/\text{yr}$): annual reports, audits, **CECO**. **Type 2** ($> 4{,}000{,}000\ \text{kWh}*{\text{eq}}/\text{yr}$): ISO 50001 EnMS, **CEM**.
+- **RA 11285 Designated Establishments (DEs):** **Type 1** ($500{,}000\text{--}4{,}000{,}000\ \text{kWh}_{\text{eq}}/\text{yr}$): annual reports, audits, **CECO**. **Type 2** ($> 4{,}000{,}000\ \text{kWh}_{\text{eq}}/\text{yr}$): ISO 50001 EnMS, **CEM**.
 - **ISO 50001 EnMS:** Plan-Do-Check-Act (PDCA) system tracking **Significant Energy Use (SEU)**, **Energy Baseline (EnB)**, and **Energy Performance Indicator (EnPI)**.
 
 ![[ipe-energy-01-audit-levels-iso50001.png|420]]

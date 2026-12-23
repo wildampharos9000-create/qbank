@@ -57,7 +57,7 @@ Full treatment, derivations, and all 24 worked examples: [[Fluid Properties and 
 
 $$\rho=\frac{m}{V},\qquad \gamma=\rho g,\qquad v=\frac{1}{\rho},\qquad \text{SG}=\frac{\rho}{\rho_w}=\frac{\gamma}{\gamma_w},\qquad \rho_{\text{gas}}=\frac{p}{RT}$$
 
-Mixtures: $\rho_{\text{mix}}=\sum m_i/\sum V_i$. API: $^\circ\text{API}=\frac{141.5}{\text{SG}*{15.6}}-131.5\iff\text{SG}*{15.6}=\frac{141.5}{131.5+{}^\circ\text{API}}$. Baume: $^\circ\text{B'e}=\frac{140}{\text{SG}}-130$ (lighter), $^\circ\text{B'e}=145-\frac{145}{\text{SG}}$ (heavier). Petroleum temperature correction (board constant): $\text{SG}*t=\text{SG}*{15.6}[1-0.00072(t-15.6)]$ ($t$ in $^\circ\text{C}$), or $1-0.0004(t-60)$ ($^\circ\text{F}$).
+Mixtures: $\rho_{\text{mix}}=\sum m_i/\sum V_i$. API: $^\circ\text{API}=\frac{141.5}{\text{SG}_{15.6}}-131.5\iff\text{SG}_{15.6}=\frac{141.5}{131.5+{}^\circ\text{API}}$. Baume: $^\circ\text{B'e}=\frac{140}{\text{SG}}-130$ (lighter), $^\circ\text{B'e}=145-\frac{145}{\text{SG}}$ (heavier). Petroleum temperature correction (board constant): $\text{SG}_t=\text{SG}_{15.6}[1-0.00072(t-15.6)]$ ($t$ in $^\circ\text{C}$), or $1-0.0004(t-60)$ ($^\circ\text{F}$).
 
 ### Compressibility and speed of sound
 
@@ -109,7 +109,7 @@ $$h_{\text{max}}=\frac{p_{\text{atm}}-p_v}{\gamma},\qquad \text{Ca}=\frac{p-p_v}
 
 ## 3. Worked answers
 
-**1. API fuel oil day tank.** $32^\circ\text{API}$ oil at $40^\circ\text{C}$, $\dot{m}=0.30\text{ kg/s}$. $$\text{SG}*{15.6}=\frac{141.5}{131.5+32}=\boxed{0.865},\quad \text{SG}*{40}=0.86544[1-0.00072(40-15.6)]=\boxed{0.850}$$ $$V=\frac{(0.30\text{ kg/s})(86{,}400\text{ s/day})}{850.24\text{ kg/m}^3}=\boxed{30.5\text{ m}^3/\text{day}}$$
+**1. API fuel oil day tank.** $32^\circ\text{API}$ oil at $40^\circ\text{C}$, $\dot{m}=0.30\text{ kg/s}$. $$\text{SG}_{15.6}=\frac{141.5}{131.5+32}=\boxed{0.865},\quad \text{SG}_{40}=0.86544[1-0.00072(40-15.6)]=\boxed{0.850}$$ $$V=\frac{(0.30\text{ kg/s})(86{,}400\text{ s/day})}{850.24\text{ kg/m}^3}=\boxed{30.5\text{ m}^3/\text{day}}$$
 
 **2. Tank air mass.** $0.5\text{ m}^3$ tank at $600\text{ kPa}$ gauge, $25^\circ\text{C}$; $p_{\text{atm}}=101.325\text{ kPa}$, $R=0.287\text{ kJ}/(\text{kg}\cdot\text{K})$. $$p_{\text{abs}}=600+101.325=701.325\text{ kPa},\quad T=25+273.15=298.15\text{ K}$$ $$m=\frac{(701.325\text{ kPa})(0.5\text{ m}^3)}{(0.287\text{ kJ}/(\text{kg}\cdot\text{K}))(298.15\text{ K})}=\boxed{4.10\text{ kg}}$$
 
@@ -136,7 +136,7 @@ $$h_{\text{max}}=\frac{p_{\text{atm}}-p_v}{\gamma},\qquad \text{Ca}=\frac{p-p_v}
 - **Viscosity temperature trend:** Liquids thin when heated; gases thicken.
 - **Hot water density:** Use $\rho$ at the stated temperature ($977.5\text{ kg/m}^3$ at $70^\circ\text{C}$), not $1000\text{ kg/m}^3$ ($2.3\%$ error).
 - **Mach limit:** Incompressible gas assumption ends at $\text{Ma}=0.3$, not the subsonic limit $\text{Ma}=0.8$.
-- **Petroleum SG correction:** $\text{SG}*t=\text{SG}*{15.6}[1-0.00072(t-15.6)]$ applies only to petroleum oils, not water.
+- **Petroleum SG correction:** $\text{SG}_t=\text{SG}_{15.6}[1-0.00072(t-15.6)]$ applies only to petroleum oils, not water.
 - **Lecture misprint:** The $70^\circ\text{C}$ water viscosity example prints $\text{SG}=0.0978$; use $\text{SG}=0.978$ ($\nu=4.11\times10^{-7}\text{ m}^2/\text{s}$).[^1]
 
 [^1]: PIPE Reviewer, Day 5, slide 10 prints SG as 0.0978; 0.978 matches $70^\circ\text{C}$ water and reproduces the printed answer.

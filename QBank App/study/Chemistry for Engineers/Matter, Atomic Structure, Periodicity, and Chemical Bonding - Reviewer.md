@@ -71,7 +71,7 @@ Formal charge, MO bond order, and ionic attraction ($k_e=8.988\times 10^9\text{ 
 
 ## 3. Worked answers
 
-**1. Subatomic particles:** (a) ${}^{56}*{26}\text{Fe}^{3+}$; (b) ${}^{35}*{17}\text{Cl}^-$. (a) $p^+=Z=\boxed{26}$; $n^0=56-26=\boxed{30}$; $e^-=26-(+3)=\boxed{23}$ (b) $p^+=Z=\boxed{17}$; $n^0=35-17=\boxed{18}$; $e^-=17-(-1)=\boxed{18}$
+**1. Subatomic particles:** (a) ${}^{56}_{26}\text{Fe}^{3+}$; (b) ${}^{35}_{17}\text{Cl}^-$. (a) $p^+=Z=\boxed{26}$; $n^0=56-26=\boxed{30}$; $e^-=26-(+3)=\boxed{23}$ (b) $p^+=Z=\boxed{17}$; $n^0=35-17=\boxed{18}$; $e^-=17-(-1)=\boxed{18}$
 
 **2. Single $\text{H}$ atom mass and $m_p/m_e$:** $M_{\text{H}}=1.0\text{ g/mol}$ (exact $1.00794\text{ g/mol}$), $N_A=6.022\times 10^{23}\text{ atoms/mol}$. $m_{\text{H}}=\frac{1.0\text{ g/mol}}{6.022\times 10^{23}\text{ atoms/mol}}=\boxed{1.66\times 10^{-24}\text{ g/atom}}$; exact: $\frac{1.00794}{6.02214\times 10^{23}}=\boxed{1.67\times 10^{-24}\text{ g/atom}}$ $\frac{m_p}{m_e}=\frac{1.0073\text{ amu}}{0.0005486\text{ amu}}=\boxed{1836}$
 
@@ -81,7 +81,7 @@ Formal charge, MO bond order, and ionic attraction ($k_e=8.988\times 10^9\text{ 
 
 **5. Ionic attraction ($\text{NaCl}$ vs. $\text{MgO}$):** $\text{NaCl}$ ($|Z_+ Z_-|=1$, $r_0=0.282\text{ nm}$); $\text{MgO}$ ($|Z_+ Z_-|=4$, $r_0=0.210\text{ nm}$); same $M=1.748$. $F_{\text{NaCl}}=\frac{(8.988\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2)(1)(1.602\times 10^{-19}\text{ C})^2}{(0.282\times 10^{-9}\text{ m})^2}=\boxed{2.90\times 10^{-9}\text{ N}}$ $F_{\text{MgO}}=\frac{(8.988\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2)(4)(1.602\times 10^{-19}\text{ C})^2}{(0.210\times 10^{-9}\text{ m})^2}=\boxed{2.09\times 10^{-8}\text{ N}}$ $\frac{F_{\text{MgO}}}{F_{\text{NaCl}}}=\boxed{7.21}$, $\qquad \frac{U_{\text{MgO}}}{U_{\text{NaCl}}}=\frac{4/0.210\text{ nm}}{1/0.282\text{ nm}}=\boxed{5.37}$
 
-**6. Formal charge, VSEPR, polarity:** $\chi_{\text{H}}=2.20$, $\chi_{\text{C}}=2.55$, $\chi_{\text{N}}=3.04$, $\chi_{\text{O}}=3.44$. $\text{CO}*2$: $FC*{\text{C}}=4-0-\frac{1}{2}(8)=0$, $FC_{\text{O}}=6-4-\frac{1}{2}(4)=0$; $\Delta\chi=0.89$; 2 BP, 0 LP $\implies\boxed{\text{Linear (}180^\circ\text{), nonpolar}}$ $\text{NH}*3$: $FC*{\text{N}}=5-2-\frac{1}{2}(6)=0$, $FC_{\text{H}}=0$; $\Delta\chi=0.84$; 3 BP, 1 LP $\implies\boxed{\text{Trigonal pyramidal (}\sim 107^\circ\text{), polar}}$ $\text{H}*2\text{O}$: $FC*{\text{O}}=6-4-\frac{1}{2}(4)=0$, $FC_{\text{H}}=0$; $\Delta\chi=1.24$; 2 BP, 2 LP $\implies\boxed{\text{Bent (}\sim 104.5^\circ\text{), polar}}$
+**6. Formal charge, VSEPR, polarity:** $\chi_{\text{H}}=2.20$, $\chi_{\text{C}}=2.55$, $\chi_{\text{N}}=3.04$, $\chi_{\text{O}}=3.44$. $\text{CO}_2$: $FC_{\text{C}}=4-0-\frac{1}{2}(8)=0$, $FC_{\text{O}}=6-4-\frac{1}{2}(4)=0$; $\Delta\chi=0.89$; 2 BP, 0 LP $\implies\boxed{\text{Linear (}180^\circ\text{), nonpolar}}$ $\text{NH}_3$: $FC_{\text{N}}=5-2-\frac{1}{2}(6)=0$, $FC_{\text{H}}=0$; $\Delta\chi=0.84$; 3 BP, 1 LP $\implies\boxed{\text{Trigonal pyramidal (}\sim 107^\circ\text{), polar}}$ $\text{H}_2\text{O}$: $FC_{\text{O}}=6-4-\frac{1}{2}(4)=0$, $FC_{\text{H}}=0$; $\Delta\chi=1.24$; 2 BP, 2 LP $\implies\boxed{\text{Bent (}\sim 104.5^\circ\text{), polar}}$
 
 **7. Boiling-point ranking:** $\text{CH}_4$ ($16.0\text{ g/mol}$), $\text{CH}_3\text{OCH}_3$ ($46.07$), $\text{C}_2\text{H}_5\text{OH}$ ($46.07$), $\text{H}_2\text{O}$ ($18.0$), $\text{NaCl}$ ($58.44\text{ g/mol}$). Forces: dispersion ($-161.5\ ^\circ\text{C}$) $<$ dipole-dipole ($-24.0\ ^\circ\text{C}$) $<$ 1 $\text{O-H}$ H-bond ($78.4\ ^\circ\text{C}$) $<$ 3D H-bond network ($100.0\ ^\circ\text{C}$) $<$ ionic lattice ($1465\ ^\circ\text{C}$). Order: $\boxed{\text{CH}_4 < \text{CH}_3\text{OCH}_3 < \text{C}_2\text{H}_5\text{OH} < \text{H}_2\text{O} < \text{NaCl}}$
 
@@ -95,7 +95,7 @@ Formal charge, MO bond order, and ionic attraction ($k_e=8.988\times 10^9\text{ 
 - **Hydrogen in Group IA:** Sits above Group IA ($1s^1$) yet is a nonmetal gas, never an alkali metal.
 - **Ionic spacing $r_0$:** Depends on ionic charges, ionic radii, and crystal geometry, never on atomic weight or neutron count.
 - **Electron-domain vs. molecular shape:** $\text{CH}_4$ is tetrahedral ($109.5^\circ$), never square planar. $\text{NH}_3$ and $\text{H}_2\text{O}$ have tetrahedral electron geometry, while molecular shapes are trigonal pyramidal ($\sim 107^\circ$) and bent ($\sim 104.5^\circ$).
-- **Polar bonds in a nonpolar molecule:** $\text{CO}_2$, $\text{BF}_3$, $\text{CCl}*4$ have polar bonds ($\Delta\chi>0.4$) whose symmetry cancels dipoles to $\mu*{\text{net}}=0$.
+- **Polar bonds in a nonpolar molecule:** $\text{CO}_2$, $\text{BF}_3$, $\text{CCl}_4$ have polar bonds ($\Delta\chi>0.4$) whose symmetry cancels dipoles to $\mu_{\text{net}}=0$.
 - **H-bonding requirement:** Pure-liquid H-bonding needs $\text{H}$ bonded directly to $\text{F, O, or N}$; $\text{CH}_3\text{OCH}_3$ lacks an $\text{O-H}$ bond (dipole-dipole only).
 - **Adsorption vs. absorption vs. adhesion:** Adsorption sticks molecules onto a solid surface physically; absorption penetrates bulk; adhesion attracts unlike layers; cohesion attracts like molecules.
 

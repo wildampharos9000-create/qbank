@@ -66,7 +66,7 @@ $$Q_s=mc\Delta T, \quad Q_L=\pm mL, \quad \sum Q_i=0 \quad (Q_{\text{gained}}=Q_
 ![[phys1-8-03-heat-transfer-resistance.png|420]]
 *Composite wall series thermal resistance circuit (left) and convection vs. $T^4$ radiation flux (right).*
 
-$$\dot{Q}*{\text{cond}}=\frac{kA\Delta T}{L}=\frac{\Delta T}{R*{\text{cond}}}, \quad R_{\text{cond}}=\frac{L}{kA}, \quad \dot{Q}*{\text{conv}}=hA(T_s-T*\infty), \quad R_{\text{conv}}=\frac{1}{hA}$$ $$\dot{Q}=\frac{\Delta T}{R_{\text{tot}}}=UA\Delta T, \quad P_{\text{net}}=\varepsilon\sigma A(T^4-T_{\text{surr}}^4)$$
+$$\dot{Q}_{\text{cond}}=\frac{kA\Delta T}{L}=\frac{\Delta T}{R_{\text{cond}}}, \quad R_{\text{cond}}=\frac{L}{kA}, \quad \dot{Q}_{\text{conv}}=hA(T_s-T_\infty), \quad R_{\text{conv}}=\frac{1}{hA}$$ $$\dot{Q}=\frac{\Delta T}{R_{\text{tot}}}=UA\Delta T, \quad P_{\text{net}}=\varepsilon\sigma A(T^4-T_{\text{surr}}^4)$$
 
 Symbols: $k$ ($\text{W/(m}\cdot\text{K)}$), $h,U$ ($\text{W/(m}^2\cdot\text{K)}$), $R$ ($\text{K/W}$), $T$ ($\text{K}$ or $^\circ\text{R}$). Note: $1\text{ Btu/(h}\cdot\text{ft}\cdot{}^\circ\text{F)}=1.7307\text{ W/(m}\cdot\text{K)}$.
 
@@ -91,7 +91,7 @@ $$\Delta U=Q-W, \quad W=\int P,dV \text{ (closed)}, \quad W_s=-\int V,dP \text{ 
 - Isothermal ($T=C$): $\Delta U=0$, $Q=W=P_1V_1\ln(V_2/V_1)$.
 - Adiabatic ($Q=0$, rev.): $PV^k=C$, $TV^{k-1}=C$, $W=(P_1V_1-P_2V_2)/(k-1)=-\Delta U$.
 
-$$\eta=\frac{W_{\text{net}}}{Q_H}=1-\frac{Q_C}{Q_H}, \quad \eta_C=1-\frac{T_C}{T_H}, \quad \text{COP}*R=\frac{Q_C}{W*{\text{in}}}, \quad \text{COP}*{HP}=\text{COP}R+1$$ $$\Delta S{\text{phase}}=\pm\frac{mL}{T}, \quad \Delta S*{\text{liq}}=mc\ln\frac{T_2}{T_1}, \quad \Delta S_{\text{gas}}=mc_p\ln\frac{T_2}{T_1}-mR\ln\frac{P_2}{P_1}$$
+$$\eta=\frac{W_{\text{net}}}{Q_H}=1-\frac{Q_C}{Q_H}, \quad \eta_C=1-\frac{T_C}{T_H}, \quad \text{COP}_R=\frac{Q_C}{W_{\text{in}}}, \quad \text{COP}_{HP}=\text{COP}R+1$$ $$\Delta S{\text{phase}}=\pm\frac{mL}{T}, \quad \Delta S_{\text{liq}}=mc\ln\frac{T_2}{T_1}, \quad \Delta S_{\text{gas}}=mc_p\ln\frac{T_2}{T_1}-mR\ln\frac{P_2}{P_1}$$
 
 ## 3. Worked answers
 
@@ -101,11 +101,11 @@ $$\eta=\frac{W_{\text{net}}}{Q_H}=1-\frac{Q_C}{Q_H}, \quad \eta_C=1-\frac{T_C}{T
 
 **3. Partial melting calorimetry.** $0.250\text{ kg}$ Al ($c=0.900$) and $0.600\text{ kg}$ water at $25.0^\circ\text{C}$; $0.220\text{ kg}$ ice at $-15.0^\circ\text{C}$. $$Q_{\text{warm}}=(0.220)(2.094)(15.0)=6.910\text{ kJ}, \quad Q_{\text{need}}=6.910+(0.220)(335)=80.610\text{ kJ}$$ $$Q_{\text{avail}}=[(0.600)(4.187)+(0.250)(0.900)](http://25.0)=68.430\text{ kJ}$$ $$m_{\text{melted}}=\frac{68.430-6.910}{335}=0.1836\text{ kg}\implies\boxed{T_f=0.0^\circ\text{C},\ m_{\text{ice}}=0.0364\text{ kg},\ m_{\text{liq}}=0.784\text{ kg}}$$
 
-**4. Steam pipe heat loss.** $D=0.100\text{ m}$, $L=4.0\text{ m}$, $T_s=180^\circ\text{C}$ ($453.15\text{ K}$), $T_{\text{surr}}=25^\circ\text{C}$ ($298.15\text{ K}$), $h=12.0$, $\varepsilon=0.80$. $$A=\pi(0.100\text{ m})(4.0\text{ m})=1.2566\text{ m}^2$$ $$\dot{Q}*{\text{conv}}=(12.0)(1.2566)(155)=\boxed{2.34\text{ kW}}$$ $$\dot{Q}*{\text{rad}}=(0.80)(5.67\times 10^{-8})(1.2566)(453.15^4-298.15^4)=\boxed{1.95\text{ kW}}$$ $$\dot{Q}_{\text{tot}}=2.337+1.953=\boxed{4.29\text{ kW}}$$
+**4. Steam pipe heat loss.** $D=0.100\text{ m}$, $L=4.0\text{ m}$, $T_s=180^\circ\text{C}$ ($453.15\text{ K}$), $T_{\text{surr}}=25^\circ\text{C}$ ($298.15\text{ K}$), $h=12.0$, $\varepsilon=0.80$. $$A=\pi(0.100\text{ m})(4.0\text{ m})=1.2566\text{ m}^2$$ $$\dot{Q}_{\text{conv}}=(12.0)(1.2566)(155)=\boxed{2.34\text{ kW}}$$ $$\dot{Q}_{\text{rad}}=(0.80)(5.67\times 10^{-8})(1.2566)(453.15^4-298.15^4)=\boxed{1.95\text{ kW}}$$ $$\dot{Q}_{\text{tot}}=2.337+1.953=\boxed{4.29\text{ kW}}$$
 
-**5. Gas mixture and $\text{N}_2$ speeds.** $V=0.500\text{ m}^3$, $T=300.15\text{ K}$, $1.20\text{ kg}$ $\text{O}*2$ ($M=32$), $1.40\text{ kg}$ $\text{N}2$ ($M=28$), $d=3.70\times 10^{-10}\text{ m}$. $$P{\text{tot}}=\frac{(1.20/32+1.40/28)(8.314)(300.15)}{0.500}=\boxed{436.7\text{ kPa}}$$ $$v*{\text{rms}}=\sqrt{\frac{3(8.314)(300.15)}{0.028}}=\boxed{517.1\text{ m/s}}, \quad K_{\text{avg}}=1.5(1.3806\times 10^{-23})(300.15)=\boxed{6.22\times 10^{-21}\text{ J}}$$ $$\lambda=\frac{(1.3806\times 10^{-23})(300.15)}{\sqrt{2}\pi(3.70\times 10^{-10})^2(436703\text{ Pa})}=\boxed{15.6\text{ nm}}$$
+**5. Gas mixture and $\text{N}_2$ speeds.** $V=0.500\text{ m}^3$, $T=300.15\text{ K}$, $1.20\text{ kg}$ $\text{O}_2$ ($M=32$), $1.40\text{ kg}$ $\text{N}2$ ($M=28$), $d=3.70\times 10^{-10}\text{ m}$. $$P{\text{tot}}=\frac{(1.20/32+1.40/28)(8.314)(300.15)}{0.500}=\boxed{436.7\text{ kPa}}$$ $$v_{\text{rms}}=\sqrt{\frac{3(8.314)(300.15)}{0.028}}=\boxed{517.1\text{ m/s}}, \quad K_{\text{avg}}=1.5(1.3806\times 10^{-23})(300.15)=\boxed{6.22\times 10^{-21}\text{ J}}$$ $$\lambda=\frac{(1.3806\times 10^{-23})(300.15)}{\sqrt{2}\pi(3.70\times 10^{-10})^2(436703\text{ Pa})}=\boxed{15.6\text{ nm}}$$
 
-**6. Coupled Carnot cycles.** Engine: $Q_H=1200\text{ kJ}$, $527\to 27^\circ\text{C}$; refrigerator: $-13\to 27^\circ\text{C}$. $$\eta_C=1-\frac{300.15}{800.15}=\boxed{62.49\%}, \quad W_{\text{eng}}=(0.62488)(1200)=\boxed{749.9\text{ kJ}}$$ $$\text{COP}*R=\frac{260.15}{300.15-260.15}=\boxed{6.504}, \quad Q*{L,r}=(6.50375)(749.86)=\boxed{4877\text{ kJ}}$$
+**6. Coupled Carnot cycles.** Engine: $Q_H=1200\text{ kJ}$, $527\to 27^\circ\text{C}$; refrigerator: $-13\to 27^\circ\text{C}$. $$\eta_C=1-\frac{300.15}{800.15}=\boxed{62.49\%}, \quad W_{\text{eng}}=(0.62488)(1200)=\boxed{749.9\text{ kJ}}$$ $$\text{COP}_R=\frac{260.15}{300.15-260.15}=\boxed{6.504}, \quad Q_{L,r}=(6.50375)(749.86)=\boxed{4877\text{ kJ}}$$
 
 **7. Ideal-gas entropy.** $1.5\text{ kg}$ air ($c_p=1.005$, $R=0.287$), $100\text{ kPa},300\text{ K}\to 400\text{ kPa},450\text{ K}$. $$\Delta S=1.5\left[1.005\ln\frac{450}{300}-0.287\ln\frac{400}{100}\right]=\boxed{+0.0144\text{ kJ/K}}$$
 

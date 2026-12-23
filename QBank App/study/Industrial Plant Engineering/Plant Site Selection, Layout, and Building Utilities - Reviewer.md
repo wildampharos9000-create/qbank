@@ -63,7 +63,7 @@ Full treatment, derivations, and worked steps: [[Plant Site Selection, Layout, a
 
 ## 2. Formulas
 
-**Site selection** $$S_j = \sum_{i=1}^{m} w_i R_{ij}\ \left(\sum w_i = 1\right), \qquad TC_j = F_j + v_j Q, \qquad Q^**{AB} = \frac{F_B - F_A}{v_A - v_B}$$ $$\bar{x} = \frac{\sum d*{ix} Q_i}{\sum Q_i}, \qquad \bar{y} = \frac{\sum d_{iy} Q_i}{\sum Q_i}$$ $w_i$ weight, $R_{ij}$ rating, $F_j$ annual fixed cost, $v_j$ unit variable cost, $Q$ annual volume, $(d_{ix}, d_{iy})$ coordinates, $Q_i$ shipment load.
+**Site selection** $$S_j = \sum_{i=1}^{m} w_i R_{ij}\ \left(\sum w_i = 1\right), \qquad TC_j = F_j + v_j Q, \qquad Q^**{AB} = \frac{F_B - F_A}{v_A - v_B}$$ $$\bar{x} = \frac{\sum d_{ix} Q_i}{\sum Q_i}, \qquad \bar{y} = \frac{\sum d_{iy} Q_i}{\sum Q_i}$$ $w_i$ weight, $R_{ij}$ rating, $F_j$ annual fixed cost, $v_j$ unit variable cost, $Q$ annual volume, $(d_{ix}, d_{iy})$ coordinates, $Q_i$ shipment load.
 
 ![[ipe-layout-01-site-cost-crossover.png|420]]
 *Locational cost-volume crossover curves and weighted factor-rating breakdown.*
@@ -77,7 +77,7 @@ Full treatment, derivations, and worked steps: [[Plant Site Selection, Layout, a
 
 **Screened water intake and wells** $$DD = \text{PWL} - \text{SWL}, \qquad A_{\text{gross}} = \frac{Q}{v_a}, \qquad B = \frac{A_{\text{gross}}}{d_{\text{sub}}}$$ $$A_{\text{net}} = A_{\text{gross}},\varepsilon_{\text{open}},(1 - f_{\text{clog}}), \qquad v_{\text{thru}} = \frac{Q}{A_{\text{net}}}$$ $Q$ ($\text{m}^3/\text{s}$), approach velocity $v_a$ ($0.15\text{ to }0.30\ \text{m/s}$), submerged height $d_{\text{sub}}$ ($\text{m}$), open-area ratio $\varepsilon_{\text{open}}$ ($0.60\text{ to }0.75$), clogging fraction $f_{\text{clog}}$ ($0.15\text{ to }0.30$), $v_{\text{thru}} \le 0.60\ \text{m/s}$.
 
-**Hydropneumatic pressure tanks (Boyle's law, absolute pressures)** $$V_{\text{tank,pre}} = \frac{V_w,P_2}{P_2 - P_1}, \qquad V_{\text{tank,unpre}} = \frac{V_w,P_1 P_2}{P_0,(P_2 - P_1)}, \qquad P_{\text{design}} = 2,\text{TDP}*{\max}$$ $V_w$ drawdown ($\text{L}$ or $\text{m}^3$), $P_1, P_2$ absolute cut-in/cut-out pressures ($P_g + 101.325\ \text{kPa}$), $P_0 = 101.325\ \text{kPa}$, $\text{TDP}*{\max}$ max total dynamic pressure (PSME Code).
+**Hydropneumatic pressure tanks (Boyle's law, absolute pressures)** $$V_{\text{tank,pre}} = \frac{V_w,P_2}{P_2 - P_1}, \qquad V_{\text{tank,unpre}} = \frac{V_w,P_1 P_2}{P_0,(P_2 - P_1)}, \qquad P_{\text{design}} = 2,\text{TDP}_{\max}$$ $V_w$ drawdown ($\text{L}$ or $\text{m}^3$), $P_1, P_2$ absolute cut-in/cut-out pressures ($P_g + 101.325\ \text{kPa}$), $P_0 = 101.325\ \text{kPa}$, $\text{TDP}_{\max}$ max total dynamic pressure (PSME Code).
 
 ## 3. Worked answers
 
@@ -89,7 +89,7 @@ Full treatment, derivations, and worked steps: [[Plant Site Selection, Layout, a
 
 **4. Screened water intake and wet pit** Given: $Q=1.80\ \text{m}^3/\text{s}$, $v_a=0.25\ \text{m/s}$, $d_{\text{sub}}=2.40\ \text{m}$, $\varepsilon_{\text{open}}=0.72$, $f_{\text{clog}}=0.20$. $$A_{\text{gross}} = \frac{1.80\ \text{m}^3/\text{s}}{0.25\ \text{m/s}} = \boxed{7.20\ \text{m}^2}, \qquad B = \frac{7.20\ \text{m}^2}{2.40\ \text{m}} = \boxed{3.00\ \text{m}}$$ $$A_{\text{net}} = (7.20\ \text{m}^2)(0.72)(1-0.20) = 4.147\ \text{m}^2, \qquad v_{\text{thru}} = \frac{1.80\ \text{m}^3/\text{s}}{4.147\ \text{m}^2} = \boxed{0.434\ \text{m/s}}$$
 
-**5. Hydropneumatic tank sizing and PSME design pressure** Given: $P_{1g}=280\ \text{kPa}$, $P_{2g}=420\ \text{kPa}$ ($\text{TDP}*{\max}=420\ \text{kPa}$ gauge), $P*{\text{atm}}=101.325\ \text{kPa}$, $V_w=450\ \text{L}$. $$P_1 = 280+101.325 = 381.325\ \text{kPa abs}, \qquad P_2 = 420+101.325 = 521.325\ \text{kPa abs}$$ $$V_{\text{tank,pre}} = \frac{(450\ \text{L})(521.325\ \text{kPa})}{521.325 - 381.325\ \text{kPa}} = \boxed{1{,}675.7\ \text{L}\ (1.68\ \text{m}^3)}$$ $$V_{\text{tank,unpre}} = \frac{(450\ \text{L})(381.325)(521.325)}{(101.325)(140)} = \boxed{6{,}306.3\ \text{L}\ (6.31\ \text{m}^3)}, \qquad P_{\text{design}} = 2(420\ \text{kPa}) = \boxed{840\ \text{kPa gauge}}$$
+**5. Hydropneumatic tank sizing and PSME design pressure** Given: $P_{1g}=280\ \text{kPa}$, $P_{2g}=420\ \text{kPa}$ ($\text{TDP}_{\max}=420\ \text{kPa}$ gauge), $P_{\text{atm}}=101.325\ \text{kPa}$, $V_w=450\ \text{L}$. $$P_1 = 280+101.325 = 381.325\ \text{kPa abs}, \qquad P_2 = 420+101.325 = 521.325\ \text{kPa abs}$$ $$V_{\text{tank,pre}} = \frac{(450\ \text{L})(521.325\ \text{kPa})}{521.325 - 381.325\ \text{kPa}} = \boxed{1{,}675.7\ \text{L}\ (1.68\ \text{m}^3)}$$ $$V_{\text{tank,unpre}} = \frac{(450\ \text{L})(381.325)(521.325)}{(101.325)(140)} = \boxed{6{,}306.3\ \text{L}\ (6.31\ \text{m}^3)}, \qquad P_{\text{design}} = 2(420\ \text{kPa}) = \boxed{840\ \text{kPa gauge}}$$
 
 ## 4. Traps
 

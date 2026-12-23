@@ -64,12 +64,12 @@ $$\eta_{II} = \frac{\text{Exergy recovered}}{\text{Exergy expended}} = 1 - \frac
 
 | Device | $\eta_{II}$ | Reversible benchmark |
 | :---- | :---- | :---- |
-| Heat engine | $\eta_{\text{th}}/\eta_{\text{th,rev}} = \dot{W}*{\text{net,out}}/\dot{W}*{\text{rev,out}}$ | $\eta_{\text{th,rev}} = 1 - T_L/T_H$ |
-| Refrigerator / Heat pump | $\text{COP}/\text{COP}*{\text{rev}} = \dot{W}*{\text{rev,in}}/\dot{W}_{\text{net,in}}$ | $\text{COP}*{R,\text{rev}} = \frac{T_L}{T_H - T_L}$, $\text{COP}*{\text{HP,rev}} = \frac{T_H}{T_H - T_L}$ |
+| Heat engine | $\eta_{\text{th}}/\eta_{\text{th,rev}} = \dot{W}_{\text{net,out}}/\dot{W}_{\text{rev,out}}$ | $\eta_{\text{th,rev}} = 1 - T_L/T_H$ |
+| Refrigerator / Heat pump | $\text{COP}/\text{COP}_{\text{rev}} = \dot{W}_{\text{rev,in}}/\dot{W}_{\text{net,in}}$ | $\text{COP}_{R,\text{rev}} = \frac{T_L}{T_H - T_L}$, $\text{COP}_{\text{HP,rev}} = \frac{T_H}{T_H - T_L}$ |
 | Electric heater | $1/\text{COP}_{\text{HP,rev}} = 1 - T_0/T_H$ | $\text{COP}_{\text{heater}} = 1$ |
 | Adiabatic turbine | $w_{\text{out}}/(\psi_1 - \psi_2)$ | $w_{\text{rev,out}} = \psi_1 - \psi_2$ |
 | Adiabatic compressor / pump | $(\psi_2 - \psi_1)/w_{\text{in}}$ | $w_{\text{rev,in}} = \psi_2 - \psi_1$ |
-| Adiabatic HX ($T_c \ge T_0$) | $\dot{m}_c(\psi_4 - \psi_3)/\left[\dot{m}_h(\psi_1 - \psi_2)\right]$ | $\dot{X}*{\text{destroyed}} = T_0\dot{S}*{\text{gen}}$ |
+| Adiabatic HX ($T_c \ge T_0$) | $\dot{m}_c(\psi_4 - \psi_3)/\left[\dot{m}_h(\psi_1 - \psi_2)\right]$ | $\dot{X}_{\text{destroyed}} = T_0\dot{S}_{\text{gen}}$ |
 
 ![[exergy-03-second-law-efficiency-comparison.webp|420]]
 *$\eta_{II}$ of two $30\%$ heat engines and of an electric heater vs. a heat pump ($\text{COP} = 3$). Çengel Figs. 8-14, 8-15, Ex. 8-6.*
@@ -92,7 +92,7 @@ Between states 1 and 2, dead-state terms cancel: $\Delta\phi = \Delta u + P_0\De
 
 $$\sum\left(1 - \frac{T_0}{T_k}\right)Q_k - \left[W - P_0(V_2 - V_1)\right] - X_{\text{destroyed}} = X_2 - X_1$$
 
-$$\sum\left(1 - \frac{T_0}{T_k}\right)\dot{Q}*k - \left(\dot{W} - P_0\frac{d\mathcal{V}*{\text{CV}}}{dt}\right) + \sum_{\text{in}}\dot{m}\psi - \sum_{\text{out}}\dot{m}\psi - \dot{X}*{\text{destroyed}} = \frac{dX*{\text{CV}}}{dt}$$
+$$\sum\left(1 - \frac{T_0}{T_k}\right)\dot{Q}_k - \left(\dot{W} - P_0\frac{d\mathcal{V}_{\text{CV}}}{dt}\right) + \sum_{\text{in}}\dot{m}\psi - \sum_{\text{out}}\dot{m}\psi - \dot{X}_{\text{destroyed}} = \frac{dX_{\text{CV}}}{dt}$$
 
 With an extended boundary at $T_0$, ambient heat loss carries zero exergy ($X_{\text{heat,env}} = 0$). For reversible rigid-tank charging from ambient air ($\psi_i = \phi_1 = 0$), $W_{\text{rev,in}} = m_2\phi_2$. For adiabatic throttling ($h_2 = h_1$), $x_{\text{destroyed}} = T_0(s_2 - s_1) = \psi_1 - \psi_2$.
 
@@ -107,13 +107,13 @@ With an extended boundary at $T_0$, ambient heat loss carries zero exergy ($X_{\
 - $\dot{X}_{\text{heat}} = (0.7315)(3000\ \text{Btu/s}) = \boxed{2194.5\ \text{Btu/s}}$ [^1]
 - $\dot{Q}_{\text{unavail}} = 3000 - 2194.5 = \boxed{805.5\ \text{Btu/s}}$
 
-**2. Heat engine (Çengel Ex. 8-3).** Given: $T_H = 1200\ \text{K}$, $T_0 = 300\ \text{K}$, $\dot{Q}*{\text{in}} = 500\ \text{kW}$, $\dot{W}*{u,\text{out}} = 180\ \text{kW}$.
+**2. Heat engine (Çengel Ex. 8-3).** Given: $T_H = 1200\ \text{K}$, $T_0 = 300\ \text{K}$, $\dot{Q}_{\text{in}} = 500\ \text{kW}$, $\dot{W}_{u,\text{out}} = 180\ \text{kW}$.
 
 - $\dot{W}_{\text{rev,out}} = (1 - 300/1200)(500\ \text{kW}) = \boxed{375.0\ \text{kW}}$
 - $\dot{I} = 375.0 - 180.0 = \boxed{195.0\ \text{kW}}$
 - $\eta_{\text{th}} = 180/500 = \boxed{36.0\%}$, $\quad \eta_{II} = 180/375 = \boxed{48.0\%}$
 
-**3. Electric heater vs. heat pump (Çengel Ex. 8-6).** Given: $T_H = 294\ \text{K}$, $T_0 = 283\ \text{K}$, $\text{COP}*{\text{heater}} = 1.0$, $\text{COP}*{\text{HP}} = 3.0$.
+**3. Electric heater vs. heat pump (Çengel Ex. 8-6).** Given: $T_H = 294\ \text{K}$, $T_0 = 283\ \text{K}$, $\text{COP}_{\text{heater}} = 1.0$, $\text{COP}_{\text{HP}} = 3.0$.
 
 - $\text{COP}_{\text{HP,rev}} = 1/(1 - 283/294) = 26.73$
 - $\eta_{II,\text{heater}} = 1.0/26.73 = \boxed{3.74\%}$, $\quad \eta_{II,\text{HP}} = 3.0/26.73 = \boxed{11.2\%}$

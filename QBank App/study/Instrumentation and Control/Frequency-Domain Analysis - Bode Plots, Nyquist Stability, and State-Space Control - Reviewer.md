@@ -44,7 +44,7 @@ Full treatment, derivations, and worked steps: [[Frequency-Domain Analysis - Bod
 
 ### Bode identification and closed-loop response
 
-- Low-frequency asymptote ($\omega\ll$ lowest corner): $|G(j\omega)|*{\text{dB}}\approx20\log*{10}K_{\text{Bode}}-20N\log_{10}\omega$. Initial slope $-20N\text{ dB/dec}$ gives Type $N$; height at $\omega=1\text{ rad/s}$ gives $K_p$ ($N=0$), $K_v$ ($N=1$), or $K_a$ ($N=2$); $0\text{ dB}$ intercept is $K_v$ (Type 1) or $\sqrt{K_a}$ (Type 2).
+- Low-frequency asymptote ($\omega\ll$ lowest corner): $|G(j\omega)|_{\text{dB}}\approx20\log_{10}K_{\text{Bode}}-20N\log_{10}\omega$. Initial slope $-20N\text{ dB/dec}$ gives Type $N$; height at $\omega=1\text{ rad/s}$ gives $K_p$ ($N=0$), $K_v$ ($N=1$), or $K_a$ ($N=2$); $0\text{ dB}$ intercept is $K_v$ (Type 1) or $\sqrt{K_a}$ (Type 2).
 - Real pole $(1+j\omega/\omega_c)^{-1}$ exact error: $-1.0\text{ dB}$ ($-26.6^\circ$) at $0.5\omega_c$, $-3.0\text{ dB}$ ($-45^\circ$) at $\omega_c$, $-1.0\text{ dB}$ ($-63.4^\circ$) at $2\omega_c$ (zeros flip signs).
 - Quadratic pole bump at $\omega=\omega_n$ (phase $-90^\circ$): $\Delta M_{\text{dB}}=-20\log_{10}(2\zeta)\iff\zeta=\frac{1}{2}\cdot10^{-\Delta M_{\text{dB}}/20}$.
 
@@ -71,8 +71,8 @@ where $P$ = open-loop RHP poles (excluding $j\omega$-axis), $N>0$ = CW encirclem
 ![[ce-fd-03-nyquist-unstable-and-delay.webp|420]]
 *Nyquist plot for open-loop unstable plant ($P=1$) and delay spirals shrinking $PM$ to zero at $L_{\max}$.*
 
-- Phase-lead ($\alpha=\omega_p/\omega_z>1$): $$G_c(s)=\frac{1+\alpha Ts}{1+Ts},\qquad\sin\phi_m=\frac{\alpha-1}{\alpha+1},\qquad\omega_m=\frac{1}{T\sqrt{\alpha}}=\sqrt{\omega_z\omega_p}$$ Boost at $\omega_m$ is $+10\log_{10}\alpha\text{ dB}$; place $\omega_m$ where $|G(j\omega_m)|*{\text{dB}}=-10\log*{10}\alpha\text{ dB}$ ($\phi_m\le60^\circ$ per stage).
-- Phase-lag ($\beta=\omega_z/\omega_p>1$): $G_c(s)=\frac{1+Ts}{1+\beta Ts}$, $\beta=10^{|G(j\omega_{gc,\text{new}})|*{\text{dB}}/20}$, $\omega_z=0.1,\omega*{gc,\text{new}}$, $\omega_p=\omega_z/\beta$.
+- Phase-lead ($\alpha=\omega_p/\omega_z>1$): $$G_c(s)=\frac{1+\alpha Ts}{1+Ts},\qquad\sin\phi_m=\frac{\alpha-1}{\alpha+1},\qquad\omega_m=\frac{1}{T\sqrt{\alpha}}=\sqrt{\omega_z\omega_p}$$ Boost at $\omega_m$ is $+10\log_{10}\alpha\text{ dB}$; place $\omega_m$ where $|G(j\omega_m)|_{\text{dB}}=-10\log_{10}\alpha\text{ dB}$ ($\phi_m\le60^\circ$ per stage).
+- Phase-lag ($\beta=\omega_z/\omega_p>1$): $G_c(s)=\frac{1+Ts}{1+\beta Ts}$, $\beta=10^{|G(j\omega_{gc,\text{new}})|_{\text{dB}}/20}$, $\omega_z=0.1,\omega_{gc,\text{new}}$, $\omega_p=\omega_z/\beta$.
 
 ![[ce-fd-04-lead-lag-bode-design.webp|420]]
 *Uncompensated vs. phase-lead compensated Bode plot raising $PM$ from $18.0^\circ$ to $50.6^\circ$.*
@@ -137,7 +137,7 @@ Given: $A=\begin{bmatrix}-1&2\0&-3\end{bmatrix}$, $B=\begin{bmatrix}1\1\end{bmat
 
 - $\mathcal{C}=\begin{bmatrix}1&1\1&-3\end{bmatrix}$ ($\det=-4\ne0$); bottom row of $\mathcal{C}^{-1}=[1/4,,-1/4]$.
 - $\alpha_c(A)=A^2+6A+25I=\begin{bmatrix}20&4\0&16\end{bmatrix}\implies K=[1/4,,-1/4]\alpha_c(A)=\boxed{[5,,-3]}$.
-- $A_{\text{cl}}=A-BK=\begin{bmatrix}-6&5\-5&0\end{bmatrix}\implies y_{\text{ss}}|*{\bar{N}=1}=-CA*{\text{cl}}^{-1}B=0.200\implies\bar{N}=\boxed{5.00}$.
+- $A_{\text{cl}}=A-BK=\begin{bmatrix}-6&5\-5&0\end{bmatrix}\implies y_{\text{ss}}|_{\bar{N}=1}=-CA_{\text{cl}}^{-1}B=0.200\implies\bar{N}=\boxed{5.00}$.
 
 ### 6. Luenberger observer and Separation Principle
 
@@ -157,7 +157,7 @@ Given: Same $(A,B,C)$ and $K=[5,-3]$; observer poles at $s=-9,-9$.
 - **Degrees vs. radians in $L_{\max}$:** Convert $PM_0$ to radians ($\times\pi/180$) before dividing by $\omega_{gc}$ in rad/s.
 - **RHP zero phase:** $(1-s/z)$ adds $+20\text{ dB/dec}$ magnitude like a LHP zero, but subtracts $90^\circ$ of phase lag.
 - **Lead $\alpha$ conventions:** Ogata uses $0<\alpha<1$ and Nise uses $\alpha>1$; check corner order ($\omega_z<\omega_p$ is lead; $\omega_p<\omega_z$ is lag).
-- **Lead $\omega_m$ placement:** Place $\omega_m$ where uncompensated $|G(j\omega_m)|*{\text{dB}}=-10\log*{10}\alpha\text{ dB}$, not at the old $\omega_{gc}$.
+- **Lead $\omega_m$ placement:** Place $\omega_m$ where uncompensated $|G(j\omega_m)|_{\text{dB}}=-10\log_{10}\alpha\text{ dB}$, not at the old $\omega_{gc}$.
 - **Ackermann constant term:** Multiply $\alpha_0$ by $I$ (diagonal entries only), never add $\alpha_0$ to off-diagonal entries of $A$.
 - **Unscaled reference:** $u=-K\mathbf{x}+r$ leaves steady-state step offset; include $\bar{N}$ or integral action.
 - **Over-fast observer poles:** Placing observer poles $50\times$ faster than controller poles amplifies sensor noise; keep them $2\times$ to $5\times$ faster.

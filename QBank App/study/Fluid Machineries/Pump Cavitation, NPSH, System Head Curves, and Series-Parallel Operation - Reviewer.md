@@ -48,11 +48,11 @@ Constants: $g=9.81\text{ m/s}^2$, sea-level $P_{\text{atm}}=101.325\text{ kPa}$.
 
 ### Suction side and NPSH
 
-$$\text{NPSH}*A=\frac{P*{s,\text{abs}}-P_v}{\gamma}+\frac{V_s^2}{2g}\quad(\text{flange}),\qquad P_{s,\text{abs}}(\text{CL})=P_{\text{atm}}+P_{s,\text{gauge}}+\gamma\Delta z_g$$
+$$\text{NPSH}_A=\frac{P_{s,\text{abs}}-P_v}{\gamma}+\frac{V_s^2}{2g}\quad(\text{flange}),\qquad P_{s,\text{abs}}(\text{CL})=P_{\text{atm}}+P_{s,\text{gauge}}+\gamma\Delta z_g$$
 
-$$\text{NPSH}*A=\frac{P_0-P_v}{\gamma}+z_s-h*{f,s}\quad(\text{tank})$$
+$$\text{NPSH}_A=\frac{P_0-P_v}{\gamma}+z_s-h_{f,s}\quad(\text{tank})$$
 
-- Saturated vessel (deaerator, hotwell): $P_0=P_v$, so $\text{NPSH}*A=z_s-h*{f,s}$.
+- Saturated vessel (deaerator, hotwell): $P_0=P_v$, so $\text{NPSH}_A=z_s-h_{f,s}$.
 - Reciprocating pump: subtract acceleration head $h_{a,s}$.
 - Ideal max suction lift: $z_{\text{lift,max}}=(P_{\text{atm}}-P_v)/\gamma$.
 - Signs: $z_s>0$ flooded, $z_s<0$ lift; vacuum is negative $P_{s,\text{gauge}}$; $\Delta z_g>0$ when water-filled gauge is above centerline.
@@ -62,7 +62,7 @@ $$\text{NPSH}*A=\frac{P_0-P_v}{\gamma}+z_s-h*{f,s}\quad(\text{tank})$$
 
 ### $\text{NPSH}_R$ scaling and dimensionless indexes
 
-$$\frac{\text{NPSH}*{R2}}{\text{NPSH}*{R1}}=\left(\frac{N_2}{N_1}\right)^2\left(\frac{D_2}{D_1}\right)^2,\qquad \sigma=\frac{\text{NPSH}*A}{H},\qquad S=\frac{N\sqrt{Q*{\text{eye}}}}{\text{NPSH}_R^{3/4}}$$
+$$\frac{\text{NPSH}_{R2}}{\text{NPSH}_{R1}}=\left(\frac{N_2}{N_1}\right)^2\left(\frac{D_2}{D_1}\right)^2,\qquad \sigma=\frac{\text{NPSH}_A}{H},\qquad S=\frac{N\sqrt{Q_{\text{eye}}}}{\text{NPSH}_R^{3/4}}$$
 
 - US units for $S$: rpm, gpm per eye ($Q/2$ for double-suction), ft. Divide US $S$ by $2734$ for dimensionless SI ($\omega,Q,g\text{NPSH}_R$).
 
@@ -108,7 +108,7 @@ $$r=\sqrt{\frac{H_{\text{sys}}(Q_2)+BQ_2^2}{A}}$$
 - $\text{NPSH}_{A,\text{req}}=\max(5.50+1.50,,1.30\times5.50)=7.15\text{ m}$
 - $z_{s,\min}=7.15+1.35=\boxed{8.50\text{ m}}$
 
-**Ex. 3. Speed scaling, altitude, double-suction** ($1750\text{ rpm}$, $1200\text{ gpm}$, $160\text{ ft}$, $\text{NPSH}*{R1}=18.0\text{ ft}$; to $2100\text{ rpm}$ at $1200\text{ m}$, $P*{\text{atm}}=87.72\text{ kPa}$, $25^\circ\text{C}$, $h_{f,s}=1.10\text{ m}$, margin $1.00\text{ m}$)
+**Ex. 3. Speed scaling, altitude, double-suction** ($1750\text{ rpm}$, $1200\text{ gpm}$, $160\text{ ft}$, $\text{NPSH}_{R1}=18.0\text{ ft}$; to $2100\text{ rpm}$ at $1200\text{ m}$, $P_{\text{atm}}=87.72\text{ kPa}$, $25^\circ\text{C}$, $h_{f,s}=1.10\text{ m}$, margin $1.00\text{ m}$)
 
 - $\sigma_c=18.0/160=\boxed{0.1125}$, $S=1750\sqrt{1200}/18.0^{0.75}=\boxed{6937\text{ (US)}}$
 - $r=1.20$: $Q_2=\boxed{1440\text{ gpm}}$, $H_2=1.20^2(160)=\boxed{230.4\text{ ft}}$, $\text{NPSH}_{R2}=1.20^2(18.0)=25.92\text{ ft}=\boxed{7.90\text{ m}}$

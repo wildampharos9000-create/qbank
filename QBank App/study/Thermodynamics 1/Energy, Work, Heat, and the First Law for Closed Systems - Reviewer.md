@@ -48,7 +48,7 @@ Full treatment and derivations: [[Energy, Work, Heat, and the First Law for Clos
 
 - Units: $u,h,e$ in $\text{kJ/kg}$ ($\text{Btu/lbm}$); $1\ \text{kJ/kg}=1000\ \text{m}^2/\text{s}^2$; $g=9.81\ \text{m/s}^2$ ($32.174\ \text{ft/s}^2$).
 - Sensible and latent heat: $Q_s=mc\Delta T$, $Q_L=\pm mL$ ($c_w=4.186\ \text{kJ/(kg}\cdot\text{K)}$; $L_f=334\ \text{kJ/kg}$; $L_v=2257\ \text{kJ/kg}$).
-- Transfer rates: $\dot{Q}*{\text{cond}}=-k_t A\frac{dT}{dx}$, $\dot{Q}*{\text{conv}}=hA(T_s-T_f)$, $\dot{Q}*{\text{rad}}=\varepsilon\sigma A(T_s^4-T*{\text{surr}}^4)$ ($\sigma=5.67\times10^{-8}\ \text{W/(m}^2\cdot\text{K}^4)$).
+- Transfer rates: $\dot{Q}_{\text{cond}}=-k_t A\frac{dT}{dx}$, $\dot{Q}_{\text{conv}}=hA(T_s-T_f)$, $\dot{Q}_{\text{rad}}=\varepsilon\sigma A(T_s^4-T_{\text{surr}}^4)$ ($\sigma=5.67\times10^{-8}\ \text{W/(m}^2\cdot\text{K}^4)$).
 
 **First Law and sign convention** $$E_{\text{in}}-E_{\text{out}}=\Delta E_{\text{system}}, \qquad Q-W=\Delta U+\Delta\text{KE}+\Delta\text{PE}$$
 
@@ -58,7 +58,7 @@ Full treatment and derivations: [[Energy, Work, Heat, and the First Law for Clos
 ![[1.5-02-heat-work-path-sign.png|420]]
 *Formal sign convention versus in/out accounting, and path dependence of boundary work. Adapted from Çengel & Boles Ch. 2, Figs. 2-21, 2-22.*
 
-**Work modes and conversions** $$\dot{W}*e=\mathbf{V}I=I^2R=\frac{\mathbf{V}^2}{R}, \qquad \dot{W}*{\text{sh}}=2\pi\dot{n}T, \qquad W_{\text{spring}}=\frac{1}{2}k(x_2^2-x_1^2)$$
+**Work modes and conversions** $$\dot{W}_e=\mathbf{V}I=I^2R=\frac{\mathbf{V}^2}{R}, \qquad \dot{W}_{\text{sh}}=2\pi\dot{n}T, \qquad W_{\text{spring}}=\frac{1}{2}k(x_2^2-x_1^2)$$
 
 - Film surface tension: $W_{\text{surface}}=2b\sigma_s\Delta x$; raising: $W_g=mg\Delta z$; acceleration: $W_a=\frac{1}{2}m(V_2^2-V_1^2)$; $\dot{n}=\text{rpm}/60$.
 - Nonflow vs. steady-flow: $W_n=\int P,dV$, $W_s=-\int V,dP$.
@@ -67,10 +67,10 @@ Full treatment and derivations: [[Energy, Work, Heat, and the First Law for Clos
 ![[1.5-03-mechanical-work-forms.png|420]]
 *Rotating shaft work, linear spring work area, and two-sided liquid film stretching. Adapted from Çengel & Boles Ch. 2, Figs. 2-29, 2-31, 2-34.*
 
-**Efficiencies** $$\eta_{\text{pump-motor}}=\eta_p\eta_m=\frac{\Delta\dot{E}*{\text{mech,fluid}}}{\dot{W}*{\text{elec,in}}}, \qquad \eta_{\text{turbine-gen}}=\eta_t\eta_g=\frac{\dot{W}*{\text{elec,out}}}{|\Delta\dot{E}*{\text{mech,fluid}}|}$$
+**Efficiencies** $$\eta_{\text{pump-motor}}=\eta_p\eta_m=\frac{\Delta\dot{E}_{\text{mech,fluid}}}{\dot{W}_{\text{elec,in}}}, \qquad \eta_{\text{turbine-gen}}=\eta_t\eta_g=\frac{\dot{W}_{\text{elec,out}}}{|\Delta\dot{E}_{\text{mech,fluid}}|}$$
 
-- Overall plant: $\eta_{\text{overall}}=\eta_{\text{comb}}\eta_{\text{th}}\eta_{\text{gen}}=\dot{W}*{\text{net,elec}}/(\text{HHV}\cdot\dot{m}*{\text{fuel}})$.
-- Motor savings: $\Delta E=\dot{W}*{\text{shaft}}\cdot H\cdot LF\left(\frac{1}{\eta*{\text{st}}}-\frac{1}{\eta_{\text{eff}}}\right)$.
+- Overall plant: $\eta_{\text{overall}}=\eta_{\text{comb}}\eta_{\text{th}}\eta_{\text{gen}}=\dot{W}_{\text{net,elec}}/(\text{HHV}\cdot\dot{m}_{\text{fuel}})$.
+- Motor savings: $\Delta E=\dot{W}_{\text{shaft}}\cdot H\cdot LF\left(\frac{1}{\eta_{\text{st}}}-\frac{1}{\eta_{\text{eff}}}\right)$.
 
 ![[1.5-04-first-law-energy-balance.png|420]]
 *Closed-system cycle ($W_{\text{net,out}}=Q_{\text{net,in}}$) and turbine-generator efficiency chain. Adapted from Çengel & Boles Ch. 2, Figs. 2-42, 2-52.*
@@ -104,7 +104,7 @@ Full treatment and derivations: [[Energy, Work, Heat, and the First Law for Clos
 
 **1. Shaft power (Ex. 3).** $T=200\ \text{N}\cdot\text{m}$, $\dot{n}=4000\ \text{rpm}$. $$\dot{n}=4000/60=66.67\ \text{rev/s}$$ $$\dot{W}_{\text{sh}}=2\pi(66.67)(200)/1000=\boxed{83.78\ \text{kW}\ (112.3\ \text{hp})}$$
 
-**2. Hydro turbine-generator (Ex. 7).** $\Delta z=70\ \text{m}$, $\dot{m}=1500\ \text{kg/s}$, $\dot{W}*{\text{sh}}=800\ \text{kW}$, $\dot{W}*{\text{elec}}=750\ \text{kW}$. $$|\Delta\dot{E}*{\text{mech}}|=(1500)(9.81)(70)/1000=1030.1\ \text{kW}$$ $$\eta_t=800/1030.1=\boxed{77.7\%}, \qquad \eta*{tg}=750/1030.1=\boxed{72.8\%}$$
+**2. Hydro turbine-generator (Ex. 7).** $\Delta z=70\ \text{m}$, $\dot{m}=1500\ \text{kg/s}$, $\dot{W}_{\text{sh}}=800\ \text{kW}$, $\dot{W}_{\text{elec}}=750\ \text{kW}$. $$|\Delta\dot{E}_{\text{mech}}|=(1500)(9.81)(70)/1000=1030.1\ \text{kW}$$ $$\eta_t=800/1030.1=\boxed{77.7\%}, \qquad \eta_{tg}=750/1030.1=\boxed{72.8\%}$$
 
 **3. Isothermal compression (Ex. 10).** $P_1=100\ \text{kPa}$, $V_1=0.4\ \text{m}^3$, $V_2=0.1\ \text{m}^3$. $$W_b=(100\ \text{kPa})(0.4\ \text{m}^3)\ln(0.1/0.4)=\boxed{-55.45\ \text{kJ}}$$
 

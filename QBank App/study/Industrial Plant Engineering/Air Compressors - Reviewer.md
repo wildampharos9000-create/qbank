@@ -96,7 +96,7 @@ $$P_x = \sqrt{P_1 P_2}, \qquad W_2 = \frac{2 n P_1 V_1}{n-1}\left[\left(\frac{P_
 
 Three stages ($P_1$ to $P_6$): $P_x = \sqrt[3]{P_1^2 P_6}$, $P_y = \sqrt[3]{P_1 P_6^2}$. For $s$ stages ($P_1$ to $P_f$): $r = (P_f/P_1)^{1/s}$, $P_x = \sqrt[s]{P_1^{,s-1} P_f}$, $W = \frac{s,n P_1 V_1}{n-1}[r^{(n-1)/n} - 1]$.
 
-$$Q_{\text{ic}} = \dot{m} c_p (T_x - T_1) = \dot{m}*w c*{pw} \Delta T_w, \qquad T_x = T_1\left(\frac{P_x}{P_1}\right)^{\frac{n-1}{n}}$$
+$$Q_{\text{ic}} = \dot{m} c_p (T_x - T_1) = \dot{m}_w c_{pw} \Delta T_w, \qquad T_x = T_1\left(\frac{P_x}{P_1}\right)^{\frac{n-1}{n}}$$
 
 ![[comp-03-two-stage-pv-intercooling.webp|420]]
 *Two-stage compression with ideal intercooling versus single-stage compression over a pressure ratio of 9 at n = 1.3; shaded area is work saved.*

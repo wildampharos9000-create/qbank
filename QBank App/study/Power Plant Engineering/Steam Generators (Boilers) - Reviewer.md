@@ -86,7 +86,7 @@ $$\eta_{bf}=\frac{\dot m_s(h_s-h_f)}{\dot m_f Q_h-\dot m_{\text{ash}}Q_{\text{as
 
 $$Q_{h,\text{coal}}=33{,}820C+144{,}212\left(H-\frac{O}{8}\right)+9304S, \qquad Q_{h,\text{oil}}=41{,}130+139.6({}^\circ\text{API})\ \text{(kJ/kg)}$$
 
-$$\text{A/F}*{\text{th}}=11.5C+34.5\left(H-\frac{O}{8}\right)+4.3S, \qquad \text{A/F}*{\text{act}}=(1+e)\text{A/F}_{\text{th}}, \qquad \dot V_a=\frac{\dot m_a R_a T}{P}$$
+$$\text{A/F}_{\text{th}}=11.5C+34.5\left(H-\frac{O}{8}\right)+4.3S, \qquad \text{A/F}_{\text{act}}=(1+e)\text{A/F}_{\text{th}}, \qquad \dot V_a=\frac{\dot m_a R_a T}{P}$$
 
 **Indirect (heat-loss) method** (Mallare kcal basis; $\text{GCV}$ in kcal/kg; $T_f,T_a$ in $^\circ\text{C}$):
 
@@ -132,7 +132,7 @@ $$\eta_b=100-\sum_{i=1}^{8}L_i, \qquad m_{dfg}=\frac{11,\text{CO}_2+8,\text{O}_2
 
 **5. Coal and air from ultimate analysis (ALCO Nos. 9 and 10, ME Board Apr. 1981)** Given: $C=0.705$, $H=0.045$, $O=0.060$, $S=0.030$; $\dot m_s=175{,}000,\text{kg/h}$, $\eta_b=70,\%$, $FE=1.10$, $30,\%$ excess air, air at $60,^\circ\text{F}$ ($15.6,^\circ\text{C}$) and $14.7,\text{psia}$ ($101.325,\text{kPa}$).[^2]
 
-- $\text{A/F}*{\text{th}}=11.5(0.705)+34.5(0.045-0.060/8)+4.3(0.030)=9.530$; $\text{A/F}*{\text{act}}=9.530(1.30)=12.389,\text{kg/kg}$.
+- $\text{A/F}_{\text{th}}=11.5(0.705)+34.5(0.045-0.060/8)+4.3(0.030)=9.530$; $\text{A/F}_{\text{act}}=9.530(1.30)=12.389,\text{kg/kg}$.
 - $Q_h=33{,}820(0.705)+144{,}212(0.0375)+9304(0.030)=29{,}530,\text{kJ/kg}$.
 - $\dot m_f=175{,}000(1.10\times2257)/[0.70(29{,}530)]=21{,}018,\text{kg/h}$.
 - (a) $\dot m_a=21{,}018(12.389)=260{,}403,\text{kg/h}$; $\dot V_a=260{,}403(0.287)(288.6)/101.325=\boxed{212{,}867,\text{m}^3/\text{h}}$.

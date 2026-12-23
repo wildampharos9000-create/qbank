@@ -152,7 +152,7 @@ $$N(\theta)=m,a(\theta)+k[\delta_0+s(\theta)]\ge 0\qquad \omega_n=\sqrt{\frac{k}
 
 **6. Flat-faced follower sizing ($h=20\text{ mm}$, $\beta=90^\circ$, cycloidal).**
 
-- Worst point at $x=0.7394$ ($66.5^\circ$): $(s+s'')*{\min}=17.96-50.82=-32.85\text{ mm}\Rightarrow R*{b,\min}>\boxed{32.9\text{ mm}}$
+- Worst point at $x=0.7394$ ($66.5^\circ$): $(s+s'')_{\min}=17.96-50.82=-32.85\text{ mm}\Rightarrow R_{b,\min}>\boxed{32.9\text{ mm}}$
 - At $R_b=60\text{ mm}$: $\rho_{\min}=60-32.85=\boxed{27.1\text{ mm}}$
 - Minimum face half-width: $2(20)/1.5708=\boxed{25.5\text{ mm}}$
 

@@ -80,11 +80,11 @@ Air SI base units ($A^*$ in $\text{m}^2$, $P_0$ in Pa, $T_0$ in K): $\dot m_{\ma
 
 ### Shocks and Rayleigh flow
 
-Normal shock ($\text{Ma}*1>1$, $T*{01}=T_{02}$, $A_2^* = A_1^* P_{01}/P_{02}$):
+Normal shock ($\text{Ma}_1>1$, $T_{01}=T_{02}$, $A_2^* = A_1^* P_{01}/P_{02}$):
 
 $$\text{Ma}_2^2 = \frac{(k-1)\text{Ma}_1^2 + 2}{2k,\text{Ma}_1^2 - (k-1)}, \quad \frac{P_2}{P_1} = \frac{2k,\text{Ma}_1^2 - k + 1}{k + 1}, \quad \frac{T_2}{T_1} = \frac{2 + (k-1)\text{Ma}_1^2}{2 + (k-1)\text{Ma}_2^2}$$
 
-Entropy rise: $s_2 - s_1 = c_p\ln(T_2/T_1) - R\ln(P_2/P_1) > 0$. Oblique shock: $\text{Ma}_{1,n} = \text{Ma}_1\sin\beta$, $\text{Ma}*2 = \text{Ma}*{2,n}/\sin(\beta-\theta)$, Mach angle $\mu = \sin^{-1}(1/\text{Ma}_1)$.
+Entropy rise: $s_2 - s_1 = c_p\ln(T_2/T_1) - R\ln(P_2/P_1) > 0$. Oblique shock: $\text{Ma}_{1,n} = \text{Ma}_1\sin\beta$, $\text{Ma}_2 = \text{Ma}_{2,n}/\sin(\beta-\theta)$, Mach angle $\mu = \sin^{-1}(1/\text{Ma}_1)$.
 
 Rayleigh flow ($q = c_p(T_{02}-T_{01})$, $q_{\max} = c_p(T_0^*-T_{01})$, max static $T$ at $\text{Ma}=1/\sqrt{k}=0.845$):
 
@@ -115,15 +115,15 @@ $$T_0 = 873 + \frac{150^2}{2000(1.005)} = 884.2\ \text{K}, \quad P_0 = 1000\left
 
 ### 3. C-D nozzle and exit normal shock (Cengel Ex. 17-7 & 17-9)
 
-Given: air at $P_0=1000\ \text{kPa}$, $T_0=800\ \text{K}$, $A_t=20\ \text{cm}^2$, exit $\text{Ma}*e=2.0$, normal shock at exit plane. Find $\dot m$, $A_e$, $P_2$, $T_2$, $P*{02}$, and $V_2$.
+Given: air at $P_0=1000\ \text{kPa}$, $T_0=800\ \text{K}$, $A_t=20\ \text{cm}^2$, exit $\text{Ma}_e=2.0$, normal shock at exit plane. Find $\dot m$, $A_e$, $P_2$, $T_2$, $P_{02}$, and $V_2$.
 
-$$P^* = 528.3\ \text{kPa}, \quad T^* = 666.7\ \text{K}, \quad \rho^* = \frac{528.3}{0.287(666.7)} = 2.761\ \text{kg/m}^3, \quad V^* = 517.6\ \text{m/s}$$ $$\dot m = (2.761)(20\times 10^{-4})(517.6) = \boxed{2.86\ \text{kg/s}}, \quad A_e = 1.6875(20) = \boxed{33.75\ \text{cm}^2}$$ $$P_1 = \frac{1000}{(1.8)^{3.5}} = 127.8\ \text{kPa}, \quad T_1 = \frac{800}{1.8} = 444.4\ \text{K}$$ $$\text{Ma}*2 = \sqrt{\frac{0.4(4)+2}{2.8(4)-0.4}} = 0.5774, \quad \frac{P_2}{P_1} = \frac{2.8(4)-0.4}{2.4} = 4.500$$ $$P_2 = 4.500(127.8) = \boxed{575.1\ \text{kPa}}, \quad T_2 = 444.4\left(\frac{3.6}{2.1333}\right) = \boxed{750.0\ \text{K}}$$ $$P*{02} = 575.1(1.0667)^{3.5} = \boxed{720.9\ \text{kPa}}, \quad V_2 = 0.5774\sqrt{1.4(287)(750.0)} = \boxed{316.9\ \text{m/s}}$$
+$$P^* = 528.3\ \text{kPa}, \quad T^* = 666.7\ \text{K}, \quad \rho^* = \frac{528.3}{0.287(666.7)} = 2.761\ \text{kg/m}^3, \quad V^* = 517.6\ \text{m/s}$$ $$\dot m = (2.761)(20\times 10^{-4})(517.6) = \boxed{2.86\ \text{kg/s}}, \quad A_e = 1.6875(20) = \boxed{33.75\ \text{cm}^2}$$ $$P_1 = \frac{1000}{(1.8)^{3.5}} = 127.8\ \text{kPa}, \quad T_1 = \frac{800}{1.8} = 444.4\ \text{K}$$ $$\text{Ma}_2 = \sqrt{\frac{0.4(4)+2}{2.8(4)-0.4}} = 0.5774, \quad \frac{P_2}{P_1} = \frac{2.8(4)-0.4}{2.4} = 4.500$$ $$P_2 = 4.500(127.8) = \boxed{575.1\ \text{kPa}}, \quad T_2 = 444.4\left(\frac{3.6}{2.1333}\right) = \boxed{750.0\ \text{K}}$$ $$P_{02} = 575.1(1.0667)^{3.5} = \boxed{720.9\ \text{kPa}}, \quad V_2 = 0.5774\sqrt{1.4(287)(750.0)} = \boxed{316.9\ \text{m/s}}$$
 
 ### 4. Combustor Rayleigh heating and choking limit
 
-Given: air at $\text{Ma}_1=0.3$, $T_1=400\ \text{K}$, $P_1=300\ \text{kPa}$, $q=500\ \text{kJ/kg}$. Find $\text{Ma}*2$, $T_2$, $P_2$, and $q*{\max}$.
+Given: air at $\text{Ma}_1=0.3$, $T_1=400\ \text{K}$, $P_1=300\ \text{kPa}$, $q=500\ \text{kJ/kg}$. Find $\text{Ma}_2$, $T_2$, $P_2$, and $q_{\max}$.
 
-$$T_{01} = 400[1 + 0.2(0.3)^2] = 407.2\ \text{K}, \quad \frac{T_{01}}{T_0^*} = 0.3469 \implies T_0^* = 1174.0\ \text{K}$$ $$T_{02} = 407.2 + \frac{500}{1.005} = 904.7\ \text{K}, \quad \frac{T_{02}}{T_0^*} = 0.7707 \implies \boxed{\text{Ma}*2 = 0.559}$$ $$T_2 = 400\left(\frac{0.8705}{0.4089}\right) = \boxed{851.6\ \text{K}}, \quad P_2 = 300\left(\frac{1.6705}{2.1314}\right) = \boxed{235.1\ \text{kPa}}$$ $$q*{\max} = 1.005(1174.0 - 407.2) = \boxed{770.6\ \text{kJ/kg}}$$
+$$T_{01} = 400[1 + 0.2(0.3)^2] = 407.2\ \text{K}, \quad \frac{T_{01}}{T_0^*} = 0.3469 \implies T_0^* = 1174.0\ \text{K}$$ $$T_{02} = 407.2 + \frac{500}{1.005} = 904.7\ \text{K}, \quad \frac{T_{02}}{T_0^*} = 0.7707 \implies \boxed{\text{Ma}_2 = 0.559}$$ $$T_2 = 400\left(\frac{0.8705}{0.4089}\right) = \boxed{851.6\ \text{K}}, \quad P_2 = 300\left(\frac{1.6705}{2.1314}\right) = \boxed{235.1\ \text{kPa}}$$ $$q_{\max} = 1.005(1174.0 - 407.2) = \boxed{770.6\ \text{kJ/kg}}$$
 
 ### 5. Superheated steam nozzle with efficiency
 

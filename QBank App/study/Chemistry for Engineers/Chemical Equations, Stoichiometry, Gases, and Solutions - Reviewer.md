@@ -26,7 +26,7 @@ Full treatment, derivations, and every worked step: [[Chemical Equations, Stoich
 
 ## 1. Terms
 
-- **Formula weight (FW) vs. molecular weight (MW):** FW sums atomic weights in an ionic formula unit ($\text{NaCl}$, $\text{Ca(NO}*3)2$); MW applies to discrete covalent molecules ($\text{CO}$, $\text{C}{12}\text{H}*{22}\text{O}_{11}$). Molar mass $M$ ($\text{g/mol}$ or $\text{kg/kmol}$) shares the same number for both.
+- **Formula weight (FW) vs. molecular weight (MW):** FW sums atomic weights in an ionic formula unit ($\text{NaCl}$, $\text{Ca(NO}_3)2$); MW applies to discrete covalent molecules ($\text{CO}$, $\text{C}{12}\text{H}_{22}\text{O}_{11}$). Molar mass $M$ ($\text{g/mol}$ or $\text{kg/kmol}$) shares the same number for both.
 - **Mole ($\text{mol}$) and $N_A$:** Amount containing $6.022 \times 10^{23}$ entities (exact SI: $6.02214076 \times 10^{23}$; Capote prints $6.02 \times 10^{23}$).[^1] One $\text{g-mol}$ pairs with grams; one $\text{kmol}$ pairs with kilograms.
 - **Criss-cross rule:** Swap cation/anion charge magnitudes into partner subscripts, drop signs, omit $1$, bracket multiple polyatomic ions, and divide by the GCD.
 - **Common ions and industrial names:** $\text{NH}_4^+$ ($+1$); $\text{OH}^-,\text{NO}_3^-,\text{NO}_2^-,\text{ClO}_3^-,\text{HCO}_3^-$ ($-1$); $\text{SO}_4^{2-},\text{SO}_3^{2-},\text{CO}_3^{2-}$ ($-2$); $\text{PO}_4^{3-}$ ($-3$). Muriatic acid = $\text{HCl}(aq)$; dry ice = $\text{CO}_2(s)$; ozone = $\text{O}_3$; R-12 = $\text{CCl}_2\text{F}_2$; methylene chloride = $\text{CH}_2\text{Cl}_2$; chloroform = $\text{CHCl}_3$.
@@ -93,7 +93,7 @@ $$M_1V_1=M_2V_2,\quad N_1V_1=N_2V_2,\quad P_{\text{soln}}=X_{\text{solvent}}P_{\
 
 - $\text{FW}=40+2(14)+6(16)=164\text{ g/mol}$
 - $\%\text{Ca}=\frac{40}{164}(100\%)=\boxed{24.39\%}$, $\%\text{N}=\frac{28}{164}(100\%)=\boxed{17.07\%}$, $\%\text{O}=\frac{96}{164}(100\%)=\boxed{58.54\%}$
-- $2\text{NaOH}+\text{H}_2\text{SO}_4\to\text{Na}_2\text{SO}_4+2\text{H}_2\text{O}$ for $7.5\text{ mol Na}_2\text{SO}*4$: $n*{\text{NaOH}}=7.5\times\frac{2}{1}=\boxed{15.0\text{ mol}}$
+- $2\text{NaOH}+\text{H}_2\text{SO}_4\to\text{Na}_2\text{SO}_4+2\text{H}_2\text{O}$ for $7.5\text{ mol Na}_2\text{SO}_4$: $n_{\text{NaOH}}=7.5\times\frac{2}{1}=\boxed{15.0\text{ mol}}$
 
 **5. Empirical and molecular formula** ($27.3\text{ g C}$, $4.55\text{ g H}$, $36.4\text{ g O}$, $M=90\text{ g/mol}$):[^6]
 
@@ -102,7 +102,7 @@ $$M_1V_1=M_2V_2,\quad N_1V_1=N_2V_2,\quad P_{\text{soln}}=X_{\text{solvent}}P_{\
 
 **6. Limiting reactant and yield** ($18.1\text{ g NH}_3$ + $90.4\text{ g CuO}$ in $2\text{NH}_3+3\text{CuO}\to\text{N}_2+3\text{Cu}+3\text{H}_2\text{O}$, actual $\text{Cu}=65.0\text{ g}$):[^7]
 
-- $n_{\text{NH}*3}=\frac{18.1\text{ g}}{17.0\text{ g/mol}}=1.0647\text{ mol}$ ($n/\nu=0.5324$); $n*{\text{CuO}}=\frac{90.4\text{ g}}{79.5\text{ g/mol}}=1.1371\text{ mol}$ ($n/\nu=0.3790$) $\implies$ limiting: $\boxed{\text{CuO}}$
+- $n_{\text{NH}_3}=\frac{18.1\text{ g}}{17.0\text{ g/mol}}=1.0647\text{ mol}$ ($n/\nu=0.5324$); $n_{\text{CuO}}=\frac{90.4\text{ g}}{79.5\text{ g/mol}}=1.1371\text{ mol}$ ($n/\nu=0.3790$) $\implies$ limiting: $\boxed{\text{CuO}}$
 - Excess $\text{NH}_3$: $m=(1.0647-1.1371\times\frac{2}{3})(17.0\text{ g/mol})=\boxed{5.21\text{ g}}$
 - Theoretical: $m_{\text{Cu}}=(1.1371\text{ mol})(63.5\text{ g/mol})=\boxed{72.21\text{ g}}$; $m_{\text{N}_2}=\frac{1.1371}{3}(28.0\text{ g/mol})=\boxed{10.61\text{ g}}$
 - $\%\text{Yield}=\frac{65.0\text{ g}}{72.21\text{ g}}\times 100\%=\boxed{90.02\%}$
@@ -116,7 +116,7 @@ $$M_1V_1=M_2V_2,\quad N_1V_1=N_2V_2,\quad P_{\text{soln}}=X_{\text{solvent}}P_{\
 **8. Concentrations, dilution, and conversion:**
 
 - $2.8\text{ g NaCl}$ in $75\text{ g}$ soln: $\%\text{w/w}=\frac{2.8}{75}(100\%)=\boxed{3.73\%}$; $3.25\text{ mol}$ in $250\text{ mL}$: $M=\frac{3.25\text{ mol}}{0.250\text{ L}}=\boxed{13.0\text{ M}}$
-- $50.0\text{ mL}$ of $2.0\text{ M H}_2\text{SO}*4$ ($z*{\text{eq}}=2$) diluted to $250.0\text{ mL}$: $M_2=\frac{2.0(50.0)}{250.0}=\boxed{0.40\text{ M}}$, $N_2=\boxed{0.80\text{ N}}$
+- $50.0\text{ mL}$ of $2.0\text{ M H}_2\text{SO}_4$ ($z_{\text{eq}}=2$) diluted to $250.0\text{ mL}$: $M_2=\frac{2.0(50.0)}{250.0}=\boxed{0.40\text{ M}}$, $N_2=\boxed{0.80\text{ N}}$
 - $20.0\%\text{ w/w NaCl}$ ($\rho=1.148\text{ g/mL}$, $1000\text{ g}$ basis): $V_{\text{soln}}=\frac{1000}{1.148}=0.8711\text{ L}$; $n_{\text{NaCl}}=\frac{200.0}{58.44}=3.4223\text{ mol}$; $n_{\text{H}_2\text{O}}=\frac{800.0}{18.015}=44.407\text{ mol}$
 - $M=\frac{3.4223}{0.8711}=\boxed{3.93\text{ M}}$, $m=\frac{3.4223}{0.800\text{ kg}}=\boxed{4.28\text{ m}}$, $X_{\text{NaCl}}=\frac{3.4223}{3.4223+44.407}=\boxed{0.0716}$
 
@@ -136,7 +136,7 @@ $$M_1V_1=M_2V_2,\quad N_1V_1=N_2V_2,\quad P_{\text{soln}}=X_{\text{solvent}}P_{\
 - **Changing subscripts while balancing:** Adjust leading coefficients only; never alter formula subscripts.
 - **Comparing raw masses for limiting reactant:** $90.4\text{ g CuO}$ outweighs $18.1\text{ g NH}_3$, yet $\text{CuO}$ limits ($n/\nu=0.379<0.532$).
 - **Formula misprints:** Nitrate is $\text{NO}_3^-$ ($\text{Ca(NO}_3)_2$, $\text{FW}=164$); nitrite is $\text{NO}_2^-$ ($\text{FW}=132$). Methylene chloride is $\text{CH}_2\text{Cl}_2$ (never `CH2CL3`); chloroform is $\text{CHCl}_3$.
-- **Omitting $i$ or $P_{\text{H}_2\text{O}}$:** Include $i$ for electrolytes ($\text{NaCl}\approx 2$, $\text{CaCl}*2\approx 3$) in $\Delta T=iKm$, and subtract $P*{\text{H}_2\text{O}}(T)$ when gas is collected over water.
+- **Omitting $i$ or $P_{\text{H}_2\text{O}}$:** Include $i$ for electrolytes ($\text{NaCl}\approx 2$, $\text{CaCl}_2\approx 3$) in $\Delta T=iKm$, and subtract $P_{\text{H}_2\text{O}}(T)$ when gas is collected over water.
 
 [^1]: Capote (p. 483) prints $6.02\times 10^{23}$; 2019 SI exact value is $6.02214076\times 10^{23}\text{ mol}^{-1}$.
 

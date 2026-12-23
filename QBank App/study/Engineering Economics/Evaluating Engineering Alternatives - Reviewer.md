@@ -88,7 +88,7 @@ $$\sum_{t=0}^{n}\frac{C_t}{(1+i^*)^t}=0,\qquad i=i_1+(i_2-i_1)\frac{PW_1}{PW_1-P
 - **Simple payback:** $n_p=P/\text{net annual cash flow}$ (Mandawe payout: $(P-S)/\text{net annual cash flow}$).
 - **Discounted payback (uniform $A$):** $n=-\dfrac{\ln(1-Pi/A)}{\ln(1+i)}$, or accumulate $A(1+i)^{-t}$ and interpolate.
 
-$$\left(\frac{B}{C}\right)*{\text{conv}}=\frac{B-D}{C*{\text{cap}}+C_{\text{O&M}}},\qquad \left(\frac{B}{C}\right)*{\text{mod}}=\frac{B-D-C*{\text{O&M}}}{C_{\text{cap}}},\qquad \frac{\Delta(B-D)}{\Delta C}\ge 1$$
+$$\left(\frac{B}{C}\right)_{\text{conv}}=\frac{B-D}{C_{\text{cap}}+C_{\text{O&M}}},\qquad \left(\frac{B}{C}\right)_{\text{mod}}=\frac{B-D-C_{\text{O&M}}}{C_{\text{cap}}},\qquad \frac{\Delta(B-D)}{\Delta C}\ge 1$$
 
 Mandawe uses $(B-C_m)/C$ with $C$ as annual capital recovery (the modified form). Accept when $B/C\ge 1$ ($B-D-C\ge 0$).
 
@@ -113,7 +113,7 @@ Mandawe uses $(B-C_m)/C$ with $C$ as annual capital recovery (the modified form)
 
 **8. Discounted payback** ($P=\text{P}25{,}000$, $A=\text{P}15{,}000/\text{yr}$, $i=18\%$): Simple: $n_p=25{,}000/15{,}000=1.67\text{ yr}$ Cumulative PW: $t_2=-\text{P}1{,}515.37$, $t_3=+\text{P}7{,}614.09$ (yr 3 PV $\text{P}9{,}129.46$) Table: $2+1{,}515.37/9{,}129.46=\boxed{2.17\text{ yr}}$; closed form: $-\ln(0.70)/\ln(1.18)=\boxed{2.15\text{ yr}}$
 
-**9. B/C ratios and incremental B/C** Machine ($P=\text{P}40\text{k}$, $S=\text{P}8\text{k}$, $n=10$, O&M $\text{P}5\text{k}/\text{yr}$, $B=\text{P}16\text{k}/\text{yr}$, $i=10\%$): $C_{\text{cap}}=40{,}000(0.162745)-8{,}000(0.062745)=\text{P}6{,}007.85/\text{yr}$ $(B/C)*{\text{conv}}=16{,}000/(6{,}007.85+5{,}000)=\boxed{1.45}$; $(B/C)*{\text{mod}}=(16{,}000-5{,}000)/6{,}007.85=\boxed{1.83}$ Three projects (P millions; Alt 1: $C=10,B=17,D=0$; Alt 2: $C=18,B=29,D=2$; Alt 3: $C=30,B=43,D=5$): $\Delta(2-1)=10/8=1.25\ge 1$ (Alt 2 wins); $\Delta(3-2)=11/12=0.92<1\implies\boxed{\text{Alt 2}}$
+**9. B/C ratios and incremental B/C** Machine ($P=\text{P}40\text{k}$, $S=\text{P}8\text{k}$, $n=10$, O&M $\text{P}5\text{k}/\text{yr}$, $B=\text{P}16\text{k}/\text{yr}$, $i=10\%$): $C_{\text{cap}}=40{,}000(0.162745)-8{,}000(0.062745)=\text{P}6{,}007.85/\text{yr}$ $(B/C)_{\text{conv}}=16{,}000/(6{,}007.85+5{,}000)=\boxed{1.45}$; $(B/C)_{\text{mod}}=(16{,}000-5{,}000)/6{,}007.85=\boxed{1.83}$ Three projects (P millions; Alt 1: $C=10,B=17,D=0$; Alt 2: $C=18,B=29,D=2$; Alt 3: $C=30,B=43,D=5$): $\Delta(2-1)=10/8=1.25\ge 1$ (Alt 2 wins); $\Delta(3-2)=11/12=0.92<1\implies\boxed{\text{Alt 2}}$
 
 ## 4. Traps
 

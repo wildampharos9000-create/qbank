@@ -138,6 +138,14 @@ def lint(path, notes, imgs, days=False, slides=None):
         t = re.sub(r'(?<!\\)\$\$', '', l).replace('\\$', '')
         if t.count('$') % 2:
             errs.append(f'L{i}: odd $ count: {l[:80]}')
+            break
+    for i, l in enumerate(lines, 1):
+        parts = re.sub(r'(?<!\\)\$\$', '', l).replace('\\$', '').split('$')
+        for idx in range(1, len(parts) - 1, 2):
+            seg = re.sub(r'\^\*?|\{\*\}|\\ast|\\star', '', parts[idx])
+            if re.search(r'(?<!\^)(?<!\{)(?<=[A-Za-z0-9}\])\'|])\*(?=\{|\\(?:text|log|ln|lim|max|min|infty|parallel|perp|Delta|theta|rho|phi))', seg):
+                errs.append(f'L{i}: corrupted "*" subscript in math (expected "_"): ${parts[idx][:70]}$')
+                break
 
     # embeds and links
     for m in re.finditer(r'!\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]', s):

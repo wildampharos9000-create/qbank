@@ -43,14 +43,14 @@ Full treatment, derivations, and every worked step: [[Numerical Methods for Root
 
 ### Error analysis and conditioning
 
-$$\varepsilon_a = \left|\frac{x_{k+1} - x_k}{x_{k+1}}\right| \times 100\%, \qquad \varepsilon_s = 0.5 \times 10^{2-n}\%$$ $$|A|*\infty = \max_i \sum_j |a*{ij}|, \qquad \kappa(A) = |A|,|A^{-1}| \ge 1$$ Here $\varepsilon_a$ is approximate relative error, $\varepsilon_s$ is the Scarborough stopping criterion for $n$ significant figures, and $|A|_\infty$ is the maximum absolute row sum.
+$$\varepsilon_a = \left|\frac{x_{k+1} - x_k}{x_{k+1}}\right| \times 100\%, \qquad \varepsilon_s = 0.5 \times 10^{2-n}\%$$ $$|A|_\infty = \max_i \sum_j |a_{ij}|, \qquad \kappa(A) = |A|,|A^{-1}| \ge 1$$ Here $\varepsilon_a$ is approximate relative error, $\varepsilon_s$ is the Scarborough stopping criterion for $n$ significant figures, and $|A|_\infty$ is the maximum absolute row sum.
 
 ### Root-finding
 
 - **Bisection minimum iterations** (linear, $p = 1$, bracket $[a, b]$, tolerance $\varepsilon$): $$n \ge \left\lceil \frac{\ln\big((b-a)/\varepsilon\big)}{\ln 2} \right\rceil$$
 - **Newton-Raphson (1D)** (quadratic, $p = 2$, simple root): $x_{k+1} = x_k - \dfrac{f(x_k)}{f'(x_k)}$. For multiplicity $m$: $x_{k+1} = x_k - m\dfrac{f(x_k)}{f'(x_k)}$.
 - **Secant** (superlinear, $p \approx 1.618$): $x_{k+1} = x_k - \dfrac{f(x_k)(x_k - x_{k-1})}{f(x_k) - f(x_{k-1})}$.
-- **Newton-Raphson (nonlinear system):** $J(\mathbf{x}_k),\Delta\mathbf{x}_k = -\mathbf{F}(\mathbf{x}*k)$, where $J*{ij} = \partial F_i / \partial x_j$.
+- **Newton-Raphson (nonlinear system):** $J(\mathbf{x}_k),\Delta\mathbf{x}_k = -\mathbf{F}(\mathbf{x}_k)$, where $J_{ij} = \partial F_i / \partial x_j$.
 
 ![[num-methods-02-root-methods.webp|420]]
 *Colebrook-White root geometry comparing Bisection brackets with a Newton tangent step, plus convergence rates on a log-error plot.*
@@ -68,7 +68,7 @@ $$\varepsilon_a = \left|\frac{x_{k+1} - x_k}{x_{k+1}}\right| \times 100\%, \qqua
 
 - **Lagrange polynomial:** $P_n(x) = \sum_{i=0}^{n} y_i L_i(x)$, where $L_i(x) = \prod_{j \ne i}\dfrac{x - x_j}{x_i - x_j}$ and $\sum L_i(x) = 1$.
 - **Linear least squares** ($n$ pairs $(x_i, y_i)$): $$a_1 = \frac{n\sum x_i y_i - \sum x_i \sum y_i}{n\sum x_i^2 - (\sum x_i)^2}, \qquad a_0 = \bar{y} - a_1\bar{x}, \qquad R^2 = 1 - \frac{S_r}{S_t}$$
-- **Central finite differences** ($O(h^2)$, uniform step $h$): $$f'*0 \approx \frac{f_1 - f*{-1}}{2h}, \qquad f''*0 \approx \frac{f_1 - 2f_0 + f*{-1}}{h^2}$$
+- **Central finite differences** ($O(h^2)$, uniform step $h$): $$f'_0 \approx \frac{f_1 - f_{-1}}{2h}, \qquad f''_0 \approx \frac{f_1 - 2f_0 + f_{-1}}{h^2}$$
 - **Richardson extrapolation** ($O(h^2) \to O(h^4)$): $D_{\text{Rich}} = \dfrac{4D(h/2) - D(h)}{3}$.
 
 ![[num-methods-04-interpolation-spline.webp|420]]

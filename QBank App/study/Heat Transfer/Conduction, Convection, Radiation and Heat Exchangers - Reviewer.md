@@ -87,7 +87,7 @@ $$h_r = \varepsilon\sigma(T_s^2 + T_{\text{sur}}^2)(T_s + T_{\text{sur}})$$
 
 ### Heat exchangers
 
-$$Q = UA\Delta t_m = \dot{m}*h c*{p,h}(t_{h,\text{in}} - t_{h,\text{out}}) = \dot{m}*c c*{p,c}(t_{c,\text{out}} - t_{c,\text{in}})$$
+$$Q = UA\Delta t_m = \dot{m}_h c_{p,h}(t_{h,\text{in}} - t_{h,\text{out}}) = \dot{m}_c c_{p,c}(t_{c,\text{out}} - t_{c,\text{in}})$$
 
 $$\text{LMTD} = \frac{\Delta t_A - \Delta t_B}{\ln(\Delta t_A/\Delta t_B)} \qquad \text{AMTD} = \frac{\Delta t_A + \Delta t_B}{2}$$
 

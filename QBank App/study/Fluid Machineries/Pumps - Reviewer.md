@@ -86,7 +86,7 @@ $$N_s = \frac{N\sqrt{Q}}{H^{3/4}} \quad (N\text{ in rpm, } Q\text{ in gpm, } H\t
 
 ### NPSH and reciprocating pumps
 
-$$\text{NPSH}*A = \frac{P_0 - P_v}{\gamma} + z_s - h*{f,s} \quad (\text{absolute pressures})$$
+$$\text{NPSH}_A = \frac{P_0 - P_v}{\gamma} + z_s - h_{f,s} \quad (\text{absolute pressures})$$
 
 with $z_s > 0$ for flooded suction and $z_s < 0$ for suction lift.
 
@@ -128,7 +128,7 @@ with $z_s > 0$ for flooded suction and $z_s < 0$ for suction lift.
 **6. NPSH available and maximum lift:** Open tank ($101.325\ \text{kPa}$), $60\ ^\circ\text{C}$ water ($P_v = 19.95\ \text{kPa}$, $\rho = 983.3\ \text{kg/m}^3$), lift $3.0\ \text{m}$, $h_{f,s} = 0.8\ \text{m}$, $\text{NPSH}_R = 4.0\ \text{m}$.
 
 - $\gamma = 983.3(9.81)/1000 = 9.646\ \text{kN/m}^3$
-- $\text{NPSH}*A = (101.325-19.95)/9.646-3.0-0.8 = \boxed{4.64\ \text{m}}$; $z*{\max} = 8.436-0.8-4.0 = \boxed{3.64\ \text{m}}$
+- $\text{NPSH}_A = (101.325-19.95)/9.646-3.0-0.8 = \boxed{4.64\ \text{m}}$; $z_{\max} = 8.436-0.8-4.0 = \boxed{3.64\ \text{m}}$
 
 **7. Reciprocating pump:** Double-acting, $D = 150\ \text{mm}$, $L = 200\ \text{mm}$, $N = 60\ \text{rpm}$, rod neglected, slip $4\%$.
 

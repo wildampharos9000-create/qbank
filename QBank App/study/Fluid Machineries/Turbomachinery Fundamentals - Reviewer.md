@@ -81,7 +81,7 @@ $$\phi=\frac{Q}{\omega D^3},\quad \psi=\frac{gH}{\omega^2D^2},\quad \lambda=\fra
 
 - Pump ($Q/2$ double suction; $H/n$ multistage): $$N_s=\frac{N\sqrt Q}{H^{3/4}}\text{ (US: rpm, gpm, ft)},\quad \omega_s=\frac{\omega\sqrt Q}{(gH)^{3/4}}=\frac{N_s^{\text{US}}}{2734},\quad N_s^{\text{metric}}=\frac{N_s^{\text{US}}}{51.65}$$
 - Turbine (one unit, one jet/wheel for Pelton): $$N_s=\frac{N\sqrt{\text{hp}}}{h_{\text{ft}}^{5/4}}\text{ (Eng)}=\frac{0.2623N\sqrt{\text{kW}}}{h_{\text{m}}^{5/4}},\quad N_s^{\text{metric}}=\frac{N\sqrt{\text{kW}}}{h_{\text{m}}^{5/4}}=3.81N_s^{\text{Eng}}=165.8\omega_s$$
-- Cavitation: $\text{NPSH}*{R,m}=(p*{\text{in}}-p_v)/\gamma+V_{\text{in}}^2/(2g)$; $\text{NPSH}*{R2}/\text{NPSH}*{R1}=(N_2/N_1)^2(D_2/D_1)^2$; $S=N\sqrt Q/\text{NPSH}*R^{3/4}$ (US); turbine $H*{s,\max}=H_b-H_v-\sigma_cH$.
+- Cavitation: $\text{NPSH}_{R,m}=(p_{\text{in}}-p_v)/\gamma+V_{\text{in}}^2/(2g)$; $\text{NPSH}_{R2}/\text{NPSH}_{R1}=(N_2/N_1)^2(D_2/D_1)^2$; $S=N\sqrt Q/\text{NPSH}_R^{3/4}$ (US); turbine $H_{s,\max}=H_b-H_v-\sigma_cH$.
 - Atmosphere: $p_b=101.325(1-2.25577\times10^{-5}z)^{5.25588}\ \text{kPa}$ ($z$ in m).
 
 ![[5.1-09-specific-speed-chart.png|420]]

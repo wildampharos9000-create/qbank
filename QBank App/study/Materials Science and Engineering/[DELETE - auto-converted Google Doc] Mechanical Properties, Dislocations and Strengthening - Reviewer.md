@@ -102,7 +102,7 @@ $$\frac{da}{dN}=A(\Delta K)^m \qquad N_f=\frac{a_f^{1-m/2}-a_0^{1-m/2}}{(1-m/2)A
 
 **Creep** ($R=8.314,\text{J/(mol}\cdot\text{K)}$, $T$ in K, $t_r$ in h, $C\approx20$):
 
-$$\dot{\varepsilon}*s=K_2\sigma^n\exp\left(-\frac{Q_c}{RT}\right) \qquad \text{LMP}=T\left(C+\log*{10}t_r\right)$$
+$$\dot{\varepsilon}_s=K_2\sigma^n\exp\left(-\frac{Q_c}{RT}\right) \qquad \text{LMP}=T\left(C+\log_{10}t_r\right)$$
 
 **Slip, strengthening, and annealing** ($d$ in m for Hall-Petch when $k_y$ is in $\text{MPa}\cdot\text{m}^{1/2}$; $T_m$ in K):
 
@@ -122,7 +122,7 @@ $$T_R\approx0.3\text{ to }0.5,T_m,\text{(K)} \qquad d^n-d_0^n=Kt\quad(n\approx2)
 
 **4. Fatigue mean stress and Paris crack growth** Given: Steel $S_{ut}=800,\text{MPa}$, $S_y=600,\text{MPa}$, $S_e=300,\text{MPa}$, $\sigma_m=200,\text{MPa}$ ($n=1$); Paris plate $K_{Ic}=50,\text{MPa}\sqrt{\text{m}}$, $a_0=0.50,\text{mm}$, $\Delta\sigma=\sigma_{\max}=200,\text{MPa}$, $Y=1.0$, $A=1.0\times10^{-11},\text{m/cycle}\cdot(\text{MPa}\sqrt{\text{m}})^{-3}$, $m=3$. Goodman: $\sigma_a=300(1-200/800)=\boxed{225.0,\text{MPa}}$ Gerber: $\sigma_a=300[1-(200/800)^2]=\boxed{281.3,\text{MPa}}$ Soderberg: $\sigma_a=300(1-200/600)=\boxed{200.0,\text{MPa}}$ $a_f=\frac{1}{\pi}\left(\frac{50}{1.0\times200}\right)^2=0.01989,\text{m}=\boxed{19.89,\text{mm}}$ $N_f=\frac{(0.01989)^{-0.5}-(0.00050)^{-0.5}}{(-0.5)(1.0\times10^{-11})(200\sqrt{\pi})^3}=\boxed{1.69\times10^5,\text{cycles}}$
 
-**5. Creep activation energy and Larson-Miller life** Given: $\dot{\varepsilon}*s$ rises $25\times$ from $800,\text{K}$ to $900,\text{K}$ at fixed stress; rupture in $t_r=100,\text{h}$ at $900,\text{K}$ ($C=20$). $Q_c=\frac{8.314\ln(25)}{1/800-1/900}=192,684,\text{J/mol}=\boxed{192.7,\text{kJ/mol}}$ $\text{LMP}=900,\text{K}(20+\log*{10}100)=19,800,\text{K}$ At $800,\text{K}$: $t_r=10^{19,800/800-20}=10^{4.75}=\boxed{56,234,\text{h}}$ ($6.42,\text{yr}$) For $10,000,\text{h}$: $T=\frac{19,800}{20+\log_{10}10,000}=\boxed{825,\text{K}}$ ($552^\circ\text{C}$)
+**5. Creep activation energy and Larson-Miller life** Given: $\dot{\varepsilon}_s$ rises $25\times$ from $800,\text{K}$ to $900,\text{K}$ at fixed stress; rupture in $t_r=100,\text{h}$ at $900,\text{K}$ ($C=20$). $Q_c=\frac{8.314\ln(25)}{1/800-1/900}=192,684,\text{J/mol}=\boxed{192.7,\text{kJ/mol}}$ $\text{LMP}=900,\text{K}(20+\log_{10}100)=19,800,\text{K}$ At $800,\text{K}$: $t_r=10^{19,800/800-20}=10^{4.75}=\boxed{56,234,\text{h}}$ ($6.42,\text{yr}$) For $10,000,\text{h}$: $T=\frac{19,800}{20+\log_{10}10,000}=\boxed{825,\text{K}}$ ($552^\circ\text{C}$)
 
 **6. Schmid's law, Hall-Petch, cold work, and grain growth** Given: Zn $\tau_{\text{crss}}=0.18,\text{MPa}$, $\phi=60^\circ$, $\lambda=35^\circ$; steel $\sigma_0=70,\text{MPa}$, $k_y=0.74,\text{MPa}\cdot\text{m}^{1/2}$, $d=10,\mu\text{m}$; brass $K=700,\text{MPa}$, $n=0.50$ at $20\%$ CW; grain growth $d_0=0.010,\text{mm}$ to $0.050,\text{mm}$ in $40,\text{min}$ ($n=2$), find $t$ to $0.100,\text{mm}$. $m=\cos60^\circ\cos35^\circ=0.4096$, $\sigma_y=\frac{0.18,\text{MPa}}{0.4096}=\boxed{0.439,\text{MPa}}$ $\sigma_y=70+\frac{0.74}{\sqrt{10\times10^{-6},\text{m}}}=\boxed{304.0,\text{MPa}}$ $\varepsilon_T=\ln\left(\frac{1}{0.80}\right)=0.2231$, $\sigma_y=700(0.2231)^{0.50}=\boxed{330.7,\text{MPa}}$ $K=\frac{0.050^2-0.010^2}{40}=6.0\times10^{-5},\text{mm}^2/\text{min}$, $t=\frac{0.100^2-0.010^2}{6.0\times10^{-5}}=\boxed{165,\text{min}}$
 

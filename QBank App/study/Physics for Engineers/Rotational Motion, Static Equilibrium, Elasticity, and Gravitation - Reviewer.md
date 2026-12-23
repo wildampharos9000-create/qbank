@@ -132,7 +132,7 @@ $$F=G\frac{m_1m_2}{r^2},\quad g(h)=g_0\left(\frac{R}{R+h}\right)^2,\quad U(r)=-\
 ## 4. Traps
 
 - **Outdated $G$ and missing unit exponent:** Capote & Mandawe (p. 362) print $6.670\times10^{-11}$; ES Tables (p. 22) drop the exponent on $\text{kg}^2$. Use $G=6.67430\times10^{-11},\text{N}\cdot\text{m}^2/\text{kg}^2$.
-- **Capote angular impulse typo (pp. 370-371):** Text prints $J=P\times r=Ir\sin\theta$ and "angular Impluse." Use $\mathbf{J}*{\text{ang}}=\mathbf{r}\times\mathbf{J}*{\text{lin}}=\Delta\mathbf{L}$.
+- **Capote angular impulse typo (pp. 370-371):** Text prints $J=P\times r=Ir\sin\theta$ and "angular Impluse." Use $\mathbf{J}_{\text{ang}}=\mathbf{r}\times\mathbf{J}_{\text{lin}}=\Delta\mathbf{L}$.
 - **Capote single-body momentum wording (p. 371):** Only total system angular momentum is conserved when external torque is zero, not one colliding body's momentum.
 - **Capote Hooke's law misprint (p. 383):** $S=EM$ prints $M$ in place of strain $\varepsilon$; read $\sigma=E\varepsilon$.
 - **Mass vs. area MOI:** Mass MOI ($ML^2$, $\text{kg}\cdot\text{m}^2$) resists rotation; area MOI ($L^4$, $\text{mm}^4$) resists bending.

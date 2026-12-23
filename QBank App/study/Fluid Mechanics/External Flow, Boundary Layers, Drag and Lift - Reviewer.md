@@ -63,14 +63,14 @@ $$\mathrm{Re}=\frac{\rho VL}{\mu}=\frac{VL}{\nu}, \quad \tau=\mu\frac{U}{h}\ \te
 ![[3.6-03-boundary-layer-thickness.png|420]]
 *Fig. 2. Boundary-layer growth (left) and Blasius laminar vs. 1/7-power turbulent profiles (right).*
 
-$$\delta=\frac{4.91x}{\sqrt{\mathrm{Re}_x}}\ (\approx\frac{5.0x}{\sqrt{\mathrm{Re}*x}}), \quad \delta^=\frac{1.721x}{\sqrt{\mathrm{Re}_x}}, \quad \theta=\frac{0.664x}{\sqrt{\mathrm{Re}_x}}, \quad H=\frac{\delta^}{\theta}=2.59$$ $$C*{f,x}=\frac{0.664}{\sqrt{\mathrm{Re}_x}}, \quad C_D=\frac{1.328}{\sqrt{\mathrm{Re}_L}}\ \text{(laminar)}, \quad D=\rho U^2\theta_Lw$$
+$$\delta=\frac{4.91x}{\sqrt{\mathrm{Re}_x}}\ (\approx\frac{5.0x}{\sqrt{\mathrm{Re}_x}}), \quad \delta^=\frac{1.721x}{\sqrt{\mathrm{Re}_x}}, \quad \theta=\frac{0.664x}{\sqrt{\mathrm{Re}_x}}, \quad H=\frac{\delta^}{\theta}=2.59$$ $$C_{f,x}=\frac{0.664}{\sqrt{\mathrm{Re}_x}}, \quad C_D=\frac{1.328}{\sqrt{\mathrm{Re}_L}}\ \text{(laminar)}, \quad D=\rho U^2\theta_Lw$$
 
 ![[3.6-04-flat-plate-cd.png|420]]
 *Fig. 3. Smooth flat-plate $C_D$ vs. $\mathrm{Re}_L$ for laminar, turbulent, and mixed layers.*
 
-- Turbulent ($5\times10^5<\mathrm{Re}_L<10^7$): $\delta=0.37x/\mathrm{Re}*x^{1/5}$, $C*{f,x}=0.0592/\mathrm{Re}_x^{1/5}$, $C_D=0.074/\mathrm{Re}_L^{1/5}$.
+- Turbulent ($5\times10^5<\mathrm{Re}_L<10^7$): $\delta=0.37x/\mathrm{Re}_x^{1/5}$, $C_{f,x}=0.0592/\mathrm{Re}_x^{1/5}$, $C_D=0.074/\mathrm{Re}_L^{1/5}$.
 - Mixed ($\mathrm{Re}_{\text{cr}}=5\times10^5$): $C_D=0.074/\mathrm{Re}_L^{1/5}-1742/\mathrm{Re}_L$.
-- Long smooth plate ($10^7<\mathrm{Re}*L<10^9$): $C_D=0.455/(\log*{10}\mathrm{Re}_L)^{2.58}$.
+- Long smooth plate ($10^7<\mathrm{Re}_L<10^9$): $C_D=0.455/(\log_{10}\mathrm{Re}_L)^{2.58}$.
 - Drag formula applies **per side** with plan area $A=wL$; double it for two wetted sides.
 
 ### Drag, separation, and vortex shedding
@@ -102,9 +102,9 @@ $$F_L=C_L\tfrac{1}{2}\rho V^2S, \quad C_L\approx2\pi(\alpha-\alpha_0)\ (\text{ra
 
 **2. Hagen-Poiseuille pipe.** $\mu=0.08\ \text{Pa}\cdot\text{s}$, $\rho=880\ \text{kg/m}^3$, $Q=0.4\ \text{L/s}$, $D=25\ \text{mm}$, $L=10\ \text{m}$. $$\bar u=\frac{0.0004}{\pi(0.025)^2/4}=0.8149\ \text{m/s}, \quad \mathrm{Re}=\frac{880(0.8149)(0.025)}{0.08}=224.1\ \text{(laminar)}$$ $$\Delta p=\frac{32(0.08)(10)(0.8149)}{0.025^2}=\boxed{33.4\ \text{kPa}}, \quad u_{\text{max}}=\boxed{1.63\ \text{m/s}}, \quad \tau_w=\boxed{20.9\ \text{Pa}}$$
 
-**3. Laminar flat plate.** Air ($\rho=1.2\ \text{kg/m}^3$, $\nu=1.5\times10^{-5}\ \text{m}^2/\text{s}$), $U=5\ \text{m/s}$, $L=1\ \text{m}$, $w=2\ \text{m}$, both sides. $$\mathrm{Re}*L=\frac{5(1)}{1.5\times10^{-5}}=3.333\times10^5, \quad \delta=\frac{4.91(1)}{577.35}=\boxed{8.50\ \text{mm}}, \quad \theta=\boxed{1.15\ \text{mm}}$$ $$C_D=\frac{1.328}{577.35}=0.002300, \quad D*{\text{both}}=2(0.002300)(0.5)(1.2)(5^2)(2)=\boxed{0.138\ \text{N}}$$
+**3. Laminar flat plate.** Air ($\rho=1.2\ \text{kg/m}^3$, $\nu=1.5\times10^{-5}\ \text{m}^2/\text{s}$), $U=5\ \text{m/s}$, $L=1\ \text{m}$, $w=2\ \text{m}$, both sides. $$\mathrm{Re}_L=\frac{5(1)}{1.5\times10^{-5}}=3.333\times10^5, \quad \delta=\frac{4.91(1)}{577.35}=\boxed{8.50\ \text{mm}}, \quad \theta=\boxed{1.15\ \text{mm}}$$ $$C_D=\frac{1.328}{577.35}=0.002300, \quad D_{\text{both}}=2(0.002300)(0.5)(1.2)(5^2)(2)=\boxed{0.138\ \text{N}}$$
 
-**4. Mixed flat plate.** Air ($\rho=1.2\ \text{kg/m}^3$, $\nu=1.5\times10^{-5}\ \text{m}^2/\text{s}$), $U=30\ \text{m/s}$, $L=2\ \text{m}$, $w=1.5\ \text{m}$, one side. $$\mathrm{Re}*L=\frac{30(2)}{1.5\times10^{-5}}=4.0\times10^6, \quad C*{D,\text{mix}}=\frac{0.074}{(4.0\times10^6)^{0.2}}-\frac{1742}{4.0\times10^6}=0.003103$$ $$D_{\text{mix}}=0.003103(540)(3)=\boxed{5.03\ \text{N}}, \quad \delta_{\text{turb}}=\frac{0.37(2)}{(4.0\times10^6)^{0.2}}=\boxed{35.4\ \text{mm}}$$
+**4. Mixed flat plate.** Air ($\rho=1.2\ \text{kg/m}^3$, $\nu=1.5\times10^{-5}\ \text{m}^2/\text{s}$), $U=30\ \text{m/s}$, $L=2\ \text{m}$, $w=1.5\ \text{m}$, one side. $$\mathrm{Re}_L=\frac{30(2)}{1.5\times10^{-5}}=4.0\times10^6, \quad C_{D,\text{mix}}=\frac{0.074}{(4.0\times10^6)^{0.2}}-\frac{1742}{4.0\times10^6}=0.003103$$ $$D_{\text{mix}}=0.003103(540)(3)=\boxed{5.03\ \text{N}}, \quad \delta_{\text{turb}}=\frac{0.37(2)}{(4.0\times10^6)^{0.2}}=\boxed{35.4\ \text{mm}}$$
 
 **5. Chimney drag and shedding.** $D=1.2\ \text{m}$, $H=30\ \text{m}$, $V=90\ \text{km/h}=25\ \text{m/s}$, $\rho=1.2\ \text{kg/m}^3$, $C_D=1.2$. $$q=0.5(1.2)(25^2)=375\ \text{Pa}, \quad F=1.2(375)(36)=\boxed{16.2\ \text{kN}}$$ $$M=16.2(15)=\boxed{243\ \text{kN}\cdot\text{m}}, \quad f=\frac{0.2(25)}{1.2}=\boxed{4.17\ \text{Hz}}$$
 

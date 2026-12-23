@@ -36,7 +36,7 @@ Full treatment and derivations: [[Planar Kinematics of Rigid Bodies - Instantane
 - **Aronhold-Kennedy theorem:** For any three bodies ($i,j,k$) in planar motion, their instant centers ($I_{ij},I_{ik},I_{jk}$) are collinear.
 - **Centrodes:** Fixed-plane (space centrode) and body-fixed (body centrode) loci traced by the IC.
 - **Transport theorem:** Relates a vector's time derivative in a fixed frame to its derivative in a frame rotating at $\boldsymbol{\Omega}$.
-- **Coriolis acceleration:** Transverse term $2\boldsymbol{\Omega}\times(\mathbf{v}*{B/A})*{\text{rel}}$, directed $90^\circ$ from $\mathbf{v}_{\text{rel}}$ in the sense of $\boldsymbol{\Omega}$.
+- **Coriolis acceleration:** Transverse term $2\boldsymbol{\Omega}\times(\mathbf{v}_{B/A})_{\text{rel}}$, directed $90^\circ$ from $\mathbf{v}_{\text{rel}}$ in the sense of $\boldsymbol{\Omega}$.
 
 ![[dyn-pk-01-planar-motion-types.webp|420]]
 *Translation types, fixed-axis vectors, and belt-coupled stepped pulley (Example 1). Hibbeler Sec. 16.1, 16.3.*
@@ -58,7 +58,7 @@ No-slip belt or gear mesh: $r_A\omega_A=r_B\omega_B$ and $r_A\alpha_A=r_B\alpha_
 
 ### Relative velocity, rolling, and IC
 
-Translating frame ($\mathbf{r}_{B/A}=\mathbf{r}_B-\mathbf{r}_A$ in m): $$\mathbf{v}_B=\mathbf{v}*A+\boldsymbol{\omega}\times\mathbf{r}*{B/A},\qquad (\omega\mathbf{k})\times(r_x\mathbf{i}+r_y\mathbf{j})=-\omega r_y\mathbf{i}+\omega r_x\mathbf{j}$$
+Translating frame ($\mathbf{r}_{B/A}=\mathbf{r}_B-\mathbf{r}_A$ in m): $$\mathbf{v}_B=\mathbf{v}_A+\boldsymbol{\omega}\times\mathbf{r}_{B/A},\qquad (\omega\mathbf{k})\times(r_x\mathbf{i}+r_y\mathbf{j})=-\omega r_y\mathbf{i}+\omega r_x\mathbf{j}$$
 
 IC velocity ($r_{P/\text{IC}}$ in m): $v_P=\omega r_{P/\text{IC}}$; $\omega=v_A/r_{A/\text{IC}}=v_B/r_{B/\text{IC}}$.
 
@@ -76,12 +76,12 @@ Pure rolling on flat ground ($R$ outer, $r$ inner hub, contact point $C$): $$s_G
 
 ### Relative acceleration and rotating frames
 
-Translating frame ($A,B$ fixed on the same rigid body): $$\mathbf{a}*B=\mathbf{a}A+\boldsymbol{\alpha}\times\mathbf{r}{B/A}-\omega^2\mathbf{r}*{B/A}$$ Components: $a_{Bx}=a_{Ax}-\alpha r_y-\omega^2 r_x$; $a_{By}=a_{Ay}+\alpha r_x-\omega^2 r_y$.
+Translating frame ($A,B$ fixed on the same rigid body): $$\mathbf{a}_B=\mathbf{a}A+\boldsymbol{\alpha}\times\mathbf{r}{B/A}-\omega^2\mathbf{r}_{B/A}$$ Components: $a_{Bx}=a_{Ax}-\alpha r_y-\omega^2 r_x$; $a_{By}=a_{Ay}+\alpha r_x-\omega^2 r_y$.
 
 ![[dyn-pk-05-relative-acceleration-rolling.webp|420]]
 *Relative acceleration components and rolling wheel with $\mathbf{a}_C=R\omega^2\mathbf{j}$. Hibbeler Sec. 16.7.*
 
-Rotating frame ($\boldsymbol{\Omega},\dot{\boldsymbol{\Omega}}$): $$\mathbf{v}*B=\mathbf{v}A+\boldsymbol{\Omega}\times\mathbf{r}{B/A}+(\mathbf{v}*{B/A})*{\text{rel}}$$ $$\mathbf{a}B=\mathbf{a}A+\dot{\boldsymbol{\Omega}}\times\mathbf{r}{B/A}+\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r}{B/A})+2\boldsymbol{\Omega}\times(\mathbf{v}*{B/A})*{\text{rel}}+(\mathbf{a}*{B/A})*{\text{rel}}$$ Coriolis magnitude: $a*{\text{Cor}}=2\Omega v_{\text{rel}}$. Curved slot (radius $\rho$): $(\mathbf{a}*{B/A})*{\text{rel},n}=v_{\text{rel}}^2/\rho$ toward center of curvature.
+Rotating frame ($\boldsymbol{\Omega},\dot{\boldsymbol{\Omega}}$): $$\mathbf{v}_B=\mathbf{v}A+\boldsymbol{\Omega}\times\mathbf{r}{B/A}+(\mathbf{v}_{B/A})_{\text{rel}}$$ $$\mathbf{a}B=\mathbf{a}A+\dot{\boldsymbol{\Omega}}\times\mathbf{r}{B/A}+\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r}{B/A})+2\boldsymbol{\Omega}\times(\mathbf{v}_{B/A})_{\text{rel}}+(\mathbf{a}_{B/A})_{\text{rel}}$$ Coriolis magnitude: $a_{\text{Cor}}=2\Omega v_{\text{rel}}$. Curved slot (radius $\rho$): $(\mathbf{a}_{B/A})_{\text{rel},n}=v_{\text{rel}}^2/\rho$ toward center of curvature.
 
 ![[dyn-pk-06-rotating-frame-coriolis.webp|420]]
 *Pin-in-slot rotating frame (Example 10) and collar on curved rotating vane. Hibbeler Sec. 16.8.*
@@ -98,9 +98,9 @@ Rotating frame ($\boldsymbol{\Omega},\dot{\boldsymbol{\Omega}}$): $$\mathbf{v}*B
 
 **Example 7. Gear between two moving racks** Given: $R=0.16\ \text{m}$, $v_A=+3.0\ \text{m/s}$ (top), $v_B=-1.8\ \text{m/s}$ (bottom). $$\frac{3.0}{d}=\frac{1.8}{0.32-d}\implies d=0.2000\ \text{m}$$ $$\omega=\frac{3.0}{0.2000}=\boxed{15.0\ \text{rad/s CW}},\quad v_G=\frac{3.0-1.8}{2}=\boxed{0.600\ \text{m/s right}}$$
 
-**Example 8. Slider-crank relative acceleration** Given: Example 6 state, $\alpha_{OA}=0$, $\omega_{AB}=-2.0889\ \text{rad/s}$, $\mathbf{r}*{B/A}=(0.4308\mathbf{i}-0.1299\mathbf{j})\ \text{m}$. $$\mathbf{a}A=-(12.0)^2(0.0750\mathbf{i}+0.1299\mathbf{j})=(-10.80\mathbf{i}-18.71\mathbf{j})\ \text{m/s}^2$$ $$\mathbf{j}:\ 0=-18.706+0.4308\alpha{AB}+0.5668\implies \alpha*{AB}=\boxed{42.1\ \text{rad/s}^2\ \text{CCW}}$$ $$\mathbf{i}:\ a_B=-10.800+0.1299(42.102)-1.880=\boxed{-7.21\ \text{m/s}^2}$$
+**Example 8. Slider-crank relative acceleration** Given: Example 6 state, $\alpha_{OA}=0$, $\omega_{AB}=-2.0889\ \text{rad/s}$, $\mathbf{r}_{B/A}=(0.4308\mathbf{i}-0.1299\mathbf{j})\ \text{m}$. $$\mathbf{a}A=-(12.0)^2(0.0750\mathbf{i}+0.1299\mathbf{j})=(-10.80\mathbf{i}-18.71\mathbf{j})\ \text{m/s}^2$$ $$\mathbf{j}:\ 0=-18.706+0.4308\alpha{AB}+0.5668\implies \alpha_{AB}=\boxed{42.1\ \text{rad/s}^2\ \text{CCW}}$$ $$\mathbf{i}:\ a_B=-10.800+0.1299(42.102)-1.880=\boxed{-7.21\ \text{m/s}^2}$$
 
-**Example 10. Crank pin in slotted rocker arm (Coriolis)** Given: $CB=0.25\ \text{m}$, $\omega_{CB}=6.0\ \text{rad/s CCW}$, $\alpha_{CB}=0$, $r_B=0.50\ \text{m}$, $\mathbf{u}*r=0.8\mathbf{i}+0.6\mathbf{j}$, $\mathbf{u}*\theta=-0.6\mathbf{i}+0.8\mathbf{j}$. $$\mathbf{v}*B=-1.500\mathbf{i}\ \text{m/s},\quad \mathbf{a}B=-9.000\mathbf{j}\ \text{m/s}^2$$ $$v{\text{rel}}=(-1.500)(0.8)=-1.200\ \text{m/s},\quad \Omega=\frac{(-1.500)(-0.6)}{0.50}=\boxed{1.80\ \text{rad/s CCW}}$$ $$a*{\text{Cor}}=2(1.800)(-1.200)=-4.320\ \text{m/s}^2,\quad a_{B,\theta}=(-9.000)(0.8)=-7.200\ \text{m/s}^2$$ $$\dot{\Omega}=\frac{-7.200-(-4.320)}{0.50}=\boxed{-5.76\ \text{rad/s}^2\ (\text{CW})}$$
+**Example 10. Crank pin in slotted rocker arm (Coriolis)** Given: $CB=0.25\ \text{m}$, $\omega_{CB}=6.0\ \text{rad/s CCW}$, $\alpha_{CB}=0$, $r_B=0.50\ \text{m}$, $\mathbf{u}_r=0.8\mathbf{i}+0.6\mathbf{j}$, $\mathbf{u}_\theta=-0.6\mathbf{i}+0.8\mathbf{j}$. $$\mathbf{v}_B=-1.500\mathbf{i}\ \text{m/s},\quad \mathbf{a}B=-9.000\mathbf{j}\ \text{m/s}^2$$ $$v{\text{rel}}=(-1.500)(0.8)=-1.200\ \text{m/s},\quad \Omega=\frac{(-1.500)(-0.6)}{0.50}=\boxed{1.80\ \text{rad/s CCW}}$$ $$a_{\text{Cor}}=2(1.800)(-1.200)=-4.320\ \text{m/s}^2,\quad a_{B,\theta}=(-9.000)(0.8)=-7.200\ \text{m/s}^2$$ $$\dot{\Omega}=\frac{-7.200-(-4.320)}{0.50}=\boxed{-5.76\ \text{rad/s}^2\ (\text{CW})}$$
 
 ## 4. Traps
 
@@ -113,6 +113,6 @@ Rotating frame ($\boldsymbol{\Omega},\dot{\boldsymbol{\Omega}}$): $$\mathbf{v}*B
 7. **Omitting centripetal acceleration of a constant-speed crank pin.** Even if $\alpha_{OA}=0$, $a_A=r\omega_{OA}^2$ toward $O$.
 8. **Skipping velocity before acceleration.** The $-\omega^2\mathbf{r}_{B/A}$ term requires $\omega$ first.
 9. **Wrong roll direction on a bottom-pulled spool.** Pulling right below the inner hub ($r<R$) rolls right (CW).
-10. **Dropping the $2$ in Coriolis acceleration.** Use $2\boldsymbol{\Omega}\times\mathbf{v}*{\text{rel}}$, never $\boldsymbol{\Omega}\times\mathbf{v}*{\text{rel}}$.
-11. **Omitting normal relative acceleration in a curved slot.** Add $(\mathbf{a}_{\text{rel}})*n=v*{\text{rel}}^2/\rho$ toward the center of curvature.
+10. **Dropping the $2$ in Coriolis acceleration.** Use $2\boldsymbol{\Omega}\times\mathbf{v}_{\text{rel}}$, never $\boldsymbol{\Omega}\times\mathbf{v}_{\text{rel}}$.
+11. **Omitting normal relative acceleration in a curved slot.** Add $(\mathbf{a}_{\text{rel}})_n=v_{\text{rel}}^2/\rho$ toward the center of curvature.
 12. **Treating $a_G=R\alpha$ as total acceleration on a curved track.** Add $a_{G,n}=v_G^2/(\rho\pm R)$ perpendicular to the track.

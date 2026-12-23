@@ -56,7 +56,7 @@ $$OSSB = (R + T)\tan!\left(\frac{\theta}{2}\right), \qquad BD = 2,OSSB - BA, \qq
 
 $$\mathbf{P}(u) = (1-u)^3\mathbf{P}_0 + 3u(1-u)^2\mathbf{P}_1 + 3u^2(1-u)\mathbf{P}_2 + u^3\mathbf{P}_3, \qquad \mathbf{P}'(0) = 3(\mathbf{P}_1 - \mathbf{P}_0)$$
 
-$$\mathbf{P}*{\text{NURBS}}(u) = \frac{\sum N*{i,p}(u),w_i,\mathbf{P}*i}{\sum N*{i,p}(u),w_i}$$
+$$\mathbf{P}_{\text{NURBS}}(u) = \frac{\sum N_{i,p}(u),w_i,\mathbf{P}_i}{\sum N_{i,p}(u),w_i}$$
 
 ![[cadspec-02-nurbs-and-surface-continuity.webp|420]]
 *Cubic Bezier control polygon, convex hull, and $G^0$, $G^1$, $G^2$ continuity with curvature combs. Based on Zeid Ch. 4-5 and Planchard Ch. 12.*
@@ -67,7 +67,7 @@ $$\frac{A_{\text{circle}}}{A_{\text{square}}} = \frac{\pi}{2} \approx 1.5708\ (+
 
 $$T_{\text{float}} = H_{\text{MMC}} - F_{\text{MMC}}, \qquad T_1 + T_2 = H_{\text{MMC}} - F_{\text{MMC}}\text{ (fixed; equal split } \tfrac{H_{\text{MMC}} - F_{\text{MMC}}}{2}\text{)}$$
 
-$$\text{MMB}*{\text{bore}} = B*{\text{MMC}} - t_{\text{geom}}, \qquad \text{Shift}*{\text{bore}} = \text{AME} - \text{MMB}*{\text{bore}}$$
+$$\text{MMB}_{\text{bore}} = B_{\text{MMC}} - t_{\text{geom}}, \qquad \text{Shift}_{\text{bore}} = \text{AME} - \text{MMB}_{\text{bore}}$$
 
 ![[cadspec-05-true-position-and-fastener-zones.webp|420]]
 *Square coordinate vs. circumscribed $\varnothing$ True Position (+57.1% area), and floating vs. fixed fastener with `(P)`. Based on ASME Y14.5-2018 and Cogorno Ch. 8.*
@@ -87,11 +87,11 @@ $$e = R!\left(1 - \cos\frac{\phi}{2}\right) \approx \frac{R\phi^2}{8}, \qquad \p
 
 **2. Cubic Bezier midpoint and tangent.** $\mathbf{P}_0(0,0)$, $\mathbf{P}_1(20,40)$, $\mathbf{P}_2(60,40)$, $\mathbf{P}_3(80,0)\text{ mm}$, $u=0.5$. $$x(0.5) = 0.125(0)+0.375(20)+0.375(60)+0.125(80) = 40.0\text{ mm}$$ $$y(0.5) = 0.125(0)+0.375(40)+0.375(40)+0.125(0) = 30.0\text{ mm} \implies \mathbf{P}(0.5)=\boxed{(40.0,30.0)\text{ mm}}$$ $$x'(0.5) = 15+60+15 = 90.0\text{ mm}, \quad y'(0.5) = 30+0-30 = 0.0\text{ mm} \implies \frac{dy}{dx}=\boxed{0}$$ $$\mathbf{P}'(0) = 3(20,40)\text{ mm} = \boxed{(60.0,120.0)\text{ mm}}, \quad \text{slope} = \frac{120.0}{60.0} = \boxed{2.00}\ (63.43^{\circ})$$
 
-**3. MMB datum shift vs. bonus.** Bore `B` $\varnothing 20.00^{+0.12}*{-0.00}\text{ mm}$, $\perp \varnothing 0.04\text{ (M)}$ to `A`, $\text{AME}B=20.09\text{ mm}$; hole $\varnothing 8.20^{+0.10}{-0.00}\text{ mm}$, `Position | Ø0.16 (M) | A | B (M)`, $H*{\text{act}}=8.26\text{ mm}$. $$\text{MMB}*B = 20.00\text{ mm} - 0.04\text{ mm} = \boxed{19.96\text{ mm}}$$ $$\text{Datum Shift} = 20.09\text{ mm} - 19.96\text{ mm} = \boxed{0.13\text{ mm}}$$ $$t*{\text{bonus}} = 8.26\text{ mm} - 8.20\text{ mm} = \boxed{0.06\text{ mm}}, \quad t_{\text{total}} = 0.16\text{ mm} + 0.06\text{ mm} = \boxed{\varnothing 0.22\text{ mm}}$$
+**3. MMB datum shift vs. bonus.** Bore `B` $\varnothing 20.00^{+0.12}_{-0.00}\text{ mm}$, $\perp \varnothing 0.04\text{ (M)}$ to `A`, $\text{AME}B=20.09\text{ mm}$; hole $\varnothing 8.20^{+0.10}{-0.00}\text{ mm}$, `Position | Ø0.16 (M) | A | B (M)`, $H_{\text{act}}=8.26\text{ mm}$. $$\text{MMB}_B = 20.00\text{ mm} - 0.04\text{ mm} = \boxed{19.96\text{ mm}}$$ $$\text{Datum Shift} = 20.09\text{ mm} - 19.96\text{ mm} = \boxed{0.13\text{ mm}}$$ $$t_{\text{bonus}} = 8.26\text{ mm} - 8.20\text{ mm} = \boxed{0.06\text{ mm}}, \quad t_{\text{total}} = 0.16\text{ mm} + 0.06\text{ mm} = \boxed{\varnothing 0.22\text{ mm}}$$
 
-**4. True Position CMM check.** Hole $\varnothing 10.00^{+0.10}*{-0.00}\text{ mm}$, `Position | Ø0.14 (M) | A | B | C`, $H*{\text{act}}=10.04\text{ mm}$, $\Delta x=+0.06\text{ mm}$, $\Delta y=-0.05\text{ mm}$. $$r = \sqrt{(0.06\text{ mm})^2 + (-0.05\text{ mm})^2} = 0.07810\text{ mm}$$ $$t_{\text{actual}} = 2(0.07810\text{ mm}) = \boxed{\varnothing 0.156\text{ mm}}$$ $$t_{\text{allowable}} = 0.140\text{ mm} + (10.04\text{ mm} - 10.00\text{ mm}) = \boxed{\varnothing 0.180\text{ mm}} \implies \boxed{\text{PASS at (M)}}$$
+**4. True Position CMM check.** Hole $\varnothing 10.00^{+0.10}_{-0.00}\text{ mm}$, `Position | Ø0.14 (M) | A | B | C`, $H_{\text{act}}=10.04\text{ mm}$, $\Delta x=+0.06\text{ mm}$, $\Delta y=-0.05\text{ mm}$. $$r = \sqrt{(0.06\text{ mm})^2 + (-0.05\text{ mm})^2} = 0.07810\text{ mm}$$ $$t_{\text{actual}} = 2(0.07810\text{ mm}) = \boxed{\varnothing 0.156\text{ mm}}$$ $$t_{\text{allowable}} = 0.140\text{ mm} + (10.04\text{ mm} - 10.00\text{ mm}) = \boxed{\varnothing 0.180\text{ mm}} \implies \boxed{\text{PASS at (M)}}$$
 
-**5. Floating vs. fixed fasteners.** M10 bolt $F_{\text{MMC}}=10.00\text{ mm}$, hole $\varnothing 10.80^{+0.20}*{-0.10}\text{ mm}$ ($H*{\text{MMC}}=10.70\text{ mm}$), cover $16\text{ mm}$ thick. $$T_{\text{float}} = 10.70\text{ mm} - 10.00\text{ mm} = \boxed{\varnothing 0.70\text{ (M)}}\text{ per plate}$$ $$T_{\text{fixed, 50/50}} = \frac{0.70\text{ mm}}{2} = \boxed{\varnothing 0.35\text{ (M)}}\text{ each}$$ $$T_{\text{tapped, 60\%}} = 0.60(0.70\text{ mm}) = \boxed{\varnothing 0.42\text{ (M)}}, \quad T_{\text{clr, 40\%}} = 0.40(0.70\text{ mm}) = \boxed{\varnothing 0.28\text{ (M)}}$$ $$\text{Minimum projected zone on tapped hole} = \boxed{\text{(P) }16}$$
+**5. Floating vs. fixed fasteners.** M10 bolt $F_{\text{MMC}}=10.00\text{ mm}$, hole $\varnothing 10.80^{+0.20}_{-0.10}\text{ mm}$ ($H_{\text{MMC}}=10.70\text{ mm}$), cover $16\text{ mm}$ thick. $$T_{\text{float}} = 10.70\text{ mm} - 10.00\text{ mm} = \boxed{\varnothing 0.70\text{ (M)}}\text{ per plate}$$ $$T_{\text{fixed, 50/50}} = \frac{0.70\text{ mm}}{2} = \boxed{\varnothing 0.35\text{ (M)}}\text{ each}$$ $$T_{\text{tapped, 60\%}} = 0.60(0.70\text{ mm}) = \boxed{\varnothing 0.42\text{ (M)}}, \quad T_{\text{clr, 40\%}} = 0.40(0.70\text{ mm}) = \boxed{\varnothing 0.28\text{ (M)}}$$ $$\text{Minimum projected zone on tapped hole} = \boxed{\text{(P) }16}$$
 
 **6. Translators and STL chordal error.** $N=6$ systems; $\varnothing 50.0\text{ mm}$ bore ($R=25.0\text{ mm}$), $e_{\max}=0.02\text{ mm}$. $$\text{Direct} = 6(5) = \boxed{30}, \quad \text{Neutral} = 2(6) = \boxed{12}$$ $$\phi_{\max} = 2\arccos!\left(1 - \frac{0.02\text{ mm}}{25.0\text{ mm}}\right) = \boxed{4.58^{\circ}}\ (4.5840^{\circ})$$ $$n_{\min} = \left\lceil\frac{360^{\circ}}{4.5840^{\circ}}\right\rceil = \boxed{79\text{ facets}}, \quad e_{\text{actual}} = 25.0\text{ mm}\left(1 - \cos\frac{180^{\circ}}{79}\right) = \boxed{0.0198\text{ mm}}$$
 

@@ -16,7 +16,7 @@ tags:
 > [!abstract] What this lesson asks for
 > - Decode four- and five-digit AISI-SAE steel codes, prefix/suffix letters, and UNS equivalents.
 > - Match alloying elements and impurities to eutectoid shifts, hardenability, hot shortness, and cold shortness.
-> - Compute steel weldability ($\text{CE}*{\text{IIW}}$), Brinell-to-UTS, cast-iron $\text{CE}*{\text{cast}}$, HSS $\text{W}*{\text{eq}}$, and Schaeffler equivalents ($\text{Cr}*{\text{eq}}, \text{Ni}_{\text{eq}}$).
+> - Compute steel weldability ($\text{CE}_{\text{IIW}}$), Brinell-to-UTS, cast-iron $\text{CE}_{\text{cast}}$, HSS $\text{W}_{\text{eq}}$, and Schaeffler equivalents ($\text{Cr}_{\text{eq}}, \text{Ni}_{\text{eq}}$).
 > - Classify cast irons, tool steels, stainless steels, copper alloys, and AA aluminum grades by microstructure, magnetism, and heat-treatment response.
 > - Rank lightweight alloys by specific strength ($\sigma_y / \rho$) and equal-load rod mass.
 
@@ -81,13 +81,13 @@ Steel constants: $\rho \approx 7850\text{ kg/m}^3$ ($0.284\text{ lb/in}^3$), $E 
 
 **Cast iron solidification** ($<4.30\%$ hypoeutectic, $>4.30\%$ hypereutectic):
 
-$$\text{CE}*{\text{cast}} = \%\text{C} + \frac{\%\text{Si} + \%\text{P}}{3}, \qquad C*{\text{eut}} = 4.30 - \frac{\%\text{Si} + \%\text{P}}{3}$$
+$$\text{CE}_{\text{cast}} = \%\text{C} + \frac{\%\text{Si} + \%\text{P}}{3}, \qquad C_{\text{eut}} = 4.30 - \frac{\%\text{Si} + \%\text{P}}{3}$$
 
 **HSS tungsten equivalent** and **Schaeffler equivalents** (wt%):
 
 $$\text{W}_{\text{eq}} = \%\text{W} + 2,\%\text{Mo}$$
 
-$$\text{Cr}*{\text{eq}} = \%\text{Cr} + \%\text{Mo} + 1.5,\%\text{Si} + 0.5,\%\text{Nb}, \qquad \text{Ni}*{\text{eq}} = \%\text{Ni} + 30,\%\text{C} + 0.5,\%\text{Mn}$$
+$$\text{Cr}_{\text{eq}} = \%\text{Cr} + \%\text{Mo} + 1.5,\%\text{Si} + 0.5,\%\text{Nb}, \qquad \text{Ni}_{\text{eq}} = \%\text{Ni} + 30,\%\text{C} + 0.5,\%\text{Mn}$$
 
 **Lightweight rod sizing and binary conversion** ($F$ in N, $L$ in m, $\sigma_y$ in Pa, $\rho$ in $\text{kg/m}^3$, $w_i$ in wt%, $A_i$ in g/mol):
 
@@ -147,7 +147,7 @@ $$m = \rho A L = (F \cdot \text{FS} \cdot L)\left(\frac{\rho}{\sigma_y}\right), 
 - **Steel density and modulus invariance:** Changing `1030` to `4340` at fixed geometry keeps weight ($\rho \approx 7850\text{ kg/m}^3$) and stiffness ($E \approx 205\text{ GPa}$) constant.
 - **Hot vs. cold shortness:** Sulfur causes hot shortness (liquid $\text{FeS}$ during hot rolling, cured by $\text{Mn}$); phosphorus causes cold shortness (ambient-temperature brittleness).
 - **Five-digit AISI codes:** In `52100`, the last three digits give carbon ($1.00\%\text{ C}$), never $0.10\%$.
-- **$\text{CE}*{\text{IIW}}$ vs. $\text{CE}*{\text{cast}}$:** Steel welding uses $\text{CE}*{\text{IIW}}$ (cutoffs $0.35\%$, $0.45\%$); cast iron uses $\text{CE}*{\text{cast}}$ (cutoff $4.30\%$).
+- **$\text{CE}_{\text{IIW}}$ vs. $\text{CE}_{\text{cast}}$:** Steel welding uses $\text{CE}_{\text{IIW}}$ (cutoffs $0.35\%$, $0.45\%$); cast iron uses $\text{CE}_{\text{cast}}$ (cutoff $4.30\%$).
 - **Ductile vs. malleable iron:** Ductile (SG) iron is inoculated with $\text{Mg}$/$\text{Ce}$ in the ladle; malleable iron is cast as white iron and annealed in the solid state.
 - **`18-4-1` vs. `18-8`:** `T1` HSS (`18-4-1`) is $18\%\text{ W}, 4\%\text{ Cr}, 1\%\text{ V}$; `304` stainless (`18-8`) is $18\%\text{ Cr}, 8\%\text{ Ni}$.
 - **Copper naming traps:** Commercial bronze (`90Cu-10Zn`) and manganese bronze are brasses; German (nickel) silver contains zero silver.

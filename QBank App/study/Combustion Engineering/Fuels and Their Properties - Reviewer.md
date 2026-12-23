@@ -35,7 +35,7 @@ Full treatment, derivations, and every worked step: [[Fuels and Their Properties
 ![[9.2-09-coal-storage-yard.webp|420]]
 *Coal storage yard with reclaiming equipment. Open piles are compacted and rotated to limit weathering and spontaneous heating. Reading pack §3.1.*
 
-- **Hydrocarbon families**: Paraffins ($\text{C}*n\text{H}*{2n+2}$, saturated chain), olefins ($\text{C}*n\text{H}*{2n}$, unsaturated chain; gum formers), diolefins ($\text{C}*n\text{H}*{2n-2}$), naphthenes ($\text{C}*n\text{H}*{2n}$, saturated ring), aromatics ($\text{C}*n\text{H}*{2n-6}$, benzene ring; high octane, smoky flame), and acetylenes ($\text{C}*n\text{H}*{2n-2}$, triple bond).
+- **Hydrocarbon families**: Paraffins ($\text{C}_n\text{H}_{2n+2}$, saturated chain), olefins ($\text{C}_n\text{H}_{2n}$, unsaturated chain; gum formers), diolefins ($\text{C}_n\text{H}_{2n-2}$), naphthenes ($\text{C}_n\text{H}_{2n}$, saturated ring), aromatics ($\text{C}_n\text{H}_{2n-6}$, benzene ring; high octane, smoky flame), and acetylenes ($\text{C}_n\text{H}_{2n-2}$, triple bond).
 - **Fuel oil grades (ASTM D396)**: No. 1 (kerosene-type distillate), No. 2 (diesel-like distillate), No. 4 (light residual blend), No. 5 (residual), and No. 6 (Bunker C, heavy residual requiring preheat).
 
 ![[5.1-01-crude-oil-fractional-distillation.png|420]]
@@ -93,7 +93,7 @@ Fuel oil hydrogen: $H=26-15SG_{15.6}$ (%), so $Q_L=Q_h-9(H/100)(2442)$ kJ/kg. Pu
 
 **Gas mixtures** ($\bar{v}=R_uT/P$; $R_u=8.314\ \text{kJ/kmol}\cdot\text{K}$; $24.46\ \text{m}^3/\text{kmol}$ at 25 °C, 1 atm):
 
-$$\bar{Q}*{\text{mix}}=\sum y_i M_i Q_i, \qquad Q*{\text{mix}}=\frac{\bar{Q}*{\text{mix}}}{M*{\text{mix}}}\ \text{kJ/kg}, \qquad Q_{\text{mix}}=\frac{\bar{Q}_{\text{mix}}}{\bar{v}}\ \text{kJ/m}^3$$
+$$\bar{Q}_{\text{mix}}=\sum y_i M_i Q_i, \qquad Q_{\text{mix}}=\frac{\bar{Q}_{\text{mix}}}{M_{\text{mix}}}\ \text{kJ/kg}, \qquad Q_{\text{mix}}=\frac{\bar{Q}_{\text{mix}}}{\bar{v}}\ \text{kJ/m}^3$$
 
 **Conversions**: $1\ \text{Btu/lb}=2.326\ \text{kJ/kg}=0.5556\ \text{kcal/kg}$; $1\ \text{kcal/kg}=4.1868\ \text{kJ/kg}$; $1\ \text{Btu/ft}^3=37.26\ \text{kJ/m}^3$; $1\ \text{US gal}=3.785\ \text{L}$; $1\ \text{lb}=0.4536\ \text{kg}$.
 

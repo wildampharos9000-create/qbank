@@ -67,7 +67,7 @@ Full treatment, derivations, and every worked step: [[Tolerances, fits & standar
 ![[tf-04-iso286-fundamental-deviations-and-it-grades.webp|420]]
 *ISO 286 shaft zones `a` to `zc` and IT5 to IT12 widths for $30\text{–}50\ \text{mm}$. (ISO 286-1; Jain Ch. 3).*
 
-**Stack-up and GD&T at MMC:** $$t_{\text{WC}}=\sum_{j=1}^{k}t_j,\qquad t_{\text{RSS}}=\sqrt{\sum_{j=1}^{k}t_j^2},\qquad G=G_{\text{nom}}\pm t$$ $$t_{\text{bonus}}=|\text{Actual}-\text{MMC}|,\qquad t_{\text{total}}=t_{\text{MMC}}+t_{\text{bonus}}$$ $$\text{VC}*{\text{hole}}=H*{\min}-t_{\text{MMC}},\qquad \text{VC}*{\text{shaft}}=S*{\max}+t_{\text{MMC}}$$
+**Stack-up and GD&T at MMC:** $$t_{\text{WC}}=\sum_{j=1}^{k}t_j,\qquad t_{\text{RSS}}=\sqrt{\sum_{j=1}^{k}t_j^2},\qquad G=G_{\text{nom}}\pm t$$ $$t_{\text{bonus}}=|\text{Actual}-\text{MMC}|,\qquad t_{\text{total}}=t_{\text{MMC}}+t_{\text{bonus}}$$ $$\text{VC}_{\text{hole}}=H_{\min}-t_{\text{MMC}},\qquad \text{VC}_{\text{shaft}}=S_{\max}+t_{\text{MMC}}$$
 
 ## 3. Worked answers
 

@@ -81,7 +81,7 @@ $$I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2, \qquad g_{mo}=-\frac{2I_{DSS}}
 
 $$A_{v,\text{inv}}=-\frac{R_f}{R_1}, \qquad A_{v,\text{non-inv}}=1+\frac{R_f}{R_1}, \qquad v_{\text{out,sum}}=-R_f\sum\frac{v_i}{R_i}$$
 
-- Follower: $v_{\text{out}}=v_{\text{in}}$. $\text{CMRR}*{\text{dB}}=20\log*{10}(A_d/A_{cm})$.
+- Follower: $v_{\text{out}}=v_{\text{in}}$. $\text{CMRR}_{\text{dB}}=20\log_{10}(A_d/A_{cm})$.
 
 ### Measuring instruments and plant sensors
 
@@ -135,12 +135,12 @@ $$E=S(T_1-T_0), \qquad R_T=R_0[1+\alpha(T-T_0)], \qquad X=X_{\min}+\frac{I-4\tex
 - (a) Inverting ($R_1=1\text{ k}\Omega,R_f=1\text{ M}\Omega$): $A_v=\boxed{-1000}$, $R_{\text{in}}=\boxed{1\text{ k}\Omega}$
 - (b) Summing ($R_f=1\text{ M}\Omega$, $R_{1,2,3}=250,500,1000\text{ k}\Omega$, $v_{1,2,3}=-3,+3,+2\text{ V}$): $v_{\text{out}}=-[4(-3)+2(3)+1(2)]\text{ V}=\boxed{+4.0\text{ V}}$
 - (c) Non-inverting ($R_1=2\text{ k}\Omega,R_f=18\text{ k}\Omega,v_{\text{in}}=0.5\text{ V}$): $v_{\text{out}}=(1+9)(0.5\text{ V})=\boxed{5.0\text{ V}}$
-- (d) CMRR ($A_d=10,000,A_{cm}=0.2$): $\text{CMRR}=\boxed{50,000}$, $\text{CMRR}*{\text{dB}}=20\log*{10}(50,000)=\boxed{93.98\text{ dB}}$
+- (d) CMRR ($A_d=10,000,A_{cm}=0.2$): $\text{CMRR}=\boxed{50,000}$, $\text{CMRR}_{\text{dB}}=20\log_{10}(50,000)=\boxed{93.98\text{ dB}}$
 
 **6. Number-base conversion and Boolean simplification**
 
 - $213_{10}$ divided by 2 (remainders bottom to top): $\boxed{11010101_2}$
-- Octal $(011)(010)(101)_2=\boxed{325_8}$; Hex $(1101)(0101)*2=\boxed{\text{D}5*{16}}$
+- Octal $(011)(010)(101)_2=\boxed{325_8}$; Hex $(1101)(0101)_2=\boxed{\text{D}5_{16}}$
 - $F=\overline{A+B}+\overline{A}B=\overline{A}\cdot\overline{B}+\overline{A}B=\overline{A}(\overline{B}+B)=\boxed{\overline{A}}$
 
 **7. PMMC shunt, multiplier and Wheatstone bridge** ($V_m=50\text{ mV},I_m=10\text{ mA},I=10\text{ A},V=250\text{ V}$; $P=100\ \Omega,Q=1000\ \Omega,S=452\ \Omega$)

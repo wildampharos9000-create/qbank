@@ -70,7 +70,7 @@ $$\sum F_x = 0, \qquad \sum F_y = 0, \qquad \sum M_O = 0 \quad \text{(2D Method 
 
 ### Space trusses (3D)
 
-$$\mathbf{F}*{AB} = F*{AB},\frac{\mathbf{r}*{AB}}{r*{AB}} = F_{AB}\left(\frac{x_B - x_A}{r_{AB}}\mathbf{i} + \frac{y_B - y_A}{r_{AB}}\mathbf{j} + \frac{z_B - z_A}{r_{AB}}\mathbf{k}\right)$$
+$$\mathbf{F}_{AB} = F_{AB},\frac{\mathbf{r}_{AB}}{r_{AB}} = F_{AB}\left(\frac{x_B - x_A}{r_{AB}}\mathbf{i} + \frac{y_B - y_A}{r_{AB}}\mathbf{j} + \frac{z_B - z_A}{r_{AB}}\mathbf{k}\right)$$
 
 $$\sum F_x = \sum F_y = \sum F_z = 0 \quad \text{(3D joint, } \le 3 \text{ unknowns)}$$
 
@@ -134,7 +134,7 @@ $$W = mg \quad (g = 9.81\text{ m/s}^2), \qquad \text{IMA} = \frac{W}{P} = n_{\te
 
 **6. 3D space truss (Hibbeler Ex. 6.8).** $A(0,0,2)$ with $-4\mathbf{j}\text{ kN}$; $B(0,2,2)$ with $-2\mathbf{k}\text{ kN}$; $C(0,0,0)$, $D(0,2,0)$, $E(2,2,0)\text{ m}$.
 
-- Joint $A$: $\mathbf{u}*{AE} = (2\mathbf{i} + 2\mathbf{j} - 2\mathbf{k})/(2\sqrt{3}) \implies F*{AE} = 0,; F_{AC} = 0,; \boxed{F_{AB} = 4.00\text{ kN (T)}}$
+- Joint $A$: $\mathbf{u}_{AE} = (2\mathbf{i} + 2\mathbf{j} - 2\mathbf{k})/(2\sqrt{3}) \implies F_{AE} = 0,; F_{AC} = 0,; \boxed{F_{AB} = 4.00\text{ kN (T)}}$
 - Joint $B$, $\sum F_x = 0$: $F_{BE}/\sqrt{2} = 0 \implies F_{BE} = 0$.
 - Joint $B$, $\sum F_y = 0$: $-4\text{ kN} + F_{CB}/\sqrt{2} = 0 \implies \boxed{F_{CB} = 5.66\text{ kN (C)}}$[^1]
 - Joint $B$, $\sum F_z = 0$: $-2\text{ kN} - F_{BD} + (5.657\text{ kN})/\sqrt{2} = 0 \implies \boxed{F_{BD} = 2.00\text{ kN (T)}}$[^2]

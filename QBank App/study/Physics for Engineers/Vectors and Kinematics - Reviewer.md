@@ -35,7 +35,7 @@ Full treatment, derivations, and every worked step: [[Vectors and Kinematics]].
 - **Free fall and terminal speed:** Without drag, all bodies accelerate downward at constant $g$, even at the apex ($v_y=0$). In air, drag grows with speed until it balances weight at constant terminal speed.
 - **Projectile motion:** Ideal 2D motion under gravity alone ($a_x=0$, $a_y=-g$) along a downward parabola. Horizontal velocity stays constant; range depends on $V_0$, $\theta$, and $g$, never on mass.
 - **Tangential ($a_t$) and normal ($a_n$) acceleration:** $a_t$ lies along the path and changes speed; $a_n$ points inward toward the center of curvature and changes direction. Uniform circular motion has $a_t=0$ and $a_n\neq 0$.
-- **Relative velocity ($\mathbf{v}_{A/B}$):** Velocity of $A$ measured from translating frame $B$, with $\mathbf{v}*A=\mathbf{v}B+\mathbf{v}{A/B}$ and $\mathbf{v}*{B/A}=-\mathbf{v}_{A/B}$.
+- **Relative velocity ($\mathbf{v}_{A/B}$):** Velocity of $A$ measured from translating frame $B$, with $\mathbf{v}_A=\mathbf{v}B+\mathbf{v}{A/B}$ and $\mathbf{v}_{B/A}=-\mathbf{v}_{A/B}$.
 
 ## 2. Formulas
 
@@ -50,7 +50,7 @@ $$\mathbf{A}=A_x\hat{\mathbf{i}}+A_y\hat{\mathbf{j}}+A_z\hat{\mathbf{k}},\quad A
 
 $$|\mathbf{A}\pm\mathbf{B}|=\sqrt{A^2+B^2\pm 2AB\cos\theta},\quad R_x=\sum A_{ix},\quad R_y=\sum A_{iy},\quad \theta_R=\operatorname{atan2}(R_y,R_x)$$
 
-$$\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z,\quad \operatorname{comp}*{\mathbf{B}}\mathbf{A}=\frac{\mathbf{A}\cdot\mathbf{B}}{|\mathbf{B}|},\quad \operatorname{proj}*{\mathbf{B}}\mathbf{A}=\left(\frac{\mathbf{A}\cdot\mathbf{B}}{|\mathbf{B}|^2}\right)\mathbf{B}$$
+$$\mathbf{A}\cdot\mathbf{B}=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z,\quad \operatorname{comp}_{\mathbf{B}}\mathbf{A}=\frac{\mathbf{A}\cdot\mathbf{B}}{|\mathbf{B}|},\quad \operatorname{proj}_{\mathbf{B}}\mathbf{A}=\left(\frac{\mathbf{A}\cdot\mathbf{B}}{|\mathbf{B}|^2}\right)\mathbf{B}$$
 
 $$\mathbf{A}\times\mathbf{B}=(A_yB_z-A_zB_y)\hat{\mathbf{i}}-(A_xB_z-A_zB_x)\hat{\mathbf{j}}+(A_xB_y-A_yB_x)\hat{\mathbf{k}},\quad |\mathbf{A}\times\mathbf{B}|=AB\sin\theta$$
 
@@ -92,7 +92,7 @@ Angular links ($\theta$ in $\text{rad}$, $N$ in $\text{rpm}$): $s=r\theta$, $v=r
 ![[phys1-2-05-relative-velocity-wind-river.png|420]]
 *Relative velocity triangles: (a) river crossing for minimum time vs. zero drift, and (b) aircraft wind triangle.*
 
-$$\mathbf{v}_A=\mathbf{v}*B+\mathbf{v}*{A/B},\qquad \mathbf{v}*A=\mathbf{v}*{A/W}+\mathbf{v}_W$$
+$$\mathbf{v}_A=\mathbf{v}_B+\mathbf{v}_{A/B},\qquad \mathbf{v}_A=\mathbf{v}_{A/W}+\mathbf{v}_W$$
 
 River (width $W$): minimum time $t_{\min}=W/v_{B/W}$ (drift $v_Wt_{\min}$); zero drift $\sin\phi=v_W/v_{B/W}$ ($v_{B/W}>v_W$), ground speed $\sqrt{v_{B/W}^2-v_W^2}$.
 
@@ -104,7 +104,7 @@ River (width $W$): minimum time $t_{\min}=W/v_{B/W}$ (drift $v_Wt_{\min}$); zero
 - $R_x=+10.091\text{ m}$, $R_y=+37.886\text{ m}\implies R=\sqrt{10.091^2+37.886^2}=\boxed{39.21\text{ m}}$, $\theta_R=\boxed{75.09^\circ}$
 - $D_x=+68.119\text{ m}$, $D_y=-19.189\text{ m}\implies D=\sqrt{68.119^2+(-19.189)^2}=\boxed{70.77\text{ m}}$, $\theta_D=\boxed{-15.73^\circ}$
 
-**2. 3D vector algebra.** $\mathbf{A}=2\hat{\mathbf{i}}+4\hat{\mathbf{j}}+8\hat{\mathbf{k}}\text{ m}$, $\mathbf{B}=-2\hat{\mathbf{i}}+\hat{\mathbf{j}}-4\hat{\mathbf{k}}\text{ m}$, $\mathbf{C}=3\hat{\mathbf{i}}-\hat{\mathbf{j}}+2\hat{\mathbf{k}}\text{ m}$. Find $\hat{\mathbf{u}}*A$, $\theta$, $\operatorname{comp}*{\mathbf{B}}\mathbf{A}$, $\mathbf{A}\times\mathbf{B}$, and $(\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}$.
+**2. 3D vector algebra.** $\mathbf{A}=2\hat{\mathbf{i}}+4\hat{\mathbf{j}}+8\hat{\mathbf{k}}\text{ m}$, $\mathbf{B}=-2\hat{\mathbf{i}}+\hat{\mathbf{j}}-4\hat{\mathbf{k}}\text{ m}$, $\mathbf{C}=3\hat{\mathbf{i}}-\hat{\mathbf{j}}+2\hat{\mathbf{k}}\text{ m}$. Find $\hat{\mathbf{u}}_A$, $\theta$, $\operatorname{comp}_{\mathbf{B}}\mathbf{A}$, $\mathbf{A}\times\mathbf{B}$, and $(\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}$.
 
 - $|\mathbf{A}|=\sqrt{84}\text{ m}$, $|\mathbf{B}|=\sqrt{21}\text{ m}\implies \hat{\mathbf{u}}_A=\mathbf{A}/\sqrt{84}=\boxed{0.218\hat{\mathbf{i}}+0.436\hat{\mathbf{j}}+0.873\hat{\mathbf{k}}}$
 - $\mathbf{A}\cdot\mathbf{B}=-4+4-32=-32\text{ m}^2\implies \theta=\cos^{-1}(-32/42)=\boxed{139.6^\circ}$, $\operatorname{comp}_{\mathbf{B}}\mathbf{A}=-32/\sqrt{21}=\boxed{-6.98\text{ m}}$
@@ -158,7 +158,7 @@ River (width $W$): minimum time $t_{\min}=W/v_{B/W}$ (drift $v_Wt_{\min}$); zero
 - **Vector subtraction and cross-product signs:** $\mathbf{A}-\mathbf{B}\neq\mathbf{B}-\mathbf{A}$, and the $\hat{\mathbf{j}}$ cofactor in $\mathbf{A}\times\mathbf{B}$ carries a minus sign.
 - **Quadrant error in $\tan^{-1}(R_y/R_x)$:** Calculators return $(-90^\circ,+90^\circ)$; add $180^\circ$ whenever $R_x<0$[^5].
 - **Compass bearing vs. math angle:** Standard angles measure CCW from $+x$ East ($v_x=v\cos\theta$), while compass bearings ($\text{N},\theta,\text{E}$) measure CW from $+y$ North ($v_x=v\sin\theta$, $v_y=v\cos\theta$).
-- **Wind "from" vs. "toward":** Aviation wind gives the direction it blows from; flip $180^\circ$ to the toward direction before adding $\mathbf{v}*A=\mathbf{v}*{A/W}+\mathbf{v}_W$.
+- **Wind "from" vs. "toward":** Aviation wind gives the direction it blows from; flip $180^\circ$ to the toward direction before adding $\mathbf{v}_A=\mathbf{v}_{A/W}+\mathbf{v}_W$.
 - **Degree mode in calculus kinematics:** Evaluating $\sin t$ or $\cos t$ in $\mathbf{r}(t)$ requires Radian mode; $\sin(\pi)$ in Degree mode gives $\sin(3.1416^\circ)$ instead of $0$.
 - **Braking past $t_{\text{stop}}$:** Check $t_{\text{stop}}=v_0/|a|$ first; substituting $t>t_{\text{stop}}$ makes brakes drive the body backward.
 - **Distance vs. displacement on reversals:** Solve $v(t)=0$ inside $[t_1,t_2]$ and split the integral before summing path lengths.

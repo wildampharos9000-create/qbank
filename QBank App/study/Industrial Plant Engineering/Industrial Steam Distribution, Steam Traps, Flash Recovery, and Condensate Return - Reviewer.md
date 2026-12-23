@@ -84,21 +84,21 @@ $\dot{m}$ ($\text{kg/s}$), $v$ ($\text{m}^3/\text{kg}$ at $P_{\text{abs}}$), $\r
 
 ### PRV throttling and spray desuperheating
 
-$$h_2 = h_1, \qquad {}^\circ\text{SH} = T_2 - T_{\text{sat}}(P_2), \qquad \dot{m}*w = \dot{m}1,\frac{h_1 - h{\text{out}}}{h*{\text{out}} - h_w}$$
+$$h_2 = h_1, \qquad {}^\circ\text{SH} = T_2 - T_{\text{sat}}(P_2), \qquad \dot{m}_w = \dot{m}1,\frac{h_1 - h{\text{out}}}{h_{\text{out}} - h_w}$$
 
 $h$ ($\text{kJ/kg}$), $h_w \approx h_f(T_w)$, $\dot{m}_{\text{tot}} = \dot{m}_1 + \dot{m}_w$.
 
 ### Condensate loads, trap sizing, and stall
 
-$$m_{\text{wu}} = \frac{m_{\text{pipe}},c_{p,\text{pipe}},(T_{\text{sat}} - T_{\text{init}})}{h_{fg}}, \qquad \dot{m}*{\text{wu}} = \frac{m*{\text{wu}}}{t_{\text{wu}}}, \qquad \dot{m}*{\text{run}} = \frac{3{,}600,\dot{Q}*{\text{loss}}}{h_{fg}}$$
+$$m_{\text{wu}} = \frac{m_{\text{pipe}},c_{p,\text{pipe}},(T_{\text{sat}} - T_{\text{init}})}{h_{fg}}, \qquad \dot{m}_{\text{wu}} = \frac{m_{\text{wu}}}{t_{\text{wu}}}, \qquad \dot{m}_{\text{run}} = \frac{3{,}600,\dot{Q}_{\text{loss}}}{h_{fg}}$$
 
-$$\dot{m}*s = \frac{(1+\varepsilon),m_p,c_p,\Delta T}{t,h*{fg}}, \qquad \dot{m}*{\text{trap}} = \text{SF},\dot{m}*{\text{cond}}, \qquad \Delta P_{\text{trap}} = P_{\text{in}} - P_{\text{back}}$$
+$$\dot{m}_s = \frac{(1+\varepsilon),m_p,c_p,\Delta T}{t,h_{fg}}, \qquad \dot{m}_{\text{trap}} = \text{SF},\dot{m}_{\text{cond}}, \qquad \Delta P_{\text{trap}} = P_{\text{in}} - P_{\text{back}}$$
 
-$m_{\text{pipe}}=wL$ ($\text{kg}$), $c_{p,\text{pipe}}=0.49\ \text{kJ/kg}\cdot{}^\circ\text{C}$ ($0.60$ if stated on board), $t_{\text{wu}},t$ ($\text{h}$), $\dot{Q}*{\text{loss}}$ ($\text{kW}$), $\text{SF}=2.0\text{--}3.0$. $P*{\text{back}}=P_{\text{header}}+\rho_w g h_{\text{lift}}+\Delta P_f$; stalls if $\Delta P_{\text{trap}}\le 0$.
+$m_{\text{pipe}}=wL$ ($\text{kg}$), $c_{p,\text{pipe}}=0.49\ \text{kJ/kg}\cdot{}^\circ\text{C}$ ($0.60$ if stated on board), $t_{\text{wu}},t$ ($\text{h}$), $\dot{Q}_{\text{loss}}$ ($\text{kW}$), $\text{SF}=2.0\text{--}3.0$. $P_{\text{back}}=P_{\text{header}}+\rho_w g h_{\text{lift}}+\Delta P_f$; stalls if $\Delta P_{\text{trap}}\le 0$.
 
 ### Flash steam and flash vessel sizing
 
-$$x_f = \frac{h_{f1}-h_{f2}}{h_{fg2}}, \qquad \dot{m}_f = x_f,\dot{m}_c, \qquad \dot{Q}*f = \dot{m}f,h{fg2}, \qquad D_v = \sqrt{\frac{4,\dot{m}f,v{g2}}{\pi,V*{\text{steam}}}}$$
+$$x_f = \frac{h_{f1}-h_{f2}}{h_{fg2}}, \qquad \dot{m}_f = x_f,\dot{m}_c, \qquad \dot{Q}_f = \dot{m}f,h{fg2}, \qquad D_v = \sqrt{\frac{4,\dot{m}f,v{g2}}{\pi,V_{\text{steam}}}}$$
 
 $h_{f1}$ at $P_1$ abs; $h_{f2},h_{fg2},v_{g2}$ at $P_2$ abs; $V_{\text{steam}}\le 3.0\ \text{m/s}$. Size two-phase return lines for flash velocity ($15\text{--}20\ \text{m/s}$ max).
 
@@ -106,25 +106,25 @@ $h_{f1}$ at $P_1$ abs; $h_{f2},h_{fg2},v_{g2}$ at $P_2$ abs; $V_{\text{steam}}\l
 
 Rule of thumb: every $6\ ^\circ\text{C}$ feedwater rise saves $\approx 1\%$ boiler fuel.
 
-$$\dot{Q}*{\text{save}} = \dot{m}c(h{f,c}-h*{f,\text{makeup}}), \qquad \dot{m}*{\text{fuel,saved}} = \frac{\dot{Q}*{\text{save}}}{\eta_{\text{boiler}},\text{HHV}}$$
+$$\dot{Q}_{\text{save}} = \dot{m}c(h{f,c}-h_{f,\text{makeup}}), \qquad \dot{m}_{\text{fuel,saved}} = \frac{\dot{Q}_{\text{save}}}{\eta_{\text{boiler}},\text{HHV}}$$
 
-$$\text{NPSH}*a = \frac{P*{\text{surf}}-P_{\text{vap}}(T)}{\rho,g} + h_s - h_{f,\text{suction}} \ge \text{NPSH}_r$$
+$$\text{NPSH}_a = \frac{P_{\text{surf}}-P_{\text{vap}}(T)}{\rho,g} + h_s - h_{f,\text{suction}} \ge \text{NPSH}_r$$
 
-$\dot{m}*c$ ($\text{kg/s}$), $\eta*{\text{boiler}}$ (decimal), $\text{HHV}$ ($\text{kJ/kg}$), $P$ ($\text{Pa}$ abs), $\rho$ ($\text{kg/m}^3$ at $T_c$), $h_s$ ($\text{m}$).
+$\dot{m}_c$ ($\text{kg/s}$), $\eta_{\text{boiler}}$ (decimal), $\text{HHV}$ ($\text{kJ/kg}$), $P$ ($\text{Pa}$ abs), $\rho$ ($\text{kg/m}^3$ at $T_c$), $h_s$ ($\text{m}$).
 
 ## 3. Worked answers
 
 **1. Steam header sizing** Given: $\dot{m}=4.5\ \text{kg/s}$ at $1.0\ \text{MPa}$ abs ($v_g=0.19435\ \text{m}^3/\text{kg}$, $\rho=5.1454\ \text{kg/m}^3$), $L_{\text{eq}}=180\ \text{m}$, $f=0.016$, $V=32\ \text{m/s}$; Sch 40 NPS 6 ($168.3$, $t=7.11\ \text{mm}$) vs. NPS 8 ($219.1$, $t=8.18\ \text{mm}$). $\dot{V}=(4.5\ \text{kg/s})(0.19435\ \text{m}^3/\text{kg})=0.8746\ \text{m}^3/\text{s}$ $D_{\text{req}}=\sqrt{4(0.8746)/(\pi\times 32)}=0.18654\ \text{m}=\boxed{186.5\ \text{mm}}$ $D_{i,6}=168.3-2(7.11)=154.08\ \text{mm}$ ($V=46.9\ \text{m/s}$, $\Delta P=105.8\ \text{kPa}$, reject) $D_{i,8}=219.1-2(8.18)=202.74\ \text{mm}\implies\boxed{\text{NPS 8 Sch 40}}$ $V_{\text{act}}=4(0.8746)/[\pi(0.20274)^2]=\boxed{27.1\ \text{m/s}}$ $\Delta P=(0.016)(180/0.20274)(5.1454)(27.09)^2/2=26{,}820\ \text{Pa}=\boxed{26.8\ \text{kPa}}$ ($2.68\%$ of $P_1$)
 
-**2. PRV throttling and desuperheater** Given: $\dot{m}*1=2.5\ \text{kg/s}$ sat. steam at $1.2\ \text{MPa}$ abs ($h_1=2{,}783.77\ \text{kJ/kg}$) to $0.30\ \text{MPa}$ abs ($T*{\text{sat},2}=133.53\ ^\circ\text{C}$, $h(150)=2{,}761.18$, $h(200)=2{,}865.95\ \text{kJ/kg}$); cooled to $145\ ^\circ\text{C}$ ($h_{\text{out}}=2{,}750.33\ \text{kJ/kg}$) using $60\ ^\circ\text{C}$ water ($h_w=251.15\ \text{kJ/kg}$). $T_2=150+\dfrac{2{,}783.77-2{,}761.18}{2{,}865.95-2{,}761.18}(50)=\boxed{160.8\ ^\circ\text{C}}$ (exact: $160.6\ ^\circ\text{C}$) ${}^\circ\text{SH}=160.55-133.53=\boxed{27.0\ ^\circ\text{C}}$ $\dot{m}*w=(2.5\ \text{kg/s})\dfrac{2{,}783.77-2{,}750.33}{2{,}750.33-251.15}=\boxed{0.03345\ \text{kg/s}}=\boxed{120.4\ \text{kg/h}}$ $\dot{m}*{\text{tot}}=2.5+0.03345=\boxed{2.533\ \text{kg/s}}$
+**2. PRV throttling and desuperheater** Given: $\dot{m}_1=2.5\ \text{kg/s}$ sat. steam at $1.2\ \text{MPa}$ abs ($h_1=2{,}783.77\ \text{kJ/kg}$) to $0.30\ \text{MPa}$ abs ($T_{\text{sat},2}=133.53\ ^\circ\text{C}$, $h(150)=2{,}761.18$, $h(200)=2{,}865.95\ \text{kJ/kg}$); cooled to $145\ ^\circ\text{C}$ ($h_{\text{out}}=2{,}750.33\ \text{kJ/kg}$) using $60\ ^\circ\text{C}$ water ($h_w=251.15\ \text{kJ/kg}$). $T_2=150+\dfrac{2{,}783.77-2{,}761.18}{2{,}865.95-2{,}761.18}(50)=\boxed{160.8\ ^\circ\text{C}}$ (exact: $160.6\ ^\circ\text{C}$) ${}^\circ\text{SH}=160.55-133.53=\boxed{27.0\ ^\circ\text{C}}$ $\dot{m}_w=(2.5\ \text{kg/s})\dfrac{2{,}783.77-2{,}750.33}{2{,}750.33-251.15}=\boxed{0.03345\ \text{kg/s}}=\boxed{120.4\ \text{kg/h}}$ $\dot{m}_{\text{tot}}=2.5+0.03345=\boxed{2.533\ \text{kg/s}}$
 
-**3. Pipe warm-up and drip-trap sizing** Given: $120\ \text{m}$ main ($w=16.07\ \text{kg/m}$, $c_p=0.49\ \text{kJ/kg}\cdot{}^\circ\text{C}$), $28\to 158.83\ ^\circ\text{C}$ ($0.60\ \text{MPa}$ abs, $h_{fg}=2{,}085.64\ \text{kJ/kg}$) in $20\ \text{min}$; loss $110\ \text{W/m}$; return $0.15\ \text{MPa}$ abs; $\text{SF}=2.0$. $m_{\text{pipe}}=(120\ \text{m})(16.07\ \text{kg/m})=1{,}928.40\ \text{kg}$ $Q_{\text{wu}}=(1{,}928.40\ \text{kg})(0.49)(158.83-28)=123{,}623.4\ \text{kJ}$ $m_{\text{wu}}=123{,}623.4/2{,}085.64=\boxed{59.3\ \text{kg}}$; $\dot{m}*{\text{wu}}=59.27/(20/60\ \text{h})=\boxed{177.8\ \text{kg/h}}$ $\dot{m}*{\text{run}}=[(110\times 120/1{,}000)\times 3{,}600]/2{,}085.64=\boxed{22.8\ \text{kg/h}}$ $\dot{m}*{\text{trap}}=2.0(177.82\ \text{kg/h})=\boxed{356\ \text{kg/h}}$ at $\Delta P*{\text{trap}}=600-150=\boxed{450\ \text{kPa}}$
+**3. Pipe warm-up and drip-trap sizing** Given: $120\ \text{m}$ main ($w=16.07\ \text{kg/m}$, $c_p=0.49\ \text{kJ/kg}\cdot{}^\circ\text{C}$), $28\to 158.83\ ^\circ\text{C}$ ($0.60\ \text{MPa}$ abs, $h_{fg}=2{,}085.64\ \text{kJ/kg}$) in $20\ \text{min}$; loss $110\ \text{W/m}$; return $0.15\ \text{MPa}$ abs; $\text{SF}=2.0$. $m_{\text{pipe}}=(120\ \text{m})(16.07\ \text{kg/m})=1{,}928.40\ \text{kg}$ $Q_{\text{wu}}=(1{,}928.40\ \text{kg})(0.49)(158.83-28)=123{,}623.4\ \text{kJ}$ $m_{\text{wu}}=123{,}623.4/2{,}085.64=\boxed{59.3\ \text{kg}}$; $\dot{m}_{\text{wu}}=59.27/(20/60\ \text{h})=\boxed{177.8\ \text{kg/h}}$ $\dot{m}_{\text{run}}=[(110\times 120/1{,}000)\times 3{,}600]/2{,}085.64=\boxed{22.8\ \text{kg/h}}$ $\dot{m}_{\text{trap}}=2.0(177.82\ \text{kg/h})=\boxed{356\ \text{kg/h}}$ at $\Delta P_{\text{trap}}=600-150=\boxed{450\ \text{kPa}}$
 
-**4. Batch kettle and coil stall** Given: $2{,}400\ \text{kg}$ ($c_p=3.85\ \text{kJ/kg}\cdot{}^\circ\text{C}$), $25\to 95\ ^\circ\text{C}$ in $45\ \text{min}$, $8\%$ loss, $0.40\ \text{MPa}$ abs ($h_{fg}=2{,}133.33\ \text{kJ/kg}$), $\text{SF}=2.5$. Part load: $P_{\text{in}}=120\ \text{kPa}$ abs, $h_{\text{lift}}=3.5\ \text{m}$ into $101.325\ \text{kPa}$ abs ($\rho_w=960\ \text{kg/m}^3$). $Q_{\text{tot}}=1.08(2{,}400)(3.85)(70)=698{,}544\ \text{kJ}$ $\dot{m}*s=698{,}544/[(45/60)(2{,}133.33)]=\boxed{436.6\ \text{kg/h}}$; $\dot{m}*{\text{trap}}=2.5(436.59)=\boxed{1{,}092\ \text{kg/h}}$ $P_{\text{back}}=101.325+(960)(9.81)(3.5)/1{,}000=134.29\ \text{kPa}$ abs $\Delta P_{\text{trap}}=120.0-134.29=\boxed{-14.3\ \text{kPa}<0\implies\text{stalls}}$
+**4. Batch kettle and coil stall** Given: $2{,}400\ \text{kg}$ ($c_p=3.85\ \text{kJ/kg}\cdot{}^\circ\text{C}$), $25\to 95\ ^\circ\text{C}$ in $45\ \text{min}$, $8\%$ loss, $0.40\ \text{MPa}$ abs ($h_{fg}=2{,}133.33\ \text{kJ/kg}$), $\text{SF}=2.5$. Part load: $P_{\text{in}}=120\ \text{kPa}$ abs, $h_{\text{lift}}=3.5\ \text{m}$ into $101.325\ \text{kPa}$ abs ($\rho_w=960\ \text{kg/m}^3$). $Q_{\text{tot}}=1.08(2{,}400)(3.85)(70)=698{,}544\ \text{kJ}$ $\dot{m}_s=698{,}544/[(45/60)(2{,}133.33)]=\boxed{436.6\ \text{kg/h}}$; $\dot{m}_{\text{trap}}=2.5(436.59)=\boxed{1{,}092\ \text{kg/h}}$ $P_{\text{back}}=101.325+(960)(9.81)(3.5)/1{,}000=134.29\ \text{kPa}$ abs $\Delta P_{\text{trap}}=120.0-134.29=\boxed{-14.3\ \text{kPa}<0\implies\text{stalls}}$
 
-**5. Flash steam and vessel diameter** Given: $\dot{m}*c=3{,}600\ \text{kg/h}$ ($1.0\ \text{kg/s}$) at $1.0\ \text{MPa}$ abs ($h*{f1}=762.68\ \text{kJ/kg}$) to $0.20\ \text{MPa}$ abs ($h_{f2}=504.68$, $h_{fg2}=2{,}201.56\ \text{kJ/kg}$, $v_{g2}=0.88574\ \text{m}^3/\text{kg}$); $V_{\text{steam}}\le 3.0\ \text{m/s}$. $x_f=(762.68-504.68)/2{,}201.56=0.11719=\boxed{11.72\%}$ $\dot{m}*f=(0.11719)(3{,}600)=\boxed{421.9\ \text{kg/h}}$; $\dot{m}*{\text{liq}}=\boxed{3{,}178.1\ \text{kg/h}}$ $\dot{Q}_f=(0.11719\ \text{kg/s})(2{,}201.56\ \text{kJ/kg})=\boxed{258.0\ \text{kW}}$ $D_v=\sqrt{4(0.11719)(0.88574)/(\pi\times 3.0)}=0.2099\ \text{m}=\boxed{210\ \text{mm}}$
+**5. Flash steam and vessel diameter** Given: $\dot{m}_c=3{,}600\ \text{kg/h}$ ($1.0\ \text{kg/s}$) at $1.0\ \text{MPa}$ abs ($h_{f1}=762.68\ \text{kJ/kg}$) to $0.20\ \text{MPa}$ abs ($h_{f2}=504.68$, $h_{fg2}=2{,}201.56\ \text{kJ/kg}$, $v_{g2}=0.88574\ \text{m}^3/\text{kg}$); $V_{\text{steam}}\le 3.0\ \text{m/s}$. $x_f=(762.68-504.68)/2{,}201.56=0.11719=\boxed{11.72\%}$ $\dot{m}_f=(0.11719)(3{,}600)=\boxed{421.9\ \text{kg/h}}$; $\dot{m}_{\text{liq}}=\boxed{3{,}178.1\ \text{kg/h}}$ $\dot{Q}_f=(0.11719\ \text{kg/s})(2{,}201.56\ \text{kJ/kg})=\boxed{258.0\ \text{kW}}$ $D_v=\sqrt{4(0.11719)(0.88574)/(\pi\times 3.0)}=0.2099\ \text{m}=\boxed{210\ \text{mm}}$
 
-**6. Condensate fuel savings and pump NPSH** Given: $\dot{m}*c=4{,}000\ \text{kg/h}$ ($1.1111\ \text{kg/s}$) at $96\ ^\circ\text{C}$ ($h*{f,c}=402.23\ \text{kJ/kg}$, $P_{\text{vap}}=87.77\ \text{kPa}$, $\rho=961.19\ \text{kg/m}^3$) vs. $26\ ^\circ\text{C}$ ($h_{f,\text{makeup}}=109.02\ \text{kJ/kg}$); $6{,}000\ \text{h/yr}$, $\eta_b=0.82$, $\text{HHV}=42{,}500\ \text{kJ/kg}$; vented tank ($101.325\ \text{kPa}$), $h_f=0.45\ \text{m}$, $\text{NPSH}*r=2.0\ \text{m}$. $\dot{Q}*{\text{save}}=(1.1111\ \text{kg/s})(402.23-109.02\ \text{kJ/kg})=\boxed{325.8\ \text{kW}}$ $\dot{m}*{\text{fuel}}=325.79/[(0.82)(42{,}500)]=0.009348\ \text{kg/s}=33.65\ \text{kg/h}$ $\text{Annual fuel saved}=(33.65\ \text{kg/h})(6{,}000\ \text{h/yr})/1{,}000=\boxed{201.9\ \text{metric tons/yr}}$ $h*{\text{margin}}=(101.325-87.77)\times 10^3/[(961.19)(9.81)]=1.4375\ \text{m}$ $h_{s,\min}=2.00+0.45-1.4375=\boxed{1.01\ \text{m}}$ ($\boxed{1.51\ \text{m}}$ with $0.50\ \text{m}$ margin)
+**6. Condensate fuel savings and pump NPSH** Given: $\dot{m}_c=4{,}000\ \text{kg/h}$ ($1.1111\ \text{kg/s}$) at $96\ ^\circ\text{C}$ ($h_{f,c}=402.23\ \text{kJ/kg}$, $P_{\text{vap}}=87.77\ \text{kPa}$, $\rho=961.19\ \text{kg/m}^3$) vs. $26\ ^\circ\text{C}$ ($h_{f,\text{makeup}}=109.02\ \text{kJ/kg}$); $6{,}000\ \text{h/yr}$, $\eta_b=0.82$, $\text{HHV}=42{,}500\ \text{kJ/kg}$; vented tank ($101.325\ \text{kPa}$), $h_f=0.45\ \text{m}$, $\text{NPSH}_r=2.0\ \text{m}$. $\dot{Q}_{\text{save}}=(1.1111\ \text{kg/s})(402.23-109.02\ \text{kJ/kg})=\boxed{325.8\ \text{kW}}$ $\dot{m}_{\text{fuel}}=325.79/[(0.82)(42{,}500)]=0.009348\ \text{kg/s}=33.65\ \text{kg/h}$ $\text{Annual fuel saved}=(33.65\ \text{kg/h})(6{,}000\ \text{h/yr})/1{,}000=\boxed{201.9\ \text{metric tons/yr}}$ $h_{\text{margin}}=(101.325-87.77)\times 10^3/[(961.19)(9.81)]=1.4375\ \text{m}$ $h_{s,\min}=2.00+0.45-1.4375=\boxed{1.01\ \text{m}}$ ($\boxed{1.51\ \text{m}}$ with $0.50\ \text{m}$ margin)
 
 ## 4. Traps
 
@@ -132,7 +132,7 @@ $\dot{m}*c$ ($\text{kg/s}$), $\eta*{\text{boiler}}$ (decimal), $\text{HHV}$ ($\t
 2. **Wrong $h_{fg}$ in flash fraction:** Always divide by downstream $h_{fg2}$ at $P_2$, never $h_{fg1}$.
 3. **PRV outlet state:** Throttling dry saturated steam below $\approx 3.0\ \text{MPa}$ superheats it ($h_2=h_1>h_{g2}$).
 4. **Pipe OD vs. inside diameter:** Continuity and Darcy-Weisbach use $D_i=\text{OD}-2t$, never OD.
-5. **Boiler efficiency in fuel savings:** Divide $\dot{Q}*{\text{save}}$ by $\eta*{\text{boiler}}$ to get fuel input saved.
+5. **Boiler efficiency in fuel savings:** Divide $\dot{Q}_{\text{save}}$ by $\eta_{\text{boiler}}$ to get fuel input saved.
 6. **Using $h_g$ instead of $h_{fg}$:** Condensing steam releases latent heat $h_{fg}$ only.
 7. **Steel $c_p$ convention:** Modern handbooks use $0.49\ \text{kJ/kg}\cdot{}^\circ\text{C}$; use $0.60\ \text{kJ/kg}\cdot{}^\circ\text{C}$ if stated on a board stem.
 8. **Concentric reducers:** They dam condensate; specify eccentric reducers flat on bottom.

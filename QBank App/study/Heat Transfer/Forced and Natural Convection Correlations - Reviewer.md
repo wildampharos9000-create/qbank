@@ -25,7 +25,7 @@ Full treatment, derivations, and every worked step: [[Forced and Natural Convect
 ## 1. Terms
 
 - **Convection:** Heat transfer between a solid wall and a moving liquid or gas, combining molecular conduction across the stationary wall layer (no-slip condition) with bulk advection.
-- **Convection coefficient ($h$):** Ratio $h = -k_f(\partial T/\partial y)*{y=0}/(T_s-T*\infty)$ in $\text{W/(m}^2\cdot\text{K)}$. Depends on flow regime, geometry, roughness, and fluid properties; higher viscosity lowers $Re$ and $Gr$, decreasing $h$.
+- **Convection coefficient ($h$):** Ratio $h = -k_f(\partial T/\partial y)_{y=0}/(T_s-T_\infty)$ in $\text{W/(m}^2\cdot\text{K)}$. Depends on flow regime, geometry, roughness, and fluid properties; higher viscosity lowers $Re$ and $Gr$, decreasing $h$.
 - **Forced vs. natural convection:** Forced flow is driven by a pump, fan, or wind ($Re$ governs). Natural (free) convection is driven by gravity-induced buoyancy ($Gr$ and $Ra$ govern).
 - **Nusselt number ($Nu = hL_c/k_f$):** Convective divided by conductive heat transfer across fluid layer $L_c$; $Nu=1$ is pure conduction. Uses fluid $k_f$, whereas Biot ($Bi=hL_c/k_s$) uses solid $k_s$.
 - **Prandtl number ($Pr = \nu/\alpha = \mu c_p/k_f$):** Ratio of momentum to thermal diffusivity; laminar flat-plate scaling $\delta/\delta_t \approx Pr^{1/3}$ gives $\delta_t \gg \delta$ for liquid metals ($Pr \ll 1$), $\delta_t \approx \delta$ for gases ($Pr \approx 0.7\text{ to }1$), and $\delta_t \ll \delta$ for water or oils ($Pr \gg 1$).
@@ -92,7 +92,7 @@ $$Nu=\frac{hL_c}{k_f},\quad Re=\frac{VL_c}{\nu}=\frac{4\dot{m}}{\pi D\mu},\quad 
 - Holman air ($1\ \text{atm}$, $h$ in $\text{W/(m}^2\cdot\text{K)}$): vertical $1.42(\Delta T/L)^{1/4}$ or $1.31\Delta T^{1/3}$; horiz. cyl $1.32(\Delta T/D)^{1/4}$ or $1.24\Delta T^{1/3}$; hot-up $1.32(\Delta T/L)^{1/4}$ or $1.52\Delta T^{1/3}$; hot-down $0.59(\Delta T/L)^{1/4}$.
 - Enclosures: $\dot{Q}=k,Nu,A(T_1-T_2)/L$; heated from above $Nu=1$; from below $Nu=1$ until $Ra_L>1708$; vertical cavity $Nu=0.22[Pr/(0.2+Pr)\cdot Ra_L]^{0.28}(H/L)^{-1/4}$.
 - Mixed ($0.1\le Gr_L/Re_L^2\le 10$): $Nu_{\text{comb}}=(Nu_{\text{forced}}^n\pm Nu_{\text{natural}}^n)^{1/n}$ ($+$ assisting/crossflow, $-$ opposing; $n=3$ vertical).
-- Parallel radiation: $\dot{Q}*{\text{total}}=\dot{Q}*{\text{conv}}+\varepsilon\sigma A_s(T_s^4-T_{\text{surr}}^4)$, $\sigma=5.67\times 10^{-8}\ \text{W/(m}^2\cdot\text{K}^4)$.
+- Parallel radiation: $\dot{Q}_{\text{total}}=\dot{Q}_{\text{conv}}+\varepsilon\sigma A_s(T_s^4-T_{\text{surr}}^4)$, $\sigma=5.67\times 10^{-8}\ \text{W/(m}^2\cdot\text{K}^4)$.
 
 ![[conv-08-mixed-convection-map.webp|420]]
 *Richardson number ($Gr_L/Re_L^2$) regime map for forced, mixed, and natural convection.*
@@ -118,7 +118,7 @@ $$Nu=\frac{hL_c}{k_f},\quad Re=\frac{VL_c}{\nu}=\frac{4\dot{m}}{\pi D\mu},\quad 
 
 - $T_b=40{}^\circ\text{C}$: $\rho=992.1\ \text{kg/m}^3$, $c_p=4{,}179\ \text{J/(kg}\cdot\text{K)}$, $k=0.631\ \text{W/(m}\cdot\text{K)}$, $\nu=0.658\times 10^{-6}\ \text{m}^2/\text{s}$, $Pr=4.32$.
 - $\dot{V}=1.667\times 10^{-4}\ \text{m}^3/\text{s}$, $\dot{m}=0.1653\ \text{kg/s}\Rightarrow \dot{Q}=(0.1653)(4{,}179)(50)=\boxed{34.6\ \text{kW}}$.
-- $q''*s=34{,}550/[\pi(0.03)(5)]=73{,}320\ \text{W/m}^2$; $V*{\text{avg}}=\dot{V}/(\pi D^2/4)=0.2358\ \text{m/s}$.
+- $q''_s=34{,}550/[\pi(0.03)(5)]=73{,}320\ \text{W/m}^2$; $V_{\text{avg}}=\dot{V}/(\pi D^2/4)=0.2358\ \text{m/s}$.
 - $Re_D=(0.2358)(0.03)/(0.658\times 10^{-6})=10{,}750$ (turbulent); $Nu_D=0.023(10{,}750)^{0.8}(4.32)^{0.4}=69.4$.
 - $h=(69.4)(0.631)/0.03=1{,}459\ \text{W/(m}^2\cdot\text{K)}\Rightarrow T_{s,\text{exit}}=65+73{,}320/1{,}459=\boxed{115.3{}^\circ\text{C}}$.
 
@@ -129,14 +129,14 @@ $$Nu=\frac{hL_c}{k_f},\quad Re=\frac{VL_c}{\nu}=\frac{4\dot{m}}{\pi D\mu},\quad 
 - $Gz=(0.02/4)(14.62)(2962)=216.5\Rightarrow Nu_D=3.66+0.065(216.5)/[1+0.04(216.5)^{2/3}]=9.42$.
 - $h_{\text{dev}}=9.42(0.1444)/0.02=\boxed{68.0\ \text{W/(m}^2\cdot\text{K)}}$.
 
-**5. Horizontal pipe natural convection and radiation (Çengel Ex. 14-1):** $L=6\ \text{m}$, $D=0.08\ \text{m}$ pipe at $70{}^\circ\text{C}$, $\varepsilon=0.80$, in $20{}^\circ\text{C}$ room air. Find $\dot{Q}*{\text{nat}}$, $\dot{Q}*{\text{rad}}$, and $\dot{Q}_{\text{total}}$.
+**5. Horizontal pipe natural convection and radiation (Çengel Ex. 14-1):** $L=6\ \text{m}$, $D=0.08\ \text{m}$ pipe at $70{}^\circ\text{C}$, $\varepsilon=0.80$, in $20{}^\circ\text{C}$ room air. Find $\dot{Q}_{\text{nat}}$, $\dot{Q}_{\text{rad}}$, and $\dot{Q}_{\text{total}}$.
 
 - $T_f=45{}^\circ\text{C}=318.15\ \text{K}$, $\beta=3.143\times 10^{-3}\ \text{K}^{-1}$, $k=0.02699\ \text{W/(m}\cdot\text{K)}$, $\nu=1.749\times 10^{-5}\ \text{m}^2/\text{s}$, $Pr=0.7241$.
 - $Ra_D=[(9.81)(3.143\times 10^{-3})(50)(0.08)^3/(1.749\times 10^{-5})^2](http://0.7241)=1.869\times 10^6$.
 - Churchill-Chu: $Nu_D={0.60+0.387(1.869\times 10^6)^{1/6}/[1+(0.559/0.7241)^{9/16}]^{8/27}}^2=17.40$.
 - $h=(17.40)(0.02699)/0.08=5.87\ \text{W/(m}^2\cdot\text{K)}$; $A_s=\pi(0.08)(6)=1.508\ \text{m}^2$.
 - $\dot{Q}_{\text{nat}}=(5.87)(1.508)(50)=\boxed{443\ \text{W}}$ (Holman check: $h=1.32(50/0.08)^{1/4}=6.60\ \text{W/(m}^2\cdot\text{K)}$).
-- $\dot{Q}*{\text{rad}}=(0.80)(5.67\times 10^{-8})(1.508)(343.15^4-293.15^4)=\boxed{443\ \text{W}}\Rightarrow \dot{Q}*{\text{total}}=\boxed{886\ \text{W}}$.
+- $\dot{Q}_{\text{rad}}=(0.80)(5.67\times 10^{-8})(1.508)(343.15^4-293.15^4)=\boxed{443\ \text{W}}\Rightarrow \dot{Q}_{\text{total}}=\boxed{886\ \text{W}}$.
 
 ## 4. Traps
 

@@ -79,7 +79,7 @@ $$d=\frac{c,\Delta t}{2}, \quad c\approx331.3+0.606,T, \quad f=\frac{Z,W_s}{\tex
 ![[sensors-cond-05-inamp-filter.webp|420]]
 *Three-op-amp In-Amp and Butterworth roll-off ($n=1,2,4$). Bolton Ch. 3; Alciatore & Histand Ch. 5, 8.*
 
-$$G=\left(1+\frac{2R_1}{R_G}\right)\frac{R_3}{R_2}, \quad \text{CMRR}*{\text{dB}}=20\log*{10}!\left(\frac{A_d}{A_{\text{cm}}}\right), \quad V_{\text{err,cm}}=\frac{G}{10^{\text{CMRR}*{\text{dB}}/20}}V*{\text{cm}}$$
+$$G=\left(1+\frac{2R_1}{R_G}\right)\frac{R_3}{R_2}, \quad \text{CMRR}_{\text{dB}}=20\log_{10}!\left(\frac{A_d}{A_{\text{cm}}}\right), \quad V_{\text{err,cm}}=\frac{G}{10^{\text{CMRR}_{\text{dB}}/20}}V_{\text{cm}}$$
 
 $$|H(f)|=\frac{1}{\sqrt{1+(f/f_c)^{2n}}}, \quad f_c=\frac{1}{2\pi RC}, \quad x=x_{\min}+\frac{I-4}{16}(x_{\max}-x_{\min})$$
 
@@ -91,7 +91,7 @@ $$|H(f)|=\frac{1}{\sqrt{1+(f/f_c)^{2n}}}, \quad f_c=\frac{1}{2\pi RC}, \quad x=x
 
 $$f_{\text{alias}}=|f_{\text{sig}}-kf_s|;\bigl(k=\operatorname{round}(f_{\text{sig}}/f_s)\bigr), \quad \Delta V=\frac{V_{\text{ref}}}{2^n}, \quad e_{q,\text{rms}}=\frac{\Delta V}{\sqrt{12}}$$
 
-$$\text{SQNR}*{\text{dB}}=6.02n+1.76, \quad \text{ENOB}=\frac{\text{SINAD}*{\text{dB}}-1.76}{6.02}, \quad \Delta n=\frac{1}{2}\log_2(\text{OSR})$$
+$$\text{SQNR}_{\text{dB}}=6.02n+1.76, \quad \text{ENOB}=\frac{\text{SINAD}_{\text{dB}}-1.76}{6.02}, \quad \Delta n=\frac{1}{2}\log_2(\text{OSR})$$
 
 ## 3. Worked answers
 

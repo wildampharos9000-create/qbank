@@ -34,7 +34,7 @@ Full treatment, derivations, and all worked steps: [[Equations of State; Ideal a
 - **Pseudo-reduced specific volume ($v_R$):** Specific volume normalized by $RT_{\text{cr}}/P_{\text{cr}}$ (not by $v_{\text{cr}}$) so $P_R$ or $T_R$ can be read from the compressibility chart without iteration.
 - **Gravimetric vs. molar/volumetric analysis:** Gravimetric analysis lists mass fractions ($\text{mf}_i = m_i/m_m$). Molar or volumetric analysis lists mole fractions ($y_i = N_i/N_m$), which equal volume and pressure fractions for ideal-gas mixtures.
 - **Dalton's vs. Amagat's law:** Dalton's law sums component pressures evaluated at $(T_m, V_m)$; Amagat's law sums component volumes evaluated at $(T_m, P_m)$. Both are exact for ideal gases.
-- **Kay's rule:** Treats a real-gas mixture as a pseudopure gas using mole-weighted pseudocritical properties $P'*{\text{cr},m}$ and $T'*{\text{cr},m}$ (accuracy about $10\%$).
+- **Kay's rule:** Treats a real-gas mixture as a pseudopure gas using mole-weighted pseudocritical properties $P'_{\text{cr},m}$ and $T'_{\text{cr},m}$ (accuracy about $10\%$).
 
 | Classical law | Held constant | Relation (fixed mass) |
 | :---- | :---- | :---- |
@@ -90,9 +90,9 @@ $$\text{mf}_i = \frac{m_i}{m_m} = y_i \frac{M_i}{M_m} \qquad y_i = \frac{N_i}{N_
 
 $$M_m = \frac{m_m}{N_m} = \sum y_i M_i = \frac{1}{\sum (\text{mf}_i/M_i)} \qquad R_m = \frac{R_u}{M_m} = \sum \text{mf}_i R_i$$
 
-$$c_{p,m} = \sum \text{mf}*i c*{p,i} \qquad c_{v,m} = \sum \text{mf}*i c*{v,i} \qquad k_m = \frac{c_{p,m}}{c_{v,m}}$$
+$$c_{p,m} = \sum \text{mf}_i c_{p,i} \qquad c_{v,m} = \sum \text{mf}_i c_{v,i} \qquad k_m = \frac{c_{p,m}}{c_{v,m}}$$
 
-Real-gas mixtures: $Z_m = \sum y_i Z_i$; Kay's rule: $P'*{\text{cr},m} = \sum y_i P*{\text{cr},i}$ and $T'*{\text{cr},m} = \sum y_i T*{\text{cr},i}$. Entropy of mixing: $\Delta S_{\text{mix}} = -R_u \sum N_i \ln y_i > 0$.
+Real-gas mixtures: $Z_m = \sum y_i Z_i$; Kay's rule: $P'_{\text{cr},m} = \sum y_i P_{\text{cr},i}$ and $T'_{\text{cr},m} = \sum y_i T_{\text{cr},i}$. Entropy of mixing: $\Delta S_{\text{mix}} = -R_u \sum N_i \ln y_i > 0$.
 
 ![[1.4-05-gas-mixtures.png|420]]
 *Left: Dalton's additive pressures vs. Amagat's additive volumes. Right: mass vs. mole fractions for $\text{O}_2, \text{N}_2, \text{CH}_4$. From Çengel Example 13-1.*
@@ -109,9 +109,9 @@ Real-gas mixtures: $Z_m = \sum y_i Z_i$; Kay's rule: $P'*{\text{cr},m} = \sum y_
 
 **5. Nitrogen pressure via EOS (actual $= 10{,}000\ \text{kPa}$).** Given: $T = 175\ \text{K}$, $v = 0.00375\ \text{m}^3/\text{kg}$, $R = 0.2968\ \text{kPa}\cdot\text{m}^3/(\text{kg}\cdot\text{K})$, $T_{\text{cr}} = 126.2\ \text{K}$, $P_{\text{cr}} = 3390\ \text{kPa}$. $P_{\text{ideal}} = (0.2968)(175)/0.00375 = \boxed{13{,}851\ \text{kPa}\ (+38.5\%)}$ $a = 27(0.2968)^2(126.2)^2/(64 \cdot 3390) = 0.17459$, $b = (0.2968)(126.2)/(8 \cdot 3390) = 0.001381$ $P_{\text{vdW}} = \dfrac{(0.2968)(175)}{0.00375 - 0.001381} - \dfrac{0.17459}{(0.00375)^2} = \boxed{9510\ \text{kPa}\ (-4.9\%)}$ (Redlich-Kwong gives $P = 10{,}088\ \text{kPa}$, $+0.88\%$.)
 
-**6. Partial pressure and $c_{p,m}, c_{v,m}, k_m$ from gravimetric analysis.** Given: $35\%\ \text{CO}*2$ ($M = 44$, $c_p = 0.846$, $c_v = 0.657$) and $65\%\ \text{N}2$ ($M = 28$, $c_p = 1.039$, $c_v = 0.743$) by mass at $P_m = 101\ \text{kPaa}$. Basis: $1\ \text{kg}$. $N{\text{CO}2} = 0.35/44 = 0.007955\ \text{kmol}$, $N{\text{N}2} = 0.65/28 = 0.023214\ \text{kmol}$, $N_m = 0.031169\ \text{kmol}$ $y{\text{CO}2} = 0.007955/0.031169 = 0.2552 \implies P{\text{CO}2} = (0.2552)(101) = \boxed{25.78\ \text{kPaa}}$ $M_m = 1/0.031169 = \boxed{32.08\ \text{kg/kmol}}$, $R_m = 8.31447/32.083 = \boxed{0.2592\ \text{kJ}/(\text{kg}\cdot\text{K})}$ $c{p,m} = 0.35(0.846) + 0.65(1.039) = \boxed{0.9715\ \text{kJ}/(\text{kg}\cdot\text{K})}$ $c*{v,m} = 0.35(0.657) + 0.65(0.743) = \boxed{0.7129\ \text{kJ}/(\text{kg}\cdot\text{K})}$, $k_m = 0.9715/0.7129 = \boxed{1.363}$
+**6. Partial pressure and $c_{p,m}, c_{v,m}, k_m$ from gravimetric analysis.** Given: $35\%\ \text{CO}_2$ ($M = 44$, $c_p = 0.846$, $c_v = 0.657$) and $65\%\ \text{N}2$ ($M = 28$, $c_p = 1.039$, $c_v = 0.743$) by mass at $P_m = 101\ \text{kPaa}$. Basis: $1\ \text{kg}$. $N{\text{CO}2} = 0.35/44 = 0.007955\ \text{kmol}$, $N{\text{N}2} = 0.65/28 = 0.023214\ \text{kmol}$, $N_m = 0.031169\ \text{kmol}$ $y{\text{CO}2} = 0.007955/0.031169 = 0.2552 \implies P{\text{CO}2} = (0.2552)(101) = \boxed{25.78\ \text{kPaa}}$ $M_m = 1/0.031169 = \boxed{32.08\ \text{kg/kmol}}$, $R_m = 8.31447/32.083 = \boxed{0.2592\ \text{kJ}/(\text{kg}\cdot\text{K})}$ $c{p,m} = 0.35(0.846) + 0.65(1.039) = \boxed{0.9715\ \text{kJ}/(\text{kg}\cdot\text{K})}$ $c_{v,m} = 0.35(0.657) + 0.65(0.743) = \boxed{0.7129\ \text{kJ}/(\text{kg}\cdot\text{K})}$, $k_m = 0.9715/0.7129 = \boxed{1.363}$
 
-**7. Real-gas mixture volume (Kay's rule and Amagat's law).** Given: $2\ \text{kmol}\ \text{N}*2$ ($T*{\text{cr}} = 126.2\ \text{K}$, $P_{\text{cr}} = 3.39\ \text{MPa}$) and $6\ \text{kmol}\ \text{CO}*2$ ($T*{\text{cr}} = 304.2\ \text{K}$, $P_{\text{cr}} = 7.39\ \text{MPa}$) at $300\ \text{K}$ and $15\ \text{MPa}$. $y_{\text{N}*2} = 0.25$, $y*{\text{CO}*2} = 0.75$, $N_m = 8\ \text{kmol}$ $V*{\text{ideal}} = (8)(8.314)(300)/15{,}000 = \boxed{1.330\ \text{m}^3}$ Kay: $T'*{\text{cr},m} = 259.7\ \text{K}$, $P'*{\text{cr},m} = 6.39\ \text{MPa}$, $T_R = 1.16$, $P_R = 2.35 \implies Z_m \approx 0.49$, $V_m = \boxed{0.652\ \text{m}^3}$ Amagat: $Z_{\text{N}*2} \approx 1.02$, $Z*{\text{CO}_2} \approx 0.30 \implies Z_m = 0.25(1.02) + 0.75(0.30) = 0.48$, $V_m = \boxed{0.639\ \text{m}^3}$
+**7. Real-gas mixture volume (Kay's rule and Amagat's law).** Given: $2\ \text{kmol}\ \text{N}_2$ ($T_{\text{cr}} = 126.2\ \text{K}$, $P_{\text{cr}} = 3.39\ \text{MPa}$) and $6\ \text{kmol}\ \text{CO}_2$ ($T_{\text{cr}} = 304.2\ \text{K}$, $P_{\text{cr}} = 7.39\ \text{MPa}$) at $300\ \text{K}$ and $15\ \text{MPa}$. $y_{\text{N}_2} = 0.25$, $y_{\text{CO}_2} = 0.75$, $N_m = 8\ \text{kmol}$ $V_{\text{ideal}} = (8)(8.314)(300)/15{,}000 = \boxed{1.330\ \text{m}^3}$ Kay: $T'_{\text{cr},m} = 259.7\ \text{K}$, $P'_{\text{cr},m} = 6.39\ \text{MPa}$, $T_R = 1.16$, $P_R = 2.35 \implies Z_m \approx 0.49$, $V_m = \boxed{0.652\ \text{m}^3}$ Amagat: $Z_{\text{N}_2} \approx 1.02$, $Z_{\text{CO}_2} \approx 0.30 \implies Z_m = 0.25(1.02) + 0.75(0.30) = 0.48$, $V_m = \boxed{0.639\ \text{m}^3}$
 
 ## 4. Traps
 

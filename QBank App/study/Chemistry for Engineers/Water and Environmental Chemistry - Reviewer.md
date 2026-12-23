@@ -16,7 +16,7 @@ tags:
 > [!abstract] What this lesson asks for
 > - Partition water hardness into temporary (CH) and permanent (NCH) fractions in $\text{mg/L as CaCO}_3$.
 > - Size lime-soda doses, sodium-zeolite cycles, boiler blowdown rates, and oxygen scavengers.
-> - Compute $\text{BOD}*5$, ultimate BOD ($L_0$), and Streeter-Phelps critical oxygen deficit ($D_c$, $\text{DO}*{\min}$).
+> - Compute $\text{BOD}_5$, ultimate BOD ($L_0$), and Streeter-Phelps critical oxygen deficit ($D_c$, $\text{DO}_{\min}$).
 > - Distinguish aeration from deaeration, $\text{BOD}_5$ from $\text{COD}$, and smog $\text{O}_3$ from stratospheric $\text{O}_3$.
 > - Compute wet-limestone $\text{SO}_2$ scrubbing loads, gypsum output, and $\text{CO}_2\text{e}$ footprints.
 > - Recall core RA 8749 limits and hazardous waste terms.
@@ -37,7 +37,7 @@ Full treatment: [[Water and Environmental Chemistry]].
 - **Demineralization and RO:** Two-bed resin ($\text{H}^+$ + $\text{OH}^-$) removes all ions. RO applies $\Delta P > \Pi$ across a membrane, rejecting $95\text{–}99\%$ of ions and silica.
 - **Aeration vs. deaeration:** Aeration strips $\text{CO}_2/\text{H}_2\text{S}$ from raw water while adding $\text{O}_2$. Thermal deaeration heats feedwater to cut $\text{O}_2 \le 7\text{ ppb}$.
 - **Boiler failures:** *Foaming* is surface froth (high TDS, oil, alkalinity); *priming* carries water slugs into steam; *caustic embrittlement* is intergranular SCC from concentrated $\text{NaOH}$.
-- **DO and deficit ($D$):** Dissolved $\text{O}*2$ ($\text{DO}*{\text{sat}} \approx 9.09\text{ mg/L}$ at $20\ ^\circ\text{C}$, $7.56\text{ mg/L}$ at $30\ ^\circ\text{C}$); deficit $D = \text{DO}_{\text{sat}} - \text{DO}$.
+- **DO and deficit ($D$):** Dissolved $\text{O}_2$ ($\text{DO}_{\text{sat}} \approx 9.09\text{ mg/L}$ at $20\ ^\circ\text{C}$, $7.56\text{ mg/L}$ at $30\ ^\circ\text{C}$); deficit $D = \text{DO}_{\text{sat}} - \text{DO}$.
 - **$\text{BOD}_5$ vs. $\text{COD}$:** $\text{BOD}_5$ measures biodegradable organics ($5\text{ d}$, $20\ ^\circ\text{C}$, dark). $\text{COD}$ uses boiling $\text{K}_2\text{Cr}_2\text{O}_7/\text{H}_2\text{SO}_4$ ($2\text{ h}$) for biodegradable and most recalcitrant organics ($\text{COD} \ge \text{BOD}_5$).
 - **Biosolids and leachate:** Biosolids are stabilized biological treatment solids. Leachate is polluted liquid percolating through landfill waste.
 - **Dry air:** $78.08\%\ \text{N}_2$, $20.95\%\ \text{O}_2$, $0.93\%\ \text{Ar}$, $0.04\%\ \text{CO}_2$ by volume.
@@ -50,21 +50,21 @@ Full treatment: [[Water and Environmental Chemistry]].
 
 ## 2. Formulas
 
-**$\text{CaCO}_3$ equivalents and hardness** ($EW_{\text{CaCO}*3}=50.045\text{ g/eq}$, board rounding $50$): $$\text{meq/L}=\frac{C*{\text{ion}}}{M/z},\quad C_{\text{as CaCO}_3}=(\text{meq/L})\times50.045$$ $$\text{TH}=\text{Ca}^{2+}+\text{Mg}^{2+},\quad \text{CH}=\min(\text{TH},\text{Alk}),\quad \text{NCH}=\max(0,\text{TH}-\text{CH})$$ Factors to $\text{CaCO}_3$: $\text{Ca}^{2+}=2.497$, $\text{Mg}^{2+}=4.118$, $\text{HCO}_3^-=0.820$, $\text{CO}_2=2.274$.
+**$\text{CaCO}_3$ equivalents and hardness** ($EW_{\text{CaCO}_3}=50.045\text{ g/eq}$, board rounding $50$): $$\text{meq/L}=\frac{C_{\text{ion}}}{M/z},\quad C_{\text{as CaCO}_3}=(\text{meq/L})\times50.045$$ $$\text{TH}=\text{Ca}^{2+}+\text{Mg}^{2+},\quad \text{CH}=\min(\text{TH},\text{Alk}),\quad \text{NCH}=\max(0,\text{TH}-\text{CH})$$ Factors to $\text{CaCO}_3$: $\text{Ca}^{2+}=2.497$, $\text{Mg}^{2+}=4.118$, $\text{HCO}_3^-=0.820$, $\text{CO}_2=2.274$.
 
-**Lime-soda and fouling** ($EW$: $\text{Ca(OH)}_2=37.047$, $\text{Na}*2\text{CO}3=52.995$, $\text{CO}2=22.005\text{ mg/meq}$; divide by purity for commercial mass): $$\text{Lime}=[\text{CO}2]+[\text{Alk}]+[\text{Mg}^{2+}],\quad \text{Soda}=[\text{NCH}],\quad \frac{1}{U{\text{fouled}}}=\frac{1}{U{\text{clean}}}+\frac{\delta{\text{scale}}}{k*{\text{scale}}}$$
+**Lime-soda and fouling** ($EW$: $\text{Ca(OH)}_2=37.047$, $\text{Na}_2\text{CO}3=52.995$, $\text{CO}2=22.005\text{ mg/meq}$; divide by purity for commercial mass): $$\text{Lime}=[\text{CO}2]+[\text{Alk}]+[\text{Mg}^{2+}],\quad \text{Soda}=[\text{NCH}],\quad \frac{1}{U{\text{fouled}}}=\frac{1}{U{\text{clean}}}+\frac{\delta{\text{scale}}}{k_{\text{scale}}}$$
 
 **Boiler blowdown and scavengers** ($S,B,F$ in $\text{kg/h}$; $C_F,C_B$ in $\text{mg/L}$; $C_S=0$): $$\text{COC}=\frac{C_B}{C_F}=\frac{F}{B},\quad \%B=\frac{C_F}{C_B}\times100\%,\quad B=S\frac{C_F}{C_B-C_F},\quad F=S+B$$ Scavengers: $\text{Na}_2\text{SO}_3$ uses $7.878\text{ mg/mg O}_2$ (adds TDS); $\text{N}_2\text{H}_4$ uses $1.00\text{ mg/mg O}_2$ (zero TDS).
 
 ![[chem-8-02-water-treatment-train.png|420]]
 *Boiler feedwater treatment train and steam-coil $U$ drop with scale thickness.*
 
-**BOD and Streeter-Phelps** ($P=V_{\text{sample}}/300\text{ mL}$; base-$e$ $k_d,k_r$ in $\text{d}^{-1}$, $k_e=2.3026,k_{10}$; $x_c=vt_c$): $$\text{BOD}_5=\frac{(\text{DO}_i-\text{DO}*f)-(B_i-B_f)(1-P)}{P},\quad L_0=\frac{\text{BOD}5}{1-e^{-5k_d}}$$ $$t_c=\frac{1}{k_r-k_d}\ln!\left[\frac{k_r}{k_d}\left(1-\frac{D_0(k_r-k_d)}{k_d L_0}\right)\right],\quad D_c=\frac{k_d L_0}{k_r}e^{-k_d t_c},\quad \text{DO}{\min}=\text{DO}*{\text{sat}}-D_c$$
+**BOD and Streeter-Phelps** ($P=V_{\text{sample}}/300\text{ mL}$; base-$e$ $k_d,k_r$ in $\text{d}^{-1}$, $k_e=2.3026,k_{10}$; $x_c=vt_c$): $$\text{BOD}_5=\frac{(\text{DO}_i-\text{DO}_f)-(B_i-B_f)(1-P)}{P},\quad L_0=\frac{\text{BOD}5}{1-e^{-5k_d}}$$ $$t_c=\frac{1}{k_r-k_d}\ln!\left[\frac{k_r}{k_d}\left(1-\frac{D_0(k_r-k_d)}{k_d L_0}\right)\right],\quad D_c=\frac{k_d L_0}{k_r}e^{-k_d t_c},\quad \text{DO}{\min}=\text{DO}_{\text{sat}}-D_c$$
 
 ![[chem-8-03-do-sag-curve.png|420]]
 *Streeter-Phelps DO sag curve showing $D_0$, critical deficit $D_c$ at $t_c$, and recovery.*
 
-**Flue-gas $\text{SO}_2$ scrubbing and $\text{CO}_2\text{e}$** ($\text{GWP}_{100}$: $\text{CO}_2=1$, $\text{CH}_4=28$, $\text{N}_2\text{O}=273$): $$\text{SO}_2+\text{CaCO}_3+\tfrac{1}{2}\text{O}_2+2\text{H}_2\text{O}\to\text{CaSO}_4\cdot2\text{H}_2\text{O}+\text{CO}_2,\quad \text{CO}*2\text{e}=\sum_i m_i,\text{GWP}*{100,i}$$
+**Flue-gas $\text{SO}_2$ scrubbing and $\text{CO}_2\text{e}$** ($\text{GWP}_{100}$: $\text{CO}_2=1$, $\text{CH}_4=28$, $\text{N}_2\text{O}=273$): $$\text{SO}_2+\text{CaCO}_3+\tfrac{1}{2}\text{O}_2+2\text{H}_2\text{O}\to\text{CaSO}_4\cdot2\text{H}_2\text{O}+\text{CO}_2,\quad \text{CO}_2\text{e}=\sum_i m_i,\text{GWP}_{100,i}$$
 
 ![[chem-8-04-atmospheric-chemistry-layers.png|420]]
 *Tropospheric vs. stratospheric chemistry, dry air, and $\text{GWP}_{100}$ potency.*
@@ -103,9 +103,9 @@ Full treatment: [[Water and Environmental Chemistry]].
 - $\text{BOD}_5=[(8.60-3.80)-(8.80-8.10)(0.9800)]/0.0200=\boxed{205.7\text{ mg/L}}$
 - $L_0=205.70/(1-e^{-1.15})=\boxed{301.0\text{ mg/L}}$
 
-**6. Streeter-Phelps.** Given: $Q_w=0.30$, $\text{BOD}_{5,w}=110$, $\text{DO}*w=2.0$; $Q_r=2.20\text{ m}^3/\text{s}$, $\text{BOD}*{5,r}=2.0$, $\text{DO}*r=8.5\text{ mg/L}$, $v=0.40\text{ m/s}$, $\text{DO}*{\text{sat}}=9.09\text{ mg/L}$, $k_d=0.25$, $k_r=0.55\text{ d}^{-1}$.
+**6. Streeter-Phelps.** Given: $Q_w=0.30$, $\text{BOD}_{5,w}=110$, $\text{DO}_w=2.0$; $Q_r=2.20\text{ m}^3/\text{s}$, $\text{BOD}_{5,r}=2.0$, $\text{DO}_r=8.5\text{ mg/L}$, $v=0.40\text{ m/s}$, $\text{DO}_{\text{sat}}=9.09\text{ mg/L}$, $k_d=0.25$, $k_r=0.55\text{ d}^{-1}$.
 
-- $\text{DO}*0=7.720\text{ mg/L}$, $D_0=1.370\text{ mg/L}$, $\text{BOD}*{5,0}=14.960\text{ mg/L}$, $L_0=20.967\text{ mg/L}$
+- $\text{DO}_0=7.720\text{ mg/L}$, $D_0=1.370\text{ mg/L}$, $\text{BOD}_{5,0}=14.960\text{ mg/L}$, $L_0=20.967\text{ mg/L}$
 - $t_c=\frac{1}{0.30}\ln[2.20(1-1.370(0.30)/(0.25\times20.967))]=\boxed{2.36\text{ d}}$
 - $x_c=0.40(2.356)(86.4)=\boxed{81.4\text{ km}}$
 - $D_c=(0.25\times20.967/0.55)e^{-0.25\times2.356}=\boxed{5.29\text{ mg/L}}$, $\text{DO}_{\min}=9.09-5.288=\boxed{3.80\text{ mg/L}}$
@@ -113,7 +113,7 @@ Full treatment: [[Water and Environmental Chemistry]].
 **7. FGD and $\text{CO}_2\text{e}$.** Given: $5{,}000\text{ kg/h}$ coal ($2.4\%$ S, $95\%$ oxidized), $92\%$ capture, $12{,}800\text{ kg/h}$ $\text{CO}_2$, $1.2\text{ kg/h}$ $\text{CH}_4$, $0.18\text{ kg/h}$ $\text{N}_2\text{O}$.
 
 - $\dot{n}_{\text{SO}_2,\text{in}}=114.00/32.065=3.5553\text{ kmol/h}$
-- $\dot{m}_{\text{SO}*2,\text{in}}=3.5553(64.064)=\boxed{227.8\text{ kg/h}}$, $\dot{m}*{\text{SO}_2,\text{out}}=227.77(0.08)=\boxed{18.2\text{ kg/h}}$
+- $\dot{m}_{\text{SO}_2,\text{in}}=3.5553(64.064)=\boxed{227.8\text{ kg/h}}$, $\dot{m}_{\text{SO}_2,\text{out}}=227.77(0.08)=\boxed{18.2\text{ kg/h}}$
 - $\dot{n}_{\text{cap}}=3.2709\text{ kmol/h}$; $\text{CaCO}_3=\boxed{327.4\text{ kg/h}}$, gypsum$=\boxed{563.2\text{ kg/h}}$
 - $\text{CO}_2\text{e}=12{,}800+3.2709(44.010)+1.2(28)+0.18(273)=\boxed{13{,}027\text{ kg CO}_2\text{e/h}}$
 

@@ -102,7 +102,7 @@ $$\lambda=\frac{a}{C}=\sin!\left(\frac{\pi}{n}\right) \qquad a=C\lambda \qquad b
 
 - Fractions (top = motion): external $\frac{1}{2}\mp\frac{1}{n}$; internal $\frac{1}{2}\pm\frac{1}{n}$.
 - Peak velocity ($\varphi=0$): ext. $\omega_1\frac{\lambda}{1-\lambda}$; int. $\omega_1\frac{\lambda}{1+\lambda}$.
-- Entry acceleration (infinite jerk): $|\alpha_2/\omega_1^2|*{\text{entry}}=\tan(\pi/n)$ (equals $\alpha*{\max}$ for internal).
+- Entry acceleration (infinite jerk): $|\alpha_2/\omega_1^2|_{\text{entry}}=\tan(\pi/n)$ (equals $\alpha_{\max}$ for internal).
 - External peak angle: $\cos\varphi_{\max}=\sqrt{\left(\frac{1+\lambda^2}{4\lambda}\right)^2+2}-\frac{1+\lambda^2}{4\lambda}$.
 
 ![[geneva-external-vs-internal.webp|420]]

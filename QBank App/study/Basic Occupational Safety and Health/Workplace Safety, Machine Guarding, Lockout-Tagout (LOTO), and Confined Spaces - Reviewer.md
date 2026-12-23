@@ -82,7 +82,7 @@ $R_{\text{body}}$: dry $10\text{-}100\text{ k}\Omega$, wet $0.5\text{-}1\text{ k
 
 **Confined-Space Stratification and Purge Ventilation**
 
-$$\text{SG}*{\text{vapor}}=\frac{M*{\text{gas}}}{28.97},\qquad C(t)=C_0e^{-Qt/V}=C_0e^{-N_{\text{AC}}},\qquad t=\frac{V}{Q}\ln\left(\frac{C_0}{C_{\text{target}}}\right)$$
+$$\text{SG}_{\text{vapor}}=\frac{M_{\text{gas}}}{28.97},\qquad C(t)=C_0e^{-Qt/V}=C_0e^{-N_{\text{AC}}},\qquad t=\frac{V}{Q}\ln\left(\frac{C_0}{C_{\text{target}}}\right)$$
 
 $\text{SG}<1$ top, $\approx1$ mid, $>1$ bottom. $V$ in $\text{m}^3$, $Q$ in $\text{m}^3/\text{min}$, $t$ in min. Benchmarks: $1\text{ AC}=63.2\%$, $3\text{ AC}=95.0\%$, $5\text{ AC}=99.3\%$, $7\text{ AC}=99.9\%$ removed.
 

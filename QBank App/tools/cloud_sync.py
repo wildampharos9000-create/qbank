@@ -156,9 +156,117 @@ def write_bank_files(bank_dir, cards_by_file, touched_files):
         os.replace(tmp, target)
 
 
+def _rewrite_multi_token(existing, from_val, to_val):
+    """Replace exact token from_val with to_val (or drop if blank) in '; '-joined values."""
+    tokens = [t.strip() for t in (existing or "").split(";") if t.strip()]
+    changed = False
+    out = []
+    seen = set()
+    for t in tokens:
+        if t == from_val:
+            changed = True
+            if to_val:
+                if to_val not in seen:
+                    out.append(to_val)
+                    seen.add(to_val)
+        else:
+            if t not in seen:
+                out.append(t)
+                seen.add(t)
+    return "; ".join(out), changed
+
+
+def apply_tag_changes_to_bank(edits_path, bank_dir, dry_run=False):
+    """Replay chronological tagChanges (topic/subtopic/subsubtopic/area renames) onto bank/*.json."""
+    print("[2a/6] Checking and applying phone tagChanges to bank/*.json...")
+    if not edits_path or not edits_path.exists():
+        print("  No phone-edits.json found; skipping tagChanges.")
+        return 0
+
+    with open(edits_path, encoding="utf-8") as f:
+        data = json.load(f)
+    raw_changes = data.get("tagChanges") or []
+    if not raw_changes:
+        print("  0 pending tagChanges.")
+        return 0
+
+    # Preserve list order on equal timestamps so chained renames replay accurately.
+    indexed = list(enumerate(raw_changes))
+    indexed.sort(key=lambda pair: (str((pair[1] or {}).get("at") or ""), pair[0]))
+    changes = [pair[1] for pair in indexed if isinstance(pair[1], dict)]
+
+    cards_by_file, _ = load_bank(bank_dir)
+    touched_files = set()
+    moved_cards = []
+    total_card_hits = 0
+
+    for tc in changes:
+        level_raw = str(tc.get("level") or "").strip().lower()
+        level_map = {
+            "area": "subjectArea",
+            "subject": "subjectArea",
+            "subjectarea": "subjectArea",
+            "topic": "topic",
+            "subtopic": "subtopic",
+            "subsubtopic": "subsubtopic",
+            "sub-subtopic": "subsubtopic",
+        }
+        field = level_map.get(level_raw)
+        from_val = str(tc.get("from") or "").strip()
+        to_val = str(tc.get("to") or "").strip()
+        scope_area = str(tc.get("area") or "").strip()
+        scope_topic = str(tc.get("topic") or "").strip()
+        scope_sub = str(tc.get("subtopic") or "").strip()
+        if not field or not from_val or from_val == to_val:
+            continue
+
+        hits = 0
+        for fname, cards in list(cards_by_file.items()):
+            for card in cards:
+                if field != "subjectArea" and scope_area and str(card.get("subjectArea") or "").strip() != scope_area:
+                    continue
+                if field in ("subtopic", "subsubtopic") and scope_topic and str(card.get("topic") or "").strip() != scope_topic:
+                    continue
+                if field == "subsubtopic" and scope_sub:
+                    subs = [t.strip() for t in str(card.get("subtopic") or "").split(";") if t.strip()]
+                    if scope_sub not in subs:
+                        continue
+
+                cur = str(card.get(field) or "").strip()
+                if field in ("subtopic", "subsubtopic"):
+                    new_val, changed = _rewrite_multi_token(cur, from_val, to_val)
+                else:
+                    changed = (cur == from_val)
+                    new_val = to_val
+                if not changed:
+                    continue
+                hits += 1
+                if not dry_run:
+                    card[field] = new_val
+                    touched_files.add(fname)
+                    if field == "subjectArea" and new_val:
+                        new_file = safe_subject_filename(new_val)
+                        if new_file != fname:
+                            moved_cards.append((fname, new_file, card))
+        prefix = "[dry-run] " if dry_run else ""
+        print(f"  {prefix}tagChange {field} ({scope_area or '*'} / {scope_topic or '*'}): {from_val!r} -> {to_val!r} ({hits} card(s))")
+        total_card_hits += hits
+
+    if not dry_run and total_card_hits > 0:
+        for old_file, new_file, card in moved_cards:
+            if card in cards_by_file.get(old_file, []):
+                cards_by_file[old_file].remove(card)
+            cards_by_file.setdefault(new_file, []).append(card)
+            touched_files.add(old_file)
+            touched_files.add(new_file)
+        write_bank_files(bank_dir, cards_by_file, touched_files)
+        print(f"  Updated {len(touched_files)} file(s) in bank/ from tagChanges.")
+    return total_card_hits
+
+
 def apply_phone_edits_to_bank(edits_path, bank_dir, dry_run=False, force=False):
     """Apply card field edits from phone-edits.json directly to bank/*.json."""
-    print("[2/6] Checking and applying phone edits to bank/*.json...")
+    print("[2b/6] Checking and applying phone edits to bank/*.json...")
     if not edits_path or not edits_path.exists():
         print("  No phone-edits.json found; skipping.")
         return 0
@@ -599,6 +707,7 @@ def main():
     temp_dir = None
     try:
         edits_path, _ = pull_phone_edits(app_dir, repo_root, env)
+        apply_tag_changes_to_bank(edits_path, bank_dir, dry_run=args.dry_run)
         apply_phone_edits_to_bank(edits_path, bank_dir, dry_run=args.dry_run, force=args.force)
         sync_outline_from_bank(repo_root, bank_dir, dry_run=args.dry_run)
 

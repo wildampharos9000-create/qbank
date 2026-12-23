@@ -48,7 +48,7 @@ $$N_s=\frac{120f}{P}, \quad s=\frac{N_s-N_r}{N_s}, \quad f_r=sf, \quad \omega_s=
 ![[acmach-01-induction-equiv-and-tests.webp|420]]
 *IEEE per-phase induction motor circuit and power-stage flow at $s=3.5\%$. Theraja Ch. 34; Chapman Ch. 6.*
 
-$$\mathbf{V}*{\text{th}}=\mathbf{V}1\frac{jX_m}{R_1+j(X_1+X_m)}, \quad \mathbf{Z}{\text{th}}=\frac{jX_m(R_1+jX_1)}{R_1+j(X_1+X_m)}$$ $$T_d(s)=\frac{3V*{\text{th}}^2(R_2'/s)}{\omega_s\left[(R_{\text{th}}+R_2'/s)^2+(X_{\text{th}}+X_2')^2\right]}, \quad s_{\max}=\frac{R_2'}{D}, \quad T_{\max}=\frac{3V_{\text{th}}^2}{2\omega_s(R_{\text{th}}+D)}$$ where $D=\sqrt{R_{\text{th}}^2+(X_{\text{th}}+X_2')^2}$. Kloss ratio ($R_{\text{th}}\ll X_{\text{th}}+X_2'$): $T/T_{\max}=2/(s/s_{\max}+s_{\max}/s)$; $T\propto V^2$.
+$$\mathbf{V}_{\text{th}}=\mathbf{V}1\frac{jX_m}{R_1+j(X_1+X_m)}, \quad \mathbf{Z}{\text{th}}=\frac{jX_m(R_1+jX_1)}{R_1+j(X_1+X_m)}$$ $$T_d(s)=\frac{3V_{\text{th}}^2(R_2'/s)}{\omega_s\left[(R_{\text{th}}+R_2'/s)^2+(X_{\text{th}}+X_2')^2\right]}, \quad s_{\max}=\frac{R_2'}{D}, \quad T_{\max}=\frac{3V_{\text{th}}^2}{2\omega_s(R_{\text{th}}+D)}$$ where $D=\sqrt{R_{\text{th}}^2+(X_{\text{th}}+X_2')^2}$. Kloss ratio ($R_{\text{th}}\ll X_{\text{th}}+X_2'$): $T/T_{\max}=2/(s/s_{\max}+s_{\max}/s)$; $T\propto V^2$.
 
 ![[acmach-02-torque-speed-nema-classes.webp|420]]
 *Torque-speed curves for rated voltage, $10\%$ dip, and added $R_{\text{ext}}'$, plus NEMA Design A to D. Theraja Ch. 34; Chapman Ch. 6.*
@@ -72,7 +72,7 @@ $$E_{\text{ph}}=4.44f\Phi T_{\text{ph}}k_pk_d, \quad k_p=\cos\frac{\alpha}{2}, \
 ![[acmach-04-alternator-occscc-and-power-angle.webp|420]]
 *Alternator OCC/SCC test curves and cylindrical-rotor power-angle stability curve. Theraja Ch. 37; Chapman Ch. 4.*
 
-$$P_{\text{sm}}=\frac{P_{\text{sh,sm}}}{\eta_{\text{sm}}}, \quad Q_{\text{sm}}=Q_{\text{tot}}-Q_1, \quad S_{\text{sm}}=\sqrt{P_{\text{sm}}^2+Q_{\text{sm}}^2}, \quad \text{PF}*{\text{sm}}=\frac{P*{\text{sm}}}{S_{\text{sm}}}\text{ (lead)}$$
+$$P_{\text{sm}}=\frac{P_{\text{sh,sm}}}{\eta_{\text{sm}}}, \quad Q_{\text{sm}}=Q_{\text{tot}}-Q_1, \quad S_{\text{sm}}=\sqrt{P_{\text{sm}}^2+Q_{\text{sm}}^2}, \quad \text{PF}_{\text{sm}}=\frac{P_{\text{sm}}}{S_{\text{sm}}}\text{ (lead)}$$
 
 ![[acmach-05-sync-motor-vcurves-and-pfc.webp|420]]
 *Synchronous motor V-curves and industrial plant PF-correction triangle. Theraja Ch. 38.*
@@ -133,7 +133,7 @@ $$P_{\text{rms}}=\sqrt{\frac{\sum P_i^2 t_i}{t_{\text{eff}}}}, \quad t_{\text{ef
 - $Z_s=(4200/\sqrt{3})/210=\boxed{11.55\ \Omega}$, $X_s=\sqrt{11.547^2-0.50^2}=\boxed{11.54\ \Omega}$
 - $0.80$ lag: $E_0=\sqrt{3114.0^2+3800.1^2}=4913.0\text{ V} \implies \text{VR}=\boxed{+28.93\%}$
 - $0.80$ lead: $E_0=\sqrt{3114.0^2+772.5^2}=3208.4\text{ V} \implies \text{VR}=\boxed{-15.80\%}$
-- Lossless ($0.80$ lag): $\mathbf{E}*0=4718.8+j1211.0\text{ V}$ ($4871.7\text{ V}$), $\delta=\boxed{14.39^\circ}$, $P*{\max}=3(3810.5)(4871.7)/11.536=\boxed{4.83\text{ MW}}$
+- Lossless ($0.80$ lag): $\mathbf{E}_0=4718.8+j1211.0\text{ V}$ ($4871.7\text{ V}$), $\delta=\boxed{14.39^\circ}$, $P_{\max}=3(3810.5)(4871.7)/11.536=\boxed{4.83\text{ MW}}$
 - Droop: $1.0(61.5-f_{\text{sys}})+1.5(61.0-f_{\text{sys}})=2.50 \implies f_{\text{sys}}=\boxed{60.20\text{ Hz}}$, $P_A=\boxed{1.30\text{ MW}}$, $P_B=\boxed{1.20\text{ MW}}$
 
 ### 5. Synchronous motor PF correction

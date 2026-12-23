@@ -64,7 +64,7 @@ Full treatment, derivations and every worked step: [[Production Drawing Generati
 
 **Title blocks & mass:** ISO 7200 max width $180\text{ mm}$ (first-angle default); ASME Y14.100 typical $159\text{ mm}$ (third-angle default). Configuration mass: $m=\rho\cdot V$.
 
-**BOM explosion & scrap-adjusted order:** $$Q_{\text{unit},i}=\sum_k(\text{Parent Mult}*k\times q*{i,k}),\qquad Q_{\text{net},i}=N\cdot Q_{\text{unit},i},\qquad Q_{\text{order},i}=\left\lceil\frac{Q_{\text{net},i}}{1-s_i}\right\rceil$$ where $N$ is batch size and $s_i$ is fractional scrap ($0\le s_i<1$).
+**BOM explosion & scrap-adjusted order:** $$Q_{\text{unit},i}=\sum_k(\text{Parent Mult}_k\times q_{i,k}),\qquad Q_{\text{net},i}=N\cdot Q_{\text{unit},i},\qquad Q_{\text{order},i}=\left\lceil\frac{Q_{\text{net},i}}{1-s_i}\right\rceil$$ where $N$ is batch size and $s_i$ is fractional scrap ($0\le s_i<1$).
 
 ![[cadpdm-03-multilevel-bom-ebom-mbom-tree.webp|420]]
 *Multi-level BOM explosion, shared-part rollup, and EBOM-to-MBOM view. Figure 3.*

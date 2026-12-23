@@ -63,7 +63,7 @@ Identities (smooth fields): $\nabla\times(\nabla f)=\mathbf{0}$, $\nabla\cdot(\n
 
 | Operator | Cylindrical $(r,\theta,z)$ | Spherical $(\rho,\phi,\theta)$ |
 | :---- | :---- | :---- |
-| $\nabla f$ | $f_r\hat{\mathbf{e}}*r+\frac{1}{r}f*\theta\hat{\mathbf{e}}_\theta+f_z\hat{\mathbf{e}}_z$ | $f_\rho\hat{\mathbf{e}}*\rho+\frac{1}{\rho}f*\phi\hat{\mathbf{e}}*\phi+\frac{1}{\rho\sin\phi}f*\theta\hat{\mathbf{e}}_\theta$ |
+| $\nabla f$ | $f_r\hat{\mathbf{e}}_r+\frac{1}{r}f_\theta\hat{\mathbf{e}}_\theta+f_z\hat{\mathbf{e}}_z$ | $f_\rho\hat{\mathbf{e}}_\rho+\frac{1}{\rho}f_\phi\hat{\mathbf{e}}_\phi+\frac{1}{\rho\sin\phi}f_\theta\hat{\mathbf{e}}_\theta$ |
 | $\nabla\cdot\mathbf{F}$ | $\frac{1}{r}\partial_r(rF_r)+\frac{1}{r}\partial_\theta F_\theta+\partial_z F_z$ | $\frac{1}{\rho^2}\partial_\rho(\rho^2 F_\rho)+\frac{1}{\rho\sin\phi}\partial_\phi(\sin\phi,F_\phi)+\frac{1}{\rho\sin\phi}\partial_\theta F_\theta$ |
 | $\nabla^2 f$ | $\frac{1}{r}\partial_r(rf_r)+\frac{1}{r^2}f_{\theta\theta}+f_{zz}$ | $\frac{1}{\rho^2}\partial_\rho(\rho^2 f_\rho)+\frac{1}{\rho^2\sin\phi}\partial_\phi(\sin\phi,f_\phi)+\frac{1}{\rho^2\sin^2\phi}f_{\theta\theta}$ |
 
@@ -101,7 +101,7 @@ $$\text{Gauss (3D closed }\partial E\text{, outward): }\oiint_{\partial E}\mathb
 
 **3. 3D conservative field, potential $\phi$, and work** Given: $\mathbf{F}=\langle 2xy+z^3,x^2+2yz,3xz^2+y^2\rangle$ on $\mathbb{R}^3$, from $A(1,0,2)$ to $B(2,1,3)$. $\nabla\times\mathbf{F}=\langle 2y-2y,3z^2-3z^2,2x-2x\rangle=\mathbf{0}$ (conservative) $\phi=\int(2xy+z^3),dx=x^2y+xz^3+g(y,z)$ $\phi_y=x^2+g_y=x^2+2yz\implies g(y,z)=y^2z+h(z)$ $\phi_z=3xz^2+y^2+h'(z)=3xz^2+y^2\implies h(z)=C$ $\phi=\boxed{x^2y+xz^3+y^2z+C}$ $W=\phi(2,1,3)-\phi(1,0,2)=(4+54+3)-(0+8+0)=\boxed{53}$
 
-**4. Path dependence in a non-conservative 2D field** Given: $\mathbf{F}=\langle y^2,2xy+x\rangle$ from $(0,0)$ to $(1,1)$ along $C_1:y=x$ and $C_2:y=x^2$. $Q_x-P_y=(2y+1)-2y=1\neq 0$ (non-conservative) $W_{C_1}=\int_0^1(3t^2+t),dt=[t^3+t^2/2]*0^1=\boxed{3/2=1.500}$ $W*{C_2}=\int_0^1(5t^4+2t^2),dt=[t^5+\frac{2}{3}t^3]_0^1=\boxed{5/3\approx 1.667}$
+**4. Path dependence in a non-conservative 2D field** Given: $\mathbf{F}=\langle y^2,2xy+x\rangle$ from $(0,0)$ to $(1,1)$ along $C_1:y=x$ and $C_2:y=x^2$. $Q_x-P_y=(2y+1)-2y=1\neq 0$ (non-conservative) $W_{C_1}=\int_0^1(3t^2+t),dt=[t^3+t^2/2]_0^1=\boxed{3/2=1.500}$ $W_{C_2}=\int_0^1(5t^4+2t^2),dt=[t^5+\frac{2}{3}t^3]_0^1=\boxed{5/3\approx 1.667}$
 
 ![[vc-03-line-integral-paths.webp|420]]
 *Paths $C_1$ ($y=x$, $W=3/2$) and $C_2$ ($y=x^2$, $W=5/3$) in $\mathbf{F}=\langle y^2,2xy+x\rangle$; $W_{C_2}-W_{C_1}=1/6$ equals the enclosed area. Reading pack, Sec. 3.3.*

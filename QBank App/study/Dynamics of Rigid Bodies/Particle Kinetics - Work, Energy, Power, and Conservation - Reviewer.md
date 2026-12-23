@@ -46,7 +46,7 @@ Full treatment and derivations: [[Particle Kinetics - Work, Energy, Power, and C
 
 Units: $1\ \text{J}=1\ \text{N}\cdot\text{m}$; $1\ \text{ft}\cdot\text{lb}_f=1.35582\ \text{J}$; $g=9.81\ \text{m/s}^2$ or $32.2\ \text{ft/s}^2$.
 
-$$U_{1\to 2}=\int_{\mathbf{r}_1}^{\mathbf{r}*2}\mathbf{F}\cdot d\mathbf{r}=\int F_x,dx+\int F_y,dy+\int F_z,dz=\int*{s_1}^{s_2}F\cos\theta,ds$$
+$$U_{1\to 2}=\int_{\mathbf{r}_1}^{\mathbf{r}_2}\mathbf{F}\cdot d\mathbf{r}=\int F_x,dx+\int F_y,dy+\int F_z,dz=\int_{s_1}^{s_2}F\cos\theta,ds$$
 
 - Constant force: $U_c=F_c\Delta s\cos\theta$; Weight: $U_W=-mg\Delta y$.
 - Spring ($s=l-l_0$): $U_s=-\frac{1}{2}k(s_2^2-s_1^2)$; Friction (constant $N$): $U_f=-\mu_k N s\le 0$.
@@ -99,7 +99,7 @@ Smooth benchmarks from rest: vertical loop $h_{\min}=2.5R$ ($v_{\text{top}}=\sqr
 
 **4. Two-block pulley system with friction** *(Hibbeler Sec. 14.3 style)* Given: $m_A=40\ \text{kg}$ ($30^\circ$, $\mu_k=0.20$), $m_B=80\ \text{kg}$, $s_A+2s_B=L$, $\Delta s_B=1.5\ \text{m}$. $$\Delta s_A=2(1.5)=3.0\ \text{m},\quad v_A=2v_B$$ $$F_{f,A}=0.20(40)(9.81)\cos 30^\circ=67.97\ \text{N}$$ $$\sum U_{1\to 2}=(80)(9.81)(1.5)-(40)(9.81)(3.0\sin 30^\circ)-(67.97)(3.0)=384.70\ \text{J}$$ $$384.70=\frac{1}{2}[4(40)+80]v_B^2=120v_B^2\implies v_B=\boxed{1.79\ \text{m/s}},\quad v_A=\boxed{3.58\ \text{m/s}}$$
 
-**5. Rocket average power** *(DAY 20 Takehome Q55)* Given: $m=13{,}000\ \text{slugs}$, $v_1=9{,}020\ \text{ft/s}$, $v_2=5{,}100\ \text{ft/s}$, $\Delta t=48\ \text{s}$. $$|\Delta T|=\frac{1}{2}(13{,}000)(9{,}020^2-5{,}100^2)=3.5978\times 10^{11}\ \text{ft}\cdot\text{lb}*f$$ $$P*{\text{avg}}=\frac{3.5978\times 10^{11}}{(48)(550)}=\boxed{13.6\times 10^6\ \text{hp}}$$
+**5. Rocket average power** *(DAY 20 Takehome Q55)* Given: $m=13{,}000\ \text{slugs}$, $v_1=9{,}020\ \text{ft/s}$, $v_2=5{,}100\ \text{ft/s}$, $\Delta t=48\ \text{s}$. $$|\Delta T|=\frac{1}{2}(13{,}000)(9{,}020^2-5{,}100^2)=3.5978\times 10^{11}\ \text{ft}\cdot\text{lb}_f$$ $$P_{\text{avg}}=\frac{3.5978\times 10^{11}}{(48)(550)}=\boxed{13.6\times 10^6\ \text{hp}}$$
 
 **6. Mine hoist with cascaded efficiency** *(Hibbeler Sec. 14.4 style)* Given: $m=1{,}800\ \text{kg}$, $\theta=25^\circ$, $\mu_k=0.12$, $\eta_m=0.85$, $\eta_g=0.88$, $v=2.5\ \text{m/s}$. $$\eta_{\text{overall}}=(0.85)(0.88)=0.7480$$ $$F_{\text{base}}=(1{,}800)(9.81)(\sin 25^\circ+0.12\cos 25^\circ)=9{,}383.0\ \text{N}$$ $$(a);a=0:\quad P_{\text{in}}=\frac{(9{,}383.0)(2.5)}{0.7480}=\boxed{31.4\ \text{kW}}=\boxed{42.1\ \text{hp}}$$ $$(b);a=0.80\ \text{m/s}^2:\quad P_{\text{in}}=\frac{[9{,}383.0+(1{,}800)(0.80)](http://2.5)}{0.7480}=\boxed{36.2\ \text{kW}}$$
 

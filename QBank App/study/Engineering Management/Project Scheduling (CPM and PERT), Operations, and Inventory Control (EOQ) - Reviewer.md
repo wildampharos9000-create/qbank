@@ -51,13 +51,13 @@ Full treatment and derivations: [[Project Scheduling (CPM and PERT), Operations,
 
 Forward pass ($\text{ES}=0$ at start; MAX at merges) and backward pass ($\text{LF}=T$ at end; MIN at bursts):
 
-$$\text{ES}*j=\max(\text{EF}*{\text{pred}}),\quad \text{EF}_j=\text{ES}_j+d_j,\quad \text{LF}*i=\min(\text{LS}*{\text{succ}}),\quad \text{LS}_i=\text{LF}_i-d_i$$
+$$\text{ES}_j=\max(\text{EF}_{\text{pred}}),\quad \text{EF}_j=\text{ES}_j+d_j,\quad \text{LF}_i=\min(\text{LS}_{\text{succ}}),\quad \text{LS}_i=\text{LF}_i-d_i$$
 
 Floats ($0\le IF\le FF\le TF$, time units):
 
 $$TF=\text{LS}-\text{ES}=\text{LF}-\text{EF},\quad FF=\min(\text{ES}_{\text{succ}})-\text{EF},\quad INTF=TF-FF$$
 
-$$IF=\max!\left(0,\min(\text{ES}*{\text{succ}})-\max(\text{LF}*{\text{pred}})-d\right)$$
+$$IF=\max!\left(0,\min(\text{ES}_{\text{succ}})-\max(\text{LF}_{\text{pred}})-d\right)$$
 
 ![[proj-ops-eoq-01-cpm-aon-network.webp|420]]
 *Six-cell AON network with critical path A-B-D-G-I highlighted. Pack Fig. 1.*

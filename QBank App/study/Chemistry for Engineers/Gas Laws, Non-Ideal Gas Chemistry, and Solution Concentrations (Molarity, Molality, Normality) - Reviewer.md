@@ -83,11 +83,11 @@ $$P_{\text{soln}} = X_{\text{solvent}} P^\circ_{\text{solvent}}, \qquad \Delta T
 
 ### 1. Molecular speeds and Graham's effusion (Ex. 1)
 
-Given: $\text{N}*2$ ($M = 28.014\ \text{g/mol}$), $T = 25.0{}^\circ\text{C} = 298.15\ \text{K}$; $t*{\text{N}*2} = 32.0\ \text{s}$, $t*{\text{unk}} = 48.5\ \text{s}$. $M_{\text{N}*2} = 28.014 \times 10^{-3}\ \text{kg/mol}$ $u*{\text{mp}} = \sqrt{2(8.3145)(298.15)/(28.014 \times 10^{-3})} = 420.69\ \text{m/s}$ $u_{\text{avg}} = \sqrt{8(8.3145)(298.15)/(\pi \cdot 28.014 \times 10^{-3})} = 474.70\ \text{m/s}$ $u_{\text{rms}} = \sqrt{3(8.3145)(298.15)/(28.014 \times 10^{-3})} = 515.24\ \text{m/s}$ $M_{\text{unk}} = (28.014\ \text{g/mol})(48.5/32.0)^2 = \boxed{64.35\ \text{g/mol}}$ ($\text{SO}_2$)
+Given: $\text{N}_2$ ($M = 28.014\ \text{g/mol}$), $T = 25.0{}^\circ\text{C} = 298.15\ \text{K}$; $t_{\text{N}_2} = 32.0\ \text{s}$, $t_{\text{unk}} = 48.5\ \text{s}$. $M_{\text{N}_2} = 28.014 \times 10^{-3}\ \text{kg/mol}$ $u_{\text{mp}} = \sqrt{2(8.3145)(298.15)/(28.014 \times 10^{-3})} = 420.69\ \text{m/s}$ $u_{\text{avg}} = \sqrt{8(8.3145)(298.15)/(\pi \cdot 28.014 \times 10^{-3})} = 474.70\ \text{m/s}$ $u_{\text{rms}} = \sqrt{3(8.3145)(298.15)/(28.014 \times 10^{-3})} = 515.24\ \text{m/s}$ $M_{\text{unk}} = (28.014\ \text{g/mol})(48.5/32.0)^2 = \boxed{64.35\ \text{g/mol}}$ ($\text{SO}_2$)
 
 ### 2. Wet $\text{H}_2$ collected over water (Ex. 2)
 
-Given: $\text{Zn} + 2\text{HCl} \to \text{ZnCl}*2 + \text{H}2$, $V = 450.0\ \text{mL}$, $T = 298.15\ \text{K}$, $P{\text{bar}} = 752.0\ \text{mmHg}$, $P*{\text{H}*2\text{O}} = 23.8\ \text{mmHg}$, $M*{\text{Zn}} = 65.38\ \text{g/mol}$. $P_{\text{dry}} = (752.0 - 23.8)/760.0 = 0.95816\ \text{atm}$ $n_{\text{H}*2} = (0.95816\ \text{atm})(0.4500\ \text{L})/[(0.082057)(298.15\ \text{K})] = 0.017624\ \text{mol}$ $m*{\text{Zn}} = (0.017624\ \text{mol})(65.38\ \text{g/mol}) = \boxed{1.152\ \text{g}}$ $V_{\text{STP (1 atm)}} = (0.017624)(22.414\ \text{L/mol}) = \boxed{395.0\ \text{mL}}$ ($400.3\ \text{mL}$ at $1\ \text{bar}$)
+Given: $\text{Zn} + 2\text{HCl} \to \text{ZnCl}_2 + \text{H}2$, $V = 450.0\ \text{mL}$, $T = 298.15\ \text{K}$, $P{\text{bar}} = 752.0\ \text{mmHg}$, $P_{\text{H}_2\text{O}} = 23.8\ \text{mmHg}$, $M_{\text{Zn}} = 65.38\ \text{g/mol}$. $P_{\text{dry}} = (752.0 - 23.8)/760.0 = 0.95816\ \text{atm}$ $n_{\text{H}_2} = (0.95816\ \text{atm})(0.4500\ \text{L})/[(0.082057)(298.15\ \text{K})] = 0.017624\ \text{mol}$ $m_{\text{Zn}} = (0.017624\ \text{mol})(65.38\ \text{g/mol}) = \boxed{1.152\ \text{g}}$ $V_{\text{STP (1 atm)}} = (0.017624)(22.414\ \text{L/mol}) = \boxed{395.0\ \text{mL}}$ ($400.3\ \text{mL}$ at $1\ \text{bar}$)
 
 ### 3. Van der Waals $\text{CO}_2$ and compressibility factor (Ex. 3)
 
@@ -95,11 +95,11 @@ Given: $n = 2.00\ \text{mol}$, $V = 1.00\ \text{L}$, $T = 300.0\ \text{K}$, $a =
 
 ### 4. Commercial $\text{H}_2\text{SO}_4$ profile and dilution (Ex. 6)
 
-Given: $98.0\%\ \text{w/w}\ \text{H}*2\text{SO}4$, $\rho = 1.84\ \text{g/mL}$, $M{\text{solute}} = 98.08\ \text{g/mol}$; target $500.0\ \text{mL}$ of $2.00\ \text{M}$. Basis $1.000\ \text{L}$: $m*{\text{soln}} = 1840.0\ \text{g}$, $m_{\text{acid}} = 1803.2\ \text{g}$, $m_{\text{H}*2\text{O}} = 36.8\ \text{g} = 0.0368\ \text{kg}$ $n*{\text{acid}} = 1803.2/98.08 = 18.385\ \text{mol}$, $\quad n_{\text{H}*2\text{O}} = 36.8/18.015 = 2.043\ \text{mol}$ $M = \boxed{18.38\ \text{M}}$, $\quad N = 2(18.385) = \boxed{36.77\ \text{N}}$ $m = 18.385/0.0368 = \boxed{499.6\ \text{m}}$, $\quad X*{\text{acid}} = 18.385/(18.385+2.043) = \boxed{0.9000}$ $V_1 = (2.00\ \text{M})(500.0\ \text{mL})/18.385\ \text{M} = \boxed{54.4\ \text{mL}}$
+Given: $98.0\%\ \text{w/w}\ \text{H}_2\text{SO}4$, $\rho = 1.84\ \text{g/mL}$, $M{\text{solute}} = 98.08\ \text{g/mol}$; target $500.0\ \text{mL}$ of $2.00\ \text{M}$. Basis $1.000\ \text{L}$: $m_{\text{soln}} = 1840.0\ \text{g}$, $m_{\text{acid}} = 1803.2\ \text{g}$, $m_{\text{H}_2\text{O}} = 36.8\ \text{g} = 0.0368\ \text{kg}$ $n_{\text{acid}} = 1803.2/98.08 = 18.385\ \text{mol}$, $\quad n_{\text{H}_2\text{O}} = 36.8/18.015 = 2.043\ \text{mol}$ $M = \boxed{18.38\ \text{M}}$, $\quad N = 2(18.385) = \boxed{36.77\ \text{N}}$ $m = 18.385/0.0368 = \boxed{499.6\ \text{m}}$, $\quad X_{\text{acid}} = 18.385/(18.385+2.043) = \boxed{0.9000}$ $V_1 = (2.00\ \text{M})(500.0\ \text{mL})/18.385\ \text{M} = \boxed{54.4\ \text{mL}}$
 
 ### 5. Acid-base neutralization and $\text{KMnO}_4$ redox normality (Ex. 8 & 9)
 
-Given: $40.0\ \text{mL}$ of $0.150\ \text{M}\ \text{Ca(OH)}*2$ neutralized by $0.250\ \text{N}\ \text{H}2\text{SO}4$; $\text{KMnO}4$ ($M = 158.034\ \text{g/mol}$) for $500.0\ \text{mL}$ of $0.100\ \text{N}$ acidic titrant. $N{\text{base}} = (2)(0.150\ \text{M}) = 0.300\ \text{N}$ $V{\text{acid}} = (0.300\ \text{N})(40.0\ \text{mL})/0.250\ \text{N} = \boxed{48.0\ \text{mL}}$ ($0.125\ \text{M}$) $\text{EW}{\text{acidic}} = 158.034/5 = 31.607\ \text{g/eq}$ $m*{\text{KMnO}*4} = (0.100\ \text{eq/L})(0.5000\ \text{L})(31.607\ \text{g/eq}) = \boxed{1.580\ \text{g}}$ In basic medium ($z*{\text{eq}} = 3$): $M = 0.0200\ \text{M}$, $N_{\text{basic}} = 3(0.0200) = \boxed{0.0600\ \text{N}}$
+Given: $40.0\ \text{mL}$ of $0.150\ \text{M}\ \text{Ca(OH)}_2$ neutralized by $0.250\ \text{N}\ \text{H}2\text{SO}4$; $\text{KMnO}4$ ($M = 158.034\ \text{g/mol}$) for $500.0\ \text{mL}$ of $0.100\ \text{N}$ acidic titrant. $N{\text{base}} = (2)(0.150\ \text{M}) = 0.300\ \text{N}$ $V{\text{acid}} = (0.300\ \text{N})(40.0\ \text{mL})/0.250\ \text{N} = \boxed{48.0\ \text{mL}}$ ($0.125\ \text{M}$) $\text{EW}{\text{acidic}} = 158.034/5 = 31.607\ \text{g/eq}$ $m_{\text{KMnO}_4} = (0.100\ \text{eq/L})(0.5000\ \text{L})(31.607\ \text{g/eq}) = \boxed{1.580\ \text{g}}$ In basic medium ($z_{\text{eq}} = 3$): $M = 0.0200\ \text{M}$, $N_{\text{basic}} = 3(0.0200) = \boxed{0.0600\ \text{N}}$
 
 ### 6. Seawater osmotic pressure and molar mass from $\Delta T_f$ (Ex. 10)
 
@@ -109,7 +109,7 @@ Given: $3.50\%\ \text{w/w}\ \text{NaCl}$ ($M = 58.44\ \text{g/mol}$), $\rho = 1.
 
 - **Using $\text{g/mol}$ in speed formulas:** Always multiply molar mass by $10^{-3}$ ($\text{kg/mol}$) with $R_u = 8.3145\ \text{J/(mol}\cdot\text{K)}$; leaving $\text{g/mol}$ shrinks the answer by $\sqrt{1000} \approx 31.6$.
 - **Inverting the time ratio in Graham's law:** Heavier gases take longer to effuse, so $t_2/t_1 = \sqrt{M_2/M_1}$, not $t_1/t_2$.
-- **Ignoring water vapor pressure:** Subtract $P_{\text{H}*2\text{O}}(T)$ from $P*{\text{bar}}$ before applying $PV = nR_uT$ for gas collected over water.
+- **Ignoring water vapor pressure:** Subtract $P_{\text{H}_2\text{O}}(T)$ from $P_{\text{bar}}$ before applying $PV = nR_uT$ for gas collected over water.
 - **Mixing STP conventions:** Board problems default to $1\ \text{atm}$ ($22.414\ \text{L/mol}$), not modern IUPAC $1\ \text{bar}$ ($22.711\ \text{L/mol}$), unless stated.
 - **Dropping the square in van der Waals:** The attraction correction is $an^2/V^2$, not $an/V$.
 - **Pressure-liquefying above $T_c$:** No pressure can liquefy a gas when $T > T_c$.

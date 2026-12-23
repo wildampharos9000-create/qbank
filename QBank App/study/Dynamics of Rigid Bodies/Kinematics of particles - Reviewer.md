@@ -113,7 +113,7 @@ $$v_r=\dot{r},\quad v_\theta=r\dot{\theta},\quad v_z=\dot{z},\qquad a_r=\ddot{r}
 
 Pulley constraint (fixed datum): $\sum c_is_i=L \implies \sum c_iv_i=0 \implies \sum c_ia_i=0$.
 
-Relative motion (translating frame on $A$): $\mathbf{v}_B=\mathbf{v}*A+\mathbf{v}*{B/A}$, $\mathbf{a}_B=\mathbf{a}*A+\mathbf{a}*{B/A}$.
+Relative motion (translating frame on $A$): $\mathbf{v}_B=\mathbf{v}_A+\mathbf{v}_{B/A}$, $\mathbf{a}_B=\mathbf{a}_A+\mathbf{a}_{B/A}$.
 
 ![[dyn-1-06-pulley-and-relative-motion.webp|420]]
 *Compound two-cord pulley system (Example 18) and upstream-aimed river-crossing velocity triangle (Example 19).*

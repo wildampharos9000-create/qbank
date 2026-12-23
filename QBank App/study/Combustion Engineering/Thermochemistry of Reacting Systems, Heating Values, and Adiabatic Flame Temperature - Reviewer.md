@@ -32,14 +32,14 @@ Full treatment, derivations, and every worked step: [[Thermochemistry of Reactin
 *$\text{CO}_2$ formation and total molar enthalpy decomposition. Çengel 8e, Figs. 15-17 and 15-20.*
 
 - **Enthalpy of combustion ($\bar{h}_C$):** $H_{\text{prod}}-H_{\text{react}}$ for complete combustion of $1\ \text{kmol}$ or $1\ \text{kg}$ of fuel returning to the reactant state (negative for exothermic burning).
-- **Higher vs. lower heating value (HHV, LHV):** Magnitude $|\bar{h}_C|$ with product $\text{H}*2\text{O}$ as **liquid** (HHV, $Q_h$) or **vapor** (LHV, $Q_L$). The gap is $m_w h*{fg,\text{H}_2\text{O}}$ ($44{,}010\ \text{kJ/kmol}$, or $2{,}442\ \text{kJ/kg}$ at $25\ ^\circ\text{C}$).
+- **Higher vs. lower heating value (HHV, LHV):** Magnitude $|\bar{h}_C|$ with product $\text{H}_2\text{O}$ as **liquid** (HHV, $Q_h$) or **vapor** (LHV, $Q_L$). The gap is $m_w h_{fg,\text{H}_2\text{O}}$ ($44{,}010\ \text{kJ/kmol}$, or $2{,}442\ \text{kJ/kg}$ at $25\ ^\circ\text{C}$).
 - **Fuel-phase gap:** Gaseous fuel releases more heat than liquid fuel by its vaporization enthalpy at $25\ ^\circ\text{C}$ (octane: $41{,}500\ \text{kJ/kmol}$, $363\ \text{kJ/kg}$).
 
 ![[thermochem-02-hhv-lhv-energy-diagram.webp|420]]
 *Octane enthalpy levels showing fuel-phase and water-condensation gaps. Çengel 8e, Table A-26.*
 
 - **Adiabatic flame temperature ($T_{\text{ad}}$):** Maximum product temperature for $Q=0$ and $W=0$. It depends on reactant state, completion, and air ratio, peaking at $100\%$ theoretical air ($\phi=1$).
-- **Controls on $T_{\text{ad}}$:** Excess air dilutes products and lowers $T_{\text{ad}}$ (gas turbines run at $300\%$ to $400\%$ theoretical air). Incomplete combustion ($\text{CO}$), heat loss, and dissociation above $2{,}000\ \text{K}$ ($\text{CO}_2\rightleftharpoons\text{CO}+\frac{1}{2}\text{O}*2$) reduce real flame temperatures. Preheated air, oxygen enrichment, and constant-volume combustion raise $T*{\text{ad}}$.
+- **Controls on $T_{\text{ad}}$:** Excess air dilutes products and lowers $T_{\text{ad}}$ (gas turbines run at $300\%$ to $400\%$ theoretical air). Incomplete combustion ($\text{CO}$), heat loss, and dissociation above $2{,}000\ \text{K}$ ($\text{CO}_2\rightleftharpoons\text{CO}+\frac{1}{2}\text{O}_2$) reduce real flame temperatures. Preheated air, oxygen enrichment, and constant-volume combustion raise $T_{\text{ad}}$.
 
 ![[thermochem-05-adiabatic-flame-temp-octane.webp|420]]
 *Liquid-octane $T_{\text{ad}}$ vs. percent theoretical air at $298\ \text{K}$ and $500\ \text{K}$. Çengel 8e, Tables A-18 to A-26.*
@@ -53,11 +53,11 @@ Full treatment, derivations, and every worked step: [[Thermochemistry of Reactin
 
 Constants: $R_u=8.31447\ \text{kJ/kmol}\cdot\text{K}$; $P_0=1\ \text{atm}=101.325\ \text{kPa}$; $T_0=298.15\ \text{K}$; $h_{fg,\text{H}_2\text{O}}(25\ ^\circ\text{C})=2{,}442\ \text{kJ/kg}$.
 
-Key $\bar{h}_f^\circ$ ($\text{kJ/kmol}$, Table A-26): $\text{CO}_2$ $-393{,}520$; $\text{CO}$ $-110{,}530$; $\text{H}_2\text{O}(\ell)$ $-285{,}830$; $\text{H}_2\text{O(g)}$ $-241{,}820$; $\text{CH}_4\text{(g)}$ $-74{,}850$; $\text{C}_3\text{H}_8(\ell)$ $-118{,}910$; $\text{C}*8\text{H}*{18}(\ell)$ $-249{,}950$; $\text{C}*8\text{H}*{18}\text{(g)}$ $-208{,}450$.
+Key $\bar{h}_f^\circ$ ($\text{kJ/kmol}$, Table A-26): $\text{CO}_2$ $-393{,}520$; $\text{CO}$ $-110{,}530$; $\text{H}_2\text{O}(\ell)$ $-285{,}830$; $\text{H}_2\text{O(g)}$ $-241{,}820$; $\text{CH}_4\text{(g)}$ $-74{,}850$; $\text{C}_3\text{H}_8(\ell)$ $-118{,}910$; $\text{C}_8\text{H}_{18}(\ell)$ $-249{,}950$; $\text{C}_8\text{H}_{18}\text{(g)}$ $-208{,}450$.
 
 **Properties and heating values**
 
-$$\bar{h}*{\text{total},i}(T)=\bar{h}*{f,i}^\circ+\left(\bar{h}_i(T)-\bar{h}*i^\circ\right) \quad [\text{kJ/kmol}]$$ $$\bar{h}R=\bar{h}C=\sum N_p\bar{h}{f,p}^\circ-\sum N_r\bar{h}{f,r}^\circ \quad [\text{kJ/kmol fuel}]$$ $$\text{HHV}=\text{LHV}+m_w h*{fg,\text{H}*2\text{O}}, \qquad m_w=9H+M$$ $$\Delta H_R=\Delta U_R+\Delta n*{\text{gas}}R_u T \quad [\text{kJ/kmol}]$$
+$$\bar{h}_{\text{total},i}(T)=\bar{h}_{f,i}^\circ+\left(\bar{h}_i(T)-\bar{h}_i^\circ\right) \quad [\text{kJ/kmol}]$$ $$\bar{h}R=\bar{h}C=\sum N_p\bar{h}{f,p}^\circ-\sum N_r\bar{h}{f,r}^\circ \quad [\text{kJ/kmol fuel}]$$ $$\text{HHV}=\text{LHV}+m_w h_{fg,\text{H}_2\text{O}}, \qquad m_w=9H+M$$ $$\Delta H_R=\Delta U_R+\Delta n_{\text{gas}}R_u T \quad [\text{kJ/kmol}]$$
 
 Petroleum oil rule without ultimate analysis: $H_2=26-15(\text{SG})$ (percent).
 
@@ -72,7 +72,7 @@ Petroleum oil rule without ultimate analysis: $H_2=26-15(\text{SG})$ (percent).
 
 $$Q-W=\sum N_p(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_p-\sum N_r(\bar{h}_f^\circ+\bar{h}-\bar{h}^\circ)_r$$
 
-Steady-flow combustor ($W=0$): $Q_{\text{out}}=H_{\text{react}}-H_{\text{prod}}$; $\dot{Q}*{\text{out}}=\dot{m}*{\text{fuel}}(Q_{\text{out}}/M_{\text{fuel}})$ $[\text{kW}]$. Complete-combustion shortcut: $Q-W=\bar{h}_C^\circ+\sum N_p(\bar{h}-\bar{h}^\circ)_p-\sum N_r(\bar{h}-\bar{h}^\circ)_r$.
+Steady-flow combustor ($W=0$): $Q_{\text{out}}=H_{\text{react}}-H_{\text{prod}}$; $\dot{Q}_{\text{out}}=\dot{m}_{\text{fuel}}(Q_{\text{out}}/M_{\text{fuel}})$ $[\text{kW}]$. Complete-combustion shortcut: $Q-W=\bar{h}_C^\circ+\sum N_p(\bar{h}-\bar{h}^\circ)_p-\sum N_r(\bar{h}-\bar{h}^\circ)_r$.
 
 Closed reacting system ($P\bar{v}=R_u T$ for ideal gases; drop for solids and liquids):
 
@@ -88,17 +88,17 @@ Rigid vessel: $P_2=P_1(N_{p,\text{gas}}/N_{r,\text{gas}})(T_2/T_1)$ (absolute $T
 
 **Adiabatic flame temperature and Second Law**
 
-Steady-flow $T_{\text{ad}}$: $H_{\text{prod}}(T_{\text{ad}})=H_{\text{react}}$; isolate $\sum N_p\bar{h}*p(T*{\text{ad}})=\text{RHS}$ and linearly interpolate. Constant volume: $U_{\text{prod}}(T_{\text{ad},v})=U_{\text{react}}$.
+Steady-flow $T_{\text{ad}}$: $H_{\text{prod}}(T_{\text{ad}})=H_{\text{react}}$; isolate $\sum N_p\bar{h}_p(T_{\text{ad}})=\text{RHS}$ and linearly interpolate. Constant volume: $U_{\text{prod}}(T_{\text{ad},v})=U_{\text{react}}$.
 
-$$\bar{s}*i(T,P_i)=\bar{s}i^\circ(T,P_0)-R_u\ln!\left(\frac{y_i P_m}{P_0}\right) \quad [\text{kJ/kmol}\cdot\text{K}]$$ $$S{\text{gen}}=S*{\text{prod}}-S_{\text{react}}-\sum\frac{Q_k}{T_k}\ge 0, \qquad X_{\text{destroyed}}=T_0 S_{\text{gen}}$$
+$$\bar{s}_i(T,P_i)=\bar{s}i^\circ(T,P_0)-R_u\ln!\left(\frac{y_i P_m}{P_0}\right) \quad [\text{kJ/kmol}\cdot\text{K}]$$ $$S{\text{gen}}=S_{\text{prod}}-S_{\text{react}}-\sum\frac{Q_k}{T_k}\ge 0, \qquad X_{\text{destroyed}}=T_0 S_{\text{gen}}$$
 
-Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): $W_{\text{rev}}=\sum N_r\bar{g}*{f,r}^\circ-\sum N_p\bar{g}*{f,p}^\circ$.
+Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): $W_{\text{rev}}=\sum N_r\bar{g}_{f,r}^\circ-\sum N_p\bar{g}_{f,p}^\circ$.
 
 ## 3. Worked answers
 
 **1. Octane HHV, LHV, gas HHV, and $\text{HHV}_v$** (Çengel Ex. 15-5; $M=114.231\ \text{kg/kmol}$)
 
-- $\text{C}*8\text{H}*{18}+12.5(\text{O}_2+3.76\text{N}_2)\to 8\text{CO}_2+9\text{H}_2\text{O}+47\text{N}_2$
+- $\text{C}_8\text{H}_{18}+12.5(\text{O}_2+3.76\text{N}_2)\to 8\text{CO}_2+9\text{H}_2\text{O}+47\text{N}_2$
 - $\bar{h}_{C,\text{HHV}}=8(-393{,}520)+9(-285{,}830)+249{,}950=-5{,}470{,}680\ \text{kJ/kmol}$
 - $\text{HHV}_{\text{liq}}=5{,}470{,}680/114.231=\boxed{47{,}891\ \text{kJ/kg}}$
 - $\bar{h}_{C,\text{LHV}}=8(-393{,}520)+9(-241{,}820)+249{,}950=-5{,}074{,}590\ \text{kJ/kmol}$
@@ -126,7 +126,7 @@ Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): 
 - $U_p=(-368{,}429.5)+2(-224{,}156.5)+(14{,}392.5)=-802{,}349.9\ \text{kJ/kmol}$
 - $Q_{\text{out}}=-84{,}765.8-(-802{,}349.9)=\boxed{717{,}584\ \text{kJ/kmol}}$ ($44{,}729\ \text{kJ/kg}$)
 
-**4. Adiabatic flame temperature, $\text{C}*8\text{H}*{18}(\ell)$** (Çengel Ex. 15-8; reactants at $298\ \text{K}$)
+**4. Adiabatic flame temperature, $\text{C}_8\text{H}_{18}(\ell)$** (Çengel Ex. 15-8; reactants at $298\ \text{K}$)
 
 - (a) $100\%$ air: $\text{RHS}=5{,}646{,}081$; $S(2350)=5{,}526{,}654$, $S(2400)=5{,}660{,}828$
 - $T_{\text{ad}}=2350+\frac{119{,}427}{134{,}174}(50)=\boxed{2394.5\ \text{K}}$
@@ -135,7 +135,7 @@ Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): 
 - (c) $90\%$ air ($5.5\text{CO}_2+2.5\text{CO}$): $\text{RHS}=4{,}896{,}124$; $S(2250)=4{,}808{,}369$, $S(2300)=4{,}930{,}441$
 - $T_{\text{ad}}=2250+\frac{87{,}755}{122{,}072}(50)=\boxed{2285.9\ \text{K}}$[^2]
 
-**5. Preheated air ($500\ \text{K}$), $\text{C}*8\text{H}*{18}(\ell)$, $100\%$ air**
+**5. Preheated air ($500\ \text{K}$), $\text{C}_8\text{H}_{18}(\ell)$, $100\%$ air**
 
 - $\Delta H_{\text{air}}=12.5(14{,}770-8{,}682)+47(14{,}581-8{,}669)=353{,}964\ \text{kJ/kmol}$
 - $\text{RHS}=6{,}000{,}045$; $S(2500)=5{,}930{,}239$, $S(2550)=6{,}065{,}287$
@@ -143,7 +143,7 @@ Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): 
 
 **6. Second Law, adiabatic $\text{CH}_4\text{(g)}$, $50\%$ excess air** (Çengel Ex. 15-10; $T_0=298\ \text{K}$, $1\ \text{atm}$)
 
-- $\text{CH}_4+3(\text{O}_2+3.76\text{N}_2)\to\text{CO}_2+2\text{H}_2\text{O(g)}+\text{O}_2+11.28\text{N}*2$; $T*{\text{ad}}=1789\ \text{K}$
+- $\text{CH}_4+3(\text{O}_2+3.76\text{N}_2)\to\text{CO}_2+2\text{H}_2\text{O(g)}+\text{O}_2+11.28\text{N}_2$; $T_{\text{ad}}=1789\ \text{K}$
 - $S_r=186.16+3[205.04-R_u\ln(3/14.28)]+11.28[191.61-R_u\ln(11.28/14.28)]=3{,}023.68\ \text{kJ/K}$
 - $S_p=[302.52-R_u\ln(1/15.28)]+2[258.96-R_u\ln(2/15.28)]+[264.47-R_u\ln(1/15.28)]+11.28[247.98-R_u\ln(11.28/15.28)]=3{,}989.74\ \text{kJ/K}$
 - $S_{\text{gen}}=3{,}989.74-3{,}023.68=\boxed{966.1\ \text{kJ/kmol}\cdot\text{K}}$
@@ -154,7 +154,7 @@ Isothermal reversible work ($T_0=25\ ^\circ\text{C}$, pure at $1\ \text{atm}$): 
 1. **Wrong $\text{H}_2\text{O}$ phase:** Liquid $-285{,}830$ in a hot furnace adds $44{,}010\ \text{kJ/kmol}$ of phantom heat per mole of water. Always use vapor $-241{,}820$ above the dew point.
 2. **Wrong fuel phase:** Gaseous octane ($-208{,}450$) instead of liquid ($-249{,}950$) overstates heat release by $41{,}500\ \text{kJ/kmol}$ ($363\ \text{kJ/kg}$).
 3. **Omitting $-\bar{h}_{298}$:** Ideal-gas tables start at $0\ \text{K}$; dropping $-\bar{h}_{298}$ adds $8{,}669\ \text{kJ/kmol}$ per mole of $\text{N}_2$.
-4. **Sign flip:** $\bar{h}*C=H_p-H_r<0$, whereas HHV, LHV, and $Q*{\text{out}}=H_r-H_p$ are positive.
+4. **Sign flip:** $\bar{h}_C=H_p-H_r<0$, whereas HHV, LHV, and $Q_{\text{out}}=H_r-H_p$ are positive.
 5. **Using $\bar{h}_C^\circ$ with $\text{CO}$:** CO leaves $282{,}990\ \text{kJ/kmol}$ unburned ($71.9\%$ of carbon's heat); sum $\bar{h}_f^\circ$ directly.
 6. **Dropping $-R_u T_1$ in a bomb at $25\ ^\circ\text{C}$:** At $298\ \text{K}$, $(\bar{h}-\bar{h}^\circ)_r=0$, but $P\bar{v}=2{,}479\ \text{kJ/kmol}$ remains for every gas. Drop $P\bar{v}$ for solids and liquids.
 7. **Constant-$c_p$ $T_{\text{ad}}$:** Using $c_p\approx 1.1\ \text{kJ/kg}\cdot\text{K}$ overpredicts $T_{\text{ad}}$ by $400$ to $500\ \text{K}$.

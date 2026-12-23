@@ -55,7 +55,7 @@ Full treatment, derivations and every worked step: [[Controlling and Project Man
 
 **Control limits (sample means)** $$\text{UCL}=\bar{\bar{X}}+A_2\bar{R} \qquad \text{LCL}=\bar{\bar{X}}-A_2\bar{R}$$ $A_2=0.577$ for $n=5$; units match $X$.
 
-**CPM passes and float (days)** $$\text{ES}=\max(\text{EF}*{\text{pred}}),\quad \text{EF}=\text{ES}+d,\quad T=\max(\text{EF})$$ $$\text{LF}=\min(\text{LS}*{\text{succ}}),\quad \text{LS}=\text{LF}-d$$ $$\text{TF}=\text{LS}-\text{ES}=\text{LF}-\text{EF} \qquad \text{FF}=\min(\text{ES}_{\text{succ}})-\text{EF}$$
+**CPM passes and float (days)** $$\text{ES}=\max(\text{EF}_{\text{pred}}),\quad \text{EF}=\text{ES}+d,\quad T=\max(\text{EF})$$ $$\text{LF}=\min(\text{LS}_{\text{succ}}),\quad \text{LS}=\text{LF}-d$$ $$\text{TF}=\text{LS}-\text{ES}=\text{LF}-\text{EF} \qquad \text{FF}=\min(\text{ES}_{\text{succ}})-\text{EF}$$
 
 ![[16.4-08-cpm-network.png|420]]
 *Figure 3. AON network of Worked Example 4 (ES/EF top, LS/LF bottom, red critical path).*
