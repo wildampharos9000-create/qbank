@@ -97,6 +97,147 @@ def main():
     if os.path.exists(os.path.join(os.path.dirname(BANK), '~$' + os.path.basename(BANK))):
         sys.exit('The workbook is open in Excel. Close it first.')
 
+    use_json = (not os.path.exists(BANK)) or os.path.isdir(BANK)
+    if use_json:
+        sys.path.insert(0, os.path.join(APP, 'tools'))
+        import bank_json_store as BJS
+        bdir = BJS.find_bank_dir(BANK if os.path.isdir(BANK) else QBANK)
+        if bdir is None:
+            sys.exit(f'Neither workbook nor bank/*.json found for {BANK}')
+        cards_by_file, id_index = BJS.load_bank_files(bdir)
+        col_map = {
+            'Question': 'q', 'Answer': 'answer', 'Answer text': 'answerText',
+            'Type': 'type', 'Subject Area': 'subjectArea', 'Topic': 'topic',
+            'Subtopic': 'subtopic', 'Sub-subtopic': 'subsubtopic',
+            'Source': 'source', 'Flag': 'flag', 'MY NOTES': 'myNotes',
+            'Status': 'status', 'Basis': 'basis', 'Correction': 'correction',
+        }
+        def jget(card, k):
+            if k in 'ABCD':
+                return (card.get('choices') or {}).get(k, '')
+            if k == 'Status':
+                return s(card.get('status')).upper()
+            return card.get(col_map.get(k, k), '')
+        def jset(card, k, v):
+            val = s(v)
+            if k in 'ABCD':
+                ch = card.setdefault('choices', {})
+                if val: ch[k] = val
+                else: ch.pop(k, None)
+            elif k == 'Status':
+                card['status'] = val.lower()
+            elif k == 'Answer':
+                ans_u = val.upper()
+                card['answer'] = ans_u
+                card['answers'] = [x.strip() for x in ans_u.split(',') if x.strip()]
+            else:
+                card[col_map.get(k, k)] = val
+        errs, plan, seen = [], [], set()
+        for b in blocks:
+            cid = b['id']
+            tagc = '%s (line %d)' % (cid, b['line'])
+            if cid in seen:
+                errs.append('%s: decided twice' % tagc); continue
+            seen.add(cid)
+            hit = id_index.get(cid)
+            if not hit:
+                errs.append('%s: not in the bank' % tagc); continue
+            fname, idx_c, card = hit
+            get = lambda k, c=card: jget(c, k)
+            if cid not in snap:
+                errs.append('%s: not picked by pick.py (not in snapshot.json)' % tagc); continue
+            if snap[cid] != digest(get):
+                errs.append('%s: card changed since pick.py read it; pick it again' % tagc); continue
+            if 'quarantine' in b:
+                if len(b['quarantine']) < 25:
+                    errs.append('%s: say why it is quarantined' % tagc)
+                plan.append((cid, (fname, card), None, b)); continue
+            status = (b.get('status') or 'CONFIRMED').upper()
+            if status not in STATUSES:
+                errs.append('%s: status %r' % (tagc, status))
+            basis = b.get('basis', '')
+            if len(basis) < 25:
+                errs.append('%s: basis missing or too short' % tagc)
+            new = dict(b['set'])
+            old_key = s(get('Answer')).upper()
+            key = s(b.get('key') or old_key).upper().replace(' ', '')
+            opts = {L: s(new.get(L, get(L))) for L in 'ABCD'}
+            direct = s(get('Type')).lower() == 'direct answer'
+            if 'Answer text' in new and not direct:
+                errs.append('%s: "set Answer text" only works on Direct answer cards' % tagc)
+            if direct and b.get('key'):
+                errs.append('%s: Direct answer card takes no "key:" line; use "set Answer text"' % tagc)
+            if direct:
+                key = old_key
+            elif key:
+                if any(not opts.get(L) for L in key.split(',')):
+                    errs.append('%s: key %s points at an empty option' % (tagc, key))
+                else:
+                    new['Answer'] = key
+                    if any(opts.values()):
+                        new['Answer text'] = ' / '.join(opts[L] for L in key.split(','))
+            grade = b.get('grade') or ('checked; key changed %s -> %s' % (old_key or '-', key) if key != old_key else 'checked')
+            if key != old_key and 'key changed' not in grade and 'accepted' not in grade:
+                errs.append('%s: key changes %s -> %s but grade does not say "key changed"' % (tagc, old_key, key))
+            at_changed = 'Answer text' in b['set'] and s(b['set']['Answer text']) != s(get('Answer text'))
+            if (at_changed or any(k in b['set'] for k in ('Question', 'A', 'B', 'C', 'D'))) and not re.search(r'corrected|rewritten|restored|completed|reworded|clarified', grade):
+                errs.append('%s: text changed; say so in grade ("printed text corrected", "option C rewritten")' % tagc)
+            if status == 'UNCHECKED' and re.search(r'\b(key|answer) is wrong\b|\bwrong key\b', basis, re.I):
+                errs.append('%s: UNCHECKED but the basis says the key is wrong: fix the key, or use UNKNOWN' % tagc)
+            new['Status'] = status
+            new['Basis'] = '[%s] %s' % (grade, basis)
+            new['MY NOTES'] = basis
+            plan.append((cid, (fname, card), new, b))
+        lines = []
+        for cid, (fname, card), new, b in plan:
+            if new is None:
+                lines.append('== %s -> _QUARANTINE: %s' % (cid, b['quarantine']))
+                continue
+            lines.append('== %s' % cid)
+            for k, v in new.items():
+                o = jget(card, k)
+                if s(o) != s(v):
+                    lines.append('   %s: %r -> %r' % (k, s(o)[:90], s(v)[:90]))
+        print('\n'.join(lines[:400]))
+        print('\n%d verdicts: %d to write, %d to quarantine.' % (len(plan), sum(1 for p in plan if p[2]), sum(1 for p in plan if not p[2])))
+        if errs:
+            print('%d problems (nothing written):' % len(errs))
+            for e in errs[:80]: print('  -', e)
+            sys.exit(1)
+        if not go:
+            print('Check only. Run again with --apply --tag <name> to write.')
+            return
+        stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+        os.makedirs(BACKUPS, exist_ok=True)
+        touched, qcards = set(), []
+        for cid, (fname, card), new, b in plan:
+            if new is not None:
+                for k, v in new.items():
+                    jset(card, k, v)
+                touched.add(fname)
+            else:
+                qcopy = dict(card)
+                qcopy['answer'] = ''
+                qcopy['answers'] = []
+                qcopy['answerText'] = ''
+                qcopy['status'] = 'unknown'
+                qcopy['basis'] = '[quarantined %s] %s' % (datetime.date.today().isoformat(), b['quarantine'])
+                qcards.append(qcopy)
+                if card in cards_by_file.get(fname, []):
+                    cards_by_file[fname].remove(card)
+                touched.add(fname)
+        if qcards:
+            qpath = os.path.join(BACKUPS, 'quarantine.json')
+            existing_q = json.load(open(qpath, encoding='utf-8')) if os.path.exists(qpath) else []
+            existing_q.extend(qcards)
+            with open(qpath, 'w', encoding='utf-8') as qf:
+                json.dump(existing_q, qf, ensure_ascii=False, indent=1)
+        BJS.write_bank_files(bdir, cards_by_file, touched)
+        with open(os.path.join(work, 'changes-%s.txt' % stamp), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+        print('Written to %d bank JSON file(s). Change list: %s' % (len(touched), os.path.join(work, 'changes-%s.txt' % stamp)))
+        return
+
     import openpyxl
     from openpyxl.styles import Alignment
     mtime = os.path.getmtime(BANK)

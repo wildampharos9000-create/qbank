@@ -165,6 +165,32 @@ def card_type(r):
 
 # --------------------------------------------------------------------------- reading
 def read_bank(path):
+    if not os.path.exists(path) or os.path.isdir(path):
+        sys.path.insert(0, HERE)
+        import bank_json_store as BJS
+        bdir = BJS.find_bank_dir(path if os.path.isdir(path) else QBANK)
+        if bdir is None:
+            raise FileNotFoundError('Neither workbook nor bank/*.json found for %r' % path)
+        hdr = ['CardID', 'No.', 'Question', 'A', 'B', 'C', 'D', 'Answer', 'Answer text',
+               'Type', 'Subject Area', 'Topic', 'Subtopic', 'Sub-subtopic', 'Group',
+               'Sheet', 'Source', 'Orig Q#', 'Flag', 'MY NOTES', 'Status', 'Basis', 'Correction']
+        rows = []
+        for n, jc in enumerate(BJS.load_all_cards(bdir), start=2):
+            ch = jc.get('choices') or {}
+            rows.append({
+                'CardID': s(jc.get('id')), 'No.': s(jc.get('num')), 'Question': s(jc.get('q')),
+                'A': s(ch.get('A')), 'B': s(ch.get('B')), 'C': s(ch.get('C')), 'D': s(ch.get('D')),
+                'Answer': s(jc.get('answer')), 'Answer text': s(jc.get('answerText')),
+                'Type': s(jc.get('type')), 'Subject Area': s(jc.get('subjectArea')),
+                'Topic': s(jc.get('topic')), 'Subtopic': s(jc.get('subtopic')),
+                'Sub-subtopic': s(jc.get('subsubtopic')), 'Group': s(jc.get('group')),
+                'Sheet': s(jc.get('sheet')), 'Source': s(jc.get('source')),
+                'Orig Q#': s(jc.get('origQ')), 'Flag': s(jc.get('flag')),
+                'MY NOTES': s(jc.get('myNotes')), 'Status': s(jc.get('status')).upper(),
+                'Basis': s(jc.get('basis')), 'Correction': s(jc.get('correction')),
+                '_row': n,
+            })
+        return hdr, rows
     import openpyxl
     wb = openpyxl.load_workbook(path, read_only=True)
     ws = wb[SHEET]
@@ -455,8 +481,16 @@ def analyse(rows, locks, do_filing=True):
 # --------------------------------------------------------------------------- output
 def write_suggestions(props, rows, path, marks=None):
     marks = marks or {}
-    import openpyxl
-    from openpyxl.styles import Alignment, Font, PatternFill
+    try:
+        import openpyxl
+        from openpyxl.styles import Alignment, Font, PatternFill
+    except ImportError:
+        tsv_path = os.path.splitext(path)[0] + '.tsv'
+        with open(tsv_path, 'w', encoding='utf-8') as f:
+            f.write('CardID\tWhat\tNow\tSuggested\tHow strong\tWhy\n')
+            for p in props:
+                f.write('\t'.join([s(p.get('cid')), s(p.get('what')), s(p.get('from')), s(p.get('to')), s(p.get('tier')), s(p.get('why'))]) + '\n')
+        return
     byid = {s(r['CardID']): r for r in rows}
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -512,11 +546,58 @@ def read_marks(path):
 
 def apply_changes(changes, bank_path):
     """changes: list of (cid, {col: new}, {col: old}).  Backs up, writes, logs. -> number written"""
-    import openpyxl
-    from openpyxl.styles import Alignment
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     bdir = os.path.join(ROOT, 'backups')
     os.makedirs(bdir, exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
+    if not os.path.exists(bank_path) or os.path.isdir(bank_path):
+        sys.path.insert(0, HERE)
+        import bank_json_store as BJS
+        jdir = BJS.find_bank_dir(bank_path if os.path.isdir(bank_path) else QBANK)
+        if jdir is None:
+            raise FileNotFoundError('Neither workbook nor bank/*.json found for %r' % bank_path)
+        col_map = {
+            'Type': 'type', 'Subject Area': 'subjectArea', 'Topic': 'topic',
+            'Subtopic': 'subtopic', 'Sub-subtopic': 'subsubtopic',
+            'Question': 'q', 'Answer': 'answer', 'Answer text': 'answerText',
+            'Status': 'status', 'Basis': 'basis', 'MY NOTES': 'myNotes',
+        }
+        cards_by_file, id_index = BJS.load_bank_files(jdir)
+        done, skipped, touched, moved = [], 0, set(), []
+        for cid, new, old in changes:
+            hit = id_index.get(cid)
+            if not hit:
+                skipped += 1; continue
+            fname, _, card = hit
+            if any(s(card.get(col_map.get(c, c))) != s(o) for c, o in old.items()):
+                skipped += 1; continue
+            for c, v in new.items():
+                jk = col_map.get(c, c)
+                if jk == 'status': card[jk] = s(v).lower()
+                else: card[jk] = s(v)
+                if jk == 'subjectArea' and s(v):
+                    nf = BJS.safe_subject_filename(s(v))
+                    if nf != fname: moved.append((fname, nf, card))
+            touched.add(fname)
+            done.append({'cid': cid, 'from': old, 'to': new})
+        for of, nf, card in moved:
+            if card in cards_by_file.get(of, []):
+                cards_by_file[of].remove(card)
+            cards_by_file.setdefault(nf, []).append(card)
+            touched.add(of); touched.add(nf)
+        backup = os.path.join(OUT, 'applied-%s.json' % stamp)
+        save_json(backup, {'at': stamp, 'backup': str(jdir), 'changes': done})
+        if touched:
+            BJS.write_bank_files(jdir, cards_by_file, touched)
+        hist = load_json(os.path.join(OUT, 'changed-by-classifier.json'), {})
+        for d in done:
+            for c in d['to']:
+                hist.setdefault(d['cid'], {})[c] = {'from': d['from'][c], 'to': d['to'][c], 'at': stamp}
+        save_json(os.path.join(OUT, 'changed-by-classifier.json'), hist)
+        return len(done), skipped, backup
+
+    import openpyxl
+    from openpyxl.styles import Alignment
     backup = os.path.join(bdir, 'master-pre-classify-%s.xlsx' % stamp)
     shutil.copy2(bank_path, backup)
     wb = openpyxl.load_workbook(bank_path)
@@ -578,8 +659,13 @@ def main():
         OUT = a.out
     os.makedirs(OUT, exist_ok=True)
     if not os.path.exists(a.bank):
-        log('Cannot find the workbook: ' + a.bank); return 1
-    if not need_libs():
+        sys.path.insert(0, HERE)
+        import bank_json_store as BJS
+        bdir = BJS.find_bank_dir(QBANK)
+        if bdir is None:
+            log('Cannot find workbook or bank/*.json: ' + a.bank); return 1
+        a.bank = str(bdir)
+    if not a.type_only and not need_libs():
         return 1
     if a.ask:
         log('Press Enter to check the cards.')
@@ -596,7 +682,11 @@ def main():
             log('The workbook is open in Excel. Close it and run this again. Nothing was changed.')
             return 1
     sugg = os.path.join(OUT, 'SUGGESTIONS.xlsx')
-    marks = read_marks(sugg)
+    try:
+        import openpyxl  # noqa
+        marks = read_marks(sugg)
+    except ImportError:
+        marks = {}
     keep = load_json(os.path.join(OUT, 'keep.json'), {})
     if not isinstance(keep, dict):
         keep = {}
@@ -605,7 +695,7 @@ def main():
             keep[cid].append(what)
     keep = {k: v for k, v in keep.items() if v}
     save_json(os.path.join(OUT, 'keep.json'), keep)
-    bar(1, 5, 'Reading the workbook')
+    bar(1, 5, 'Reading the bank')
     hdr, rows = read_bank(a.bank)
     log('      %d cards.' % len(rows))
     locks = update_locks()

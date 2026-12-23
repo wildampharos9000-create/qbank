@@ -76,16 +76,49 @@ def main():
     ap.add_argument('--recheck', action='store_true')
     a = ap.parse_args()
 
-    import openpyxl
-    wb = openpyxl.load_workbook(BANK, read_only=True, data_only=True)
-    rows = wb['Questions'].iter_rows(values_only=True)
-    hdr = [s(h) for h in next(rows)]
-    cards = []
-    for r in rows:
-        c = {h: r[i] for i, h in enumerate(hdr)}
-        if s(c.get('CardID')):
-            cards.append(c)
-    wb.close()
+    if not os.path.exists(BANK) or os.path.isdir(BANK):
+        sys.path.insert(0, os.path.join(APP, 'tools'))
+        import bank_json_store as BJS
+        bdir = BJS.find_bank_dir(BANK if os.path.isdir(BANK) else QBANK)
+        if bdir is None:
+            sys.exit(f'Neither workbook nor bank/*.json found for {BANK}')
+        cards = []
+        for jc in BJS.load_all_cards(bdir):
+            ch = jc.get('choices') or {}
+            cards.append({
+                'CardID': s(jc.get('id')),
+                'No.': s(jc.get('num')),
+                'Question': s(jc.get('q')),
+                'A': s(ch.get('A')), 'B': s(ch.get('B')), 'C': s(ch.get('C')), 'D': s(ch.get('D')),
+                'Answer': s(jc.get('answer')),
+                'Answer text': s(jc.get('answerText')),
+                'Type': s(jc.get('type')),
+                'Subject Area': s(jc.get('subjectArea')),
+                'Topic': s(jc.get('topic')),
+                'Subtopic': s(jc.get('subtopic')),
+                'Sub-subtopic': s(jc.get('subsubtopic')),
+                'Group': s(jc.get('group')),
+                'Sheet': s(jc.get('sheet')),
+                'Source': s(jc.get('source')),
+                'Orig Q#': s(jc.get('origQ')),
+                'Flag': s(jc.get('flag')),
+                'MY NOTES': s(jc.get('myNotes')),
+                'Status': s(jc.get('status')).upper(),
+                'Basis': s(jc.get('basis')),
+            })
+        snap_mtime = max(os.path.getmtime(os.path.join(str(bdir), f)) for f in os.listdir(bdir) if f.endswith('.json'))
+    else:
+        import openpyxl
+        wb = openpyxl.load_workbook(BANK, read_only=True, data_only=True)
+        rows = wb['Questions'].iter_rows(values_only=True)
+        hdr = [s(h) for h in next(rows)]
+        cards = []
+        for r in rows:
+            c = {h: r[i] for i, h in enumerate(hdr)}
+            if s(c.get('CardID')):
+                cards.append(c)
+        wb.close()
+        snap_mtime = os.path.getmtime(BANK)
     by_id = {s(c['CardID']): c for c in cards}
 
     want = set(a.ids)
@@ -147,7 +180,7 @@ def main():
                     w.write('twin %s [%s] key %s: %s\n' % (s(t['CardID']), s(t.get('Status')), k or '-',
                                                           short(t.get(k[:1]) if k[:1] in 'ABCD' and k else t.get('Answer text'), 80)))
                 w.write('\n')
-    json.dump({'bank_mtime': os.path.getmtime(BANK), 'cards': snap}, open(os.path.join(work, 'snapshot.json'), 'w'), indent=0)
+    json.dump({'bank_mtime': snap_mtime, 'cards': snap}, open(os.path.join(work, 'snapshot.json'), 'w'), indent=0)
     print('Work folder: %s' % work)
     print('%d cards on %d page(s) of up to %d.%s' % (len(pick), pages, a.limit,
           (' Not in the bank: %s' % ', '.join(unknown[:20])) if unknown else ''))

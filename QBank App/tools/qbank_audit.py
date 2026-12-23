@@ -40,7 +40,8 @@ written one card's reasoning into another card's Basis.
 import sys, os, re, json, argparse, difflib
 from collections import defaultdict, Counter
 
-import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bank_json_store as BJS
 
 MASTER = "MASTER Question Bank.xlsx"
 
@@ -190,15 +191,44 @@ def load_taxonomy(folder):
 
 
 def build_bank(folder):
-    """Read MASTER into row dicts. MASTER is the only source of truth; the
-    per-group workbooks have been frozen backups since the Phase-2 merge and
-    auditing them means auditing nothing."""
+    """Read MASTER or live bank/*.json into row dicts."""
     path = os.path.join(folder, MASTER)
     if not os.path.exists(path):
-        sys.exit("FAIL: %r not found under %r.\n"
-                 "      This audit runs against MASTER only. The per-group MATH/MD/PIPE\n"
-                 "      workbooks are frozen backups - scanning them guards nothing."
-                 % (MASTER, folder))
+        bdir = BJS.find_bank_dir(folder)
+        if bdir is None:
+            sys.exit("FAIL: neither %r nor bank/*.json found under %r." % (MASTER, folder))
+        rows = []
+        for rownum, c in enumerate(BJS.load_all_cards(bdir), start=2):
+            q = str(c.get("q") or "").strip()
+            if not q:
+                continue
+            ch = c.get("choices") or {}
+            opts = {L: str(ch.get(L) or "").strip() for L in ("A", "B", "C", "D")}
+            ans_raw = str(c.get("answer") or "").strip()
+            rows.append({
+                "cardid": str(c.get("id") or "").strip() or "%s|%s|%s" % (c.get("group", ""), c.get("sheet", ""), c.get("num", "")),
+                "group": str(c.get("group") or "").strip() or "?",
+                "sheet": str(c.get("sheet") or "").strip(),
+                "row": rownum,
+                "no": str(c.get("num") if c.get("num") is not None else "").strip(),
+                "q": q,
+                "opts": opts,
+                "answer": re.sub(r"[^A-Da-d]", "", ans_raw)[:1].upper(),
+                "answer_text": str(c.get("answerText") or "").strip(),
+                "type": str(c.get("type") or "").strip(),
+                "subject": str(c.get("subjectArea") or "").strip(),
+                "topic": str(c.get("topic") or "").strip(),
+                "subtopic": str(c.get("subtopic") or "").strip(),
+                "subsubtopic": str(c.get("subsubtopic") or "").strip(),
+                "source": str(c.get("source") or "").strip(),
+                "orig": str(c.get("origQ") or "").strip(),
+                "flag": str(c.get("flag") or "").strip(),
+                "notes": str(c.get("myNotes") or "").strip(),
+                "status": str(c.get("status") or "").strip().upper(),
+                "basis": str(c.get("basis") or "").strip(),
+            })
+        return rows
+    import openpyxl
     rows = []
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     for ws in wb.worksheets:
@@ -527,6 +557,10 @@ def default_folder():
         cands.append(p)
     for c in cands:
         if os.path.exists(os.path.join(c, MASTER)):
+            return c
+    for c in cands:
+        bdir = os.path.join(c, "bank")
+        if os.path.isdir(bdir) and any(fn.endswith(".json") for fn in os.listdir(bdir)):
             return c
     return os.getcwd()
 

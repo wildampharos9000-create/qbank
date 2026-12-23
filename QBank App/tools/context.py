@@ -88,9 +88,38 @@ def fingerprints():
 
 
 def bank_summary(prev):
-    """Counts from the workbook; re-read only when the workbook changed."""
+    """Counts from the workbook or live bank/*.json."""
     if not os.path.isfile(WORKBOOK):
-        return None
+        bank_dir = os.path.join(BANK, 'bank')
+        if not os.path.isdir(bank_dir):
+            return None
+        json_files = sorted(f for f in os.listdir(bank_dir) if f.endswith('.json'))
+        if not json_files:
+            return None
+        mt = max(os.path.getmtime(os.path.join(bank_dir, f)) for f in json_files)
+        total, by_group, by_status, by_type, sheets = 0, {}, {}, {}, set()
+        for fn in json_files:
+            try:
+                with open(os.path.join(bank_dir, fn), encoding='utf-8') as f:
+                    cards = json.load(f)
+            except Exception:
+                continue
+            if not isinstance(cards, list):
+                continue
+            for c in cards:
+                cid = c.get('id')
+                if not cid:
+                    continue
+                total += 1
+                g = str(c.get('group') or str(cid).split('|')[0] or '?')
+                by_group[g] = by_group.get(g, 0) + 1
+                st = str(c.get('status') or '(blank)').upper()
+                by_status[st] = by_status.get(st, 0) + 1
+                tp = str(c.get('type') or '').strip() or '(blank)'
+                by_type[tp] = by_type.get(tp, 0) + 1
+                sheets.add((g, str(c.get('sheet') or '')))
+        return {'mtime': mt, 'source': 'bank/*.json', 'total': total, 'groups': by_group,
+                'status': by_status, 'types': by_type, 'sheets': len(sheets), 'quarantine': 0}
     mt = os.path.getmtime(WORKBOOK)
     if prev and prev.get('mtime') == mt:
         return prev
@@ -131,14 +160,17 @@ def bank_summary(prev):
 
 
 def app_version():
-    m = os.path.join(ROOT, 'web', 'manifest.json')
-    try:
-        with open(m, encoding='utf-8') as f:
-            j = json.load(f)
-        return {'version': j.get('version'), 'built': j.get('built'), 'notes': j.get('notes'),
-                'minShell': j.get('minShell'), 'files': len(j.get('files') or {})}
-    except Exception:
-        return None
+    for m in (os.path.join(BANK, 'app', 'manifest.json'), os.path.join(ROOT, 'web', 'manifest.json')):
+        if not os.path.isfile(m):
+            continue
+        try:
+            with open(m, encoding='utf-8') as f:
+                j = json.load(f)
+            return {'version': j.get('version'), 'built': j.get('built'), 'notes': j.get('notes'),
+                    'minShell': j.get('minShell'), 'files': len(j.get('files') or {})}
+        except Exception:
+            continue
+    return None
 
 
 def last_sync():
@@ -154,6 +186,8 @@ def last_sync():
 
 def phone_edits():
     p = os.path.join(ROOT, 'sync', 'phone-edits.json')
+    if not os.path.isfile(p):
+        p = os.path.join(BANK, 'sync', 'phone-edits.json')
     try:
         with open(p, encoding='utf-8') as f:
             j = json.load(f)
@@ -215,22 +249,26 @@ def latest_backup():
 
 
 def vault_counts():
-    if not os.path.isdir(VAULT):
+    notes_root = VAULT if os.path.isdir(VAULT) else os.path.join(BANK, 'notes')
+    if not os.path.isdir(notes_root) and not os.path.isdir(STUDY):
         return None
     packs = reviewers = drills = 0
-    for dp, dns, fns in [w for top in (VAULT, STUDY) for w in os.walk(top)]:
-        dns[:] = [x for x in dns if not x.startswith('.')]
-        for fn in fns:
-            if fn.endswith('.drill.json'):
-                drills += 1
-            elif fn.endswith('.md'):
-                head = read_text(os.path.join(dp, fn), 600) or ''
-                if not head.startswith('---'):
-                    continue
-                if re.search(r'^type:\s*reading-pack', head, re.M):
-                    packs += 1
-                elif re.search(r'^type:\s*reviewer', head, re.M):
-                    reviewers += 1
+    for top in (notes_root, STUDY):
+        if not os.path.isdir(top):
+            continue
+        for dp, dns, fns in os.walk(top):
+            dns[:] = [x for x in dns if not x.startswith('.') and not x.startswith('_')]
+            for fn in fns:
+                if fn.endswith('.drill.json'):
+                    drills += 1
+                elif fn.endswith('.md'):
+                    head = read_text(os.path.join(dp, fn), 600) or ''
+                    if not head.startswith('---'):
+                        continue
+                    if re.search(r'^type:\s*(reading-pack|pack)\b', head, re.M):
+                        packs += 1
+                    elif re.search(r'^type:\s*reviewer\b', head, re.M):
+                        reviewers += 1
     return {'reading_packs': packs, 'reviewers': reviewers, 'drills': drills}
 
 
@@ -272,7 +310,10 @@ def diff(prev, cur):
 def write_state(cur, changes):
     L = ['# STATE (written by tools\\context.py at %s; do not edit, it is rewritten every sync)' % now(), '']
     b = cur.get('bank')
-    L.append('## Question bank (MASTER Question Bank.xlsx)')
+    if b and b.get('source') == 'bank/*.json':
+        L.append('## Question bank (bank/*.json)')
+    else:
+        L.append('## Question bank (MASTER Question Bank.xlsx)')
     if not b:
         L.append('- workbook not found')
     elif b.get('error'):

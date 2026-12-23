@@ -73,6 +73,30 @@ def parse(path):
 
 
 def bank_info():
+    if not os.path.exists(BANK) or os.path.isdir(BANK):
+        tools_dir = os.path.join(APP, 'tools')
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        import bank_json_store as BJS
+        bdir = BJS.find_bank_dir(BANK if os.path.isdir(BANK) else QBANK)
+        if bdir is None:
+            sys.exit(f'Neither workbook nor bank/*.json found for {BANK}')
+        cards, area_group = {}, collections.defaultdict(collections.Counter)
+        for jc in BJS.load_all_cards(bdir):
+            cid = s(jc.get('id'))
+            if not cid:
+                continue
+            c = {
+                'Subject Area': s(jc.get('subjectArea')),
+                'Topic': s(jc.get('topic')),
+                'Subtopic': s(jc.get('subtopic')),
+                'Sub-subtopic': s(jc.get('subsubtopic')),
+                'Group': s(jc.get('group')),
+                'Type': s(jc.get('type')),
+            }
+            cards[cid] = c
+            area_group[c['Subject Area']][c['Group']] += 1
+        return cards, {a: g.most_common(1)[0][0] for a, g in area_group.items()}
     import openpyxl
     wb = openpyxl.load_workbook(BANK, read_only=True, data_only=True)
     rows = wb['Questions'].iter_rows(values_only=True)

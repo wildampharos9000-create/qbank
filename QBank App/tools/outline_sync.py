@@ -28,7 +28,8 @@ import shutil
 import sys
 from datetime import datetime
 
-import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bank_json_store as BJS
 
 MASTER = "MASTER Question Bank.xlsx"
 OUTLINE = "TOPIC OUTLINE.md"
@@ -63,8 +64,42 @@ def read_outline(path):
     return lines, struct
 
 
+def bank_counts_json(bank_dir):
+    c_ss = collections.Counter()
+    c_sub = collections.Counter()
+    c_top = collections.Counter()
+    c_area = collections.Counter()
+    total_q = 0
+    for c in BJS.load_all_cards(bank_dir):
+        if not str(c.get("q") or "").strip():
+            continue
+        total_q += 1
+        area = str(c.get("subjectArea") or "").strip()
+        topic = str(c.get("topic") or "").strip()
+        subs = [x.strip() for x in str(c.get("subtopic") or "").split(";") if x.strip()] or [""]
+        subsubs = [x.strip() for x in str(c.get("subsubtopic") or "").split(";") if x.strip()]
+        if area:
+            c_area[area] += 1
+        if area and topic:
+            c_top[(area, topic)] += 1
+        seen_sub = set()
+        for sub in subs:
+            if sub and sub not in seen_sub:
+                seen_sub.add(sub)
+                c_sub[(area, topic, sub)] += 1
+            elif not sub:
+                c_sub[(area, topic, "")] += 1
+            seen_ss = set()
+            for ss in subsubs:
+                if ss not in seen_ss:
+                    seen_ss.add(ss)
+                    c_ss[(area, topic, sub, ss)] += 1
+    return c_ss, c_sub, c_top, c_area, total_q
+
+
 def bank_counts(xl):
     """Return (subsub_counts, sub_counts, topic_counts, course_counts, total_q) with unique cards per parent."""
+    import openpyxl
     ws = openpyxl.load_workbook(xl, read_only=True, data_only=True)[SHEET]
     rows = ws.iter_rows(values_only=True)
     head = next(rows)
@@ -110,11 +145,15 @@ def main():
 
     xl = os.path.join(a.folder, MASTER)
     ol = os.path.join(a.folder, OUTLINE)
-    for p in (xl, ol):
-        if not os.path.exists(p):
-            sys.exit("FAIL: %r not found." % p)
-
-    c_ss, c_sub, c_top, c_area, total_q = bank_counts(xl)
+    if not os.path.exists(ol):
+        sys.exit("FAIL: %r not found." % ol)
+    if os.path.exists(xl):
+        c_ss, c_sub, c_top, c_area, total_q = bank_counts(xl)
+    else:
+        bdir = BJS.find_bank_dir(a.folder)
+        if not bdir:
+            sys.exit("FAIL: neither %r nor bank/*.json found under %r." % (MASTER, a.folder))
+        c_ss, c_sub, c_top, c_area, total_q = bank_counts_json(bdir)
     lines, struct = read_outline(ol)
 
     have_courses = {c for k, s, c, t, sb, n, i in struct if k == "course"}

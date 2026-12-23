@@ -25,21 +25,26 @@ changed on disk after it was read (another thread or the sync wrote it).
 """
 import argparse, datetime, json, os, re, shutil, sys
 
-try:
-    import openpyxl
-except ImportError:
-    sys.exit('openpyxl is missing: pip install openpyxl')
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.normpath(os.path.join(HERE, '..', '..', '..'))      # QBank App
 QBANK = os.path.dirname(APP)
+sys.path.insert(0, os.path.join(APP, 'tools'))
+import bank_json_store as BJS  # noqa: E402
 BANK = os.environ.get('QB_BANK') or os.path.join(QBANK, 'MASTER Question Bank.xlsx')   # QB_BANK: a test copy
+USE_JSON = (not os.path.exists(BANK)) or os.path.isdir(BANK)
+if USE_JSON:
+    _bdir = BJS.find_bank_dir(BANK if os.path.isdir(BANK) else QBANK)
+    if _bdir is not None:
+        BANK = str(_bdir)
 BACKUPS = os.path.join(os.path.dirname(BANK), 'backups') if os.environ.get('QB_BANK') else os.path.join(APP, 'backups')
 
 GROUPS = {'PIPE', 'MD', 'MESL'}
 STATUSES = {'CONFIRMED', 'UNCHECKED'}
 TYPES = {'Theory', 'Problem solving', 'Direct answer'}
 REQUIRED = ['Question', 'Type', 'Subject Area', 'Topic', 'Group', 'Sheet', 'Source', 'Status', 'Basis']
+LEGACY_HDR = ['CardID', 'No.', 'Question', 'A', 'B', 'C', 'D', 'Answer', 'Answer text',
+              'Type', 'Subject Area', 'Topic', 'Subtopic', 'Sub-subtopic', 'Group',
+              'Sheet', 'Source', 'Orig Q#', 'Flag', 'MY NOTES', 'Status', 'Basis', 'Correction']
 
 
 def read_outline(folder):
@@ -97,27 +102,46 @@ def main():
     a = ap.parse_args()
 
     cards = json.load(open(a.cards, encoding='utf-8-sig'))
-    if os.path.exists(os.path.join(QBANK, '~$MASTER Question Bank.xlsx')):
-        sys.exit('ERROR the workbook is open in Excel; close it first')
-    mtime = os.path.getmtime(BANK)
     tax = read_outline(QBANK)
-
-    wb = openpyxl.load_workbook(BANK, read_only=True)
-    ws = wb['Questions']
-    rows = ws.iter_rows(values_only=True)
-    hdr = list(next(rows))
     ids, maxno, bank = set(), {}, []
-    for r in rows:
-        d = dict(zip(hdr, r))
-        cid = s(d['CardID'])
-        ids.add(cid)
-        key = s(d['Group']) + '|' + s(d['Sheet'])
-        try:
-            maxno[key] = max(maxno.get(key, 0), int(float(s(d['No.']) or 0)))
-        except ValueError:
-            pass
-        bank.append((cid, words(d['Question']), nums(d['Question'])))
-    wb.close()
+    cards_by_file = None
+    mtime = None
+    hdr = list(LEGACY_HDR)
+
+    if USE_JSON:
+        if not os.path.isdir(BANK):
+            sys.exit(f'ERROR neither workbook nor bank/*.json found at {BANK}')
+        cards_by_file, _ = BJS.load_bank_files(BANK)
+        for fname in sorted(cards_by_file):
+            for c in cards_by_file[fname]:
+                cid = s(c.get('id'))
+                ids.add(cid)
+                key = s(c.get('group')) + '|' + s(c.get('sheet'))
+                try:
+                    maxno[key] = max(maxno.get(key, 0), int(float(s(c.get('num')) or 0)))
+                except ValueError:
+                    pass
+                bank.append((cid, words(c.get('q')), nums(c.get('q'))))
+    else:
+        import openpyxl
+        if os.path.exists(os.path.join(QBANK, '~$MASTER Question Bank.xlsx')):
+            sys.exit('ERROR the workbook is open in Excel; close it first')
+        mtime = os.path.getmtime(BANK)
+        wb = openpyxl.load_workbook(BANK, read_only=True)
+        ws = wb['Questions']
+        rows = ws.iter_rows(values_only=True)
+        hdr = list(next(rows))
+        for r in rows:
+            d = dict(zip(hdr, r))
+            cid = s(d['CardID'])
+            ids.add(cid)
+            key = s(d['Group']) + '|' + s(d['Sheet'])
+            try:
+                maxno[key] = max(maxno.get(key, 0), int(float(s(d['No.']) or 0)))
+            except ValueError:
+                pass
+            bank.append((cid, words(d['Question']), nums(d['Question'])))
+        wb.close()
 
     errs, warns, out = [], [], []
     for i, c in enumerate(cards, 1):
@@ -208,6 +232,46 @@ def main():
 
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     os.makedirs(BACKUPS, exist_ok=True)
+    if USE_JSON:
+        backup = os.path.join(BACKUPS, f'bank-added-{a.tag}-{stamp}.json')
+        touched = set()
+        added_json = []
+        for row in out:
+            area = s(row.get('Subject Area'))
+            fname = BJS.safe_subject_filename(area)
+            jcard = BJS.make_card_json(
+                card_id=row['CardID'],
+                num=row['No.'],
+                q=row.get('Question'),
+                choices={L: s(row.get(L)) for L in 'ABCD'},
+                answer=row.get('Answer'),
+                answer_text=row.get('Answer text'),
+                card_type=row.get('Type'),
+                subject_area=area,
+                topic=row.get('Topic'),
+                subtopic=row.get('Subtopic'),
+                subsubtopic=row.get('Sub-subtopic'),
+                group=row.get('Group'),
+                sheet=row.get('Sheet'),
+                source=row.get('Source'),
+                orig_q=row.get('Orig Q#'),
+                flag='',
+                my_notes=row.get('MY NOTES'),
+                status=row.get('Status'),
+                basis=row.get('Basis'),
+                correction=row.get('Correction'),
+            )
+            cards_by_file.setdefault(fname, []).append(jcard)
+            touched.add(fname)
+            added_json.append(jcard)
+        with open(backup, 'w', encoding='utf-8') as bf:
+            json.dump(added_json, bf, ensure_ascii=False, indent=1)
+        BJS.write_bank_files(BANK, cards_by_file, touched)
+        print(f'Wrote {len(out)} cards ({out[0]["CardID"]} ... {out[-1]["CardID"]}) to {len(touched)} bank JSON file(s). '
+              f'Bank now {len(bank) + len(out)} cards. Record: {backup}')
+        return
+
+    import openpyxl
     backup = os.path.join(BACKUPS, f'master-pre-{a.tag}-{stamp}.xlsx')
     shutil.copy2(BANK, backup)
     wb = openpyxl.load_workbook(BANK)

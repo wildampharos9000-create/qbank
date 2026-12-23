@@ -58,6 +58,9 @@ def write_ab(f, ab, used):
 
 
 def read_cards():
+    if not os.path.exists(BANK) or os.path.isdir(BANK):
+        _, rows = C.read_bank(BANK)
+        return [{k: C.s(v) for k, v in r.items() if k != '_row'} for r in rows if r.get('CardID')]
     import openpyxl
     wb = openpyxl.load_workbook(BANK, read_only=True, data_only=True)
     rows = wb[C.SHEET].iter_rows(values_only=True)

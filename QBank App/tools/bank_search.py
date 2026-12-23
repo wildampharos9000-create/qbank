@@ -276,11 +276,23 @@ class BankIndex:
 
     @classmethod
     def load(cls, bank_path=None, rebuild=False):
-        bank_path = os.path.abspath(bank_path or os.environ.get('QB_BANK') or DEFAULT_BANK)
-        if not os.path.exists(bank_path):
-            raise FileNotFoundError(f'Bank workbook not found: {bank_path}')
-        st = os.stat(bank_path)
-        sig = {'path': os.path.normcase(bank_path), 'mtime_ns': st.st_mtime_ns, 'size': st.st_size, 'version': INDEX_VERSION}
+        raw_target = bank_path or os.environ.get('QB_BANK') or DEFAULT_BANK
+        bank_path = os.path.abspath(raw_target)
+        use_json = False
+        if not os.path.exists(bank_path) or os.path.isdir(bank_path):
+            import bank_json_store as BJS
+            bdir = BJS.find_bank_dir(bank_path if os.path.isdir(bank_path) else QBANK)
+            if bdir is None:
+                raise FileNotFoundError(f'Neither workbook nor bank/*.json found for: {bank_path}')
+            bank_path = str(bdir)
+            use_json = True
+        if use_json:
+            files = sorted(f for f in os.listdir(bank_path) if f.endswith('.json'))
+            fmeta = [(fn, os.stat(os.path.join(bank_path, fn)).st_mtime_ns, os.stat(os.path.join(bank_path, fn)).st_size) for fn in files]
+            sig = {'path': os.path.normcase(bank_path), 'kind': 'bank_json', 'files': fmeta, 'version': INDEX_VERSION}
+        else:
+            st = os.stat(bank_path)
+            sig = {'path': os.path.normcase(bank_path), 'mtime_ns': st.st_mtime_ns, 'size': st.st_size, 'version': INDEX_VERSION}
         cpath = _cache_path_for(bank_path)
         if not rebuild and os.path.exists(cpath):
             try:
@@ -290,59 +302,96 @@ class BankIndex:
                     return cls(bank_path, sig, data['cards'], data['postings'])
             except Exception:
                 pass
-        return cls._build_and_save(bank_path, sig, cpath)
+        return cls._build_and_save(bank_path, sig, cpath, use_json=use_json)
 
     @classmethod
-    def _build_and_save(cls, bank_path, sig, cpath):
-        try:
-            import openpyxl
-        except ImportError:
-            sys.exit('openpyxl is missing: py -m pip install openpyxl')
-        wb = openpyxl.load_workbook(bank_path, read_only=True, data_only=True)
-        ws = wb['Questions']
-        rows = ws.iter_rows(values_only=True)
-        hdr = [s(h) for h in next(rows)]
-        ix = {h: i for i, h in enumerate(hdr)}
-
+    def _build_and_save(cls, bank_path, sig, cpath, use_json=False):
         cards = {}
         raw_postings = collections.defaultdict(list)
-        for r in rows:
-            cid = s(r[ix['CardID']]) if 'CardID' in ix else ''
-            if not cid:
-                continue
-            q = s(r[ix['Question']]) if 'Question' in ix else ''
-            toks = tokens(q)
-            wtoks = word_tokens(q)
-            nset = normalize_nums(q)
-            ans = s(r[ix['Answer']]) if 'Answer' in ix else ''
-            ans_txt = s(r[ix['Answer text']]) if 'Answer text' in ix else ''
-            opts = {L: (s(r[ix[L]]) if L in ix else '') for L in 'ABCD'}
-            if not ans_txt and ans:
-                ans_txt = ' / '.join(opts.get(L, '') for L in re.findall(r'[A-D]', ans.upper()) if opts.get(L))
-            cards[cid] = {
-                'CardID': cid,
-                'Question': q,
-                'A': opts['A'], 'B': opts['B'], 'C': opts['C'], 'D': opts['D'],
-                'Answer': ans,
-                'Answer text': ans_txt,
-                'Status': s(r[ix['Status']]) if 'Status' in ix else '',
-                'Type': s(r[ix['Type']]) if 'Type' in ix else '',
-                'Subject Area': s(r[ix['Subject Area']]) if 'Subject Area' in ix else '',
-                'Topic': s(r[ix['Topic']]) if 'Topic' in ix else '',
-                'Subtopic': s(r[ix['Subtopic']]) if 'Subtopic' in ix else '',
-                'Sub-subtopic': s(r[ix['Sub-subtopic']]) if 'Sub-subtopic' in ix else '',
-                'Group': s(r[ix['Group']]) if 'Group' in ix else '',
-                'Sheet': s(r[ix['Sheet']]) if 'Sheet' in ix else '',
-                'Source': s(r[ix['Source']]) if 'Source' in ix else '',
-                'Basis': s(r[ix['Basis']]) if 'Basis' in ix else '',
-                '_tokens': toks,
-                '_wtoks': wtoks,
-                '_nums': nset,
-            }
-            for w in wtoks:
-                if w not in STOPWORDS and len(w) >= 2:
-                    raw_postings[w].append(cid)
-        wb.close()
+        if use_json:
+            import bank_json_store as BJS
+            for c in BJS.load_all_cards(bank_path):
+                cid = s(c.get('id'))
+                if not cid:
+                    continue
+                q = s(c.get('q'))
+                ch = c.get('choices') or {}
+                opts = {L: s(ch.get(L)) for L in 'ABCD'}
+                ans = s(c.get('answer'))
+                ans_txt = s(c.get('answerText'))
+                if not ans_txt and ans:
+                    ans_txt = ' / '.join(opts.get(L, '') for L in re.findall(r'[A-D]', ans.upper()) if opts.get(L))
+                wtoks = word_tokens(q)
+                cards[cid] = {
+                    'CardID': cid,
+                    'Question': q,
+                    'A': opts['A'], 'B': opts['B'], 'C': opts['C'], 'D': opts['D'],
+                    'Answer': ans,
+                    'Answer text': ans_txt,
+                    'Status': s(c.get('status')).upper(),
+                    'Type': s(c.get('type')),
+                    'Subject Area': s(c.get('subjectArea')),
+                    'Topic': s(c.get('topic')),
+                    'Subtopic': s(c.get('subtopic')),
+                    'Sub-subtopic': s(c.get('subsubtopic')),
+                    'Group': s(c.get('group')),
+                    'Sheet': s(c.get('sheet')),
+                    'Source': s(c.get('source')),
+                    'Basis': s(c.get('basis')),
+                    '_tokens': tokens(q),
+                    '_wtoks': wtoks,
+                    '_nums': normalize_nums(q),
+                }
+                for w in wtoks:
+                    if w not in STOPWORDS and len(w) >= 2:
+                        raw_postings[w].append(cid)
+        else:
+            try:
+                import openpyxl
+            except ImportError:
+                sys.exit('openpyxl is missing: py -m pip install openpyxl')
+            wb = openpyxl.load_workbook(bank_path, read_only=True, data_only=True)
+            ws = wb['Questions']
+            rows = ws.iter_rows(values_only=True)
+            hdr = [s(h) for h in next(rows)]
+            ix = {h: i for i, h in enumerate(hdr)}
+            for r in rows:
+                cid = s(r[ix['CardID']]) if 'CardID' in ix else ''
+                if not cid:
+                    continue
+                q = s(r[ix['Question']]) if 'Question' in ix else ''
+                toks = tokens(q)
+                wtoks = word_tokens(q)
+                nset = normalize_nums(q)
+                ans = s(r[ix['Answer']]) if 'Answer' in ix else ''
+                ans_txt = s(r[ix['Answer text']]) if 'Answer text' in ix else ''
+                opts = {L: (s(r[ix[L]]) if L in ix else '') for L in 'ABCD'}
+                if not ans_txt and ans:
+                    ans_txt = ' / '.join(opts.get(L, '') for L in re.findall(r'[A-D]', ans.upper()) if opts.get(L))
+                cards[cid] = {
+                    'CardID': cid,
+                    'Question': q,
+                    'A': opts['A'], 'B': opts['B'], 'C': opts['C'], 'D': opts['D'],
+                    'Answer': ans,
+                    'Answer text': ans_txt,
+                    'Status': s(r[ix['Status']]) if 'Status' in ix else '',
+                    'Type': s(r[ix['Type']]) if 'Type' in ix else '',
+                    'Subject Area': s(r[ix['Subject Area']]) if 'Subject Area' in ix else '',
+                    'Topic': s(r[ix['Topic']]) if 'Topic' in ix else '',
+                    'Subtopic': s(r[ix['Subtopic']]) if 'Subtopic' in ix else '',
+                    'Sub-subtopic': s(r[ix['Sub-subtopic']]) if 'Sub-subtopic' in ix else '',
+                    'Group': s(r[ix['Group']]) if 'Group' in ix else '',
+                    'Sheet': s(r[ix['Sheet']]) if 'Sheet' in ix else '',
+                    'Source': s(r[ix['Source']]) if 'Source' in ix else '',
+                    'Basis': s(r[ix['Basis']]) if 'Basis' in ix else '',
+                    '_tokens': toks,
+                    '_wtoks': wtoks,
+                    '_nums': nset,
+                }
+                for w in wtoks:
+                    if w not in STOPWORDS and len(w) >= 2:
+                        raw_postings[w].append(cid)
+            wb.close()
 
         # Drop ultra-frequent generic tokens (>5000 hits) from the inverted index
         postings = {w: cids for w, cids in raw_postings.items() if len(cids) <= 5000}

@@ -29,12 +29,11 @@ import shutil
 import sys
 from datetime import datetime
 
-import openpyxl
-from openpyxl.styles import Alignment
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bank_json_store as BJS
 
 MASTER = "MASTER Question Bank.xlsx"
 SHEET = "Questions"
-WRAP = Alignment(wrap_text=True, vertical="top")
 
 # app field name -> workbook column
 FIELD_COL = {
@@ -74,15 +73,29 @@ def cell_str(v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("edits", help="the JSON exported from the app")
-    ap.add_argument("--folder", default=".", help="folder holding %s" % MASTER)
+    ap.add_argument("--folder", default=".", help="folder holding %s or bank/*.json" % MASTER)
     ap.add_argument("--write", action="store_true", help="actually write (default is a dry run)")
     ap.add_argument("--force", action="store_true",
-                    help="apply even where the workbook no longer matches the recorded 'was'")
+                    help="apply even where the bank no longer matches the recorded 'was'")
     a = ap.parse_args()
 
     xl = os.path.join(a.folder, MASTER)
     if not os.path.exists(xl):
-        sys.exit("FAIL: %r not found." % xl)
+        bdir = BJS.find_bank_dir(a.folder)
+        if not bdir:
+            sys.exit("FAIL: neither %r nor bank/*.json found." % xl)
+        from pathlib import Path
+        import cloud_sync as CS
+        ep = Path(a.edits)
+        n_tags = CS.apply_tag_changes_to_bank(ep, bdir, dry_run=not a.write)
+        n_edits = CS.apply_phone_edits_to_bank(ep, bdir, dry_run=not a.write, force=a.force)
+        if n_tags == 0 and n_edits == 0:
+            sys.exit(3)
+        return
+
+    import openpyxl
+    from openpyxl.styles import Alignment
+    WRAP = Alignment(wrap_text=True, vertical="top")
 
     data = json.load(open(a.edits, encoding="utf-8"))
     edits = data.get("edits", data)
