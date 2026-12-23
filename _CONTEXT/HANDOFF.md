@@ -5,58 +5,63 @@ This is the single live context, status, open-items, and handoff document for Jo
 ## 1. Session Lock and Links
 
 - **Who is working now:** nobody
-- **Last updated:** 2026-12-13 21:40 by Antigravity (Gemini 4 Neon)
+- **Last updated:** 2026-12-23 06:02 by Antigravity (`QBANK REMOTE`)
 - **Notion Roadmap (visual task list for John and every AI):** `https://app.notion.com/p/4236a668464681f2962df94bee6e39e2`
 - **GitHub repositories:**
   - `wildampharos9000-create/qbank` (private, main project, branch `main`)
-  - `wildampharos9000-create/qbank-aistudio` (slim 374-file copy for Google AI Studio Android native app work)
+  - `wildampharos9000-create/qbank-aistudio` (native Android Compose app, branch `main`; `app/src/main/assets/` stays cleared for Google AI Studio limits and syncs live from `qbank`)
 - **Archived context files:** `QBANK\docs\archive-context\` (all superseded status, workflow, prompt, and Drive-copy files moved on 2026-12-06; see its `README.md`)
 
 ---
 
 ## 2. Workspace Map and Active Reference Files
 
-Workspace root: `C:\Users\mqrkd\Desktop\ME REVIEW\`
+Workspace root: `QBANK REMOTE` (PC retired on 2026-12-17; no local PC folder or `SYNC.bat`). Google Drive root is `My Drive/ME REVIEW/`.
 
 | Folder / File | Purpose |
 |---|---|
-| `QBANK\` | Git checkout of `qbank` (`main` branch). Holds `MASTER Question Bank.xlsx` (PC-only, not in Git), `TOPIC OUTLINE.md`, `QBank App\` (web/Android app, scripts, skills, subagents, `study\` drills/reviewers, `backups\`), `Reports\`, `docs\archive-context\`, and `_CONTEXT\`. |
-| `READINGS\` | Obsidian study vault (4 groups: `PIPE`, `MDSP`, `MESL`, `Other Subjects`). Flat course layout: `<Course> Overview.md` + plain-title `<Title>.md` packs (with `needs:` front matter, no `M`/`P`/`D` codes) + `Images\`. `Topic Web Roadmap.md` sits at the root of `READINGS\`. Drills and reviewers live in `QBank App\study\<course>\`, never in `READINGS`. |
-| `SOURCES\` | Outside Git (linked to Google Drive by John): `INBOX\`, `To extract\`, `DONE\`, `Reference\`. Holds Gemini maps and the 4 book `PLAN.md` files under `To extract\_READ\gemini\`. |
-| `GEMINI-OUT\` | Dedicated output pool (`reading-packs\`, `cards\`, `verdicts\`, `enrichment\`) where Gemini Chat drops finished drafts/batches for `QBANK REMOTE` to pull (read-only) and verify. |
-| `TUTORS\` | Tutor context files (`MATH TUTOR`, `MD TUTOR`, `PIPE TUTOR`). |
-| `_Archive\` | Retired/old files moved here instead of deleting (workbook backups beyond newest 10, old scripts, `LOOKSFAM`, replaced files). |
+| `qbank/` (`main` branch) | Live master project. Holds `bank/*.json` (live master card bank, 39 files, 24,537 cards), `TOPIC OUTLINE.md`, `notes/` (375 reading packs + figures), `QBank App/` (tools, skills, subagents, `study/` drills and reviewers, `web/`, `backups/`), `app/` (published phone bundle), `Reports/`, `docs/archive-context/`, and `_CONTEXT/`. |
+| `My Drive/ME REVIEW/READINGS/` | Live Obsidian study vault (direct writes allowed from `QBANK REMOTE`). Drills and reviewers live in `QBank App/study/<course>/`, never in `READINGS`. |
+| `My Drive/ME REVIEW/SOURCES/` | Strictly read-only on Google Drive. |
+| `My Drive/ME REVIEW/GEMINI-OUT/` | Strictly read-only output pool (`reading-packs/`, `drills/`, `cards/`, `verdicts/`, `enrichment/`) where Gemini Chat drops finished drafts/batches for `QBANK REMOTE` to pull and verify. |
+| `TUTORS/` | Tutor context files (`MATH TUTOR`, `MD TUTOR`, `PIPE TUTOR`). |
+| `_Archive/` | Retired/old files moved here instead of deleting. |
 
 ### Active Files in `QBANK\_CONTEXT\` (only these remain live)
 
 | File / Folder | Role |
 |---|---|
 | `HANDOFF.md` | This file: single canonical context, state, open items, next steps, and turn-taking lock. |
-| `STATE.md` | Auto-rewritten by `QBank App\tools\context.py` at every sync (bank counts, app version, file md5s). Never edit by hand. |
-| `TOPIC WEB.md` (in `QBANK\`) | Planned topics for unwritten courses with their `needs:` lists; feeds `QBank App\tools\topic_web.py` -> `READINGS\Topic Web Roadmap.md` (replaces `WRITING-LADDER.md`, which is superseded as of 2026-12-06). |
+| `STATE.md` | Auto-rewritten by `QBank App/tools/context.py` at every sync (bank counts, app version, file md5s). Never edit by hand. |
+| `DRILL-QUEUE.md` & `DRILL-WAVE-PROMPTS.md` | Prioritized Lesson Drill queue across all 375 reading packs (64 matched DONE, 235 REQUIRED pending, 76 OPTIONAL pending) plus ready-to-paste wave prompts for Gemini Chat. |
+| `TOPIC WEB.md` (in `qbank/`) | Planned topics for unwritten courses with their `needs:` lists; feeds `QBank App/tools/topic_web.py` -> `Topic Web Roadmap.md`. |
 | `DECISIONS.md` | Standing technical decisions and domain rules (dated entries; newer wins). |
 | `CONTENT-TYPES.md` | Active writing guide for reading packs. |
-| `logs\` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
-| `ANTIGRAVITY-HANDOVER\` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
-| `gemini-setup\` | Complete Gemini Chat setup (`README.md`, `GEMINI-PERSONA-PROMPT.md`, `GEMINI-AGENT-GUIDE.md`, and 12 packaged skills in `skills\*.md` and `skills\zips\*.zip` including master persona skill `qbank-assistant.zip`, refreshed by `tools\sync_gemini_skills.py`). |
+| `logs/` | Append-only history: `app.md`, `extraction.md`, `study-material.md`, `tools.md`, `auto-changes.md`. |
+| `ANTIGRAVITY-HANDOVER/` | 7 durable reference manuals (`README.md`, `01-ARCHITECTURE.md` through `04-DOMAIN-RULES.md`, `06-HOW-TO-WORK-LIKE-CLAUDE.md`, `07-CLAUDE-MEMORY-EXPORT.md`). |
+| `gemini-setup/` | Complete Gemini Chat setup (`README.md`, `GEMINI-PERSONA-PROMPT.md`, `GEMINI-AGENT-GUIDE.md`, and 13 packaged skills in `skills/*.md` and `skills/zips/*.zip` including `drill-builder.zip` and refreshed `qbank-assistant.zip`, built by `tools/sync_gemini_skills.py`). |
 
 ---
 
-## 3. Current State Snapshot (2026-12-08)
+## 3. Current State Snapshot (2026-12-23)
 
-- **Question bank (`MASTER Question Bank.xlsx`):** **24,537 cards** across 154 sheets, last saved `2026-11-27 19:01`.
-  - By group: `MD 7,451`, `MESL 7,939`, `PIPE 9,147`.
-  - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 103 rows).
-  - Taxonomy: 4 levels (`Subject Area > Topic > Subtopic > Sub-subtopic`: 42 areas, 144 topics, 476 subtopics, 1,331 sub-subtopics); reading packs use plain topic titles and `needs:` links in the universal Topic Web (2026-12-06, replacing `M`/`P`/`D` ladder codes).
+- **Workflow:** PC retired on 2026-12-17. `QBANK REMOTE` is the sole workspace, `bank/*.json` is the live master card bank, and all 11 card/audit/outline/context/skill Python tools now run natively against `bank/*.json` via `QBank App/tools/bank_json_store.py` (with `openpyxl` optional).
+- **Question bank (`bank/*.json`, 39 files):** **24,537 cards** across 154 sheets (`MD 7,451`, `MESL 7,939`, `PIPE 9,147`).
+  - By status: `CONFIRMED 23,874`, `UNCHECKED 642`, `UNKNOWN 21` (`_QUARANTINE`: 0 rows).
+  - By type: `Problem solving 12,367`, `Theory 11,505`, `Direct answer 665` (0 blank types; 915 blank types classified on 2026-12-23).
+  - Taxonomy: 4 levels (`42` subject areas, `144` topics, `477` subtopics, `1,333` sub-subtopics; `0` missing topics, `0` missing subtopics after filling 8 missing topics and 19 missing subtopics plus replaying 6 phone `tagChanges`).
+  - `qbank_lint.py`: `PASS`, `0` hard violations, `186` tracked-debt warnings.
+  - `06-PARSED` audit (2026-12-23): all 423 cards across the 10 `cards.json` batches audited against `bank/*.json` (`0` net-new cards added because all `CONFIRMED` items already exist in the bank; `3,125` raw rows in `excel-new-candidates.json` logged as `QUEUED` in `_CONTEXT/cloud-results/REPORT.md`).
 - **Study vault and phone app:**
-  - `READINGS\` on the PC now holds **250 reading packs** across all **42 courses** (plus **2,029+ WebP figures**, **56 lesson drills** in `QBank App\study\`, and **11 reviewer notes**).
-  - All 52 new Gemini reading-pack drafts (`46` reviewed 2026-12-07 + `6` reviewed 2026-12-08) and all **39 retrofit packs** for the 4 priority subjects (`8` MD1, `14` MD2, `15` PPE, `2` older IPE ALCO packs, with companion `.drill.json` drills) have been reviewed via `reading-pack-review`, filed into `READINGS\` and `QBank App\study\`, and rebuilt.
-  - **Published live:** App version **`20261208-173035`** (`Synced from the PC`) built and pushed to GitHub.
-  - **Expanded Topic Web (2026-12-10):** `Topic Web Roadmap.md` and the 3 group Topic Webs (`MESL Topic Web.md` 146, `PIPE Topic Web.md` 118, `MDSP Topic Web.md` 112) now place **376 topics across 21 levels (`210` with a pack, `79` required planned bridge/split topics, `87` `(optional)` further-reading topics across all 42 courses, 0 unplaced packs, 0 missing needs, 0 loops)**. `topic_web.py` distinguishes `planned` vs `optional` in counts and tables and keeps `Next to write` focused on required topics.
-  - **Cleanup & Git pruning (2026-12-08):** PR **#22** closed on GitHub (PRs #8-#24 are all merged or closed); 3 stale local branches (`backup/local-orphan-2026-12-06`, `claude/intelligent-golick-5a5686`, `claude/xenodochial-taussig-ee0592`) and 15 stale remote `origin/antigravity/*` and `origin/claude/*` branches pruned. Applied `PC-PENDING`, completed `cloud-results/`, older `backups/` (kept newest 10 `master-*.xlsx`), `TOPIC RULES.json`, 9 loose `QBank App\` files, 13 retired tools, 6 skill `.zip`s, 11 July 2026 `Reports\`, and 2 duplicate `lint-result.json` files archived to `_Archive\Cleanup-2026-12-08\`.
-  - **Dropped/deferred items (2026-12-08):** P2b (`intake` / remaining `UNCHECKED` / `oC` cards) set aside; P4a (page-number citations on chapter-only cloud packs) dropped; P5 (`qbank-aistudio` native Android app) set aside.
-- **Native Android app (`qbank-aistudio`):** Set aside (2026-12-08). Phases 1 to 9 of `docs/BRIDGE-PLAN.md` / `docs/PHASE-GUIDE.md` were completed earlier.
-- **Local Git checkout (`QBANK`):** Repaired on `2026-12-06`. Google Drive had created duplicate conflict ref files inside `.git\refs\` (`main (1)`, `main(1)`, `remotes/origin/main (1)`, `remotes/origin/main(1)`), causing local `main` to sit on an orphan commit chain and `git-save.ps1` to fail every 30 minutes. The conflict refs were archived to `_Archive\Git-conflict-refs-2026-12-06\`, the old orphan head was saved on branch `backup/local-orphan-2026-12-06`, and local `main` was cleanly reset onto `origin/main` (`28ccc289`).
+  - `notes/` holds **375 reading packs** (with **3,130 WebP figures**), `QBank App/study/` holds **291 Exam Reviewers** and **68 Lesson Drills** (2,594 items; split Power Plant drill folders merged into `Power Plant Engineering`, all 23 PPE drills passing `drill_check.js`).
+  - Reviewer math repair (2026-12-23): fixed **1,694** corrupted subscript `*` characters across 149+ reviewers (`0` remaining) and added `*` subscript lint guards to `pack_lint.py` and `reviewer_lint.py`. Note: 117 potential stripped `_`/`^` before `{` in reviewers were left untouched to avoid guessing subscripts vs exponents.
+  - Drill expansion queue (2026-12-23): added `drill-builder` skill (+ `drill-builder.zip`), `_CONTEXT/DRILL-QUEUE.md`, and `_CONTEXT/DRILL-WAVE-PROMPTS.md` ready for local PC Gemini Chat browser waves.
+  - **Published live:** App version **`20261223-060019`** (3,214 files, `Fix reviewer math, sync tagChanges, polish bank, group Review`). All `test-logic.js` tests pass.
+- **Native Android app (`qbank-aistudio`, commit `fd49b64`):** Active daily driver (`app/src/main/assets/` intentionally cleared to stay under AI Studio limits; syncs live from `qbank`). Added subject-grouped Review tab (`ReviewGrouping`) with search and `All` / `Unread` / `With drill` chips plus Subject-wide Formula Sheet & formula search (`SubjectFormulaSheetEngine`, `SubjectFormulaSheetModal`). Compiles cleanly and passes all 154 JVM unit tests. (Content/bank/reviewer fixes arrive over the air; the new UI screens appear on the next APK build.)
+- **Phone `tagChanges` sync:** `QBank App/tools/cloud_sync.py` now replays `tagChanges` chronologically (`[2a/6]`) before card field edits (`[2b/6]`), and the 6 pending phone `tagChanges` have been applied to `bank/*.json` and `TOPIC OUTLINE.md`.
+- **Web app (`QBank App/web/js/reskin.js`):** Updated Review tab to show Exam Reviewers directly under collapsed subject groups and updated Library Lesson Reviewers grouping to Board Group (`MESL`, `PIPE`, `MDSP`).
+- **Dropped/deferred items (2026-12-08):** P2b (`intake` / remaining `UNCHECKED` / `oC` cards) set aside; P4a (page-number citations on chapter-only cloud packs) dropped.
+- **Local Git checkout (`QBANK`):** Repaired on `2026-12-06` (old conflict refs archived to `_Archive\Git-conflict-refs-2026-12-06\`).
 
 ---
 
@@ -150,6 +155,7 @@ Remote cloud sessions ("QBANK REMOTE") cannot push directly to `main`, write to 
 - **Workbook safety:** Only the main session writes `MASTER Question Bank.xlsx` (one tool at a time, Excel closed, via `add_cards.py`, `apply_verdicts.py`, or `apply_tags.py`).
 
 ### Notes for the other tool
+- **2026-12-23 (Antigravity, `QBANK REMOTE`):** Completed immediate fixes, drill queue setup, native Android UI upgrade, and bank/tool cleanup after PC retirement (2026-12-17). Merged Power Plant drills into `Power Plant Engineering/` (23/23 passing `drill_check.js`), added `drill-builder` skill (+ `drill-builder.zip`, 13 Gemini skills packaged), generated `_CONTEXT/DRILL-QUEUE.md` and `_CONTEXT/DRILL-WAVE-PROMPTS.md` for local PC Gemini Chat browser runs. Repaired 1,694 corrupted subscript `*` characters across 149+ Exam Reviewers (0 left; 117 potential stripped `_`/`^` before `{` left untouched to avoid guessing) and added `*` subscript lint guards to `pack_lint.py` and `reviewer_lint.py`. Added `apply_tag_changes_to_bank` to `cloud_sync.py` and replayed 6 pending phone `tagChanges`. Migrated 11 card/audit/outline/context/skill Python tools off retired `MASTER Question Bank.xlsx` onto `bank/*.json` via `bank_json_store.py`. Cleaned 8 missing topics, 19 missing subtopics, and 915 blank types (`0` remaining each), synced `TOPIC OUTLINE.md` and `bank/README.md`, audited all 423 cards across the 10 `06-PARSED` batches (`0` net-new cards added; `3,125` raw `excel-new-candidates.json` rows logged as `QUEUED` in `_CONTEXT/cloud-results/REPORT.md`). Updated `QBank App/web/js/reskin.js` Review/Library grouping, pushed `qbank-aistudio` `fd49b64` (subject-grouped Review tab + Subject-wide Formula Sheet & search; 154/154 JVM unit tests passing, zero changes under `app/src/main/assets/`), passed `qbank_lint.py` (0 hard violations) and `test-logic.js` (all pass), and published live app version `20261223-060019` (3,214 files, 375 packs, 291 reviewers, 68 drills, 3,130 WebP figures).
 - **2026-12-13 (Antigravity, Google Drive path update):** John moved `ME REVIEW` on Google Drive from `Computers/My Laptop/Desktop/ME REVIEW` to **`My Drive/ME REVIEW`**. Updated all live references in `QBANK\AGENTS.md`, `Desktop\ME REVIEW\AGENTS.md`, `GEMINI-OUT\README.md`, `QBANK\_CONTEXT\gemini-setup\*` (and rebuilt all 12 Gemini skills including `qbank-assistant.zip`), `QBANK\_CONTEXT\ANTIGRAVITY-HANDOVER\01-ARCHITECTURE.md` / `03-SKILLS-HELPERS-PLUGINS-PORTING.md` / `07-CLAUDE-MEMORY-EXPORT.md`, `DECISIONS.md`, and `logs\tools.md`. Also clarified in `QBANK\AGENTS.md` that `QBANK REMOTE` reads `My Drive/ME REVIEW/` via the `gdrive` CLI / Drive resource strictly read-only.
 - **2026-12-11 (Antigravity, QBANK REMOTE + Gemini Chat migration):** Configured the remote-first Option A workflow so primary work moves to `QBANK REMOTE` while Gemini Chat offloads heavy reading/drafting into `ME REVIEW\GEMINI-OUT\` (`reading-packs\`, `cards\`, `verdicts\`, `enrichment\`). Created `QBANK\_CONTEXT\gemini-setup\` (`README.md`, `GEMINI-PERSONA-PROMPT.md`, `GEMINI-AGENT-GUIDE.md`, and 11 Gemini-ready `.md` + `.zip` skills generated by `tools\sync_gemini_skills.py`) and updated `QBank App\skills\gemini-web-skills\`. Updated `gemini_parse.py` and `gemini_draft.py` (cloud auto-output to `_CONTEXT/cloud-results/_gemini/`, `--out` flag, `GEMINI_API_KEY` env var), updated `build-data.js` (`bank/*.json` + `notes/` cloud fallback), updated all 8 helpers in `QBank App\agents-antigravity\` for dual cloud/PC execution (synced via `sync-antigravity-config.ps1`), and updated `QBANK\AGENTS.md`, `Desktop\ME REVIEW\AGENTS.md`, `DECISIONS.md`, and `logs\tools.md` (including the hard commit-and-push-every-checkpoint rule). All checks pass (`qbank_lint.py` 0 hard, `build-data.js` 24,537 cards / 210 packs, `test-logic.js` ALL PASS).
 - **2026-12-10 (Antigravity, Topic Web dependent files):** Updated all 42 `<Course> Overview.md` files in `READINGS\` with their written reading packs (replacing stale "No reading packs written yet." lines on 16 courses) and a `### Planned and optional topics (Topic Web)` section listing the 79 required planned topics and 87 `(optional)` topics from `QBANK\TOPIC WEB.md`. Updated `READINGS\ME BOARDS - Master Topic Index.md` (376 topics), `QBANK\_CONTEXT\DECISIONS.md`, and synced `TOPIC WEB.md` + the 4 Topic Web maps to `GEMINI-READING-PACKS-BUNDLE\`. No new reading packs written yet. Re-ran `topic_web.py`, `qbank_lint.py`, `build-data.js`, and `test-logic.js` (all passing).

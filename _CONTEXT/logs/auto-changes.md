@@ -2751,3 +2751,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 
 ## 2026-12-23 01:07
 - first run: fingerprints recorded as the starting point
+
+## 2026-12-23 06:01
+- changed `tools/classify.py` (md5 fbb6a953a40c06d125a35e5cf0060e00, was 05fd123c; file time 2026-12-23 01:07)
+- changed `tools/context.py` (md5 096773b96d278eec19c72323e469f8d9, was 4747a819; file time 2026-12-23 01:07)
+- app published as version 20261223-060019 (was 20261222-132058); note: Fix reviewer math, sync tagChanges, polish bank, group Review
