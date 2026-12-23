@@ -517,25 +517,42 @@
       (bySubj[s] = bySubj[s] || []).push(n);
     });
 
-    // Map subjects into Year-level buckets matching Subjects below
+    // Group subjects by Board Group (MESL, PIPE, MDSP) instead of Year
     var sems = (QBStore.state._taxonomy && QBStore.state._taxonomy.semesters && QBStore.state._taxonomy.semesters.length)
       ? QBStore.state._taxonomy.semesters
       : (QBStore.state.outlineTree || []);
-    var years = [], byYear = {}, seenSubj = {}, order = 0;
+    var groupOrder = ['MESL', 'PIPE', 'MDSP', 'Other'];
+    var byGroup = {}, seenSubj = {}, order = 0;
+    function normGrp(raw) {
+      var u = (raw || '').toString().toUpperCase();
+      if (u.indexOf('MESL') >= 0 || u.indexOf('MATHEMATICS') >= 0) return 'MESL';
+      if (u.indexOf('PIPE') >= 0 || u.indexOf('POWER AND INDUSTRIAL') >= 0) return 'PIPE';
+      if (u.indexOf('MDSP') >= 0 || u === 'MD' || u.indexOf('MACHINE DESIGN') >= 0) return 'MDSP';
+      return 'Other';
+    }
+    var subjGroupMap = {};
+    packs.forEach(function (n) {
+      var s = n.subject || 'Other';
+      if (!subjGroupMap[s] && (n.boardGroup || n.group || n.area)) {
+        subjGroupMap[s] = normGrp(n.boardGroup || n.group || n.area);
+      }
+    });
     sems.forEach(function (sem) {
-      var yName = libRevYearOf(sem.name);
-      if (!byYear[yName]) { byYear[yName] = { year: yName, subjects: [] }; years.push(byYear[yName]); }
       (sem.courses || []).forEach(function (c) {
         if (seenSubj[c.name] || !bySubj[c.name]) return;
         seenSubj[c.name] = 1;
-        byYear[yName].subjects.push({ name: c.name, order: order++, packs: bySubj[c.name] });
+        var gName = normGrp(c.group || subjGroupMap[c.name] || sem.name);
+        if (!byGroup[gName]) byGroup[gName] = { year: gName, subjects: [] };
+        byGroup[gName].subjects.push({ name: c.name, order: order++, packs: bySubj[c.name] });
       });
     });
     Object.keys(bySubj).sort(QBUI.cmpText).forEach(function (sName) {
       if (seenSubj[sName]) return;
-      if (!byYear['Other']) { byYear['Other'] = { year: 'Other', subjects: [] }; years.push(byYear['Other']); }
-      byYear['Other'].subjects.push({ name: sName, order: order++, packs: bySubj[sName] });
+      var gName = subjGroupMap[sName] || 'Other';
+      if (!byGroup[gName]) byGroup[gName] = { year: gName, subjects: [] };
+      byGroup[gName].subjects.push({ name: sName, order: order++, packs: bySubj[sName] });
     });
+    var years = groupOrder.filter(function (g) { return byGroup[g]; }).map(function (g) { return byGroup[g]; });
 
     var section = document.createElement('div');
     section.className = 'lib-reviewers-section';
@@ -660,47 +677,29 @@
   }
 
   function enhanceReviewScreen(screen) {
-    if (screen.querySelector('.empty-semester-card')) return;
+    if (screen.dataset.revEnhanced) return;
     var labels = screen.querySelectorAll('.section-label');
     if (labels.length < 2) return;
+    screen.dataset.revEnhanced = '1';
 
-    // 1. Out-of-semester handling for Reviewers section (first section)
+    // 1. Show Exam Reviewers directly (no Out-of-semester hiding when reviewers exist)
     var revLabel = labels[0];
     var revBox = revLabel.nextElementSibling;
     if (revLabel && revBox) {
       var revSpan = revLabel.querySelector('span');
-      if (revSpan) revSpan.textContent = 'Current Semester Lessons';
-      var sortEl = revLabel.querySelector('.sort-pill');
-      if (sortEl) sortEl.style.display = 'none';
-
-      // Change any "Drill" buttons inside past reviewers to "Review"
-      revBox.querySelectorAll('.rev-row .capsule').forEach(function (b) {
-        if (b.textContent === 'Drill') b.textContent = 'Review';
-      });
-
-      var pastCount = revBox.querySelectorAll('.rev-row').length;
-      var oldChildren = Array.prototype.slice.call(revBox.children);
-      revBox.innerHTML = '';
-
-      var card = document.createElement('div');
-      card.className = 'empty-semester-card';
-      card.innerHTML = '<div class="empty-semester-title">Out of semester</div>' +
-        '<div class="empty-semester-sub">Active class lessons and quick reviews will appear here when the semester resumes.</div>';
-      revBox.appendChild(card);
-
-      if (pastCount > 0) {
-        var pastDet = document.createElement('details');
-        pastDet.className = 'pick-subject fold-subject archived-fold';
-        pastDet.style.marginTop = '8px';
-        pastDet.innerHTML = '<summary><span class="grow">Past semester reviewers</span><span class="count">' + pastCount + '</span></summary>';
-        var pWrap = document.createElement('div');
-        pWrap.style.padding = '0 10px 10px';
-        oldChildren.forEach(function (c) {
-          if (c && c.tagName === 'DETAILS') c.open = false;
-          pWrap.appendChild(c);
-        });
-        pastDet.appendChild(pWrap);
-        revBox.appendChild(pastDet);
+      var revCount = revBox.querySelectorAll('.rev-row').length;
+      if (revCount > 0) {
+        if (revSpan) revSpan.textContent = 'Exam Reviewers (' + revCount + ')';
+        var sortEl = revLabel.querySelector('.sort-pill');
+        if (sortEl) sortEl.style.display = '';
+        revBox.querySelectorAll('details').forEach(function (d) { d.open = false; });
+      } else {
+        if (revSpan) revSpan.textContent = 'Exam Reviewers';
+        var emptySort = revLabel.querySelector('.sort-pill');
+        if (emptySort) emptySort.style.display = 'none';
+        revBox.innerHTML = '<div class="empty-semester-card">' +
+          '<div class="empty-semester-title">No reviewers yet</div>' +
+          '<div class="empty-semester-sub">Sync from GitHub to load Exam Reviewers.</div></div>';
       }
     }
 
