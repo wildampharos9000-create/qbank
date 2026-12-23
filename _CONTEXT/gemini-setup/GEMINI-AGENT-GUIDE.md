@@ -49,6 +49,7 @@ Install the Gemini-ready skills from `QBANK/_CONTEXT/gemini-setup/skills/` (or `
 | Upgrade an existing pack to Axler + Physical-First + Topic Web | `reading-pack-retrofit` + `declauding` | `GEMINI-OUT/reading-packs/<course-slug>/` |
 | Review/audit a drafted reading pack before handoff | `reading-pack-review` + `declauding` | `GEMINI-OUT/reading-packs/<course-slug>/` |
 | Distill a short exam-focused reviewer from an existing reading pack | `reviewer-builder` + `declauding` | `GEMINI-OUT/reviewers/<course-slug>/` |
+| Build an interactive lesson drill (`.drill.json`) from an existing reading pack | `drill-builder` | `GEMINI-OUT/drills/<course-slug>/` |
 | Audit a textbook for missing Topic Web topics or pack enrichments | `book-enrichment-topic-web` | `GEMINI-OUT/enrichment/<batch-id>/` |
 | Extract, solve, verify, and 4-level tag cards from a source file | `source-extraction-and-verify` (or `question-extraction` + `card-builder`) | `GEMINI-OUT/cards/<batch-id>/` |
 | Verify existing bank cards (question first, then key) | `verification` | `GEMINI-OUT/verdicts/<batch-id>/` |
@@ -66,7 +67,7 @@ Install the Gemini-ready skills from `QBANK/_CONTEXT/gemini-setup/skills/` (or `
    - YAML front matter must include `area`, `subject`, `board-subject`, `type: reading-pack`, and `needs: [...]` (list of exact `[[Pack Title]]` prerequisites, or `[]`). Do **not** include `semester`.
    - Include Quick fact callouts (`> [!tip] Quick fact`), worked examples with exact numbers, `## Board-Exam Solving Guide (Under 3 Minutes)` for quantitative topics, figure placeholders/descriptions (for `.webp` extraction/redraw by `QBANK REMOTE`), and Appendices A-C (Appendix A = formula sheet; no standalone formula sheets).
    - Always run a targeted **declauding** pass before finalizing.
-3. **Lesson drills (`.drill.json`):** Active **only** for the 4 priority courses: `Machine Design 1`, `Machine Design 2`, `Power Plant Design with Renewable Energy`, and `Industrial Plant Engineering`. Paused for all other courses until next semester.
+3. **Lesson drills (`.drill.json`):** Active across all 42 board subjects (updated 2026-12-23). Use the dedicated `drill-builder` skill and follow `_CONTEXT/DRILL-QUEUE.md` (Required packs Level 20 down to 1, then optional packs).
 4. **Books vs. Board Reviewers:**
    - Published textbooks (Cengel, Khurmi, Sta. Maria, Beer & Johnston, etc.) supply teaching text, topic structure, and worked examples inside reading packs. Their worked examples **never** become question-bank cards.
    - Board review books (Capote, Mandawe, review center sets) supply both equations/quick facts and question-bank cards.
@@ -98,6 +99,9 @@ Every finished job must land in a **unique folder** under `ME REVIEW/GEMINI-OUT/
 - **Reviewers:** `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/`
   - `<Title> - Reviewer.md` (500 to 1,700 words, distilled from its reading pack in `READINGS/`)
   - `handoff.md` (source reading pack path, reused `.webp` diagram filenames, matching `drill:` id if any, and Python math checks)
+- **Drills:** `ME REVIEW/GEMINI-OUT/drills/<course-slug>/`
+  - `<id>.drill.json` (using the exact `Drill ID` from `_CONTEXT/DRILL-QUEUE.md`, verified with 300 random Python draws per numeric problem)
+  - `handoff.md` (source reading pack path, item counts, worked-example check, and 300-draw summary)
 - **Cards:** `ME REVIEW/GEMINI-OUT/cards/<batch-id>/`
   - `cards.json` (array of objects with `source_file`, `source_item`, `subject_area`, `topic`, `subtopic`, `sub_subtopic`, `card_type`, `question`, `a`, `b`, `c`, `d`, `answer`, `answer_text`, `status`, `basis`, `notes`)
   - `summary.md` (file classification, counts, changed keys, skipped items, proposed new outline nodes)

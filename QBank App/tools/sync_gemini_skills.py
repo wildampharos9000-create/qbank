@@ -69,6 +69,12 @@ GEMINI_ADAPTER_NOTE = {
         'check every worked number in Python, run a targeted `declauding` pass, and drop `<Title> - Reviewer.md` + '
         '`handoff.md` into `ME REVIEW/GEMINI-OUT/reviewers/<course-slug>/` for `QBANK REMOTE` to lint and file.'
     ),
+    'drill-builder': (
+        'Gemini Chat note: Active across all 42 board subjects (2026-12-23). Read ONLY the assigned reading pack '
+        'from `ME REVIEW/READINGS/` (read-only), build `<id>.drill.json` matching `drill.js` and `DrillSyncNormalizer.kt`, '
+        'verify 300 random draws per numeric problem in Python, keep `_` subscripts (never `*`), and save `<id>.drill.json` + '
+        '`handoff.md` into `ME REVIEW/GEMINI-OUT/drills/<course-slug>/` for `QBANK REMOTE` to run `drill_check.js` and publish.'
+    ),
 }
 
 
