@@ -2756,3 +2756,8 @@ One entry per sync in which an app or tool file, the bank count, the app version
 - changed `tools/classify.py` (md5 fbb6a953a40c06d125a35e5cf0060e00, was 05fd123c; file time 2026-12-23 01:07)
 - changed `tools/context.py` (md5 096773b96d278eec19c72323e469f8d9, was 4747a819; file time 2026-12-23 01:07)
 - app published as version 20261223-060019 (was 20261222-132058); note: Fix reviewer math, sync tagChanges, polish bank, group Review
+
+## 2026-12-26 04:35
+- changed `web/js/drill.js` (md5 b3e530b0b96f5524e6b643e92bcebeba, was ee732a4f; file time 2026-12-26 04:28)
+- app published as version 20261226-043448 (was 20261223-060019); note: Add 218 interactive lesson drills across 38 subjects
+- vault drills: 68 -> 286

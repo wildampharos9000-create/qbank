@@ -1,4 +1,4 @@
-# STATE (written by tools\context.py at 2026-12-23 06:01; do not edit, it is rewritten every sync)
+# STATE (written by tools\context.py at 2026-12-26 04:35; do not edit, it is rewritten every sync)
 
 ## Question bank (bank/*.json)
 - **24537 cards** in 154 sheets; workbook saved 2026-12-23 05:54
@@ -8,17 +8,17 @@
 - _QUARANTINE sheet: 0 rows
 
 ## App
-- web/manifest.json version **20261223-060019** (built 2026-12-23T06:00:19.307Z, minShell 2, 3214 files); note: Fix reviewer math, sync tagChanges, polish bank, group Review
+- web/manifest.json version **20261226-043448** (built 2026-12-26T04:34:48.630Z, minShell 2, 3214 files); note: Add 218 interactive lesson drills across 38 subjects
   (a direct publish from a chat puts a newer version on GitHub than this until the PC publishes again)
-- phone-edits.json from 2026-12-23 00:18: 0 edits, 6 tag changes
+- phone-edits.json from 2026-12-26 04:28: 0 edits, 6 tag changes
 
 ## Tools on the PC
-- study vault: 375 reading packs, 291 reviewers, 68 drills
+- study vault: 375 reading packs, 291 reviewers, 286 drills
 
 ## Changes seen at this run
-- changed `tools/classify.py` (md5 fbb6a953a40c06d125a35e5cf0060e00, was 05fd123c; file time 2026-12-23 01:07)
-- changed `tools/context.py` (md5 096773b96d278eec19c72323e469f8d9, was 4747a819; file time 2026-12-23 01:07)
-- app published as version 20261223-060019 (was 20261222-132058); note: Fix reviewer math, sync tagChanges, polish bank, group Review
+- changed `web/js/drill.js` (md5 b3e530b0b96f5524e6b643e92bcebeba, was ee732a4f; file time 2026-12-26 04:28)
+- app published as version 20261226-043448 (was 20261223-060019); note: Add 218 interactive lesson drills across 38 subjects
+- vault drills: 68 -> 286
 
 ## File fingerprints (QBank App)
 | File | md5 | Modified |
@@ -92,7 +92,7 @@
 | web/js/app.js | 30fd821f07000a8122e5dda6a2e63b6a | 2026-12-23 00:18 |
 | web/js/cards.js | 055e41917bd4a6b5a3642d1515f3446c | 2026-12-23 00:18 |
 | web/js/db.js | b19aaf897ce02123d6b26561f1cccac5 | 2026-12-23 00:18 |
-| web/js/drill.js | ee732a4fd16d5375e2b5227c40af08b3 | 2026-12-23 00:18 |
+| web/js/drill.js | b3e530b0b96f5524e6b643e92bcebeba | 2026-12-26 04:28 |
 | web/js/parser.js | 68ff767158412eb69f8874134560c371 | 2026-12-23 00:18 |
 | web/js/reskin.js | de62420780f8d70d81ea68355b6981d7 | 2026-12-23 01:02 |
 | web/js/sr.js | 6f795b9c03c18db0ca217813568785a0 | 2026-12-23 00:18 |
